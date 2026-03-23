@@ -1,0 +1,150 @@
+---
+title: Scroll Area
+description: A scrollable container with custom styled scrollbars.
+source: packages/components/src/scroll-area
+rsc: false
+---
+
+## Import
+
+```tsx
+import { ScrollArea } from '@matix/components/scroll-area';
+```
+
+## Usage
+
+```tsx live
+<ScrollArea.Root style={{ height: 200 }}>
+  <ScrollArea.Viewport>
+    <div style={{ padding: 16 }}>
+      <p>Scroll down to see more content.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <p>Curabitur pretium tincidunt lacus. Nulla gravida orci a odio. Nullam varius, turpis et commodo pharetra, est eros bibendum elit, nec luctus magna felis sollicitudin mauris.</p>
+    </div>
+  </ScrollArea.Viewport>
+  <ScrollArea.Scrollbar orientation="vertical">
+    <ScrollArea.Thumb />
+  </ScrollArea.Scrollbar>
+</ScrollArea.Root>
+```
+
+## Horizontal Scroll
+
+Use a horizontal scrollbar for wide content.
+
+```tsx live
+<ScrollArea.Root style={{ width: 400 }}>
+  <ScrollArea.Viewport>
+    <div style={{ display: 'flex', gap: 16, padding: 16, width: 800 }}>
+      {Array.from({ length: 10 }, (_, i) => (
+        <div
+          key={i}
+          style={{
+            flexShrink: 0,
+            width: 120,
+            height: 80,
+            borderRadius: 8,
+            backgroundColor: '#e2e8f0',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: 14,
+          }}
+        >
+          Item {i + 1}
+        </div>
+      ))}
+    </div>
+  </ScrollArea.Viewport>
+  <ScrollArea.Scrollbar orientation="horizontal">
+    <ScrollArea.Thumb />
+  </ScrollArea.Scrollbar>
+</ScrollArea.Root>
+```
+
+## Both Directions
+
+Combine vertical and horizontal scrollbars with a corner piece.
+
+```tsx live
+<ScrollArea.Root style={{ height: 200, width: 300 }}>
+  <ScrollArea.Viewport>
+    <div style={{ width: 600, padding: 16 }}>
+      <p>This content is both tall and wide, requiring scrollbars in both directions.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+      <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </div>
+  </ScrollArea.Viewport>
+  <ScrollArea.Scrollbar orientation="vertical">
+    <ScrollArea.Thumb />
+  </ScrollArea.Scrollbar>
+  <ScrollArea.Scrollbar orientation="horizontal">
+    <ScrollArea.Thumb />
+  </ScrollArea.Scrollbar>
+  <ScrollArea.Corner />
+</ScrollArea.Root>
+```
+
+## Custom Styles
+
+Use the `sx` prop on any sub-component to override styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  root: { border: '1px solid #e2e8f0', borderRadius: 8 },
+  scrollbar: { backgroundColor: '#f1f5f9' },
+  thumb: { backgroundColor: '#94a3b8', borderRadius: 4 },
+});
+
+<ScrollArea.Root style={{ height: 160 }} sx={custom.root}>
+  <ScrollArea.Viewport>
+    <div style={{ padding: 16 }}>
+      <p>Custom scrollbar styling using sx props.</p>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+    </div>
+  </ScrollArea.Viewport>
+  <ScrollArea.Scrollbar orientation="vertical" sx={custom.scrollbar}>
+    <ScrollArea.Thumb sx={custom.thumb} />
+  </ScrollArea.Scrollbar>
+</ScrollArea.Root>
+```
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `ScrollArea.Root` | `orientation` | `'vertical' \| 'horizontal' \| 'both'` | `'vertical'` | Scroll direction hint |
+| `ScrollArea.Root` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `ScrollArea.Viewport` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `ScrollArea.Scrollbar` | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Scrollbar direction |
+| `ScrollArea.Scrollbar` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `ScrollArea.Thumb` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `ScrollArea.Corner` | `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props on each sub-component are forwarded to the underlying Base UI element.
+
+## Accessibility
+
+- Built on Base UI `ScrollArea` — provides custom scrollbar styling while preserving native scroll behavior.
+- Content remains scrollable via mouse wheel, trackpad, and touch gestures.
+- Scrollbar thumb is draggable for precise scroll positioning.
+- Does not interfere with screen reader content — the underlying scrollable region is a standard overflow container.
+- All scrollbar visuals are purely decorative and do not add extra ARIA roles.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `ArrowDown` | Scrolls content down (when viewport is focused) |
+| `ArrowUp` | Scrolls content up (when viewport is focused) |
+| `ArrowRight` | Scrolls content right (horizontal mode) |
+| `ArrowLeft` | Scrolls content left (horizontal mode) |
+| `Page Down` | Scrolls one page down |
+| `Page Up` | Scrolls one page up |
+| `Home` | Scrolls to the top |
+| `End` | Scrolls to the bottom |

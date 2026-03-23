@@ -1,0 +1,154 @@
+---
+title: Alert Dialog
+description: A modal dialog for confirmations and destructive actions that requires an explicit response.
+source: packages/components/src/alert-dialog
+rsc: false
+---
+
+## Import
+
+```tsx
+import { AlertDialog } from '@matix/components/alert-dialog';
+```
+
+## Usage
+
+```tsx live
+<AlertDialog.Root>
+  <AlertDialog.Trigger>Delete Item</AlertDialog.Trigger>
+  <AlertDialog.Portal>
+    <AlertDialog.Backdrop />
+    <AlertDialog.Popup>
+      <AlertDialog.Title>Are you sure?</AlertDialog.Title>
+      <AlertDialog.Description>
+        This action cannot be undone. The item will be permanently deleted.
+      </AlertDialog.Description>
+      <AlertDialog.Actions>
+        <AlertDialog.Close>Cancel</AlertDialog.Close>
+        <Button variant="solid">Confirm</Button>
+      </AlertDialog.Actions>
+    </AlertDialog.Popup>
+  </AlertDialog.Portal>
+</AlertDialog.Root>
+```
+
+## Destructive Action
+
+Use a destructive button style to signal dangerous operations.
+
+```tsx live
+<AlertDialog.Root>
+  <AlertDialog.Trigger>Delete Account</AlertDialog.Trigger>
+  <AlertDialog.Portal>
+    <AlertDialog.Backdrop />
+    <AlertDialog.Popup>
+      <AlertDialog.Title>Delete your account?</AlertDialog.Title>
+      <AlertDialog.Description>
+        All your data will be permanently removed. This cannot be reversed.
+      </AlertDialog.Description>
+      <AlertDialog.Actions>
+        <AlertDialog.Close>
+          <Button variant="outline">Cancel</Button>
+        </AlertDialog.Close>
+        <AlertDialog.Close>
+          <Button variant="solid" sx={{ backgroundColor: 'var(--color-danger)' }}>
+            Delete Account
+          </Button>
+        </AlertDialog.Close>
+      </AlertDialog.Actions>
+    </AlertDialog.Popup>
+  </AlertDialog.Portal>
+</AlertDialog.Root>
+```
+
+## Controlled
+
+```tsx live
+function ControlledAlert() {
+  const [open, setOpen] = React.useState(false);
+
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Show Alert</Button>
+      <AlertDialog.Root open={open} onOpenChange={setOpen}>
+        <AlertDialog.Portal>
+          <AlertDialog.Backdrop />
+          <AlertDialog.Popup>
+            <AlertDialog.Title>Unsaved Changes</AlertDialog.Title>
+            <AlertDialog.Description>
+              You have unsaved changes. Discard them?
+            </AlertDialog.Description>
+            <AlertDialog.Actions>
+              <Button variant="outline" onClick={() => setOpen(false)}>
+                Keep Editing
+              </Button>
+              <Button variant="solid" onClick={() => setOpen(false)}>
+                Discard
+              </Button>
+            </AlertDialog.Actions>
+          </AlertDialog.Popup>
+        </AlertDialog.Portal>
+      </AlertDialog.Root>
+    </>
+  );
+}
+```
+
+## Custom Styles
+
+Use the `sx` prop on any sub-component to override styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  popup: { maxWidth: '400px' },
+  actions: { gap: '16px' },
+});
+
+<AlertDialog.Root>
+  <AlertDialog.Trigger>Styled Alert</AlertDialog.Trigger>
+  <AlertDialog.Portal>
+    <AlertDialog.Backdrop />
+    <AlertDialog.Popup sx={custom.popup}>
+      <AlertDialog.Title>Confirm</AlertDialog.Title>
+      <AlertDialog.Description>Proceed with this action?</AlertDialog.Description>
+      <AlertDialog.Actions sx={custom.actions}>
+        <AlertDialog.Close>Cancel</AlertDialog.Close>
+        <Button variant="solid">OK</Button>
+      </AlertDialog.Actions>
+    </AlertDialog.Popup>
+  </AlertDialog.Portal>
+</AlertDialog.Root>
+```
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `AlertDialog.Root` | `open` | `boolean` | — | Controlled open state |
+| `AlertDialog.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
+| `AlertDialog.Trigger` | — | — | — | Renders a button that opens the alert dialog |
+| `AlertDialog.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
+| `AlertDialog.Backdrop` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `AlertDialog.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `AlertDialog.Title` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `AlertDialog.Description` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `AlertDialog.Close` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `AlertDialog.Actions` | `sx` | `StyleXStyles` | — | StyleX style override for the actions container |
+
+All sub-components forward additional props to their underlying Base UI elements. `AlertDialog.Actions` renders a `<div>` with flex layout for button alignment.
+
+## Accessibility
+
+- Built on Base UI `AlertDialog` -- full WAI-ARIA `alertdialog` pattern.
+- Unlike `Dialog`, the alert dialog cannot be dismissed by clicking the backdrop or pressing `Escape`. The user must interact with one of the action buttons.
+- Focus is trapped inside the popup and returned to the trigger on close.
+- `AlertDialog.Title` maps to `aria-labelledby` and `AlertDialog.Description` to `aria-describedby` on the popup.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Tab` | Moves focus to the next focusable element inside the alert dialog |
+| `Shift + Tab` | Moves focus to the previous focusable element inside the alert dialog |

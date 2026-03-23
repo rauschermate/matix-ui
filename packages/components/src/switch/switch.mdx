@@ -1,3 +1,76 @@
-# switch
+---
+title: Switch
+description: A toggle control for switching between on and off states.
+source: packages/components/src/switch
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/switch.
+## Import
+
+```tsx
+import { Switch } from '@matix/components/switch';
+```
+
+## Usage
+
+```tsx live
+<Switch label="Airplane mode" />
+```
+
+## With Label
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+  <Switch label="Wi-Fi" defaultChecked />
+  <Switch label="Bluetooth" />
+  <Switch label="Dark mode" defaultChecked />
+</div>
+```
+
+## Disabled
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+  <Switch label="Disabled off" disabled />
+  <Switch label="Disabled on" disabled defaultChecked />
+</div>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  wide: { width: '56px' },
+});
+
+<Switch sx={custom.wide} label="Wide switch" />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Label rendered next to the switch |
+| `defaultChecked` | `boolean` | `false` | Initial on/off state (uncontrolled) |
+| `checked` | `boolean` | — | Controlled on/off state |
+| `onCheckedChange` | `(checked: boolean) => void` | — | Called when state changes |
+| `disabled` | `boolean` | `false` | Disable the switch |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props are forwarded to the underlying Base UI Switch.
+
+## Accessibility
+
+- Wraps Base UI Switch — renders with `role="switch"` and `aria-checked`.
+- Label is associated automatically.
+- Focus ring via `:focus-visible`.
+- Smooth thumb transition respects `prefers-reduced-motion`.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Space` | Toggles the switch |
+| `Tab` | Moves focus to / from the switch |

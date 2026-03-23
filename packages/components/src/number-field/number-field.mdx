@@ -1,3 +1,81 @@
-# number-field
+---
+title: Number Field
+description: A numeric input with increment and decrement buttons.
+source: packages/components/src/number-field
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/number-field.
+## Import
+
+```tsx
+import { NumberField } from '@matix/components/number-field';
+```
+
+## Usage
+
+```tsx live
+<NumberField defaultValue={0} />
+```
+
+## Min, Max, and Step
+
+```tsx live
+<NumberField defaultValue={5} min={0} max={10} step={1} />
+```
+
+## With Field
+
+```tsx live
+<Field label="Quantity" description="How many would you like?">
+  <NumberField defaultValue={1} min={1} max={99} />
+</Field>
+```
+
+## Disabled
+
+```tsx live
+<NumberField defaultValue={3} disabled />
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  wide: { width: '200px' },
+});
+
+<NumberField sx={custom.wide} defaultValue={42} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `defaultValue` | `number` | — | Initial value (uncontrolled) |
+| `value` | `number` | — | Controlled value |
+| `onValueChange` | `(value: number) => void` | — | Called when value changes |
+| `min` | `number` | — | Minimum allowed value |
+| `max` | `number` | — | Maximum allowed value |
+| `step` | `number` | `1` | Increment / decrement step |
+| `disabled` | `boolean` | `false` | Disable the field |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props are forwarded to the underlying Base UI NumberField.
+
+## Accessibility
+
+- Wraps Base UI NumberField — renders with `role="spinbutton"`, `aria-valuemin`, `aria-valuemax`, and `aria-valuenow`.
+- Increment and decrement buttons have accessible labels.
+- Focus ring via `:focus-visible`.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Arrow Up` | Increment by one step |
+| `Arrow Down` | Decrement by one step |
+| `Home` | Set to minimum value |
+| `End` | Set to maximum value |
+| `Tab` | Move focus between input and buttons |

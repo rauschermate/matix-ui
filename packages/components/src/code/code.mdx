@@ -1,3 +1,77 @@
-# code
+---
+title: Code
+description: Inline and block code display with monospace styling.
+source: packages/components/src/code
+rsc: true
+---
 
-See full documentation at https://matix-ui.dev/components/code.
+## Import
+
+```tsx
+import { Code } from '@matix/components/code';
+```
+
+## Usage
+
+```tsx live
+<p>Run <Code>bun install</Code> to install dependencies.</p>
+```
+
+## Code Block
+
+Use `Code.Block` for multi-line code. It wraps the content in a `<pre>` element.
+
+```tsx live
+<Code.Block>
+{`function greet(name: string) {
+  return \`Hello, \${name}!\`;
+}`}
+</Code.Block>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+
+const custom = stylex.create({
+  inline: { backgroundColor: colors.accent, color: '#fff', padding: '2px 6px' },
+  block: { borderRadius: '8px' },
+});
+
+<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+  <p>The <Code sx={custom.inline}>status</Code> field is required.</p>
+
+  <Code.Block sx={custom.block}>
+{`const config = {
+  strict: true,
+  target: "es2022",
+};`}
+  </Code.Block>
+</div>
+```
+
+## API Reference
+
+### Code
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Inline code content |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+### Code.Block
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Block code content (rendered inside `<pre><code>`) |
+| `sx` | `StyleXStyles` | — | StyleX style override for the `<pre>` wrapper |
+
+## Accessibility
+
+- `Code` renders an inline `<code>` element. Screen readers announce it as code when they encounter it in prose.
+- `Code.Block` renders a `<pre>` wrapping a `<code>` element, preserving whitespace and formatting.
+- Neither component adds ARIA roles — the semantic HTML elements provide sufficient meaning.
+
+This is an RSC-safe component — it ships no JavaScript to the browser.

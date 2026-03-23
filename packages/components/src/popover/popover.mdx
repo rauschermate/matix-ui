@@ -1,0 +1,165 @@
+---
+title: Popover
+description: A floating panel anchored to a trigger element for displaying rich content.
+source: packages/components/src/popover
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Popover } from '@matix/components/popover';
+```
+
+## Usage
+
+```tsx live
+<Popover.Root>
+  <Popover.Trigger>Open Popover</Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup>
+        <Popover.Title>Popover Title</Popover.Title>
+        <Popover.Description>
+          This is a popover with some descriptive content.
+        </Popover.Description>
+        <Popover.Close>Close</Popover.Close>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>
+```
+
+## With Arrow
+
+Set `arrow` on `Popover.Popup` to render a pointer arrow toward the trigger.
+
+```tsx live
+<Popover.Root>
+  <Popover.Trigger>With Arrow</Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup arrow>
+        <Popover.Title>Arrow Popover</Popover.Title>
+        <Popover.Description>
+          This popover has an arrow pointing to the trigger.
+        </Popover.Description>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>
+```
+
+## With Form Content
+
+Popovers can contain interactive form elements.
+
+```tsx live
+<Popover.Root>
+  <Popover.Trigger>Settings</Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup>
+        <Popover.Title>Update Settings</Popover.Title>
+        <form onSubmit={(e) => e.preventDefault()}>
+          <Input placeholder="Display name" />
+          <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 12 }}>
+            <Popover.Close>Cancel</Popover.Close>
+            <Button type="submit" variant="solid">Save</Button>
+          </div>
+        </form>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>
+```
+
+## Placement
+
+Control positioning via the `side` and `align` props on `Popover.Positioner`.
+
+```tsx live
+<div style={{ display: 'flex', gap: 8 }}>
+  <Popover.Root>
+    <Popover.Trigger>Top</Popover.Trigger>
+    <Popover.Portal>
+      <Popover.Positioner side="top">
+        <Popover.Popup arrow>
+          <Popover.Description>Placed above the trigger.</Popover.Description>
+        </Popover.Popup>
+      </Popover.Positioner>
+    </Popover.Portal>
+  </Popover.Root>
+
+  <Popover.Root>
+    <Popover.Trigger>Right</Popover.Trigger>
+    <Popover.Portal>
+      <Popover.Positioner side="right">
+        <Popover.Popup arrow>
+          <Popover.Description>Placed to the right.</Popover.Description>
+        </Popover.Popup>
+      </Popover.Positioner>
+    </Popover.Portal>
+  </Popover.Root>
+</div>
+```
+
+## Custom Styles
+
+Use the `sx` prop on any sub-component to override styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  popup: { maxWidth: '320px', borderRadius: '16px' },
+  title: { fontWeight: 700 },
+});
+
+<Popover.Root>
+  <Popover.Trigger>Styled Popover</Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner>
+      <Popover.Popup sx={custom.popup}>
+        <Popover.Title sx={custom.title}>Custom Styled</Popover.Title>
+        <Popover.Description>
+          This popover uses custom StyleX overrides.
+        </Popover.Description>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>
+```
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `Popover.Root` | `open` | `boolean` | — | Controlled open state |
+| `Popover.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
+| `Popover.Trigger` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Popover.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
+| `Popover.Positioner` | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Preferred side |
+| `Popover.Positioner` | `align` | `'start' \| 'center' \| 'end'` | `'center'` | Alignment along the side |
+| `Popover.Popup` | `arrow` | `boolean` | `false` | Show arrow pointer toward the trigger |
+| `Popover.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Popover.Title` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Popover.Description` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Popover.Close` | `sx` | `StyleXStyles` | — | StyleX style override |
+
+All sub-components forward additional props to their underlying Base UI elements.
+
+## Accessibility
+
+- Built on Base UI `Popover` -- full WAI-ARIA popover pattern.
+- Focus moves into the popup when opened and returns to the trigger on close.
+- `Popover.Title` maps to `aria-labelledby` and `Popover.Description` to `aria-describedby` on the popup.
+- The popover is dismissed on outside click or `Escape`.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Escape` | Closes the popover |
+| `Tab` | Moves focus to the next focusable element inside the popover |
+| `Shift + Tab` | Moves focus to the previous focusable element inside the popover |

@@ -1,0 +1,145 @@
+---
+title: Tooltip
+description: A small floating label that appears on hover or focus to describe an element.
+source: packages/components/src/tooltip
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Tooltip } from '@matix/components/tooltip';
+```
+
+## Usage
+
+```tsx live
+<Tooltip.Root>
+  <Tooltip.Trigger>Hover me</Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner>
+      <Tooltip.Popup>This is a tooltip</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
+```
+
+## Without Arrow
+
+The arrow is shown by default. Set `arrow={false}` on `Tooltip.Popup` to hide it.
+
+```tsx live
+<Tooltip.Root>
+  <Tooltip.Trigger>No arrow</Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner>
+      <Tooltip.Popup arrow={false}>Tooltip without arrow</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
+```
+
+## Custom Delay
+
+Adjust `delay` and `closeDelay` on `Tooltip.Root` to control timing. Defaults are `delay={500}` and `closeDelay={0}`.
+
+```tsx live
+<div style={{ display: 'flex', gap: 8 }}>
+  <Tooltip.Root delay={0}>
+    <Tooltip.Trigger>Instant</Tooltip.Trigger>
+    <Tooltip.Portal>
+      <Tooltip.Positioner>
+        <Tooltip.Popup>No delay</Tooltip.Popup>
+      </Tooltip.Positioner>
+    </Tooltip.Portal>
+  </Tooltip.Root>
+
+  <Tooltip.Root delay={1000}>
+    <Tooltip.Trigger>Slow</Tooltip.Trigger>
+    <Tooltip.Portal>
+      <Tooltip.Positioner>
+        <Tooltip.Popup>1 second delay</Tooltip.Popup>
+      </Tooltip.Positioner>
+    </Tooltip.Portal>
+  </Tooltip.Root>
+</div>
+```
+
+## Placement
+
+Control positioning via the `side` and `align` props on `Tooltip.Positioner`.
+
+```tsx live
+<div style={{ display: 'flex', gap: 8 }}>
+  <Tooltip.Root>
+    <Tooltip.Trigger>Top</Tooltip.Trigger>
+    <Tooltip.Portal>
+      <Tooltip.Positioner side="top">
+        <Tooltip.Popup>Placed above</Tooltip.Popup>
+      </Tooltip.Positioner>
+    </Tooltip.Portal>
+  </Tooltip.Root>
+
+  <Tooltip.Root>
+    <Tooltip.Trigger>Right</Tooltip.Trigger>
+    <Tooltip.Portal>
+      <Tooltip.Positioner side="right">
+        <Tooltip.Popup>Placed right</Tooltip.Popup>
+      </Tooltip.Positioner>
+    </Tooltip.Portal>
+  </Tooltip.Root>
+</div>
+```
+
+## Custom Styles
+
+Use the `sx` prop on `Tooltip.Popup` to override styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  popup: { backgroundColor: '#1a1a2e', color: '#eaeaea', borderRadius: '8px' },
+});
+
+<Tooltip.Root>
+  <Tooltip.Trigger>Styled tooltip</Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner>
+      <Tooltip.Popup sx={custom.popup}>Custom styled tooltip</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
+```
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `Tooltip.Root` | `open` | `boolean` | — | Controlled open state |
+| `Tooltip.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
+| `Tooltip.Root` | `delay` | `number` | `500` | Milliseconds to wait before showing the tooltip |
+| `Tooltip.Root` | `closeDelay` | `number` | `0` | Milliseconds to wait before hiding the tooltip |
+| `Tooltip.Trigger` | — | — | — | The element that triggers the tooltip on hover/focus |
+| `Tooltip.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
+| `Tooltip.Positioner` | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Preferred side |
+| `Tooltip.Positioner` | `align` | `'start' \| 'center' \| 'end'` | `'center'` | Alignment along the side |
+| `Tooltip.Popup` | `arrow` | `boolean` | `true` | Show arrow pointer toward the trigger |
+| `Tooltip.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
+
+All sub-components forward additional props to their underlying Base UI elements.
+
+## Accessibility
+
+- Built on Base UI `Tooltip` -- full WAI-ARIA tooltip pattern.
+- The tooltip is associated with the trigger via `aria-describedby`.
+- Shows on hover and focus, hides on blur and pointer leave.
+- Not interactive -- tooltips contain only text, no focusable elements.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Escape` | Closes the tooltip |
+| `Tab` (to trigger) | Shows the tooltip via focus |
+| `Tab` (away) | Hides the tooltip via blur |

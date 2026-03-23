@@ -1,3 +1,98 @@
-# field
+---
+title: Field
+description: A wrapper that connects a label, description, and error message to a form control.
+source: packages/components/src/field
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/field.
+## Import
+
+```tsx
+import { Field } from '@matix/components/field';
+```
+
+## Usage
+
+Wrap any form control in `Field` to get a connected label, optional description, and error message.
+
+```tsx live
+<Field label="Email">
+  <Input type="email" placeholder="you@example.com" />
+</Field>
+```
+
+## With Description
+
+```tsx live
+<Field label="Password" description="Must be at least 8 characters.">
+  <Input type="password" />
+</Field>
+```
+
+## Error State
+
+Passing an `error` prop automatically sets the child control to its invalid state.
+
+```tsx live
+<Field label="Username" error="This username is already taken.">
+  <Input defaultValue="admin" />
+</Field>
+```
+
+## Required
+
+A required indicator is shown on the label.
+
+```tsx live
+<Field label="Full name" required>
+  <Input placeholder="Jane Doe" />
+</Field>
+```
+
+## With Different Controls
+
+Field works with any matix form control.
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+  <Field label="Message">
+    <Textarea placeholder="Your message…" />
+  </Field>
+  <Field label="Country">
+    <Select options={[{ value: 'us', label: 'United States' }, { value: 'uk', label: 'United Kingdom' }]} />
+  </Field>
+</div>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  compact: { gap: '4px' },
+});
+
+<Field sx={custom.compact} label="Compact field">
+  <Input placeholder="Less spacing" />
+</Field>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Field label text |
+| `description` | `ReactNode` | — | Helper text below the control |
+| `error` | `ReactNode` | — | Error message — sets control to invalid when present |
+| `required` | `boolean` | `false` | Show required indicator on label |
+| `children` | `ReactNode` | — | The form control (Input, Textarea, Select, etc.) |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props are forwarded to the underlying Base UI Field.
+
+## Accessibility
+
+- Wraps Base UI Field — automatically links label, description, and error to the control via `aria-labelledby`, `aria-describedby`, and `aria-errormessage`.
+- Error state sets `aria-invalid="true"` on the child control.
+- Required state adds `aria-required="true"`.

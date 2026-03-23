@@ -1,3 +1,82 @@
-# textarea
+---
+title: Textarea
+description: A multi-line text input with optional auto-resize.
+source: packages/components/src/textarea
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/textarea.
+## Import
+
+```tsx
+import { Textarea } from '@matix/components/textarea';
+```
+
+## Usage
+
+```tsx live
+<Textarea placeholder="Write something…" />
+```
+
+## Auto Resize
+
+When `autoResize` is enabled the textarea grows with its content using CSS `field-sizing`.
+
+```tsx live
+<Textarea autoResize placeholder="Start typing — I'll grow…" />
+```
+
+## Invalid State
+
+```tsx live
+<Textarea invalid placeholder="Something went wrong" />
+```
+
+## With Field
+
+Wrap in a `Field` for label, description, and error display.
+
+```tsx live
+<Field label="Bio" description="Tell us about yourself.">
+  <Textarea autoResize placeholder="I enjoy…" />
+</Field>
+```
+
+## Disabled
+
+```tsx live
+<Textarea disabled placeholder="Disabled textarea" />
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  tall: { minHeight: '160px', borderRadius: '12px' },
+});
+
+<Textarea sx={custom.tall} placeholder="Tall textarea" />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `autoResize` | `boolean` | `false` | Grow height with content via CSS `field-sizing` |
+| `invalid` | `boolean` | `false` | Show invalid styling |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props are forwarded to the underlying `<textarea>` element.
+
+## Accessibility
+
+- Renders a native `<textarea>` element — full screen reader support out of the box.
+- Focus ring via `:focus-visible` — no JS.
+- Invalid state applies a red border. Pair with `Field` to surface error messages to assistive technology.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Tab` | Moves focus into / out of the textarea |

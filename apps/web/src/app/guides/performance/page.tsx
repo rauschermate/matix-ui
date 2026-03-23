@@ -6,93 +6,102 @@ export const metadata = {
 
 export default function PerformancePage() {
   return (
-    <article className="prose prose-zinc max-w-3xl mx-auto py-12 px-6">
-      <h1>Performance</h1>
-      <p>
-        matix/ui is built around the principle that performance is a feature,
-        not an afterthought. This guide covers the performance characteristics
-        of the library, what the CI system enforces, and what you need to do
-        when building UIs with large collections or tight bundle budgets.
-      </p>
+    <article>
+      <header style={{ marginBottom: '32px' }}>
+        <h1 style={{ fontSize: '28px', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: '8px' }}>
+          Performance
+        </h1>
+        <p style={{ fontSize: '15px', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
+          Virtualization for large collections, bundle budgets, tree-shaking, SSR performance, profiling with React DevTools, and bundle analysis.
+        </p>
+      </header>
 
-      <hr />
+      <div className="md-content">
+        <p className="md-p">
+          matix/ui is built around the principle that performance is a feature,
+          not an afterthought. This guide covers the performance characteristics
+          of the library, what the CI system enforces, and what you need to do
+          when building UIs with large collections or tight bundle budgets.
+        </p>
 
-      <h2>Bundle Budgets</h2>
-      <p>
-        Every matix/ui component has a hard bundle size budget:{' '}
-        <strong>5 KB gzipped per component</strong> (excluding peer
-        dependencies: React, StyleX, and Base UI). If a component exceeds this
-        budget, CI fails and the PR cannot merge.
-      </p>
+        <hr className="md-hr" />
 
-      <table>
-        <thead>
-          <tr>
-            <th>Package</th>
-            <th>Budget (minified + gzipped)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td><code>@matix/tokens</code></td><td>0 KB (compiles away entirely)</td></tr>
-          <tr><td><code>@matix/core</code></td><td>&lt; 2 KB</td></tr>
-          <tr><td>Any single component</td><td>&lt; 5 KB</td></tr>
-          <tr><td><code>@matix/charts</code> (per chart)</td><td>&lt; 2 KB wrapper + 15 KB uPlot (shared)</td></tr>
-          <tr><td>Full library (all components)</td><td>&lt; 45 KB</td></tr>
-        </tbody>
-      </table>
+        <h2 className="md-h2">Bundle Budgets</h2>
+        <p className="md-p">
+          Every matix/ui component has a hard bundle size budget:{' '}
+          <strong>5 KB gzipped per component</strong> (excluding peer
+          dependencies: React, StyleX, and Base UI). If a component exceeds this
+          budget, CI fails and the PR cannot merge.
+        </p>
 
-      <p>
-        This budget is enforced in CI by analyzing the tsdown output after every
-        build:
-      </p>
+        <div className="md-table-wrap">
+          <table className="md-table">
+            <thead>
+              <tr>
+                <th className="md-th">Package</th>
+                <th className="md-th">Budget (minified + gzipped)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td className="md-td"><code className="md-inline-code">@matix/tokens</code></td><td className="md-td">0 KB (compiles away entirely)</td></tr>
+              <tr><td className="md-td"><code className="md-inline-code">@matix/core</code></td><td className="md-td">&lt; 2 KB</td></tr>
+              <tr><td className="md-td">Any single component</td><td className="md-td">&lt; 5 KB</td></tr>
+              <tr><td className="md-td"><code className="md-inline-code">@matix/charts</code> (per chart)</td><td className="md-td">&lt; 2 KB wrapper + 15 KB uPlot (shared)</td></tr>
+              <tr><td className="md-td">Full library (all components)</td><td className="md-td">&lt; 45 KB</td></tr>
+            </tbody>
+          </table>
+        </div>
 
-      <pre><code>{`# .github/workflows/ci.yml (bundle size check step)
+        <p className="md-p">
+          This budget is enforced in CI by analyzing the tsdown output after every
+          build:
+        </p>
+
+        <pre className="md-pre"><code>{`# .github/workflows/ci.yml (bundle size check step)
 - name: Check bundle sizes
   run: |
     turbo build
     node tooling/scripts/check-bundle-sizes.js
-  # Fails if any component dist/*.js exceeds 5 KB gzipped
-`}</code></pre>
+  # Fails if any component dist/*.js exceeds 5 KB gzipped`}</code></pre>
 
-      <p>
-        The CI step also reports the per-component size delta against the{' '}
-        <code>main</code> branch as a PR comment, so you can see the impact of
-        every change before it merges.
-      </p>
+        <p className="md-p">
+          The CI step also reports the per-component size delta against the{' '}
+          <code className="md-inline-code">main</code> branch as a PR comment, so you can see the impact of
+          every change before it merges.
+        </p>
 
-      <h3>Why the budget matters</h3>
-      <p>
-        Peer dependencies (React, StyleX, Base UI) are shared across all
-        components. The per-component budget measures only the code your
-        component adds on top of those shared dependencies. If Button is 2 KB
-        and Dialog is 4 KB, a consumer who imports both pays only{' '}
-        <strong>6 KB total</strong> — not 6 KB + however large React and Base
-        UI are (those were already there).
-      </p>
+        <h3 className="md-h3">Why the budget matters</h3>
+        <p className="md-p">
+          Peer dependencies (React, StyleX, Base UI) are shared across all
+          components. The per-component budget measures only the code your
+          component adds on top of those shared dependencies. If Button is 2 KB
+          and Dialog is 4 KB, a consumer who imports both pays only{' '}
+          <strong>6 KB total</strong> — not 6 KB + however large React and Base
+          UI are (those were already there).
+        </p>
 
-      <hr />
+        <hr className="md-hr" />
 
-      <h2>Tree-Shaking: Per-Component Imports</h2>
-      <p>
-        matix/ui publishes each component as a separate entry point. Always
-        import from the component's entry point, not from the package barrel.
-      </p>
+        <h2 className="md-h2">Tree-Shaking: Per-Component Imports</h2>
+        <p className="md-p">
+          matix/ui publishes each component as a separate entry point. Always
+          import from the component's entry point, not from the package barrel.
+        </p>
 
-      <pre><code>{`// ✓ GOOD — imports only the Button module
+        <pre className="md-pre"><code>{`// ✓ GOOD — imports only the Button module
 import { Button } from '@matix/components/button';
 
 // ✓ GOOD — imports only the Badge module
 import { Badge } from '@matix/components/badge';
 
 // ✗ AVOID — may pull in all components depending on bundler and tree-shaking
-import { Button, Badge } from '@matix/components';
-`}</code></pre>
+import { Button, Badge } from '@matix/components';`}</code></pre>
 
-      <p>
-        The tsdown config generates separate entry points for every component:
-      </p>
+        <p className="md-p">
+          The tsdown config generates separate entry points for every component:
+        </p>
 
-      <pre><code>{`// packages/components/tsdown.config.ts
+        <pre className="md-pre"><code>{`// packages/components/tsdown.config.ts
 export default defineConfig({
   entry: {
     'button/index': 'src/button/index.ts',
@@ -102,43 +111,41 @@ export default defineConfig({
   },
   format: 'esm',
   external: ['react', 'react-dom', '@stylexjs/stylex', '@base-ui/react'],
-});
-`}</code></pre>
+});`}</code></pre>
 
-      <p>
-        When you import from <code>@matix/components/button</code>, your
-        bundler only processes that entry point and its transitive imports. No
-        other component code is included.
-      </p>
+        <p className="md-p">
+          When you import from <code className="md-inline-code">@matix/components/button</code>, your
+          bundler only processes that entry point and its transitive imports. No
+          other component code is included.
+        </p>
 
-      <p>
-        Also ensure <code>sideEffects</code> is set correctly in{' '}
-        <code>package.json</code> so the CSS file is preserved but JS modules
-        can be tree-shaken:
-      </p>
+        <p className="md-p">
+          Also ensure <code className="md-inline-code">sideEffects</code> is set correctly in{' '}
+          <code className="md-inline-code">package.json</code> so the CSS file is preserved but JS modules
+          can be tree-shaken:
+        </p>
 
-      <pre><code>{`// packages/components/package.json
+        <pre className="md-pre"><code>{`// packages/components/package.json
 {
   "sideEffects": ["*.css"]
-}
-`}</code></pre>
+}`}</code></pre>
 
-      <hr />
+        <hr className="md-hr" />
 
-      <h2>SSR Performance: Server vs Client Components</h2>
-      <p>
-        matix/ui explicitly categorizes every component by whether it requires
-        client-side JavaScript. Using server components where possible is the
-        single highest-leverage performance optimization.
-      </p>
+        <h2 className="md-h2">SSR Performance: Server vs Client Components</h2>
+        <p className="md-p">
+          matix/ui explicitly categorizes every component by whether it requires
+          client-side JavaScript. Using server components where possible is the
+          single highest-leverage performance optimization.
+        </p>
 
-      <h3>Components with zero client JavaScript (RSC-safe)</h3>
-      <p>
-        These components have no <code>"use client"</code> directive. They
-        render entirely on the server and ship no JavaScript to the browser:
-      </p>
+        <h3 className="md-h3">Components with zero client JavaScript (RSC-safe)</h3>
+        <p className="md-p">
+          These components have no <code className="md-inline-code">"use client"</code> directive. They
+          render entirely on the server and ship no JavaScript to the browser:
+        </p>
 
-      <pre><code>{`// These components are RSC-safe — no client bundle impact
+        <pre className="md-pre"><code>{`// These components are RSC-safe — no client bundle impact
 import { Badge }         from '@matix/components/badge';
 import { Separator }     from '@matix/components/separator';
 import { Skeleton }      from '@matix/components/skeleton';
@@ -149,16 +156,15 @@ import { Kbd }           from '@matix/components/kbd';
 import { Code }          from '@matix/components/code';
 import { Card }          from '@matix/components/card';
 import { AlertBanner }   from '@matix/components/alert-banner';
-import { Table }         from '@matix/components/table';
-`}</code></pre>
+import { Table }         from '@matix/components/table';`}</code></pre>
 
-      <h3>Minimizing the client boundary</h3>
-      <p>
-        Keep the <code>"use client"</code> boundary as low as possible in the
-        component tree. Wrap only what needs interactivity:
-      </p>
+        <h3 className="md-h3">Minimizing the client boundary</h3>
+        <p className="md-p">
+          Keep the <code className="md-inline-code">"use client"</code> boundary as low as possible in the
+          component tree. Wrap only what needs interactivity:
+        </p>
 
-      <pre><code>{`// ✗ BAD — entire page is a client component because of one button
+        <pre className="md-pre"><code>{`// ✗ BAD — entire page is a client component because of one button
 'use client';
 
 export default function ProductPage({ product }) {
@@ -194,30 +200,29 @@ export function AddToCartButton({ productId }: { productId: string }) {
   return (
     <Button onClick={() => addToCart(productId)}>Add to cart</Button>
   );
-}
-`}</code></pre>
+}`}</code></pre>
 
-      <h3>Lighthouse targets for the docs site</h3>
-      <p>
-        matix/ui's own documentation site targets a Lighthouse Performance
-        score of 100, with FCP &lt; 0.8s and Time to Interactive &lt; 1.5s on
-        3G. Because MDX pages are server-rendered and only interactive previews
-        hydrate on the client, the TBT for static content pages is 0ms.
-      </p>
+        <h3 className="md-h3">Lighthouse targets for the docs site</h3>
+        <p className="md-p">
+          matix/ui's own documentation site targets a Lighthouse Performance
+          score of 100, with FCP &lt; 0.8s and Time to Interactive &lt; 1.5s on
+          3G. Because MDX pages are server-rendered and only interactive previews
+          hydrate on the client, the TBT for static content pages is 0ms.
+        </p>
 
-      <hr />
+        <hr className="md-hr" />
 
-      <h2>Virtualization for Large Collections</h2>
-      <p>
-        matix/ui does not guarantee performance for large collections (&gt;100
-        items) without virtualization. Select, Combobox, Menu, and DataTable
-        render all items to the DOM by default — which is correct for the common
-        case. For larger collections, use <code>@tanstack/react-virtual</code>.
-      </p>
+        <h2 className="md-h2">Virtualization for Large Collections</h2>
+        <p className="md-p">
+          matix/ui does not guarantee performance for large collections (&gt;100
+          items) without virtualization. Select, Combobox, Menu, and DataTable
+          render all items to the DOM by default — which is correct for the common
+          case. For larger collections, use <code className="md-inline-code">@tanstack/react-virtual</code>.
+        </p>
 
-      <h3>Virtualized Select</h3>
+        <h3 className="md-h3">Virtualized Select</h3>
 
-      <pre><code>{`import { useRef } from 'react';
+        <pre className="md-pre"><code>{`import { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { Select } from '@matix/components/select';
 
@@ -269,12 +274,11 @@ function VirtualizedSelect({ items }: { items: Item[] }) {
       </Select.Portal>
     </Select.Root>
   );
-}
-`}</code></pre>
+}`}</code></pre>
 
-      <h3>Virtualized Combobox</h3>
+        <h3 className="md-h3">Virtualized Combobox</h3>
 
-      <pre><code>{`import { useRef, useMemo } from 'react';
+        <pre className="md-pre"><code>{`import { useRef, useMemo } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { Combobox } from '@matix/components/combobox';
 
@@ -335,12 +339,11 @@ function VirtualizedCombobox({
       </Combobox.Portal>
     </Combobox.Root>
   );
-}
-`}</code></pre>
+}`}</code></pre>
 
-      <h3>Virtualized Menu</h3>
+        <h3 className="md-h3">Virtualized Menu</h3>
 
-      <pre><code>{`import { useRef } from 'react';
+        <pre className="md-pre"><code>{`import { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { Menu } from '@matix/components/menu';
 
@@ -384,17 +387,16 @@ function VirtualizedMenu({ actions }: { actions: { id: string; label: string }[]
       </Menu.Portal>
     </Menu.Root>
   );
-}
-`}</code></pre>
+}`}</code></pre>
 
-      <h3>DataTable with TanStack Virtual</h3>
-      <p>
-        DataTable is an integration point for TanStack Table. For large
-        datasets, combine TanStack Table's row model with TanStack Virtual's row
-        virtualizer:
-      </p>
+        <h3 className="md-h3">DataTable with TanStack Virtual</h3>
+        <p className="md-p">
+          DataTable is an integration point for TanStack Table. For large
+          datasets, combine TanStack Table's row model with TanStack Virtual's row
+          virtualizer:
+        </p>
 
-      <pre><code>{`import { useRef } from 'react';
+        <pre className="md-pre"><code>{`import { useRef } from 'react';
 import {
   useReactTable,
   getCoreRowModel,
@@ -476,22 +478,21 @@ function VirtualizedDataTable({ data }: { data: Row[] }) {
       </table>
     </div>
   );
-}
-`}</code></pre>
+}`}</code></pre>
 
-      <hr />
+        <hr className="md-hr" />
 
-      <h2>Profiling with React DevTools</h2>
-      <p>
-        Use the React DevTools Profiler to identify which components re-render
-        unnecessarily. matix/ui components are designed to minimize re-renders —
-        if you see a matix component re-rendering without a prop change,
-        check the items you're passing.
-      </p>
+        <h2 className="md-h2">Profiling with React DevTools</h2>
+        <p className="md-p">
+          Use the React DevTools Profiler to identify which components re-render
+          unnecessarily. matix/ui components are designed to minimize re-renders —
+          if you see a matix component re-rendering without a prop change,
+          check the items you're passing.
+        </p>
 
-      <h3>Common causes of unnecessary re-renders</h3>
+        <h3 className="md-h3">Common causes of unnecessary re-renders</h3>
 
-      <pre><code>{`// ✗ BAD — new object reference on every render triggers re-render
+        <pre className="md-pre"><code>{`// ✗ BAD — new object reference on every render triggers re-render
 function Page() {
   return (
     <Select
@@ -516,24 +517,23 @@ function Page({ data }) {
     [data],
   );
   return <Select items={items} />;
-}
-`}</code></pre>
+}`}</code></pre>
 
-      <h3>Using the Profiler</h3>
-      <ol>
-        <li>Open Chrome DevTools → React DevTools (install extension if needed)</li>
-        <li>Click the <strong>Profiler</strong> tab</li>
-        <li>Click <strong>Record</strong>, interact with your UI, click <strong>Stop</strong></li>
-        <li>Inspect the flame graph — look for components highlighted in yellow/orange (re-rendered)</li>
-        <li>Click any component to see <em>why</em> it re-rendered (props/state change)</li>
-      </ol>
+        <h3 className="md-h3">Using the Profiler</h3>
+        <ol className="md-ol">
+          <li className="md-li">Open Chrome DevTools → React DevTools (install extension if needed)</li>
+          <li className="md-li">Click the <strong>Profiler</strong> tab</li>
+          <li className="md-li">Click <strong>Record</strong>, interact with your UI, click <strong>Stop</strong></li>
+          <li className="md-li">Inspect the flame graph — look for components highlighted in yellow/orange (re-rendered)</li>
+          <li className="md-li">Click any component to see <em>why</em> it re-rendered (props/state change)</li>
+        </ol>
 
-      <p>
-        The matix/ui component benchmarks run in CI via Vitest to catch
-        render-time regressions automatically:
-      </p>
+        <p className="md-p">
+          The matix/ui component benchmarks run in CI via Vitest to catch
+          render-time regressions automatically:
+        </p>
 
-      <pre><code>{`// button/button.bench.tsx
+        <pre className="md-pre"><code>{`// button/button.bench.tsx
 import { describe, bench } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { Button } from './button';
@@ -549,20 +549,19 @@ describe('Button performance', () => {
     ));
     renderToString(<div>{items}</div>);
   });
-});
-`}</code></pre>
+});`}</code></pre>
 
-      <hr />
+        <hr className="md-hr" />
 
-      <h2>Bundle Analysis</h2>
-      <p>
-        To analyze the bundle size of your application and identify large
-        dependencies, use one of these tools:
-      </p>
+        <h2 className="md-h2">Bundle Analysis</h2>
+        <p className="md-p">
+          To analyze the bundle size of your application and identify large
+          dependencies, use one of these tools:
+        </p>
 
-      <h3>Next.js Bundle Analyzer</h3>
+        <h3 className="md-h3">Next.js Bundle Analyzer</h3>
 
-      <pre><code>{`# Install
+        <pre className="md-pre"><code>{`# Install
 bun add -d @next/bundle-analyzer
 
 # next.config.ts
@@ -578,62 +577,63 @@ export default withAnalyzer({
 
 # Run analysis
 ANALYZE=true bun run build
-# Opens bundle visualizer in browser automatically
-`}</code></pre>
+# Opens bundle visualizer in browser automatically`}</code></pre>
 
-      <h3>bundlephobia for individual packages</h3>
-      <p>
-        Visit <a href="https://bundlephobia.com">bundlephobia.com</a> and enter
-        any <code>@matix/*</code> package name to see its minified + gzipped
-        size and its install size tree.
-      </p>
+        <h3 className="md-h3">bundlephobia for individual packages</h3>
+        <p className="md-p">
+          Visit bundlephobia.com and enter
+          any <code className="md-inline-code">@matix/*</code> package name to see its minified + gzipped
+          size and its install size tree.
+        </p>
 
-      <h3>Manual size check with gzip</h3>
+        <h3 className="md-h3">Manual size check with gzip</h3>
 
-      <pre><code>{`# After building @matix/components:
+        <pre className="md-pre"><code>{`# After building @matix/components:
 ls -lh packages/components/dist/button/index.js
 # Then check gzipped size:
 gzip -c packages/components/dist/button/index.js | wc -c
-# Output is bytes — divide by 1024 for KB
-`}</code></pre>
+# Output is bytes — divide by 1024 for KB`}</code></pre>
 
-      <hr />
+        <hr className="md-hr" />
 
-      <h2>Summary</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Concern</th>
-            <th>Recommendation</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Large collections (&gt;100 items)</td>
-            <td>Use <code>@tanstack/react-virtual</code> with Select, Combobox, Menu, DataTable</td>
-          </tr>
-          <tr>
-            <td>Bundle size</td>
-            <td>Import from component entry points, not the barrel</td>
-          </tr>
-          <tr>
-            <td>SSR performance</td>
-            <td>Use server components (Badge, Skeleton, Separator, etc.) where possible</td>
-          </tr>
-          <tr>
-            <td>Re-render prevention</td>
-            <td>Stabilize object/array props with <code>useMemo</code> or module-level constants</td>
-          </tr>
-          <tr>
-            <td>CI enforcement</td>
-            <td>5 KB per-component budget blocks merge if exceeded</td>
-          </tr>
-          <tr>
-            <td>Profiling</td>
-            <td>React DevTools Profiler + Vitest benchmarks in CI</td>
-          </tr>
-        </tbody>
-      </table>
+        <h2 className="md-h2">Summary</h2>
+        <div className="md-table-wrap">
+          <table className="md-table">
+            <thead>
+              <tr>
+                <th className="md-th">Concern</th>
+                <th className="md-th">Recommendation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="md-td">Large collections (&gt;100 items)</td>
+                <td className="md-td">Use <code className="md-inline-code">@tanstack/react-virtual</code> with Select, Combobox, Menu, DataTable</td>
+              </tr>
+              <tr>
+                <td className="md-td">Bundle size</td>
+                <td className="md-td">Import from component entry points, not the barrel</td>
+              </tr>
+              <tr>
+                <td className="md-td">SSR performance</td>
+                <td className="md-td">Use server components (Badge, Skeleton, Separator, etc.) where possible</td>
+              </tr>
+              <tr>
+                <td className="md-td">Re-render prevention</td>
+                <td className="md-td">Stabilize object/array props with <code className="md-inline-code">useMemo</code> or module-level constants</td>
+              </tr>
+              <tr>
+                <td className="md-td">CI enforcement</td>
+                <td className="md-td">5 KB per-component budget blocks merge if exceeded</td>
+              </tr>
+              <tr>
+                <td className="md-td">Profiling</td>
+                <td className="md-td">React DevTools Profiler + Vitest benchmarks in CI</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </article>
   );
 }

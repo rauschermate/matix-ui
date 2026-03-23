@@ -1,0 +1,249 @@
+---
+title: Menu
+description: A dropdown menu with support for items, groups, checkboxes, radios, and submenus.
+source: packages/components/src/menu
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Menu } from '@matix/components/menu';
+```
+
+## Usage
+
+```tsx live
+<Menu.Root>
+  <Menu.Trigger>Open Menu</Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.Item>New File</Menu.Item>
+        <Menu.Item>New Window</Menu.Item>
+        <Menu.Separator />
+        <Menu.Item>Settings</Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>
+```
+
+## With Groups
+
+Use `Menu.Group` and `Menu.GroupLabel` to organize related items.
+
+```tsx live
+<Menu.Root>
+  <Menu.Trigger>Actions</Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.Group>
+          <Menu.GroupLabel>File</Menu.GroupLabel>
+          <Menu.Item>New</Menu.Item>
+          <Menu.Item>Open</Menu.Item>
+          <Menu.Item>Save</Menu.Item>
+        </Menu.Group>
+        <Menu.Separator />
+        <Menu.Group>
+          <Menu.GroupLabel>Edit</Menu.GroupLabel>
+          <Menu.Item>Undo</Menu.Item>
+          <Menu.Item>Redo</Menu.Item>
+        </Menu.Group>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>
+```
+
+## Destructive Items
+
+Set `destructive` on `Menu.Item` to render it in a danger style.
+
+```tsx live
+<Menu.Root>
+  <Menu.Trigger>More</Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.Item>Edit</Menu.Item>
+        <Menu.Item>Duplicate</Menu.Item>
+        <Menu.Separator />
+        <Menu.Item destructive>Delete</Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>
+```
+
+## Checkbox Items
+
+Use `Menu.CheckboxItem` for togglable options.
+
+```tsx live
+function CheckboxMenu() {
+  const [showGrid, setShowGrid] = React.useState(true);
+  const [showRulers, setShowRulers] = React.useState(false);
+
+  return (
+    <Menu.Root>
+      <Menu.Trigger>View</Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.CheckboxItem checked={showGrid} onCheckedChange={setShowGrid}>
+              <Menu.CheckboxItemIndicator />
+              Show Grid
+            </Menu.CheckboxItem>
+            <Menu.CheckboxItem checked={showRulers} onCheckedChange={setShowRulers}>
+              <Menu.CheckboxItemIndicator />
+              Show Rulers
+            </Menu.CheckboxItem>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+```
+
+## Radio Items
+
+Use `Menu.RadioGroup` with `Menu.RadioItem` for mutually exclusive options.
+
+```tsx live
+function RadioMenu() {
+  const [theme, setTheme] = React.useState('system');
+
+  return (
+    <Menu.Root>
+      <Menu.Trigger>Theme</Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.RadioGroup value={theme} onValueChange={setTheme}>
+              <Menu.RadioItem value="light">
+                <Menu.RadioItemIndicator />
+                Light
+              </Menu.RadioItem>
+              <Menu.RadioItem value="dark">
+                <Menu.RadioItemIndicator />
+                Dark
+              </Menu.RadioItem>
+              <Menu.RadioItem value="system">
+                <Menu.RadioItemIndicator />
+                System
+              </Menu.RadioItem>
+            </Menu.RadioGroup>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+```
+
+## Submenu
+
+Nest a `Menu.Root` inside a parent menu and use `Menu.SubmenuTrigger` to open it.
+
+```tsx live
+<Menu.Root>
+  <Menu.Trigger>Options</Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.Item>New File</Menu.Item>
+        <Menu.Root>
+          <Menu.SubmenuTrigger>Share</Menu.SubmenuTrigger>
+          <Menu.Portal>
+            <Menu.Positioner side="right">
+              <Menu.Popup>
+                <Menu.Item>Email</Menu.Item>
+                <Menu.Item>Link</Menu.Item>
+                <Menu.Item>Slack</Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.Root>
+        <Menu.Separator />
+        <Menu.Item destructive>Delete</Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>
+```
+
+## Custom Styles
+
+Use the `sx` prop on any sub-component to override styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  popup: { minWidth: '200px', borderRadius: '12px' },
+  item: { borderRadius: '6px' },
+});
+
+<Menu.Root>
+  <Menu.Trigger>Styled Menu</Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup sx={custom.popup}>
+        <Menu.Item sx={custom.item}>Option A</Menu.Item>
+        <Menu.Item sx={custom.item}>Option B</Menu.Item>
+        <Menu.Item sx={custom.item}>Option C</Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>
+```
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `Menu.Root` | `open` | `boolean` | — | Controlled open state |
+| `Menu.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
+| `Menu.Trigger` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
+| `Menu.Positioner` | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Preferred side |
+| `Menu.Positioner` | `align` | `'start' \| 'center' \| 'end'` | `'start'` | Alignment along the side |
+| `Menu.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.Item` | `destructive` | `boolean` | `false` | Renders the item in a danger style |
+| `Menu.Item` | `disabled` | `boolean` | `false` | Disables the item |
+| `Menu.Item` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.Separator` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.GroupLabel` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.SubmenuTrigger` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.CheckboxItem` | `checked` | `boolean` | `false` | Checkbox checked state |
+| `Menu.CheckboxItem` | `onCheckedChange` | `(checked: boolean) => void` | — | Called when checked state changes |
+| `Menu.CheckboxItem` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.RadioGroup` | `value` | `string` | — | Selected radio value |
+| `Menu.RadioGroup` | `onValueChange` | `(value: string) => void` | — | Called when selection changes |
+| `Menu.RadioItem` | `value` | `string` | — | The value of this radio item |
+| `Menu.RadioItem` | `sx` | `StyleXStyles` | — | StyleX style override |
+
+All sub-components forward additional props to their underlying Base UI elements.
+
+## Accessibility
+
+- Built on Base UI `Menu` -- full WAI-ARIA `menu` pattern with `role="menu"` and `role="menuitem"`.
+- Items receive `role="menuitemcheckbox"` or `role="menuitemradio"` when applicable.
+- Focus is managed within the menu. The highlighted item follows keyboard navigation.
+- Dismissed on outside click or `Escape`.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Enter` / `Space` | Opens the menu (on trigger) or activates the highlighted item |
+| `ArrowDown` | Moves highlight to the next item |
+| `ArrowUp` | Moves highlight to the previous item |
+| `ArrowRight` | Opens a submenu (on submenu trigger) |
+| `ArrowLeft` | Closes a submenu and returns to the parent menu |
+| `Escape` | Closes the menu |
+| `Home` | Moves highlight to the first item |
+| `End` | Moves highlight to the last item |

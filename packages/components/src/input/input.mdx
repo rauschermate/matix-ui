@@ -1,36 +1,94 @@
-# Input
+---
+title: Input
+description: A styled text input with optional prefix and suffix adornments.
+source: packages/components/src/input
+rsc: false
+---
 
-A styled text input. Wraps Base UI `Input` with StyleX styles. Supports three sizes and optional prefix/suffix adornments.
-
-## Usage
+## Import
 
 ```tsx
 import { Input } from '@matix/components/input';
-
-<Input placeholder="Enter your email…" type="email" />
-<Input size="sm" placeholder="Search…" prefix={<SearchIcon />} />
-<Input size="lg" suffix={<span>.com</span>} />
 ```
 
-## Props
+## Usage
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input size |
-| `prefix` | `ReactNode` | — | Element rendered before the input |
-| `suffix` | `ReactNode` | — | Element rendered after the input |
-| `sx` | `StyleXStyles` | — | StyleX override for the input element |
+```tsx live
+<Input placeholder="Enter your email…" type="email" />
+```
+
+## Sizes
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 320 }}>
+  <Input size="sm" placeholder="Small" />
+  <Input size="md" placeholder="Medium (default)" />
+  <Input size="lg" placeholder="Large" />
+</div>
+```
+
+## Prefix & Suffix
+
+Render elements before or after the input text.
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 320 }}>
+  <Input prefix={<span>🔍</span>} placeholder="Search…" />
+  <Input suffix={<span>.com</span>} placeholder="domain" />
+  <Input prefix={<span>$</span>} suffix={<span>USD</span>} placeholder="0.00" />
+</div>
+```
 
 ## With Field
 
-```tsx
-<Field label="Email" error={errors.email}>
-  <Input type="email" />
+Wrap in a `Field` for label, description, and error display.
+
+```tsx live
+<Field label="Email" description="We'll never share your email." error={null}>
+  <Input type="email" placeholder="you@example.com" />
 </Field>
 ```
 
+## Disabled
+
+```tsx live
+<Input disabled placeholder="Disabled input" />
+```
+
+## Custom Styles
+
+Use the `sx` prop to override styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  rounded: { borderRadius: '9999px', paddingInline: '16px' },
+});
+
+<Input sx={custom.rounded} placeholder="Rounded input" />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input size preset |
+| `prefix` | `ReactNode` | — | Element rendered before the input |
+| `suffix` | `ReactNode` | — | Element rendered after the input |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props are forwarded to the underlying `<input>` element via Base UI.
+
 ## Accessibility
 
-- Uses Base UI `Input` — inherits native `<input>` semantics
-- Focus ring via `focus-visible` CSS pseudo-class — no JS
-- Invalid state indicated via red border (driven by Base UI `invalid` state)
+- Wraps Base UI `Input` — inherits native `<input>` semantics.
+- Focus ring via `:focus-visible` CSS pseudo-class — no JS.
+- Invalid state indicated via red border driven by Base UI `invalid` state.
+- Always pair with `Field` or a visible `<label>` for screen reader support.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Tab` | Moves focus into / out of the input |

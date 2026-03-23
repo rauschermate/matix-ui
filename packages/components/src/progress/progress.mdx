@@ -1,3 +1,87 @@
-# progress
+---
+title: Progress
+description: A horizontal bar that indicates completion progress.
+source: packages/components/src/progress
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/progress.
+## Import
+
+```tsx
+import { Progress } from '@matix/components/progress';
+```
+
+## Usage
+
+```tsx live
+<Progress value={60} />
+```
+
+## Sizes
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+  <Progress size="sm" value={40} />
+  <Progress size="md" value={60} />
+  <Progress size="lg" value={80} />
+</div>
+```
+
+## With Label
+
+```tsx live
+<Progress value={72} label="Uploading…" />
+```
+
+## With Value Display
+
+Set `showValue` to display the current percentage alongside the bar.
+
+```tsx live
+<Progress value={45} max={100} showValue />
+```
+
+## Indeterminate
+
+Omit `value` to render an indeterminate (loading) state.
+
+```tsx live
+<Progress label="Processing…" />
+```
+
+## Custom Max
+
+```tsx live
+<Progress value={3} max={10} showValue label="Step 3 of 10" />
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+
+const custom = stylex.create({
+  branded: { color: colors.accent },
+});
+
+<Progress value={65} sx={custom.branded} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `number` | — | Current progress value. Omit for indeterminate state. |
+| `max` | `number` | `100` | Maximum value |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Bar height preset |
+| `label` | `ReactNode` | — | Accessible label displayed above the bar |
+| `showValue` | `boolean` | `false` | Show the numeric percentage |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+## Accessibility
+
+- Built on Base UI Progress — renders `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`.
+- When `label` is provided, it is associated via `aria-labelledby`.
+- In indeterminate mode (no `value`), `aria-valuenow` is omitted so assistive technology announces the bar as indeterminate.
+- The indeterminate animation respects `prefers-reduced-motion` via CSS media query.

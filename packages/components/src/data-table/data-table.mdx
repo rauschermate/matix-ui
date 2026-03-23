@@ -1,3 +1,223 @@
-# data-table
+---
+title: DataTable
+description: A feature-rich table powered by TanStack Table.
+source: packages/components/src/data-table
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/data-table.
+## Import
+
+```tsx
+import { DataTable } from '@matix/components/data-table';
+```
+
+## Usage
+
+`DataTable` renders a styled table from a TanStack Table instance. Install `@tanstack/react-table` as a peer dependency.
+
+```tsx live
+import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('name', { header: 'Name' }),
+  columnHelper.accessor('email', { header: 'Email' }),
+  columnHelper.accessor('role', { header: 'Role' }),
+];
+
+const data = [
+  { name: 'Alice', email: 'alice@example.com', role: 'Admin' },
+  { name: 'Bob', email: 'bob@example.com', role: 'Editor' },
+  { name: 'Carol', email: 'carol@example.com', role: 'Viewer' },
+];
+
+function Demo() {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  return <DataTable table={table} />;
+}
+
+<Demo />
+```
+
+## With Toolbar
+
+Pass a `toolbar` slot to render content above the table (filters, search, actions).
+
+```tsx live
+import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+import { Input } from '@matix/components/input';
+
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('name', { header: 'Name' }),
+  columnHelper.accessor('status', { header: 'Status' }),
+];
+
+const data = [
+  { name: 'Project Alpha', status: 'Active' },
+  { name: 'Project Beta', status: 'Archived' },
+];
+
+function Demo() {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  return (
+    <DataTable
+      table={table}
+      toolbar={<Input placeholder="Search projects…" />}
+    />
+  );
+}
+
+<Demo />
+```
+
+## With Sorting
+
+Enable sorting via TanStack Table's `getSortedRowModel`. Column headers become interactive automatically.
+
+```tsx live
+import {
+  useReactTable,
+  getCoreRowModel,
+  getSortedRowModel,
+  createColumnHelper,
+} from '@tanstack/react-table';
+
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('name', { header: 'Name' }),
+  columnHelper.accessor('created', { header: 'Created' }),
+  columnHelper.accessor('size', { header: 'Size (KB)' }),
+];
+
+const data = [
+  { name: 'readme.md', created: '2026-01-10', size: 4 },
+  { name: 'index.ts', created: '2026-02-15', size: 12 },
+  { name: 'styles.css', created: '2026-03-01', size: 8 },
+];
+
+function Demo() {
+  const [sorting, setSorting] = React.useState([]);
+
+  const table = useReactTable({
+    data,
+    columns,
+    state: { sorting },
+    onSortingChange: setSorting,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+  });
+
+  return <DataTable table={table} />;
+}
+
+<Demo />
+```
+
+## With Pagination
+
+Pass a `pagination` slot for a pagination control below the table.
+
+```tsx live
+import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+import { Button } from '@matix/components/button';
+
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('id', { header: '#' }),
+  columnHelper.accessor('name', { header: 'Name' }),
+];
+
+const data = Array.from({ length: 6 }, (_, i) => ({
+  id: i + 1,
+  name: `Item ${i + 1}`,
+}));
+
+function Demo() {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  return (
+    <DataTable
+      table={table}
+      pagination={
+        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+          <Button variant="outline" size="sm">Previous</Button>
+          <Button variant="outline" size="sm">Next</Button>
+        </div>
+      }
+    />
+  );
+}
+
+<Demo />
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+
+const custom = stylex.create({
+  striped: { fontSize: '0.875rem' },
+});
+
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('key', { header: 'Key' }),
+  columnHelper.accessor('value', { header: 'Value' }),
+];
+
+const data = [
+  { key: 'NODE_ENV', value: 'production' },
+  { key: 'PORT', value: '3000' },
+];
+
+function Demo() {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  return <DataTable table={table} sx={custom.striped} />;
+}
+
+<Demo />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `table` | `Table<TData>` | — | TanStack Table instance from `useReactTable()` (required) |
+| `toolbar` | `ReactNode` | — | Slot rendered above the table |
+| `pagination` | `ReactNode` | — | Slot rendered below the table |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+> **Note:** `@tanstack/react-table` is a peer dependency. Install it separately: `bun add @tanstack/react-table`.
+
+## Accessibility
+
+- Renders semantic `<table>`, `<thead>`, `<tbody>`, `<th>`, and `<td>` elements.
+- Sortable column headers include `aria-sort` and are keyboard-accessible.
+- The toolbar and pagination slots are outside the `<table>` element so they do not interfere with table semantics.

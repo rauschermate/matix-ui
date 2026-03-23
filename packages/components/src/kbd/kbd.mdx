@@ -1,3 +1,75 @@
-# kbd
+---
+title: Kbd
+description: A styled keyboard key indicator for shortcuts and commands.
+source: packages/components/src/kbd
+rsc: true
+---
 
-See full documentation at https://matix-ui.dev/components/kbd.
+## Import
+
+```tsx
+import { Kbd } from '@matix/components/kbd';
+```
+
+## Usage
+
+```tsx live
+<p>Press <Kbd>Esc</Kbd> to close.</p>
+```
+
+## Key Group
+
+Use `Kbd.Group` to display keyboard chords and shortcuts.
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+  <Kbd.Group keys={['Ctrl', 'S']} />
+  <Kbd.Group keys={['Cmd', 'Shift', 'P']} />
+  <Kbd.Group keys={['Alt', 'F4']} />
+</div>
+```
+
+## Custom Separator
+
+```tsx live
+<div style={{ display: 'flex', gap: 16 }}>
+  <Kbd.Group keys={['Ctrl', 'C']} separator="+" />
+  <Kbd.Group keys={['Ctrl', 'C']} separator=" then " />
+</div>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  large: { fontSize: '1rem', padding: '4px 8px' },
+});
+
+<Kbd sx={custom.large}>Enter</Kbd>
+```
+
+## API Reference
+
+### Kbd
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Key label text |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+### Kbd.Group
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `keys` | `string[]` | — | Array of key labels to display |
+| `separator` | `string` | `'+'` | Character or string shown between keys |
+
+## Accessibility
+
+- Each key renders a `<kbd>` HTML element, which screen readers recognize as keyboard input.
+- `Kbd.Group` renders each key as a separate `<kbd>` with the separator as plain text between them.
+- Do not rely solely on `Kbd` to communicate shortcuts — also document them in menus, tooltips, or help text.
+
+This is an RSC-safe component — it ships no JavaScript to the browser.

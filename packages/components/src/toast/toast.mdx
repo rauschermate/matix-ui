@@ -1,3 +1,196 @@
-# toast
+---
+title: Toast
+description: A non-blocking notification that appears temporarily.
+source: packages/components/src/toast
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/toast.
+## Import
+
+```tsx
+import { ToastProvider, useToast } from '@matix/components/toast';
+```
+
+## Usage
+
+Wrap your app (or a subtree) with `ToastProvider`, then call `useToast()` anywhere inside.
+
+```tsx live
+function Demo() {
+  const toast = useToast();
+
+  return (
+    <Button onClick={() => toast({ title: 'Changes saved' })}>
+      Show toast
+    </Button>
+  );
+}
+
+<ToastProvider>
+  <Demo />
+</ToastProvider>
+```
+
+## Variants
+
+Toasts support five semantic variants.
+
+```tsx live
+function Demo() {
+  const toast = useToast();
+
+  return (
+    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+      <Button variant="ghost" onClick={() => toast({ title: 'Default toast' })}>
+        Default
+      </Button>
+      <Button variant="ghost" onClick={() => toast({ title: 'Info', variant: 'info' })}>
+        Info
+      </Button>
+      <Button variant="ghost" onClick={() => toast({ title: 'Success', variant: 'success' })}>
+        Success
+      </Button>
+      <Button variant="ghost" onClick={() => toast({ title: 'Warning', variant: 'warning' })}>
+        Warning
+      </Button>
+      <Button variant="ghost" onClick={() => toast({ title: 'Error', variant: 'error' })}>
+        Error
+      </Button>
+    </div>
+  );
+}
+
+<ToastProvider>
+  <Demo />
+</ToastProvider>
+```
+
+## With Description
+
+```tsx live
+function Demo() {
+  const toast = useToast();
+
+  return (
+    <Button
+      onClick={() =>
+        toast({
+          title: 'File uploaded',
+          description: 'report-q4.pdf was uploaded successfully.',
+          variant: 'success',
+        })
+      }
+    >
+      Upload file
+    </Button>
+  );
+}
+
+<ToastProvider>
+  <Demo />
+</ToastProvider>
+```
+
+## Custom Duration
+
+Set `duration` in milliseconds. Defaults to 5000ms.
+
+```tsx live
+function Demo() {
+  const toast = useToast();
+
+  return (
+    <div style={{ display: 'flex', gap: 8 }}>
+      <Button
+        variant="ghost"
+        onClick={() => toast({ title: 'Quick flash', duration: 1500 })}
+      >
+        1.5s
+      </Button>
+      <Button
+        variant="ghost"
+        onClick={() => toast({ title: 'Stays longer', duration: 10000 })}
+      >
+        10s
+      </Button>
+    </div>
+  );
+}
+
+<ToastProvider>
+  <Demo />
+</ToastProvider>
+```
+
+## Positions
+
+Control where toasts appear via the `position` prop on `ToastProvider`.
+
+```tsx live
+function Demo() {
+  const toast = useToast();
+
+  return (
+    <Button onClick={() => toast({ title: 'Top center toast' })}>
+      Show toast
+    </Button>
+  );
+}
+
+<ToastProvider position="top-center">
+  <Demo />
+</ToastProvider>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  provider: { fontFamily: 'monospace' },
+});
+
+function Demo() {
+  const toast = useToast();
+
+  return (
+    <Button onClick={() => toast({ title: 'Styled toast' })}>
+      Show toast
+    </Button>
+  );
+}
+
+<ToastProvider sx={custom.provider}>
+  <Demo />
+</ToastProvider>
+```
+
+## API Reference
+
+### ToastProvider
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `position` | `'bottom-right' \| 'top-right' \| 'top-center' \| 'bottom-center'` | `'bottom-right'` | Where toasts appear on screen |
+| `maxToasts` | `number` | `5` | Maximum visible toasts at once |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+| `children` | `ReactNode` | — | App content |
+
+### useToast
+
+Returns a `toast()` function. Each call accepts a `ToastItem`:
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `title` | `ReactNode` | — | Toast heading (required) |
+| `description` | `ReactNode` | — | Optional body text |
+| `variant` | `'default' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'` | Semantic variant |
+| `duration` | `number` | `5000` | Auto-dismiss time in milliseconds |
+
+## Accessibility
+
+- Each toast is rendered inside a `role="status"` live region so screen readers announce it without interrupting the current task.
+- Toasts auto-dismiss after the configured duration. Users can dismiss early by pressing `Escape` or clicking the close button.
+- Enter/exit animations respect `prefers-reduced-motion` via CSS media query.
+- Focus is never stolen from the current element when a toast appears.

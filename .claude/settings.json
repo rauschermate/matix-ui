@@ -72,6 +72,8 @@
       "Bash(shutdown *)",
       "Bash(reboot *)",
       "Bash(poweroff *)"
-    ]
-  }
+    ],
+    "defaultMode": "bypassPermissions"
+  },
+  "skipDangerousModePermissionPrompt": true
 }

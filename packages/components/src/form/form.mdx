@@ -1,3 +1,77 @@
-# form
+---
+title: Form
+description: A thin form wrapper with vertical layout for Field components.
+source: packages/components/src/form
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/form.
+## Import
+
+```tsx
+import { Form } from '@matix/components/form';
+```
+
+## Usage
+
+`Form` renders a native `<form>` with `noValidate` and a vertical stack layout. Pair it with `Field` for structured forms.
+
+```tsx live
+<Form>
+  <Field label="Name" required>
+    <Input placeholder="Jane Doe" />
+  </Field>
+  <Field label="Email" required>
+    <Input type="email" placeholder="you@example.com" />
+  </Field>
+  <Button type="submit">Submit</Button>
+</Form>
+```
+
+## With Validation
+
+`Form` sets `noValidate` so you can use your preferred validation library. Here's a pattern with error state:
+
+```tsx live
+<Form>
+  <Field label="Email" error="Please enter a valid email.">
+    <Input type="email" />
+  </Field>
+  <Field label="Password" error="Password must be at least 8 characters.">
+    <Input type="password" />
+  </Field>
+  <Button type="submit" variant="solid">Sign in</Button>
+</Form>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  horizontal: { flexDirection: 'row', alignItems: 'flex-end', gap: '12px' },
+});
+
+<Form sx={custom.horizontal}>
+  <Field label="Search">
+    <Input placeholder="Search…" />
+  </Field>
+  <Button type="submit">Go</Button>
+</Form>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `sx` | `StyleXStyles` | — | StyleX style override |
+| `children` | `ReactNode` | — | Form content — typically `Field` components |
+| `onSubmit` | `FormEventHandler` | — | Submit handler |
+
+All other props are forwarded to the underlying `<form>` element.
+
+## Accessibility
+
+- Renders a native `<form>` element — full semantic form behavior.
+- Sets `noValidate` to allow custom validation UX via `Field` error messages rather than browser-native tooltips.
+- Submit via `Enter` key works automatically on form controls.

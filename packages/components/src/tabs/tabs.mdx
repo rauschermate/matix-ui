@@ -1,0 +1,127 @@
+---
+title: Tabs
+description: A set of layered panels where only one is visible at a time.
+source: packages/components/src/tabs
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Tabs } from '@matix/components/tabs';
+```
+
+## Usage
+
+```tsx live
+<Tabs.Root defaultValue="account">
+  <Tabs.List>
+    <Tabs.Tab value="account">Account</Tabs.Tab>
+    <Tabs.Tab value="password">Password</Tabs.Tab>
+    <Tabs.Tab value="notifications">Notifications</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="account">Manage your account settings.</Tabs.Panel>
+  <Tabs.Panel value="password">Change your password here.</Tabs.Panel>
+  <Tabs.Panel value="notifications">Configure notification preferences.</Tabs.Panel>
+</Tabs.Root>
+```
+
+## Controlled
+
+Use `value` and `onValueChange` for controlled tab selection.
+
+```tsx live
+import { useState } from 'react';
+
+function ControlledTabs() {
+  const [tab, setTab] = useState('one');
+  return (
+    <div>
+      <Tabs.Root value={tab} onValueChange={setTab}>
+        <Tabs.List>
+          <Tabs.Tab value="one">Tab One</Tabs.Tab>
+          <Tabs.Tab value="two">Tab Two</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="one">First panel content.</Tabs.Panel>
+        <Tabs.Panel value="two">Second panel content.</Tabs.Panel>
+      </Tabs.Root>
+      <span style={{ fontSize: 13 }}>Active: {tab}</span>
+    </div>
+  );
+}
+```
+
+## Disabled Tab
+
+Individual tabs can be disabled while the rest remain interactive.
+
+```tsx live
+<Tabs.Root defaultValue="active">
+  <Tabs.List>
+    <Tabs.Tab value="active">Active</Tabs.Tab>
+    <Tabs.Tab value="disabled" disabled>Disabled</Tabs.Tab>
+    <Tabs.Tab value="another">Another</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="active">This tab is active.</Tabs.Panel>
+  <Tabs.Panel value="disabled">You cannot reach this panel.</Tabs.Panel>
+  <Tabs.Panel value="another">Another panel.</Tabs.Panel>
+</Tabs.Root>
+```
+
+## Custom Styles
+
+Use the `sx` prop on any sub-component to override styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  list: { borderBottom: '2px solid #e2e8f0' },
+  tab: { fontWeight: 600, letterSpacing: '-0.01em' },
+  panel: { padding: '16px 0' },
+});
+
+<Tabs.Root defaultValue="one">
+  <Tabs.List sx={custom.list}>
+    <Tabs.Tab value="one" sx={custom.tab}>First</Tabs.Tab>
+    <Tabs.Tab value="two" sx={custom.tab}>Second</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="one" sx={custom.panel}>Styled first panel.</Tabs.Panel>
+  <Tabs.Panel value="two" sx={custom.panel}>Styled second panel.</Tabs.Panel>
+</Tabs.Root>
+```
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `Tabs.Root` | `defaultValue` | `string` | — | Initially active tab (uncontrolled) |
+| `Tabs.Root` | `value` | `string` | — | Active tab (controlled) |
+| `Tabs.Root` | `onValueChange` | `(value: string) => void` | — | Called when the active tab changes |
+| `Tabs.Root` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Tabs.List` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Tabs.Tab` | `value` | `string` | — | Unique identifier for the tab |
+| `Tabs.Tab` | `disabled` | `boolean` | `false` | Disables the tab |
+| `Tabs.Tab` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Tabs.Panel` | `value` | `string` | — | Matches the corresponding `Tabs.Tab` value |
+| `Tabs.Panel` | `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props on each sub-component are forwarded to the underlying Base UI element.
+
+## Accessibility
+
+- Built on Base UI `Tabs` — implements WAI-ARIA Tabs pattern with `role="tablist"`, `role="tab"`, and `role="tabpanel"`.
+- Each tab is associated with its panel via `aria-controls` and `aria-labelledby`.
+- Selected tab receives `aria-selected="true"`.
+- Disabled tabs are excluded from the tab sequence and marked with `aria-disabled`.
+- Focus ring is visible on keyboard navigation only (`:focus-visible`).
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `ArrowRight` | Moves focus to the next tab |
+| `ArrowLeft` | Moves focus to the previous tab |
+| `Home` | Moves focus to the first tab |
+| `End` | Moves focus to the last tab |
+| `Enter` / `Space` | Activates the focused tab |

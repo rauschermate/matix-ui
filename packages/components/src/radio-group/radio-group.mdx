@@ -1,3 +1,135 @@
-# radio-group
+---
+title: Radio Group
+description: A set of mutually exclusive options where only one can be selected.
+source: packages/components/src/radio-group
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/radio-group.
+## Import
+
+```tsx
+import { RadioGroup, RadioItem } from '@matix/components/radio-group';
+```
+
+## Usage
+
+The quickest way is to pass an `options` array.
+
+```tsx live
+<RadioGroup
+  defaultValue="email"
+  options={[
+    { value: 'email', label: 'Email' },
+    { value: 'sms', label: 'SMS' },
+    { value: 'push', label: 'Push notification' },
+  ]}
+/>
+```
+
+## Composition
+
+For more control, use `RadioItem` children directly.
+
+```tsx live
+<RadioGroup defaultValue="light">
+  <RadioItem value="light" label="Light" />
+  <RadioItem value="dark" label="Dark" />
+  <RadioItem value="system" label="System" />
+</RadioGroup>
+```
+
+## Horizontal
+
+```tsx live
+<RadioGroup
+  orientation="horizontal"
+  defaultValue="sm"
+  options={[
+    { value: 'sm', label: 'Small' },
+    { value: 'md', label: 'Medium' },
+    { value: 'lg', label: 'Large' },
+  ]}
+/>
+```
+
+## Disabled
+
+Individual items or the entire group can be disabled.
+
+```tsx live
+<RadioGroup defaultValue="a">
+  <RadioItem value="a" label="Option A" />
+  <RadioItem value="b" label="Option B" disabled />
+  <RadioItem value="c" label="Option C" />
+</RadioGroup>
+```
+
+## With Field
+
+```tsx live
+<Field label="Notification method" description="Choose how you'd like to be notified.">
+  <RadioGroup
+    defaultValue="email"
+    options={[
+      { value: 'email', label: 'Email' },
+      { value: 'sms', label: 'SMS' },
+    ]}
+  />
+</Field>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  spaced: { gap: '16px' },
+});
+
+<RadioGroup
+  sx={custom.spaced}
+  defaultValue="a"
+  options={[
+    { value: 'a', label: 'Option A' },
+    { value: 'b', label: 'Option B' },
+  ]}
+/>
+```
+
+## API Reference
+
+**RadioGroup**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `RadioOption[]` | — | Array of `{ value, label, disabled? }` for quick setup |
+| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction |
+| `defaultValue` | `string` | — | Initial selected value (uncontrolled) |
+| `value` | `string` | — | Controlled selected value |
+| `onValueChange` | `(value: string) => void` | — | Called when selection changes |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+**RadioItem**
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | Value for this option |
+| `label` | `ReactNode` | — | Label rendered next to the radio |
+| `disabled` | `boolean` | `false` | Disable this option |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+## Accessibility
+
+- Wraps Base UI RadioGroup — full `role="radiogroup"` and `role="radio"` semantics.
+- Arrow keys move selection within the group (roving tabindex).
+- Labels are associated automatically.
+- Focus ring via `:focus-visible`.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Arrow Down` / `Arrow Right` | Select next option |
+| `Arrow Up` / `Arrow Left` | Select previous option |
+| `Tab` | Moves focus into / out of the group |

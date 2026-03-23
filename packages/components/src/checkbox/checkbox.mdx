@@ -1,3 +1,93 @@
-# checkbox
+---
+title: Checkbox
+description: A control that allows the user to toggle between checked and unchecked.
+source: packages/components/src/checkbox
+rsc: false
+---
 
-See full documentation at https://matix-ui.dev/components/checkbox.
+## Import
+
+```tsx
+import { Checkbox } from '@matix/components/checkbox';
+```
+
+## Usage
+
+```tsx live
+<Checkbox label="Accept terms and conditions" />
+```
+
+## With Label
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+  <Checkbox label="Email notifications" />
+  <Checkbox label="SMS notifications" />
+  <Checkbox label="Push notifications" defaultChecked />
+</div>
+```
+
+## Indeterminate
+
+The indeterminate state represents a "mixed" selection — typically used in parent checkboxes that control a group.
+
+```tsx live
+<Checkbox label="Select all" indeterminate />
+```
+
+## Disabled
+
+```tsx live
+<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+  <Checkbox label="Disabled unchecked" disabled />
+  <Checkbox label="Disabled checked" disabled defaultChecked />
+</div>
+```
+
+## With Field
+
+```tsx live
+<Field label="Preferences" error={null}>
+  <Checkbox label="I agree to the privacy policy" />
+</Field>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  large: { transform: 'scale(1.25)' },
+});
+
+<Checkbox sx={custom.large} label="Larger checkbox" />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `ReactNode` | — | Label rendered next to the checkbox |
+| `defaultChecked` | `boolean` | `false` | Initial checked state (uncontrolled) |
+| `checked` | `boolean` | — | Controlled checked state |
+| `onCheckedChange` | `(checked: boolean) => void` | — | Called when checked state changes |
+| `indeterminate` | `boolean` | `false` | Show indeterminate (mixed) state |
+| `disabled` | `boolean` | `false` | Disable the checkbox |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props are forwarded to the underlying Base UI Checkbox.
+
+## Accessibility
+
+- Wraps Base UI Checkbox — renders a native checkbox with proper ARIA attributes.
+- Indeterminate state sets `aria-checked="mixed"`.
+- Focus ring via `:focus-visible`.
+- Label is associated automatically — clicking the label toggles the checkbox.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Space` | Toggles the checkbox |
+| `Tab` | Moves focus to / from the checkbox |

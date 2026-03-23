@@ -1,3 +1,139 @@
-# card
+---
+title: Card
+description: A container that groups related content and actions.
+source: packages/components/src/card
+rsc: true
+---
 
-See full documentation at https://matix-ui.dev/components/card.
+## Import
+
+```tsx
+import { Card } from '@matix/components/card';
+```
+
+## Usage
+
+```tsx live
+<Card>
+  <Card.Header>
+    <Card.Title>Project Alpha</Card.Title>
+    <Card.Description>A brief summary of the project.</Card.Description>
+  </Card.Header>
+  <Card.Body>
+    <p>Card body content goes here.</p>
+  </Card.Body>
+</Card>
+```
+
+## Variants
+
+```tsx live
+<div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+  <Card variant="default" style={{ width: 200 }}>
+    <Card.Header>
+      <Card.Title>Default</Card.Title>
+    </Card.Header>
+    <Card.Body>Bordered card</Card.Body>
+  </Card>
+
+  <Card variant="elevated" style={{ width: 200 }}>
+    <Card.Header>
+      <Card.Title>Elevated</Card.Title>
+    </Card.Header>
+    <Card.Body>Shadow card</Card.Body>
+  </Card>
+
+  <Card variant="ghost" style={{ width: 200 }}>
+    <Card.Header>
+      <Card.Title>Ghost</Card.Title>
+    </Card.Header>
+    <Card.Body>No border</Card.Body>
+  </Card>
+</div>
+```
+
+## Structured Card
+
+Use all sub-components together for a complete card layout.
+
+```tsx live
+import { Button } from '@matix/components/button';
+
+<Card style={{ maxWidth: 400 }}>
+  <Card.Header>
+    <Card.Title>Team Settings</Card.Title>
+    <Card.Description>Manage your team members and permissions.</Card.Description>
+  </Card.Header>
+  <Card.Body>
+    <p>You have 12 active members across 3 roles.</p>
+  </Card.Body>
+  <Card.Footer>
+    <Button variant="ghost" size="sm">Cancel</Button>
+    <Button variant="solid" size="sm">Save</Button>
+  </Card.Footer>
+</Card>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+
+const custom = stylex.create({
+  accent: { borderColor: colors.accent, borderWidth: '2px' },
+});
+
+<Card sx={custom.accent} style={{ maxWidth: 300 }}>
+  <Card.Header>
+    <Card.Title>Highlighted</Card.Title>
+  </Card.Header>
+  <Card.Body>A card with a custom accent border.</Card.Body>
+</Card>
+```
+
+## API Reference
+
+### Card
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'default' \| 'elevated' \| 'ghost'` | `'default'` | Visual style |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+| `children` | `ReactNode` | — | Card content |
+
+### Card.Header
+
+Container for title and description. No additional props beyond `children`.
+
+### Card.Title
+
+Renders an `<h3>` element.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Title text |
+
+### Card.Description
+
+Renders a `<p>` element with muted styling.
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `children` | `ReactNode` | — | Description text |
+
+### Card.Body
+
+Main content area. No additional props beyond `children`.
+
+### Card.Footer
+
+Bottom section, typically for actions. No additional props beyond `children`.
+
+## Accessibility
+
+- Card renders a plain `<div>` with no implicit ARIA role. If the card represents a distinct landmark, add `role="region"` and `aria-label` manually.
+- `Card.Title` renders an `<h3>` — ensure it fits your heading hierarchy. If a different level is needed, override with `as` or use a custom element.
+- Interactive elements inside Card (buttons, links) are reachable via normal tab order.
+
+This is an RSC-safe component — it ships no JavaScript to the browser.

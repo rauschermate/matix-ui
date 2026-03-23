@@ -1,0 +1,176 @@
+---
+title: Accordion
+description: A vertically stacked set of collapsible sections.
+source: packages/components/src/accordion
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Accordion } from '@matix/components/accordion';
+```
+
+## Usage
+
+```tsx live
+<Accordion.Root defaultValue={[0]}>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>What is Matix UI?</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>
+      A design system built with StyleX and Base UI primitives.
+    </Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>
+      Yes. All components follow WAI-ARIA patterns.
+    </Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>Can I customize the styles?</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>
+      Every sub-component accepts an sx prop for StyleX overrides.
+    </Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+## Multiple Mode
+
+Set `type="multiple"` to allow more than one section open at a time.
+
+```tsx live
+<Accordion.Root type="multiple" defaultValue={[0, 2]}>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>Section One</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>Content for section one.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>Section Two</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>Content for section two.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>Section Three</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>Content for section three.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+## Default Expanded
+
+Pass an array of indices to `defaultValue` to expand specific items on mount.
+
+```tsx live
+<Accordion.Root defaultValue={[1]}>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>Collapsed by default</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>This section starts collapsed.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>Expanded by default</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>This section starts expanded.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+## Disabled Item
+
+Individual items can be disabled.
+
+```tsx live
+<Accordion.Root defaultValue={[0]}>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger>Enabled section</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>This section is interactive.</Accordion.Panel>
+  </Accordion.Item>
+  <Accordion.Item disabled>
+    <Accordion.Header>
+      <Accordion.Trigger>Disabled section</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel>This section cannot be toggled.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+## Animation
+
+Panel open/close animations are enabled automatically when `MatixProvider` has animations turned on (the default). The chevron icon rotates via CSS. Animations respect `prefers-reduced-motion`.
+
+## Custom Styles
+
+Use the `sx` prop on any sub-component to override styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  root: { maxWidth: 480 },
+  trigger: { fontWeight: 600, fontSize: 15 },
+  panel: { color: '#64748b', fontSize: 14 },
+});
+
+<Accordion.Root defaultValue={[0]} sx={custom.root}>
+  <Accordion.Item>
+    <Accordion.Header>
+      <Accordion.Trigger sx={custom.trigger}>Custom trigger</Accordion.Trigger>
+    </Accordion.Header>
+    <Accordion.Panel sx={custom.panel}>Custom panel content with muted text.</Accordion.Panel>
+  </Accordion.Item>
+</Accordion.Root>
+```
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `Accordion.Root` | `type` | `'single' \| 'multiple'` | `'single'` | Whether one or many items can be open |
+| `Accordion.Root` | `defaultValue` | `number[]` | — | Indices of initially expanded items |
+| `Accordion.Root` | `value` | `number[]` | — | Controlled expanded indices |
+| `Accordion.Root` | `onValueChange` | `(value: number[]) => void` | — | Called when expanded items change |
+| `Accordion.Root` | `collapsible` | `boolean` | `true` | Whether an open item can be collapsed in single mode |
+| `Accordion.Root` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Accordion.Item` | `disabled` | `boolean` | `false` | Disables the item |
+| `Accordion.Item` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Accordion.Header` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Accordion.Trigger` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Accordion.Panel` | `sx` | `StyleXStyles` | — | StyleX style override |
+
+All other props on each sub-component are forwarded to the underlying Base UI element.
+
+## Accessibility
+
+- Built on Base UI `Accordion` — implements WAI-ARIA Accordion pattern.
+- Each trigger has `aria-expanded` and `aria-controls` pointing to its panel.
+- Each panel has `role="region"` and `aria-labelledby` pointing to its trigger.
+- Disabled items set `aria-disabled` and are skipped during keyboard navigation.
+- The chevron icon is marked `aria-hidden="true"` since it is purely decorative.
+- Focus ring is visible on keyboard navigation only (`:focus-visible`).
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Enter` / `Space` | Toggles the focused section |
+| `ArrowDown` | Moves focus to the next trigger |
+| `ArrowUp` | Moves focus to the previous trigger |
+| `Home` | Moves focus to the first trigger |
+| `End` | Moves focus to the last trigger |
