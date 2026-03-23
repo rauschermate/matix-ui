@@ -1,0 +1,91 @@
+---
+title: Spinner
+description: A CSS-only animated indicator for loading states.
+source: packages/components/src/spinner
+rsc: true
+---
+
+## Import
+
+```tsx
+import { Spinner } from '@matix/components/spinner';
+```
+
+## Usage
+
+```tsx live
+<Spinner />
+```
+
+## Sizes
+
+```tsx live
+<div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+  <Spinner size="xs" />
+  <Spinner size="sm" />
+  <Spinner size="md" />
+  <Spinner size="lg" />
+</div>
+```
+
+## With Label
+
+Pair Spinner with a visually-hidden label so screen readers announce the loading state.
+
+```tsx live
+import { VisuallyHidden } from '@matix/components/visually-hidden';
+
+<div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+  <Spinner size="sm" />
+  <span>Loading…</span>
+</div>
+```
+
+```tsx live
+import { VisuallyHidden } from '@matix/components/visually-hidden';
+
+{/* Screen reader only — no visible label */}
+<div role="status">
+  <Spinner />
+  <VisuallyHidden>Loading content</VisuallyHidden>
+</div>
+```
+
+## Inside a Button
+
+```tsx live
+import { Button } from '@matix/components/button';
+
+<Button disabled>
+  <Spinner size="xs" />
+  Saving…
+</Button>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+
+const custom = stylex.create({
+  accent: { color: colors.accent },
+});
+
+<Spinner sx={custom.accent} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Spinner size |
+| `sx` | `StyleXStyles` | — | StyleX style override. Use `color` to change the spinner color. |
+
+## Accessibility
+
+- Renders an SVG with `role="img"` and `aria-hidden="true"` by default.
+- To communicate a loading state to screen readers, wrap Spinner in a `role="status"` element and add a `VisuallyHidden` description, or include visible text nearby.
+- The rotation animation respects `prefers-reduced-motion` via CSS — the animation stops and the spinner renders as a static arc when motion is reduced.
+
+This is an RSC-safe component — it ships no JavaScript to the browser.

@@ -1,0 +1,73 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+import { spacing, radii, fontSize, fontWeight } from '@matix/tokens';
+import { shadows } from '@matix/tokens';
+
+export const styles = stylex.create({
+  root: {
+    backgroundColor: colors.bgBase,
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: colors.border,
+    borderRadius: radii.xl,
+    overflow: 'hidden',
+    display: 'flex',
+    flexDirection: 'column',
+  },
+
+  // Variants
+  elevated: {
+    boxShadow: shadows.sm,
+    borderWidth: '0',
+  },
+
+  ghost: {
+    borderWidth: '0',
+    backgroundColor: 'transparent',
+  },
+
+  // Padding variants
+  padded: {
+    // Applied to sub-sections — root has no padding for flexibility
+  },
+
+  header: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: spacing['1'],
+    paddingBlock: spacing['5'],
+    paddingInline: spacing['6'],
+    borderBlockEndWidth: '1px',
+    borderBlockEndStyle: 'solid',
+    borderBlockEndColor: colors.border,
+  },
+
+  body: {
+    flex: 1,
+    paddingBlock: spacing['5'],
+    paddingInline: spacing['6'],
+  },
+
+  footer: {
+    display: 'flex',
+    alignItems: 'center',
+    paddingBlock: spacing['4'],
+    paddingInline: spacing['6'],
+    borderBlockStartWidth: '1px',
+    borderBlockStartStyle: 'solid',
+    borderBlockStartColor: colors.border,
+  },
+
+  title: {
+    fontSize: fontSize.lg,
+    fontWeight: fontWeight.semibold,
+    lineHeight: '1.25',
+    color: colors.fgBase,
+  },
+
+  description: {
+    fontSize: fontSize.sm,
+    color: colors.fgMuted,
+    lineHeight: '1.5',
+  },
+});

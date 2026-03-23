@@ -1,0 +1,173 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+import { motion } from '@matix/tokens';
+
+const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
+
+const menuIn = stylex.keyframes({
+  from: { opacity: 0, transform: 'scale(0.95) translateY(-4px)' },
+  to: { opacity: 1, transform: 'scale(1) translateY(0)' },
+});
+
+const menuOut = stylex.keyframes({
+  from: { opacity: 1, transform: 'scale(1) translateY(0)' },
+  to: { opacity: 0, transform: 'scale(0.95) translateY(-4px)' },
+});
+
+export const styles = stylex.create({
+  popup: {
+    zIndex: 50,
+    minWidth: '160px',
+    backgroundColor: colors.bgBase,
+    border: `1px solid ${String(colors.border)}`,
+    borderRadius: '8px',
+    boxShadow: `0 8px 24px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06)`,
+    paddingBlock: '4px',
+    paddingInline: '0px',
+    outline: 'none',
+    overflow: 'hidden',
+  },
+
+  item: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    paddingBlock: '7px',
+    paddingInline: '12px',
+    fontSize: '14px',
+    lineHeight: 1,
+    color: colors.fgBase,
+    cursor: 'pointer',
+    outline: 'none',
+    userSelect: 'none',
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    borderWidth: 0,
+    borderStyle: 'none',
+    width: '100%',
+    textAlign: 'left',
+  },
+
+  itemHighlighted: {
+    backgroundColor: colors.bgSubtle,
+  },
+
+  itemDisabled: {
+    opacity: 0.5,
+    cursor: 'not-allowed',
+    pointerEvents: 'none',
+  },
+
+  itemFocusVisible: {
+    backgroundColor: colors.bgSubtle,
+    boxShadow: `inset 0 0 0 2px ${String(colors.borderFocus)}`,
+  },
+
+  separator: {
+    height: '1px',
+    backgroundColor: colors.border,
+    marginBlock: '4px',
+    marginInline: '0px',
+  },
+
+  label: {
+    paddingBlock: '6px',
+    paddingInline: '12px',
+    fontSize: '12px',
+    fontWeight: 600,
+    color: colors.fgMuted,
+    userSelect: 'none',
+  },
+
+  submenuTrigger: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    paddingBlock: '7px',
+    paddingInline: '12px',
+    fontSize: '14px',
+    lineHeight: 1,
+    color: colors.fgBase,
+    cursor: 'pointer',
+    outline: 'none',
+    userSelect: 'none',
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    width: '100%',
+    borderWidth: 0,
+    borderStyle: 'none',
+    textAlign: 'left',
+    justifyContent: 'space-between',
+  },
+
+  checkboxItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    paddingBlock: '7px',
+    paddingInline: '12px',
+    fontSize: '14px',
+    lineHeight: 1,
+    color: colors.fgBase,
+    cursor: 'pointer',
+    outline: 'none',
+    userSelect: 'none',
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    width: '100%',
+    borderWidth: 0,
+    borderStyle: 'none',
+    textAlign: 'left',
+  },
+
+  radioItem: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    paddingBlock: '7px',
+    paddingInline: '12px',
+    fontSize: '14px',
+    lineHeight: 1,
+    color: colors.fgBase,
+    cursor: 'pointer',
+    outline: 'none',
+    userSelect: 'none',
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    width: '100%',
+    borderWidth: 0,
+    borderStyle: 'none',
+    textAlign: 'left',
+  },
+
+  destructiveItem: {
+    color: colors.destructive,
+  },
+});
+
+export const overlayAnimations = stylex.create({
+  popup: {
+    animationName: {
+      default: menuIn,
+      [NO_MOTION]: 'none',
+    },
+    animationDuration: motion.durationFast,
+    animationTimingFunction: motion.easingDefault,
+    animationFillMode: 'both',
+
+    ':is([data-ending-style])': {
+      animationName: {
+        default: menuOut,
+        [NO_MOTION]: 'none',
+      },
+    },
+  },
+});

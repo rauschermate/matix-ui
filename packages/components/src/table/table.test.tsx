@@ -1,0 +1,94 @@
+import { render, screen } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import { describe, it, expect } from 'vitest';
+import { Table } from './table';
+
+function SampleTable() {
+  return (
+    <Table>
+      <Table.Head>
+        <Table.Row>
+          <Table.Header>Name</Table.Header>
+          <Table.Header>Role</Table.Header>
+          <Table.Header>Status</Table.Header>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        <Table.Row>
+          <Table.Cell>Alice</Table.Cell>
+          <Table.Cell>Engineer</Table.Cell>
+          <Table.Cell>Active</Table.Cell>
+        </Table.Row>
+        <Table.Row>
+          <Table.Cell>Bob</Table.Cell>
+          <Table.Cell>Designer</Table.Cell>
+          <Table.Cell>Inactive</Table.Cell>
+        </Table.Row>
+      </Table.Body>
+    </Table>
+  );
+}
+
+describe('Table', () => {
+  it('renders without crashing', () => {
+    render(<SampleTable />);
+    expect(screen.getByRole('table')).toBeInTheDocument();
+  });
+
+  it('passes axe accessibility audit', async () => {
+    const { container } = render(<SampleTable />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it('renders column headers', () => {
+    render(<SampleTable />);
+    expect(screen.getByText('Name')).toBeInTheDocument();
+    expect(screen.getByText('Role')).toBeInTheDocument();
+    expect(screen.getByText('Status')).toBeInTheDocument();
+  });
+
+  it('renders cell data', () => {
+    render(<SampleTable />);
+    expect(screen.getByText('Alice')).toBeInTheDocument();
+    expect(screen.getByText('Bob')).toBeInTheDocument();
+  });
+
+  it('renders without container', () => {
+    render(<Table contained={false}><Table.Body><Table.Row><Table.Cell>Data</Table.Cell></Table.Row></Table.Body></Table>);
+    expect(screen.getByText('Data')).toBeInTheDocument();
+  });
+
+  it('renders with caption', () => {
+    render(
+      <Table caption="User list">
+        <Table.Body><Table.Row><Table.Cell>Data</Table.Cell></Table.Row></Table.Body>
+      </Table>
+    );
+    expect(screen.getByText('User list')).toBeInTheDocument();
+  });
+
+  it('renders selected row with aria-selected', () => {
+    render(
+      <Table>
+        <Table.Body>
+          <Table.Row selected>
+            <Table.Cell>Selected</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>
+    );
+    expect(screen.getByRole('row', { name: /selected/i })).toHaveAttribute('aria-selected', 'true');
+  });
+
+  it('renders Table.Foot', () => {
+    render(
+      <Table>
+        <Table.Foot>
+          <Table.Row><Table.Cell>Total: 2</Table.Cell></Table.Row>
+        </Table.Foot>
+      </Table>
+    );
+    expect(screen.getByText('Total: 2')).toBeInTheDocument();
+  });
+});

@@ -1,0 +1,78 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import userEvent from '@testing-library/user-event';
+import { Popover } from './popover';
+
+function BasicPopover() {
+  return (
+    <Popover.Root>
+      <Popover.Trigger>Open Popover</Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner>
+          <Popover.Popup>
+            <Popover.Title>Popover Title</Popover.Title>
+            <Popover.Description>Popover content goes here.</Popover.Description>
+            <Popover.Close>Close</Popover.Close>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
+describe('Popover', () => {
+  it('renders trigger without crashing', () => {
+    render(<BasicPopover />);
+    expect(screen.getByRole('button', { name: 'Open Popover' })).toBeDefined();
+  });
+
+  it('popover is not visible initially', () => {
+    render(<BasicPopover />);
+    expect(screen.queryByText('Popover Title')).toBeNull();
+  });
+
+  it('opens on trigger click', async () => {
+    const user = userEvent.setup();
+    render(<BasicPopover />);
+    await user.click(screen.getByRole('button', { name: 'Open Popover' }));
+    await waitFor(() => {
+      expect(screen.getByText('Popover Title')).toBeDefined();
+    });
+  });
+
+  it('has no accessibility violations when open', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<BasicPopover />);
+    await user.click(screen.getByRole('button', { name: 'Open Popover' }));
+    await waitFor(() => screen.getByText('Popover Title'));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('has no accessibility violations when closed', async () => {
+    const { container } = render(<BasicPopover />);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('closes when close button is clicked', async () => {
+    const user = userEvent.setup();
+    render(<BasicPopover />);
+    await user.click(screen.getByRole('button', { name: 'Open Popover' }));
+    await waitFor(() => screen.getByText('Popover Title'));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => {
+      expect(screen.queryByText('Popover Title')).toBeNull();
+    });
+  });
+
+  it('closes on Escape key', async () => {
+    const user = userEvent.setup();
+    render(<BasicPopover />);
+    await user.click(screen.getByRole('button', { name: 'Open Popover' }));
+    await waitFor(() => screen.getByText('Popover Title'));
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByText('Popover Title')).toBeNull();
+    });
+  });
+});

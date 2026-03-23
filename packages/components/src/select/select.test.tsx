@@ -1,0 +1,70 @@
+import { render, screen } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import { describe, it, expect, vi } from 'vitest';
+import { Select, SelectItem } from './select';
+
+const options = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'cherry', label: 'Cherry' },
+];
+
+describe('Select', () => {
+  it('renders without crashing', () => {
+    render(<Select options={options} aria-label="Fruit" />);
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
+  });
+
+  it('passes axe accessibility audit', async () => {
+    const { container } = render(<Select options={options} aria-label="Fruit" />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it('shows placeholder text', () => {
+    render(<Select options={options} placeholder="Pick a fruit" aria-label="Fruit" />);
+    expect(screen.getByText('Pick a fruit')).toBeInTheDocument();
+  });
+
+  it('opens dropdown on click', async () => {
+    const { user } = render(<Select options={options} aria-label="Fruit" />);
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+  });
+
+  it('shows all options when open', async () => {
+    const { user } = render(<Select options={options} aria-label="Fruit" />);
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByText('Apple')).toBeInTheDocument();
+    expect(screen.getByText('Banana')).toBeInTheDocument();
+    expect(screen.getByText('Cherry')).toBeInTheDocument();
+  });
+
+  it('selects an option on click', async () => {
+    const onValueChange = vi.fn();
+    const { user } = render(
+      <Select options={options} aria-label="Fruit" onValueChange={onValueChange} />
+    );
+    await user.click(screen.getByRole('combobox'));
+    await user.click(screen.getByText('Banana'));
+    expect(onValueChange).toHaveBeenCalledWith('banana');
+  });
+
+  it('closes on Escape', async () => {
+    const { user } = render(<Select options={options} aria-label="Fruit" />);
+    await user.click(screen.getByRole('combobox'));
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
+  it('renders compositional SelectItem children', async () => {
+    const { user } = render(
+      <Select aria-label="Fruit">
+        <SelectItem value="apple">Apple</SelectItem>
+        <SelectItem value="banana">Banana</SelectItem>
+      </Select>
+    );
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByText('Apple')).toBeInTheDocument();
+  });
+});

@@ -1,0 +1,74 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+import { spacing, radii } from '@matix/tokens';
+
+export const styles = stylex.create({
+  root: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: spacing['2'],
+  },
+
+  rootHorizontal: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+
+  item: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: spacing['2'],
+    cursor: 'pointer',
+    userSelect: 'none',
+  },
+
+  radio: {
+    position: 'relative',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '16px',
+    height: '16px',
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: {
+      default: colors.border,
+    },
+    borderRadius: radii.full,
+    backgroundColor: colors.bgBase,
+    flexShrink: 0,
+    outline: 'none',
+    cursor: 'pointer',
+  },
+
+  radioChecked: {
+    borderColor: colors.accent,
+  },
+
+  radioFocusVisible: {
+    boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+  },
+
+  radioDisabled: {
+    opacity: 0.5,
+    cursor: 'not-allowed',
+  },
+
+  indicator: {
+    width: '8px',
+    height: '8px',
+    borderRadius: radii.full,
+    backgroundColor: colors.accent,
+    display: 'none',
+  },
+
+  indicatorChecked: {
+    display: 'block',
+  },
+
+  label: {
+    fontSize: '14px',
+    lineHeight: '1.5',
+    color: colors.fgBase,
+  },
+});

@@ -1,0 +1,89 @@
+---
+title: Badge
+description: A small label for status, counts, or categorization.
+source: packages/components/src/badge
+rsc: true
+---
+
+## Import
+
+```tsx
+import { Badge } from '@matix/components/badge';
+```
+
+## Usage
+
+```tsx live
+<Badge variant="soft">New</Badge>
+```
+
+## Variants
+
+```tsx live
+<div style={{ display: 'flex', gap: 8 }}>
+  <Badge variant="solid">Solid</Badge>
+  <Badge variant="outline">Outline</Badge>
+  <Badge variant="soft">Soft</Badge>
+</div>
+```
+
+## Sizes
+
+```tsx live
+<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+  <Badge size="sm">Small</Badge>
+  <Badge size="md">Medium</Badge>
+</div>
+```
+
+## Semantic Colors
+
+Use the `sx` prop to apply semantic colors for status communication.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+
+const status = stylex.create({
+  success: { backgroundColor: colors.success, color: '#fff' },
+  warning: { backgroundColor: colors.warning, color: '#fff' },
+  error:   { backgroundColor: colors.destructive, color: colors.destructiveFg },
+  info:    { backgroundColor: colors.info, color: '#fff' },
+});
+
+<div style={{ display: 'flex', gap: 8 }}>
+  <Badge sx={status.success}>Active</Badge>
+  <Badge sx={status.warning}>Pending</Badge>
+  <Badge sx={status.error}>Failed</Badge>
+  <Badge sx={status.info}>Draft</Badge>
+</div>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  pill: { borderRadius: '9999px' },
+});
+
+<Badge sx={custom.pill} variant="solid">Pill</Badge>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'solid' \| 'outline' \| 'soft'` | `'soft'` | Visual style |
+| `size` | `'sm' \| 'md'` | `'md'` | Size preset |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+| `children` | `ReactNode` | — | Badge content |
+
+## Accessibility
+
+- Renders a `<span>` element with no implicit ARIA role.
+- If the badge communicates status or count information that is not otherwise available to screen readers, add `aria-label` to the containing element or use a visually-hidden description.
+- Do not use Badge as a standalone interactive element — it has no keyboard or click behavior.
+
+This is an RSC-safe component — it ships no JavaScript to the browser.

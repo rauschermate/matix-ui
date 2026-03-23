@@ -1,0 +1,70 @@
+// No "use client" directive — this is a server component
+
+import * as stylex from '@stylexjs/stylex';
+import type { StyleXStyles } from '@stylexjs/stylex';
+import { styles } from './avatar.styles';
+
+// ── Types ──────────────────────────────────────────────────────────
+
+type AvatarSize = 'sm' | 'md' | 'lg';
+
+interface AvatarProps {
+  /** Image source URL */
+  src?: string;
+  /** Alt text for the image — required for accessibility when src is set */
+  alt?: string;
+  /** Fallback content displayed when no image is available (initials or icon) */
+  fallback?: React.ReactNode;
+  size?: AvatarSize;
+  /** StyleX style override — always wins over internal styles */
+  sx?: StyleXStyles;
+}
+
+// ── Component ──────────────────────────────────────────────────────
+//
+// CSS-only fallback pattern: the image sits above the fallback layer.
+// When the image fails to load (onerror) or is absent, the fallback is
+// visible underneath. This is a pure server-side solution — no state needed.
+//
+// NOTE: True image error detection (hiding the broken image, showing fallback)
+// requires client JS. For a server component, we layer the fallback below the
+// image — the browser will show the fallback text through the broken image area
+// naturally on most browsers, or consumers can add an onError handler if using
+// in a client context. For a fully controlled experience, see the client-side
+// Avatar variant in a future iteration.
+
+export function Avatar({
+  src,
+  alt = '',
+  fallback,
+  size = 'md',
+  sx: overrideSx,
+}: AvatarProps) {
+  return (
+    <span
+      role="img"
+      aria-label={alt || undefined}
+      {...stylex.props(
+        styles.root,
+        styles[size],
+        overrideSx,
+      )}
+    >
+      {/* Fallback layer — always rendered, sits behind the image */}
+      {fallback != null && (
+        <span aria-hidden="true" {...stylex.props(styles.fallback)}>
+          {fallback}
+        </span>
+      )}
+      {/* Image layer — overlays the fallback when it loads successfully */}
+      {src && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={src}
+          alt={alt}
+          {...stylex.props(styles.image)}
+        />
+      )}
+    </span>
+  );
+}

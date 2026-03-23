@@ -1,0 +1,85 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import userEvent from '@testing-library/user-event';
+import { Tabs } from './tabs';
+
+function BasicTabs() {
+  return (
+    <Tabs.Root defaultValue="tab1">
+      <Tabs.List>
+        <Tabs.Tab value="tab1">Tab 1</Tabs.Tab>
+        <Tabs.Tab value="tab2">Tab 2</Tabs.Tab>
+        <Tabs.Tab value="tab3">Tab 3</Tabs.Tab>
+      </Tabs.List>
+      <Tabs.Panel value="tab1">Panel 1 content</Tabs.Panel>
+      <Tabs.Panel value="tab2">Panel 2 content</Tabs.Panel>
+      <Tabs.Panel value="tab3">Panel 3 content</Tabs.Panel>
+    </Tabs.Root>
+  );
+}
+
+describe('Tabs', () => {
+  it('renders without crashing', () => {
+    render(<BasicTabs />);
+    expect(screen.getByRole('tablist')).toBeDefined();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<BasicTabs />);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('renders all tabs', () => {
+    render(<BasicTabs />);
+    expect(screen.getByRole('tab', { name: 'Tab 1' })).toBeDefined();
+    expect(screen.getByRole('tab', { name: 'Tab 2' })).toBeDefined();
+    expect(screen.getByRole('tab', { name: 'Tab 3' })).toBeDefined();
+  });
+
+  it('shows first tab panel by default', () => {
+    render(<BasicTabs />);
+    expect(screen.getByText('Panel 1 content')).toBeDefined();
+  });
+
+  it('switches panels on tab click', async () => {
+    const user = userEvent.setup();
+    render(<BasicTabs />);
+    await user.click(screen.getByRole('tab', { name: 'Tab 2' }));
+    expect(screen.getByText('Panel 2 content')).toBeDefined();
+  });
+
+  it('marks active tab as selected', async () => {
+    const user = userEvent.setup();
+    render(<BasicTabs />);
+    const tab1 = screen.getByRole('tab', { name: 'Tab 1' });
+    expect(tab1.getAttribute('aria-selected')).toBe('true');
+    await user.click(screen.getByRole('tab', { name: 'Tab 2' }));
+    expect(screen.getByRole('tab', { name: 'Tab 2' }).getAttribute('aria-selected')).toBe('true');
+    expect(tab1.getAttribute('aria-selected')).toBe('false');
+  });
+
+  it('supports keyboard navigation with arrow keys', async () => {
+    const user = userEvent.setup();
+    render(<BasicTabs />);
+    screen.getByRole('tab', { name: 'Tab 1' }).focus();
+    await user.keyboard('{ArrowRight}');
+    expect(document.activeElement).toBe(screen.getByRole('tab', { name: 'Tab 2' }));
+  });
+
+  it('supports disabled tabs', async () => {
+    const user = userEvent.setup();
+    render(
+      <Tabs.Root defaultValue="tab1">
+        <Tabs.List>
+          <Tabs.Tab value="tab1">Tab 1</Tabs.Tab>
+          <Tabs.Tab value="tab2" disabled>Tab 2</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="tab1">Panel 1</Tabs.Panel>
+        <Tabs.Panel value="tab2">Panel 2</Tabs.Panel>
+      </Tabs.Root>
+    );
+    const tab2 = screen.getByRole('tab', { name: 'Tab 2' });
+    expect(tab2.getAttribute('aria-disabled')).toBe('true');
+  });
+});

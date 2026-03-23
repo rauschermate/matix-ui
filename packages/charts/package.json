@@ -1,0 +1,26 @@
+{
+  "name": "@matix/charts",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@matix/tokens": "workspace:*",
+    "@matix/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "@stylexjs/stylex": ">=0.10.0",
+    "react": ">=18",
+    "uplot": ">=1.6.0"
+  }
+}

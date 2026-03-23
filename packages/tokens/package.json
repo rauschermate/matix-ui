@@ -1,0 +1,49 @@
+{
+  "name": "@matix/tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./colors.stylex": {
+      "development": "./src/colors.stylex.ts",
+      "default": "./src/colors.stylex.ts"
+    },
+    "./motion.stylex": {
+      "development": "./src/motion.stylex.ts",
+      "default": "./src/motion.stylex.ts"
+    },
+    "./shadows.stylex": {
+      "development": "./src/shadows.stylex.ts",
+      "default": "./src/shadows.stylex.ts"
+    },
+    "./spacing.stylex": {
+      "development": "./src/spacing.stylex.ts",
+      "default": "./src/spacing.stylex.ts"
+    },
+    "./radii.stylex": {
+      "development": "./src/radii.stylex.ts",
+      "default": "./src/radii.stylex.ts"
+    },
+    "./typography.stylex": {
+      "development": "./src/typography.stylex.ts",
+      "default": "./src/typography.stylex.ts"
+    },
+    "./z-index.stylex": {
+      "development": "./src/z-index.stylex.ts",
+      "default": "./src/z-index.stylex.ts"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@stylexjs/stylex": ">=0.10.0"
+  }
+}

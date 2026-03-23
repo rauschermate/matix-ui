@@ -1,0 +1,87 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import userEvent from '@testing-library/user-event';
+import { Dialog } from './dialog';
+
+function BasicDialog() {
+  return (
+    <Dialog.Root>
+      <Dialog.Trigger>Open Dialog</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Popup>
+          <Dialog.Title>Dialog Title</Dialog.Title>
+          <Dialog.Description>Dialog description text.</Dialog.Description>
+          <Dialog.Close>Close</Dialog.Close>
+        </Dialog.Popup>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+describe('Dialog', () => {
+  it('renders trigger without crashing', () => {
+    render(<BasicDialog />);
+    expect(screen.getByRole('button', { name: 'Open Dialog' })).toBeDefined();
+  });
+
+  it('dialog is not visible initially', () => {
+    render(<BasicDialog />);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('opens on trigger click', async () => {
+    const user = userEvent.setup();
+    render(<BasicDialog />);
+    await user.click(screen.getByRole('button', { name: 'Open Dialog' }));
+    await waitFor(() => {
+      expect(screen.getByRole('dialog')).toBeDefined();
+    });
+  });
+
+  it('has no accessibility violations when open', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<BasicDialog />);
+    await user.click(screen.getByRole('button', { name: 'Open Dialog' }));
+    await waitFor(() => screen.getByRole('dialog'));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('closes when close button is clicked', async () => {
+    const user = userEvent.setup();
+    render(<BasicDialog />);
+    await user.click(screen.getByRole('button', { name: 'Open Dialog' }));
+    await waitFor(() => screen.getByRole('dialog'));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull();
+    });
+  });
+
+  it('closes on Escape key press', async () => {
+    const user = userEvent.setup();
+    render(<BasicDialog />);
+    await user.click(screen.getByRole('button', { name: 'Open Dialog' }));
+    await waitFor(() => screen.getByRole('dialog'));
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).toBeNull();
+    });
+  });
+
+  it('renders title and description when open', async () => {
+    const user = userEvent.setup();
+    render(<BasicDialog />);
+    await user.click(screen.getByRole('button', { name: 'Open Dialog' }));
+    await waitFor(() => {
+      expect(screen.getByText('Dialog Title')).toBeDefined();
+      expect(screen.getByText('Dialog description text.')).toBeDefined();
+    });
+  });
+
+  it('has accessible closed state', async () => {
+    const { container } = render(<BasicDialog />);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});

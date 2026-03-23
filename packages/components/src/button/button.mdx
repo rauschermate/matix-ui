@@ -1,0 +1,95 @@
+---
+title: Button
+description: A clickable element that triggers an action.
+source: packages/components/src/button
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Button } from '@matix/components/button';
+```
+
+## Usage
+
+```tsx live
+<Button variant="solid">Click me</Button>
+```
+
+## Variants
+
+Buttons come in five visual variants.
+
+```tsx live
+<div style={{ display: 'flex', gap: 8 }}>
+  <Button variant="solid">Solid</Button>
+  <Button variant="outline">Outline</Button>
+  <Button variant="ghost">Ghost</Button>
+  <Button variant="soft">Soft</Button>
+  <Button variant="link">Link</Button>
+</div>
+```
+
+## Sizes
+
+```tsx live
+<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+  <Button size="xs">Extra Small</Button>
+  <Button size="sm">Small</Button>
+  <Button size="md">Medium</Button>
+  <Button size="lg">Large</Button>
+</div>
+```
+
+## Disabled
+
+```tsx live
+<div style={{ display: 'flex', gap: 8 }}>
+  <Button variant="solid" disabled>Solid</Button>
+  <Button variant="outline" disabled>Outline</Button>
+  <Button variant="ghost" disabled>Ghost</Button>
+</div>
+```
+
+## Custom Styles
+
+Use the `sx` prop to override styles. Your styles always win over internal styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  pill: { borderRadius: '9999px', paddingInline: '24px' },
+});
+
+<Button sx={custom.pill}>Pill Button</Button>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link'` | `'solid'` | Visual style |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+| `disabled` | `boolean` | `false` | Disables the button |
+| `sx` | `StyleXStyles` | — | StyleX style override. Always applied last — wins over internal styles. |
+| `children` | `ReactNode` | — | Button label or content |
+| `onClick` | `MouseEventHandler` | — | Click handler |
+| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | HTML button type |
+
+All other props are forwarded to the underlying `<button>` element.
+
+## Accessibility
+
+- Renders a native `<button>` element by default.
+- Disabled state applies `aria-disabled` and prevents all pointer and keyboard interaction.
+- Focus ring is visible only on keyboard navigation (`:focus-visible`) — never on mouse click.
+- Inherits all Base UI Button accessibility behaviors, including ARIA role and keyboard handling.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Enter` | Activates the button |
+| `Space` | Activates the button |

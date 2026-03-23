@@ -1,0 +1,112 @@
+import { render, screen, act } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import { describe, it, expect, vi } from 'vitest';
+import { ToastProvider, useToast } from './toast';
+
+function ToastTrigger({ title = 'Test toast', variant }: { title?: string; variant?: string }) {
+  const { toast } = useToast();
+  return (
+    <button onClick={() => toast({ title, variant: variant as never })}>
+      Show toast
+    </button>
+  );
+}
+
+function Wrapper({ children }: { children: React.ReactNode }) {
+  return <ToastProvider>{children}</ToastProvider>;
+}
+
+describe('Toast', () => {
+  it('renders ToastProvider without crashing', () => {
+    render(<Wrapper><div>content</div></Wrapper>);
+    expect(screen.getByText('content')).toBeInTheDocument();
+  });
+
+  it('shows toast when triggered', async () => {
+    const { user } = render(
+      <Wrapper>
+        <ToastTrigger title="Hello toast" />
+      </Wrapper>
+    );
+    await user.click(screen.getByText('Show toast'));
+    expect(screen.getByText('Hello toast')).toBeInTheDocument();
+  });
+
+  it('passes axe audit when toast is shown', async () => {
+    const { container, user } = render(
+      <Wrapper>
+        <ToastTrigger title="Accessible toast" />
+      </Wrapper>
+    );
+    await user.click(screen.getByText('Show toast'));
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it('dismisses toast on close button click', async () => {
+    const { user } = render(
+      <Wrapper>
+        <ToastTrigger title="Dismissible" />
+      </Wrapper>
+    );
+    await user.click(screen.getByText('Show toast'));
+    expect(screen.getByText('Dismissible')).toBeInTheDocument();
+    await user.click(screen.getByLabelText('Dismiss notification'));
+    expect(screen.queryByText('Dismissible')).not.toBeInTheDocument();
+  });
+
+  it('auto-dismisses after duration', async () => {
+    vi.useFakeTimers();
+    const { user } = render(
+      <Wrapper>
+        <ToastTrigger title="Auto-dismiss" />
+      </Wrapper>
+    );
+    await user.click(screen.getByText('Show toast'));
+    expect(screen.getByText('Auto-dismiss')).toBeInTheDocument();
+    act(() => { vi.advanceTimersByTime(5001); });
+    expect(screen.queryByText('Auto-dismiss')).not.toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('renders success variant', async () => {
+    const { user } = render(
+      <Wrapper>
+        <ToastTrigger title="Success!" variant="success" />
+      </Wrapper>
+    );
+    await user.click(screen.getByText('Show toast'));
+    expect(screen.getByText('Success!')).toBeInTheDocument();
+  });
+
+  it('renders error variant', async () => {
+    const { user } = render(
+      <Wrapper>
+        <ToastTrigger title="Error!" variant="error" />
+      </Wrapper>
+    );
+    await user.click(screen.getByText('Show toast'));
+    expect(screen.getByText('Error!')).toBeInTheDocument();
+  });
+
+  it('throws if useToast is used outside ToastProvider', () => {
+    const consoleSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    expect(() => {
+      render(<ToastTrigger />);
+    }).toThrow('useToast must be used within a ToastProvider');
+    consoleSpy.mockRestore();
+  });
+
+  it('stacks multiple toasts', async () => {
+    const { user } = render(
+      <Wrapper>
+        <ToastTrigger title="Toast 1" />
+        <ToastTrigger title="Toast 2" />
+      </Wrapper>
+    );
+    await user.click(screen.getAllByText('Show toast')[0]);
+    await user.click(screen.getAllByText('Show toast')[1]);
+    expect(screen.getByText('Toast 1')).toBeInTheDocument();
+    expect(screen.getByText('Toast 2')).toBeInTheDocument();
+  });
+});

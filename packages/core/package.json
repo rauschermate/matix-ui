@@ -1,0 +1,35 @@
+{
+  "name": "@matix/core",
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": ["*.css"],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    },
+    "./animation/keyframes": {
+      "types": "./dist/animation/keyframes.d.ts",
+      "development": "./src/animation/keyframes.ts",
+      "default": "./dist/animation/keyframes.js"
+    },
+    "./animation/styles": {
+      "types": "./dist/animation/styles.d.ts",
+      "development": "./src/animation/styles.ts",
+      "default": "./dist/animation/styles.js"
+    }
+  },
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@matix/tokens": "workspace:*"
+  },
+  "peerDependencies": {
+    "@stylexjs/stylex": ">=0.10.0",
+    "react": ">=18"
+  }
+}

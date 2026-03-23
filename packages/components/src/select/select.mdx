@@ -1,0 +1,147 @@
+# Select
+
+A dropdown select input. Wraps Base UI `Select` with StyleX styling. Supports single selection and data-driven option rendering.
+
+## Usage
+
+```tsx
+import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/components/select';
+
+// Data-driven (recommended for simple cases)
+<Select
+  placeholder="Pick a fruit"
+  options={[
+    { value: 'apple', label: 'Apple' },
+    { value: 'banana', label: 'Banana' },
+    { value: 'cherry', label: 'Cherry' },
+  ]}
+/>
+
+// Compositional (for groups, separators, custom rendering)
+<Select placeholder="Pick a fruit">
+  <SelectGroup label="Top picks">
+    <SelectItem value="apple">Apple</SelectItem>
+    <SelectItem value="banana">Banana</SelectItem>
+  </SelectGroup>
+  <SelectSeparator />
+  <SelectItem value="other" disabled>Other (unavailable)</SelectItem>
+</Select>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `SelectOption[]` | — | Data-driven option list |
+| `placeholder` | `string` | `"Select…"` | Placeholder text when no value selected |
+| `value` | `string` | — | Controlled value |
+| `defaultValue` | `string` | — | Uncontrolled default value |
+| `onValueChange` | `(value: string) => void` | — | Called when selection changes |
+| `disabled` | `boolean` | `false` | Disables the trigger |
+| `sx` | `StyleXStyles` | — | StyleX override for the trigger |
+
+## Variants
+
+### Default (uncontrolled)
+
+```tsx
+<Select defaultValue="apple" options={options} />
+```
+
+### Controlled
+
+```tsx
+const [value, setValue] = useState('');
+<Select value={value} onValueChange={setValue} options={options} />
+```
+
+### With groups
+
+```tsx
+<Select>
+  <SelectGroup label="Fruits">
+    <SelectItem value="apple">Apple</SelectItem>
+    <SelectItem value="banana">Banana</SelectItem>
+  </SelectGroup>
+  <SelectGroup label="Vegetables">
+    <SelectItem value="carrot">Carrot</SelectItem>
+  </SelectGroup>
+</Select>
+```
+
+## Performance
+
+For lists exceeding **100 items**, render options virtualized rather than as static DOM nodes. Mounting hundreds of `<li>` elements at once costs initial paint time and memory.
+
+### Virtualization with @tanstack/react-virtual
+
+```tsx
+import { useVirtualizer } from '@tanstack/react-virtual';
+import { Select } from '@matix/components/select';
+import { Select as BaseSelect } from '@base-ui-components/react/select';
+
+const ITEM_HEIGHT = 36; // px — must match the CSS height of SelectItem
+
+function VirtualizedSelect({ options }: { options: SelectOption[] }) {
+  const parentRef = useRef<HTMLDivElement>(null);
+
+  const virtualizer = useVirtualizer({
+    count: options.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => ITEM_HEIGHT,
+    overscan: 5,
+  });
+
+  return (
+    <BaseSelect.Root>
+      <BaseSelect.Trigger>...</BaseSelect.Trigger>
+      <BaseSelect.Portal>
+        <BaseSelect.Positioner>
+          <BaseSelect.Popup>
+            {/* Fixed-height scroll container */}
+            <div
+              ref={parentRef}
+              style={{ height: '320px', overflowY: 'auto' }}
+            >
+              {/* Spacer div that represents total list height */}
+              <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
+                {virtualizer.getVirtualItems().map((virtualRow) => {
+                  const opt = options[virtualRow.index];
+                  return (
+                    <BaseSelect.Item
+                      key={opt.value}
+                      value={opt.value}
+                      style={{
+                        position: 'absolute',
+                        top: virtualRow.start,
+                        left: 0,
+                        right: 0,
+                        height: ITEM_HEIGHT,
+                      }}
+                    >
+                      <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
+                    </BaseSelect.Item>
+                  );
+                })}
+              </div>
+            </div>
+          </BaseSelect.Popup>
+        </BaseSelect.Positioner>
+      </BaseSelect.Portal>
+    </BaseSelect.Root>
+  );
+}
+```
+
+> **Rule:** Use virtualization for any list with more than 100 items. Below that threshold, the standard `options` prop renders all items eagerly — the DOM overhead is negligible and avoids the complexity of virtual scroll.
+
+## Accessibility
+
+- Built on Base UI `Select` — full WAI-ARIA `combobox` / `listbox` pattern
+- Keyboard: `Enter`/`Space` to open, arrow keys to navigate, `Enter` to select, `Escape` to close
+- All options receive `role="option"` and `aria-selected`
+- Selected option gets a visible check indicator
+
+## Theming
+
+Use the `sx` prop on `<Select>` to override trigger styles, or build your own trigger using the Base UI primitives directly.

@@ -1,0 +1,103 @@
+---
+title: Toggle
+description: A two-state button that switches between pressed and unpressed.
+source: packages/components/src/toggle
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Toggle } from '@matix/components/toggle';
+```
+
+## Usage
+
+```tsx live
+<Toggle>Bold</Toggle>
+```
+
+## Variants
+
+Toggle shares the same visual variants as Button.
+
+```tsx live
+<div style={{ display: 'flex', gap: 8 }}>
+  <Toggle variant="solid">Solid</Toggle>
+  <Toggle variant="outline">Outline</Toggle>
+  <Toggle variant="ghost">Ghost</Toggle>
+  <Toggle variant="soft">Soft</Toggle>
+</div>
+```
+
+## Sizes
+
+```tsx live
+<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+  <Toggle size="xs">XS</Toggle>
+  <Toggle size="sm">Sm</Toggle>
+  <Toggle size="md">Md</Toggle>
+  <Toggle size="lg">Lg</Toggle>
+</div>
+```
+
+## Controlled
+
+```tsx live
+import { useState } from 'react';
+
+function ControlledToggle() {
+  const [pressed, setPressed] = useState(false);
+  return (
+    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+      <Toggle
+        pressed={pressed}
+        onPressedChange={setPressed}
+        variant="outline"
+      >
+        {pressed ? 'On' : 'Off'}
+      </Toggle>
+      <span style={{ fontSize: 13 }}>State: {String(pressed)}</span>
+    </div>
+  );
+}
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  bold: { fontWeight: 700, letterSpacing: '-0.01em' },
+});
+
+<Toggle sx={custom.bold} variant="outline">B</Toggle>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'soft'` | `'ghost'` | Visual style |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+| `pressed` | `boolean` | — | Controlled pressed state |
+| `defaultPressed` | `boolean` | `false` | Initial pressed state (uncontrolled) |
+| `onPressedChange` | `(pressed: boolean) => void` | — | Called when pressed state changes |
+| `disabled` | `boolean` | `false` | Disables the toggle |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+| `children` | `ReactNode` | — | Toggle content |
+
+## Accessibility
+
+- Renders a `<button>` element with `aria-pressed` set to the current state.
+- Pressed state is communicated to screen readers via `aria-pressed="true"` / `aria-pressed="false"`.
+- Disabled state sets `aria-disabled` and blocks interaction.
+- Focus ring visible on keyboard navigation only.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Enter` | Toggles the pressed state |
+| `Space` | Toggles the pressed state |

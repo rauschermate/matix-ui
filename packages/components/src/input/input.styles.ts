@@ -1,0 +1,101 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+import { spacing, radii, fontSize } from '@matix/tokens';
+
+export const styles = stylex.create({
+  wrapper: {
+    position: 'relative',
+    display: 'inline-flex',
+    alignItems: 'center',
+    width: '100%',
+  },
+
+  base: {
+    display: 'block',
+    width: '100%',
+    fontFamily: 'inherit',
+    fontWeight: 400,
+    backgroundColor: {
+      default: colors.bgBase,
+      ':hover': colors.bgSubtle,
+      ':focus': colors.bgBase,
+    },
+    color: colors.fgBase,
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: {
+      default: colors.border,
+      ':hover': colors.borderFocus,
+      ':focus': colors.borderFocus,
+    },
+    borderRadius: radii.md,
+    outline: 'none',
+    appearance: 'none',
+    boxSizing: 'border-box',
+    '::placeholder': {
+      color: colors.fgMuted,
+    },
+    ':disabled': {
+      opacity: 0.5,
+      cursor: 'not-allowed',
+      backgroundColor: colors.bgSubtle,
+    },
+    ':focus-visible': {
+      boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
+  },
+
+  // Sizes
+  sm: {
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['2.5'],
+    fontSize: fontSize.sm,
+    height: '32px',
+  },
+  md: {
+    paddingBlock: spacing['2'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.base,
+    height: '36px',
+  },
+  lg: {
+    paddingBlock: spacing['2.5'],
+    paddingInline: spacing['4'],
+    fontSize: fontSize.md,
+    height: '40px',
+  },
+
+  // Adornment padding adjustments
+  withPrefix: {
+    paddingInlineStart: spacing['8'],
+  },
+  withSuffix: {
+    paddingInlineEnd: spacing['8'],
+  },
+
+  // Adornment containers
+  adornment: {
+    position: 'absolute',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: colors.fgMuted,
+    pointerEvents: 'none',
+    userSelect: 'none',
+  },
+  prefixAdornment: {
+    insetInlineStart: spacing['2.5'],
+  },
+  suffixAdornment: {
+    insetInlineEnd: spacing['2.5'],
+  },
+
+  // Invalid state
+  invalid: {
+    borderColor: {
+      default: colors.destructive,
+      ':focus': colors.destructive,
+      ':hover': colors.destructive,
+    },
+  },
+});

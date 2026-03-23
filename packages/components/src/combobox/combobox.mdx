@@ -1,0 +1,205 @@
+# Combobox
+
+An autocomplete input that filters options as the user types. Built with native elements and full ARIA attributes — no Base UI primitive (no such primitive exists for combobox).
+
+## Usage
+
+```tsx
+import { Combobox } from '@matix/components/combobox';
+
+const fruits = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'cherry', label: 'Cherry' },
+];
+
+// Uncontrolled
+<Combobox
+  options={fruits}
+  placeholder="Search fruits…"
+  aria-label="Fruit"
+/>
+
+// Controlled selection
+<Combobox
+  options={fruits}
+  value={selectedValue}
+  onValueChange={setSelectedValue}
+  aria-label="Fruit"
+/>
+
+// Controlled input + selection
+<Combobox
+  options={fruits}
+  inputValue={query}
+  onInputChange={setQuery}
+  value={selectedValue}
+  onValueChange={setSelectedValue}
+  aria-label="Fruit"
+/>
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `options` | `ComboboxOption[]` | required | List of options |
+| `value` | `string` | — | Controlled selected value |
+| `onValueChange` | `(value: string) => void` | — | Called when option is selected |
+| `inputValue` | `string` | — | Controlled input value (for external filtering) |
+| `onInputChange` | `(value: string) => void` | — | Called on every keystroke |
+| `placeholder` | `string` | `"Search…"` | Input placeholder |
+| `emptyMessage` | `ReactNode` | `"No options found."` | Message when filter returns no results |
+| `disabled` | `boolean` | `false` | Disables the input |
+| `sx` | `StyleXStyles` | — | StyleX override for the input |
+
+## Keyboard Interaction
+
+| Key | Action |
+|---|---|
+| `↓` / `↑` | Navigate options |
+| `Enter` | Select highlighted option |
+| `Escape` | Close listbox |
+| `Tab` | Close listbox, move focus |
+| `Any character` | Filter options |
+
+## Accessibility
+
+- Input has `role="combobox"`, `aria-expanded`, `aria-controls`, `aria-activedescendant`, `aria-autocomplete="list"`
+- Listbox has `role="listbox"`
+- Each option has `role="option"`, `aria-selected`, `aria-disabled`
+- Focus never leaves the input — keyboard users navigate via `aria-activedescendant`
+
+## Performance
+
+For lists exceeding **100 items**, use virtualization. The Combobox renders a filtered `<ul>` into the DOM on every keystroke — large unvirtualized lists cause measurable paint jank.
+
+### Virtualization with @tanstack/react-virtual
+
+The Combobox is a custom component (no Base UI wrapper), so you have full control of the listbox rendering. The pattern is straightforward:
+
+```tsx
+import { useState, useRef } from 'react';
+import { useVirtualizer } from '@tanstack/react-virtual';
+import type { ComboboxOption } from '@matix/components/combobox';
+
+const ITEM_HEIGHT = 36; // matches CSS height of option items
+
+interface VirtualComboboxProps {
+  options: ComboboxOption[];
+}
+
+function VirtualCombobox({ options }: VirtualComboboxProps) {
+  const [query, setQuery] = useState('');
+  const [open, setOpen] = useState(false);
+  const listRef = useRef<HTMLUListElement>(null);
+
+  const filtered = options.filter((opt) =>
+    opt.label.toLowerCase().includes(query.toLowerCase())
+  );
+
+  const virtualizer = useVirtualizer({
+    count: filtered.length,
+    getScrollElement: () => listRef.current,
+    estimateSize: () => ITEM_HEIGHT,
+    overscan: 10,
+  });
+
+  return (
+    <div style={{ position: 'relative' }}>
+      <input
+        role="combobox"
+        aria-expanded={open}
+        aria-autocomplete="list"
+        value={query}
+        onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        placeholder="Search…"
+      />
+      {open && filtered.length > 0 && (
+        <ul
+          ref={listRef}
+          role="listbox"
+          style={{
+            position: 'absolute',
+            top: '100%',
+            left: 0,
+            right: 0,
+            height: Math.min(filtered.length * ITEM_HEIGHT, 320),
+            overflowY: 'auto',
+            // ... your styles
+          }}
+        >
+          {/* Total height spacer */}
+          <li
+            aria-hidden="true"
+            style={{ height: virtualizer.getTotalSize(), position: 'relative', padding: 0 }}
+          >
+            {virtualizer.getVirtualItems().map((vRow) => {
+              const opt = filtered[vRow.index];
+              return (
+                <div
+                  key={opt.value}
+                  role="option"
+                  aria-selected={false}
+                  style={{
+                    position: 'absolute',
+                    top: vRow.start,
+                    left: 0,
+                    right: 0,
+                    height: ITEM_HEIGHT,
+                    display: 'flex',
+                    alignItems: 'center',
+                    padding: '0 10px',
+                    cursor: 'pointer',
+                  }}
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    setQuery(opt.label);
+                    setOpen(false);
+                  }}
+                >
+                  {opt.label}
+                </div>
+              );
+            })}
+          </li>
+        </ul>
+      )}
+    </div>
+  );
+}
+```
+
+> **Rule:** Virtualize when `options.length > 100`. For smaller lists, the built-in `<Combobox>` is optimal — the filtering is O(n) with no allocation overhead beyond string comparison.
+
+### Server-side filtering
+
+For very large datasets (thousands of items), filter on the server instead:
+
+```tsx
+const [query, setQuery] = useState('');
+const [options, setOptions] = useState<ComboboxOption[]>([]);
+
+// Debounce the API call
+useEffect(() => {
+  const t = setTimeout(async () => {
+    if (query.length < 2) return;
+    const results = await api.search(query);
+    setOptions(results);
+  }, 300);
+  return () => clearTimeout(t);
+}, [query]);
+
+<Combobox
+  options={options}
+  inputValue={query}
+  onInputChange={setQuery}
+  aria-label="Search users"
+/>
+```
+
+## Theming
+
+The `sx` prop overrides the input element. The listbox and options use internal StyleX styles that can be overridden by building a custom combobox using the same hook logic.

@@ -1,0 +1,51 @@
+import { render, screen } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import { describe, it, expect } from 'vitest';
+import { Progress } from './progress';
+
+describe('Progress', () => {
+  it('renders without crashing', () => {
+    render(<Progress aria-label="Loading" value={50} />);
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+  });
+
+  it('passes axe accessibility audit', async () => {
+    const { container } = render(<Progress aria-label="Loading" value={75} />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it('renders with label', () => {
+    render(<Progress label="Upload progress" value={40} />);
+    expect(screen.getByText('Upload progress')).toBeInTheDocument();
+  });
+
+  it('renders with value label', () => {
+    render(<Progress aria-label="Loading" value={60} showValue />);
+    expect(screen.getByText('60%')).toBeInTheDocument();
+  });
+
+  it('renders indeterminate state', () => {
+    render(<Progress aria-label="Loading" />);
+    const bar = screen.getByRole('progressbar');
+    expect(bar).toHaveAttribute('aria-valuenow', null as never);
+  });
+
+  it('renders size variants', () => {
+    const { rerender } = render(<Progress aria-label="Loading" value={50} size="sm" />);
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+    rerender(<Progress aria-label="Loading" value={50} size="lg" />);
+    expect(screen.getByRole('progressbar')).toBeInTheDocument();
+  });
+
+  it('forwards ref', () => {
+    let ref: HTMLDivElement | null = null;
+    render(<Progress aria-label="ref" value={50} ref={(el) => { ref = el; }} />);
+    expect(ref).toBeInstanceOf(HTMLDivElement);
+  });
+
+  it('sets correct aria-valuenow', () => {
+    render(<Progress aria-label="Loading" value={42} max={100} />);
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '42');
+  });
+});

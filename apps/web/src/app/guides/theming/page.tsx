@@ -1,0 +1,413 @@
+export const metadata = {
+  title: 'Theming — matix/ui',
+  description:
+    'How matix/ui theming works, creating custom themes with stylex.createTheme(), manual dark mode toggle, brand token customization, and high-contrast mode.',
+};
+
+export default function ThemingPage() {
+  return (
+    <article className="prose prose-zinc max-w-3xl mx-auto py-12 px-6">
+      <h1>Theming</h1>
+      <p>
+        matix/ui themes are browser-native. Light mode, dark mode, and
+        high-contrast mode are all handled via CSS media queries baked into the
+        token definitions — no JavaScript, no React context, no hydration
+        mismatch. The browser resolves the correct theme before first paint.
+      </p>
+
+      <hr />
+
+      <h2>How It Works</h2>
+      <p>
+        All color tokens are defined with{' '}
+        <code>stylex.defineVars()</code> in{' '}
+        <code>@matix/tokens</code>. Each token has three values:
+      </p>
+      <ul>
+        <li>
+          <strong>default</strong> — used in light mode
+        </li>
+        <li>
+          <strong><code>@media (prefers-color-scheme: dark)</code></strong> —
+          used when the OS is in dark mode
+        </li>
+        <li>
+          <strong><code>@media (forced-colors: active)</code></strong> —
+          used in Windows High Contrast Mode, mapped to system colors
+        </li>
+      </ul>
+
+      <pre><code>{`// @matix/tokens — colors.stylex.ts (abbreviated)
+import * as stylex from '@stylexjs/stylex';
+
+const DARK = '@media (prefers-color-scheme: dark)';
+const HC   = '@media (forced-colors: active)';
+
+export const colors = stylex.defineVars({
+  bgBase:       { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas'      },
+  fgBase:       { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText'  },
+  accent:       { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight'   },
+  accentFg:     { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText'},
+  border:       { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText'  },
+  destructive:  { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText'    },
+  // ... all color tokens follow this shape
+});
+`}</code></pre>
+
+      <p>
+        StyleX compiles these into nested <code>@media</code> rules inside the{' '}
+        <code>:root</code> declaration. No JavaScript runs. No context reads
+        happen. The browser does all the work.
+      </p>
+
+      <p>
+        Non-color tokens (spacing, radii, typography, motion, z-index) use{' '}
+        <code>stylex.defineConsts()</code> and are inlined at compile time —
+        they compile away entirely and add zero CSS variables.
+      </p>
+
+      <hr />
+
+      <h2>Creating a Custom Theme</h2>
+      <p>
+        Use <code>stylex.createTheme()</code> to override any subset of the
+        color tokens. Unspecified tokens fall back to their defaults.
+      </p>
+
+      <pre><code>{`// brand-theme.stylex.ts
+// NOTE: createTheme() calls must be in .stylex.ts files.
+// The StyleX compiler requires static analysis of these files.
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+
+export const brandTheme = stylex.createTheme(colors, {
+  accent:        '#6366f1',  // Indigo 500
+  accentFg:      '#ffffff',
+  accentHover:   '#4f46e5',  // Indigo 600
+  accentActive:  '#4338ca',  // Indigo 700
+  accentActive:  '#4338ca',
+  bgSubtle:      '#f5f3ff',  // Indigo 50
+  bgMuted:       '#ede9fe',  // Indigo 100
+  borderFocus:   '#6366f1',
+  // All other tokens keep their defaults
+});
+`}</code></pre>
+
+      <p>Apply the theme by spreading it onto any wrapping element:</p>
+
+      <pre><code>{`// app/layout.tsx (Next.js App Router)
+import '@matix/components/globals.css';
+import * as stylex from '@stylexjs/stylex';
+import { brandTheme } from '../tokens/brand-theme.stylex';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body {...stylex.props(brandTheme)}>
+        {children}
+      </body>
+    </html>
+  );
+}
+`}</code></pre>
+
+      <p>
+        The theme applies to all matix/ui components inside the wrapped
+        element. You can nest themes to scope them to specific subtrees.
+      </p>
+
+      <pre><code>{`// Scoping a theme to a specific section of the UI
+import * as stylex from '@stylexjs/stylex';
+import { brandTheme } from './brand-theme.stylex';
+
+export function MarketingSection({ children }: { children: React.ReactNode }) {
+  return (
+    <section {...stylex.props(brandTheme)}>
+      {children}
+    </section>
+  );
+}
+`}</code></pre>
+
+      <hr />
+
+      <h2>Manual Dark Mode Toggle</h2>
+      <p>
+        By default, matix/ui follows the OS <code>prefers-color-scheme</code>{' '}
+        setting automatically via CSS. If your product needs a manual dark mode
+        toggle (e.g., a button in the UI that lets users override the OS
+        setting), create a theme that replaces the light-mode values with the
+        dark-mode values:
+      </p>
+
+      <pre><code>{`// tokens/force-dark.stylex.ts
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+
+/**
+ * Applies dark mode regardless of OS preference.
+ * Apply this theme when the user has manually selected dark mode.
+ */
+export const forceDark = stylex.createTheme(colors, {
+  bgBase:       '#09090b',
+  bgSubtle:     '#18181b',
+  bgMuted:      '#27272a',
+  bgInverse:    '#fafafa',
+  fgBase:       '#fafafa',
+  fgSubtle:     '#a1a1aa',
+  fgMuted:      '#71717a',
+  fgInverse:    '#09090b',
+  accent:       '#fafafa',
+  accentFg:     '#18181b',
+  accentHover:  '#e4e4e7',
+  accentActive: '#d4d4d8',
+  border:       '#27272a',
+  borderSubtle: '#18181b',
+  borderFocus:  '#fafafa',
+  overlay:      'rgba(0,0,0,0.7)',
+});
+`}</code></pre>
+
+      <pre><code>{`// components/theme-provider.tsx
+'use client';
+
+import { useState } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import { forceDark } from '../tokens/force-dark.stylex';
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [isDark, setIsDark] = useState(false);
+
+  return (
+    <div {...stylex.props(isDark && forceDark)}>
+      <button onClick={() => setIsDark((d) => !d)}>
+        Toggle {isDark ? 'light' : 'dark'} mode
+      </button>
+      {children}
+    </div>
+  );
+}
+`}</code></pre>
+
+      <p>
+        When <code>isDark</code> is <code>false</code>, the element has no
+        theme applied and CSS media queries determine the color scheme as usual.
+        When <code>isDark</code> is <code>true</code>, the <code>forceDark</code>{' '}
+        theme overrides all color tokens to dark values — even on a
+        light-mode OS.
+      </p>
+
+      <p>
+        To persist the user's preference, write it to{' '}
+        <code>localStorage</code> and initialize from it:
+      </p>
+
+      <pre><code>{`// components/theme-provider.tsx (with persistence)
+'use client';
+
+import { useState, useEffect } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import { forceDark } from '../tokens/force-dark.stylex';
+
+type ColorScheme = 'system' | 'dark' | 'light';
+
+export function ThemeProvider({ children }: { children: React.ReactNode }) {
+  const [scheme, setScheme] = useState<ColorScheme>('system');
+
+  useEffect(() => {
+    const saved = localStorage.getItem('color-scheme') as ColorScheme | null;
+    if (saved) setScheme(saved);
+  }, []);
+
+  function toggle() {
+    const next: ColorScheme =
+      scheme === 'system' ? 'dark' : scheme === 'dark' ? 'light' : 'system';
+    setScheme(next);
+    localStorage.setItem('color-scheme', next);
+  }
+
+  return (
+    <div {...stylex.props(scheme === 'dark' && forceDark)}>
+      <button onClick={toggle}>
+        Mode: {scheme}
+      </button>
+      {children}
+    </div>
+  );
+}
+`}</code></pre>
+
+      <hr />
+
+      <h2>Brand Token Customization</h2>
+      <p>
+        The token shape in <code>@matix/tokens</code> is intentionally minimal.
+        Every token that varies between light and dark mode is a{' '}
+        <code>defineVars</code> CSS variable. All you need to do to apply a
+        brand color is override <code>accent</code>,{' '}
+        <code>accentFg</code>, <code>accentHover</code>, and{' '}
+        <code>accentActive</code>.
+      </p>
+
+      <pre><code>{`// Example: Violet brand
+export const violetTheme = stylex.createTheme(colors, {
+  accent:        '#7c3aed',  // Violet 600
+  accentFg:      '#ffffff',
+  accentHover:   '#6d28d9',  // Violet 700
+  accentActive:  '#5b21b6',  // Violet 800
+  bgSubtle:      '#f5f3ff',  // Violet 50
+  bgMuted:       '#ede9fe',  // Violet 100
+  borderFocus:   '#7c3aed',
+});
+
+// Example: Rose brand
+export const roseTheme = stylex.createTheme(colors, {
+  accent:        '#e11d48',  // Rose 600
+  accentFg:      '#ffffff',
+  accentHover:   '#be123c',  // Rose 700
+  accentActive:  '#9f1239',  // Rose 800
+  bgSubtle:      '#fff1f2',  // Rose 50
+  bgMuted:       '#ffe4e6',  // Rose 100
+  borderFocus:   '#e11d48',
+});
+`}</code></pre>
+
+      <p>
+        Because these are CSS variables scoped to a DOM element, you can even
+        apply different themes to different parts of the same page:
+      </p>
+
+      <pre><code>{`// Two themed sections on the same page
+<div {...stylex.props(violetTheme)}>
+  <Button variant="solid">Primary action</Button>   {/* violet */}
+</div>
+
+<div {...stylex.props(roseTheme)}>
+  <Button variant="solid">Danger action</Button>    {/* rose */}
+</div>
+`}</code></pre>
+
+      <hr />
+
+      <h2>High-Contrast Mode</h2>
+      <p>
+        matix/ui's color tokens handle Windows High Contrast Mode automatically
+        via the <code>forced-colors: active</code> media query. Every token maps
+        to a semantic system color:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Token category</th>
+            <th>System color used</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Backgrounds</td><td><code>Canvas</code></td></tr>
+          <tr><td>Text / foregrounds</td><td><code>CanvasText</code></td></tr>
+          <tr><td>Muted text</td><td><code>GrayText</code></td></tr>
+          <tr><td>Focus rings / accent</td><td><code>Highlight</code></td></tr>
+          <tr><td>Accent text</td><td><code>HighlightText</code></td></tr>
+          <tr><td>Borders</td><td><code>CanvasText</code></td></tr>
+          <tr><td>Semantic: destructive, success, warning, info</td><td><code>LinkText</code></td></tr>
+        </tbody>
+      </table>
+
+      <p>
+        When a user has forced colors enabled, the browser forces all CSS
+        properties that use these system colors to the user's chosen high-contrast
+        palette — no additional configuration required. matix/ui components will
+        be readable and usable in all Windows High Contrast themes out of the box.
+      </p>
+
+      <p>
+        If you create a custom theme with <code>createTheme()</code>, include
+        the <code>forced-colors</code> overrides:
+      </p>
+
+      <pre><code>{`// brand-theme.stylex.ts — with forced-colors support
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+
+const HC = '@media (forced-colors: active)';
+
+export const brandTheme = stylex.createTheme(colors, {
+  accent:      { default: '#6366f1', [HC]: 'Highlight'     },
+  accentFg:    { default: '#ffffff', [HC]: 'HighlightText'  },
+  accentHover: { default: '#4f46e5', [HC]: 'Highlight'      },
+  borderFocus: { default: '#6366f1', [HC]: 'Highlight'      },
+  bgSubtle:    { default: '#f5f3ff', [HC]: 'Canvas'         },
+  bgMuted:     { default: '#ede9fe', [HC]: 'Canvas'         },
+});
+`}</code></pre>
+
+      <p>
+        Without the <code>forced-colors</code> overrides, high-contrast mode
+        still works (the browser overrides any non-system color), but including
+        explicit mappings ensures your theme is intentional rather than letting
+        the browser guess.
+      </p>
+
+      <hr />
+
+      <h2>Important Constraints</h2>
+      <ul>
+        <li>
+          <strong><code>createTheme()</code> calls must be in <code>.stylex.ts</code> files.</strong>{' '}
+          The StyleX compiler requires static analysis of theme definitions. If
+          you put a <code>createTheme()</code> call in a regular{' '}
+          <code>.ts</code> or <code>.tsx</code> file, the compiler will not
+          process it correctly.
+        </li>
+        <li>
+          <strong>Import paths must be exact across package boundaries.</strong>{' '}
+          StyleX's static analysis is strict. If you import tokens as{' '}
+          <code>@matix/tokens</code> in one file and as a relative path in
+          another, <code>createTheme()</code> may not correctly associate the
+          theme with the token object.
+        </li>
+        <li>
+          <strong>Only <code>defineVars</code> tokens are themeable.</strong>{' '}
+          Spacing, radii, typography, motion, and z-index use{' '}
+          <code>defineConsts</code> and are inlined at compile time. You cannot
+          override them with <code>createTheme()</code>.
+        </li>
+      </ul>
+
+      <hr />
+
+      <h2>Summary</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Use case</th>
+            <th>Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Follow OS dark mode</td>
+            <td>Nothing — works automatically</td>
+          </tr>
+          <tr>
+            <td>Custom brand colors</td>
+            <td><code>stylex.createTheme(colors, &#123; accent: '...' &#125;)</code></td>
+          </tr>
+          <tr>
+            <td>Manual dark mode toggle</td>
+            <td><code>forceDark</code> theme applied conditionally</td>
+          </tr>
+          <tr>
+            <td>Scoped theme (one section)</td>
+            <td>Apply theme to a wrapper element, not the root</td>
+          </tr>
+          <tr>
+            <td>High-contrast mode</td>
+            <td>Automatic via <code>forced-colors</code> token values</td>
+          </tr>
+        </tbody>
+      </table>
+    </article>
+  );
+}

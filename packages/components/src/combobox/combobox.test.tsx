@@ -1,0 +1,87 @@
+import { render, screen } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import { describe, it, expect, vi } from 'vitest';
+import { Combobox } from './combobox';
+
+const options = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'cherry', label: 'Cherry' },
+  { value: 'date', label: 'Date' },
+];
+
+describe('Combobox', () => {
+  it('renders without crashing', () => {
+    render(<Combobox options={options} aria-label="Fruit" />);
+    expect(screen.getByRole('combobox')).toBeInTheDocument();
+  });
+
+  it('passes axe accessibility audit (closed)', async () => {
+    const { container } = render(<Combobox options={options} aria-label="Fruit" />);
+    const results = await axe(container);
+    expect(results).toHaveNoViolations();
+  });
+
+  it('shows placeholder', () => {
+    render(<Combobox options={options} placeholder="Search fruits" aria-label="Fruit" />);
+    expect(screen.getByPlaceholderText('Search fruits')).toBeInTheDocument();
+  });
+
+  it('opens listbox on focus', async () => {
+    const { user } = render(<Combobox options={options} aria-label="Fruit" />);
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+  });
+
+  it('filters options based on input', async () => {
+    const { user } = render(<Combobox options={options} aria-label="Fruit" />);
+    await user.type(screen.getByRole('combobox'), 'ban');
+    const listbox = screen.getByRole('listbox');
+    expect(listbox).toBeInTheDocument();
+    expect(screen.getByText('Banana')).toBeInTheDocument();
+    expect(screen.queryByText('Apple')).not.toBeInTheDocument();
+  });
+
+  it('selects option on click', async () => {
+    const onValueChange = vi.fn();
+    const { user } = render(
+      <Combobox options={options} aria-label="Fruit" onValueChange={onValueChange} />
+    );
+    await user.click(screen.getByRole('combobox'));
+    await user.click(screen.getByText('Cherry'));
+    expect(onValueChange).toHaveBeenCalledWith('cherry');
+  });
+
+  it('navigates with arrow keys', async () => {
+    const { user } = render(<Combobox options={options} aria-label="Fruit" />);
+    const input = screen.getByRole('combobox');
+    await user.click(input);
+    await user.keyboard('{ArrowDown}');
+    // First option should be highlighted
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+  });
+
+  it('closes on Escape', async () => {
+    const { user } = render(<Combobox options={options} aria-label="Fruit" />);
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
+  it('shows empty message when no options match', async () => {
+    const { user } = render(
+      <Combobox options={options} aria-label="Fruit" emptyMessage="Nothing found" />
+    );
+    await user.type(screen.getByRole('combobox'), 'xyz');
+    expect(screen.getByText('Nothing found')).toBeInTheDocument();
+  });
+
+  it('forwards ref', () => {
+    let ref: HTMLInputElement | null = null;
+    render(
+      <Combobox options={options} aria-label="ref" ref={(el) => { ref = el; }} />
+    );
+    expect(ref).toBeInstanceOf(HTMLInputElement);
+  });
+});

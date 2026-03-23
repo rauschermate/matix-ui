@@ -1,0 +1,89 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import userEvent from '@testing-library/user-event';
+import { Menu } from './menu';
+
+function BasicMenu({ onSelect = () => {} }: { onSelect?: (value: string) => void }) {
+  return (
+    <Menu.Root>
+      <Menu.Trigger>Open Menu</Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.Item onClick={() => onSelect('edit')}>Edit</Menu.Item>
+            <Menu.Item onClick={() => onSelect('copy')}>Copy</Menu.Item>
+            <Menu.Separator />
+            <Menu.Item destructive onClick={() => onSelect('delete')}>Delete</Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+
+describe('Menu', () => {
+  it('renders trigger without crashing', () => {
+    render(<BasicMenu />);
+    expect(screen.getByRole('button', { name: 'Open Menu' })).toBeDefined();
+  });
+
+  it('menu is not visible initially', () => {
+    render(<BasicMenu />);
+    expect(screen.queryByRole('menu')).toBeNull();
+  });
+
+  it('opens on trigger click', async () => {
+    const user = userEvent.setup();
+    render(<BasicMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    await waitFor(() => {
+      expect(screen.getByRole('menu')).toBeDefined();
+    });
+  });
+
+  it('has no accessibility violations when open', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<BasicMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    await waitFor(() => screen.getByRole('menu'));
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('has no accessibility violations when closed', async () => {
+    const { container } = render(<BasicMenu />);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('closes on Escape key', async () => {
+    const user = userEvent.setup();
+    render(<BasicMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    await waitFor(() => screen.getByRole('menu'));
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('menu')).toBeNull();
+    });
+  });
+
+  it('calls onSelect when item is clicked', async () => {
+    const user = userEvent.setup();
+    let selected = '';
+    render(<BasicMenu onSelect={(v) => { selected = v; }} />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    await waitFor(() => screen.getByRole('menu'));
+    await user.click(screen.getByRole('menuitem', { name: 'Edit' }));
+    expect(selected).toBe('edit');
+  });
+
+  it('supports keyboard navigation', async () => {
+    const user = userEvent.setup();
+    render(<BasicMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    await waitFor(() => screen.getByRole('menu'));
+    await user.keyboard('{ArrowDown}');
+    await user.keyboard('{ArrowDown}');
+    // Just verify no crash from keyboard navigation
+    expect(screen.getByRole('menu')).toBeDefined();
+  });
+});

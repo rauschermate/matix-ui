@@ -1,0 +1,79 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import userEvent from '@testing-library/user-event';
+import { Button } from './button';
+
+describe('Button', () => {
+  it('renders without crashing', () => {
+    render(<Button>Click me</Button>);
+    expect(screen.getByRole('button', { name: 'Click me' })).toBeDefined();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<Button>Accessible button</Button>);
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('renders all variants without accessibility violations', async () => {
+    const variants = ['solid', 'outline', 'ghost', 'soft', 'link'] as const;
+    for (const variant of variants) {
+      const { container } = render(<Button variant={variant}>Button</Button>);
+      expect(await axe(container)).toHaveNoViolations();
+    }
+  });
+
+  it('renders all sizes', () => {
+    const sizes = ['xs', 'sm', 'md', 'lg'] as const;
+    for (const size of sizes) {
+      const { unmount } = render(<Button size={size}>Button {size}</Button>);
+      expect(screen.getByRole('button', { name: `Button ${size}` })).toBeDefined();
+      unmount();
+    }
+  });
+
+  it('is disabled when disabled prop is set', () => {
+    render(<Button disabled>Disabled</Button>);
+    const btn = screen.getByRole('button', { name: 'Disabled' });
+    expect((btn as HTMLButtonElement).disabled).toBe(true);
+  });
+
+  it('calls onClick when clicked', async () => {
+    const user = userEvent.setup();
+    let clicked = false;
+    render(<Button onClick={() => { clicked = true; }}>Click me</Button>);
+    await user.click(screen.getByRole('button', { name: 'Click me' }));
+    expect(clicked).toBe(true);
+  });
+
+  it('does not call onClick when disabled', async () => {
+    const user = userEvent.setup();
+    let clicked = false;
+    render(<Button disabled onClick={() => { clicked = true; }}>Disabled</Button>);
+    await user.click(screen.getByRole('button', { name: 'Disabled' }));
+    expect(clicked).toBe(false);
+  });
+
+  it('can be triggered with keyboard Enter', async () => {
+    const user = userEvent.setup();
+    let clicked = false;
+    render(<Button onClick={() => { clicked = true; }}>Press Enter</Button>);
+    screen.getByRole('button', { name: 'Press Enter' }).focus();
+    await user.keyboard('{Enter}');
+    expect(clicked).toBe(true);
+  });
+
+  it('accepts sx override prop', () => {
+    // Just render without error — StyleX handles the merge
+    render(<Button sx={{ opacity: 0.9 }}>Styled</Button>);
+    expect(screen.getByRole('button', { name: 'Styled' })).toBeDefined();
+  });
+
+  it('forwards ref', () => {
+    let ref: HTMLButtonElement | null = null;
+    render(
+      <Button ref={(el) => { ref = el; }}>Ref button</Button>
+    );
+    expect(ref).not.toBeNull();
+  });
+});

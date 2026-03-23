@@ -1,0 +1,70 @@
+---
+title: Separator
+description: A visual divider between sections of content.
+source: packages/components/src/separator
+rsc: true
+---
+
+## Import
+
+```tsx
+import { Separator } from '@matix/components/separator';
+```
+
+## Usage
+
+```tsx live
+<div>
+  <p>Above the separator</p>
+  <Separator />
+  <p>Below the separator</p>
+</div>
+```
+
+## Orientation
+
+Separators can be horizontal (default) or vertical.
+
+```tsx live
+<div style={{ display: 'flex', gap: 16 }}>
+  <div>
+    <p>First</p>
+    <Separator orientation="horizontal" />
+    <p>Second</p>
+  </div>
+
+  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+    <span>Left</span>
+    <Separator orientation="vertical" style={{ height: '1em' }} />
+    <span>Right</span>
+  </div>
+</div>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  dashed: { borderStyle: 'dashed' },
+});
+
+<Separator sx={custom.dashed} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the separator |
+| `decorative` | `boolean` | `false` | When `true`, sets `role="none"` — use when the separator is purely visual |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+## Accessibility
+
+- Renders an `<hr>` element with `role="separator"` by default.
+- When `decorative={true}`, sets `role="none"` so screen readers skip it. Use this when the separator is a visual flourish rather than a meaningful content boundary.
+- `aria-orientation` is set automatically based on the `orientation` prop.
+
+This is an RSC-safe component — it ships no JavaScript to the browser.

@@ -1,0 +1,58 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+import { motion } from '@matix/tokens';
+
+const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
+
+const tooltipIn = stylex.keyframes({
+  from: { opacity: 0, transform: 'scale(0.95)' },
+  to: { opacity: 1, transform: 'scale(1)' },
+});
+
+const tooltipOut = stylex.keyframes({
+  from: { opacity: 1, transform: 'scale(1)' },
+  to: { opacity: 0, transform: 'scale(0.95)' },
+});
+
+export const styles = stylex.create({
+  popup: {
+    zIndex: 60,
+    backgroundColor: colors.bgInverse,
+    color: colors.fgInverse,
+    fontSize: '12px',
+    fontWeight: 500,
+    lineHeight: 1.4,
+    borderRadius: '6px',
+    paddingBlock: '6px',
+    paddingInline: '10px',
+    maxWidth: '240px',
+    pointerEvents: 'none',
+    userSelect: 'none',
+    boxShadow: `0 4px 12px rgba(0,0,0,0.15)`,
+  },
+
+  arrow: {
+    fill: colors.bgInverse,
+    width: '10px',
+    height: '5px',
+  },
+});
+
+export const overlayAnimations = stylex.create({
+  popup: {
+    animationName: {
+      default: tooltipIn,
+      [NO_MOTION]: 'none',
+    },
+    animationDuration: motion.durationFast,
+    animationTimingFunction: motion.easingDefault,
+    animationFillMode: 'both',
+
+    ':is([data-ending-style])': {
+      animationName: {
+        default: tooltipOut,
+        [NO_MOTION]: 'none',
+      },
+    },
+  },
+});

@@ -1,0 +1,36 @@
+# Input
+
+A styled text input. Wraps Base UI `Input` with StyleX styles. Supports three sizes and optional prefix/suffix adornments.
+
+## Usage
+
+```tsx
+import { Input } from '@matix/components/input';
+
+<Input placeholder="Enter your email…" type="email" />
+<Input size="sm" placeholder="Search…" prefix={<SearchIcon />} />
+<Input size="lg" suffix={<span>.com</span>} />
+```
+
+## Props
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input size |
+| `prefix` | `ReactNode` | — | Element rendered before the input |
+| `suffix` | `ReactNode` | — | Element rendered after the input |
+| `sx` | `StyleXStyles` | — | StyleX override for the input element |
+
+## With Field
+
+```tsx
+<Field label="Email" error={errors.email}>
+  <Input type="email" />
+</Field>
+```
+
+## Accessibility
+
+- Uses Base UI `Input` — inherits native `<input>` semantics
+- Focus ring via `focus-visible` CSS pseudo-class — no JS
+- Invalid state indicated via red border (driven by Base UI `invalid` state)

@@ -1,0 +1,53 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens';
+import { motion } from '@matix/tokens';
+
+const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
+
+export const styles = stylex.create({
+  root: {
+    width: '100%',
+  },
+
+  trigger: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '8px',
+    fontSize: '14px',
+    fontWeight: 500,
+    color: colors.fgBase,
+    cursor: 'pointer',
+    outline: 'none',
+    backgroundColor: 'transparent',
+    borderWidth: 0,
+    borderStyle: 'none',
+    padding: '0px',
+    userSelect: 'none',
+  },
+
+  triggerFocusVisible: {
+    boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    borderRadius: '4px',
+  },
+
+  triggerDisabled: {
+    opacity: 0.5,
+    cursor: 'not-allowed',
+    pointerEvents: 'none',
+  },
+
+  panel: {
+    overflow: 'hidden',
+  },
+});
+
+export const overlayAnimations = stylex.create({
+  panel: {
+    transitionProperty: 'height',
+    transitionDuration: {
+      default: motion.durationNormal,
+      [NO_MOTION]: '0s',
+    },
+    transitionTimingFunction: motion.easingDefault,
+  },
+});

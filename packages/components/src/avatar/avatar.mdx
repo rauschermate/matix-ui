@@ -1,0 +1,76 @@
+---
+title: Avatar
+description: A user profile image with an automatic text fallback.
+source: packages/components/src/avatar
+rsc: true
+---
+
+## Import
+
+```tsx
+import { Avatar } from '@matix/components/avatar';
+```
+
+## Usage
+
+```tsx live
+<Avatar
+  src="https://github.com/shadcn.png"
+  alt="shadcn"
+  fallback="SC"
+/>
+```
+
+## Fallback
+
+When the image fails to load or no `src` is provided, Avatar displays the `fallback` text (typically initials).
+
+```tsx live
+<div style={{ display: 'flex', gap: 8 }}>
+  <Avatar src="https://github.com/shadcn.png" alt="shadcn" fallback="SC" />
+  <Avatar fallback="JD" />
+  <Avatar src="/broken-url.png" alt="Broken" fallback="BR" />
+</div>
+```
+
+## Sizes
+
+```tsx live
+<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+  <Avatar size="xs" fallback="XS" />
+  <Avatar size="sm" fallback="SM" />
+  <Avatar size="md" fallback="MD" />
+  <Avatar size="lg" fallback="LG" />
+  <Avatar size="xl" fallback="XL" />
+</div>
+```
+
+## Custom Styles
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  square: { borderRadius: '4px' },
+});
+
+<Avatar fallback="SQ" sx={custom.square} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `src` | `string` | — | Image source URL |
+| `alt` | `string` | — | Alt text for the image. Required when `src` is provided. |
+| `fallback` | `string` | — | Text shown when the image fails to load (usually initials). |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Avatar size |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+
+## Accessibility
+
+- When `src` is provided, the `<img>` element requires a meaningful `alt` description.
+- The fallback text is rendered as visible text, not just `aria-label` — screen readers read it naturally.
+- The image load failure is handled via CSS — no JavaScript state. The CSS `object-fit` and `color` tokens handle the transition between image and fallback.
+
+This is an RSC-safe component — it ships no JavaScript to the browser.
