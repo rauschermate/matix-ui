@@ -58,11 +58,12 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
             className={(state) =>
               stylex.props(styles.indicator).className
             }
-          >
-            {(state) =>
-              state.checked === 'mixed' ? <IndeterminateIcon /> : <CheckIcon />
-            }
-          </BaseCheckbox.Indicator>
+            render={(indicatorProps, state) => (
+              <span {...indicatorProps}>
+                {state.indeterminate ? <IndeterminateIcon /> : <CheckIcon />}
+              </span>
+            )}
+          />
         </BaseCheckbox.Root>
         {label != null && (
           <span {...stylex.props(styles.label)}>{label}</span>
