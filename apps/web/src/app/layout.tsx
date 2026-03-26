@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
+import { SiteHeader } from '@/components/site-header';
 import './globals.css';
 
 export const metadata: Metadata = {
   title: 'matix/ui — High-Performance React Components',
-  description: 'Zero-runtime component library built on Base UI and StyleX.',
+  description:
+    'Zero-runtime component library built on Base UI and StyleX. Accessible, composable, fast.',
 };
 
 export default function RootLayout({
@@ -13,7 +15,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+      </body>
     </html>
   );
 }

@@ -11,7 +11,7 @@
   },
   "files": ["dist", "src"],
   "scripts": {
-    "build": "tsdown",
+    "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

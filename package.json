@@ -17,6 +17,11 @@
     "check-size": "node scripts/check-bundle-size.mjs"
   },
   "devDependencies": {
+    "@babel/plugin-transform-class-properties": "^7.28.6",
+    "@babel/plugin-transform-private-methods": "^7.28.6",
+    "@babel/plugin-transform-private-property-in-object": "^7.28.6",
+    "@babel/preset-react": "^7.28.5",
+    "@babel/preset-typescript": "^7.28.5",
     "@changesets/cli": "^2.27.0",
     "@stylexjs/babel-plugin": "^0.18.0",
     "@stylexjs/nextjs-plugin": "^0.11.1",
@@ -25,6 +30,7 @@
     "@testing-library/jest-dom": "^6.0.0",
     "@testing-library/react": "^16.0.0",
     "@types/node": "^25.5.0",
+    "babel-loader": "^10.1.1",
     "jsdom": "^25.0.0",
     "oxlint": "^0.16.0",
     "tsdown": "^0.21.4",

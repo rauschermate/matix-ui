@@ -1,5 +1,7 @@
 # Project: matix/ui
 
+always run `bun` never `npm`
+
 ## Commands
 
 - `bun install` — install deps

@@ -5,187 +5,187 @@
   "sideEffects": ["*.css"],
   "exports": {
     "./button": {
-      "types": "./dist/button/index.d.ts",
+      "types": "./src/button/index.ts",
       "development": "./src/button/index.ts",
       "default": "./dist/button/index.js"
     },
     "./toggle": {
-      "types": "./dist/toggle/index.d.ts",
+      "types": "./src/toggle/index.ts",
       "development": "./src/toggle/index.ts",
       "default": "./dist/toggle/index.js"
     },
     "./separator": {
-      "types": "./dist/separator/index.d.ts",
+      "types": "./src/separator/index.ts",
       "development": "./src/separator/index.ts",
       "default": "./dist/separator/index.js"
     },
     "./badge": {
-      "types": "./dist/badge/index.d.ts",
+      "types": "./src/badge/index.ts",
       "development": "./src/badge/index.ts",
       "default": "./dist/badge/index.js"
     },
     "./avatar": {
-      "types": "./dist/avatar/index.d.ts",
+      "types": "./src/avatar/index.ts",
       "development": "./src/avatar/index.ts",
       "default": "./dist/avatar/index.js"
     },
     "./skeleton": {
-      "types": "./dist/skeleton/index.d.ts",
+      "types": "./src/skeleton/index.ts",
       "development": "./src/skeleton/index.ts",
       "default": "./dist/skeleton/index.js"
     },
     "./spinner": {
-      "types": "./dist/spinner/index.d.ts",
+      "types": "./src/spinner/index.ts",
       "development": "./src/spinner/index.ts",
       "default": "./dist/spinner/index.js"
     },
     "./visually-hidden": {
-      "types": "./dist/visually-hidden/index.d.ts",
+      "types": "./src/visually-hidden/index.ts",
       "development": "./src/visually-hidden/index.ts",
       "default": "./dist/visually-hidden/index.js"
     },
     "./input": {
-      "types": "./dist/input/index.d.ts",
+      "types": "./src/input/index.ts",
       "development": "./src/input/index.ts",
       "default": "./dist/input/index.js"
     },
     "./textarea": {
-      "types": "./dist/textarea/index.d.ts",
+      "types": "./src/textarea/index.ts",
       "development": "./src/textarea/index.ts",
       "default": "./dist/textarea/index.js"
     },
     "./checkbox": {
-      "types": "./dist/checkbox/index.d.ts",
+      "types": "./src/checkbox/index.ts",
       "development": "./src/checkbox/index.ts",
       "default": "./dist/checkbox/index.js"
     },
     "./switch": {
-      "types": "./dist/switch/index.d.ts",
+      "types": "./src/switch/index.ts",
       "development": "./src/switch/index.ts",
       "default": "./dist/switch/index.js"
     },
     "./radio-group": {
-      "types": "./dist/radio-group/index.d.ts",
+      "types": "./src/radio-group/index.ts",
       "development": "./src/radio-group/index.ts",
       "default": "./dist/radio-group/index.js"
     },
     "./slider": {
-      "types": "./dist/slider/index.d.ts",
+      "types": "./src/slider/index.ts",
       "development": "./src/slider/index.ts",
       "default": "./dist/slider/index.js"
     },
     "./select": {
-      "types": "./dist/select/index.d.ts",
+      "types": "./src/select/index.ts",
       "development": "./src/select/index.ts",
       "default": "./dist/select/index.js"
     },
     "./combobox": {
-      "types": "./dist/combobox/index.d.ts",
+      "types": "./src/combobox/index.ts",
       "development": "./src/combobox/index.ts",
       "default": "./dist/combobox/index.js"
     },
     "./number-field": {
-      "types": "./dist/number-field/index.d.ts",
+      "types": "./src/number-field/index.ts",
       "development": "./src/number-field/index.ts",
       "default": "./dist/number-field/index.js"
     },
     "./field": {
-      "types": "./dist/field/index.d.ts",
+      "types": "./src/field/index.ts",
       "development": "./src/field/index.ts",
       "default": "./dist/field/index.js"
     },
     "./form": {
-      "types": "./dist/form/index.d.ts",
+      "types": "./src/form/index.ts",
       "development": "./src/form/index.ts",
       "default": "./dist/form/index.js"
     },
     "./dialog": {
-      "types": "./dist/dialog/index.d.ts",
+      "types": "./src/dialog/index.ts",
       "development": "./src/dialog/index.ts",
       "default": "./dist/dialog/index.js"
     },
     "./alert-dialog": {
-      "types": "./dist/alert-dialog/index.d.ts",
+      "types": "./src/alert-dialog/index.ts",
       "development": "./src/alert-dialog/index.ts",
       "default": "./dist/alert-dialog/index.js"
     },
     "./popover": {
-      "types": "./dist/popover/index.d.ts",
+      "types": "./src/popover/index.ts",
       "development": "./src/popover/index.ts",
       "default": "./dist/popover/index.js"
     },
     "./tooltip": {
-      "types": "./dist/tooltip/index.d.ts",
+      "types": "./src/tooltip/index.ts",
       "development": "./src/tooltip/index.ts",
       "default": "./dist/tooltip/index.js"
     },
     "./menu": {
-      "types": "./dist/menu/index.d.ts",
+      "types": "./src/menu/index.ts",
       "development": "./src/menu/index.ts",
       "default": "./dist/menu/index.js"
     },
     "./tabs": {
-      "types": "./dist/tabs/index.d.ts",
+      "types": "./src/tabs/index.ts",
       "development": "./src/tabs/index.ts",
       "default": "./dist/tabs/index.js"
     },
     "./accordion": {
-      "types": "./dist/accordion/index.d.ts",
+      "types": "./src/accordion/index.ts",
       "development": "./src/accordion/index.ts",
       "default": "./dist/accordion/index.js"
     },
     "./navigation-menu": {
-      "types": "./dist/navigation-menu/index.d.ts",
+      "types": "./src/navigation-menu/index.ts",
       "development": "./src/navigation-menu/index.ts",
       "default": "./dist/navigation-menu/index.js"
     },
     "./collapsible": {
-      "types": "./dist/collapsible/index.d.ts",
+      "types": "./src/collapsible/index.ts",
       "development": "./src/collapsible/index.ts",
       "default": "./dist/collapsible/index.js"
     },
     "./scroll-area": {
-      "types": "./dist/scroll-area/index.d.ts",
+      "types": "./src/scroll-area/index.ts",
       "development": "./src/scroll-area/index.ts",
       "default": "./dist/scroll-area/index.js"
     },
     "./toast": {
-      "types": "./dist/toast/index.d.ts",
+      "types": "./src/toast/index.ts",
       "development": "./src/toast/index.ts",
       "default": "./dist/toast/index.js"
     },
     "./progress": {
-      "types": "./dist/progress/index.d.ts",
+      "types": "./src/progress/index.ts",
       "development": "./src/progress/index.ts",
       "default": "./dist/progress/index.js"
     },
     "./alert-banner": {
-      "types": "./dist/alert-banner/index.d.ts",
+      "types": "./src/alert-banner/index.ts",
       "development": "./src/alert-banner/index.ts",
       "default": "./dist/alert-banner/index.js"
     },
     "./card": {
-      "types": "./dist/card/index.d.ts",
+      "types": "./src/card/index.ts",
       "development": "./src/card/index.ts",
       "default": "./dist/card/index.js"
     },
     "./table": {
-      "types": "./dist/table/index.d.ts",
+      "types": "./src/table/index.ts",
       "development": "./src/table/index.ts",
       "default": "./dist/table/index.js"
     },
     "./data-table": {
-      "types": "./dist/data-table/index.d.ts",
+      "types": "./src/data-table/index.ts",
       "development": "./src/data-table/index.ts",
       "default": "./dist/data-table/index.js"
     },
     "./kbd": {
-      "types": "./dist/kbd/index.d.ts",
+      "types": "./src/kbd/index.ts",
       "development": "./src/kbd/index.ts",
       "default": "./dist/kbd/index.js"
     },
     "./code": {
-      "types": "./dist/code/index.d.ts",
+      "types": "./src/code/index.ts",
       "development": "./src/code/index.ts",
       "default": "./dist/code/index.js"
     },
@@ -193,7 +193,7 @@
   },
   "files": ["dist", "src"],
   "scripts": {
-    "build": "tsdown",
+    "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },

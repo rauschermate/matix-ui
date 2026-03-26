@@ -5,112 +5,106 @@ export default function HomePage() {
   const docs = getAllDocs();
 
   return (
-    <main
-      style={{
-        maxWidth: '720px',
-        margin: '0 auto',
-        padding: '80px 24px',
-      }}
-    >
-      <h1
-        style={{
-          fontSize: '36px',
-          fontWeight: 700,
-          letterSpacing: '-0.03em',
-          marginBottom: '12px',
-        }}
-      >
-        matix/ui
-      </h1>
-      <p
-        style={{
-          fontSize: '18px',
-          color: 'var(--fg-subtle)',
-          marginBottom: '48px',
-          lineHeight: 1.6,
-        }}
-      >
-        High-performance React component library built on Base UI and StyleX.
-        Zero runtime styling. Sub-millisecond renders. Accessible by default.
-      </p>
-
-      <div style={{ display: 'flex', gap: '12px', marginBottom: '48px' }}>
-        <Link
-          href="/docs/button"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            padding: '8px 16px',
-            background: 'var(--accent)',
-            color: 'var(--accent-fg)',
-            borderRadius: '6px',
-            fontSize: '14px',
-            fontWeight: 500,
-            textDecoration: 'none',
-          }}
-        >
-          Browse Components
-        </Link>
-        <Link
-          href="/guides/theming"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            padding: '8px 16px',
-            border: '1px solid var(--border)',
-            borderRadius: '6px',
-            fontSize: '14px',
-            fontWeight: 500,
-            textDecoration: 'none',
-          }}
-        >
-          Guides
-        </Link>
-      </div>
-
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
-          gap: '12px',
-        }}
-      >
-        {docs.map((doc) => (
-          <Link
-            key={doc.slug}
-            href={`/docs/${doc.slug}`}
-            style={{
-              display: 'block',
-              padding: '16px',
-              border: '1px solid var(--border)',
-              borderRadius: '8px',
-              textDecoration: 'none',
-              transition: 'border-color 0.1s, background 0.1s',
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-              <span style={{ fontSize: '14px', fontWeight: 500 }}>{doc.title}</span>
-              {doc.rsc && (
-                <span
-                  style={{
-                    fontSize: '10px',
-                    fontWeight: 600,
-                    padding: '1px 5px',
-                    borderRadius: '4px',
-                    background: 'var(--bg-muted)',
-                    color: 'var(--fg-muted)',
-                  }}
-                >
-                  RSC
-                </span>
-              )}
-            </div>
-            <p style={{ fontSize: '12px', color: 'var(--fg-muted)', lineHeight: 1.5 }}>
-              {doc.description}
-            </p>
+    <main>
+      {/* Hero */}
+      <section className="hero">
+        <div className="hero-badge">
+          Zero-runtime CSS &middot; Built on Base UI
+        </div>
+        <h1 className="hero-title">
+          Build your UI
+          <br />
+          with zero runtime.
+        </h1>
+        <p className="hero-subtitle">
+          A high-performance React component library built on Base UI and StyleX.
+          Accessible, composable, and fast. Every component ships under 5KB gzipped.
+        </p>
+        <div className="hero-actions">
+          <Link href="/docs/button" className="hero-btn-primary">
+            Browse Components
           </Link>
-        ))}
-      </div>
+          <Link href="/examples" className="hero-btn-secondary">
+            View Examples
+          </Link>
+        </div>
+        <div className="hero-install">
+          <code>bun add @matix/components</code>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="features">
+        <div className="features-grid">
+          <div className="feature-card">
+            <div className="feature-card-icon">0</div>
+            <h3>Zero Runtime</h3>
+            <p>
+              StyleX compiles all styles at build time. No CSS-in-JS runtime,
+              no style injection, no FOUC. Just static CSS.
+            </p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-card-icon">A</div>
+            <h3>Accessible</h3>
+            <p>
+              Built on Base UI primitives with full WAI-ARIA support.
+              Keyboard navigation, focus management, and screen reader
+              support out of the box.
+            </p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-card-icon">&lt;5K</div>
+            <h3>Tiny Bundles</h3>
+            <p>
+              Every component ships under 5KB gzipped. Per-component
+              entry points for optimal tree-shaking.
+            </p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-card-icon">RSC</div>
+            <h3>Server Components</h3>
+            <p>
+              Static components like Badge, Card, and Separator are
+              server components — zero JavaScript shipped to the browser.
+            </p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-card-icon">{'{}'}</div>
+            <h3>Composable</h3>
+            <p>
+              Compound component patterns with namespace exports.
+              Override any style with the sx prop. Uncontrolled by default,
+              controlled as opt-in.
+            </p>
+          </div>
+          <div className="feature-card">
+            <div className="feature-card-icon">DM</div>
+            <h3>Dark Mode</h3>
+            <p>
+              Automatic dark mode via CSS media queries. No React context,
+              no hydration mismatch. Custom themes with stylex.createTheme().
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Component Grid */}
+      <section className="component-grid-section">
+        <h2 className="features-title">{docs.length} Components</h2>
+        <div className="component-grid">
+          {docs.map((doc) => (
+            <Link
+              key={doc.slug}
+              href={`/docs/${doc.slug}`}
+              className="component-card"
+            >
+              <span>{doc.title}</span>
+              {doc.rsc && <span className="sidebar-badge">RSC</span>}
+            </Link>
+          ))}
+        </div>
+      </section>
     </main>
   );
 }

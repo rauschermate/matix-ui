@@ -9,8 +9,6 @@ import { styles } from './slider.styles';
 // ── Types ──────────────────────────────────────────────────────────
 
 interface SliderProps extends Omit<BaseSlider.Root.Props, 'className'> {
-  /** Show the current value output label */
-  showOutput?: boolean;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -19,7 +17,7 @@ interface SliderProps extends Omit<BaseSlider.Root.Props, 'className'> {
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(
   function Slider(
-    { showOutput = false, sx: overrideSx, ...props },
+    { sx: overrideSx, ...props },
     ref
   ) {
     const isVertical = props.orientation === 'vertical';
@@ -40,9 +38,6 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
             isVertical && styles.trackVertical,
           ).className}
         >
-          <BaseSlider.Fill
-            className={stylex.props(styles.fill).className}
-          />
           <BaseSlider.Thumb
             className={(state) =>
               stylex.props(
@@ -53,11 +48,6 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
             }
           />
         </BaseSlider.Track>
-        {showOutput && (
-          <BaseSlider.Output
-            className={stylex.props(styles.output).className}
-          />
-        )}
       </BaseSlider.Root>
     );
   }

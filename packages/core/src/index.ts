@@ -6,7 +6,6 @@ export { MatixProvider, useMatixConfig } from './context/matix-provider';
 
 // Animation presets — import these in component packages
 export { animationStyles, overlayAnimations } from './animation/styles';
-export * from './animation/keyframes.stylex';
 
 // Re-export types
 export type { SxProp, HTMLProps, ForwardRefComponent } from './utils/types';

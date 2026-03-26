@@ -1,19 +1,23 @@
 import { notFound } from 'next/navigation';
-import { getAllDocs, getDocBySlug } from '@/lib/get-docs';
-import { MdxRenderer } from '@/components/mdx-renderer';
+import { getAllDocs, getDocFull } from '@/lib/get-docs';
+import { DemoRenderer } from '@/components/demo-renderer';
+import { CopyButton } from '@/components/copy-button';
 
 interface DocsPageProps {
   params: Promise<{ slug: string }>;
 }
 
+// Force dynamic rendering for docs pages — component demos use client-side
+// interactivity that can fail during static prerendering.
+export const dynamic = 'force-dynamic';
+
 export async function generateStaticParams() {
-  const docs = getAllDocs();
-  return docs.map((doc) => ({ slug: doc.slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: DocsPageProps) {
   const { slug } = await params;
-  const doc = getDocBySlug(slug);
+  const doc = getDocFull(slug);
   if (!doc) return {};
 
   return {
@@ -24,7 +28,7 @@ export async function generateMetadata({ params }: DocsPageProps) {
 
 export default async function DocsPage({ params }: DocsPageProps) {
   const { slug } = await params;
-  const doc = getDocBySlug(slug);
+  const doc = getDocFull(slug);
 
   if (!doc) {
     notFound();
@@ -32,52 +36,112 @@ export default async function DocsPage({ params }: DocsPageProps) {
 
   return (
     <article>
-      <header style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-          <h1
-            style={{
-              fontSize: '28px',
-              fontWeight: 700,
-              letterSpacing: '-0.02em',
-            }}
-          >
-            {doc.title}
-          </h1>
-          {doc.rsc && (
-            <span
-              style={{
-                fontSize: '11px',
-                fontWeight: 600,
-                padding: '2px 8px',
-                borderRadius: '4px',
-                background: 'var(--bg-muted)',
-                color: 'var(--fg-muted)',
-              }}
-            >
-              Server Component
-            </span>
-          )}
+      {/* Header */}
+      <header className="docs-header">
+        <h1 className="docs-title">{doc.title}</h1>
+        <p className="docs-description">{doc.description}</p>
+        <div className="docs-badges">
+          {doc.rsc && <span className="docs-badge">Server Component</span>}
+          <span className="docs-badge">{doc.source}</span>
         </div>
-        <p style={{ fontSize: '15px', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
-          {doc.description}
-        </p>
-        <p style={{ fontSize: '12px', color: 'var(--fg-muted)', marginTop: '8px' }}>
-          Source:{' '}
-          <code
-            style={{
-              fontSize: '12px',
-              fontFamily: 'var(--font-mono)',
-              background: 'var(--bg-subtle)',
-              padding: '2px 6px',
-              borderRadius: '4px',
-            }}
-          >
-            {doc.source}
-          </code>
-        </p>
       </header>
 
-      <MdxRenderer source={doc.content} />
+      {/* Import */}
+      {doc.importCode && (
+        <div className="docs-import">
+          <code>{doc.importCode}</code>
+          <CopyButton text={doc.importCode} />
+        </div>
+      )}
+
+      {/* Interactive Demos */}
+      <DemoRenderer slug={slug} />
+
+      {/* API Reference */}
+      {doc.apiProps.length > 0 && (
+        <section className="docs-section">
+          <h2 className="docs-section-title" id="api-reference">
+            API Reference
+          </h2>
+          <div className="api-table-wrap">
+            <table className="api-table">
+              <thead>
+                <tr>
+                  {doc.apiProps.some((p) => p.component) && <th>Component</th>}
+                  <th>Prop</th>
+                  <th>Type</th>
+                  <th>Default</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {doc.apiProps.map((prop, i) => (
+                  <tr key={i}>
+                    {doc.apiProps.some((p) => p.component) && (
+                      <td>
+                        {prop.component && <code>{prop.component}</code>}
+                      </td>
+                    )}
+                    <td>
+                      <code>{prop.prop}</code>
+                    </td>
+                    <td>
+                      <code>{prop.type}</code>
+                    </td>
+                    <td>
+                      {prop.default !== '—' ? <code>{prop.default}</code> : '—'}
+                    </td>
+                    <td>{prop.description}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* Accessibility */}
+      {doc.accessibilityNotes.length > 0 && (
+        <section className="docs-section">
+          <h2 className="docs-section-title" id="accessibility">
+            Accessibility
+          </h2>
+          <ul style={{ paddingLeft: 20, fontSize: 14, lineHeight: 1.65, color: 'var(--fg-subtle)' }}>
+            {doc.accessibilityNotes.map((note, i) => (
+              <li key={i} style={{ marginBottom: 6 }}>
+                {note}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {/* Keyboard */}
+      {doc.keyboardShortcuts.length > 0 && (
+        <section className="docs-section">
+          <h2 className="docs-section-title" id="keyboard">
+            Keyboard
+          </h2>
+          <table className="kbd-table">
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {doc.keyboardShortcuts.map((shortcut, i) => (
+                <tr key={i}>
+                  <td>
+                    <kbd>{shortcut.key}</kbd>
+                  </td>
+                  <td>{shortcut.action}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
     </article>
   );
 }

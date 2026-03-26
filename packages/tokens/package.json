@@ -5,9 +5,14 @@
   "sideEffects": ["*.css"],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "development": "./src/index.ts",
-      "default": "./dist/index.js"
+      "types": "./src/index.stylex.ts",
+      "development": "./src/index.stylex.ts",
+      "default": "./dist/index.stylex.js"
+    },
+    "./index.stylex": {
+      "types": "./src/index.stylex.ts",
+      "development": "./src/index.stylex.ts",
+      "default": "./dist/index.stylex.js"
     },
     "./colors.stylex": {
       "development": "./src/colors.stylex.ts",
@@ -40,7 +45,7 @@
   },
   "files": ["dist", "src"],
   "scripts": {
-    "build": "tsdown",
+    "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {

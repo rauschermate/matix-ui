@@ -12,7 +12,7 @@ import { styles } from './button.styles';
 type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'soft' | 'link';
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
-interface ButtonProps extends Omit<BaseButton.Root.Props, 'className'> {
+interface ButtonProps extends Omit<BaseButton.Props, 'className'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** StyleX style override — always wins over internal styles */
@@ -28,7 +28,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ) {
     // No useMatixConfig() — animation is pure CSS with prefers-reduced-motion
     return (
-      <BaseButton.Root
+      <BaseButton
         ref={ref}
         disabled={disabled}
         className={(state) =>
@@ -45,7 +45,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {children}
-      </BaseButton.Root>
+      </BaseButton>
     );
   }
 );

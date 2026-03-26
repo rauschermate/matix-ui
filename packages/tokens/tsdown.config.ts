@@ -2,10 +2,11 @@ import { defineConfig } from 'tsdown';
 
 export default defineConfig({
   entry: {
-    index: 'src/index.ts',
+    'index.stylex': 'src/index.stylex.ts',
   },
   format: 'esm',
-  dts: true,
+  outputOptions: { entryFileNames: '[name].js', chunkFileNames: '[name]-[hash].js' },
+  dts: false,
   clean: true,
   external: ['@stylexjs/stylex'],
 });

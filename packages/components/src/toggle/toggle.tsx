@@ -11,7 +11,7 @@ import { styles } from './toggle.styles';
 
 type ToggleSize = 'sm' | 'md' | 'lg';
 
-interface ToggleProps extends Omit<BaseToggle.Root.Props, 'className'> {
+interface ToggleProps extends Omit<BaseToggle.Props, 'className'> {
   size?: ToggleSize;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
@@ -25,7 +25,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
     ref
   ) {
     return (
-      <BaseToggle.Root
+      <BaseToggle
         ref={ref}
         className={(state) =>
           stylex.props(
@@ -41,7 +41,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
         {...props}
       >
         {children}
-      </BaseToggle.Root>
+      </BaseToggle>
     );
   }
 );

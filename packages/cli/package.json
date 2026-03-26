@@ -13,7 +13,7 @@
   },
   "files": ["dist"],
   "scripts": {
-    "build": "tsdown",
+    "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit"
   }
 }

@@ -5,24 +5,24 @@
   "sideEffects": ["*.css"],
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
+      "types": "./src/index.ts",
       "development": "./src/index.ts",
       "default": "./dist/index.js"
     },
     "./animation/keyframes": {
-      "types": "./dist/animation/keyframes.d.ts",
-      "development": "./src/animation/keyframes.ts",
+      "types": "./src/animation/keyframes.stylex.ts",
+      "development": "./src/animation/keyframes.stylex.ts",
       "default": "./dist/animation/keyframes.js"
     },
     "./animation/styles": {
-      "types": "./dist/animation/styles.d.ts",
+      "types": "./src/animation/styles.ts",
       "development": "./src/animation/styles.ts",
       "default": "./dist/animation/styles.js"
     }
   },
   "files": ["dist", "src"],
   "scripts": {
-    "build": "tsdown",
+    "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
