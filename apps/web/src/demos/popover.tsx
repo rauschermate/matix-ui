@@ -6,8 +6,8 @@ import { Button } from '@matix/components/button';
 export function PopoverDefault() {
   return (
     <Popover.Root>
-      <Popover.Trigger>
-        <Button variant="outline">Open Popover</Button>
+      <Popover.Trigger render={<Button variant="outline" />}>
+        Open Popover
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Popup>

@@ -6,8 +6,8 @@ import { Button } from '@matix/components/button';
 export function MenuDefault() {
   return (
     <Menu.Root>
-      <Menu.Trigger>
-        <Button variant="outline">Open Menu</Button>
+      <Menu.Trigger render={<Button variant="outline" />}>
+        Open Menu
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Popup>

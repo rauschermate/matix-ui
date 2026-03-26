@@ -7,8 +7,8 @@ import { Input } from '@matix/components/input';
 export function DialogDefault() {
   return (
     <Dialog.Root>
-      <Dialog.Trigger>
-        <Button variant="outline">Open Dialog</Button>
+      <Dialog.Trigger render={<Button variant="outline" />}>
+        Open Dialog
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop />
@@ -18,8 +18,8 @@ export function DialogDefault() {
             This is a description of the dialog content.
           </Dialog.Description>
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
-            <Dialog.Close>
-              <Button variant="solid" size="sm">Close</Button>
+            <Dialog.Close render={<Button variant="solid" size="sm" />}>
+              Close
             </Dialog.Close>
           </div>
         </Dialog.Popup>
@@ -46,8 +46,8 @@ export const DialogDefaultCode = `import { Dialog } from '@matix/components/dial
 export function DialogWithForm() {
   return (
     <Dialog.Root>
-      <Dialog.Trigger>
-        <Button variant="outline">Edit Profile</Button>
+      <Dialog.Trigger render={<Button variant="outline" />}>
+        Edit Profile
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop />
@@ -60,8 +60,8 @@ export function DialogWithForm() {
               <Input placeholder="Email" type="email" />
             </div>
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 16 }}>
-              <Dialog.Close>
-                <Button variant="ghost" size="sm">Cancel</Button>
+              <Dialog.Close render={<Button variant="ghost" size="sm" />}>
+                Cancel
               </Dialog.Close>
               <Button type="submit" variant="solid" size="sm">Save</Button>
             </div>
