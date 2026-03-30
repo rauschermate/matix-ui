@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { NumberField as BaseNumberField } from '@base-ui-components/react/number-field';
+import { NumberField as NumberFieldPrimitive } from '@base-ui-components/react/number-field';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
@@ -27,7 +27,7 @@ function PlusIcon() {
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface NumberFieldProps extends Omit<BaseNumberField.Root.Props, 'className'> {
+interface NumberFieldProps extends Omit<NumberFieldPrimitive.Root.Props, 'className'> {
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -37,12 +37,12 @@ interface NumberFieldProps extends Omit<BaseNumberField.Root.Props, 'className'>
 export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
   function NumberField({ sx: overrideSx, ...props }, ref) {
     return (
-      <BaseNumberField.Root
+      <NumberFieldPrimitive.Root
         ref={ref}
         {...props}
         className={stylex.props(styles.root, overrideSx).className}
       >
-        <BaseNumberField.Group
+        <NumberFieldPrimitive.Group
           className={(state) =>
             stylex.props(
               styles.group,
@@ -51,23 +51,23 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
             ).className
           }
         >
-          <BaseNumberField.Decrement
+          <NumberFieldPrimitive.Decrement
             className={stylex.props(styles.button, styles.decrementButton).className}
             aria-label="Decrease value"
           >
             <MinusIcon />
-          </BaseNumberField.Decrement>
-          <BaseNumberField.Input
+          </NumberFieldPrimitive.Decrement>
+          <NumberFieldPrimitive.Input
             className={stylex.props(styles.input).className}
           />
-          <BaseNumberField.Increment
+          <NumberFieldPrimitive.Increment
             className={stylex.props(styles.button, styles.incrementButton).className}
             aria-label="Increase value"
           >
             <PlusIcon />
-          </BaseNumberField.Increment>
-        </BaseNumberField.Group>
-      </BaseNumberField.Root>
+          </NumberFieldPrimitive.Increment>
+        </NumberFieldPrimitive.Group>
+      </NumberFieldPrimitive.Root>
     );
   }
 );

@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { Button as BaseButton } from '@base-ui-components/react/button';
+import { Button as ButtonPrimitive } from '@base-ui-components/react/button';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
@@ -12,7 +12,7 @@ import { styles } from './button.styles';
 type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'soft' | 'link';
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
-interface ButtonProps extends Omit<BaseButton.Props, 'className'> {
+interface ButtonProps extends Omit<ButtonPrimitive.Props, 'className'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
   /** StyleX style override — always wins over internal styles */
@@ -28,7 +28,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ) {
     // No useMatixConfig() — animation is pure CSS with prefers-reduced-motion
     return (
-      <BaseButton
+      <ButtonPrimitive
         ref={ref}
         disabled={disabled}
         className={(state) =>
@@ -45,7 +45,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         {...props}
       >
         {children}
-      </BaseButton>
+      </ButtonPrimitive>
     );
   }
 );

@@ -1,6 +1,6 @@
 'use client';
 
-import { Menu as BaseMenu } from '@base-ui-components/react/menu';
+import { Menu as MenuPrimitive } from '@base-ui-components/react/menu';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
@@ -9,53 +9,53 @@ import { styles, overlayAnimations } from './menu.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface MenuRootProps extends BaseMenu.Root.Props {}
+interface MenuRootProps extends MenuPrimitive.Root.Props {}
 
-interface MenuTriggerProps extends Omit<BaseMenu.Trigger.Props, 'className'> {
+interface MenuTriggerProps extends Omit<MenuPrimitive.Trigger.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface MenuPopupProps extends Omit<BaseMenu.Popup.Props, 'className'> {
+interface MenuPopupProps extends Omit<MenuPrimitive.Popup.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface MenuItemProps extends Omit<BaseMenu.Item.Props, 'className'> {
+interface MenuItemProps extends Omit<MenuPrimitive.Item.Props, 'className'> {
   /** Renders the item in a destructive/danger color */
   destructive?: boolean;
   sx?: StyleXStyles;
 }
 
-interface MenuSeparatorProps extends Omit<BaseMenu.Separator.Props, 'className'> {
+interface MenuSeparatorProps extends Omit<MenuPrimitive.Separator.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface MenuGroupLabelProps extends Omit<BaseMenu.GroupLabel.Props, 'className'> {
+interface MenuGroupLabelProps extends Omit<MenuPrimitive.GroupLabel.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface MenuSubmenuTriggerProps extends Omit<BaseMenu.SubmenuTrigger.Props, 'className'> {
+interface MenuSubmenuTriggerProps extends Omit<MenuPrimitive.SubmenuTrigger.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface MenuCheckboxItemProps extends Omit<BaseMenu.CheckboxItem.Props, 'className'> {
+interface MenuCheckboxItemProps extends Omit<MenuPrimitive.CheckboxItem.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface MenuRadioGroupProps extends BaseMenu.RadioGroup.Props {}
+interface MenuRadioGroupProps extends MenuPrimitive.RadioGroup.Props {}
 
-interface MenuRadioItemProps extends Omit<BaseMenu.RadioItem.Props, 'className'> {
+interface MenuRadioItemProps extends Omit<MenuPrimitive.RadioItem.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
 // ── Sub-components ──────────────────────────────────────────────────
 
 function MenuRoot(props: MenuRootProps) {
-  return <BaseMenu.Root {...props} />;
+  return <MenuPrimitive.Root {...props} />;
 }
 
 function MenuTrigger({ sx: overrideSx, ...props }: MenuTriggerProps) {
   return (
-    <BaseMenu.Trigger
+    <MenuPrimitive.Trigger
       className={(state) =>
         stylex.props(
           animationStyles.transition,
@@ -67,12 +67,12 @@ function MenuTrigger({ sx: overrideSx, ...props }: MenuTriggerProps) {
   );
 }
 
-function MenuPortal(props: BaseMenu.Portal.Props) {
-  return <BaseMenu.Portal {...props} />;
+function MenuPortal(props: MenuPrimitive.Portal.Props) {
+  return <MenuPrimitive.Portal {...props} />;
 }
 
-function MenuPositioner(props: BaseMenu.Positioner.Props) {
-  return <BaseMenu.Positioner {...props} />;
+function MenuPositioner(props: MenuPrimitive.Positioner.Props) {
+  return <MenuPrimitive.Positioner {...props} />;
 }
 
 function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
@@ -80,7 +80,7 @@ function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
   const shouldAnimate = animate !== false;
 
   return (
-    <BaseMenu.Popup
+    <MenuPrimitive.Popup
       {...stylex.props(
         styles.popup,
         shouldAnimate && overlayAnimations.popup,
@@ -89,13 +89,13 @@ function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
       {...props}
     >
       {children}
-    </BaseMenu.Popup>
+    </MenuPrimitive.Popup>
   );
 }
 
 function MenuItem({ destructive = false, sx: overrideSx, ...props }: MenuItemProps) {
   return (
-    <BaseMenu.Item
+    <MenuPrimitive.Item
       className={(state) =>
         stylex.props(
           styles.item,
@@ -113,20 +113,20 @@ function MenuItem({ destructive = false, sx: overrideSx, ...props }: MenuItemPro
 
 function MenuSeparator({ sx: overrideSx, ...props }: MenuSeparatorProps) {
   return (
-    <BaseMenu.Separator
+    <MenuPrimitive.Separator
       {...stylex.props(styles.separator, overrideSx)}
       {...props}
     />
   );
 }
 
-function MenuGroup(props: BaseMenu.Group.Props) {
-  return <BaseMenu.Group {...props} />;
+function MenuGroup(props: MenuPrimitive.Group.Props) {
+  return <MenuPrimitive.Group {...props} />;
 }
 
 function MenuGroupLabel({ sx: overrideSx, ...props }: MenuGroupLabelProps) {
   return (
-    <BaseMenu.GroupLabel
+    <MenuPrimitive.GroupLabel
       {...stylex.props(styles.label, overrideSx)}
       {...props}
     />
@@ -135,7 +135,7 @@ function MenuGroupLabel({ sx: overrideSx, ...props }: MenuGroupLabelProps) {
 
 function MenuSubmenuTrigger({ sx: overrideSx, ...props }: MenuSubmenuTriggerProps) {
   return (
-    <BaseMenu.SubmenuTrigger
+    <MenuPrimitive.SubmenuTrigger
       className={(state) =>
         stylex.props(
           styles.submenuTrigger,
@@ -151,7 +151,7 @@ function MenuSubmenuTrigger({ sx: overrideSx, ...props }: MenuSubmenuTriggerProp
 
 function MenuCheckboxItem({ sx: overrideSx, ...props }: MenuCheckboxItemProps) {
   return (
-    <BaseMenu.CheckboxItem
+    <MenuPrimitive.CheckboxItem
       className={(state) =>
         stylex.props(
           styles.checkboxItem,
@@ -165,17 +165,17 @@ function MenuCheckboxItem({ sx: overrideSx, ...props }: MenuCheckboxItemProps) {
   );
 }
 
-function MenuCheckboxItemIndicator(props: BaseMenu.CheckboxItemIndicator.Props) {
-  return <BaseMenu.CheckboxItemIndicator {...props} />;
+function MenuCheckboxItemIndicator(props: MenuPrimitive.CheckboxItemIndicator.Props) {
+  return <MenuPrimitive.CheckboxItemIndicator {...props} />;
 }
 
 function MenuRadioGroup(props: MenuRadioGroupProps) {
-  return <BaseMenu.RadioGroup {...props} />;
+  return <MenuPrimitive.RadioGroup {...props} />;
 }
 
 function MenuRadioItem({ sx: overrideSx, ...props }: MenuRadioItemProps) {
   return (
-    <BaseMenu.RadioItem
+    <MenuPrimitive.RadioItem
       className={(state) =>
         stylex.props(
           styles.radioItem,
@@ -189,8 +189,8 @@ function MenuRadioItem({ sx: overrideSx, ...props }: MenuRadioItemProps) {
   );
 }
 
-function MenuRadioItemIndicator(props: BaseMenu.RadioItemIndicator.Props) {
-  return <BaseMenu.RadioItemIndicator {...props} />;
+function MenuRadioItemIndicator(props: MenuPrimitive.RadioItemIndicator.Props) {
+  return <MenuPrimitive.RadioItemIndicator {...props} />;
 }
 
 // ── Compound export ─────────────────────────────────────────────────

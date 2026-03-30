@@ -28,7 +28,7 @@ import * as stylex from '@stylexjs/stylex';
  *   normal:  0em     — body text
  *   wide:    0.025em — all-caps labels, badges, small metadata
  */
-export const fontSize = stylex.defineConsts({
+export const fontSize = stylex.defineVars({
   xs:   '12px',
   sm:   '13px',
   base: '14px',
@@ -41,21 +41,21 @@ export const fontSize = stylex.defineConsts({
   '5xl': '36px',
 });
 
-export const fontWeight = stylex.defineConsts({
+export const fontWeight = stylex.defineVars({
   normal:   '400',
   medium:   '500',
   semibold: '600',
   bold:     '700',
 });
 
-export const lineHeight = stylex.defineConsts({
+export const lineHeight = stylex.defineVars({
   tight:   '1.25',
   snug:    '1.375',
   normal:  '1.5',
   relaxed: '1.625',
 });
 
-export const letterSpacing = stylex.defineConsts({
+export const letterSpacing = stylex.defineVars({
   tight:  '-0.025em',
   normal: '0em',
   wide:   '0.025em',
@@ -66,7 +66,7 @@ export const letterSpacing = stylex.defineConsts({
  * sans: System UI stack — zero font download, matches OS native feel.
  * mono: Prefers SF Mono / Fira Code for coding aesthetics.
  */
-export const fontFamily = stylex.defineConsts({
+export const fontFamily = stylex.defineVars({
   sans: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   mono: '"SF Mono", "Fira Code", "Cascadia Code", "Roboto Mono", ui-monospace, monospace',
 });

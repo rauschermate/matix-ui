@@ -1,6 +1,6 @@
 'use client';
 
-import { Dialog as BaseDialog } from '@base-ui-components/react/dialog';
+import { Dialog as DialogPrimitive } from '@base-ui-components/react/dialog';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
@@ -9,41 +9,41 @@ import { styles, overlayAnimations } from './dialog.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface DialogRootProps extends BaseDialog.Root.Props {}
+interface DialogRootProps extends DialogPrimitive.Root.Props {}
 
-interface DialogTriggerProps extends Omit<BaseDialog.Trigger.Props, 'className'> {
+interface DialogTriggerProps extends Omit<DialogPrimitive.Trigger.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface DialogBackdropProps extends Omit<BaseDialog.Backdrop.Props, 'className'> {
+interface DialogBackdropProps extends Omit<DialogPrimitive.Backdrop.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface DialogPopupProps extends Omit<BaseDialog.Popup.Props, 'className'> {
+interface DialogPopupProps extends Omit<DialogPrimitive.Popup.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface DialogTitleProps extends Omit<BaseDialog.Title.Props, 'className'> {
+interface DialogTitleProps extends Omit<DialogPrimitive.Title.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface DialogDescriptionProps extends Omit<BaseDialog.Description.Props, 'className'> {
+interface DialogDescriptionProps extends Omit<DialogPrimitive.Description.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface DialogCloseProps extends Omit<BaseDialog.Close.Props, 'className'> {
+interface DialogCloseProps extends Omit<DialogPrimitive.Close.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
 // ── Sub-components ──────────────────────────────────────────────────
 
 function DialogRoot(props: DialogRootProps) {
-  return <BaseDialog.Root {...props} />;
+  return <DialogPrimitive.Root {...props} />;
 }
 
 function DialogTrigger({ sx: overrideSx, ...props }: DialogTriggerProps) {
   return (
-    <BaseDialog.Trigger
+    <DialogPrimitive.Trigger
       className={(state) =>
         stylex.props(
           animationStyles.transition,
@@ -55,8 +55,8 @@ function DialogTrigger({ sx: overrideSx, ...props }: DialogTriggerProps) {
   );
 }
 
-function DialogPortal(props: BaseDialog.Portal.Props) {
-  return <BaseDialog.Portal {...props} />;
+function DialogPortal(props: DialogPrimitive.Portal.Props) {
+  return <DialogPrimitive.Portal {...props} />;
 }
 
 function DialogBackdrop({ sx: overrideSx, ...props }: DialogBackdropProps) {
@@ -64,7 +64,7 @@ function DialogBackdrop({ sx: overrideSx, ...props }: DialogBackdropProps) {
   const shouldAnimate = animate !== false;
 
   return (
-    <BaseDialog.Backdrop
+    <DialogPrimitive.Backdrop
       {...stylex.props(
         styles.backdrop,
         shouldAnimate && overlayAnimations.backdrop,
@@ -80,7 +80,7 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
   const shouldAnimate = animate !== false;
 
   return (
-    <BaseDialog.Popup
+    <DialogPrimitive.Popup
       {...stylex.props(
         styles.popup,
         shouldAnimate && overlayAnimations.popup,
@@ -89,13 +89,13 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
       {...props}
     >
       {children}
-    </BaseDialog.Popup>
+    </DialogPrimitive.Popup>
   );
 }
 
 function DialogTitle({ sx: overrideSx, ...props }: DialogTitleProps) {
   return (
-    <BaseDialog.Title
+    <DialogPrimitive.Title
       {...stylex.props(styles.title, overrideSx)}
       {...props}
     />
@@ -104,7 +104,7 @@ function DialogTitle({ sx: overrideSx, ...props }: DialogTitleProps) {
 
 function DialogDescription({ sx: overrideSx, ...props }: DialogDescriptionProps) {
   return (
-    <BaseDialog.Description
+    <DialogPrimitive.Description
       {...stylex.props(styles.description, overrideSx)}
       {...props}
     />
@@ -113,7 +113,7 @@ function DialogDescription({ sx: overrideSx, ...props }: DialogDescriptionProps)
 
 function DialogClose({ sx: overrideSx, ...props }: DialogCloseProps) {
   return (
-    <BaseDialog.Close
+    <DialogPrimitive.Close
       className={(state) =>
         stylex.props(
           styles.closeButton,

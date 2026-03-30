@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
-import { spacing } from '@matix/tokens/index.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
 
 export const styles = stylex.create({
   root: {

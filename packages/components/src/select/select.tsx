@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import { Select as BaseSelect } from '@base-ui-components/react/select';
+import { Select as SelectPrimitive } from '@base-ui-components/react/select';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
@@ -15,7 +15,7 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-interface SelectProps extends Omit<BaseSelect.Root.Props, 'className'> {
+interface SelectProps extends Omit<SelectPrimitive.Root.Props, 'className'> {
   placeholder?: string;
   options?: SelectOption[];
   /** StyleX style override for the trigger — always wins over internal styles */
@@ -48,8 +48,8 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
     ref
   ) {
     return (
-      <BaseSelect.Root {...props}>
-        <BaseSelect.Trigger
+      <SelectPrimitive.Root {...props}>
+        <SelectPrimitive.Trigger
           ref={ref}
           className={(state) =>
             stylex.props(
@@ -61,26 +61,24 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
             ).className
           }
         >
-          <BaseSelect.Value
-            placeholder={
-              <span {...stylex.props(styles.placeholder)}>{placeholder}</span>
-            }
-          />
+          <SelectPrimitive.Value>
+            {(value: string | null) => value ?? placeholder}
+          </SelectPrimitive.Value>
           <span {...stylex.props(styles.icon)}>
             <ChevronDownIcon />
           </span>
-        </BaseSelect.Trigger>
+        </SelectPrimitive.Trigger>
 
-        <BaseSelect.Portal>
-          <BaseSelect.Positioner
+        <SelectPrimitive.Portal>
+          <SelectPrimitive.Positioner
             className={stylex.props(styles.positioner).className}
           >
-            <BaseSelect.Popup
+            <SelectPrimitive.Popup
               className={stylex.props(styles.popup, animationStyles.scaleIn).className}
             >
               {options != null
                 ? options.map((opt) => (
-                    <BaseSelect.Item
+                    <SelectPrimitive.Item
                       key={opt.value}
                       value={opt.value}
                       disabled={opt.disabled}
@@ -93,19 +91,19 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
                         ).className
                       }
                     >
-                      <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
-                      <BaseSelect.ItemIndicator
+                      <SelectPrimitive.ItemText>{opt.label}</SelectPrimitive.ItemText>
+                      <SelectPrimitive.ItemIndicator
                         className={stylex.props(styles.itemIndicator).className}
                       >
                         <CheckIcon />
-                      </BaseSelect.ItemIndicator>
-                    </BaseSelect.Item>
+                      </SelectPrimitive.ItemIndicator>
+                    </SelectPrimitive.Item>
                   ))
                 : children}
-            </BaseSelect.Popup>
-          </BaseSelect.Positioner>
-        </BaseSelect.Portal>
-      </BaseSelect.Root>
+            </SelectPrimitive.Popup>
+          </SelectPrimitive.Positioner>
+        </SelectPrimitive.Portal>
+      </SelectPrimitive.Root>
     );
   }
 );
@@ -114,10 +112,10 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
 
 Select.displayName = 'Select';
 
-export const SelectItem = forwardRef<HTMLDivElement, Omit<BaseSelect.Item.Props, 'className'> & { sx?: StyleXStyles }>(
+export const SelectItem = forwardRef<HTMLDivElement, Omit<SelectPrimitive.Item.Props, 'className'> & { sx?: StyleXStyles }>(
   function SelectItem({ sx: overrideSx, children, ...props }, ref) {
     return (
-      <BaseSelect.Item
+      <SelectPrimitive.Item
         ref={ref}
         {...props}
         className={(state) =>
@@ -130,26 +128,26 @@ export const SelectItem = forwardRef<HTMLDivElement, Omit<BaseSelect.Item.Props,
           ).className
         }
       >
-        <BaseSelect.ItemText>{children}</BaseSelect.ItemText>
-        <BaseSelect.ItemIndicator
+        <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+        <SelectPrimitive.ItemIndicator
           className={stylex.props(styles.itemIndicator).className}
         >
           <CheckIcon />
-        </BaseSelect.ItemIndicator>
-      </BaseSelect.Item>
+        </SelectPrimitive.ItemIndicator>
+      </SelectPrimitive.Item>
     );
   }
 );
 
 export const SelectGroup = ({ label, children }: { label: string; children: ReactNode }) => (
-  <BaseSelect.Group>
-    <BaseSelect.GroupLabel
+  <SelectPrimitive.Group>
+    <SelectPrimitive.GroupLabel
       className={stylex.props(styles.groupLabel).className}
     >
       {label}
-    </BaseSelect.GroupLabel>
+    </SelectPrimitive.GroupLabel>
     {children}
-  </BaseSelect.Group>
+  </SelectPrimitive.Group>
 );
 
 export const SelectSeparator = () => (

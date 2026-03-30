@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/index.stylex';
-import { spacing, fontSize } from '@matix/tokens/index.stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   root: {

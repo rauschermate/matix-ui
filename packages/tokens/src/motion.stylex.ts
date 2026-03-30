@@ -24,7 +24,7 @@ import * as stylex from '@stylexjs/stylex';
  *   durationSlow:    250ms  — large surface enters (full-screen, command palette)
  *   durationLazy:    500ms  — drawer/sheet animations (iOS-style, feels deliberate)
  */
-export const motion = stylex.defineConsts({
+export const motion = stylex.defineVars({
   // Durations
   durationInstant:  '0ms',
   durationFast:     '100ms',

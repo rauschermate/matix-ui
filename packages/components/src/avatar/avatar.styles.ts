@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/index.stylex';
+import { colors } from '@matix/tokens/colors.stylex';
 
 export const styles = stylex.create({
   root: {

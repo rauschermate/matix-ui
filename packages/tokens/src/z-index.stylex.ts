@@ -19,7 +19,7 @@ import * as stylex from '@stylexjs/stylex';
  *
  * Note: overlay < modal ensures the backdrop renders behind the dialog content.
  */
-export const zIndex = stylex.defineConsts({
+export const zIndex = stylex.defineVars({
   base:     '0',
   raised:   '1',
   dropdown: '1000',

@@ -1,7 +1,9 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/index.stylex';
-import { spacing, radii, fontSize } from '@matix/tokens/index.stylex';
-import { shadows } from '@matix/tokens/index.stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
+import { shadows } from '@matix/tokens/shadows.stylex';
 
 export const styles = stylex.create({
   trigger: {
@@ -46,7 +48,7 @@ export const styles = stylex.create({
     borderColor: colors.borderFocus,
   },
 
-  placeholder: {
+  triggerPlaceholder: {
     color: colors.fgMuted,
   },
 

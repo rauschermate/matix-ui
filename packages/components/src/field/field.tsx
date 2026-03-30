@@ -1,14 +1,14 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import { Field as BaseField } from '@base-ui-components/react/field';
+import { Field as FieldPrimitive } from '@base-ui-components/react/field';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './field.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface FieldProps extends Omit<BaseField.Root.Props, 'className'> {
+interface FieldProps extends Omit<FieldPrimitive.Root.Props, 'className'> {
   label?: ReactNode;
   description?: ReactNode;
   error?: ReactNode;
@@ -25,38 +25,38 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
     ref
   ) {
     return (
-      <BaseField.Root
+      <FieldPrimitive.Root
         ref={ref}
         {...props}
         invalid={!!error}
         className={stylex.props(styles.root, overrideSx).className}
       >
         {label != null && (
-          <BaseField.Label
+          <FieldPrimitive.Label
             className={stylex.props(
               styles.label,
               required === true && styles.labelRequired,
             ).className}
           >
             {label}
-          </BaseField.Label>
+          </FieldPrimitive.Label>
         )}
         {children}
         {description != null && (
-          <BaseField.Description
+          <FieldPrimitive.Description
             className={stylex.props(styles.description).className}
           >
             {description}
-          </BaseField.Description>
+          </FieldPrimitive.Description>
         )}
         {error != null && (
-          <BaseField.Error
+          <FieldPrimitive.Error
             className={stylex.props(styles.error).className}
           >
             {error}
-          </BaseField.Error>
+          </FieldPrimitive.Error>
         )}
-      </BaseField.Root>
+      </FieldPrimitive.Root>
     );
   }
 );

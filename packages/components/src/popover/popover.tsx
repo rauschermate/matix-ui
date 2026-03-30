@@ -1,6 +1,6 @@
 'use client';
 
-import { Popover as BasePopover } from '@base-ui-components/react/popover';
+import { Popover as PopoverPrimitive } from '@base-ui-components/react/popover';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
@@ -9,39 +9,39 @@ import { styles, overlayAnimations } from './popover.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface PopoverRootProps extends BasePopover.Root.Props {}
+interface PopoverRootProps extends PopoverPrimitive.Root.Props {}
 
-interface PopoverTriggerProps extends Omit<BasePopover.Trigger.Props, 'className'> {
+interface PopoverTriggerProps extends Omit<PopoverPrimitive.Trigger.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface PopoverPopupProps extends Omit<BasePopover.Popup.Props, 'className'> {
+interface PopoverPopupProps extends Omit<PopoverPrimitive.Popup.Props, 'className'> {
   /** Show arrow pointer. Default: false */
   arrow?: boolean;
   sx?: StyleXStyles;
 }
 
-interface PopoverTitleProps extends Omit<BasePopover.Title.Props, 'className'> {
+interface PopoverTitleProps extends Omit<PopoverPrimitive.Title.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface PopoverDescriptionProps extends Omit<BasePopover.Description.Props, 'className'> {
+interface PopoverDescriptionProps extends Omit<PopoverPrimitive.Description.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface PopoverCloseProps extends Omit<BasePopover.Close.Props, 'className'> {
+interface PopoverCloseProps extends Omit<PopoverPrimitive.Close.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
 // ── Sub-components ──────────────────────────────────────────────────
 
 function PopoverRoot(props: PopoverRootProps) {
-  return <BasePopover.Root {...props} />;
+  return <PopoverPrimitive.Root {...props} />;
 }
 
 function PopoverTrigger({ sx: overrideSx, ...props }: PopoverTriggerProps) {
   return (
-    <BasePopover.Trigger
+    <PopoverPrimitive.Trigger
       className={(state) =>
         stylex.props(
           animationStyles.transition,
@@ -53,12 +53,12 @@ function PopoverTrigger({ sx: overrideSx, ...props }: PopoverTriggerProps) {
   );
 }
 
-function PopoverPortal(props: BasePopover.Portal.Props) {
-  return <BasePopover.Portal {...props} />;
+function PopoverPortal(props: PopoverPrimitive.Portal.Props) {
+  return <PopoverPrimitive.Portal {...props} />;
 }
 
-function PopoverPositioner(props: BasePopover.Positioner.Props) {
-  return <BasePopover.Positioner {...props} />;
+function PopoverPositioner(props: PopoverPrimitive.Positioner.Props) {
+  return <PopoverPrimitive.Positioner {...props} />;
 }
 
 function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: PopoverPopupProps) {
@@ -66,7 +66,7 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
   const shouldAnimate = animate !== false;
 
   return (
-    <BasePopover.Popup
+    <PopoverPrimitive.Popup
       {...stylex.props(
         styles.popup,
         shouldAnimate && overlayAnimations.popup,
@@ -75,18 +75,18 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
       {...props}
     >
       {arrow && (
-        <BasePopover.Arrow
+        <PopoverPrimitive.Arrow
           {...stylex.props(styles.arrow)}
         />
       )}
       {children}
-    </BasePopover.Popup>
+    </PopoverPrimitive.Popup>
   );
 }
 
 function PopoverTitle({ sx: overrideSx, ...props }: PopoverTitleProps) {
   return (
-    <BasePopover.Title
+    <PopoverPrimitive.Title
       {...stylex.props(styles.title, overrideSx)}
       {...props}
     />
@@ -95,7 +95,7 @@ function PopoverTitle({ sx: overrideSx, ...props }: PopoverTitleProps) {
 
 function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProps) {
   return (
-    <BasePopover.Description
+    <PopoverPrimitive.Description
       {...stylex.props(styles.description, overrideSx)}
       {...props}
     />
@@ -104,7 +104,7 @@ function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProp
 
 function PopoverClose({ sx: overrideSx, ...props }: PopoverCloseProps) {
   return (
-    <BasePopover.Close
+    <PopoverPrimitive.Close
       className={(state) =>
         stylex.props(
           styles.closeButton,

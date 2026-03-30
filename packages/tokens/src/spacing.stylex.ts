@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 
-export const spacing = stylex.defineConsts({
+export const spacing = stylex.defineVars({
   '0': '0px',
   '0.5': '2px',
   '1': '4px',

@@ -1,6 +1,6 @@
 'use client';
 
-import { Accordion as BaseAccordion } from '@base-ui-components/react/accordion';
+import { Accordion as AccordionPrimitive } from '@base-ui-components/react/accordion';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
@@ -9,23 +9,23 @@ import { styles, overlayAnimations } from './accordion.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface AccordionRootProps extends Omit<BaseAccordion.Root.Props, 'className'> {
+interface AccordionRootProps extends Omit<AccordionPrimitive.Root.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface AccordionItemProps extends Omit<BaseAccordion.Item.Props, 'className'> {
+interface AccordionItemProps extends Omit<AccordionPrimitive.Item.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface AccordionHeaderProps extends Omit<BaseAccordion.Header.Props, 'className'> {
+interface AccordionHeaderProps extends Omit<AccordionPrimitive.Header.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface AccordionTriggerProps extends Omit<BaseAccordion.Trigger.Props, 'className'> {
+interface AccordionTriggerProps extends Omit<AccordionPrimitive.Trigger.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface AccordionPanelProps extends Omit<BaseAccordion.Panel.Props, 'className'> {
+interface AccordionPanelProps extends Omit<AccordionPrimitive.Panel.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
@@ -33,7 +33,7 @@ interface AccordionPanelProps extends Omit<BaseAccordion.Panel.Props, 'className
 
 function AccordionRoot({ sx: overrideSx, ...props }: AccordionRootProps) {
   return (
-    <BaseAccordion.Root
+    <AccordionPrimitive.Root
       {...stylex.props(styles.root, overrideSx)}
       {...props}
     />
@@ -42,7 +42,7 @@ function AccordionRoot({ sx: overrideSx, ...props }: AccordionRootProps) {
 
 function AccordionItem({ sx: overrideSx, ...props }: AccordionItemProps) {
   return (
-    <BaseAccordion.Item
+    <AccordionPrimitive.Item
       {...stylex.props(styles.item, overrideSx)}
       {...props}
     />
@@ -51,7 +51,7 @@ function AccordionItem({ sx: overrideSx, ...props }: AccordionItemProps) {
 
 function AccordionHeader({ sx: overrideSx, ...props }: AccordionHeaderProps) {
   return (
-    <BaseAccordion.Header
+    <AccordionPrimitive.Header
       {...stylex.props(styles.header, overrideSx)}
       {...props}
     />
@@ -60,7 +60,7 @@ function AccordionHeader({ sx: overrideSx, ...props }: AccordionHeaderProps) {
 
 function AccordionTrigger({ sx: overrideSx, children, ...props }: AccordionTriggerProps) {
   return (
-    <BaseAccordion.Trigger
+    <AccordionPrimitive.Trigger
       className={(state) =>
         stylex.props(
           styles.trigger,
@@ -95,7 +95,7 @@ function AccordionTrigger({ sx: overrideSx, children, ...props }: AccordionTrigg
           strokeLinejoin="round"
         />
       </svg>
-    </BaseAccordion.Trigger>
+    </AccordionPrimitive.Trigger>
   );
 }
 
@@ -104,7 +104,7 @@ function AccordionPanel({ sx: overrideSx, children, ...props }: AccordionPanelPr
   const shouldAnimate = animate !== false;
 
   return (
-    <BaseAccordion.Panel
+    <AccordionPrimitive.Panel
       {...stylex.props(
         styles.panel,
         shouldAnimate && overlayAnimations.panel,
@@ -115,7 +115,7 @@ function AccordionPanel({ sx: overrideSx, children, ...props }: AccordionPanelPr
       <div {...stylex.props(styles.panelContent)}>
         {children}
       </div>
-    </BaseAccordion.Panel>
+    </AccordionPrimitive.Panel>
   );
 }
 

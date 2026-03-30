@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/index.stylex';
+import { colors } from '@matix/tokens/colors.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -36,9 +36,12 @@ export const styles = stylex.create({
     outline: 'none',
     userSelect: 'none',
     backgroundColor: 'transparent',
-    borderWidth: 0,
-    borderStyle: 'none',
-    borderBottom: '2px solid transparent',
+    borderTopWidth: 0,
+    borderLeftWidth: 0,
+    borderRightWidth: 0,
+    borderBottomWidth: '2px',
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'transparent',
     marginBottom: '-1px',
     whiteSpace: 'nowrap',
     transition: 'color 100ms ease, border-color 100ms ease',

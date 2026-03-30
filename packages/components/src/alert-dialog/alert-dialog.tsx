@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertDialog as BaseAlertDialog } from '@base-ui-components/react/alert-dialog';
+import { AlertDialog as AlertDialogPrimitive } from '@base-ui-components/react/alert-dialog';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
@@ -8,25 +8,25 @@ import { styles, overlayAnimations } from './alert-dialog.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface AlertDialogRootProps extends BaseAlertDialog.Root.Props {}
+interface AlertDialogRootProps extends AlertDialogPrimitive.Root.Props {}
 
-interface AlertDialogBackdropProps extends Omit<BaseAlertDialog.Backdrop.Props, 'className'> {
+interface AlertDialogBackdropProps extends Omit<AlertDialogPrimitive.Backdrop.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface AlertDialogPopupProps extends Omit<BaseAlertDialog.Popup.Props, 'className'> {
+interface AlertDialogPopupProps extends Omit<AlertDialogPrimitive.Popup.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface AlertDialogTitleProps extends Omit<BaseAlertDialog.Title.Props, 'className'> {
+interface AlertDialogTitleProps extends Omit<AlertDialogPrimitive.Title.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface AlertDialogDescriptionProps extends Omit<BaseAlertDialog.Description.Props, 'className'> {
+interface AlertDialogDescriptionProps extends Omit<AlertDialogPrimitive.Description.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface AlertDialogCloseProps extends Omit<BaseAlertDialog.Close.Props, 'className'> {
+interface AlertDialogCloseProps extends Omit<AlertDialogPrimitive.Close.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
@@ -38,15 +38,15 @@ interface AlertDialogActionsProps {
 // ── Sub-components ──────────────────────────────────────────────────
 
 function AlertDialogRoot(props: AlertDialogRootProps) {
-  return <BaseAlertDialog.Root {...props} />;
+  return <AlertDialogPrimitive.Root {...props} />;
 }
 
-function AlertDialogTrigger(props: BaseAlertDialog.Trigger.Props) {
-  return <BaseAlertDialog.Trigger {...props} />;
+function AlertDialogTrigger(props: AlertDialogPrimitive.Trigger.Props) {
+  return <AlertDialogPrimitive.Trigger {...props} />;
 }
 
-function AlertDialogPortal(props: BaseAlertDialog.Portal.Props) {
-  return <BaseAlertDialog.Portal {...props} />;
+function AlertDialogPortal(props: AlertDialogPrimitive.Portal.Props) {
+  return <AlertDialogPrimitive.Portal {...props} />;
 }
 
 function AlertDialogBackdrop({ sx: overrideSx, ...props }: AlertDialogBackdropProps) {
@@ -54,7 +54,7 @@ function AlertDialogBackdrop({ sx: overrideSx, ...props }: AlertDialogBackdropPr
   const shouldAnimate = animate !== false;
 
   return (
-    <BaseAlertDialog.Backdrop
+    <AlertDialogPrimitive.Backdrop
       {...stylex.props(
         styles.backdrop,
         shouldAnimate && overlayAnimations.backdrop,
@@ -70,7 +70,7 @@ function AlertDialogPopup({ sx: overrideSx, children, ...props }: AlertDialogPop
   const shouldAnimate = animate !== false;
 
   return (
-    <BaseAlertDialog.Popup
+    <AlertDialogPrimitive.Popup
       {...stylex.props(
         styles.popup,
         shouldAnimate && overlayAnimations.popup,
@@ -79,13 +79,13 @@ function AlertDialogPopup({ sx: overrideSx, children, ...props }: AlertDialogPop
       {...props}
     >
       {children}
-    </BaseAlertDialog.Popup>
+    </AlertDialogPrimitive.Popup>
   );
 }
 
 function AlertDialogTitle({ sx: overrideSx, ...props }: AlertDialogTitleProps) {
   return (
-    <BaseAlertDialog.Title
+    <AlertDialogPrimitive.Title
       {...stylex.props(styles.title, overrideSx)}
       {...props}
     />
@@ -94,7 +94,7 @@ function AlertDialogTitle({ sx: overrideSx, ...props }: AlertDialogTitleProps) {
 
 function AlertDialogDescription({ sx: overrideSx, ...props }: AlertDialogDescriptionProps) {
   return (
-    <BaseAlertDialog.Description
+    <AlertDialogPrimitive.Description
       {...stylex.props(styles.description, overrideSx)}
       {...props}
     />
@@ -102,7 +102,7 @@ function AlertDialogDescription({ sx: overrideSx, ...props }: AlertDialogDescrip
 }
 
 function AlertDialogClose({ sx: overrideSx, ...props }: AlertDialogCloseProps) {
-  return <BaseAlertDialog.Close {...props} />;
+  return <AlertDialogPrimitive.Close {...props} />;
 }
 
 function AlertDialogActions({ children, sx: overrideSx }: AlertDialogActionsProps) {

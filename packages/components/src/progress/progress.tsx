@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import { Progress as BaseProgress } from '@base-ui-components/react/progress';
+import { Progress as ProgressPrimitive } from '@base-ui-components/react/progress';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './progress.styles';
@@ -10,7 +10,7 @@ import { styles } from './progress.styles';
 
 type ProgressSize = 'sm' | 'md' | 'lg';
 
-interface ProgressProps extends Omit<BaseProgress.Root.Props, 'className'> {
+interface ProgressProps extends Omit<ProgressPrimitive.Root.Props, 'className'> {
   size?: ProgressSize;
   label?: ReactNode;
   showValue?: boolean;
@@ -30,7 +30,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
       !isIndeterminate && max > 0 ? Math.round((Number(value) / Number(max)) * 100) : null;
 
     return (
-      <BaseProgress.Root
+      <ProgressPrimitive.Root
         ref={ref}
         value={value}
         max={max}
@@ -40,25 +40,25 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
         {(label != null || showValue) && (
           <div {...stylex.props(styles.labelRow)}>
             {label != null && (
-              <BaseProgress.Label
+              <ProgressPrimitive.Label
                 className={stylex.props(styles.label).className}
               >
                 {label}
-              </BaseProgress.Label>
+              </ProgressPrimitive.Label>
             )}
             {showValue && percentage != null && (
               <span {...stylex.props(styles.valueLabel)}>{percentage}%</span>
             )}
           </div>
         )}
-        <BaseProgress.Track
+        <ProgressPrimitive.Track
           className={stylex.props(
             styles.track,
             size === 'sm' && styles.trackSm,
             size === 'lg' && styles.trackLg,
           ).className}
         >
-          <BaseProgress.Indicator
+          <ProgressPrimitive.Indicator
             className={(state) =>
               stylex.props(
                 styles.indicator,
@@ -66,8 +66,8 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
               ).className
             }
           />
-        </BaseProgress.Track>
-      </BaseProgress.Root>
+        </ProgressPrimitive.Track>
+      </ProgressPrimitive.Root>
     );
   }
 );

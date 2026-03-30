@@ -1,26 +1,26 @@
 'use client';
 
 // Tabs is a client component but NOT an overlay — no useMatixConfig()
-import { Tabs as BaseTabs } from '@base-ui-components/react/tabs';
+import { Tabs as TabsPrimitive } from '@base-ui-components/react/tabs';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './tabs.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface TabsRootProps extends Omit<BaseTabs.Root.Props, 'className'> {
+interface TabsRootProps extends Omit<TabsPrimitive.Root.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface TabsListProps extends Omit<BaseTabs.List.Props, 'className'> {
+interface TabsListProps extends Omit<TabsPrimitive.List.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface TabProps extends Omit<BaseTabs.Tab.Props, 'className'> {
+interface TabProps extends Omit<TabsPrimitive.Tab.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface TabPanelProps extends Omit<BaseTabs.Panel.Props, 'className'> {
+interface TabPanelProps extends Omit<TabsPrimitive.Panel.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
@@ -28,7 +28,7 @@ interface TabPanelProps extends Omit<BaseTabs.Panel.Props, 'className'> {
 
 function TabsRoot({ sx: overrideSx, ...props }: TabsRootProps) {
   return (
-    <BaseTabs.Root
+    <TabsPrimitive.Root
       {...stylex.props(styles.root, overrideSx)}
       {...props}
     />
@@ -37,7 +37,7 @@ function TabsRoot({ sx: overrideSx, ...props }: TabsRootProps) {
 
 function TabsList({ sx: overrideSx, ...props }: TabsListProps) {
   return (
-    <BaseTabs.List
+    <TabsPrimitive.List
       {...stylex.props(styles.list, overrideSx)}
       {...props}
     />
@@ -46,12 +46,12 @@ function TabsList({ sx: overrideSx, ...props }: TabsListProps) {
 
 function Tab({ sx: overrideSx, ...props }: TabProps) {
   return (
-    <BaseTabs.Tab
+    <TabsPrimitive.Tab
       className={(state) =>
         stylex.props(
           styles.tab,
           styles.tabHover,
-          state.selected && styles.tabSelected,
+          state.active && styles.tabSelected,
           state.disabled && styles.tabDisabled,
           state.focusVisible && styles.tabFocusVisible,
           overrideSx,
@@ -64,7 +64,7 @@ function Tab({ sx: overrideSx, ...props }: TabProps) {
 
 function TabPanel({ sx: overrideSx, ...props }: TabPanelProps) {
   return (
-    <BaseTabs.Panel
+    <TabsPrimitive.Panel
       {...stylex.props(styles.panel, overrideSx)}
       {...props}
     />

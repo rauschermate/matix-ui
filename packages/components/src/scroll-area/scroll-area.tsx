@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { ScrollArea as BaseScrollArea } from '@base-ui-components/react/scroll-area';
+import { ScrollArea as ScrollAreaPrimitive } from '@base-ui-components/react/scroll-area';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './scroll-area.styles';
@@ -10,24 +10,24 @@ import { styles } from './scroll-area.styles';
 
 type ScrollAreaOrientation = 'vertical' | 'horizontal' | 'both';
 
-interface ScrollAreaRootProps extends Omit<BaseScrollArea.Root.Props, 'className'> {
+interface ScrollAreaRootProps extends Omit<ScrollAreaPrimitive.Root.Props, 'className'> {
   orientation?: ScrollAreaOrientation;
   sx?: StyleXStyles;
 }
 
-interface ScrollAreaViewportProps extends Omit<BaseScrollArea.Viewport.Props, 'className'> {
+interface ScrollAreaViewportProps extends Omit<ScrollAreaPrimitive.Viewport.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface ScrollAreaScrollbarProps extends Omit<BaseScrollArea.Scrollbar.Props, 'className'> {
+interface ScrollAreaScrollbarProps extends Omit<ScrollAreaPrimitive.Scrollbar.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface ScrollAreaThumbProps extends Omit<BaseScrollArea.Thumb.Props, 'className'> {
+interface ScrollAreaThumbProps extends Omit<ScrollAreaPrimitive.Thumb.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface ScrollAreaCornerProps extends Omit<BaseScrollArea.Corner.Props, 'className'> {
+interface ScrollAreaCornerProps extends Omit<ScrollAreaPrimitive.Corner.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
@@ -35,19 +35,19 @@ interface ScrollAreaCornerProps extends Omit<BaseScrollArea.Corner.Props, 'class
 
 function ScrollAreaRoot({ sx: overrideSx, children, ...props }: ScrollAreaRootProps) {
   return (
-    <BaseScrollArea.Root
+    <ScrollAreaPrimitive.Root
       {...stylex.props(styles.root, overrideSx)}
       {...props}
     >
       {children}
-    </BaseScrollArea.Root>
+    </ScrollAreaPrimitive.Root>
   );
 }
 
 const ScrollAreaViewport = forwardRef<HTMLDivElement, ScrollAreaViewportProps>(
   function ScrollAreaViewport({ sx: overrideSx, ...props }, ref) {
     return (
-      <BaseScrollArea.Viewport
+      <ScrollAreaPrimitive.Viewport
         ref={ref}
         {...stylex.props(styles.viewport, overrideSx)}
         {...props}
@@ -59,7 +59,7 @@ ScrollAreaViewport.displayName = 'ScrollArea.Viewport';
 
 function ScrollAreaScrollbar({ sx: overrideSx, orientation = 'vertical', ...props }: ScrollAreaScrollbarProps) {
   return (
-    <BaseScrollArea.Scrollbar
+    <ScrollAreaPrimitive.Scrollbar
       orientation={orientation}
       {...stylex.props(
         styles.scrollbar,
@@ -73,7 +73,7 @@ function ScrollAreaScrollbar({ sx: overrideSx, orientation = 'vertical', ...prop
 
 function ScrollAreaThumb({ sx: overrideSx, ...props }: ScrollAreaThumbProps) {
   return (
-    <BaseScrollArea.Thumb
+    <ScrollAreaPrimitive.Thumb
       {...stylex.props(styles.thumb, overrideSx)}
       {...props}
     />
@@ -82,7 +82,7 @@ function ScrollAreaThumb({ sx: overrideSx, ...props }: ScrollAreaThumbProps) {
 
 function ScrollAreaCorner({ sx: overrideSx, ...props }: ScrollAreaCornerProps) {
   return (
-    <BaseScrollArea.Corner
+    <ScrollAreaPrimitive.Corner
       {...stylex.props(styles.corner, overrideSx)}
       {...props}
     />

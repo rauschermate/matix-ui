@@ -1,8 +1,8 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import { RadioGroup as BaseRadioGroup } from '@base-ui-components/react/radio-group';
-import { Radio as BaseRadio } from '@base-ui-components/react/radio';
+import { RadioGroup as RadioGroupPrimitive } from '@base-ui-components/react/radio-group';
+import { Radio as RadioPrimitive } from '@base-ui-components/react/radio';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
@@ -16,14 +16,14 @@ interface RadioOption {
   disabled?: boolean;
 }
 
-interface RadioGroupProps extends Omit<BaseRadioGroup.Props, 'className'> {
+interface RadioGroupProps extends Omit<RadioGroupPrimitive.Props, 'className'> {
   options?: RadioOption[];
   orientation?: 'vertical' | 'horizontal';
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
 
-interface RadioItemProps extends Omit<BaseRadio.Root.Props, 'className'> {
+interface RadioItemProps extends Omit<RadioPrimitive.Root.Props, 'className'> {
   label?: ReactNode;
   sx?: StyleXStyles;
 }
@@ -34,7 +34,7 @@ export const RadioItem = forwardRef<HTMLButtonElement, RadioItemProps>(
   function RadioItem({ label, sx: overrideSx, ...props }, ref) {
     return (
       <label {...stylex.props(styles.item)}>
-        <BaseRadio.Root
+        <RadioPrimitive.Root
           ref={ref}
           {...props}
           className={(state) =>
@@ -48,7 +48,7 @@ export const RadioItem = forwardRef<HTMLButtonElement, RadioItemProps>(
             ).className
           }
         >
-          <BaseRadio.Indicator
+          <RadioPrimitive.Indicator
             className={(state) =>
               stylex.props(
                 styles.indicator,
@@ -56,7 +56,7 @@ export const RadioItem = forwardRef<HTMLButtonElement, RadioItemProps>(
               ).className
             }
           />
-        </BaseRadio.Root>
+        </RadioPrimitive.Root>
         {label != null && (
           <span {...stylex.props(styles.label)}>{label}</span>
         )}
@@ -73,7 +73,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
     ref
   ) {
     return (
-      <BaseRadioGroup
+      <RadioGroupPrimitive
         ref={ref}
         {...props}
         className={stylex.props(
@@ -92,7 +92,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
               />
             ))
           : children}
-      </BaseRadioGroup>
+      </RadioGroupPrimitive>
     );
   }
 );

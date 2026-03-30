@@ -7,9 +7,12 @@ import { styles } from './separator.styles';
 // ── Types ──────────────────────────────────────────────────────────
 
 type SeparatorOrientation = 'horizontal' | 'vertical';
+type SeparatorSpacing = 'none' | 'sm' | 'md' | 'lg' | 'xl';
 
 interface SeparatorProps {
   orientation?: SeparatorOrientation;
+  /** Perpendicular margin around the separator */
+  spacing?: SeparatorSpacing;
   /** When true, the separator is purely visual — no ARIA role */
   decorative?: boolean;
   /** StyleX style override — always wins over internal styles */
@@ -20,6 +23,7 @@ interface SeparatorProps {
 
 export function Separator({
   orientation = 'horizontal',
+  spacing = 'md',
   decorative = true,
   sx: overrideSx,
 }: SeparatorProps) {
@@ -30,6 +34,7 @@ export function Separator({
       {...stylex.props(
         styles.base,
         styles[orientation],
+        styles[`${orientation}-${spacing}`],
         overrideSx,
       )}
     />

@@ -1,14 +1,14 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import { Switch as BaseSwitch } from '@base-ui-components/react/switch';
+import { Switch as SwitchPrimitive } from '@base-ui-components/react/switch';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './switch.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface SwitchProps extends Omit<BaseSwitch.Root.Props, 'className'> {
+interface SwitchProps extends Omit<SwitchPrimitive.Root.Props, 'className'> {
   /** Label content rendered next to the switch */
   label?: ReactNode;
   /** StyleX style override — always wins over internal styles */
@@ -21,7 +21,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
   function Switch({ label, sx: overrideSx, ...props }, ref) {
     return (
       <label {...stylex.props(styles.root)}>
-        <BaseSwitch.Root
+        <SwitchPrimitive.Root
           ref={ref}
           {...props}
           className={(state) =>
@@ -34,7 +34,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
             ).className
           }
         >
-          <BaseSwitch.Thumb
+          <SwitchPrimitive.Thumb
             className={(state) =>
               stylex.props(
                 styles.thumb,
@@ -42,7 +42,7 @@ export const Switch = forwardRef<HTMLButtonElement, SwitchProps>(
               ).className
             }
           />
-        </BaseSwitch.Root>
+        </SwitchPrimitive.Root>
         {label != null && (
           <span {...stylex.props(styles.label)}>{label}</span>
         )}

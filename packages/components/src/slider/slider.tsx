@@ -1,14 +1,14 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { Slider as BaseSlider } from '@base-ui-components/react/slider';
+import { Slider as SliderPrimitive } from '@base-ui-components/react/slider';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './slider.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface SliderProps extends Omit<BaseSlider.Root.Props, 'className'> {
+interface SliderProps extends Omit<SliderPrimitive.Root.Props, 'className'> {
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -23,7 +23,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     const isVertical = props.orientation === 'vertical';
 
     return (
-      <BaseSlider.Root
+      <SliderPrimitive.Root
         ref={ref}
         {...props}
         className={stylex.props(
@@ -32,13 +32,13 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
           overrideSx,
         ).className}
       >
-        <BaseSlider.Track
+        <SliderPrimitive.Track
           className={stylex.props(
             styles.track,
             isVertical && styles.trackVertical,
           ).className}
         >
-          <BaseSlider.Thumb
+          <SliderPrimitive.Thumb
             className={(state) =>
               stylex.props(
                 styles.thumb,
@@ -47,8 +47,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
               ).className
             }
           />
-        </BaseSlider.Track>
-      </BaseSlider.Root>
+        </SliderPrimitive.Track>
+      </SliderPrimitive.Root>
     );
   }
 );

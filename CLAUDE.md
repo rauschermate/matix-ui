@@ -14,10 +14,14 @@ always run `bun` never `npm`
 ## Architecture
 
 - **Monorepo:** `@matix/tokens` → `@matix/core` → `@matix/components` (+ `@matix/charts`, `@matix/cli`)
-- **Styling:** StyleX only. Zero runtime CSS. Tokens via `defineVars` (colors) and `defineConsts` (spacing, radii, motion).
+- **Styling:** StyleX only. Zero runtime CSS. All tokens via `defineVars` (colors, spacing, radii, typography, motion, shadows, z-index).
 - **Headless:** Base UI primitives. We add StyleX styles on top. Use `className` function pattern for state-aware styling.
 - **Docs site:** Next.js 15 App Router in `apps/web/`. StyleX via PostCSS plugin.
 - **Library build:** tsdown with per-component entry points. Output is ESM + `.d.ts`.
+
+## Git
+
+- Commit messages should be very short, a few words only (e.g. `fix checkbox rendering`)
 
 ## Conventions
 

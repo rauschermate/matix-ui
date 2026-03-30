@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import { Input as BaseInput } from '@base-ui-components/react/input';
+import { Input as InputPrimitive } from '@base-ui-components/react/input';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
@@ -35,7 +35,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             {prefix}
           </span>
         )}
-        <BaseInput
+        <InputPrimitive
           ref={ref}
           {...props}
           className={(state) =>

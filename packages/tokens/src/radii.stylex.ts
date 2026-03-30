@@ -15,7 +15,7 @@ import * as stylex from '@stylexjs/stylex';
  * 2xl (16px): Expressive — marketing cards, feature callouts
  * full (9999px): Circular — avatars, pills, toggle switches
  */
-export const radii = stylex.defineConsts({
+export const radii = stylex.defineVars({
   none: '0px',
   sm:   '4px',
   md:   '6px',

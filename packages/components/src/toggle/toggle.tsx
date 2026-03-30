@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { Toggle as BaseToggle } from '@base-ui-components/react/toggle';
+import { Toggle as TogglePrimitive } from '@base-ui-components/react/toggle';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
@@ -11,7 +11,7 @@ import { styles } from './toggle.styles';
 
 type ToggleSize = 'sm' | 'md' | 'lg';
 
-interface ToggleProps extends Omit<BaseToggle.Props, 'className'> {
+interface ToggleProps extends Omit<TogglePrimitive.Props, 'className'> {
   size?: ToggleSize;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
@@ -25,7 +25,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
     ref
   ) {
     return (
-      <BaseToggle
+      <TogglePrimitive
         ref={ref}
         className={(state) =>
           stylex.props(
@@ -41,7 +41,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
         {...props}
       >
         {children}
-      </BaseToggle>
+      </TogglePrimitive>
     );
   }
 );

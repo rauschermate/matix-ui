@@ -1,6 +1,6 @@
 'use client';
 
-import { Tooltip as BaseTooltip } from '@base-ui-components/react/tooltip';
+import { Tooltip as TooltipPrimitive } from '@base-ui-components/react/tooltip';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
@@ -8,11 +8,11 @@ import { styles, overlayAnimations } from './tooltip.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface TooltipRootProps extends BaseTooltip.Root.Props {}
+interface TooltipRootProps extends TooltipPrimitive.Root.Props {}
 
-interface TooltipTriggerProps extends BaseTooltip.Trigger.Props {}
+interface TooltipTriggerProps extends TooltipPrimitive.Trigger.Props {}
 
-interface TooltipPopupProps extends Omit<BaseTooltip.Popup.Props, 'className'> {
+interface TooltipPopupProps extends Omit<TooltipPrimitive.Popup.Props, 'className'> {
   /** Show arrow pointer. Default: true */
   arrow?: boolean;
   sx?: StyleXStyles;
@@ -21,19 +21,19 @@ interface TooltipPopupProps extends Omit<BaseTooltip.Popup.Props, 'className'> {
 // ── Sub-components ──────────────────────────────────────────────────
 
 function TooltipRoot({ delay = 500, closeDelay = 0, ...props }: TooltipRootProps) {
-  return <BaseTooltip.Root delay={delay} closeDelay={closeDelay} {...props} />;
+  return <TooltipPrimitive.Root delay={delay} closeDelay={closeDelay} {...props} />;
 }
 
 function TooltipTrigger(props: TooltipTriggerProps) {
-  return <BaseTooltip.Trigger {...props} />;
+  return <TooltipPrimitive.Trigger {...props} />;
 }
 
-function TooltipPortal(props: BaseTooltip.Portal.Props) {
-  return <BaseTooltip.Portal {...props} />;
+function TooltipPortal(props: TooltipPrimitive.Portal.Props) {
+  return <TooltipPrimitive.Portal {...props} />;
 }
 
-function TooltipPositioner(props: BaseTooltip.Positioner.Props) {
-  return <BaseTooltip.Positioner {...props} />;
+function TooltipPositioner(props: TooltipPrimitive.Positioner.Props) {
+  return <TooltipPrimitive.Positioner {...props} />;
 }
 
 function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: TooltipPopupProps) {
@@ -41,7 +41,7 @@ function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: Tool
   const shouldAnimate = animate !== false;
 
   return (
-    <BaseTooltip.Popup
+    <TooltipPrimitive.Popup
       {...stylex.props(
         styles.popup,
         shouldAnimate && overlayAnimations.popup,
@@ -49,9 +49,9 @@ function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: Tool
       )}
       {...props}
     >
-      {arrow && <BaseTooltip.Arrow {...stylex.props(styles.arrow)} />}
+      {arrow && <TooltipPrimitive.Arrow {...stylex.props(styles.arrow)} />}
       {children}
-    </BaseTooltip.Popup>
+    </TooltipPrimitive.Popup>
   );
 }
 

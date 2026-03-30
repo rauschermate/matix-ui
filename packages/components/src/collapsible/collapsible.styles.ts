@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/index.stylex';
-import { motion } from '@matix/tokens/index.stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 

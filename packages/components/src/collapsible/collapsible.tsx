@@ -1,6 +1,6 @@
 'use client';
 
-import { Collapsible as BaseCollapsible } from '@base-ui-components/react/collapsible';
+import { Collapsible as CollapsiblePrimitive } from '@base-ui-components/react/collapsible';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
@@ -9,15 +9,15 @@ import { styles, overlayAnimations } from './collapsible.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface CollapsibleRootProps extends Omit<BaseCollapsible.Root.Props, 'className'> {
+interface CollapsibleRootProps extends Omit<CollapsiblePrimitive.Root.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface CollapsibleTriggerProps extends Omit<BaseCollapsible.Trigger.Props, 'className'> {
+interface CollapsibleTriggerProps extends Omit<CollapsiblePrimitive.Trigger.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-interface CollapsiblePanelProps extends Omit<BaseCollapsible.Panel.Props, 'className'> {
+interface CollapsiblePanelProps extends Omit<CollapsiblePrimitive.Panel.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
@@ -25,7 +25,7 @@ interface CollapsiblePanelProps extends Omit<BaseCollapsible.Panel.Props, 'class
 
 function CollapsibleRoot({ sx: overrideSx, ...props }: CollapsibleRootProps) {
   return (
-    <BaseCollapsible.Root
+    <CollapsiblePrimitive.Root
       {...stylex.props(styles.root, overrideSx)}
       {...props}
     />
@@ -34,7 +34,7 @@ function CollapsibleRoot({ sx: overrideSx, ...props }: CollapsibleRootProps) {
 
 function CollapsibleTrigger({ sx: overrideSx, ...props }: CollapsibleTriggerProps) {
   return (
-    <BaseCollapsible.Trigger
+    <CollapsiblePrimitive.Trigger
       className={(state) =>
         stylex.props(
           styles.trigger,
@@ -54,7 +54,7 @@ function CollapsiblePanel({ sx: overrideSx, ...props }: CollapsiblePanelProps) {
   const shouldAnimate = animate !== false;
 
   return (
-    <BaseCollapsible.Panel
+    <CollapsiblePrimitive.Panel
       {...stylex.props(
         styles.panel,
         shouldAnimate && overlayAnimations.panel,
