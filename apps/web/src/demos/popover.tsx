@@ -10,14 +10,16 @@ export function PopoverDefault() {
         Open Popover
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Popup>
-          <div style={{ padding: 16, maxWidth: 280 }}>
-            <p style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>Dimensions</p>
-            <p style={{ fontSize: 13, color: 'var(--fg-subtle)' }}>
-              Set the dimensions for the layer.
-            </p>
-          </div>
-        </Popover.Popup>
+        <Popover.Positioner>
+          <Popover.Popup>
+            <div style={{ padding: 16, maxWidth: 280 }}>
+              <p style={{ fontSize: 14, fontWeight: 600, marginBottom: 8 }}>Dimensions</p>
+              <p style={{ fontSize: 13, color: 'var(--fg-subtle)' }}>
+                Set the dimensions for the layer.
+              </p>
+            </div>
+          </Popover.Popup>
+        </Popover.Positioner>
       </Popover.Portal>
     </Popover.Root>
   );
@@ -30,8 +32,10 @@ import { Button } from '@matix/components/button';
     <Button variant="outline">Open Popover</Button>
   </Popover.Trigger>
   <Popover.Portal>
-    <Popover.Popup>
-      <p>Set the dimensions for the layer.</p>
-    </Popover.Popup>
+    <Popover.Positioner>
+      <Popover.Popup>
+        <p>Set the dimensions for the layer.</p>
+      </Popover.Popup>
+    </Popover.Positioner>
   </Popover.Portal>
 </Popover.Root>`;

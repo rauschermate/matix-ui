@@ -9,8 +9,8 @@ export function CollapsibleDefault() {
       <Collapsible.Root>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
           <span style={{ fontSize: 14, fontWeight: 500 }}>3 items tagged</span>
-          <Collapsible.Trigger>
-            <Button variant="ghost" size="xs">Toggle</Button>
+          <Collapsible.Trigger render={<Button variant="ghost" size="xs" />}>
+            Toggle
           </Collapsible.Trigger>
         </div>
         <div style={{ padding: '8px 12px', border: '1px solid var(--border)', borderRadius: 6, fontSize: 13, marginBottom: 4 }}>

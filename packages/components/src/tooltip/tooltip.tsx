@@ -20,7 +20,7 @@ interface TooltipPopupProps extends Omit<TooltipPrimitive.Popup.Props, 'classNam
 
 // ── Sub-components ──────────────────────────────────────────────────
 
-function TooltipRoot({ delay = 500, closeDelay = 0, ...props }: TooltipRootProps) {
+function TooltipRoot({ delay = 200, closeDelay = 0, ...props }: TooltipRootProps) {
   return <TooltipPrimitive.Root delay={delay} closeDelay={closeDelay} {...props} />;
 }
 

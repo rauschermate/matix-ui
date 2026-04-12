@@ -44,12 +44,7 @@ function DialogRoot(props: DialogRootProps) {
 function DialogTrigger({ sx: overrideSx, ...props }: DialogTriggerProps) {
   return (
     <DialogPrimitive.Trigger
-      className={(state) =>
-        stylex.props(
-          animationStyles.transition,
-          overrideSx,
-        ).className
-      }
+      {...(overrideSx ? stylex.props(overrideSx) : {})}
       {...props}
     />
   );

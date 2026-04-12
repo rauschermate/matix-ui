@@ -11,7 +11,9 @@ export function TooltipDefault() {
           Hover me
         </Tooltip.Trigger>
         <Tooltip.Portal>
-          <Tooltip.Popup>This is a tooltip</Tooltip.Popup>
+          <Tooltip.Positioner>
+            <Tooltip.Popup>This is a tooltip</Tooltip.Popup>
+          </Tooltip.Positioner>
         </Tooltip.Portal>
       </Tooltip.Root>
     </div>
@@ -25,6 +27,8 @@ import { Button } from '@matix/components/button';
     <Button variant="outline">Hover me</Button>
   </Tooltip.Trigger>
   <Tooltip.Portal>
-    <Tooltip.Popup>This is a tooltip</Tooltip.Popup>
+    <Tooltip.Positioner>
+      <Tooltip.Popup>This is a tooltip</Tooltip.Popup>
+    </Tooltip.Positioner>
   </Tooltip.Portal>
 </Tooltip.Root>`;

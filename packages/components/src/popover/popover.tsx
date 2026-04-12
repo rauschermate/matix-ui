@@ -42,12 +42,7 @@ function PopoverRoot(props: PopoverRootProps) {
 function PopoverTrigger({ sx: overrideSx, ...props }: PopoverTriggerProps) {
   return (
     <PopoverPrimitive.Trigger
-      className={(state) =>
-        stylex.props(
-          animationStyles.transition,
-          overrideSx,
-        ).className
-      }
+      {...(overrideSx ? stylex.props(overrideSx) : {})}
       {...props}
     />
   );

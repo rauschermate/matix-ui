@@ -4,7 +4,6 @@ import { Menu as MenuPrimitive } from '@base-ui-components/react/menu';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
-import { animationStyles } from '@matix/core/animation/styles';
 import { styles, overlayAnimations } from './menu.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -56,12 +55,7 @@ function MenuRoot(props: MenuRootProps) {
 function MenuTrigger({ sx: overrideSx, ...props }: MenuTriggerProps) {
   return (
     <MenuPrimitive.Trigger
-      className={(state) =>
-        stylex.props(
-          animationStyles.transition,
-          overrideSx,
-        ).className
-      }
+      {...(overrideSx ? stylex.props(overrideSx) : {})}
       {...props}
     />
   );

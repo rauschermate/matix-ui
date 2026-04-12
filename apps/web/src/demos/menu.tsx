@@ -10,13 +10,15 @@ export function MenuDefault() {
         Open Menu
       </Menu.Trigger>
       <Menu.Portal>
-        <Menu.Popup>
-          <Menu.Item>Profile</Menu.Item>
-          <Menu.Item>Settings</Menu.Item>
-          <Menu.Item>Team</Menu.Item>
-          <Menu.Separator />
-          <Menu.Item>Log out</Menu.Item>
-        </Menu.Popup>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.Item>Profile</Menu.Item>
+            <Menu.Item>Settings</Menu.Item>
+            <Menu.Item>Team</Menu.Item>
+            <Menu.Separator />
+            <Menu.Item>Log out</Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
       </Menu.Portal>
     </Menu.Root>
   );
@@ -29,12 +31,14 @@ import { Button } from '@matix/components/button';
     <Button variant="outline">Open Menu</Button>
   </Menu.Trigger>
   <Menu.Portal>
-    <Menu.Popup>
-      <Menu.Item>Profile</Menu.Item>
-      <Menu.Item>Settings</Menu.Item>
-      <Menu.Item>Team</Menu.Item>
-      <Menu.Separator />
-      <Menu.Item>Log out</Menu.Item>
-    </Menu.Popup>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.Item>Profile</Menu.Item>
+        <Menu.Item>Settings</Menu.Item>
+        <Menu.Item>Team</Menu.Item>
+        <Menu.Separator />
+        <Menu.Item>Log out</Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
   </Menu.Portal>
 </Menu.Root>`;
