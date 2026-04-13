@@ -15,6 +15,12 @@ export function SiteHeader() {
             <Link href="/docs/button" className="site-nav-link">
               Components
             </Link>
+            <Link href="/colors" className="site-nav-link">
+              Colors
+            </Link>
+            <Link href="/customize" className="site-nav-link">
+              Customize
+            </Link>
             <Link href="/examples" className="site-nav-link">
               Examples
             </Link>
