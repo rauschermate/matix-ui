@@ -38,31 +38,70 @@ export type TokenState = {
 
 // ── Presets ───────────────────────────────────────────────────────────────────
 
-export const presets: Record<string, TokenState> = {
+type PresetColors = Pick<TokenState, 'accent' | 'accentFg' | 'accentHover' | 'accentActive' | 'bgBase' | 'bgSubtle' | 'fgBase' | 'fgMuted' | 'border'>;
+
+type Preset = {
+  light: PresetColors;
+  dark: PresetColors;
+  radius: number;
+  elevation: number;
+};
+
+export const presets: Record<string, Preset> = {
   zinc: {
-    accent: '#18181b', accentFg: '#fafafa', accentHover: '#27272a', accentActive: '#3f3f46',
-    bgBase: '#ffffff', bgSubtle: '#f4f4f5', fgBase: '#09090b', fgMuted: '#71717a',
-    border: '#e4e4e7', radius: 6, fontSans: '', fontMono: '', elevation: 1,
+    light: {
+      accent: '#18181b', accentFg: '#fafafa', accentHover: '#27272a', accentActive: '#3f3f46',
+      bgBase: '#ffffff', bgSubtle: '#f4f4f5', fgBase: '#09090b', fgMuted: '#71717a', border: '#e4e4e7',
+    },
+    dark: {
+      accent: '#fafafa', accentFg: '#09090b', accentHover: '#e4e4e7', accentActive: '#d4d4d8',
+      bgBase: '#09090b', bgSubtle: '#18181b', fgBase: '#fafafa', fgMuted: '#a1a1aa', border: '#27272a',
+    },
+    radius: 6, elevation: 1,
   },
   blue: {
-    accent: '#2563eb', accentFg: '#ffffff', accentHover: '#1d4ed8', accentActive: '#1e40af',
-    bgBase: '#ffffff', bgSubtle: '#f8fafc', fgBase: '#0f172a', fgMuted: '#64748b',
-    border: '#e2e8f0', radius: 8, fontSans: '', fontMono: '', elevation: 1,
+    light: {
+      accent: '#2563eb', accentFg: '#ffffff', accentHover: '#1d4ed8', accentActive: '#1e40af',
+      bgBase: '#ffffff', bgSubtle: '#f8fafc', fgBase: '#0f172a', fgMuted: '#64748b', border: '#e2e8f0',
+    },
+    dark: {
+      accent: '#3b82f6', accentFg: '#ffffff', accentHover: '#60a5fa', accentActive: '#93bbfd',
+      bgBase: '#020617', bgSubtle: '#0f172a', fgBase: '#f8fafc', fgMuted: '#94a3b8', border: '#1e293b',
+    },
+    radius: 8, elevation: 1,
   },
   green: {
-    accent: '#16a34a', accentFg: '#ffffff', accentHover: '#15803d', accentActive: '#166534',
-    bgBase: '#ffffff', bgSubtle: '#f0fdf4', fgBase: '#052e16', fgMuted: '#4b5563',
-    border: '#d1d5db', radius: 6, fontSans: '', fontMono: '', elevation: 1,
+    light: {
+      accent: '#16a34a', accentFg: '#ffffff', accentHover: '#15803d', accentActive: '#166534',
+      bgBase: '#ffffff', bgSubtle: '#f0fdf4', fgBase: '#052e16', fgMuted: '#4b5563', border: '#d1d5db',
+    },
+    dark: {
+      accent: '#22c55e', accentFg: '#ffffff', accentHover: '#4ade80', accentActive: '#86efac',
+      bgBase: '#052e16', bgSubtle: '#14532d', fgBase: '#f0fdf4', fgMuted: '#86efac', border: '#166534',
+    },
+    radius: 6, elevation: 1,
   },
   orange: {
-    accent: '#ea580c', accentFg: '#ffffff', accentHover: '#c2410c', accentActive: '#9a3412',
-    bgBase: '#ffffff', bgSubtle: '#fff7ed', fgBase: '#1c1917', fgMuted: '#78716c',
-    border: '#e7e5e4', radius: 10, fontSans: '', fontMono: '', elevation: 1,
+    light: {
+      accent: '#ea580c', accentFg: '#ffffff', accentHover: '#c2410c', accentActive: '#9a3412',
+      bgBase: '#ffffff', bgSubtle: '#fff7ed', fgBase: '#1c1917', fgMuted: '#78716c', border: '#e7e5e4',
+    },
+    dark: {
+      accent: '#f97316', accentFg: '#ffffff', accentHover: '#fb923c', accentActive: '#fdba74',
+      bgBase: '#1c1917', bgSubtle: '#292524', fgBase: '#fafaf9', fgMuted: '#a8a29e', border: '#44403c',
+    },
+    radius: 10, elevation: 1,
   },
   rose: {
-    accent: '#e11d48', accentFg: '#ffffff', accentHover: '#be123c', accentActive: '#9f1239',
-    bgBase: '#ffffff', bgSubtle: '#fff1f2', fgBase: '#171717', fgMuted: '#737373',
-    border: '#e5e5e5', radius: 12, fontSans: '', fontMono: '', elevation: 1,
+    light: {
+      accent: '#e11d48', accentFg: '#ffffff', accentHover: '#be123c', accentActive: '#9f1239',
+      bgBase: '#ffffff', bgSubtle: '#fff1f2', fgBase: '#171717', fgMuted: '#737373', border: '#e5e5e5',
+    },
+    dark: {
+      accent: '#fb7185', accentFg: '#1c1917', accentHover: '#fda4af', accentActive: '#fecdd3',
+      bgBase: '#171717', bgSubtle: '#262626', fgBase: '#fafafa', fgMuted: '#a3a3a3', border: '#404040',
+    },
+    radius: 12, elevation: 1,
   },
 };
 
@@ -85,8 +124,43 @@ function scaleShadow(base: string, multiplier: number): string {
   });
 }
 
+function resolvePreset(preset: Preset, isDark: boolean): TokenState {
+  const c = isDark ? preset.dark : preset.light;
+  return { ...c, radius: preset.radius, fontSans: '', fontMono: '', elevation: preset.elevation };
+}
+
+function useIsDark() {
+  const [isDark, setIsDark] = useState(false);
+  useEffect(() => {
+    function check() {
+      const attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'dark') return true;
+      if (attr === 'light') return false;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    setIsDark(check());
+    const observer = new MutationObserver(() => setIsDark(check()));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+    const handler = () => setIsDark(check());
+    mql.addEventListener('change', handler);
+    return () => { observer.disconnect(); mql.removeEventListener('change', handler); };
+  }, []);
+  return isDark;
+}
+
 export function CustomizePage() {
-  const [tokens, setTokens] = useState<TokenState>(presets.zinc);
+  const isDark = useIsDark();
+  const [tokens, setTokens] = useState<TokenState>(() => resolvePreset(presets.zinc, false));
+  const [activePreset, setActivePreset] = useState('zinc');
+
+  // Re-apply preset colors when theme changes
+  useEffect(() => {
+    const preset = presets[activePreset];
+    if (preset) {
+      setTokens((prev) => ({ ...prev, ...resolvePreset(preset, isDark), fontSans: prev.fontSans, fontMono: prev.fontMono, elevation: prev.elevation, radius: prev.radius }));
+    }
+  }, [isDark, activePreset]);
 
   // Load Google Fonts dynamically
   useEffect(() => {
@@ -162,7 +236,7 @@ export function CustomizePage() {
   return (
     <div className="customize-layout">
       <aside className="customize-panel">
-        <ControlsPanel tokens={tokens} onChange={setTokens} />
+        <ControlsPanel tokens={tokens} onChange={setTokens} onPreset={setActivePreset} isDark={isDark} />
       </aside>
       <main className="customize-preview" style={previewStyle}>
         <ComponentPreview />

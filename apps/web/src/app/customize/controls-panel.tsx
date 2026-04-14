@@ -20,9 +20,11 @@ const fontOptions = {
 interface ControlsPanelProps {
   tokens: TokenState;
   onChange: (tokens: TokenState) => void;
+  onPreset: (name: string) => void;
+  isDark: boolean;
 }
 
-export function ControlsPanel({ tokens, onChange }: ControlsPanelProps) {
+export function ControlsPanel({ tokens, onChange, onPreset, isDark }: ControlsPanelProps) {
   function set<K extends keyof TokenState>(key: K, value: TokenState[K]) {
     onChange({ ...tokens, [key]: value });
   }
@@ -55,20 +57,26 @@ export function ControlsPanel({ tokens, onChange }: ControlsPanelProps) {
       <section className="customize-section">
         <h3>Presets</h3>
         <div className="customize-presets">
-          {Object.entries(presets).map(([name, preset]) => (
-            <button
-              key={name}
-              className="customize-preset-btn"
-              onClick={() => onChange({ ...preset, fontSans: tokens.fontSans, fontMono: tokens.fontMono, elevation: tokens.elevation })}
-              title={name.charAt(0).toUpperCase() + name.slice(1)}
-            >
-              <span
-                className="customize-preset-swatch"
-                style={{ background: preset.accent }}
-              />
-              <span>{name.charAt(0).toUpperCase() + name.slice(1)}</span>
-            </button>
-          ))}
+          {Object.entries(presets).map(([name, preset]) => {
+            const colors = isDark ? preset.dark : preset.light;
+            return (
+              <button
+                key={name}
+                className="customize-preset-btn"
+                onClick={() => {
+                  onPreset(name);
+                  onChange({ ...colors, radius: preset.radius, fontSans: tokens.fontSans, fontMono: tokens.fontMono, elevation: tokens.elevation });
+                }}
+                title={name.charAt(0).toUpperCase() + name.slice(1)}
+              >
+                <span
+                  className="customize-preset-swatch"
+                  style={{ background: colors.accent }}
+                />
+                <span>{name.charAt(0).toUpperCase() + name.slice(1)}</span>
+              </button>
+            );
+          })}
         </div>
       </section>
 

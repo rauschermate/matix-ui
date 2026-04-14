@@ -28,9 +28,9 @@ export const styles = stylex.create({
     borderColor: colors.border,
   },
   soft: {
-    backgroundColor: colors.bgMuted,
-    color: colors.fgBase,
-    borderColor: colors.bgMuted,
+    backgroundColor: colors.bgSubtle,
+    color: colors.fgSubtle,
+    borderColor: colors.bgSubtle,
   },
 
   // ── Sizes ──
