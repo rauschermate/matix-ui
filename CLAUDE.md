@@ -1,6 +1,6 @@
 # Project: matix/ui
 
-always run `bun` never `npm`
+Always run `bun`, never `npm`.
 
 ## Commands
 
@@ -10,18 +10,20 @@ always run `bun` never `npm`
 - `turbo dev` — dev mode (docs site + watch)
 - `oxlint .` — lint
 - `oxfmt --check .` — format check
+- `turbo typecheck` — type-check all packages
+- `bun run check-size` — bundle size budget check
 
 ## Architecture
 
 - **Monorepo:** `@matix/tokens` → `@matix/core` → `@matix/components` (+ `@matix/charts`, `@matix/cli`)
 - **Styling:** StyleX only. Zero runtime CSS. All tokens via `defineVars` (colors, spacing, radii, typography, motion, shadows, z-index).
-- **Headless:** Base UI primitives. We add StyleX styles on top. Use `className` function pattern for state-aware styling.
-- **Docs site:** Next.js 15 App Router in `apps/web/`. StyleX via PostCSS plugin.
+- **Headless:** Base UI primitives (`@base-ui-components/react`). We add StyleX styles on top. Use `className` function pattern for state-aware styling.
+- **Docs site:** Next.js 15 App Router in `apps/web/`. StyleX via PostCSS plugin. Runs on port 3001.
 - **Library build:** tsdown with per-component entry points. Output is ESM + `.d.ts`.
 
 ## Git
 
-- Commit messages should be very short, a few words only (e.g. `fix checkbox rendering`)
+- Commit messages: very short, a few words only (e.g. `fix checkbox rendering`)
 
 ## Conventions
 
@@ -43,3 +45,12 @@ always run `bun` never `npm`
 - Base UI uses `data-*` attributes (e.g. `data-open`); only use `:is([data-*])` selectors for overlay enter/exit animations — nowhere else
 - Bundle budget: **<5KB gzipped per component** — hard CI fail
 - Always set `"sideEffects": ["*.css"]` in package.json for tree-shaking
+- After changing component styles, the Next.js dev server must be restarted to pick up StyleX recompilation (HMR does not recompile StyleX from `transpilePackages` sources)
+
+## Skills
+
+The following Claude Code skills are available in `.claude/skills/`:
+
+- **emilkowal-animations** — animation best practices (easing, transitions, gestures)
+- **next-best-practices** — Next.js patterns (RSC, data fetching, metadata, error handling)
+- **vercel-react-best-practices** — React/Next.js performance optimization
