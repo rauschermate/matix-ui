@@ -84,6 +84,21 @@ export function getAllDocs(): DocMeta[] {
 
 // ── Parse API table from MDX ────────────────────────────────────────────────
 
+/** Split a GFM table row on `|` without splitting escaped `\|` inside cells. */
+function splitMarkdownTableRow(line: string): string[] {
+  const pipePlaceholder = '\uE000';
+  const masked = line.replace(/\\\|/g, pipePlaceholder);
+  return masked
+    .split('|')
+    .map((c) => c.trim().replaceAll(pipePlaceholder, '|'))
+    .filter((c) => c.length > 0);
+}
+
+/** Backticks + TS literal single quotes — MDX uses quotes for unions; UI reads cleaner without. */
+function formatApiTypeOrDefault(cell: string): string {
+  return cell.replaceAll('`', '').replaceAll("'", '');
+}
+
 function parseApiTable(lines: string[], startIdx: number): { props: ApiProp[]; endIdx: number } {
   const props: ApiProp[] = [];
   let i = startIdx;
@@ -95,26 +110,26 @@ function parseApiTable(lines: string[], startIdx: number): { props: ApiProp[]; e
 
   if (i >= lines.length) return { props, endIdx: i };
 
-  const headerCells = lines[i].split('|').map((c) => c.trim()).filter(Boolean);
+  const headerCells = splitMarkdownTableRow(lines[i]);
   const hasComponentColumn = headerCells[0]?.toLowerCase() === 'component';
   i += 2; // skip header + separator
 
   while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
-    const cells = lines[i].split('|').map((c) => c.trim()).filter(Boolean);
+    const cells = splitMarkdownTableRow(lines[i]);
     if (cells.length >= 3) {
       if (hasComponentColumn) {
         props.push({
           component: cells[0]?.replace(/`/g, ''),
           prop: cells[1]?.replace(/`/g, '') ?? '',
-          type: cells[2]?.replace(/`/g, '') ?? '',
-          default: cells[3]?.replace(/`/g, '') ?? '—',
+          type: formatApiTypeOrDefault(cells[2] ?? ''),
+          default: formatApiTypeOrDefault(cells[3] ?? '—'),
           description: cells[4] ?? '',
         });
       } else {
         props.push({
           prop: cells[0]?.replace(/`/g, '') ?? '',
-          type: cells[1]?.replace(/`/g, '') ?? '',
-          default: cells[2]?.replace(/`/g, '') ?? '—',
+          type: formatApiTypeOrDefault(cells[1] ?? ''),
+          default: formatApiTypeOrDefault(cells[2] ?? '—'),
           description: cells[3] ?? '',
         });
       }
@@ -140,7 +155,7 @@ function parseKeyboardTable(lines: string[], startIdx: number): { shortcuts: { k
   i += 2; // skip header + separator
 
   while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
-    const cells = lines[i].split('|').map((c) => c.trim()).filter(Boolean);
+    const cells = splitMarkdownTableRow(lines[i]);
     if (cells.length >= 2) {
       shortcuts.push({
         key: cells[0]?.replace(/`/g, '') ?? '',

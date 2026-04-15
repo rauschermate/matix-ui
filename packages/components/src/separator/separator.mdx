@@ -58,13 +58,14 @@ const custom = stylex.create({
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Direction of the separator |
-| `decorative` | `boolean` | `false` | When `true`, sets `role="none"` — use when the separator is purely visual |
+| `spacing` | `'none' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Perpendicular margin around the separator |
+| `decorative` | `boolean` | `true` | When `true`, sets `role="none"` — use when the separator is purely visual |
 | `sx` | `StyleXStyles` | — | StyleX style override |
 
 ## Accessibility
 
-- Renders an `<hr>` element with `role="separator"` by default.
-- When `decorative={true}`, sets `role="none"` so screen readers skip it. Use this when the separator is a visual flourish rather than a meaningful content boundary.
-- `aria-orientation` is set automatically based on the `orientation` prop.
+- Renders an `<hr>` element with `role="none"` by default (decorative). Set `decorative={false}` for a semantic separator with `role="separator"`.
+- Decorative separators use a subtler border color; semantic ones use the standard border token so the line reads slightly stronger for section boundaries.
+- When `decorative={false}`, `aria-orientation` is set automatically based on the `orientation` prop.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

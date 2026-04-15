@@ -33,6 +33,7 @@ export function Separator({
       aria-orientation={!decorative ? orientation : undefined}
       {...stylex.props(
         styles.base,
+        decorative ? styles.decorative : styles.semantic,
         styles[orientation],
         styles[`${orientation}-${spacing}`],
         overrideSx,

@@ -5,10 +5,22 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 export const styles = stylex.create({
   base: {
     flexShrink: 0,
+    // `<hr>` UA styles often add 1px borders on block axis — looks ~2px tall. Reset explicitly.
+    borderStyle: 'solid',
+    borderColor: 'transparent',
+    borderWidth: 0,
+    margin: 0,
+    padding: 0,
+    boxSizing: 'border-box',
+    overflow: 'hidden',
+  },
+  /** Purely visual dividers — lighter border token. */
+  decorative: {
+    backgroundColor: colors.borderSubtle,
+  },
+  /** Announced to assistive tech — standard border contrast for structure. */
+  semantic: {
     backgroundColor: colors.border,
-    border: 'none',
-    margin: '0px',
-    padding: '0px',
   },
   horizontal: {
     height: '1px',
@@ -53,5 +65,4 @@ export const styles = stylex.create({
   'vertical-xl': {
     marginInline: spacing['8'],
   },
-  decorative: {},
 });
