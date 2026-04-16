@@ -60,32 +60,32 @@ function VariantIcon({ variant }: { variant: ToastVariant }) {
   if (variant === 'success') {
     return (
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" style={{ color: 'var(--color-success, #22c55e)' }} />
-        <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--color-success, #22c55e)' }} />
+        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
   if (variant === 'error') {
     return (
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" style={{ color: 'var(--color-destructive, #ef4444)' }} />
-        <path d="M9 5v5M9 12v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" style={{ color: 'var(--color-destructive, #ef4444)' }} />
+        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M9 5v5M9 12v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     );
   }
   if (variant === 'warning') {
     return (
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <path d="M9 2L1.5 15.5h15L9 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" style={{ color: 'var(--color-warning, #f59e0b)' }} />
-        <path d="M9 7v4M9 13v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" style={{ color: 'var(--color-warning, #f59e0b)' }} />
+        <path d="M9 2L1.5 15.5h15L9 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M9 7v4M9 13v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     );
   }
   if (variant === 'info') {
     return (
       <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" style={{ color: 'var(--color-info, #3b82f6)' }} />
-        <path d="M9 8v5M9 5v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" style={{ color: 'var(--color-info, #3b82f6)' }} />
+        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M9 8v5M9 5v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     );
   }
@@ -119,6 +119,13 @@ function Toast({ item, onDismiss, shouldAnimate }: ToastProps) {
     warning: styles.toastWarning,
     error: styles.toastError,
   };
+  const variantIconStyleMap: Record<ToastVariant, StyleXStyles | false> = {
+    default: false,
+    info: styles.iconInfo,
+    success: styles.iconSuccess,
+    warning: styles.iconWarning,
+    error: styles.iconError,
+  };
 
   const variant = item.variant ?? 'default';
 
@@ -134,7 +141,7 @@ function Toast({ item, onDismiss, shouldAnimate }: ToastProps) {
       )}
     >
       {variant !== 'default' && (
-        <span {...stylex.props(styles.iconWrapper)}>
+        <span {...stylex.props(styles.iconWrapper, variantIconStyleMap[variant])}>
           <VariantIcon variant={variant} />
         </span>
       )}

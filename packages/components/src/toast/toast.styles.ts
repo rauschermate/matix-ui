@@ -142,4 +142,20 @@ export const styles = stylex.create({
     height: '18px',
     marginBlockStart: '1px',
   },
+
+  iconInfo: {
+    color: colors.info,
+  },
+
+  iconSuccess: {
+    color: colors.success,
+  },
+
+  iconWarning: {
+    color: colors.warning,
+  },
+
+  iconError: {
+    color: colors.destructive,
+  },
 });

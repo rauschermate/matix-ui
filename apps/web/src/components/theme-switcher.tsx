@@ -1,12 +1,10 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+type Theme = 'light' | 'dark';
 
-type Theme = 'system' | 'light' | 'dark';
-
-const icons: Record<Theme, React.ReactNode> = {
-  light: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+function SunIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <circle cx="12" cy="12" r="5" />
       <line x1="12" y1="1" x2="12" y2="3" />
       <line x1="12" y1="21" x2="12" y2="23" />
@@ -17,57 +15,48 @@ const icons: Record<Theme, React.ReactNode> = {
       <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
       <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
     </svg>
-  ),
-  dark: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  );
+}
+
+function MoonIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
     </svg>
-  ),
-  system: (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
-      <line x1="8" y1="21" x2="16" y2="21" />
-      <line x1="12" y1="17" x2="12" y2="21" />
-    </svg>
-  ),
-};
+  );
+}
 
-const order: Theme[] = ['system', 'light', 'dark'];
+function getResolvedTheme(): Theme {
+  const explicitTheme = document.documentElement.getAttribute('data-theme');
+  if (explicitTheme === 'dark' || explicitTheme === 'light') {
+    return explicitTheme;
+  }
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 
 export function ThemeSwitcher() {
-  const [theme, setTheme] = useState<Theme>('system');
-
-  useEffect(() => {
-    const stored = localStorage.getItem('theme') as Theme | null;
-    if (stored && order.includes(stored)) {
-      setTheme(stored);
-      applyTheme(stored);
-    }
-  }, []);
-
-  function applyTheme(t: Theme) {
-    if (t === 'system') {
-      document.documentElement.removeAttribute('data-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', t);
-    }
-  }
-
-  function cycle() {
-    const next = order[(order.indexOf(theme) + 1) % order.length];
-    setTheme(next);
-    applyTheme(next);
-    localStorage.setItem('theme', next);
+  function toggleTheme() {
+    const nextTheme = getResolvedTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    localStorage.setItem('theme', nextTheme);
   }
 
   return (
     <button
-      onClick={cycle}
+      type="button"
+      onClick={toggleTheme}
       className="theme-switcher"
-      aria-label={`Theme: ${theme}. Click to change.`}
-      title={theme.charAt(0).toUpperCase() + theme.slice(1)}
+      aria-label="Toggle theme"
+      title="Toggle theme"
     >
-      {icons[theme]}
+      <span className="theme-switcher-icons" aria-hidden="true">
+        <span className="theme-switcher-icon theme-switcher-icon-light">
+          <SunIcon />
+        </span>
+        <span className="theme-switcher-icon theme-switcher-icon-dark">
+          <MoonIcon />
+        </span>
+      </span>
     </button>
   );
 }

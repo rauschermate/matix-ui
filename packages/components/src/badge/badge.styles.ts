@@ -33,7 +33,7 @@ export const styles = stylex.create({
   soft: {
     backgroundColor: colors.bgSubtle,
     color: colors.fgSubtle,
-    borderColor: colors.bgSubtle,
+    borderColor: colors.borderSubtle,
   },
 
   // ── Sizes ──
