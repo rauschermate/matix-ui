@@ -1,5 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -12,8 +15,8 @@ export const styles = stylex.create({
   trigger: {
     display: 'inline-flex',
     alignItems: 'center',
-    gap: '8px',
-    fontSize: '14px',
+    gap: spacing['2'],
+    fontSize: fontSize.base,
     fontWeight: 500,
     color: colors.fgBase,
     cursor: 'pointer',
@@ -27,7 +30,7 @@ export const styles = stylex.create({
 
   triggerFocusVisible: {
     boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
-    borderRadius: '4px',
+    borderRadius: radii.sm,
   },
 
   triggerDisabled: {

@@ -2,6 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -68,7 +69,7 @@ export const styles = stylex.create({
   },
 
   label: {
-    fontSize: '14px',
+    fontSize: fontSize.base,
     lineHeight: '1.5',
     color: colors.fgBase,
   },

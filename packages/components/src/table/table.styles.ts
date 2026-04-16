@@ -1,6 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
@@ -10,7 +11,7 @@ export const styles = stylex.create({
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: colors.border,
-    borderRadius: '8px',
+    borderRadius: radii.lg,
   },
 
   table: {

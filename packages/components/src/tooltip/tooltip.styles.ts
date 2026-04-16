@@ -1,5 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -19,12 +22,12 @@ export const styles = stylex.create({
     zIndex: 60,
     backgroundColor: colors.bgInverse,
     color: colors.fgInverse,
-    fontSize: '12px',
+    fontSize: fontSize.xs,
     fontWeight: 500,
     lineHeight: 1.4,
-    borderRadius: '6px',
-    paddingBlock: '6px',
-    paddingInline: '10px',
+    borderRadius: radii.md,
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['2.5'],
     maxWidth: '240px',
     pointerEvents: 'none',
     userSelect: 'none',

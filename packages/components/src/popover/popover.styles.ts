@@ -1,5 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -19,9 +22,9 @@ export const styles = stylex.create({
     zIndex: 50,
     backgroundColor: colors.bgBase,
     border: `1px solid ${String(colors.border)}`,
-    borderRadius: '8px',
+    borderRadius: radii.lg,
     boxShadow: `0 8px 24px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06)`,
-    padding: '16px',
+    padding: spacing['4'],
     maxWidth: '360px',
     outline: 'none',
   },
@@ -34,14 +37,14 @@ export const styles = stylex.create({
   },
 
   title: {
-    fontSize: '14px',
+    fontSize: fontSize.base,
     fontWeight: 600,
     color: colors.fgBase,
-    margin: '0px 0px 4px',
+    margin: `0px 0px ${String(spacing['1'])}`,
   },
 
   description: {
-    fontSize: '13px',
+    fontSize: fontSize.sm,
     lineHeight: 1.5,
     color: colors.fgMuted,
     margin: '0px',
@@ -49,14 +52,14 @@ export const styles = stylex.create({
 
   closeButton: {
     position: 'absolute',
-    top: '8px',
-    right: '8px',
+    top: spacing['2'],
+    right: spacing['2'],
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
     width: '24px',
     height: '24px',
-    borderRadius: '4px',
+    borderRadius: radii.sm,
     cursor: 'pointer',
     outline: 'none',
     backgroundColor: {
@@ -66,7 +69,7 @@ export const styles = stylex.create({
     color: colors.fgMuted,
     borderWidth: 0,
     borderStyle: 'none',
-    fontSize: '14px',
+    fontSize: fontSize.base,
   },
 
   closeButtonFocusVisible: {

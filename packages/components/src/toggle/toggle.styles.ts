@@ -1,16 +1,19 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   base: {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: '8px',
+    gap: spacing['2'],
     fontFamily: 'inherit',
     fontWeight: 500,
     lineHeight: 1,
-    borderRadius: '6px',
+    borderRadius: radii.md,
     cursor: 'pointer',
     userSelect: 'none',
     outline: 'none',
@@ -26,9 +29,9 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  sm: { paddingBlock: '6px',  paddingInline: '10px', fontSize: '13px' },
-  md: { paddingBlock: '8px',  paddingInline: '12px', fontSize: '14px' },
-  lg: { paddingBlock: '10px', paddingInline: '14px', fontSize: '15px' },
+  sm: { paddingBlock: spacing['1.5'], paddingInline: spacing['2.5'], fontSize: fontSize.sm },
+  md: { paddingBlock: spacing['2'],   paddingInline: spacing['3'],   fontSize: fontSize.base },
+  lg: { paddingBlock: spacing['2.5'], paddingInline: spacing['3.5'], fontSize: fontSize.md },
 
   // ── States ──
   pressed: {

@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -14,7 +15,7 @@ export const styles = stylex.create({
   base: {
     display: 'block',
     backgroundColor: colors.bgMuted,
-    borderRadius: '4px',
+    borderRadius: radii.sm,
     animationName: {
       default: pulse,
       [NO_MOTION]: 'none',
@@ -28,15 +29,15 @@ export const styles = stylex.create({
   text: {
     height: '1em',
     width: '100%',
-    borderRadius: '4px',
+    borderRadius: radii.sm,
   },
   circular: {
-    borderRadius: '9999px',
+    borderRadius: radii.full,
   },
   rectangular: {
-    borderRadius: '0px',
+    borderRadius: radii.none,
   },
   rounded: {
-    borderRadius: '8px',
+    borderRadius: radii.lg,
   },
 });

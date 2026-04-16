@@ -1,5 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   base: {
@@ -10,7 +13,7 @@ export const styles = stylex.create({
     fontWeight: 500,
     lineHeight: 1,
     whiteSpace: 'nowrap',
-    borderRadius: '9999px',
+    borderRadius: radii.full,
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: 'transparent',
@@ -34,6 +37,6 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  sm: { paddingBlock: '2px',  paddingInline: '8px',  fontSize: '11px', gap: '4px' },
-  md: { paddingBlock: '4px',  paddingInline: '10px', fontSize: '12px', gap: '4px' },
+  sm: { paddingBlock: spacing['0.5'], paddingInline: spacing['2'],   fontSize: fontSize.xs, gap: spacing['1'] },
+  md: { paddingBlock: spacing['1'],   paddingInline: spacing['2.5'], fontSize: fontSize.xs, gap: spacing['1'] },
 });

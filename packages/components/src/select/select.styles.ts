@@ -32,7 +32,7 @@ export const styles = stylex.create({
     outline: 'none',
     cursor: 'pointer',
     userSelect: 'none',
-    minHeight: '36px',
+    minHeight: spacing['9'],
     boxSizing: 'border-box',
     ':disabled': {
       opacity: 0.5,

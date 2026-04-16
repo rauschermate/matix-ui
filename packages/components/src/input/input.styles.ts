@@ -52,19 +52,16 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['2.5'],
     fontSize: fontSize.sm,
-    height: '32px',
   },
   md: {
     paddingBlock: spacing['2'],
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
-    height: '36px',
   },
   lg: {
     paddingBlock: spacing['2.5'],
     paddingInline: spacing['4'],
     fontSize: fontSize.md,
-    height: '40px',
   },
 
   // Adornment padding adjustments

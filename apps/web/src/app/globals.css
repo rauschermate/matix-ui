@@ -533,6 +533,40 @@ a {
   color: var(--fg-base);
 }
 
+.customize-density-toggle {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.customize-density-btn {
+  flex: 1;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  border-right: 1px solid var(--border);
+  background: var(--bg-base);
+  color: var(--fg-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.customize-density-btn:last-child {
+  border-right: none;
+}
+
+.customize-density-btn:hover {
+  background: var(--bg-muted);
+}
+
+.customize-density-btn.active {
+  background: var(--fg-base);
+  color: var(--bg-base);
+}
+
 .customize-preview-grid {
   max-width: 720px;
   margin: 0 auto;

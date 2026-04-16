@@ -1,5 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -20,9 +23,9 @@ export const styles = stylex.create({
     minWidth: '160px',
     backgroundColor: colors.bgBase,
     border: `1px solid ${String(colors.border)}`,
-    borderRadius: '8px',
+    borderRadius: radii.lg,
     boxShadow: `0 8px 24px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06)`,
-    paddingBlock: '4px',
+    paddingBlock: spacing['1'],
     paddingInline: '0px',
     outline: 'none',
     overflow: 'hidden',
@@ -31,10 +34,10 @@ export const styles = stylex.create({
   item: {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
-    paddingBlock: '7px',
-    paddingInline: '12px',
-    fontSize: '14px',
+    gap: spacing['2'],
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.base,
     lineHeight: 1,
     color: colors.fgBase,
     cursor: 'pointer',
@@ -68,14 +71,14 @@ export const styles = stylex.create({
   separator: {
     height: '1px',
     backgroundColor: colors.border,
-    marginBlock: '4px',
+    marginBlock: spacing['1'],
     marginInline: '0px',
   },
 
   label: {
-    paddingBlock: '6px',
-    paddingInline: '12px',
-    fontSize: '12px',
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.xs,
     fontWeight: 600,
     color: colors.fgMuted,
     userSelect: 'none',
@@ -84,10 +87,10 @@ export const styles = stylex.create({
   submenuTrigger: {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
-    paddingBlock: '7px',
-    paddingInline: '12px',
-    fontSize: '14px',
+    gap: spacing['2'],
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.base,
     lineHeight: 1,
     color: colors.fgBase,
     cursor: 'pointer',
@@ -107,10 +110,10 @@ export const styles = stylex.create({
   checkboxItem: {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
-    paddingBlock: '7px',
-    paddingInline: '12px',
-    fontSize: '14px',
+    gap: spacing['2'],
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.base,
     lineHeight: 1,
     color: colors.fgBase,
     cursor: 'pointer',
@@ -129,10 +132,10 @@ export const styles = stylex.create({
   radioItem: {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
-    paddingBlock: '7px',
-    paddingInline: '12px',
-    fontSize: '14px',
+    gap: spacing['2'],
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.base,
     lineHeight: 1,
     color: colors.fgBase,
     cursor: 'pointer',

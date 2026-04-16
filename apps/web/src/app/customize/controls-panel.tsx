@@ -1,6 +1,6 @@
 'use client';
 
-import { type TokenState, presets } from './customize-page';
+import { type TokenState, type Density, presets } from './customize-page';
 
 const fontOptions = {
   sans: [
@@ -39,7 +39,8 @@ export function ControlsPanel({ tokens, onChange, onPreset, isDark }: ControlsPa
   --fg-muted: ${tokens.fgMuted};
   --border: ${tokens.border};
   --radius: ${tokens.radius}px;
-  --elevation: ${tokens.elevation};${tokens.fontSans ? `\n  --font-sans: ${tokens.fontSans};` : ''}${tokens.fontMono ? `\n  --font-mono: ${tokens.fontMono};` : ''}
+  --elevation: ${tokens.elevation};
+  --density: ${tokens.density};${tokens.fontSans ? `\n  --font-sans: ${tokens.fontSans};` : ''}${tokens.fontMono ? `\n  --font-mono: ${tokens.fontMono};` : ''}
 }`;
     navigator.clipboard.writeText(css);
   }
@@ -65,7 +66,7 @@ export function ControlsPanel({ tokens, onChange, onPreset, isDark }: ControlsPa
                 className="customize-preset-btn"
                 onClick={() => {
                   onPreset(name);
-                  onChange({ ...colors, radius: preset.radius, fontSans: tokens.fontSans, fontMono: tokens.fontMono, elevation: tokens.elevation });
+                  onChange({ ...colors, radius: preset.radius, fontSans: tokens.fontSans, fontMono: tokens.fontMono, elevation: tokens.elevation, density: tokens.density });
                 }}
                 title={name.charAt(0).toUpperCase() + name.slice(1)}
               >
@@ -95,6 +96,22 @@ export function ControlsPanel({ tokens, onChange, onPreset, isDark }: ControlsPa
         <ColorControl label="Text" value={tokens.fgBase} onChange={(v) => set('fgBase', v)} />
         <ColorControl label="Muted text" value={tokens.fgMuted} onChange={(v) => set('fgMuted', v)} />
         <ColorControl label="Border" value={tokens.border} onChange={(v) => set('border', v)} />
+      </section>
+
+      {/* Density */}
+      <section className="customize-section">
+        <h3>Density</h3>
+        <div className="customize-density-toggle">
+          {(['compact', 'regular', 'comfortable'] as const).map((d) => (
+            <button
+              key={d}
+              className={`customize-density-btn${tokens.density === d ? ' active' : ''}`}
+              onClick={() => set('density', d)}
+            >
+              {d.charAt(0).toUpperCase() + d.slice(1)}
+            </button>
+          ))}
+        </div>
       </section>
 
       {/* Shape */}

@@ -1,5 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -7,7 +10,7 @@ const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 export const styles = stylex.create({
   root: {
     width: '100%',
-    borderRadius: '8px',
+    borderRadius: radii.lg,
     border: `1px solid ${String(colors.border)}`,
     overflow: 'hidden',
   },
@@ -29,9 +32,9 @@ export const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     width: '100%',
-    paddingBlock: '16px',
-    paddingInline: '16px',
-    fontSize: '14px',
+    paddingBlock: spacing['4'],
+    paddingInline: spacing['4'],
+    fontSize: fontSize.base,
     fontWeight: 500,
     lineHeight: 1.4,
     color: colors.fgBase,
@@ -44,7 +47,7 @@ export const styles = stylex.create({
     borderWidth: 0,
     borderStyle: 'none',
     textAlign: 'left',
-    gap: '8px',
+    gap: spacing['2'],
   },
 
   triggerFocusVisible: {
@@ -59,14 +62,14 @@ export const styles = stylex.create({
 
   panel: {
     overflow: 'hidden',
-    fontSize: '14px',
+    fontSize: fontSize.base,
     lineHeight: 1.6,
     color: colors.fgMuted,
   },
 
   panelContent: {
-    paddingBlock: '0px 16px',
-    paddingInline: '16px',
+    paddingBlock: `0px ${String(spacing['4'])}`,
+    paddingInline: spacing['4'],
   },
 
   icon: {

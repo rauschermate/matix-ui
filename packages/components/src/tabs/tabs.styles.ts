@@ -1,5 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -26,9 +29,9 @@ export const styles = stylex.create({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingBlock: '10px',
-    paddingInline: '16px',
-    fontSize: '14px',
+    paddingBlock: spacing['2.5'],
+    paddingInline: spacing['4'],
+    fontSize: fontSize.base,
     fontWeight: 500,
     lineHeight: 1,
     color: colors.fgMuted,
@@ -66,11 +69,11 @@ export const styles = stylex.create({
 
   tabFocusVisible: {
     boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
-    borderRadius: '4px',
+    borderRadius: radii.sm,
   },
 
   panel: {
     outline: 'none',
-    paddingTop: '16px',
+    paddingTop: spacing['4'],
   },
 });

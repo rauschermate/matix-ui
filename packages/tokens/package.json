@@ -41,6 +41,14 @@
     "./z-index.stylex": {
       "development": "./src/z-index.stylex.ts",
       "default": "./src/z-index.stylex.ts"
+    },
+    "./themes/density-compact": {
+      "development": "./src/themes/density-compact.ts",
+      "default": "./src/themes/density-compact.ts"
+    },
+    "./themes/density-comfortable": {
+      "development": "./src/themes/density-comfortable.ts",
+      "default": "./src/themes/density-comfortable.ts"
     }
   },
   "files": ["dist", "src"],

@@ -1,5 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -40,32 +43,32 @@ export const styles = stylex.create({
     zIndex: 51,
     backgroundColor: colors.bgBase,
     border: `1px solid ${String(colors.border)}`,
-    borderRadius: '12px',
+    borderRadius: radii.xl,
     boxShadow: `0 20px 60px rgba(0,0,0,0.15)`,
-    padding: '24px',
+    padding: spacing['6'],
     width: '100%',
     maxWidth: '440px',
     outline: 'none',
   },
 
   title: {
-    fontSize: '18px',
+    fontSize: fontSize.xl,
     fontWeight: 600,
     lineHeight: 1.3,
     color: colors.fgBase,
-    margin: '0px 0px 8px',
+    margin: `0px 0px ${String(spacing['2'])}`,
   },
 
   description: {
-    fontSize: '14px',
+    fontSize: fontSize.base,
     lineHeight: 1.6,
     color: colors.fgMuted,
-    margin: '0px 0px 20px',
+    margin: `0px 0px ${String(spacing['5'])}`,
   },
 
   actions: {
     display: 'flex',
-    gap: '8px',
+    gap: spacing['2'],
     justifyContent: 'flex-end',
     flexWrap: 'wrap',
   },

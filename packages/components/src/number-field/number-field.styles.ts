@@ -25,7 +25,7 @@ export const styles = stylex.create({
     borderRadius: radii.md,
     overflow: 'hidden',
     backgroundColor: colors.bgBase,
-    height: '36px',
+    height: spacing['9'],
   },
 
   input: {
