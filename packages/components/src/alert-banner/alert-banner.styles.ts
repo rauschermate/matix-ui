@@ -19,26 +19,42 @@ export const styles = stylex.create({
   },
 
   info: {
-    backgroundColor: colors.infoBg,
-    borderColor: colors.info,
+    backgroundColor: {
+      default: 'color-mix(in srgb, #3b82f6 8%, transparent)',
+    },
+    borderColor: {
+      default: 'color-mix(in srgb, #3b82f6 30%, transparent)',
+    },
     color: colors.fgBase,
   },
 
   warning: {
-    backgroundColor: colors.warningBg,
-    borderColor: colors.warning,
+    backgroundColor: {
+      default: 'color-mix(in srgb, #f59e0b 8%, transparent)',
+    },
+    borderColor: {
+      default: 'color-mix(in srgb, #f59e0b 30%, transparent)',
+    },
     color: colors.fgBase,
   },
 
   error: {
-    backgroundColor: colors.destructiveBg,
-    borderColor: colors.destructive,
+    backgroundColor: {
+      default: 'color-mix(in srgb, #ef4444 8%, transparent)',
+    },
+    borderColor: {
+      default: 'color-mix(in srgb, #ef4444 30%, transparent)',
+    },
     color: colors.fgBase,
   },
 
   success: {
-    backgroundColor: colors.successBg,
-    borderColor: colors.success,
+    backgroundColor: {
+      default: 'color-mix(in srgb, #22c55e 8%, transparent)',
+    },
+    borderColor: {
+      default: 'color-mix(in srgb, #22c55e 30%, transparent)',
+    },
     color: colors.fgBase,
   },
 

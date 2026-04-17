@@ -15,9 +15,9 @@ import { Avatar } from '@matix/components/avatar';
 
 ```tsx live
 <Avatar
-  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-  alt="Guillermo Rauch"
-  fallback="GR"
+  src="https://github.com/shadcn.png"
+  alt="shadcn"
+  fallback="SC"
 />
 ```
 
@@ -27,23 +27,21 @@ When the image fails to load or no `src` is provided, Avatar displays the `fallb
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8 }}>
-  <Avatar
-    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-    alt="Guillermo Rauch"
-    fallback="GR"
-  />
+  <Avatar src="https://github.com/shadcn.png" alt="shadcn" fallback="SC" />
   <Avatar fallback="JD" />
   <Avatar src="/broken-url.png" alt="Broken" fallback="BR" />
 </div>
 ```
 
-## Variants
+## Sizes
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+  <Avatar size="xs" fallback="XS" />
   <Avatar size="sm" fallback="SM" />
   <Avatar size="md" fallback="MD" />
   <Avatar size="lg" fallback="LG" />
+  <Avatar size="xl" fallback="XL" />
 </div>
 ```
 
@@ -64,9 +62,9 @@ const custom = stylex.create({
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `src` | `string` | — | Image source URL |
-| `alt` | `string` | — | Alt text for the image |
-| `fallback` | `ReactNode` | — | Content shown when the image fails to load (typically initials) |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Avatar size |
+| `alt` | `string` | — | Alt text for the image. Required when `src` is provided. |
+| `fallback` | `string` | — | Text shown when the image fails to load (usually initials). |
+| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Avatar size |
 | `sx` | `StyleXStyles` | — | StyleX style override |
 
 ## Accessibility

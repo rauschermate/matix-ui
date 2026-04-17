@@ -53,7 +53,7 @@ import { ProgressDefault, ProgressDefaultCode, ProgressSizes, ProgressSizesCode 
 import { SeparatorDefault, SeparatorDefaultCode } from './separator';
 
 // ── Avatar ──────────────────────────────────────────────────────────────────
-import { AvatarDefault, AvatarDefaultCode, AvatarVariants, AvatarVariantsCode } from './avatar';
+import { AvatarDefault, AvatarDefaultCode } from './avatar';
 
 // ── Spinner ─────────────────────────────────────────────────────────────────
 import { SpinnerDefault, SpinnerDefaultCode } from './spinner';
@@ -168,7 +168,6 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   avatar: [
     { name: 'default', title: 'Usage', component: AvatarDefault, code: AvatarDefaultCode },
-    { name: 'variants', title: 'Variants', description: 'Avatar comes in three sizes.', component: AvatarVariants, code: AvatarVariantsCode },
   ],
   spinner: [
     { name: 'default', title: 'Usage', component: SpinnerDefault, code: SpinnerDefaultCode },

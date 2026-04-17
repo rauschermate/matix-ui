@@ -58,10 +58,10 @@ export const styles = stylex.create({
   thumb: {
     position: 'relative',
     flex: 1,
-    backgroundColor: colors.border,
+    backgroundColor: colors.bgMuted,
     borderRadius: '9999px',
     ':hover': {
-      backgroundColor: colors.borderStrong,
+      backgroundColor: colors.fgMuted,
     },
     // Before pseudo-element for hit target
     '::before': {
