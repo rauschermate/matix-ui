@@ -65,13 +65,14 @@ const custom = stylex.create({
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `sx` | `StyleXStyles` | — | StyleX style override. Use to set `width`, `height`, and `borderRadius`. |
-
-Skeleton accepts all standard `<div>` HTML attributes, including `style` for layout dimensions.
+| `variant` | `'text' \| 'circular' \| 'rectangular' \| 'rounded'` | `'text'` | Shape variant |
+| `width` | `string \| number` | — | Explicit width |
+| `height` | `string \| number` | — | Explicit height |
+| `sx` | `StyleXStyles` | — | StyleX style override |
 
 ## Accessibility
 
-- Renders a `<div>` with `aria-hidden="true"` by default — screen readers skip it.
+- Renders a `<span>` with `aria-hidden="true"` — screen readers skip it.
 - The pulse animation respects `prefers-reduced-motion`: when the user has reduced motion enabled, the animation is disabled via CSS and the skeleton is shown as a static element.
 - To communicate a loading state to screen readers, place an `aria-live="polite"` region outside the skeleton that updates when content loads.
 

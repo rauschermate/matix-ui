@@ -72,11 +72,8 @@ const custom = stylex.create({
 |---|---|---|---|
 | `variant` | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link'` | `'solid'` | Visual style |
 | `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
-| `disabled` | `boolean` | `false` | Disables the button |
-| `sx` | `StyleXStyles` | — | StyleX style override. Always applied last — wins over internal styles. |
-| `children` | `ReactNode` | — | Button label or content |
-| `onClick` | `MouseEventHandler` | — | Click handler |
-| `type` | `'button' \| 'submit' \| 'reset'` | `'button'` | HTML button type |
+| `disabled` | `boolean` | — | Disables the button |
+| `sx` | `StyleXStyles` | — | StyleX style override |
 
 All other props are forwarded to the underlying `<button>` element.
 

@@ -41,7 +41,7 @@ The arrow is shown by default. Set `arrow={false}` on `Tooltip.Popup` to hide it
 
 ## Custom Delay
 
-Adjust `delay` and `closeDelay` on `Tooltip.Root` to control timing. Defaults are `delay={500}` and `closeDelay={0}`.
+Adjust `delay` and `closeDelay` on `Tooltip.Root` to control timing. Defaults are `delay={200}` and `closeDelay={0}`.
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8 }}>
@@ -118,7 +118,7 @@ const custom = stylex.create({
 |---|---|---|---|---|
 | `Tooltip.Root` | `open` | `boolean` | — | Controlled open state |
 | `Tooltip.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
-| `Tooltip.Root` | `delay` | `number` | `500` | Milliseconds to wait before showing the tooltip |
+| `Tooltip.Root` | `delay` | `number` | `200` | Milliseconds to wait before showing the tooltip |
 | `Tooltip.Root` | `closeDelay` | `number` | `0` | Milliseconds to wait before hiding the tooltip |
 | `Tooltip.Trigger` | — | — | — | The element that triggers the tooltip on hover/focus |
 | `Tooltip.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |

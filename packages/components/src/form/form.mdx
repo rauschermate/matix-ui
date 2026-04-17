@@ -66,7 +66,7 @@ const custom = stylex.create({
 |---|---|---|---|
 | `sx` | `StyleXStyles` | — | StyleX style override |
 | `children` | `ReactNode` | — | Form content — typically `Field` components |
-| `onSubmit` | `FormEventHandler` | — | Submit handler |
+| `onSubmit` | `React.FormEventHandler<HTMLFormElement>` | — | Submit handler |
 
 All other props are forwarded to the underlying `<form>` element.
 

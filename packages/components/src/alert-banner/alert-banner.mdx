@@ -82,8 +82,8 @@ const custom = stylex.create({
 
 ## Accessibility
 
-- Renders with `role="alert"` so screen readers announce the banner immediately when it appears in the DOM.
-- The `variant` is communicated visually through color and icon — ensure the `title` text conveys the same meaning for assistive technology users.
+- The `error` variant renders with `role="alert"` so screen readers announce it immediately. All other variants (`info`, `warning`, `success`) render with `role="note"`.
+- The variant is communicated visually through color and icon — ensure the `title` text conveys the same meaning for assistive technology users.
 - Interactive children (buttons, links) are reachable via normal tab order.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

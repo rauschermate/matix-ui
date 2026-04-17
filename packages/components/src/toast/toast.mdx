@@ -142,30 +142,6 @@ function Demo() {
 </ToastProvider>
 ```
 
-## Custom Styles
-
-```tsx live
-import * as stylex from '@stylexjs/stylex';
-
-const custom = stylex.create({
-  provider: { fontFamily: 'monospace' },
-});
-
-function Demo() {
-  const toast = useToast();
-
-  return (
-    <Button onClick={() => toast({ title: 'Styled toast' })}>
-      Show toast
-    </Button>
-  );
-}
-
-<ToastProvider sx={custom.provider}>
-  <Demo />
-</ToastProvider>
-```
-
 ## API Reference
 
 ### ToastProvider
@@ -174,12 +150,16 @@ function Demo() {
 |---|---|---|---|
 | `position` | `'bottom-right' \| 'top-right' \| 'top-center' \| 'bottom-center'` | `'bottom-right'` | Where toasts appear on screen |
 | `maxToasts` | `number` | `5` | Maximum visible toasts at once |
-| `sx` | `StyleXStyles` | — | StyleX style override |
 | `children` | `ReactNode` | — | App content |
 
 ### useToast
 
-Returns a `toast()` function. Each call accepts a `ToastItem`:
+Returns `{ toast, dismiss }`:
+
+- `toast(item)` — show a toast, returns its `id`
+- `dismiss(id)` — dismiss a toast by id
+
+Each `toast()` call accepts a `ToastItem`:
 
 | Prop | Type | Default | Description |
 |---|---|---|---|

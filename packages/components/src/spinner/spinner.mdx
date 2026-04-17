@@ -79,13 +79,14 @@ const custom = stylex.create({
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Spinner size |
-| `sx` | `StyleXStyles` | — | StyleX style override. Use `color` to change the spinner color. |
+| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Spinner size |
+| `label` | `string` | `'Loading…'` | Accessible label for screen readers |
+| `sx` | `StyleXStyles` | — | StyleX style override |
 
 ## Accessibility
 
-- Renders an SVG with `role="img"` and `aria-hidden="true"` by default.
-- To communicate a loading state to screen readers, wrap Spinner in a `role="status"` element and add a `VisuallyHidden` description, or include visible text nearby.
+- Renders a `<span>` with `role="status"` and `aria-label` set to the `label` prop. The inner SVG has `aria-hidden="true"`.
+- To add a visible label, place text alongside the Spinner.
 - The rotation animation respects `prefers-reduced-motion` via CSS — the animation stops and the spinner renders as a static arc when motion is reduced.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

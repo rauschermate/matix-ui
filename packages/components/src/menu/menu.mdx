@@ -218,13 +218,16 @@ const custom = stylex.create({
 | `Menu.Separator` | `sx` | `StyleXStyles` | — | StyleX style override |
 | `Menu.GroupLabel` | `sx` | `StyleXStyles` | — | StyleX style override |
 | `Menu.SubmenuTrigger` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.CheckboxItem` | `checked` | `boolean` | `false` | Checkbox checked state |
+| `Menu.CheckboxItem` | `checked` | `boolean` | — | Checkbox checked state |
 | `Menu.CheckboxItem` | `onCheckedChange` | `(checked: boolean) => void` | — | Called when checked state changes |
 | `Menu.CheckboxItem` | `sx` | `StyleXStyles` | — | StyleX style override |
 | `Menu.RadioGroup` | `value` | `string` | — | Selected radio value |
 | `Menu.RadioGroup` | `onValueChange` | `(value: string) => void` | — | Called when selection changes |
 | `Menu.RadioItem` | `value` | `string` | — | The value of this radio item |
 | `Menu.RadioItem` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.Group` | `children` | `ReactNode` | — | Group items |
+| `Menu.CheckboxItemIndicator` | `sx` | `StyleXStyles` | — | StyleX style override |
+| `Menu.RadioItemIndicator` | `sx` | `StyleXStyles` | — | StyleX style override |
 
 All sub-components forward additional props to their underlying Base UI elements.
 

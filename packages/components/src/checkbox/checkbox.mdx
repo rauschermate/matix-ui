@@ -71,7 +71,7 @@ const custom = stylex.create({
 | `label` | `ReactNode` | — | Label rendered next to the checkbox |
 | `defaultChecked` | `boolean` | `false` | Initial checked state (uncontrolled) |
 | `checked` | `boolean` | — | Controlled checked state |
-| `onCheckedChange` | `(checked: boolean) => void` | — | Called when checked state changes |
+| `onCheckedChange` | `(checked: boolean, event: Event) => void` | — | Called when checked state changes |
 | `indeterminate` | `boolean` | `false` | Show indeterminate (mixed) state |
 | `disabled` | `boolean` | `false` | Disable the checkbox |
 | `sx` | `StyleXStyles` | — | StyleX style override |

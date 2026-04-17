@@ -45,6 +45,26 @@ import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/compone
 | `disabled` | `boolean` | `false` | Disables the trigger |
 | `sx` | `StyleXStyles` | — | StyleX override for the trigger |
 
+### SelectItem
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `string` | — | Option value |
+| `disabled` | `boolean` | — | Disable this option |
+| `sx` | `StyleXStyles` | — | StyleX style override |
+| `children` | `ReactNode` | — | Option label content |
+
+### SelectGroup
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `label` | `string` | — | Group label |
+| `children` | `ReactNode` | — | Group items |
+
+### SelectSeparator
+
+Visual divider between options. No additional props.
+
 ## Variants
 
 ### Default (uncontrolled)

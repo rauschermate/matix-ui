@@ -17,24 +17,10 @@ import { Toggle } from '@matix/components/toggle';
 <Toggle>Bold</Toggle>
 ```
 
-## Variants
-
-Toggle shares the same visual variants as Button.
-
-```tsx live
-<div style={{ display: 'flex', gap: 8 }}>
-  <Toggle variant="solid">Solid</Toggle>
-  <Toggle variant="outline">Outline</Toggle>
-  <Toggle variant="ghost">Ghost</Toggle>
-  <Toggle variant="soft">Soft</Toggle>
-</div>
-```
-
 ## Sizes
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-  <Toggle size="xs">XS</Toggle>
   <Toggle size="sm">Sm</Toggle>
   <Toggle size="md">Md</Toggle>
   <Toggle size="lg">Lg</Toggle>
@@ -53,7 +39,6 @@ function ControlledToggle() {
       <Toggle
         pressed={pressed}
         onPressedChange={setPressed}
-        variant="outline"
       >
         {pressed ? 'On' : 'Off'}
       </Toggle>
@@ -72,21 +57,19 @@ const custom = stylex.create({
   bold: { fontWeight: 700, letterSpacing: '-0.01em' },
 });
 
-<Toggle sx={custom.bold} variant="outline">B</Toggle>
+<Toggle sx={custom.bold}>B</Toggle>
 ```
 
 ## API Reference
 
 | Prop | Type | Default | Description |
 |---|---|---|---|
-| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'soft'` | `'ghost'` | Visual style |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
 | `pressed` | `boolean` | — | Controlled pressed state |
 | `defaultPressed` | `boolean` | `false` | Initial pressed state (uncontrolled) |
 | `onPressedChange` | `(pressed: boolean) => void` | — | Called when pressed state changes |
-| `disabled` | `boolean` | `false` | Disables the toggle |
+| `disabled` | `boolean` | — | Disables the toggle |
 | `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Toggle content |
 
 ## Accessibility
 

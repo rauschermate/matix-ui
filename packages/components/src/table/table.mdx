@@ -186,6 +186,7 @@ const custom = stylex.create({
 |---|---|---|---|
 | `hoverable` | `boolean` | `true` | Highlight row on hover |
 | `selected` | `boolean` | `false` | Apply selected background |
+| `sx` | `StyleXStyles` | — | StyleX style override |
 | `children` | `ReactNode` | — | Row cells |
 
 ### Table.Header
@@ -193,15 +194,21 @@ const custom = stylex.create({
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `sortable` | `boolean` | `false` | Renders a sort indicator and makes the header interactive |
+| `sx` | `StyleXStyles` | — | StyleX style override |
 | `children` | `ReactNode` | — | Header label |
 
 ### Table.Cell
 
-Standard `<td>` element. Accepts `children` and forwards all native `<td>` attributes.
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `sx` | `StyleXStyles` | — | StyleX style override |
+| `children` | `ReactNode` | — | Cell content |
+
+All native `<td>` attributes are forwarded.
 
 ### Table.Head / Table.Body / Table.Foot
 
-Semantic wrappers (`<thead>`, `<tbody>`, `<tfoot>`). Accept `children` only.
+Semantic wrappers (`<thead>`, `<tbody>`, `<tfoot>`). Accept `children` and `sx`.
 
 ## Accessibility
 

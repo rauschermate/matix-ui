@@ -55,7 +55,7 @@ const custom = stylex.create({
 | `label` | `ReactNode` | — | Label rendered next to the switch |
 | `defaultChecked` | `boolean` | `false` | Initial on/off state (uncontrolled) |
 | `checked` | `boolean` | — | Controlled on/off state |
-| `onCheckedChange` | `(checked: boolean) => void` | — | Called when state changes |
+| `onCheckedChange` | `(checked: boolean, event: Event) => void` | — | Called when state changes |
 | `disabled` | `boolean` | `false` | Disable the switch |
 | `sx` | `StyleXStyles` | — | StyleX style override |
 
