@@ -69,7 +69,7 @@ export const styles = stylex.create({
 
   trSelected: {
     backgroundColor: {
-      default: 'color-mix(in srgb, #18181b 4%, transparent)',
+      default: `color-mix(in srgb, ${String(colors.accent)} 4%, transparent)`,
     },
   },
 

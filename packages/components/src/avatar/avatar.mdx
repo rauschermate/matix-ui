@@ -15,9 +15,9 @@ import { Avatar } from '@matix/components/avatar';
 
 ```tsx live
 <Avatar
-  src="https://github.com/shadcn.png"
-  alt="shadcn"
-  fallback="SC"
+  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+  alt="Mate Rauscher"
+  fallback="MR"
 />
 ```
 
@@ -27,7 +27,7 @@ When the image fails to load or no `src` is provided, Avatar displays the `fallb
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8 }}>
-  <Avatar src="https://github.com/shadcn.png" alt="shadcn" fallback="SC" />
+  <Avatar src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg" alt="Mate Rauscher" fallback="MR" />
   <Avatar fallback="JD" />
   <Avatar src="/broken-url.png" alt="Broken" fallback="BR" />
 </div>
@@ -37,11 +37,9 @@ When the image fails to load or no `src` is provided, Avatar displays the `fallb
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-  <Avatar size="xs" fallback="XS" />
-  <Avatar size="sm" fallback="SM" />
-  <Avatar size="md" fallback="MD" />
-  <Avatar size="lg" fallback="LG" />
-  <Avatar size="xl" fallback="XL" />
+  <Avatar size="sm" src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg" alt="Mate Rauscher" fallback="MR" />
+  <Avatar size="md" src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg" alt="Mate Rauscher" fallback="MR" />
+  <Avatar size="lg" src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg" alt="Mate Rauscher" fallback="MR" />
 </div>
 ```
 
@@ -62,15 +60,14 @@ const custom = stylex.create({
 | Prop | Type | Default | Description |
 |---|---|---|---|
 | `src` | `string` | — | Image source URL |
-| `alt` | `string` | — | Alt text for the image. Required when `src` is provided. |
-| `fallback` | `string` | — | Text shown when the image fails to load (usually initials). |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Avatar size |
+| `alt` | `string` | — | Alt text for the image |
+| `fallback` | `ReactNode` | — | Content shown when the image fails to load (usually initials) |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Avatar size |
 | `sx` | `StyleXStyles` | — | StyleX style override |
 
 ## Accessibility
 
 - When `src` is provided, the `<img>` element requires a meaningful `alt` description.
 - The fallback text is rendered as visible text, not just `aria-label` — screen readers read it naturally.
-- The image load failure is handled via CSS — no JavaScript state. The CSS `object-fit` and `color` tokens handle the transition between image and fallback.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

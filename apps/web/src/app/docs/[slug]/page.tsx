@@ -40,10 +40,6 @@ export default async function DocsPage({ params }: DocsPageProps) {
       <header className="docs-header">
         <h1 className="docs-title">{doc.title}</h1>
         <p className="docs-description">{doc.description}</p>
-        <div className="docs-badges">
-          {doc.rsc && <span className="docs-badge">Server Component</span>}
-          <span className="docs-badge">{doc.source}</span>
-        </div>
       </header>
 
       {/* Import */}
