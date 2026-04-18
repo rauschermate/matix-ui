@@ -10,7 +10,17 @@ const blocks = [
   {
     slug: 'left-nav',
     title: 'Left Navigation',
-    description: 'Collapsible sidebar with sections, nested items, search, and user footer.',
+    description: 'Sectioned sidebar with nested items, search, and user footer.',
+  },
+  {
+    slug: 'left-nav-rail',
+    title: 'Icon Rail',
+    description: 'Compact icon-only sidebar with hover tooltips.',
+  },
+  {
+    slug: 'left-nav-floating',
+    title: 'Floating Sidebar',
+    description: 'Elevated card-style sidebar with team switcher.',
   },
   {
     slug: 'top-nav',
