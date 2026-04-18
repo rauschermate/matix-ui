@@ -576,6 +576,92 @@ a {
   gap: 24px;
 }
 
+/* Liquid Glass — apply glass sheen to controls, preserving variant bg via background-image layering */
+.customize-preview-glass button,
+.customize-preview-glass input:not([type="range"]):not([type="checkbox"]),
+.customize-preview-glass textarea,
+.customize-preview-glass [role="switch"] {
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(255, 255, 255, 0) 45%,
+    rgba(0, 0, 0, 0.04) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
+    0 1px 10px rgba(0, 0, 0, 0.08);
+  transition: box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.customize-preview-glass button:hover,
+.customize-preview-glass [role="switch"]:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    0 2px 14px rgba(0, 0, 0, 0.12);
+}
+
+.customize-preview-glass button:active {
+  transform: translateY(0.5px);
+}
+
+/* Slider track & thumb glass polish */
+.customize-preview-glass [data-slider-track] {
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.05));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+}
+
+.customize-preview-glass [data-slider-thumb] {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Progress bar glass polish */
+.customize-preview-glass [role="progressbar"] {
+  backdrop-filter: blur(10px) saturate(1.4);
+  -webkit-backdrop-filter: blur(10px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Dark mode */
+:root[data-theme="dark"] .customize-preview-glass button,
+:root[data-theme="dark"] .customize-preview-glass input:not([type="range"]):not([type="checkbox"]),
+:root[data-theme="dark"] .customize-preview-glass textarea,
+:root[data-theme="dark"] .customize-preview-glass [role="switch"] {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(0, 0, 0, 0.15) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 1px 12px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .customize-preview-glass button:hover,
+:root[data-theme="dark"] .customize-preview-glass [role="switch"]:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.25),
+    0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customize-preview-glass button,
+  .customize-preview-glass [role="switch"] {
+    transition: none;
+  }
+}
+
 .customize-preview-section h3 {
   font-size: 14px;
   font-weight: 600;
