@@ -1,5 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
+import { Button } from '@matix/components/button';
 import { ThemeSwitcher } from './theme-switcher';
 import { GitHubStars } from './github-stars';
 
@@ -18,9 +19,6 @@ export function SiteHeader() {
             <Link href="/colors" className="site-nav-link">
               Colors
             </Link>
-            <Link href="/customize" className="site-nav-link">
-              Customize
-            </Link>
             <Link href="/examples" className="site-nav-link">
               Examples
             </Link>
@@ -34,6 +32,9 @@ export function SiteHeader() {
           <Suspense>
             <GitHubStars />
           </Suspense>
+          <Button size="sm" render={<Link href="/customize" />}>
+            Customize
+          </Button>
         </div>
       </div>
     </header>
