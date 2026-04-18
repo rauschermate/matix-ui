@@ -1,5 +1,6 @@
 'use client';
 
+import { Select, SelectItem } from '@matix/components/select';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import type { ThemeState } from './customize-page';
 
@@ -67,16 +68,17 @@ export function ControlsPanel({
       {/* Theme Selector */}
       <section className="customize-section">
         <h3>Theme</h3>
-        <div className="customize-theme-toggle">
-          {themes.map((t) => (
-            <button
-              key={t.id}
-              className={`customize-theme-btn${state.themeId === t.id ? ' active' : ''}`}
-              onClick={() => onThemeChange(t.id)}
-            >
-              {t.name}
-            </button>
-          ))}
+        <div className="customize-theme-select">
+          <Select
+            value={state.themeId}
+            onValueChange={(v: string) => onThemeChange(v)}
+          >
+            {themes.map((t) => (
+              <SelectItem key={t.id} value={t.id}>
+                {t.name}
+              </SelectItem>
+            ))}
+          </Select>
         </div>
         <p className="customize-theme-desc">{theme.description}</p>
       </section>
