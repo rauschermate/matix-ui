@@ -1,11 +1,16 @@
 import Link from 'next/link';
 import { getDocsByCategory } from '@/lib/get-docs';
+import { DocsThemeSelector } from './docs-theme-selector';
 
 export async function Sidebar() {
   const categories = getDocsByCategory();
 
   return (
     <nav aria-label="Component documentation">
+      <section className="sidebar-section">
+        <DocsThemeSelector />
+      </section>
+
       {/* Getting Started */}
       <section className="sidebar-section">
         <p className="sidebar-heading">Getting Started</p>

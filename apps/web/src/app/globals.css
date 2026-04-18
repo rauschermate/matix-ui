@@ -718,6 +718,36 @@ a {
   margin-bottom: 20px;
 }
 
+.sidebar-theme-selector {
+  padding: 0 16px;
+  margin-bottom: 4px;
+}
+
+.sidebar-theme-selector .sidebar-heading {
+  padding: 0 0 6px;
+  color: var(--fg-muted);
+  font-weight: 500;
+}
+
+.sidebar-theme-selector > * > [role="combobox"] {
+  width: 100%;
+}
+
+/* Glass preview on docs main */
+.docs-main.docs-main-glass {
+  background:
+    linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+  background-size: 200% 200%;
+  animation: glassGradient 12s ease infinite;
+}
+
+:root[data-theme="dark"] .docs-main.docs-main-glass {
+  background:
+    linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #1a1a2e 100%);
+  background-size: 200% 200%;
+  animation: glassGradient 12s ease infinite;
+}
+
 .sidebar-heading {
   font-size: 13px;
   font-weight: 500;
