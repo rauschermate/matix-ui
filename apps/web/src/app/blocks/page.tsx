@@ -27,6 +27,16 @@ const blocks = [
     title: 'Top Navigation',
     description: 'Logo, dropdown navigation menu, search, and user menu. Drawer on mobile.',
   },
+  {
+    slug: 'top-nav-minimal',
+    title: 'Minimal Landing Nav',
+    description: 'Centered brand with side links and a primary CTA. Landing-page style.',
+  },
+  {
+    slug: 'top-nav-dashboard',
+    title: 'Dashboard Nav',
+    description: 'Two-row app nav: breadcrumb, search, actions, and section tabs.',
+  },
 ];
 
 export default function BlocksPage() {
