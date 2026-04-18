@@ -1289,6 +1289,19 @@ a {
   background: var(--bg-subtle);
 }
 
+.block-preview {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.block-preview > .example-frame {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: calc(100vh - var(--header-height) - 48px);
+}
+
 .example-frame-bar {
   display: flex;
   align-items: center;
