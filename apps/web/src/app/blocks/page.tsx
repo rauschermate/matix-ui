@@ -1,0 +1,65 @@
+import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Blocks — matix/ui',
+  description: 'Larger copy-paste building blocks composed from matix/ui primitives.',
+};
+
+const blocks = [
+  {
+    slug: 'left-nav',
+    title: 'Left Navigation',
+    description: 'Collapsible sidebar with sections, nested items, search, and user footer.',
+  },
+  {
+    slug: 'top-nav',
+    title: 'Top Navigation',
+    description: 'Logo, dropdown navigation menu, search, and user menu. Drawer on mobile.',
+  },
+];
+
+export default function BlocksPage() {
+  return (
+    <div className="examples-layout">
+      <div className="examples-header">
+        <h1>Blocks</h1>
+        <p>
+          Larger, opinionated compositions built from matix/ui primitives. Copy-paste
+          directly into your project — not distributed as library exports.
+        </p>
+      </div>
+      <div className="examples-grid">
+        {blocks.map((block) => (
+          <Link
+            key={block.slug}
+            href={`/blocks/${block.slug}`}
+            className="example-card"
+          >
+            <div className="example-card-preview">
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  height: '100%',
+                  fontSize: 48,
+                  fontWeight: 700,
+                  color: 'var(--fg-muted)',
+                  opacity: 0.3,
+                  letterSpacing: '-0.04em',
+                }}
+              >
+                {block.title.charAt(0)}
+              </div>
+            </div>
+            <div className="example-card-body">
+              <h3>{block.title}</h3>
+              <p>{block.description}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

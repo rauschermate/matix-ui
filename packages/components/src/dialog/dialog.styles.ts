@@ -4,6 +4,7 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
+import { surface } from '@matix/tokens/surface.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -42,10 +43,14 @@ export const styles = stylex.create({
     left: '50%',
     transform: 'translate(-50%, -50%)',
     zIndex: 51,
-    backgroundColor: colors.bgBase,
-    border: `1px solid ${String(colors.border)}`,
+    backgroundColor: surface.bg,
+    backdropFilter: surface.blur,
+    WebkitBackdropFilter: surface.blur,
+    borderWidth: surface.borderWidth,
+    borderStyle: 'solid',
+    borderColor: surface.borderColor,
     borderRadius: radii.xl,
-    boxShadow: `0 20px 60px rgba(0,0,0,0.15)`,
+    boxShadow: surface.shadow,
     padding: spacing['6'],
     width: '100%',
     maxWidth: '480px',

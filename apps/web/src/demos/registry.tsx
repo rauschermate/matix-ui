@@ -55,6 +55,24 @@ import { SeparatorDefault, SeparatorDefaultCode } from './separator';
 // ── Avatar ──────────────────────────────────────────────────────────────────
 import { AvatarDefault, AvatarDefaultCode, AvatarSizes, AvatarSizesCode } from './avatar';
 
+// ── Breadcrumb ──────────────────────────────────────────────────────────────
+import { BreadcrumbDefault, BreadcrumbDefaultCode, BreadcrumbCustomSeparator, BreadcrumbCustomSeparatorCode, BreadcrumbCollapsed, BreadcrumbCollapsedCode } from './breadcrumb';
+
+// ── Calendar ────────────────────────────────────────────────────────────────
+import { CalendarDefault, CalendarDefaultCode, CalendarBounded, CalendarBoundedCode, CalendarMondayStart, CalendarMondayStartCode } from './calendar';
+
+// ── DatePicker ──────────────────────────────────────────────────────────────
+import { DatePickerDefault, DatePickerDefaultCode, DatePickerBounded, DatePickerBoundedCode, DatePickerDisabled, DatePickerDisabledCode } from './date-picker';
+
+// ── Drawer ──────────────────────────────────────────────────────────────────
+import { DrawerDefault, DrawerDefaultCode, DrawerSides, DrawerSidesCode } from './drawer';
+
+// ── Navigation Menu ─────────────────────────────────────────────────────────
+import { NavigationMenuDefault, NavigationMenuDefaultCode } from './navigation-menu';
+
+// ── Pagination ──────────────────────────────────────────────────────────────
+import { PaginationDefault, PaginationDefaultCode, PaginationDisabled, PaginationDisabledCode } from './pagination';
+
 // ── Spinner ─────────────────────────────────────────────────────────────────
 import { SpinnerDefault, SpinnerDefaultCode } from './spinner';
 
@@ -169,6 +187,32 @@ export const demoRegistry: Record<string, Demo[]> = {
   avatar: [
     { name: 'default', title: 'Usage', component: AvatarDefault, code: AvatarDefaultCode },
     { name: 'sizes', title: 'Sizes', component: AvatarSizes, code: AvatarSizesCode },
+  ],
+  breadcrumb: [
+    { name: 'default', title: 'Usage', component: BreadcrumbDefault, code: BreadcrumbDefaultCode },
+    { name: 'custom-separator', title: 'Custom Separator', description: 'Replace the default chevron with any node.', component: BreadcrumbCustomSeparator, code: BreadcrumbCustomSeparatorCode },
+    { name: 'collapsed', title: 'Collapsed', description: 'Use Ellipsis to hide intermediate items.', component: BreadcrumbCollapsed, code: BreadcrumbCollapsedCode },
+  ],
+  calendar: [
+    { name: 'default', title: 'Usage', component: CalendarDefault, code: CalendarDefaultCode },
+    { name: 'bounded', title: 'Min / Max & Disabled Days', description: 'Constrain the range and disable arbitrary dates.', component: CalendarBounded, code: CalendarBoundedCode },
+    { name: 'monday-start', title: 'Week Starts Monday', component: CalendarMondayStart, code: CalendarMondayStartCode },
+  ],
+  'date-picker': [
+    { name: 'default', title: 'Usage', component: DatePickerDefault, code: DatePickerDefaultCode },
+    { name: 'bounded', title: 'Constrained Range', component: DatePickerBounded, code: DatePickerBoundedCode },
+    { name: 'disabled', title: 'Disabled', component: DatePickerDisabled, code: DatePickerDisabledCode },
+  ],
+  drawer: [
+    { name: 'default', title: 'Usage', component: DrawerDefault, code: DrawerDefaultCode },
+    { name: 'sides', title: 'Sides', description: 'Slides in from any edge.', component: DrawerSides, code: DrawerSidesCode },
+  ],
+  'navigation-menu': [
+    { name: 'default', title: 'Usage', component: NavigationMenuDefault, code: NavigationMenuDefaultCode },
+  ],
+  pagination: [
+    { name: 'default', title: 'Usage', component: PaginationDefault, code: PaginationDefaultCode },
+    { name: 'disabled', title: 'Disabled Step', description: 'Use disabled on Previous/Next when at the first or last page.', component: PaginationDisabled, code: PaginationDisabledCode },
   ],
   spinner: [
     { name: 'default', title: 'Usage', component: SpinnerDefault, code: SpinnerDefaultCode },

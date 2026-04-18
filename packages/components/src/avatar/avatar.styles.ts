@@ -23,6 +23,7 @@ export const styles = stylex.create({
   lg: { width: spacing['12'], height: spacing['12'], fontSize: fontSize.lg },
 
   image: {
+    position: 'relative',
     width: '100%',
     height: '100%',
     objectFit: 'cover',

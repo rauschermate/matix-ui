@@ -1,0 +1,90 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
+
+export const styles = stylex.create({
+  root: {
+    fontSize: fontSize.sm,
+    color: colors.fgMuted,
+    lineHeight: 1.5,
+  },
+
+  list: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: spacing['1.5'],
+    margin: '0px',
+    paddingInlineStart: '0px',
+    listStyle: 'none',
+    wordBreak: 'break-word',
+  },
+
+  item: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: spacing['1.5'],
+  },
+
+  link: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: spacing['1'],
+    color: colors.fgMuted,
+    textDecoration: 'none',
+    borderRadius: radii.sm,
+    transitionProperty: 'color',
+    transitionDuration: '100ms',
+    transitionTimingFunction: 'ease',
+    outline: 'none',
+    ':hover': {
+      color: colors.fgBase,
+    },
+    ':focus-visible': {
+      boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+    },
+  },
+
+  page: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: spacing['1'],
+    color: colors.fgBase,
+    fontWeight: 500,
+  },
+
+  separator: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    color: colors.fgMuted,
+    userSelect: 'none',
+    // Icon sizing — consumer-provided children render at inherited size
+    ':is(svg)': {
+      width: '14px',
+      height: '14px',
+    },
+  },
+
+  separatorDefault: {
+    width: '14px',
+    height: '14px',
+    flexShrink: 0,
+  },
+
+  ellipsis: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '20px',
+    height: '20px',
+    color: colors.fgMuted,
+    userSelect: 'none',
+  },
+
+  ellipsisDots: {
+    width: '14px',
+    height: '14px',
+  },
+});

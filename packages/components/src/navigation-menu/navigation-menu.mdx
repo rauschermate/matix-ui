@@ -1,0 +1,85 @@
+---
+title: Navigation Menu
+description: A horizontal list of nav items with hoverable dropdown panels — the canonical top-nav primitive.
+source: packages/components/src/navigation-menu
+rsc: false
+---
+
+## Import
+
+```tsx
+import { NavigationMenu } from '@matix/components/navigation-menu';
+```
+
+## Usage
+
+```tsx live
+<NavigationMenu.Root>
+  <NavigationMenu.List>
+    <NavigationMenu.Item>
+      <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
+      <NavigationMenu.Content>
+        <div style={{ display: 'grid', gap: 8 }}>
+          <NavigationMenu.Link href="#">Analytics</NavigationMenu.Link>
+          <NavigationMenu.Link href="#">Engagement</NavigationMenu.Link>
+          <NavigationMenu.Link href="#">Retention</NavigationMenu.Link>
+        </div>
+      </NavigationMenu.Content>
+    </NavigationMenu.Item>
+    <NavigationMenu.Item>
+      <NavigationMenu.Link href="#">Pricing</NavigationMenu.Link>
+    </NavigationMenu.Item>
+    <NavigationMenu.Item>
+      <NavigationMenu.Link href="#">Docs</NavigationMenu.Link>
+    </NavigationMenu.Item>
+  </NavigationMenu.List>
+
+  <NavigationMenu.Portal>
+    <NavigationMenu.Positioner sideOffset={8}>
+      <NavigationMenu.Popup>
+        <NavigationMenu.Viewport />
+      </NavigationMenu.Popup>
+    </NavigationMenu.Positioner>
+  </NavigationMenu.Portal>
+</NavigationMenu.Root>
+```
+
+## Anatomy
+
+The `Root`, `List`, `Item`, `Trigger`, and `Content` parts live inline in the page. The `Portal`, `Positioner`, `Popup`, and `Viewport` parts live in a portal — the viewport animates its size between items so dropdowns feel connected.
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `NavigationMenu.Root` | `defaultValue` | `string` | — | Initially open item value |
+| `NavigationMenu.Root` | `value` | `string` | — | Controlled open item value |
+| `NavigationMenu.Root` | `onValueChange` | `(value: string) => void` | — | Called when open item changes |
+| `NavigationMenu.Root` | `delay` | `number` | `50` | Delay in ms before opening on hover |
+| `NavigationMenu.Root` | `sx` | `StyleXStyles` | — | StyleX override |
+| `NavigationMenu.Trigger` | `sx` | `StyleXStyles` | — | StyleX override |
+| `NavigationMenu.Content` | `sx` | `StyleXStyles` | — | StyleX override |
+| `NavigationMenu.Link` | `href` | `string` | — | Link destination |
+| `NavigationMenu.Link` | `active` | `boolean` | — | Applies active styling |
+| `NavigationMenu.Link` | `sx` | `StyleXStyles` | — | StyleX override |
+| `NavigationMenu.Positioner` | `sideOffset` | `number` | `0` | Gap between trigger and popup |
+| `NavigationMenu.Popup` | `sx` | `StyleXStyles` | — | StyleX override |
+| `NavigationMenu.Viewport` | `sx` | `StyleXStyles` | — | StyleX override |
+
+All other props are forwarded to the underlying Base UI element.
+
+## Accessibility
+
+- Built on Base UI `NavigationMenu` — implements WAI-ARIA navigation menu pattern.
+- `Root` renders a semantic `<nav>`.
+- Arrow keys move between triggers. `Enter` / `Space` opens the content.
+- Focus is trapped inside an open panel; `Escape` closes and returns focus to the trigger.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `ArrowLeft` / `ArrowRight` | Moves focus between triggers |
+| `ArrowDown` / `Enter` | Opens the focused trigger's content |
+| `Escape` | Closes the open panel |
+| `Tab` | Moves focus into or out of the menu |

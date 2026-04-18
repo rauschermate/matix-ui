@@ -1,15 +1,19 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { shadows } from '@matix/tokens/shadows.stylex';
-import { fontSize, fontFamily } from '@matix/tokens/typography.stylex';
+import { modernTheme } from '@matix/tokens/themes/modern';
+import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
+import type { ThemeDefinition, ThemeSliderControl, ThemeColorControl } from '@matix/tokens/themes/types';
+import { resolveTokens, generateCssExport } from './token-resolver';
 import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
 
-/** Google Fonts URL mapping for fonts we offer */
+// ── Available themes ────────────────────────────────────────────────────────
+
+const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme];
+
+// ── Google Fonts ────────────────────────────────────────────────────────────
+
 const googleFontUrls: Record<string, string> = {
   '"Inter", system-ui, sans-serif': 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
   '"Nunito", system-ui, sans-serif': 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap',
@@ -19,118 +23,34 @@ const googleFontUrls: Record<string, string> = {
   '"Source Code Pro", monospace': 'https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap',
 };
 
-// ── Types ────────────────────────────────────────────────────────────────────
+// ── Types ───────────────────────────────────────────────────────────────────
 
-export type Density = 'compact' | 'regular' | 'comfortable';
-
-export type TokenState = {
-  accent: string;
-  accentFg: string;
-  accentHover: string;
-  accentActive: string;
-  bgBase: string;
-  bgSubtle: string;
-  fgBase: string;
-  fgMuted: string;
-  border: string;
-  radius: number;
+export type ThemeState = {
+  themeId: string;
+  presetId: string | null;
+  /** Control values keyed by control.key */
+  values: Record<string, string | number | boolean>;
   fontSans: string;
   fontMono: string;
-  elevation: number;
-  density: Density;
 };
 
-// ── Presets ───────────────────────────────────────────────────────────────────
+// ── Helpers ─────────────────────────────────────────────────────────────────
 
-type PresetColors = Pick<TokenState, 'accent' | 'accentFg' | 'accentHover' | 'accentActive' | 'bgBase' | 'bgSubtle' | 'fgBase' | 'fgMuted' | 'border'>;
-
-type Preset = {
-  light: PresetColors;
-  dark: PresetColors;
-  radius: number;
-  elevation: number;
-};
-
-export const presets: Record<string, Preset> = {
-  zinc: {
-    light: {
-      accent: '#18181b', accentFg: '#fafafa', accentHover: '#27272a', accentActive: '#3f3f46',
-      bgBase: '#ffffff', bgSubtle: '#f4f4f5', fgBase: '#09090b', fgMuted: '#71717a', border: '#e4e4e7',
-    },
-    dark: {
-      accent: '#fafafa', accentFg: '#09090b', accentHover: '#e4e4e7', accentActive: '#d4d4d8',
-      bgBase: '#09090b', bgSubtle: '#18181b', fgBase: '#fafafa', fgMuted: '#a1a1aa', border: '#27272a',
-    },
-    radius: 6, elevation: 1,
-  },
-  blue: {
-    light: {
-      accent: '#2563eb', accentFg: '#ffffff', accentHover: '#1d4ed8', accentActive: '#1e40af',
-      bgBase: '#ffffff', bgSubtle: '#f8fafc', fgBase: '#0f172a', fgMuted: '#64748b', border: '#e2e8f0',
-    },
-    dark: {
-      accent: '#3b82f6', accentFg: '#ffffff', accentHover: '#60a5fa', accentActive: '#93bbfd',
-      bgBase: '#020617', bgSubtle: '#0f172a', fgBase: '#f8fafc', fgMuted: '#94a3b8', border: '#1e293b',
-    },
-    radius: 8, elevation: 1,
-  },
-  green: {
-    light: {
-      accent: '#16a34a', accentFg: '#ffffff', accentHover: '#15803d', accentActive: '#166534',
-      bgBase: '#ffffff', bgSubtle: '#f0fdf4', fgBase: '#052e16', fgMuted: '#4b5563', border: '#d1d5db',
-    },
-    dark: {
-      accent: '#22c55e', accentFg: '#ffffff', accentHover: '#4ade80', accentActive: '#86efac',
-      bgBase: '#052e16', bgSubtle: '#14532d', fgBase: '#f0fdf4', fgMuted: '#86efac', border: '#166534',
-    },
-    radius: 6, elevation: 1,
-  },
-  orange: {
-    light: {
-      accent: '#ea580c', accentFg: '#ffffff', accentHover: '#c2410c', accentActive: '#9a3412',
-      bgBase: '#ffffff', bgSubtle: '#fff7ed', fgBase: '#1c1917', fgMuted: '#78716c', border: '#e7e5e4',
-    },
-    dark: {
-      accent: '#f97316', accentFg: '#ffffff', accentHover: '#fb923c', accentActive: '#fdba74',
-      bgBase: '#1c1917', bgSubtle: '#292524', fgBase: '#fafaf9', fgMuted: '#a8a29e', border: '#44403c',
-    },
-    radius: 10, elevation: 1,
-  },
-  rose: {
-    light: {
-      accent: '#e11d48', accentFg: '#ffffff', accentHover: '#be123c', accentActive: '#9f1239',
-      bgBase: '#ffffff', bgSubtle: '#fff1f2', fgBase: '#171717', fgMuted: '#737373', border: '#e5e5e5',
-    },
-    dark: {
-      accent: '#fb7185', accentFg: '#1c1917', accentHover: '#fda4af', accentActive: '#fecdd3',
-      bgBase: '#171717', bgSubtle: '#262626', fgBase: '#fafafa', fgMuted: '#a3a3a3', border: '#404040',
-    },
-    radius: 12, elevation: 1,
-  },
-};
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
-
-/** Extract CSS custom property name from a StyleX var reference, e.g. "var(--xABC)" → "--xABC" */
-function varName(token: string): string {
-  const s = String(token);
-  if (s.startsWith('var(')) return s.slice(4, -1);
-  return s;
-}
-
-// ── Component ────────────────────────────────────────────────────────────────
-
-/** Generate shadow value at a given elevation multiplier */
-function scaleShadow(base: string, multiplier: number): string {
-  if (multiplier === 0) return 'none';
-  return base.replace(/rgba\(0,0,0,([\d.]+)\)/g, (_match, opacity) => {
-    return `rgba(0,0,0,${Math.min(1, parseFloat(opacity) * multiplier).toFixed(2)})`;
-  });
-}
-
-function resolvePreset(preset: Preset, isDark: boolean): TokenState {
-  const c = isDark ? preset.dark : preset.light;
-  return { ...c, radius: preset.radius, fontSans: '', fontMono: '', elevation: preset.elevation, density: 'regular' };
+function getDefaultValues(theme: ThemeDefinition): Record<string, string | number | boolean> {
+  const values: Record<string, string | number | boolean> = {};
+  for (const control of theme.controls) {
+    if (control.type === 'slider') {
+      values[control.key] = control.defaultValue;
+    } else if (control.type === 'color') {
+      // Default from theme's light tokens
+      values[control.key] = theme.tokens.light[control.token] ?? '';
+    } else if (control.type === 'toggle') {
+      values[control.key] = control.defaultValue;
+    } else if (control.type === 'select') {
+      values[control.key] = control.defaultValue;
+    }
+  }
+  return values;
 }
 
 function useIsDark() {
@@ -153,23 +73,44 @@ function useIsDark() {
   return isDark;
 }
 
+// ── Component ───────────────────────────────────────────────────────────────
+
 export function CustomizePage() {
   const isDark = useIsDark();
-  const [tokens, setTokens] = useState<TokenState>(() => resolvePreset(presets.zinc, false));
-  const [activePreset, setActivePreset] = useState('zinc');
+  const [state, setState] = useState<ThemeState>(() => ({
+    themeId: 'modern',
+    presetId: 'zinc',
+    values: getDefaultValues(modernTheme),
+    fontSans: '',
+    fontMono: '',
+  }));
 
-  // Re-apply preset colors when theme changes
+  const theme = themes.find((t) => t.id === state.themeId) ?? modernTheme;
+
+  // Re-apply preset when theme or dark mode changes
   useEffect(() => {
-    const preset = presets[activePreset];
-    if (preset) {
-      setTokens((prev) => ({ ...prev, ...resolvePreset(preset, isDark), fontSans: prev.fontSans, fontMono: prev.fontMono, elevation: prev.elevation, radius: prev.radius, density: prev.density }));
+    const currentTheme = themes.find((t) => t.id === state.themeId) ?? modernTheme;
+    const presetId = state.presetId;
+    if (presetId && currentTheme.presets?.[presetId]) {
+      const preset = currentTheme.presets[presetId];
+      const presetTokens = isDark ? preset.dark : preset.light;
+
+      setState((prev) => {
+        const newValues = { ...prev.values };
+        // Apply preset colors to matching control keys
+        for (const control of currentTheme.controls) {
+          if (control.type === 'color' && presetTokens[control.token] !== undefined) {
+            newValues[control.key] = presetTokens[control.token];
+          }
+        }
+        return { ...prev, values: newValues };
+      });
     }
-  }, [isDark, activePreset]);
+  }, [isDark, state.themeId, state.presetId]);
 
-  // Load Google Fonts dynamically
+  // Load Google Fonts
   useEffect(() => {
-    const fonts = [tokens.fontSans, tokens.fontMono].filter(Boolean);
-    fonts.forEach((font) => {
+    [state.fontSans, state.fontMono].filter(Boolean).forEach((font) => {
       const url = googleFontUrls[font];
       if (!url) return;
       const id = `gfont-${font.replace(/[^a-z]/gi, '')}`;
@@ -180,91 +121,118 @@ export function CustomizePage() {
       link.href = url;
       document.head.appendChild(link);
     });
-  }, [tokens.fontSans, tokens.fontMono]);
+  }, [state.fontSans, state.fontMono]);
 
+  // Build preview style from theme tokens + control overrides
   const previewStyle = useMemo(() => {
-    const s: Record<string, string> = {};
+    // Start with theme base tokens
+    const baseTokens = isDark ? { ...theme.tokens.dark } : { ...theme.tokens.light };
 
-    // StyleX compiled vars (used by @matix/components)
-    s[varName(colors.accent as unknown as string)] = tokens.accent;
-    s[varName(colors.accentFg as unknown as string)] = tokens.accentFg;
-    s[varName(colors.accentHover as unknown as string)] = tokens.accentHover;
-    s[varName(colors.accentActive as unknown as string)] = tokens.accentActive;
-    s[varName(colors.bgBase as unknown as string)] = tokens.bgBase;
-    s[varName(colors.bgSubtle as unknown as string)] = tokens.bgSubtle;
-    s[varName(colors.fgBase as unknown as string)] = tokens.fgBase;
-    s[varName(colors.fgMuted as unknown as string)] = tokens.fgMuted;
-    s[varName(colors.border as unknown as string)] = tokens.border;
+    // Apply control overrides on top
+    for (const control of theme.controls) {
+      const value = state.values[control.key];
+      if (value === undefined) continue;
 
-    // Radii: scale from base
-    const r = tokens.radius;
-    s[varName(radii.sm as unknown as string)] = `${Math.round(r * 0.67)}px`;
-    s[varName(radii.md as unknown as string)] = `${r}px`;
-    s[varName(radii.lg as unknown as string)] = `${Math.round(r * 1.33)}px`;
-    s[varName(radii.xl as unknown as string)] = `${Math.round(r * 2)}px`;
-    s[varName(radii['2xl'] as unknown as string)] = `${Math.round(r * 2.67)}px`;
-
-    // Shadows: scale opacity based on elevation
-    const e = tokens.elevation;
-    s[varName(shadows.xs as unknown as string)] = scaleShadow('0 1px 2px 0 rgba(0,0,0,0.06)', e);
-    s[varName(shadows.sm as unknown as string)] = scaleShadow('0 1px 3px 0 rgba(0,0,0,0.10), 0 1px 2px -1px rgba(0,0,0,0.06)', e);
-    s[varName(shadows.md as unknown as string)] = scaleShadow('0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06)', e);
-    s[varName(shadows.lg as unknown as string)] = scaleShadow('0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05)', e);
-    s[varName(shadows.xl as unknown as string)] = scaleShadow('0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04)', e);
-
-    // Density: scale spacing and font sizes
-    const densityFactor = tokens.density === 'compact' ? 0.75 : tokens.density === 'comfortable' ? 1.25 : 1;
-    if (densityFactor !== 1) {
-      const spacingDefaults: Record<string, number> = {
-        '0': 0, '0.5': 2, '1': 4, '1.5': 6, '2': 8, '2.5': 10,
-        '3': 12, '3.5': 14, '4': 16, '5': 20, '6': 24, '7': 28,
-        '8': 32, '9': 36, '10': 40, '12': 48, '14': 56, '16': 64, '20': 80, '24': 96,
-      };
-      for (const [key, base] of Object.entries(spacingDefaults)) {
-        s[varName(spacing[key as keyof typeof spacing] as unknown as string)] = `${Math.round(base * densityFactor)}px`;
-      }
-
-      // Scale body font sizes (xs–lg); leave headings (xl+) unchanged
-      const fontSizeDefaults: Record<string, number> = {
-        xs: 12, sm: 13, base: 14, md: 15, lg: 16,
-      };
-      const fontScaleFactor = tokens.density === 'compact' ? 0.93 : 1.07;
-      for (const [key, base] of Object.entries(fontSizeDefaults)) {
-        s[varName(fontSize[key as keyof typeof fontSize] as unknown as string)] = `${Math.round(base * fontScaleFactor)}px`;
+      if (control.type === 'color' && typeof value === 'string') {
+        baseTokens[control.token] = value;
+        // Apply derived tokens
+        if (control.derive) {
+          for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
+            baseTokens[derivedToken] = deriveFn(value);
+          }
+        }
+      } else if (control.type === 'slider' && typeof value === 'number') {
+        for (const [tokenKey, transformFn] of Object.entries(control.tokens)) {
+          baseTokens[tokenKey] = transformFn(value);
+        }
+      } else if (control.type === 'toggle' && typeof value === 'boolean') {
+        for (const [tokenKey, { on, off }] of Object.entries(control.tokens)) {
+          baseTokens[tokenKey] = value ? on : off;
+        }
+      } else if (control.type === 'select' && typeof value === 'string') {
+        baseTokens[control.token] = value;
       }
     }
 
-    // Fonts: set CSS variables + direct font-family for inheritance
-    if (tokens.fontSans) {
-      s[varName(fontFamily.sans as unknown as string)] = tokens.fontSans;
-      s['--font-sans'] = tokens.fontSans;
-      s['fontFamily'] = tokens.fontSans;
+    // Also sync surface tokens with color tokens for the preview
+    // (surface bg/border should match colors.bgBase/border when theme sets them)
+    if (baseTokens['colors.bgBase'] && !baseTokens['surface.bg'] && theme.id === 'modern') {
+      baseTokens['surface.bg'] = baseTokens['colors.bgBase'];
     }
-    if (tokens.fontMono) {
-      s[varName(fontFamily.mono as unknown as string)] = tokens.fontMono;
-      s['--font-mono'] = tokens.fontMono;
+    if (baseTokens['colors.border'] && !baseTokens['surface.borderColor'] && theme.id === 'modern') {
+      baseTokens['surface.borderColor'] = baseTokens['colors.border'];
     }
 
-    // Also set globals.css vars (used by site chrome within the preview)
-    s['--accent'] = tokens.accent;
-    s['--accent-fg'] = tokens.accentFg;
-    s['--bg-base'] = tokens.bgBase;
-    s['--bg-subtle'] = tokens.bgSubtle;
-    s['--fg-base'] = tokens.fgBase;
-    s['--fg-muted'] = tokens.fgMuted;
-    s['--border'] = tokens.border;
-    s['--radius'] = `${r}px`;
-    s['--ring'] = tokens.accent;
+    // Resolve semantic keys → compiled CSS variable names
+    const resolved = resolveTokens(baseTokens);
 
-    return s;
-  }, [tokens]);
+    // Add font overrides
+    if (state.fontSans) {
+      resolved['fontFamily'] = state.fontSans;
+    }
+
+    // Add globals.css vars for site chrome
+    if (baseTokens['colors.accent']) resolved['--accent'] = baseTokens['colors.accent'];
+    if (baseTokens['colors.accentFg']) resolved['--accent-fg'] = baseTokens['colors.accentFg'];
+    if (baseTokens['colors.bgBase']) resolved['--bg-base'] = baseTokens['colors.bgBase'];
+    if (baseTokens['colors.bgSubtle']) resolved['--bg-subtle'] = baseTokens['colors.bgSubtle'];
+    if (baseTokens['colors.fgBase']) resolved['--fg-base'] = baseTokens['colors.fgBase'];
+    if (baseTokens['colors.fgMuted']) resolved['--fg-muted'] = baseTokens['colors.fgMuted'];
+    if (baseTokens['colors.border']) resolved['--border'] = baseTokens['colors.border'];
+
+    return resolved;
+  }, [theme, state.values, state.fontSans, isDark]);
+
+  function handleThemeChange(themeId: string) {
+    const newTheme = themes.find((t) => t.id === themeId) ?? modernTheme;
+    const firstPreset = newTheme.presets ? Object.keys(newTheme.presets)[0] : null;
+    setState({
+      themeId,
+      presetId: firstPreset,
+      values: getDefaultValues(newTheme),
+      fontSans: state.fontSans,
+      fontMono: state.fontMono,
+    });
+  }
+
+  function handleCopyCss() {
+    const baseTokens = isDark ? { ...theme.tokens.dark } : { ...theme.tokens.light };
+    // Apply control overrides
+    for (const control of theme.controls) {
+      const value = state.values[control.key];
+      if (value === undefined) continue;
+      if (control.type === 'color' && typeof value === 'string') {
+        baseTokens[control.token] = value;
+        if (control.derive) {
+          for (const [k, fn] of Object.entries(control.derive)) baseTokens[k] = fn(value);
+        }
+      } else if (control.type === 'slider' && typeof value === 'number') {
+        for (const [k, fn] of Object.entries(control.tokens)) baseTokens[k] = fn(value);
+      }
+    }
+    const css = generateCssExport(theme.name, baseTokens, theme.tokens.dark);
+    navigator.clipboard.writeText(css);
+  }
+
+  const isGlass = theme.id === 'liquid-glass';
 
   return (
     <div className="customize-layout">
       <aside className="customize-panel">
-        <ControlsPanel tokens={tokens} onChange={setTokens} onPreset={setActivePreset} isDark={isDark} />
+        <ControlsPanel
+          themes={themes}
+          theme={theme}
+          state={state}
+          isDark={isDark}
+          onChange={setState}
+          onThemeChange={handleThemeChange}
+          onCopyCss={handleCopyCss}
+        />
       </aside>
-      <main className="customize-preview" style={previewStyle}>
+      <main
+        className={`customize-preview${isGlass ? ' customize-preview-glass' : ''}`}
+        style={previewStyle}
+      >
         <ComponentPreview />
       </main>
     </div>

@@ -29,6 +29,26 @@
       "development": "./src/avatar/index.ts",
       "default": "./dist/avatar/index.js"
     },
+    "./breadcrumb": {
+      "types": "./src/breadcrumb/index.ts",
+      "development": "./src/breadcrumb/index.ts",
+      "default": "./dist/breadcrumb/index.js"
+    },
+    "./calendar": {
+      "types": "./src/calendar/index.ts",
+      "development": "./src/calendar/index.ts",
+      "default": "./dist/calendar/index.js"
+    },
+    "./date-picker": {
+      "types": "./src/date-picker/index.ts",
+      "development": "./src/date-picker/index.ts",
+      "default": "./dist/date-picker/index.js"
+    },
+    "./pagination": {
+      "types": "./src/pagination/index.ts",
+      "development": "./src/pagination/index.ts",
+      "default": "./dist/pagination/index.js"
+    },
     "./skeleton": {
       "types": "./src/skeleton/index.ts",
       "development": "./src/skeleton/index.ts",
@@ -108,6 +128,11 @@
       "types": "./src/alert-dialog/index.ts",
       "development": "./src/alert-dialog/index.ts",
       "default": "./dist/alert-dialog/index.js"
+    },
+    "./drawer": {
+      "types": "./src/drawer/index.ts",
+      "development": "./src/drawer/index.ts",
+      "default": "./dist/drawer/index.js"
     },
     "./popover": {
       "types": "./src/popover/index.ts",

@@ -42,6 +42,10 @@
       "development": "./src/z-index.stylex.ts",
       "default": "./src/z-index.stylex.ts"
     },
+    "./surface.stylex": {
+      "development": "./src/surface.stylex.ts",
+      "default": "./src/surface.stylex.ts"
+    },
     "./themes/density-compact": {
       "development": "./src/themes/density-compact.ts",
       "default": "./src/themes/density-compact.ts"
@@ -49,6 +53,18 @@
     "./themes/density-comfortable": {
       "development": "./src/themes/density-comfortable.ts",
       "default": "./src/themes/density-comfortable.ts"
+    },
+    "./themes/types": {
+      "development": "./src/themes/types.ts",
+      "default": "./src/themes/types.ts"
+    },
+    "./themes/modern": {
+      "development": "./src/themes/modern.ts",
+      "default": "./src/themes/modern.ts"
+    },
+    "./themes/liquid-glass": {
+      "development": "./src/themes/liquid-glass.ts",
+      "default": "./src/themes/liquid-glass.ts"
     }
   },
   "files": ["dist", "src"],

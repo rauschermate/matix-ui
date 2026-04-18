@@ -36,12 +36,18 @@ export { Kbd } from './kbd';
 export { Code } from './code';
 
 // Priority 3 — Overlay & Navigation
+export { Calendar } from './calendar';
+export { DatePicker } from './date-picker';
 export { Dialog } from './dialog';
 export { AlertDialog } from './alert-dialog';
+export { Drawer } from './drawer';
 export { Popover } from './popover';
 export { Tooltip } from './tooltip';
 export { Menu } from './menu';
 export { Tabs } from './tabs';
 export { Accordion } from './accordion';
+export { Breadcrumb } from './breadcrumb';
+export { NavigationMenu } from './navigation-menu';
+export { Pagination } from './pagination';
 export { Collapsible } from './collapsible';
 export { ScrollArea } from './scroll-area';

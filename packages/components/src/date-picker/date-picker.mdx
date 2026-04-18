@@ -1,0 +1,77 @@
+---
+title: DatePicker
+description: An input-style trigger that opens a Calendar in a Popover for selecting a single date.
+source: packages/components/src/date-picker
+rsc: false
+---
+
+## Import
+
+```tsx
+import { DatePicker } from '@matix/components/date-picker';
+```
+
+## Usage
+
+```tsx live
+import { useState } from 'react';
+
+export default function Demo() {
+  const [date, setDate] = useState<Date | null>(null);
+  return <DatePicker value={date} onValueChange={setDate} />;
+}
+```
+
+## Constrained Range
+
+```tsx live
+<DatePicker
+  minDate={new Date()}
+  maxDate={new Date(Date.now() + 14 * 86400_000)}
+  placeholder="Next 14 days"
+/>
+```
+
+## Custom Label Format
+
+Pass `formatValue` to control how the selected date renders in the trigger.
+
+```tsx live
+<DatePicker
+  formatValue={(d) => d.toLocaleDateString('en-GB', {
+    weekday: 'short', day: 'numeric', month: 'short'
+  })}
+/>
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `Date \| null` | — | Controlled selected date |
+| `defaultValue` | `Date \| null` | `null` | Uncontrolled initial value |
+| `onValueChange` | `(date: Date \| null) => void` | — | Fires when a new day is picked |
+| `placeholder` | `string` | `'Pick a date'` | Text when no date is selected |
+| `disabled` | `boolean` | `false` | Disable the trigger |
+| `minDate` | `Date` | — | Earliest selectable date (inclusive) |
+| `maxDate` | `Date` | — | Latest selectable date (inclusive) |
+| `isDateDisabled` | `(date: Date) => boolean` | — | Disable arbitrary dates |
+| `weekStartsOn` | `0 \| 1` | `0` | `0` = Sunday, `1` = Monday |
+| `formatValue` | `(date: Date) => string` | — | Custom formatter for the trigger label |
+| `aria-label` | `string` | — | Accessible label for the trigger |
+| `sx` | `StyleXStyles` | — | StyleX override for the trigger |
+
+## Accessibility
+
+- Trigger is a `<button>` and inherits all Popover dismiss behavior (`Escape`, outside click).
+- Popup uses focus management from Base UI Popover — focus returns to the trigger on close.
+- The inner Calendar exposes full keyboard navigation (see the Calendar docs).
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Enter` / `Space` (on trigger) | Open calendar |
+| `Escape` | Close and return focus to trigger |
+| Arrow keys (in calendar) | Navigate dates |
+| `Enter` (in calendar) | Select focused day and close |

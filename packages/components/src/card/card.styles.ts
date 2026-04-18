@@ -4,14 +4,18 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
+import { surface } from '@matix/tokens/surface.stylex';
 
 export const styles = stylex.create({
   root: {
-    backgroundColor: colors.bgBase,
-    borderWidth: '1px',
+    backgroundColor: surface.bg,
+    backdropFilter: surface.blur,
+    WebkitBackdropFilter: surface.blur,
+    borderWidth: surface.borderWidth,
     borderStyle: 'solid',
-    borderColor: colors.border,
+    borderColor: surface.borderColor,
     borderRadius: radii.xl,
+    boxShadow: surface.shadow,
     overflow: 'hidden',
     display: 'flex',
     flexDirection: 'column',

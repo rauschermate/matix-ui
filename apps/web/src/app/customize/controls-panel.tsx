@@ -1,6 +1,7 @@
 'use client';
 
-import { type TokenState, type Density, presets } from './customize-page';
+import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
+import type { ThemeState } from './customize-page';
 
 const fontOptions = {
   sans: [
@@ -18,146 +19,109 @@ const fontOptions = {
 };
 
 interface ControlsPanelProps {
-  tokens: TokenState;
-  onChange: (tokens: TokenState) => void;
-  onPreset: (name: string) => void;
+  themes: ThemeDefinition[];
+  theme: ThemeDefinition;
+  state: ThemeState;
   isDark: boolean;
+  onChange: (state: ThemeState) => void;
+  onThemeChange: (themeId: string) => void;
+  onCopyCss: () => void;
 }
 
-export function ControlsPanel({ tokens, onChange, onPreset, isDark }: ControlsPanelProps) {
-  function set<K extends keyof TokenState>(key: K, value: TokenState[K]) {
-    onChange({ ...tokens, [key]: value });
+export function ControlsPanel({
+  themes,
+  theme,
+  state,
+  isDark,
+  onChange,
+  onThemeChange,
+  onCopyCss,
+}: ControlsPanelProps) {
+  function setValue(key: string, value: string | number | boolean) {
+    onChange({ ...state, values: { ...state.values, [key]: value } });
   }
 
-  function copyCss() {
-    const css = `:root {
-  --accent: ${tokens.accent};
-  --accent-fg: ${tokens.accentFg};
-  --bg-base: ${tokens.bgBase};
-  --bg-subtle: ${tokens.bgSubtle};
-  --fg-base: ${tokens.fgBase};
-  --fg-muted: ${tokens.fgMuted};
-  --border: ${tokens.border};
-  --radius: ${tokens.radius}px;
-  --elevation: ${tokens.elevation};
-  --density: ${tokens.density};${tokens.fontSans ? `\n  --font-sans: ${tokens.fontSans};` : ''}${tokens.fontMono ? `\n  --font-mono: ${tokens.fontMono};` : ''}
-}`;
-    navigator.clipboard.writeText(css);
+  function setPreset(presetId: string) {
+    if (!theme.presets?.[presetId]) return;
+    const preset = theme.presets[presetId];
+    const presetTokens = isDark ? preset.dark : preset.light;
+
+    const newValues = { ...state.values };
+    for (const control of theme.controls) {
+      if (control.type === 'color' && presetTokens[control.token] !== undefined) {
+        newValues[control.key] = presetTokens[control.token];
+      }
+    }
+    onChange({ ...state, presetId, values: newValues });
   }
 
   return (
     <div className="customize-controls">
       <div className="customize-controls-header">
         <h2>Customize</h2>
-        <button className="customize-copy-btn" onClick={copyCss} title="Copy CSS variables">
+        <button className="customize-copy-btn" onClick={onCopyCss} title="Copy CSS variables">
           Copy CSS
         </button>
       </div>
 
-      {/* Presets */}
+      {/* Theme Selector */}
       <section className="customize-section">
-        <h3>Presets</h3>
-        <div className="customize-presets">
-          {Object.entries(presets).map(([name, preset]) => {
-            const colors = isDark ? preset.dark : preset.light;
-            return (
-              <button
-                key={name}
-                className="customize-preset-btn"
-                onClick={() => {
-                  onPreset(name);
-                  onChange({ ...colors, radius: preset.radius, fontSans: tokens.fontSans, fontMono: tokens.fontMono, elevation: tokens.elevation, density: tokens.density });
-                }}
-                title={name.charAt(0).toUpperCase() + name.slice(1)}
-              >
-                <span
-                  className="customize-preset-swatch"
-                  style={{ background: colors.accent }}
-                />
-                <span>{name.charAt(0).toUpperCase() + name.slice(1)}</span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Colors */}
-      <section className="customize-section">
-        <h3>Colors</h3>
-        <ColorControl label="Primary" value={tokens.accent} onChange={(v) => {
-          set('accent', v);
-          // Auto-derive hover/active
-          set('accentHover', adjustLightness(v, 0.1));
-          set('accentActive', adjustLightness(v, 0.2));
-        }} />
-        <ColorControl label="Primary foreground" value={tokens.accentFg} onChange={(v) => set('accentFg', v)} />
-        <ColorControl label="Background" value={tokens.bgBase} onChange={(v) => set('bgBase', v)} />
-        <ColorControl label="Subtle background" value={tokens.bgSubtle} onChange={(v) => set('bgSubtle', v)} />
-        <ColorControl label="Text" value={tokens.fgBase} onChange={(v) => set('fgBase', v)} />
-        <ColorControl label="Muted text" value={tokens.fgMuted} onChange={(v) => set('fgMuted', v)} />
-        <ColorControl label="Border" value={tokens.border} onChange={(v) => set('border', v)} />
-      </section>
-
-      {/* Density */}
-      <section className="customize-section">
-        <h3>Density</h3>
-        <div className="customize-density-toggle">
-          {(['compact', 'regular', 'comfortable'] as const).map((d) => (
+        <h3>Theme</h3>
+        <div className="customize-theme-toggle">
+          {themes.map((t) => (
             <button
-              key={d}
-              className={`customize-density-btn${tokens.density === d ? ' active' : ''}`}
-              onClick={() => set('density', d)}
+              key={t.id}
+              className={`customize-theme-btn${state.themeId === t.id ? ' active' : ''}`}
+              onClick={() => onThemeChange(t.id)}
             >
-              {d.charAt(0).toUpperCase() + d.slice(1)}
+              {t.name}
             </button>
           ))}
         </div>
+        <p className="customize-theme-desc">{theme.description}</p>
       </section>
 
-      {/* Shape */}
-      <section className="customize-section">
-        <h3>Border Radius</h3>
-        <div className="customize-slider-row">
-          <input
-            type="range"
-            min={0}
-            max={20}
-            step={1}
-            value={tokens.radius}
-            onChange={(e) => set('radius', Number(e.target.value))}
-            className="customize-slider"
-          />
-          <span className="customize-slider-value">{tokens.radius}px</span>
-        </div>
-      </section>
+      {/* Presets */}
+      {theme.presets && Object.keys(theme.presets).length > 0 && (
+        <section className="customize-section">
+          <h3>Presets</h3>
+          <div className="customize-presets">
+            {Object.entries(theme.presets).map(([id, preset]) => (
+              <button
+                key={id}
+                className="customize-preset-btn"
+                onClick={() => setPreset(id)}
+                title={preset.label}
+              >
+                <span
+                  className="customize-preset-swatch"
+                  style={{ background: preset.swatch }}
+                />
+                <span>{preset.label}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* Elevation */}
-      <section className="customize-section">
-        <h3>Elevation</h3>
-        <div className="customize-slider-row">
-          <input
-            type="range"
-            min={0}
-            max={3}
-            step={0.1}
-            value={tokens.elevation}
-            onChange={(e) => set('elevation', Number(e.target.value))}
-            className="customize-slider"
-          />
-          <span className="customize-slider-value">
-            {tokens.elevation === 0 ? 'None' : tokens.elevation <= 1 ? 'Low' : tokens.elevation <= 2 ? 'Med' : 'High'}
-          </span>
-        </div>
-      </section>
+      {/* Dynamic Controls */}
+      {theme.controls.map((control) => (
+        <DynamicControl
+          key={control.key}
+          control={control}
+          value={state.values[control.key]}
+          onChange={(v) => setValue(control.key, v)}
+        />
+      ))}
 
-      {/* Typography */}
+      {/* Typography (shared across all themes) */}
       <section className="customize-section">
         <h3>Typography</h3>
         <label className="customize-select-label">
           Sans font
           <select
-            value={tokens.fontSans}
-            onChange={(e) => set('fontSans', e.target.value)}
+            value={state.fontSans}
+            onChange={(e) => onChange({ ...state, fontSans: e.target.value })}
             className="customize-select"
           >
             {fontOptions.sans.map((o) => (
@@ -168,8 +132,8 @@ export function ControlsPanel({ tokens, onChange, onPreset, isDark }: ControlsPa
         <label className="customize-select-label">
           Mono font
           <select
-            value={tokens.fontMono}
-            onChange={(e) => set('fontMono', e.target.value)}
+            value={state.fontMono}
+            onChange={(e) => onChange({ ...state, fontMono: e.target.value })}
             className="customize-select"
           >
             {fontOptions.mono.map((o) => (
@@ -182,33 +146,100 @@ export function ControlsPanel({ tokens, onChange, onPreset, isDark }: ControlsPa
   );
 }
 
-// ── Sub-components ───────────────────────────────────────────────────────────
+// ── Dynamic Control Renderer ────────────────────────────────────────────────
 
-function ColorControl({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  return (
-    <label className="customize-color-row">
-      <span>{label}</span>
-      <div className="customize-color-input-wrap">
-        <input type="color" value={value} onChange={(e) => onChange(e.target.value)} className="customize-color-input" />
-        <input
-          type="text"
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          className="customize-color-hex"
-          spellCheck={false}
-        />
-      </div>
-    </label>
-  );
-}
+function DynamicControl({
+  control,
+  value,
+  onChange,
+}: {
+  control: ThemeControl;
+  value: string | number | boolean | undefined;
+  onChange: (v: string | number | boolean) => void;
+}) {
+  if (control.type === 'color') {
+    const colorValue = typeof value === 'string' ? value : '';
+    return (
+      <section className="customize-section">
+        <label className="customize-color-row">
+          <span>{control.label}</span>
+          <div className="customize-color-input-wrap">
+            <input
+              type="color"
+              value={colorValue}
+              onChange={(e) => onChange(e.target.value)}
+              className="customize-color-input"
+            />
+            <input
+              type="text"
+              value={colorValue}
+              onChange={(e) => onChange(e.target.value)}
+              className="customize-color-hex"
+              spellCheck={false}
+            />
+          </div>
+        </label>
+      </section>
+    );
+  }
 
-// ── Color helpers ────────────────────────────────────────────────────────────
+  if (control.type === 'slider') {
+    const numValue = typeof value === 'number' ? value : control.defaultValue;
+    const displayValue = control.format ? control.format(numValue) : `${numValue}${control.unit}`;
+    return (
+      <section className="customize-section">
+        <h3>{control.label}</h3>
+        <div className="customize-slider-row">
+          <input
+            type="range"
+            min={control.min}
+            max={control.max}
+            step={control.step}
+            value={numValue}
+            onChange={(e) => onChange(Number(e.target.value))}
+            className="customize-slider"
+          />
+          <span className="customize-slider-value">{displayValue}</span>
+        </div>
+      </section>
+    );
+  }
 
-function adjustLightness(hex: string, amount: number): string {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  const clamp = (v: number) => Math.min(255, Math.max(0, Math.round(v)));
-  // Lighten towards white
-  return `#${[r, g, b].map((c) => clamp(c + (255 - c) * amount).toString(16).padStart(2, '0')).join('')}`;
+  if (control.type === 'toggle') {
+    const boolValue = typeof value === 'boolean' ? value : control.defaultValue;
+    return (
+      <section className="customize-section">
+        <label className="customize-toggle-row">
+          <span>{control.label}</span>
+          <input
+            type="checkbox"
+            checked={boolValue}
+            onChange={(e) => onChange(e.target.checked)}
+          />
+        </label>
+      </section>
+    );
+  }
+
+  if (control.type === 'select') {
+    const selectValue = typeof value === 'string' ? value : control.defaultValue;
+    return (
+      <section className="customize-section">
+        <label className="customize-select-label">
+          {control.label}
+          <select
+            value={selectValue}
+            onChange={(e) => onChange(e.target.value)}
+            className="customize-select"
+          >
+            {control.options.map((o) => (
+              <option key={o.value} value={o.value}>{o.label}</option>
+            ))}
+          </select>
+        </label>
+      </section>
+    );
+  }
+
+  return null;
 }

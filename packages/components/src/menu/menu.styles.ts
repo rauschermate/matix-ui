@@ -4,6 +4,7 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
+import { surface } from '@matix/tokens/surface.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -21,10 +22,14 @@ export const styles = stylex.create({
   popup: {
     zIndex: 50,
     minWidth: '160px',
-    backgroundColor: colors.bgBase,
-    border: `1px solid ${String(colors.border)}`,
+    backgroundColor: surface.bg,
+    backdropFilter: surface.blur,
+    WebkitBackdropFilter: surface.blur,
+    borderWidth: surface.borderWidth,
+    borderStyle: 'solid',
+    borderColor: surface.borderColor,
     borderRadius: radii.lg,
-    boxShadow: `0 8px 24px rgba(0,0,0,0.1), 0 2px 8px rgba(0,0,0,0.06)`,
+    boxShadow: surface.shadow,
     paddingBlock: spacing['1'],
     paddingInline: '0px',
     outline: 'none',

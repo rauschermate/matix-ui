@@ -1,0 +1,225 @@
+// No "use client" — this is a server component
+
+import { cloneElement, isValidElement, type ReactElement } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import type { StyleXStyles } from '@stylexjs/stylex';
+import type {
+  HTMLAttributes,
+  AnchorHTMLAttributes,
+  OlHTMLAttributes,
+  LiHTMLAttributes,
+} from 'react';
+import { styles } from './breadcrumb.styles';
+
+// ── Shared prop type ────────────────────────────────────────────────
+
+interface SxProps {
+  sx?: StyleXStyles;
+}
+
+// ── Breadcrumb.Root ────────────────────────────────────────────────
+//
+// Semantic <nav aria-label="breadcrumb">. Contains a Breadcrumb.List.
+
+interface BreadcrumbRootProps
+  extends Omit<HTMLAttributes<HTMLElement>, 'className' | 'style'>,
+    SxProps {}
+
+export function Breadcrumb({
+  sx: overrideSx,
+  children,
+  ...props
+}: BreadcrumbRootProps) {
+  return (
+    <nav
+      aria-label="breadcrumb"
+      {...stylex.props(styles.root, overrideSx)}
+      {...props}
+    >
+      {children}
+    </nav>
+  );
+}
+
+// ── Breadcrumb.List ────────────────────────────────────────────────
+
+interface BreadcrumbListProps
+  extends Omit<OlHTMLAttributes<HTMLOListElement>, 'className' | 'style'>,
+    SxProps {}
+
+function BreadcrumbList({
+  sx: overrideSx,
+  children,
+  ...props
+}: BreadcrumbListProps) {
+  return (
+    <ol {...stylex.props(styles.list, overrideSx)} {...props}>
+      {children}
+    </ol>
+  );
+}
+
+// ── Breadcrumb.Item ────────────────────────────────────────────────
+
+interface BreadcrumbItemProps
+  extends Omit<LiHTMLAttributes<HTMLLIElement>, 'className' | 'style'>,
+    SxProps {}
+
+function BreadcrumbItem({
+  sx: overrideSx,
+  children,
+  ...props
+}: BreadcrumbItemProps) {
+  return (
+    <li {...stylex.props(styles.item, overrideSx)} {...props}>
+      {children}
+    </li>
+  );
+}
+
+// ── Breadcrumb.Link ────────────────────────────────────────────────
+//
+// Defaults to a native <a>. Pass `asChild` to apply styles to an arbitrary
+// child element (e.g. Next.js `<Link>`) without wrapping it in a second
+// anchor — avoids invalid nested <a> markup.
+
+interface BreadcrumbLinkProps
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>,
+    SxProps {
+  /** Merge styles onto the single child element instead of rendering an `<a>`. */
+  asChild?: boolean;
+}
+
+function BreadcrumbLink({
+  sx: overrideSx,
+  asChild,
+  children,
+  ...props
+}: BreadcrumbLinkProps) {
+  const { className } = stylex.props(styles.link, overrideSx);
+  if (asChild && isValidElement(children)) {
+    const child = children as ReactElement<{ className?: string }>;
+    const existing = child.props.className;
+    return cloneElement(child, {
+      className: existing ? `${existing} ${className}` : className,
+    });
+  }
+  return (
+    <a className={className} {...props}>
+      {children}
+    </a>
+  );
+}
+
+// ── Breadcrumb.Page ────────────────────────────────────────────────
+//
+// The current page — a <span> with aria-current="page". Not a link.
+
+interface BreadcrumbPageProps
+  extends Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'style'>,
+    SxProps {}
+
+function BreadcrumbPage({
+  sx: overrideSx,
+  children,
+  ...props
+}: BreadcrumbPageProps) {
+  return (
+    <span
+      role="link"
+      aria-disabled="true"
+      aria-current="page"
+      {...stylex.props(styles.page, overrideSx)}
+      {...props}
+    >
+      {children}
+    </span>
+  );
+}
+
+// ── Breadcrumb.Separator ────────────────────────────────────────────
+//
+// Decorative divider between items. Defaults to a chevron SVG. Consumer can
+// override by passing children (e.g. "/" or a custom icon).
+
+interface BreadcrumbSeparatorProps
+  extends Omit<HTMLAttributes<HTMLLIElement>, 'className' | 'style'>,
+    SxProps {}
+
+function BreadcrumbSeparator({
+  sx: overrideSx,
+  children,
+  ...props
+}: BreadcrumbSeparatorProps) {
+  return (
+    <li
+      role="presentation"
+      aria-hidden="true"
+      {...stylex.props(styles.separator, overrideSx)}
+      {...props}
+    >
+      {children ?? (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          {...stylex.props(styles.separatorDefault)}
+        >
+          <path
+            d="M6 4L10 8L6 12"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+    </li>
+  );
+}
+
+// ── Breadcrumb.Ellipsis ─────────────────────────────────────────────
+//
+// Decorative "..." for collapsed intermediate items. Consumers can wrap it
+// in a Menu trigger to expose the hidden items.
+
+interface BreadcrumbEllipsisProps
+  extends Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'style'>,
+    SxProps {}
+
+function BreadcrumbEllipsis({
+  sx: overrideSx,
+  children,
+  ...props
+}: BreadcrumbEllipsisProps) {
+  return (
+    <span
+      role="presentation"
+      aria-hidden="true"
+      {...stylex.props(styles.ellipsis, overrideSx)}
+      {...props}
+    >
+      {children ?? (
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          {...stylex.props(styles.ellipsisDots)}
+        >
+          <circle cx="3" cy="8" r="1.25" fill="currentColor" />
+          <circle cx="8" cy="8" r="1.25" fill="currentColor" />
+          <circle cx="13" cy="8" r="1.25" fill="currentColor" />
+        </svg>
+      )}
+    </span>
+  );
+}
+
+// ── Attach sub-components ──────────────────────────────────────────
+
+Breadcrumb.List = BreadcrumbList;
+Breadcrumb.Item = BreadcrumbItem;
+Breadcrumb.Link = BreadcrumbLink;
+Breadcrumb.Page = BreadcrumbPage;
+Breadcrumb.Separator = BreadcrumbSeparator;
+Breadcrumb.Ellipsis = BreadcrumbEllipsis;

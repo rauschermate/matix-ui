@@ -1,0 +1,106 @@
+---
+title: Drawer
+description: An overlay panel that slides in from any edge of the viewport.
+source: packages/components/src/drawer
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Drawer } from '@matix/components/drawer';
+```
+
+## Usage
+
+```tsx live
+<Drawer.Root>
+  <Drawer.Trigger render={<Button variant="outline" />}>Open Drawer</Drawer.Trigger>
+  <Drawer.Portal>
+    <Drawer.Backdrop />
+    <Drawer.Popup>
+      <Drawer.Title>Drawer Title</Drawer.Title>
+      <Drawer.Description>
+        A side panel that slides in from the right edge.
+      </Drawer.Description>
+      <Drawer.Close render={<Button variant="ghost" size="sm" />}>Close</Drawer.Close>
+    </Drawer.Popup>
+  </Drawer.Portal>
+</Drawer.Root>
+```
+
+## Sides
+
+Pass `side` to `Drawer.Popup` to change which edge it slides in from. Valid values are `left`, `right` (default), `top`, and `bottom`.
+
+```tsx live
+<Drawer.Root>
+  <Drawer.Trigger render={<Button variant="outline" />}>Open From Left</Drawer.Trigger>
+  <Drawer.Portal>
+    <Drawer.Backdrop />
+    <Drawer.Popup side="left">
+      <Drawer.Title>Navigation</Drawer.Title>
+    </Drawer.Popup>
+  </Drawer.Portal>
+</Drawer.Root>
+```
+
+## Mobile Nav Pattern
+
+Drawer is the canonical mobile nav primitive — hidden on desktop, triggered by a hamburger icon on small viewports. Pair with `NavigationMenu` or a plain list of links.
+
+```tsx live
+<Drawer.Root>
+  <Drawer.Trigger render={<Button variant="ghost" size="sm" />}>Menu</Drawer.Trigger>
+  <Drawer.Portal>
+    <Drawer.Backdrop />
+    <Drawer.Popup side="left">
+      <Drawer.Title>Menu</Drawer.Title>
+      <nav style={{ marginTop: 24, display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <a href="#" style={{ color: 'inherit' }}>Home</a>
+        <a href="#" style={{ color: 'inherit' }}>Features</a>
+        <a href="#" style={{ color: 'inherit' }}>Pricing</a>
+      </nav>
+    </Drawer.Popup>
+  </Drawer.Portal>
+</Drawer.Root>
+```
+
+## Animation
+
+Each side uses its own slide-in and slide-out keyframes. Animations respect `prefers-reduced-motion` automatically and can be disabled globally via `MatixProvider animate={false}`.
+
+## API Reference
+
+| Component | Prop | Type | Default | Description |
+|---|---|---|---|---|
+| `Drawer.Root` | `open` | `boolean` | — | Controlled open state |
+| `Drawer.Root` | `defaultOpen` | `boolean` | `false` | Initial open state |
+| `Drawer.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when open state changes |
+| `Drawer.Root` | `modal` | `boolean` | `true` | Whether the drawer is modal (traps focus, blocks interaction outside) |
+| `Drawer.Trigger` | `render` | `ReactNode` | — | Replace the default trigger element |
+| `Drawer.Trigger` | `sx` | `StyleXStyles` | — | StyleX override |
+| `Drawer.Backdrop` | `sx` | `StyleXStyles` | — | StyleX override |
+| `Drawer.Popup` | `side` | `'left' \| 'right' \| 'top' \| 'bottom'` | `'right'` | Which edge the drawer slides in from |
+| `Drawer.Popup` | `sx` | `StyleXStyles` | — | StyleX override |
+| `Drawer.Title` | `sx` | `StyleXStyles` | — | StyleX override |
+| `Drawer.Description` | `sx` | `StyleXStyles` | — | StyleX override |
+| `Drawer.Close` | `sx` | `StyleXStyles` | — | StyleX override |
+
+All other props are forwarded to the underlying Base UI `Dialog` element.
+
+## Accessibility
+
+- Built on Base UI `Dialog` — implements WAI-ARIA dialog pattern.
+- Focus is trapped inside the drawer while open and restored on close.
+- `Escape` closes the drawer (when `modal`).
+- Clicking the backdrop closes the drawer (when `modal`).
+- Screen readers announce the drawer via `role="dialog"`, `aria-labelledby` (Title), and `aria-describedby` (Description).
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `Escape` | Closes the drawer |
+| `Tab` | Moves focus forward within the drawer |
+| `Shift + Tab` | Moves focus backward within the drawer |

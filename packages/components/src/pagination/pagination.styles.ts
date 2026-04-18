@@ -1,0 +1,89 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
+
+export const styles = stylex.create({
+  root: {
+    display: 'flex',
+    justifyContent: 'center',
+    width: '100%',
+  },
+
+  list: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: spacing['1'],
+    margin: '0px',
+    paddingInlineStart: '0px',
+    listStyle: 'none',
+  },
+
+  item: {
+    display: 'inline-flex',
+  },
+
+  link: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: '36px',
+    height: '36px',
+    paddingInline: spacing['3'],
+    fontSize: fontSize.sm,
+    fontWeight: 500,
+    lineHeight: 1,
+    color: colors.fgBase,
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    borderRadius: radii.md,
+    borderWidth: 0,
+    borderStyle: 'none',
+    textDecoration: 'none',
+    cursor: 'pointer',
+    outline: 'none',
+    userSelect: 'none',
+    transitionProperty: 'background-color, color',
+    transitionDuration: '100ms',
+    transitionTimingFunction: 'ease',
+    ':focus-visible': {
+      boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+    },
+  },
+
+  linkActive: {
+    backgroundColor: colors.accent,
+    color: colors.accentFg,
+    ':hover': {
+      backgroundColor: colors.accentHover,
+    },
+  },
+
+  linkDisabled: {
+    opacity: 0.5,
+    pointerEvents: 'none',
+  },
+
+  stepLink: {
+    gap: spacing['1'],
+  },
+
+  ellipsis: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    minWidth: '36px',
+    height: '36px',
+    color: colors.fgMuted,
+    userSelect: 'none',
+  },
+
+  icon: {
+    width: '14px',
+    height: '14px',
+    flexShrink: 0,
+  },
+});

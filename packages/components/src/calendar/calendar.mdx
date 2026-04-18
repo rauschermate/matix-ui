@@ -1,0 +1,78 @@
+---
+title: Calendar
+description: A standalone month-grid date selector built on native Date math. Full keyboard navigation, min/max bounds, and arbitrary disabled days.
+source: packages/components/src/calendar
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Calendar } from '@matix/components/calendar';
+```
+
+## Usage
+
+```tsx live
+import { useState } from 'react';
+
+export default function Demo() {
+  const [date, setDate] = useState<Date | null>(null);
+  return <Calendar value={date} onValueChange={setDate} />;
+}
+```
+
+## Min & Max Bounds
+
+Pass `minDate` / `maxDate` to constrain the selectable range, or `isDateDisabled`
+for arbitrary rules (e.g. disable weekends).
+
+```tsx live
+<Calendar
+  minDate={new Date()}
+  maxDate={new Date(Date.now() + 30 * 86400_000)}
+  isDateDisabled={(d) => d.getDay() === 0 || d.getDay() === 6}
+/>
+```
+
+## Week Start
+
+Defaults to Sunday (`0`). Pass `weekStartsOn={1}` to start on Monday.
+
+```tsx live
+<Calendar weekStartsOn={1} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `Date \| null` | — | Controlled selected date |
+| `defaultValue` | `Date \| null` | `null` | Uncontrolled initial value |
+| `onValueChange` | `(date: Date \| null) => void` | — | Fires when a new day is picked |
+| `minDate` | `Date` | — | Earliest selectable date (inclusive) |
+| `maxDate` | `Date` | — | Latest selectable date (inclusive) |
+| `isDateDisabled` | `(date: Date) => boolean` | — | Return `true` to disable a specific date |
+| `weekStartsOn` | `0 \| 1` | `0` | `0` = Sunday, `1` = Monday |
+| `aria-label` | `string` | `'Calendar'` | Accessible label for the grid |
+| `sx` | `StyleXStyles` | — | StyleX override for the root |
+
+## Accessibility
+
+- Grid uses `role="grid"` with `role="columnheader"` on weekday labels and `role="gridcell"` on each day.
+- The focused cell uses `tabIndex=0`; all other cells use `tabIndex=-1` so arrow keys drive navigation.
+- Selected day carries `aria-selected="true"`; disabled days carry `aria-disabled="true"`.
+- Full accessible date (weekday, month, day, year) is announced via `aria-label` on each cell, using the visitor's locale.
+- Month label is wrapped in `aria-live="polite"` so it announces when navigated.
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `ArrowLeft` / `ArrowRight` | Move one day |
+| `ArrowUp` / `ArrowDown` | Move one week |
+| `PageUp` / `PageDown` | Move one month |
+| `Shift + PageUp` / `Shift + PageDown` | Move one year |
+| `Home` | Start of week |
+| `End` | End of week |
+| `Enter` or `Space` | Select focused day |

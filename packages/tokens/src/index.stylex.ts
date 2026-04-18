@@ -5,3 +5,4 @@ export { fontSize, fontWeight, lineHeight, letterSpacing, fontFamily } from './t
 export { shadows } from './shadows.stylex';
 export { motion } from './motion.stylex';
 export { zIndex } from './z-index.stylex';
+export { surface } from './surface.stylex';

@@ -283,6 +283,8 @@ const CATEGORY_MAP: Record<string, string> = {
   tooltip: 'Overlays', menu: 'Overlays',
   tabs: 'Navigation', accordion: 'Navigation', collapsible: 'Navigation',
   'navigation-menu': 'Navigation', 'scroll-area': 'Navigation',
+  breadcrumb: 'Navigation', pagination: 'Navigation', drawer: 'Overlays',
+  calendar: 'Forms', 'date-picker': 'Forms',
   toast: 'Feedback', progress: 'Feedback', 'alert-banner': 'Feedback',
   card: 'Display', table: 'Display', 'data-table': 'Display',
   kbd: 'Display', code: 'Display',

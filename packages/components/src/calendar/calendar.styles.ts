@@ -1,0 +1,137 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
+
+export const styles = stylex.create({
+  root: {
+    display: 'inline-flex',
+    flexDirection: 'column',
+    gap: spacing['3'],
+    padding: spacing['3'],
+    backgroundColor: colors.bgBase,
+    borderRadius: radii.lg,
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: colors.border,
+    color: colors.fgBase,
+    fontSize: fontSize.sm,
+    userSelect: 'none',
+  },
+
+  header: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing['2'],
+    paddingInline: spacing['1'],
+  },
+
+  title: {
+    fontWeight: 600,
+    fontSize: fontSize.sm,
+    color: colors.fgBase,
+  },
+
+  navButton: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '28px',
+    height: '28px',
+    borderRadius: radii.md,
+    borderWidth: 0,
+    borderStyle: 'none',
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    color: colors.fgMuted,
+    cursor: 'pointer',
+    outline: 'none',
+    transitionProperty: 'background-color, color',
+    transitionDuration: '100ms',
+    transitionTimingFunction: 'ease',
+    ':focus-visible': {
+      boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+    },
+    ':disabled': {
+      opacity: 0.4,
+      cursor: 'not-allowed',
+    },
+  },
+
+  navIcon: {
+    width: '14px',
+    height: '14px',
+  },
+
+  grid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(7, 1fr)',
+    gap: '2px',
+  },
+
+  weekday: {
+    width: '32px',
+    height: '28px',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: fontSize.xs,
+    fontWeight: 500,
+    color: colors.fgMuted,
+  },
+
+  cell: {
+    width: '32px',
+    height: '32px',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: radii.md,
+    borderWidth: 0,
+    borderStyle: 'none',
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    color: colors.fgBase,
+    fontSize: fontSize.sm,
+    cursor: 'pointer',
+    outline: 'none',
+    padding: '0px',
+    transitionProperty: 'background-color, color',
+    transitionDuration: '100ms',
+    transitionTimingFunction: 'ease',
+    ':focus-visible': {
+      boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+    },
+  },
+
+  cellOutside: {
+    color: colors.fgMuted,
+    opacity: 0.4,
+  },
+
+  cellToday: {
+    fontWeight: 600,
+    color: colors.accent,
+  },
+
+  cellSelected: {
+    backgroundColor: {
+      default: colors.accent,
+      ':hover': colors.accentHover,
+    },
+    color: colors.accentFg,
+  },
+
+  cellDisabled: {
+    color: colors.fgMuted,
+    opacity: 0.3,
+    cursor: 'not-allowed',
+    pointerEvents: 'none',
+  },
+});

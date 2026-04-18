@@ -1,0 +1,146 @@
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
+import { motion } from '@matix/tokens/motion.stylex';
+import { surface } from '@matix/tokens/surface.stylex';
+
+const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
+
+const popupIn = stylex.keyframes({
+  from: { opacity: 0, transform: 'translateY(-4px)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
+});
+const popupOut = stylex.keyframes({
+  from: { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 0, transform: 'translateY(-4px)' },
+});
+
+export const styles = stylex.create({
+  root: {
+    position: 'relative',
+    display: 'inline-flex',
+    color: colors.fgBase,
+  },
+
+  list: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: spacing['1'],
+    margin: '0px',
+    paddingInlineStart: '0px',
+    listStyle: 'none',
+  },
+
+  item: {
+    position: 'relative',
+  },
+
+  trigger: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: spacing['1'],
+    paddingBlock: spacing['2'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.sm,
+    fontWeight: 500,
+    lineHeight: 1,
+    color: colors.fgBase,
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    borderRadius: radii.md,
+    borderWidth: 0,
+    borderStyle: 'none',
+    cursor: 'pointer',
+    outline: 'none',
+    userSelect: 'none',
+  },
+
+  triggerOpen: {
+    backgroundColor: colors.bgSubtle,
+  },
+
+  triggerFocusVisible: {
+    boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+  },
+
+  icon: {
+    width: '12px',
+    height: '12px',
+    transitionProperty: 'transform',
+    transitionDuration: motion.durationFast,
+    transitionTimingFunction: motion.easingDefault,
+    ':is([data-open]) &': {
+      transform: 'rotate(180deg)',
+    },
+  },
+
+  link: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    paddingBlock: spacing['2'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.sm,
+    fontWeight: 500,
+    lineHeight: 1,
+    color: colors.fgBase,
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    borderRadius: radii.md,
+    textDecoration: 'none',
+    outline: 'none',
+  },
+
+  linkFocusVisible: {
+    boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+  },
+
+  positioner: {
+    zIndex: 50,
+  },
+
+  popup: {
+    position: 'relative',
+    backgroundColor: surface.bg,
+    backdropFilter: surface.blur,
+    WebkitBackdropFilter: surface.blur,
+    borderWidth: surface.borderWidth,
+    borderStyle: 'solid',
+    borderColor: surface.borderColor,
+    borderRadius: radii.lg,
+    boxShadow: surface.shadow,
+    overflow: 'hidden',
+    outline: 'none',
+    animationName: {
+      default: popupIn,
+      [NO_MOTION]: 'none',
+    },
+    animationDuration: motion.durationFast,
+    animationTimingFunction: motion.easingDefault,
+    animationFillMode: 'both',
+    ':is([data-ending-style])': {
+      animationName: {
+        default: popupOut,
+        [NO_MOTION]: 'none',
+      },
+    },
+  },
+
+  viewport: {
+    position: 'relative',
+    overflow: 'hidden',
+    transitionProperty: 'width, height',
+    transitionDuration: motion.durationNormal,
+    transitionTimingFunction: motion.easingDefault,
+  },
+
+  content: {
+    padding: spacing['3'],
+    minWidth: '240px',
+  },
+});
