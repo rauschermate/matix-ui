@@ -24,6 +24,9 @@ export function SiteHeader() {
             <Link href="/examples" className="site-nav-link">
               Examples
             </Link>
+            <Link href="/blocks" className="site-nav-link">
+              Blocks
+            </Link>
           </nav>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
