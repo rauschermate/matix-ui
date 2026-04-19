@@ -1447,19 +1447,25 @@ a {
   margin: 0;
 }
 
-.block-example-frame {
+.block-preview-wrapper {
+  margin-bottom: 0;
+}
+
+.block-preview-frame {
   position: relative;
   height: 640px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
   overflow: auto;
   overscroll-behavior: contain;
   background: var(--bg-subtle);
   contain: paint;
 }
 
-.block-example-frame .example-frame {
+.block-preview-frame .example-frame {
   min-height: 100%;
+}
+
+.block-preview-code {
+  max-height: 640px;
 }
 
 /* ── Markdown Content ──────────────────────────────────────────────────────── */

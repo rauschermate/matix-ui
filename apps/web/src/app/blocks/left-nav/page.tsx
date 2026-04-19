@@ -1,11 +1,18 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { LeftNavBasicBlock } from '../_components/left-nav-basic';
 import { LeftNavRailBlock } from '../_components/left-nav-rail';
 import { LeftNavFloatingBlock } from '../_components/left-nav-floating';
+import { BlockPreview } from '../_components/block-preview';
 
 export const metadata = {
   title: 'Left Navigation Blocks — matix/ui',
   description: 'Sidebar navigation variants: sectioned, icon rail, and floating.',
 };
+
+const componentsDir = join(process.cwd(), 'src/app/blocks/_components');
+const readSource = (file: string) =>
+  readFileSync(join(componentsDir, file), 'utf8');
 
 const examples = [
   {
@@ -13,18 +20,21 @@ const examples = [
     title: 'Sectioned sidebar',
     description: 'Grouped items with nested projects, search, and user footer.',
     Component: LeftNavBasicBlock,
+    code: readSource('left-nav-basic.tsx'),
   },
   {
     id: 'rail',
     title: 'Icon rail',
     description: 'Compact icon-only sidebar with tooltips on hover.',
     Component: LeftNavRailBlock,
+    code: readSource('left-nav-rail.tsx'),
   },
   {
     id: 'floating',
     title: 'Floating sidebar',
     description: 'Elevated card-style sidebar with a team switcher.',
     Component: LeftNavFloatingBlock,
+    code: readSource('left-nav-floating.tsx'),
   },
 ];
 
@@ -41,9 +51,9 @@ export default function LeftNavBlocksPage() {
             <h2>{example.title}</h2>
             <p>{example.description}</p>
           </div>
-          <div className="block-example-frame">
+          <BlockPreview code={example.code}>
             <example.Component />
-          </div>
+          </BlockPreview>
         </section>
       ))}
     </div>
