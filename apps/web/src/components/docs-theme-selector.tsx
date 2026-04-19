@@ -37,6 +37,9 @@ function detectDark(): boolean {
   const attr = document.documentElement.getAttribute('data-theme');
   if (attr === 'dark') return true;
   if (attr === 'light') return false;
+  const stored = localStorage.getItem('theme');
+  if (stored === 'dark') return true;
+  if (stored === 'light') return false;
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 
@@ -56,9 +59,14 @@ export function DocsThemeSelector() {
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     const mql = window.matchMedia('(prefers-color-scheme: dark)');
     mql.addEventListener('change', reapply);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === 'theme' || e.key === STORAGE_KEY) reapply();
+    };
+    window.addEventListener('storage', onStorage);
     return () => {
       observer.disconnect();
       mql.removeEventListener('change', reapply);
+      window.removeEventListener('storage', onStorage);
     };
   }, []);
 
