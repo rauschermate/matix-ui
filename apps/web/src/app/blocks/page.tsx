@@ -10,32 +10,12 @@ const blocks = [
   {
     slug: 'left-nav',
     title: 'Left Navigation',
-    description: 'Sectioned sidebar with nested items, search, and user footer.',
-  },
-  {
-    slug: 'left-nav-rail',
-    title: 'Icon Rail',
-    description: 'Compact icon-only sidebar with hover tooltips.',
-  },
-  {
-    slug: 'left-nav-floating',
-    title: 'Floating Sidebar',
-    description: 'Elevated card-style sidebar with team switcher.',
+    description: 'Sidebar layouts — sectioned, icon rail, and floating variants.',
   },
   {
     slug: 'top-nav',
     title: 'Top Navigation',
-    description: 'Logo, dropdown navigation menu, search, and user menu. Drawer on mobile.',
-  },
-  {
-    slug: 'top-nav-minimal',
-    title: 'Minimal Landing Nav',
-    description: 'Centered brand with side links and a primary CTA. Landing-page style.',
-  },
-  {
-    slug: 'top-nav-dashboard',
-    title: 'Dashboard Nav',
-    description: 'Two-row app nav: breadcrumb, search, actions, and section tabs.',
+    description: 'Horizontal nav — app, minimal landing, and dashboard variants.',
   },
 ];
 

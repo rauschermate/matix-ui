@@ -31,7 +31,7 @@ const items = [
   { id: 'analytics', label: 'Analytics', icon: BarChartIcon },
 ];
 
-export default function LeftNavRailBlock() {
+export function LeftNavRailBlock() {
   const [active, setActive] = useState('home');
 
   return (

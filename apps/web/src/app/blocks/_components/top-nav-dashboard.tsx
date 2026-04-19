@@ -23,7 +23,7 @@ const BellIcon = () => <svg {...iconProps}><path d="M18 8A6 6 0 006 8c0 7-3 9-3 
 const PlusIcon = () => <svg {...iconProps}><path d="M12 5v14M5 12h14" /></svg>;
 const HelpIcon = () => <svg {...iconProps}><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01" /></svg>;
 
-export default function TopNavDashboardBlock() {
+export function TopNavDashboardBlock() {
   return (
     <div className="example-frame">
       <DashboardNav />

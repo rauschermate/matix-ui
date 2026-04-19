@@ -2,7 +2,7 @@
 
 import { Button } from '@matix/components/button';
 
-export default function TopNavMinimalBlock() {
+export function TopNavMinimalBlock() {
   return (
     <div className="example-frame">
       <MinimalNav />

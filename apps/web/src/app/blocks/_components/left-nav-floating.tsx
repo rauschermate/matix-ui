@@ -39,7 +39,7 @@ const teams = [
   { id: 'personal', label: 'Personal', plan: 'Free' },
 ];
 
-export default function LeftNavFloatingBlock() {
+export function LeftNavFloatingBlock() {
   const [active, setActive] = useState('home');
   const [team, setTeam] = useState(teams[0]);
 

@@ -1399,6 +1399,69 @@ a {
   margin: 0 auto;
 }
 
+/* ── Stacked Block Variants ────────────────────────────────────────────────── */
+
+.block-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.block-stack-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 16px auto 8px;
+}
+
+.block-stack-header h1 {
+  font-size: 36px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+
+.block-stack-header p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+.block-example {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: calc(var(--header-height) + 16px);
+}
+
+.block-example-header h2 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+}
+
+.block-example-header p {
+  font-size: 13px;
+  color: var(--fg-muted);
+  margin: 0;
+}
+
+.block-example-frame {
+  position: relative;
+  height: 640px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--bg-subtle);
+  contain: paint;
+}
+
+.block-example-frame .example-frame {
+  min-height: 100%;
+}
+
 /* ── Markdown Content ──────────────────────────────────────────────────────── */
 
 .md-content .md-h2 {
