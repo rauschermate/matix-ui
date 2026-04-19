@@ -36,7 +36,7 @@ export function LeftNavRailBlock() {
 
   return (
     <div className="example-frame">
-      <div style={{ display: 'grid', gridTemplateColumns: '64px 1fr', minHeight: 'calc(100vh - var(--header-height))' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '64px 1fr', minHeight: '100vh' }}>
         <Rail active={active} onSelect={setActive} />
         <main style={{ padding: 32, background: 'var(--bg-subtle)' }}>
           <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
@@ -62,9 +62,9 @@ function Rail({ active, onSelect }: { active: string; onSelect: (id: string) => 
         padding: '12px 0',
         background: 'var(--bg-base)',
         borderRight: '1px solid var(--border-subtle)',
-        height: 'calc(100vh - var(--header-height))',
+        height: '100vh',
         position: 'sticky',
-        top: 'var(--header-height)',
+        top: 0,
       }}
     >
       <div

@@ -1367,7 +1367,7 @@ a {
 }
 
 .block-preview {
-  padding: 24px;
+  padding: 48px 24px 64px;
   max-width: 1400px;
   margin: 0 auto;
 }

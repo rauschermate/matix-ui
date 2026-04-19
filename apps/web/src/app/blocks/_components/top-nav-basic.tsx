@@ -57,7 +57,7 @@ function TopNav() {
     <header
       style={{
         position: 'sticky',
-        top: 'var(--header-height)',
+        top: 0,
         zIndex: 10,
         background: 'var(--bg-base)',
         borderBottom: '1px solid var(--border-subtle)',

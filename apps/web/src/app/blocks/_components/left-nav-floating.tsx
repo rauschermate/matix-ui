@@ -45,7 +45,7 @@ export function LeftNavFloatingBlock() {
 
   return (
     <div className="example-frame">
-      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: 'calc(100vh - var(--header-height))', padding: 16, gap: 16, background: 'var(--bg-subtle)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: '100vh', padding: 16, gap: 16, background: 'var(--bg-subtle)' }}>
         <Floating active={active} onSelect={setActive} team={team} onTeamChange={setTeam} />
         <main style={{ padding: 24, background: 'var(--bg-base)', borderRadius: 12, border: '1px solid var(--border-subtle)' }}>
           <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
@@ -80,9 +80,9 @@ function Floating({
         border: '1px solid var(--border-subtle)',
         borderRadius: 12,
         boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04)',
-        height: 'calc(100vh - var(--header-height) - 32px)',
+        height: 'calc(100vh - 32px)',
         position: 'sticky',
-        top: 'calc(var(--header-height) + 16px)',
+        top: 16,
         overflow: 'hidden',
       }}
     >
