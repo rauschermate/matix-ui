@@ -576,7 +576,11 @@ a {
 .customize-preview-glass button,
 .customize-preview-glass input:not([type="range"]):not([type="checkbox"]),
 .customize-preview-glass textarea,
-.customize-preview-glass [role="switch"] {
+.customize-preview-glass [role="switch"],
+.docs-main-glass button,
+.docs-main-glass input:not([type="range"]):not([type="checkbox"]),
+.docs-main-glass textarea,
+.docs-main-glass [role="switch"] {
   backdrop-filter: blur(14px) saturate(1.6);
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
   background-image: linear-gradient(
@@ -593,26 +597,51 @@ a {
 }
 
 .customize-preview-glass button:hover,
-.customize-preview-glass [role="switch"]:hover {
+.customize-preview-glass [role="switch"]:hover,
+.docs-main-glass button:hover,
+.docs-main-glass [role="switch"]:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     inset 0 -1px 0 rgba(0, 0, 0, 0.08),
     0 2px 14px rgba(0, 0, 0, 0.12);
 }
 
-.customize-preview-glass button:active {
+.customize-preview-glass button:active,
+.docs-main-glass button:active {
   transform: translateY(0.5px);
 }
 
+/* Cards, tables, code blocks, preview wrappers — translucent glass panels */
+.docs-main-glass .preview-wrapper,
+.docs-main-glass .api-table-wrap,
+.docs-main-glass .kbd-table,
+.docs-main-glass .docs-import,
+.docs-main-glass pre,
+.docs-main-glass [data-glass-surface] {
+  backdrop-filter: blur(18px) saturate(1.6);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  background-color: rgba(255, 255, 255, 0.55);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+.docs-main-glass .preview-content {
+  background-color: transparent;
+}
+
 /* Slider track & thumb glass polish */
-.customize-preview-glass [data-slider-track] {
+.customize-preview-glass [data-slider-track],
+.docs-main-glass [data-slider-track] {
   backdrop-filter: blur(10px) saturate(1.4);
   -webkit-backdrop-filter: blur(10px) saturate(1.4);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.05));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.05);
 }
 
-.customize-preview-glass [data-slider-thumb] {
+.customize-preview-glass [data-slider-thumb],
+.docs-main-glass [data-slider-thumb] {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
@@ -620,7 +649,8 @@ a {
 }
 
 /* Progress bar glass polish */
-.customize-preview-glass [role="progressbar"] {
+.customize-preview-glass [role="progressbar"],
+.docs-main-glass [role="progressbar"] {
   backdrop-filter: blur(10px) saturate(1.4);
   -webkit-backdrop-filter: blur(10px) saturate(1.4);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
@@ -630,7 +660,11 @@ a {
 :root[data-theme="dark"] .customize-preview-glass button,
 :root[data-theme="dark"] .customize-preview-glass input:not([type="range"]):not([type="checkbox"]),
 :root[data-theme="dark"] .customize-preview-glass textarea,
-:root[data-theme="dark"] .customize-preview-glass [role="switch"] {
+:root[data-theme="dark"] .customize-preview-glass [role="switch"],
+:root[data-theme="dark"] .docs-main-glass button,
+:root[data-theme="dark"] .docs-main-glass input:not([type="range"]):not([type="checkbox"]),
+:root[data-theme="dark"] .docs-main-glass textarea,
+:root[data-theme="dark"] .docs-main-glass [role="switch"] {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.14) 0%,
@@ -644,16 +678,33 @@ a {
 }
 
 :root[data-theme="dark"] .customize-preview-glass button:hover,
-:root[data-theme="dark"] .customize-preview-glass [role="switch"]:hover {
+:root[data-theme="dark"] .customize-preview-glass [role="switch"]:hover,
+:root[data-theme="dark"] .docs-main-glass button:hover,
+:root[data-theme="dark"] .docs-main-glass [role="switch"]:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.2),
     inset 0 -1px 0 rgba(0, 0, 0, 0.25),
     0 2px 16px rgba(0, 0, 0, 0.35);
 }
 
+:root[data-theme="dark"] .docs-main-glass .preview-wrapper,
+:root[data-theme="dark"] .docs-main-glass .api-table-wrap,
+:root[data-theme="dark"] .docs-main-glass .kbd-table,
+:root[data-theme="dark"] .docs-main-glass .docs-import,
+:root[data-theme="dark"] .docs-main-glass pre,
+:root[data-theme="dark"] .docs-main-glass [data-glass-surface] {
+  background-color: rgba(28, 28, 30, 0.55);
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .customize-preview-glass button,
-  .customize-preview-glass [role="switch"] {
+  .customize-preview-glass [role="switch"],
+  .docs-main-glass button,
+  .docs-main-glass [role="switch"] {
     transition: none;
   }
 }
