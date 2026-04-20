@@ -65,6 +65,10 @@
     "./themes/liquid-glass": {
       "development": "./src/themes/liquid-glass.ts",
       "default": "./src/themes/liquid-glass.ts"
+    },
+    "./themes/neumorph": {
+      "development": "./src/themes/neumorph.ts",
+      "default": "./src/themes/neumorph.ts"
     }
   },
   "files": ["dist", "src"],

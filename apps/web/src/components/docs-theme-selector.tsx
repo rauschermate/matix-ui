@@ -4,13 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import { Select, SelectItem } from '@matix/components/select';
 import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
+import { neumorphTheme } from '@matix/tokens/themes/neumorph';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { resolveTokens } from '@/app/customize/token-resolver';
 
-const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme];
+const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme];
 
 const STORAGE_KEY = 'docs-preview-theme';
 const GLASS_CLASS = 'docs-main-glass';
+const NEUMORPH_CLASS = 'docs-main-neumorph';
 const PREV_VARS_KEY = 'docsThemeVars';
 
 function applyTheme(themeId: string, isDark: boolean) {
@@ -31,6 +33,7 @@ function applyTheme(themeId: string, isDark: boolean) {
   }
   main.dataset[PREV_VARS_KEY] = JSON.stringify(resolved);
   main.classList.toggle(GLASS_CLASS, themeId === 'liquid-glass');
+  main.classList.toggle(NEUMORPH_CLASS, themeId === 'neumorph');
 }
 
 function detectDark(): boolean {

@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
+import { neumorphTheme } from '@matix/tokens/themes/neumorph';
 import type { ThemeDefinition, ThemeSliderControl, ThemeColorControl } from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { ControlsPanel } from './controls-panel';
@@ -10,7 +11,7 @@ import { ComponentPreview } from './component-preview';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
-const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme];
+const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme];
 
 // ── Google Fonts ────────────────────────────────────────────────────────────
 
@@ -215,6 +216,14 @@ export function CustomizePage() {
   }
 
   const isGlass = theme.id === 'liquid-glass';
+  const isNeumorph = theme.id === 'neumorph';
+  const previewClasses = [
+    'customize-preview',
+    isGlass ? 'customize-preview-glass' : '',
+    isNeumorph ? 'customize-preview-neumorph' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className="customize-layout">
@@ -229,10 +238,7 @@ export function CustomizePage() {
           onCopyCss={handleCopyCss}
         />
       </aside>
-      <main
-        className={`customize-preview${isGlass ? ' customize-preview-glass' : ''}`}
-        style={previewStyle}
-      >
+      <main className={previewClasses} style={previewStyle}>
         <ComponentPreview />
       </main>
     </div>
