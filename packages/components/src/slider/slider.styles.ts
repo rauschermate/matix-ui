@@ -27,7 +27,6 @@ export const styles = stylex.create({
     height: '4px',
     backgroundColor: colors.bgMuted,
     borderRadius: radii.full,
-    overflow: 'hidden',
   },
 
   trackVertical: {
