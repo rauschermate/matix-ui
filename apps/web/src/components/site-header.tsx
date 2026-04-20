@@ -3,8 +3,12 @@ import Link from 'next/link';
 import { Button } from '@matix/components/button';
 import { ThemeSwitcher } from './theme-switcher';
 import { GitHubStars } from './github-stars';
+import { TopNavSearch } from './top-nav-search';
+import { getSearchIndex } from '@/lib/search-index';
 
 export function SiteHeader() {
+  const searchIndex = getSearchIndex();
+
   return (
     <header className="site-header">
       <div className="site-header-inner">
@@ -28,11 +32,12 @@ export function SiteHeader() {
           </nav>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <TopNavSearch index={searchIndex} />
           <ThemeSwitcher />
           <Suspense>
             <GitHubStars />
           </Suspense>
-          <Button size="sm" render={<Link href="/customize" />}>
+          <Button size="sm" nativeButton={false} render={<Link href="/customize" />}>
             Customize
           </Button>
         </div>
