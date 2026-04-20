@@ -54,11 +54,11 @@ export const styles = stylex.create({
   },
   soft: {
     backgroundColor: {
-      default: colors.bgMuted,
-      ':hover': colors.bgSubtle,
-      ':active': colors.bgMuted,
+      default: colors.bgSubtle,
+      ':hover': colors.bgMuted,
+      ':active': colors.bgSubtle,
     },
-    color: colors.fgBase,
+    color: colors.fgSubtle,
   },
   link: {
     backgroundColor: 'transparent',
