@@ -5,6 +5,8 @@
  * Rendered as a server component with static HTML.
  */
 
+import { highlight } from '@/lib/highlight';
+
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, '&amp;')
@@ -43,12 +45,13 @@ function markdownToHtml(source: string): string {
       const codeLines: string[] = [];
       i++;
       while (i < lines.length && !lines[i].trim().startsWith('```')) {
-        codeLines.push(escapeHtml(lines[i]));
+        codeLines.push(lines[i]);
         i++;
       }
       i++; // skip closing ```
+      const highlighted = highlight(codeLines.join('\n'), lang || 'tsx');
       out.push(
-        `<pre class="md-pre"><code${lang ? ` class="language-${lang}"` : ''}>${codeLines.join('\n')}</code></pre>`,
+        `<pre class="md-pre"><code${lang ? ` class="language-${lang}"` : ''}>${highlighted}</code></pre>`,
       );
       continue;
     }

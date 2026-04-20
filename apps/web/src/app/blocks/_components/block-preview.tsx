@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { CopyButton } from '@/components/copy-button';
+import { highlight } from '@/lib/highlight';
 
 interface BlockPreviewProps {
   children: ReactNode;
@@ -10,6 +11,7 @@ interface BlockPreviewProps {
 
 export function BlockPreview({ children, code }: BlockPreviewProps) {
   const [tab, setTab] = useState<'preview' | 'code'>('preview');
+  const highlighted = useMemo(() => highlight(code, 'tsx'), [code]);
 
   return (
     <div className="preview-wrapper block-preview-wrapper">
@@ -34,7 +36,7 @@ export function BlockPreview({ children, code }: BlockPreviewProps) {
       ) : (
         <div className="preview-code-wrapper">
           <pre className="preview-code block-preview-code">
-            <code>{code}</code>
+            <code dangerouslySetInnerHTML={{ __html: highlighted }} />
           </pre>
           <CopyButton text={code} />
         </div>

@@ -1,3 +1,5 @@
+import { CodeBlock } from '@/components/code-block';
+
 export const metadata = {
   title: 'For Platform Teams — matix/ui',
   description:
@@ -52,7 +54,7 @@ export default function ForPlatformTeamsPage() {
           tries to set it.
         </p>
 
-        <pre className="md-pre"><code>{`// packages/design-system/src/button.tsx
+        <CodeBlock>{`// packages/design-system/src/button.tsx
 import { Button as MatixButton } from '@matix/components/button';
 import type { StyleXStylesWithout } from '@stylexjs/stylex';
 
@@ -95,7 +97,7 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
     />
   );
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">
           With this wrapper in place, product engineers import{' '}
@@ -103,13 +105,13 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
           <code className="md-inline-code">@matix/components/button</code> directly. If they try to write:
         </p>
 
-        <pre className="md-pre"><code>{`// This is a compile-time error — not a runtime surprise or a lint rule
+        <CodeBlock>{`// This is a compile-time error — not a runtime surprise or a lint rule
 <Button sx={stylex.create({ x: { backgroundColor: 'red' } }).x}>
   Click
 </Button>
 // Error: Type '{ backgroundColor: string }' is not assignable to
 // type 'StyleXStylesWithout<{ backgroundColor: unknown; ... }>'
-`}</code></pre>
+`}</CodeBlock>
 
         <h3 className="md-h3">Allow only specific properties with <code className="md-inline-code">StyleXStyles&lt;&gt;</code></h3>
         <p className="md-p">
@@ -117,7 +119,7 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
           enumerate can be set — everything else is blocked.
         </p>
 
-        <pre className="md-pre"><code>{`import type { StyleXStyles } from '@stylexjs/stylex';
+        <CodeBlock>{`import type { StyleXStyles } from '@stylexjs/stylex';
 
 interface DSCardProps {
   children: React.ReactNode;
@@ -132,7 +134,7 @@ interface DSCardProps {
     marginBlock?: string | number;
   }>;
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">
           This is the strictest mode — a product engineer can adjust the card's
@@ -152,7 +154,7 @@ interface DSCardProps {
 
         <h3 className="md-h3">Step 1: Create and publish your fixed theme</h3>
 
-        <pre className="md-pre"><code>{`// packages/design-system/src/tokens/brand-theme.stylex.ts
+        <CodeBlock>{`// packages/design-system/src/tokens/brand-theme.stylex.ts
 // NOTE: Must be in a .stylex.ts file — the StyleX compiler requires it.
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens';
@@ -172,11 +174,11 @@ export const brandTheme = stylex.createTheme(colors, {
   fgBase:        '#1e1b4b',  // Indigo 950
   borderFocus:   '#6366f1',
 });
-`}</code></pre>
+`}</CodeBlock>
 
         <h3 className="md-h3">Step 2: Apply it once at the app root</h3>
 
-        <pre className="md-pre"><code>{`// apps/my-product/src/app/layout.tsx
+        <CodeBlock>{`// apps/my-product/src/app/layout.tsx
 import '@matix/components/globals.css';
 import * as stylex from '@stylexjs/stylex';
 import { brandTheme } from '@my-design-system/tokens/brand-theme.stylex';
@@ -190,7 +192,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <h3 className="md-h3">Step 3: Block direct imports from @matix/tokens in product code</h3>
         <p className="md-p">
@@ -199,7 +201,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ensures all theme customization goes through your design system package.
         </p>
 
-        <pre className="md-pre"><code>{`// .eslintrc.js (in your product app or monorepo)
+        <CodeBlock>{`// .eslintrc.js (in your product app or monorepo)
 module.exports = {
   rules: {
     'no-restricted-imports': ['error', {
@@ -220,7 +222,7 @@ module.exports = {
     }],
   },
 };
-`}</code></pre>
+`}</CodeBlock>
 
         <hr className="md-hr" />
 
@@ -233,7 +235,7 @@ module.exports = {
           need.
         </p>
 
-        <pre className="md-pre"><code>{`// packages/design-system/src/button.tsx
+        <CodeBlock>{`// packages/design-system/src/button.tsx
 import { Button as MatixButton } from '@matix/components/button';
 import type { StyleXStylesWithout } from '@stylexjs/stylex';
 
@@ -283,7 +285,7 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
     />
   );
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">
           Now if a product engineer writes <code className="md-inline-code">variant="ghost"</code>, they get
@@ -307,7 +309,7 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
           shared style file, TypeScript will catch it immediately.
         </p>
 
-        <pre className="md-pre"><code>{`// packages/design-system/src/tokens/approved-overrides.ts
+        <CodeBlock>{`// packages/design-system/src/tokens/approved-overrides.ts
 import type { StyleXStyles } from '@stylexjs/stylex';
 
 /**
@@ -322,9 +324,9 @@ export type ApprovedOverrides = StyleXStyles<{
   marginInline?: string | number;
   marginBlock?: string | number;
 }>;
-`}</code></pre>
+`}</CodeBlock>
 
-        <pre className="md-pre"><code>{`// In a product component — the satisfies check happens at compile time
+        <CodeBlock>{`// In a product component — the satisfies check happens at compile time
 import * as stylex from '@stylexjs/stylex';
 import type { ApprovedOverrides } from '@my-design-system/tokens/approved-overrides';
 
@@ -337,7 +339,7 @@ const buttonOverride = stylex.create({
 //             ^^^^^^^^^^^^^^^^^^^^^^^^^^
 // If any property in 'spaced' isn't in ApprovedOverrides,
 // TypeScript errors here — at the definition site, not the usage site.
-`}</code></pre>
+`}</CodeBlock>
 
         <h3 className="md-h3">Auditing a full design system component set</h3>
         <p className="md-p">
@@ -345,7 +347,7 @@ const buttonOverride = stylex.create({
           expose exactly the approved prop surface — no more, no fewer.
         </p>
 
-        <pre className="md-pre"><code>{`// packages/design-system/src/__tests__/compliance.ts
+        <CodeBlock>{`// packages/design-system/src/__tests__/compliance.ts
 // This file contains no tests — it is a compile-time audit.
 // If TypeScript is happy, the design system API surface is compliant.
 
@@ -372,7 +374,7 @@ type _ButtonCheck = ComponentProps<typeof Button> extends ButtonSpec
 
 // A simple way to assert this at compile time:
 const _check: _ButtonCheck = true;
-`}</code></pre>
+`}</CodeBlock>
 
         <h3 className="md-h3">Automated audit via tsc</h3>
         <p className="md-p">
@@ -381,11 +383,11 @@ const _check: _ButtonCheck = true;
           instantly.
         </p>
 
-        <pre className="md-pre"><code>{`# CI step — runs after build
+        <CodeBlock>{`# CI step — runs after build
 tsc --noEmit --project packages/design-system/tsconfig.json
 # If any satisfies check or type assertion fails, the build fails.
 # No runtime cost. No test runner overhead.
-`}</code></pre>
+`}</CodeBlock>
 
         <hr className="md-hr" />
 
@@ -395,7 +397,7 @@ tsc --noEmit --project packages/design-system/tsconfig.json
           locked tokens, restricted variants, and the satisfies audit:
         </p>
 
-        <pre className="md-pre"><code>{`// packages/design-system/src/button.tsx
+        <CodeBlock>{`// packages/design-system/src/button.tsx
 'use client';
 
 import { Button as MatixButton } from '@matix/components/button';
@@ -471,7 +473,7 @@ export function Button({
     />
   );
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <hr className="md-hr" />
 

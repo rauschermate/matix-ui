@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { getAllDocs, getDocFull } from '@/lib/get-docs';
 import { DemoRenderer } from '@/components/demo-renderer';
 import { CopyButton } from '@/components/copy-button';
+import { highlight } from '@/lib/highlight';
 
 interface DocsPageProps {
   params: Promise<{ slug: string }>;
@@ -45,7 +46,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
       {/* Import */}
       {doc.importCode && (
         <div className="docs-import">
-          <code>{doc.importCode}</code>
+          <code dangerouslySetInnerHTML={{ __html: highlight(doc.importCode, 'tsx') }} />
           <CopyButton text={doc.importCode} />
         </div>
       )}

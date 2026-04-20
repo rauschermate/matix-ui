@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { CodeBlock } from '@/components/code-block';
 
 export const metadata: Metadata = {
   title: 'Introduction — matix/ui',
@@ -62,11 +63,9 @@ export default function IntroductionPage() {
         <p className="docs-section-description">
           The library is structured as a monorepo with clear dependency layers:
         </p>
-        <pre className="docs-import" style={{ lineHeight: 1.8 }}>
-          <code>{`@matix/tokens    → Design tokens (colors, spacing, motion, typography)
+        <CodeBlock className="docs-import" style={{ lineHeight: 1.8 }}>{`@matix/tokens    → Design tokens (colors, spacing, motion, typography)
 @matix/core      → Shared hooks, animations, utilities
-@matix/components → 36 UI components built on Base UI + StyleX`}</code>
-        </pre>
+@matix/components → 36 UI components built on Base UI + StyleX`}</CodeBlock>
       </section>
 
       <section className="docs-section">

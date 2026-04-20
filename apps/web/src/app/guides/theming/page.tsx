@@ -1,3 +1,5 @@
+import { CodeBlock } from '@/components/code-block';
+
 export const metadata = {
   title: 'Theming — matix/ui',
   description:
@@ -46,7 +48,7 @@ export default function ThemingPage() {
           </li>
         </ul>
 
-        <pre className="md-pre"><code>{`// @matix/tokens — colors.stylex.ts (abbreviated)
+        <CodeBlock>{`// @matix/tokens — colors.stylex.ts (abbreviated)
 import * as stylex from '@stylexjs/stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
@@ -61,7 +63,7 @@ export const colors = stylex.defineVars({
   destructive:  { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText'    },
   // ... all color tokens follow this shape
 });
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">
           StyleX compiles these into nested <code className="md-inline-code">@media</code> rules inside the{' '}
@@ -83,7 +85,7 @@ export const colors = stylex.defineVars({
           color tokens. Unspecified tokens fall back to their defaults.
         </p>
 
-        <pre className="md-pre"><code>{`// brand-theme.stylex.ts
+        <CodeBlock>{`// brand-theme.stylex.ts
 // NOTE: createTheme() calls must be in .stylex.ts files.
 // The StyleX compiler requires static analysis of these files.
 import * as stylex from '@stylexjs/stylex';
@@ -100,11 +102,11 @@ export const brandTheme = stylex.createTheme(colors, {
   borderFocus:   '#6366f1',
   // All other tokens keep their defaults
 });
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">Apply the theme by spreading it onto any wrapping element:</p>
 
-        <pre className="md-pre"><code>{`// app/layout.tsx (Next.js App Router)
+        <CodeBlock>{`// app/layout.tsx (Next.js App Router)
 import '@matix/components/globals.css';
 import * as stylex from '@stylexjs/stylex';
 import { brandTheme } from '../tokens/brand-theme.stylex';
@@ -118,14 +120,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     </html>
   );
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">
           The theme applies to all matix/ui components inside the wrapped
           element. You can nest themes to scope them to specific subtrees.
         </p>
 
-        <pre className="md-pre"><code>{`// Scoping a theme to a specific section of the UI
+        <CodeBlock>{`// Scoping a theme to a specific section of the UI
 import * as stylex from '@stylexjs/stylex';
 import { brandTheme } from './brand-theme.stylex';
 
@@ -136,7 +138,7 @@ export function MarketingSection({ children }: { children: React.ReactNode }) {
     </section>
   );
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <hr className="md-hr" />
 
@@ -149,7 +151,7 @@ export function MarketingSection({ children }: { children: React.ReactNode }) {
           dark-mode values:
         </p>
 
-        <pre className="md-pre"><code>{`// tokens/force-dark.stylex.ts
+        <CodeBlock>{`// tokens/force-dark.stylex.ts
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens';
 
@@ -175,9 +177,9 @@ export const forceDark = stylex.createTheme(colors, {
   borderFocus:  '#fafafa',
   overlay:      'rgba(0,0,0,0.7)',
 });
-`}</code></pre>
+`}</CodeBlock>
 
-        <pre className="md-pre"><code>{`// components/theme-provider.tsx
+        <CodeBlock>{`// components/theme-provider.tsx
 'use client';
 
 import { useState } from 'react';
@@ -196,7 +198,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">
           When <code className="md-inline-code">isDark</code> is <code className="md-inline-code">false</code>, the element has no
@@ -211,7 +213,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           <code className="md-inline-code">localStorage</code> and initialize from it:
         </p>
 
-        <pre className="md-pre"><code>{`// components/theme-provider.tsx (with persistence)
+        <CodeBlock>{`// components/theme-provider.tsx (with persistence)
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -244,7 +246,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     </div>
   );
 }
-`}</code></pre>
+`}</CodeBlock>
 
         <hr className="md-hr" />
 
@@ -258,7 +260,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           <code className="md-inline-code">accentActive</code>.
         </p>
 
-        <pre className="md-pre"><code>{`// Example: Violet brand
+        <CodeBlock>{`// Example: Violet brand
 export const violetTheme = stylex.createTheme(colors, {
   accent:        '#7c3aed',  // Violet 600
   accentFg:      '#ffffff',
@@ -279,14 +281,14 @@ export const roseTheme = stylex.createTheme(colors, {
   bgMuted:       '#ffe4e6',  // Rose 100
   borderFocus:   '#e11d48',
 });
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">
           Because these are CSS variables scoped to a DOM element, you can even
           apply different themes to different parts of the same page:
         </p>
 
-        <pre className="md-pre"><code>{`// Two themed sections on the same page
+        <CodeBlock>{`// Two themed sections on the same page
 <div {...stylex.props(violetTheme)}>
   <Button variant="solid">Primary action</Button>   {/* violet */}
 </div>
@@ -294,7 +296,7 @@ export const roseTheme = stylex.createTheme(colors, {
 <div {...stylex.props(roseTheme)}>
   <Button variant="solid">Danger action</Button>    {/* rose */}
 </div>
-`}</code></pre>
+`}</CodeBlock>
 
         <hr className="md-hr" />
 
@@ -335,7 +337,7 @@ export const roseTheme = stylex.createTheme(colors, {
           the <code className="md-inline-code">forced-colors</code> overrides:
         </p>
 
-        <pre className="md-pre"><code>{`// brand-theme.stylex.ts — with forced-colors support
+        <CodeBlock>{`// brand-theme.stylex.ts — with forced-colors support
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens';
 
@@ -349,7 +351,7 @@ export const brandTheme = stylex.createTheme(colors, {
   bgSubtle:    { default: '#f5f3ff', [HC]: 'Canvas'         },
   bgMuted:     { default: '#ede9fe', [HC]: 'Canvas'         },
 });
-`}</code></pre>
+`}</CodeBlock>
 
         <p className="md-p">
           Without the <code className="md-inline-code">forced-colors</code> overrides, high-contrast mode

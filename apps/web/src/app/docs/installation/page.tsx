@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CopyButton } from '@/components/copy-button';
+import { CodeBlock } from '@/components/code-block';
 
 export const metadata: Metadata = {
   title: 'Installation — matix/ui',
@@ -48,7 +49,7 @@ export default function InstallationPage() {
           This contains all the atomic CSS classes the components need.
         </p>
         <div style={{ position: 'relative' }}>
-          <pre style={{
+          <CodeBlock style={{
             background: 'var(--bg-muted)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--radius)',
@@ -58,9 +59,7 @@ export default function InstallationPage() {
             lineHeight: 1.6,
             overflow: 'auto',
             marginBottom: 24,
-          }}>
-            <code>{importExample}</code>
-          </pre>
+          }} className="">{importExample}</CodeBlock>
           <CopyButton text={importExample} />
         </div>
       </section>
@@ -71,7 +70,7 @@ export default function InstallationPage() {
           Import components from their individual entry points for optimal tree-shaking.
         </p>
         <div style={{ position: 'relative' }}>
-          <pre style={{
+          <CodeBlock style={{
             background: 'var(--bg-muted)',
             border: '1px solid var(--border)',
             borderRadius: 'var(--radius)',
@@ -81,9 +80,7 @@ export default function InstallationPage() {
             lineHeight: 1.6,
             overflow: 'auto',
             marginBottom: 24,
-          }}>
-            <code>{usageExample}</code>
-          </pre>
+          }} className="">{usageExample}</CodeBlock>
           <CopyButton text={usageExample} />
         </div>
       </section>

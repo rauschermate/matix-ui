@@ -1,3 +1,5 @@
+import { CodeBlock } from '@/components/code-block';
+
 export const metadata = {
   title: 'Performance — matix/ui',
   description:
@@ -57,12 +59,12 @@ export default function PerformancePage() {
           build:
         </p>
 
-        <pre className="md-pre"><code>{`# .github/workflows/ci.yml (bundle size check step)
+        <CodeBlock>{`# .github/workflows/ci.yml (bundle size check step)
 - name: Check bundle sizes
   run: |
     turbo build
     node tooling/scripts/check-bundle-sizes.js
-  # Fails if any component dist/*.js exceeds 5 KB gzipped`}</code></pre>
+  # Fails if any component dist/*.js exceeds 5 KB gzipped`}</CodeBlock>
 
         <p className="md-p">
           The CI step also reports the per-component size delta against the{' '}
@@ -88,20 +90,20 @@ export default function PerformancePage() {
           import from the component's entry point, not from the package barrel.
         </p>
 
-        <pre className="md-pre"><code>{`// ✓ GOOD — imports only the Button module
+        <CodeBlock>{`// ✓ GOOD — imports only the Button module
 import { Button } from '@matix/components/button';
 
 // ✓ GOOD — imports only the Badge module
 import { Badge } from '@matix/components/badge';
 
 // ✗ AVOID — may pull in all components depending on bundler and tree-shaking
-import { Button, Badge } from '@matix/components';`}</code></pre>
+import { Button, Badge } from '@matix/components';`}</CodeBlock>
 
         <p className="md-p">
           The tsdown config generates separate entry points for every component:
         </p>
 
-        <pre className="md-pre"><code>{`// packages/components/tsdown.config.ts
+        <CodeBlock>{`// packages/components/tsdown.config.ts
 export default defineConfig({
   entry: {
     'button/index': 'src/button/index.ts',
@@ -111,7 +113,7 @@ export default defineConfig({
   },
   format: 'esm',
   external: ['react', 'react-dom', '@stylexjs/stylex', '@base-ui/react'],
-});`}</code></pre>
+});`}</CodeBlock>
 
         <p className="md-p">
           When you import from <code className="md-inline-code">@matix/components/button</code>, your
@@ -125,10 +127,10 @@ export default defineConfig({
           can be tree-shaken:
         </p>
 
-        <pre className="md-pre"><code>{`// packages/components/package.json
+        <CodeBlock>{`// packages/components/package.json
 {
   "sideEffects": ["*.css"]
-}`}</code></pre>
+}`}</CodeBlock>
 
         <hr className="md-hr" />
 
@@ -145,7 +147,7 @@ export default defineConfig({
           render entirely on the server and ship no JavaScript to the browser:
         </p>
 
-        <pre className="md-pre"><code>{`// These components are RSC-safe — no client bundle impact
+        <CodeBlock>{`// These components are RSC-safe — no client bundle impact
 import { Badge }         from '@matix/components/badge';
 import { Separator }     from '@matix/components/separator';
 import { Skeleton }      from '@matix/components/skeleton';
@@ -156,7 +158,7 @@ import { Kbd }           from '@matix/components/kbd';
 import { Code }          from '@matix/components/code';
 import { Card }          from '@matix/components/card';
 import { AlertBanner }   from '@matix/components/alert-banner';
-import { Table }         from '@matix/components/table';`}</code></pre>
+import { Table }         from '@matix/components/table';`}</CodeBlock>
 
         <h3 className="md-h3">Minimizing the client boundary</h3>
         <p className="md-p">
@@ -164,7 +166,7 @@ import { Table }         from '@matix/components/table';`}</code></pre>
           component tree. Wrap only what needs interactivity:
         </p>
 
-        <pre className="md-pre"><code>{`// ✗ BAD — entire page is a client component because of one button
+        <CodeBlock>{`// ✗ BAD — entire page is a client component because of one button
 'use client';
 
 export default function ProductPage({ product }) {
@@ -200,7 +202,7 @@ export function AddToCartButton({ productId }: { productId: string }) {
   return (
     <Button onClick={() => addToCart(productId)}>Add to cart</Button>
   );
-}`}</code></pre>
+}`}</CodeBlock>
 
         <h3 className="md-h3">Lighthouse targets for the docs site</h3>
         <p className="md-p">
@@ -222,7 +224,7 @@ export function AddToCartButton({ productId }: { productId: string }) {
 
         <h3 className="md-h3">Virtualized Select</h3>
 
-        <pre className="md-pre"><code>{`import { useRef } from 'react';
+        <CodeBlock>{`import { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { Select } from '@matix/components/select';
 
@@ -274,11 +276,11 @@ function VirtualizedSelect({ items }: { items: Item[] }) {
       </Select.Portal>
     </Select.Root>
   );
-}`}</code></pre>
+}`}</CodeBlock>
 
         <h3 className="md-h3">Virtualized Combobox</h3>
 
-        <pre className="md-pre"><code>{`import { useRef, useMemo } from 'react';
+        <CodeBlock>{`import { useRef, useMemo } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { Combobox } from '@matix/components/combobox';
 
@@ -339,11 +341,11 @@ function VirtualizedCombobox({
       </Combobox.Portal>
     </Combobox.Root>
   );
-}`}</code></pre>
+}`}</CodeBlock>
 
         <h3 className="md-h3">Virtualized Menu</h3>
 
-        <pre className="md-pre"><code>{`import { useRef } from 'react';
+        <CodeBlock>{`import { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { Menu } from '@matix/components/menu';
 
@@ -387,7 +389,7 @@ function VirtualizedMenu({ actions }: { actions: { id: string; label: string }[]
       </Menu.Portal>
     </Menu.Root>
   );
-}`}</code></pre>
+}`}</CodeBlock>
 
         <h3 className="md-h3">DataTable with TanStack Virtual</h3>
         <p className="md-p">
@@ -396,7 +398,7 @@ function VirtualizedMenu({ actions }: { actions: { id: string; label: string }[]
           virtualizer:
         </p>
 
-        <pre className="md-pre"><code>{`import { useRef } from 'react';
+        <CodeBlock>{`import { useRef } from 'react';
 import {
   useReactTable,
   getCoreRowModel,
@@ -478,7 +480,7 @@ function VirtualizedDataTable({ data }: { data: Row[] }) {
       </table>
     </div>
   );
-}`}</code></pre>
+}`}</CodeBlock>
 
         <hr className="md-hr" />
 
@@ -492,7 +494,7 @@ function VirtualizedDataTable({ data }: { data: Row[] }) {
 
         <h3 className="md-h3">Common causes of unnecessary re-renders</h3>
 
-        <pre className="md-pre"><code>{`// ✗ BAD — new object reference on every render triggers re-render
+        <CodeBlock>{`// ✗ BAD — new object reference on every render triggers re-render
 function Page() {
   return (
     <Select
@@ -517,7 +519,7 @@ function Page({ data }) {
     [data],
   );
   return <Select items={items} />;
-}`}</code></pre>
+}`}</CodeBlock>
 
         <h3 className="md-h3">Using the Profiler</h3>
         <ol className="md-ol">
@@ -533,7 +535,7 @@ function Page({ data }) {
           render-time regressions automatically:
         </p>
 
-        <pre className="md-pre"><code>{`// button/button.bench.tsx
+        <CodeBlock>{`// button/button.bench.tsx
 import { describe, bench } from 'vitest';
 import { renderToString } from 'react-dom/server';
 import { Button } from './button';
@@ -549,7 +551,7 @@ describe('Button performance', () => {
     ));
     renderToString(<div>{items}</div>);
   });
-});`}</code></pre>
+});`}</CodeBlock>
 
         <hr className="md-hr" />
 
@@ -561,7 +563,7 @@ describe('Button performance', () => {
 
         <h3 className="md-h3">Next.js Bundle Analyzer</h3>
 
-        <pre className="md-pre"><code>{`# Install
+        <CodeBlock>{`# Install
 bun add -d @next/bundle-analyzer
 
 # next.config.ts
@@ -577,7 +579,7 @@ export default withAnalyzer({
 
 # Run analysis
 ANALYZE=true bun run build
-# Opens bundle visualizer in browser automatically`}</code></pre>
+# Opens bundle visualizer in browser automatically`}</CodeBlock>
 
         <h3 className="md-h3">bundlephobia for individual packages</h3>
         <p className="md-p">
@@ -588,11 +590,11 @@ ANALYZE=true bun run build
 
         <h3 className="md-h3">Manual size check with gzip</h3>
 
-        <pre className="md-pre"><code>{`# After building @matix/components:
+        <CodeBlock>{`# After building @matix/components:
 ls -lh packages/components/dist/button/index.js
 # Then check gzipped size:
 gzip -c packages/components/dist/button/index.js | wc -c
-# Output is bytes — divide by 1024 for KB`}</code></pre>
+# Output is bytes — divide by 1024 for KB`}</CodeBlock>
 
         <hr className="md-hr" />
 
