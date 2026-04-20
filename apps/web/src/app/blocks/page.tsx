@@ -22,8 +22,8 @@ const blocks = [
 export default function BlocksPage() {
   return (
     <div className="examples-layout">
-      <div className="examples-header">
-        <h1>Blocks</h1>
+      <div className="examples-header examples-header-centered">
+        <h1>Building blocks for your next app</h1>
         <p>
           Larger, opinionated compositions built from matix/ui primitives. Copy-paste
           directly into your project — not distributed as library exports.
@@ -43,7 +43,7 @@ export default function BlocksPage() {
                   alignItems: 'center',
                   justifyContent: 'center',
                   height: '100%',
-                  fontSize: 48,
+                  fontSize: 36,
                   fontWeight: 700,
                   color: 'var(--fg-muted)',
                   opacity: 0.3,

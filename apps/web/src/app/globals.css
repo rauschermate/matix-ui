@@ -1515,6 +1515,36 @@ a {
   color: var(--fg-subtle);
 }
 
+.examples-header-centered {
+  max-width: 720px;
+  padding: 96px 24px 48px;
+  text-align: center;
+}
+
+.examples-header-centered h1 {
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-bottom: 16px;
+}
+
+.examples-header-centered p {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .examples-header-centered {
+    padding: 56px 24px 32px;
+  }
+
+  .examples-header-centered h1 {
+    font-size: 32px;
+  }
+}
+
 .examples-grid {
   max-width: 1200px;
   margin: 0 auto;
@@ -1539,7 +1569,7 @@ a {
 }
 
 .example-card-preview {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 7;
   background: var(--bg-muted);
   border-bottom: 1px solid var(--border);
   overflow: hidden;
