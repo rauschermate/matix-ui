@@ -677,6 +677,17 @@ a {
   font-size: 13px;
 }
 
+.customize-select-label > span {
+  flex: 0 0 auto;
+}
+
+.customize-select-label > :not(span) {
+  flex: 1;
+  min-width: 0;
+  max-width: 180px;
+  margin-left: auto;
+}
+
 .customize-select {
   width: 140px;
   font-size: 12px;

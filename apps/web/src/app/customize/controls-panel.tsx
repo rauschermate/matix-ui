@@ -119,30 +119,32 @@ export function ControlsPanel({
       {/* Typography (shared across all themes) */}
       <section className="customize-section">
         <h3>Typography</h3>
-        <label className="customize-select-label">
-          Sans font
-          <select
+        <div className="customize-select-label">
+          <span>Sans font</span>
+          <Select
             value={state.fontSans}
-            onChange={(e) => onChange({ ...state, fontSans: e.target.value })}
-            className="customize-select"
+            onValueChange={(v: string) => onChange({ ...state, fontSans: v })}
           >
             {fontOptions.sans.map((o) => (
-              <option key={o.label} value={o.value}>{o.label}</option>
+              <SelectItem key={o.label} value={o.value}>
+                {o.label}
+              </SelectItem>
             ))}
-          </select>
-        </label>
-        <label className="customize-select-label">
-          Mono font
-          <select
+          </Select>
+        </div>
+        <div className="customize-select-label">
+          <span>Mono font</span>
+          <Select
             value={state.fontMono}
-            onChange={(e) => onChange({ ...state, fontMono: e.target.value })}
-            className="customize-select"
+            onValueChange={(v: string) => onChange({ ...state, fontMono: v })}
           >
             {fontOptions.mono.map((o) => (
-              <option key={o.label} value={o.value}>{o.label}</option>
+              <SelectItem key={o.label} value={o.value}>
+                {o.label}
+              </SelectItem>
             ))}
-          </select>
-        </label>
+          </Select>
+        </div>
       </section>
     </div>
   );
@@ -227,18 +229,19 @@ function DynamicControl({
     const selectValue = typeof value === 'string' ? value : control.defaultValue;
     return (
       <section className="customize-section">
-        <label className="customize-select-label">
-          {control.label}
-          <select
+        <div className="customize-select-label">
+          <span>{control.label}</span>
+          <Select
             value={selectValue}
-            onChange={(e) => onChange(e.target.value)}
-            className="customize-select"
+            onValueChange={(v: string) => onChange(v)}
           >
             {control.options.map((o) => (
-              <option key={o.value} value={o.value}>{o.label}</option>
+              <SelectItem key={o.value} value={o.value}>
+                {o.label}
+              </SelectItem>
             ))}
-          </select>
-        </label>
+          </Select>
+        </div>
       </section>
     );
   }
