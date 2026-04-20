@@ -148,6 +148,22 @@ export const liquidGlassTheme: ThemeDefinition = {
     },
   ],
   presets: {
+    zinc: {
+      label: 'Zinc',
+      swatch: '#52525b',
+      light: {
+        'colors.accent': '#3f3f46',
+        'colors.bgBase': '#f4f4f5',
+        'surface.bg': 'rgba(250, 250, 250, 0.55)',
+        'surface.borderColor': 'rgba(63, 63, 70, 0.15)',
+      },
+      dark: {
+        'colors.accent': '#e4e4e7',
+        'colors.bgBase': '#18181b',
+        'surface.bg': 'rgba(39, 39, 42, 0.6)',
+        'surface.borderColor': 'rgba(228, 228, 231, 0.1)',
+      },
+    },
     frost: {
       label: 'Frost',
       swatch: '#0071e3',
