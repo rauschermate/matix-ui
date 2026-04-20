@@ -1169,6 +1169,11 @@ a {
   border-color: var(--fg-muted);
 }
 
+.docs-import > .copy-btn {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 /* ── Docs Content ──────────────────────────────────────────────────────────── */
 
 .docs-header {
