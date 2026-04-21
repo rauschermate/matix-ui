@@ -31,6 +31,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <ButtonPrimitive
         ref={ref}
         disabled={disabled}
+        data-variant={variant}
+        data-size={size}
         className={(state) =>
           stylex.props(
             styles.base,
