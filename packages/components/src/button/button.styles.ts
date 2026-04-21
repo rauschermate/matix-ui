@@ -73,10 +73,10 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  xs: { paddingBlock: spacing['1'],   paddingInline: spacing['2'],   fontSize: fontSize.xs,   borderRadius: radii.sm },
-  sm: { paddingBlock: spacing['1.5'], paddingInline: spacing['3'],   fontSize: fontSize.sm,   borderRadius: radii.sm },
-  md: { paddingBlock: spacing['2'],   paddingInline: spacing['4'],   fontSize: fontSize.base, borderRadius: radii.md },
-  lg: { paddingBlock: spacing['2.5'], paddingInline: spacing['5'],   fontSize: fontSize.md,   borderRadius: radii.lg },
+  xs: { paddingBlock: spacing['1'],   paddingInline: spacing['2'],   fontSize: fontSize.xs },
+  sm: { paddingBlock: spacing['1.5'], paddingInline: spacing['3'],   fontSize: fontSize.sm },
+  md: { paddingBlock: spacing['2'],   paddingInline: spacing['4'],   fontSize: fontSize.base },
+  lg: { paddingBlock: spacing['2.5'], paddingInline: spacing['5'],   fontSize: fontSize.md },
 
   // ── States ──
   disabled: {
