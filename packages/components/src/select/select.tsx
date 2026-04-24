@@ -18,6 +18,12 @@ export interface SelectOption {
 interface SelectProps extends Omit<SelectPrimitive.Root.Props, 'className'> {
   placeholder?: string;
   options?: SelectOption[];
+  /**
+   * Popup placement relative to the trigger.
+   * - `align-item` (default): popup overlays the trigger with the selected item aligned.
+   * - `below`: popup appears below the trigger.
+   */
+  position?: 'align-item' | 'below';
   /** StyleX style override for the trigger — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -44,9 +50,10 @@ function CheckIcon() {
 
 export const Select = forwardRef<HTMLDivElement, SelectProps>(
   function Select(
-    { placeholder = 'Select…', options, sx: overrideSx, children, ...props },
+    { placeholder = 'Select…', options, position = 'align-item', sx: overrideSx, children, ...props },
     ref
   ) {
+    const alignItem = position === 'align-item';
     return (
       <SelectPrimitive.Root {...props}>
         <SelectPrimitive.Trigger
@@ -71,6 +78,8 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
 
         <SelectPrimitive.Portal>
           <SelectPrimitive.Positioner
+            alignItemWithTrigger={alignItem}
+            sideOffset={alignItem ? 0 : 4}
             className={stylex.props(styles.positioner).className}
           >
             <SelectPrimitive.Popup

@@ -56,3 +56,26 @@ export const SelectGroupedCode = `<Select placeholder="Select a framework...">
     <SelectItem value="fastify">Fastify</SelectItem>
   </SelectGroup>
 </Select>`;
+
+export function SelectPosition() {
+  return (
+    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
+      <div style={{ width: 220 }}>
+        <Select placeholder="Align item (default)" position="align-item">
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem value="banana">Banana</SelectItem>
+          <SelectItem value="cherry">Cherry</SelectItem>
+        </Select>
+      </div>
+      <div style={{ width: 220 }}>
+        <Select placeholder="Below trigger" position="below">
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem value="banana">Banana</SelectItem>
+          <SelectItem value="cherry">Cherry</SelectItem>
+        </Select>
+      </div>
+    </div>
+  );
+}
+export const SelectPositionCode = `<Select position="align-item">…</Select>
+<Select position="below">…</Select>`;

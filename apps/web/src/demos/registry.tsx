@@ -29,7 +29,7 @@ import { DialogDefault, DialogDefaultCode, DialogWithForm, DialogWithFormCode } 
 import { TabsDefault, TabsDefaultCode, TabsPill, TabsPillCode, TabsDisabled, TabsDisabledCode } from './tabs';
 
 // ── Select ──────────────────────────────────────────────────────────────────
-import { SelectDefault, SelectDefaultCode, SelectGrouped, SelectGroupedCode } from './select';
+import { SelectDefault, SelectDefaultCode, SelectGrouped, SelectGroupedCode, SelectPosition, SelectPositionCode } from './select';
 
 // ── Checkbox ────────────────────────────────────────────────────────────────
 import { CheckboxDefault, CheckboxDefaultCode } from './checkbox';
@@ -166,6 +166,7 @@ export const demoRegistry: Record<string, Demo[]> = {
   select: [
     { name: 'default', title: 'Usage', component: SelectDefault, code: SelectDefaultCode },
     { name: 'grouped', title: 'Grouped', description: 'Organize options into labeled groups.', component: SelectGrouped, code: SelectGroupedCode },
+    { name: 'position', title: 'Position', description: 'Choose whether the popup aligns to the selected item (default) or drops below the trigger.', component: SelectPosition, code: SelectPositionCode },
   ],
   checkbox: [
     { name: 'default', title: 'Usage', component: CheckboxDefault, code: CheckboxDefaultCode },
