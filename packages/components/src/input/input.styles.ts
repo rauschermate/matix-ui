@@ -17,11 +17,7 @@ export const styles = stylex.create({
     width: '100%',
     fontFamily: 'inherit',
     fontWeight: fontWeight.normal,
-    backgroundColor: {
-      default: colors.bgBase,
-      ':hover': colors.bgSubtle,
-      ':focus': colors.bgBase,
-    },
+    backgroundColor: colors.bgBase,
     color: colors.fgBase,
     borderWidth: '1px',
     borderStyle: 'solid',
