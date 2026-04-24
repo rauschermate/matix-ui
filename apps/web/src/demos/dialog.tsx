@@ -13,6 +13,7 @@ export function DialogDefault() {
       <Dialog.Portal>
         <Dialog.Backdrop />
         <Dialog.Popup>
+          <Dialog.Close />
           <Dialog.Title>Dialog Title</Dialog.Title>
           <Dialog.Description>
             This is a description of the dialog content.
@@ -52,6 +53,7 @@ export function DialogWithForm() {
       <Dialog.Portal>
         <Dialog.Backdrop />
         <Dialog.Popup>
+          <Dialog.Close />
           <Dialog.Title>Edit Profile</Dialog.Title>
           <Dialog.Description>Make changes to your profile here.</Dialog.Description>
           <form onSubmit={(e) => e.preventDefault()} style={{ marginTop: 16 }}>
