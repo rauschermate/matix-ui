@@ -52,7 +52,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
           }
         >
           <NumberFieldPrimitive.Decrement
-            className={stylex.props(styles.button, styles.decrementButton).className}
+            className={stylex.props(styles.button).className}
             aria-label="Decrease value"
           >
             <MinusIcon />
@@ -61,7 +61,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
             className={stylex.props(styles.input).className}
           />
           <NumberFieldPrimitive.Increment
-            className={stylex.props(styles.button, styles.incrementButton).className}
+            className={stylex.props(styles.button).className}
             aria-label="Increase value"
           >
             <PlusIcon />

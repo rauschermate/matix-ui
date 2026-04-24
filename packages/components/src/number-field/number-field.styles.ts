@@ -20,7 +20,6 @@ export const styles = stylex.create({
     borderColor: {
       default: colors.border,
       ':focus-within': colors.borderFocus,
-      ':hover': colors.borderFocus,
     },
     borderRadius: radii.md,
     overflow: 'hidden',
@@ -77,15 +76,4 @@ export const styles = stylex.create({
     },
   },
 
-  decrementButton: {
-    borderInlineEndWidth: '1px',
-    borderInlineEndStyle: 'solid',
-    borderInlineEndColor: colors.border,
-  },
-
-  incrementButton: {
-    borderInlineStartWidth: '1px',
-    borderInlineStartStyle: 'solid',
-    borderInlineStartColor: colors.border,
-  },
 });
