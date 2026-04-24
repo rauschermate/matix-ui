@@ -30,6 +30,7 @@
     "@testing-library/jest-dom": "^6.0.0",
     "@testing-library/react": "^16.0.0",
     "@types/node": "^25.5.0",
+    "agentation": "^3.0.2",
     "babel-loader": "^10.1.1",
     "jsdom": "^25.0.0",
     "oxlint": "^0.16.0",
