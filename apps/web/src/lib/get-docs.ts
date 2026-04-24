@@ -284,7 +284,7 @@ const CATEGORY_MAP: Record<string, string> = {
   tabs: 'Navigation', accordion: 'Navigation', collapsible: 'Navigation',
   'navigation-menu': 'Navigation', 'scroll-area': 'Navigation',
   breadcrumb: 'Navigation', pagination: 'Navigation', drawer: 'Overlays',
-  calendar: 'Forms', 'date-picker': 'Forms',
+  calendar: 'Forms', 'date-picker': 'Forms', 'date-range-picker': 'Forms',
   toast: 'Feedback', progress: 'Feedback', 'alert-banner': 'Feedback',
   card: 'Display', table: 'Display', 'data-table': 'Display',
   kbd: 'Display', code: 'Display',

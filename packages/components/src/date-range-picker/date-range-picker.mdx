@@ -1,0 +1,51 @@
+---
+title: DateRangePicker
+description: A popover-based date range picker with keyboard navigation and hover preview.
+source: packages/components/src/date-range-picker
+rsc: false
+---
+
+A date range picker that opens a calendar popover. Click to set the start date, click again to set the end date. Hover highlights the in-progress range.
+
+## Usage
+
+```tsx
+import { DateRangePicker } from '@matix/components/date-range-picker';
+
+<DateRangePicker onValueChange={(range) => console.log(range)} />
+```
+
+## API Reference
+
+| Prop | Type | Default | Description |
+|---|---|---|---|
+| `value` | `{ from: Date \| null; to: Date \| null }` | — | Controlled range |
+| `defaultValue` | `DateRange` | `{ from: null, to: null }` | Uncontrolled initial value |
+| `onValueChange` | `(range: DateRange) => void` | — | Called when either endpoint changes |
+| `placeholder` | `string` | `"Pick a date range"` | Trigger placeholder |
+| `disabled` | `boolean` | `false` | Disables the trigger |
+| `minDate` | `Date` | — | Earliest selectable date |
+| `maxDate` | `Date` | — | Latest selectable date |
+| `isDateDisabled` | `(date: Date) => boolean` | — | Return true to disable a specific date |
+| `weekStartsOn` | `0 \| 1` | `0` | First day of the week (0 = Sunday, 1 = Monday) |
+| `formatValue` | `(date: Date) => string` | — | Custom trigger label formatter |
+| `sx` | `StyleXStyles` | — | StyleX override for the trigger |
+
+## Keyboard
+
+| Key | Action |
+|---|---|
+| `↑` / `↓` / `←` / `→` | Move focus day by day or week by week |
+| `PageUp` / `PageDown` | Jump by one month (add `Shift` for one year) |
+| `Enter` / `Space` | Select the focused date |
+
+## Accessibility
+
+- Trigger has an optional `aria-label`
+- Grid uses `role="grid"` with `role="gridcell"` buttons
+- Selected endpoints carry `aria-selected="true"`
+- Disabled dates carry `aria-disabled="true"`
+
+## Theming
+
+Use `sx` to override the trigger. The calendar inherits popover surface styles.

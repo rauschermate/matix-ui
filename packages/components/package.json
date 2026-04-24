@@ -49,6 +49,11 @@
       "development": "./src/date-picker/index.ts",
       "default": "./dist/date-picker/index.js"
     },
+    "./date-range-picker": {
+      "types": "./src/date-range-picker/index.ts",
+      "development": "./src/date-range-picker/index.ts",
+      "default": "./dist/date-range-picker/index.js"
+    },
     "./pagination": {
       "types": "./src/pagination/index.ts",
       "development": "./src/pagination/index.ts",

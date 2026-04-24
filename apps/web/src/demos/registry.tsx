@@ -64,6 +64,9 @@ import { CalendarDefault, CalendarDefaultCode, CalendarBounded, CalendarBoundedC
 // ── DatePicker ──────────────────────────────────────────────────────────────
 import { DatePickerDefault, DatePickerDefaultCode, DatePickerBounded, DatePickerBoundedCode, DatePickerDisabled, DatePickerDisabledCode } from './date-picker';
 
+// ── DateRangePicker ─────────────────────────────────────────────────────────
+import { DateRangePickerDefault, DateRangePickerDefaultCode, DateRangePickerBounded, DateRangePickerBoundedCode } from './date-range-picker';
+
 // ── Drawer ──────────────────────────────────────────────────────────────────
 import { DrawerDefault, DrawerDefaultCode, DrawerSides, DrawerSidesCode } from './drawer';
 
@@ -218,6 +221,10 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'default', title: 'Usage', component: DatePickerDefault, code: DatePickerDefaultCode },
     { name: 'bounded', title: 'Constrained Range', component: DatePickerBounded, code: DatePickerBoundedCode },
     { name: 'disabled', title: 'Disabled', component: DatePickerDisabled, code: DatePickerDisabledCode },
+  ],
+  'date-range-picker': [
+    { name: 'default', title: 'Usage', component: DateRangePickerDefault, code: DateRangePickerDefaultCode },
+    { name: 'bounded', title: 'Constrained Range', description: 'Limit selection to a min/max window.', component: DateRangePickerBounded, code: DateRangePickerBoundedCode },
   ],
   drawer: [
     { name: 'default', title: 'Usage', component: DrawerDefault, code: DrawerDefaultCode },
