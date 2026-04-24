@@ -52,6 +52,9 @@ export const styles = stylex.create({
     flex: 1,
     paddingBlock: spacing['5'],
     paddingInline: spacing['6'],
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.normal,
+    color: colors.fgSubtle,
   },
 
   footer: {

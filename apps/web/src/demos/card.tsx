@@ -12,7 +12,7 @@ export function CardDefault() {
           <Card.Description>A brief summary of the project.</Card.Description>
         </Card.Header>
         <Card.Body>
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)' }}>Card body content goes here.</p>
+          Card body content goes here.
         </Card.Body>
       </Card>
     </div>
@@ -81,11 +81,7 @@ export function CardStructured() {
           <Card.Title>Team Settings</Card.Title>
           <Card.Description>Manage your team members and permissions.</Card.Description>
         </Card.Header>
-        <Card.Body>
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)' }}>
-            You have 12 active members across 3 roles.
-          </p>
-        </Card.Body>
+        <Card.Body>You have 12 active members across 3 roles.</Card.Body>
         <Card.Footer>
           <Button variant="ghost" size="sm">Cancel</Button>
           <Button variant="solid" size="sm">Save</Button>
