@@ -29,7 +29,7 @@ export const styles = stylex.create({
     borderColor: surface.borderColor,
     borderRadius: radii.lg,
     boxShadow: surface.shadow,
-    padding: spacing['4'],
+    padding: spacing['3'],
     maxWidth: '360px',
     outline: 'none',
   },
