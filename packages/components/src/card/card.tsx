@@ -20,6 +20,11 @@ interface CardSectionProps extends Omit<HTMLAttributes<HTMLDivElement>, 'classNa
   children?: ReactNode;
 }
 
+interface CardDividerProps extends CardSectionProps {
+  /** Show the divider between this section and the body. Defaults to `true`. */
+  divider?: boolean;
+}
+
 // ── Card ───────────────────────────────────────────────────────────
 
 export function Card({
@@ -45,9 +50,9 @@ export function Card({
 
 // ── Card.Header ───────────────────────────────────────────────────
 
-function CardHeader({ sx: overrideSx, children, ...props }: CardSectionProps) {
+function CardHeader({ divider = true, sx: overrideSx, children, ...props }: CardDividerProps) {
   return (
-    <div {...stylex.props(styles.header, overrideSx)} {...props}>
+    <div {...stylex.props(styles.header, divider && styles.headerDivider, overrideSx)} {...props}>
       {children}
     </div>
   );
@@ -85,9 +90,9 @@ function CardBody({ sx: overrideSx, children, ...props }: CardSectionProps) {
 
 // ── Card.Footer ───────────────────────────────────────────────────
 
-function CardFooter({ sx: overrideSx, children, ...props }: CardSectionProps) {
+function CardFooter({ divider = true, sx: overrideSx, children, ...props }: CardDividerProps) {
   return (
-    <div {...stylex.props(styles.footer, overrideSx)} {...props}>
+    <div {...stylex.props(styles.footer, divider && styles.footerDivider, overrideSx)} {...props}>
       {children}
     </div>
   );

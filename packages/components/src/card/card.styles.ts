@@ -43,6 +43,9 @@ export const styles = stylex.create({
     gap: spacing['1'],
     paddingBlock: spacing['5'],
     paddingInline: spacing['6'],
+  },
+
+  headerDivider: {
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
     borderBlockEndColor: colors.border,
@@ -62,6 +65,9 @@ export const styles = stylex.create({
     alignItems: 'center',
     paddingBlock: spacing['4'],
     paddingInline: spacing['6'],
+  },
+
+  footerDivider: {
     borderBlockStartWidth: '1px',
     borderBlockStartStyle: 'solid',
     borderBlockStartColor: colors.border,
