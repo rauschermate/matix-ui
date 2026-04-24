@@ -8,6 +8,10 @@ const StyleXCompilePlugin = require('./stylex-webpack-plugin.cjs');
 
 const nextConfig: NextConfig = {
   transpilePackages: ['@matix/components', '@matix/core', '@matix/tokens'],
+  outputFileTracingRoot: monoRoot,
+  turbopack: {
+    root: monoRoot,
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

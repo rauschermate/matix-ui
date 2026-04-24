@@ -4,20 +4,20 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "./node_modules/.bin/next dev",
-    "build": "./node_modules/.bin/next build",
+    "dev": "./node_modules/.bin/next dev --webpack",
+    "build": "./node_modules/.bin/next build --webpack",
     "start": "./node_modules/.bin/next start",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@base-ui-components/react": "^1.0.0-rc.0",
     "@matix/components": "workspace:*",
     "@matix/core": "workspace:*",
     "@matix/tokens": "workspace:*",
-    "@base-ui-components/react": "^1.0.0-rc.0",
     "@stylexjs/stylex": "^0.18.0",
-    "next": "^15.0.0",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "next": "^16.2.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
   },
   "devDependencies": {
     "@stylexjs/babel-plugin": "^0.18.0",
