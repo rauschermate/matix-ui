@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -22,7 +22,7 @@ export const styles = stylex.create({
 
   label: {
     fontSize: fontSize.sm,
-    fontWeight: 500,
+    fontWeight: fontWeight.medium,
     color: colors.fgBase,
   },
 

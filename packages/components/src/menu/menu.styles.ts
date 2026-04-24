@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 
@@ -43,7 +43,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
-    lineHeight: 1,
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     cursor: 'pointer',
     outline: 'none',
@@ -84,7 +84,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['3'],
     fontSize: fontSize.xs,
-    fontWeight: 600,
+    fontWeight: fontWeight.semibold,
     color: colors.fgMuted,
     userSelect: 'none',
   },
@@ -96,7 +96,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
-    lineHeight: 1,
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     cursor: 'pointer',
     outline: 'none',
@@ -119,7 +119,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
-    lineHeight: 1,
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     cursor: 'pointer',
     outline: 'none',
@@ -141,7 +141,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
-    lineHeight: 1,
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     cursor: 'pointer',
     outline: 'none',

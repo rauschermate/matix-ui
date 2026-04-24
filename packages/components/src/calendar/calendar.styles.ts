@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -29,7 +29,7 @@ export const styles = stylex.create({
   },
 
   title: {
-    fontWeight: 600,
+    fontWeight: fontWeight.semibold,
     fontSize: fontSize.sm,
     color: colors.fgBase,
   },
@@ -80,7 +80,7 @@ export const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'center',
     fontSize: fontSize.xs,
-    fontWeight: 500,
+    fontWeight: fontWeight.medium,
     color: colors.fgMuted,
   },
 
@@ -116,7 +116,7 @@ export const styles = stylex.create({
   },
 
   cellToday: {
-    fontWeight: 600,
+    fontWeight: fontWeight.semibold,
     color: colors.accent,
   },
 

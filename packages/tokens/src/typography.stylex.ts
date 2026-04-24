@@ -49,6 +49,7 @@ export const fontWeight = stylex.defineVars({
 });
 
 export const lineHeight = stylex.defineVars({
+  none:    '1',
   tight:   '1.25',
   snug:    '1.375',
   normal:  '1.5',

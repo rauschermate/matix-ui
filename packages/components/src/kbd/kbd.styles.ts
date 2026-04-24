@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontFamily, fontWeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontFamily, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
 
 export const styles = stylex.create({
@@ -15,7 +15,7 @@ export const styles = stylex.create({
     fontFamily: fontFamily.mono,
     fontSize: fontSize.xs,
     fontWeight: fontWeight.medium,
-    lineHeight: '1',
+    lineHeight: lineHeight.none,
     color: colors.fgSubtle,
     backgroundColor: colors.bgSubtle,
     borderWidth: '1px',

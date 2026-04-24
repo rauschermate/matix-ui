@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   wrapper: {
@@ -35,7 +35,7 @@ export const styles = stylex.create({
     color: colors.fgMuted,
     textTransform: 'uppercase',
     letterSpacing: '0.05em',
-    lineHeight: '1.25',
+    lineHeight: lineHeight.tight,
     whiteSpace: 'nowrap',
     borderBlockEndWidth: '1px',
     borderBlockEndStyle: 'solid',
@@ -77,7 +77,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['3'],
     paddingInline: spacing['4'],
     color: colors.fgBase,
-    lineHeight: '1.5',
+    lineHeight: lineHeight.normal,
     verticalAlign: 'middle',
   },
 

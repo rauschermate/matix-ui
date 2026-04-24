@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   base: {
@@ -11,8 +11,8 @@ export const styles = stylex.create({
     justifyContent: 'center',
     gap: spacing['2'],
     fontFamily: 'inherit',
-    fontWeight: 500,
-    lineHeight: 1,
+    fontWeight: fontWeight.medium,
+    lineHeight: lineHeight.none,
     borderRadius: radii.md,
     cursor: 'pointer',
     userSelect: 'none',

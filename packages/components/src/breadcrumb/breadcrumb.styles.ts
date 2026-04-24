@@ -2,13 +2,13 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   root: {
     fontSize: fontSize.sm,
     color: colors.fgMuted,
-    lineHeight: 1.5,
+    lineHeight: lineHeight.normal,
   },
 
   list: {
@@ -52,7 +52,7 @@ export const styles = stylex.create({
     alignItems: 'center',
     gap: spacing['1'],
     color: colors.fgBase,
-    fontWeight: 500,
+    fontWeight: fontWeight.medium,
   },
 
   separator: {

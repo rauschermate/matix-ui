@@ -2,16 +2,16 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   base: {
     display: 'block',
     width: '100%',
     fontFamily: 'inherit',
-    fontWeight: 400,
+    fontWeight: fontWeight.normal,
     fontSize: fontSize.base,
-    lineHeight: '1.5',
+    lineHeight: lineHeight.normal,
     backgroundColor: {
       default: colors.bgBase,
       ':hover': colors.bgSubtle,

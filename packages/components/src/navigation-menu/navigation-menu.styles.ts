@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 
@@ -44,8 +44,8 @@ export const styles = stylex.create({
     paddingBlock: spacing['2'],
     paddingInline: spacing['3'],
     fontSize: fontSize.sm,
-    fontWeight: 500,
-    lineHeight: 1,
+    fontWeight: fontWeight.medium,
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     backgroundColor: {
       default: 'transparent',
@@ -84,8 +84,8 @@ export const styles = stylex.create({
     paddingBlock: spacing['2'],
     paddingInline: spacing['3'],
     fontSize: fontSize.sm,
-    fontWeight: 500,
-    lineHeight: 1,
+    fontWeight: fontWeight.medium,
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     backgroundColor: {
       default: 'transparent',

@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 
@@ -67,13 +67,13 @@ export const styles = stylex.create({
   title: {
     fontSize: fontSize.lg,
     fontWeight: fontWeight.semibold,
-    lineHeight: '1.25',
+    lineHeight: lineHeight.tight,
     color: colors.fgBase,
   },
 
   description: {
     fontSize: fontSize.sm,
     color: colors.fgMuted,
-    lineHeight: '1.5',
+    lineHeight: lineHeight.normal,
   },
 });

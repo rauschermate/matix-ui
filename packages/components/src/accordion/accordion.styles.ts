@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -35,8 +35,8 @@ export const styles = stylex.create({
     paddingBlock: spacing['4'],
     paddingInline: spacing['4'],
     fontSize: fontSize.base,
-    fontWeight: 500,
-    lineHeight: 1.4,
+    fontWeight: fontWeight.medium,
+    lineHeight: lineHeight.snug,
     color: colors.fgBase,
     backgroundColor: {
       default: 'transparent',
@@ -63,7 +63,7 @@ export const styles = stylex.create({
   panel: {
     overflow: 'hidden',
     fontSize: fontSize.base,
-    lineHeight: 1.6,
+    lineHeight: lineHeight.relaxed,
     color: colors.fgMuted,
   },
 

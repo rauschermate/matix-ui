@@ -3,7 +3,7 @@ import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -33,8 +33,8 @@ export const styles = stylex.create({
     paddingBlock: spacing['2.5'],
     paddingInline: spacing['4'],
     fontSize: fontSize.base,
-    fontWeight: 500,
-    lineHeight: 1,
+    fontWeight: fontWeight.medium,
+    lineHeight: lineHeight.none,
     // Conditional color with explicit default — a second style (tabHover) using
     // { ':hover': X } without a `default` key would nullify the base color via
     // StyleX atomic resolution, so we express both states together here.

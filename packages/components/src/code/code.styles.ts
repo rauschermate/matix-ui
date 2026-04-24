@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontFamily, fontWeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontFamily, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   // Inline code
@@ -29,7 +29,7 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
     fontWeight: fontWeight.normal,
     color: colors.fgBase,
-    lineHeight: '1.6',
+    lineHeight: lineHeight.relaxed,
     wordBreak: 'break-all',
     whiteSpace: 'pre-wrap',
   },

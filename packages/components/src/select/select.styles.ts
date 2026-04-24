@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 
@@ -17,7 +17,7 @@ export const styles = stylex.create({
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
     fontFamily: 'inherit',
-    fontWeight: 400,
+    fontWeight: fontWeight.normal,
     color: colors.fgBase,
     backgroundColor: {
       default: colors.bgBase,
@@ -105,7 +105,7 @@ export const styles = stylex.create({
   },
 
   itemSelected: {
-    fontWeight: 500,
+    fontWeight: fontWeight.medium,
     color: colors.accent,
   },
 
@@ -126,7 +126,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['1'],
     paddingInline: spacing['2.5'],
     fontSize: fontSize.xs,
-    fontWeight: 600,
+    fontWeight: fontWeight.semibold,
     color: colors.fgMuted,
     textTransform: 'uppercase',
     letterSpacing: '0.05em',

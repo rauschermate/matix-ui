@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -53,15 +53,15 @@ export const styles = stylex.create({
 
   title: {
     fontSize: fontSize.xl,
-    fontWeight: 600,
-    lineHeight: 1.3,
+    fontWeight: fontWeight.semibold,
+    lineHeight: lineHeight.tight,
     color: colors.fgBase,
     margin: `0px 0px ${String(spacing['2'])}`,
   },
 
   description: {
     fontSize: fontSize.base,
-    lineHeight: 1.6,
+    lineHeight: lineHeight.relaxed,
     color: colors.fgMuted,
     margin: `0px 0px ${String(spacing['5'])}`,
   },

@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -64,14 +64,14 @@ export const styles = stylex.create({
 
   title: {
     fontSize: fontSize.sm,
-    fontWeight: 600,
-    lineHeight: '1.4',
+    fontWeight: fontWeight.semibold,
+    lineHeight: lineHeight.snug,
     color: colors.fgBase,
   },
 
   description: {
     fontSize: fontSize.sm,
-    lineHeight: '1.5',
+    lineHeight: lineHeight.normal,
     color: colors.fgSubtle,
   },
 });
