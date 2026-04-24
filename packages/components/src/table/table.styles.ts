@@ -63,7 +63,7 @@ export const styles = stylex.create({
 
   trHoverable: {
     ':hover': {
-      backgroundColor: colors.bgSubtle,
+      backgroundColor: `color-mix(in srgb, ${String(colors.fgBase)} 3%, transparent)`,
     },
   },
 
