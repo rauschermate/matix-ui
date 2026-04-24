@@ -63,6 +63,8 @@ export const styles = stylex.create({
   footer: {
     display: 'flex',
     alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: spacing['2'],
     paddingBlock: spacing['4'],
     paddingInline: spacing['6'],
   },
