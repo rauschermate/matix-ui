@@ -2320,23 +2320,24 @@ a {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
 }
 
 .kbd-table th {
   text-align: left;
-  padding: 8px 14px;
+  padding: 10px 14px;
   font-weight: 600;
   font-size: 12px;
   color: var(--fg-muted);
   background: var(--bg-muted);
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .kbd-table td {
-  padding: 8px 14px;
+  padding: 10px 14px;
   border-top: 1px solid var(--border);
+  vertical-align: top;
 }
 
 .kbd-table kbd {

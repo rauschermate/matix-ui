@@ -119,24 +119,26 @@ export default async function DocsPage({ params }: DocsPageProps) {
           <h2 className="docs-section-title" id="keyboard">
             Keyboard
           </h2>
-          <table className="kbd-table">
-            <thead>
-              <tr>
-                <th>Key</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {doc.keyboardShortcuts.map((shortcut, i) => (
-                <tr key={i}>
-                  <td>
-                    <kbd>{shortcut.key}</kbd>
-                  </td>
-                  <td>{shortcut.action}</td>
+          <div className="api-table-wrap">
+            <table className="kbd-table">
+              <thead>
+                <tr>
+                  <th>Key</th>
+                  <th>Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {doc.keyboardShortcuts.map((shortcut, i) => (
+                  <tr key={i}>
+                    <td>
+                      <kbd>{shortcut.key}</kbd>
+                    </td>
+                    <td>{shortcut.action}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
     </article>
