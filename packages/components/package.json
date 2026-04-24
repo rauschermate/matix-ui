@@ -229,7 +229,16 @@
   "peerDependencies": {
     "@stylexjs/stylex": ">=0.10.0",
     "@base-ui-components/react": ">=1.0.0",
+    "@tanstack/react-table": ">=8",
     "react": ">=18",
     "react-dom": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/react-table": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tanstack/react-table": "^8.21.3"
   }
 }

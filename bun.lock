@@ -85,12 +85,19 @@
         "@matix/core": "workspace:*",
         "@matix/tokens": "workspace:*",
       },
+      "devDependencies": {
+        "@tanstack/react-table": "^8.21.3",
+      },
       "peerDependencies": {
         "@base-ui-components/react": ">=1.0.0",
         "@stylexjs/stylex": ">=0.10.0",
+        "@tanstack/react-table": ">=8",
         "react": ">=18",
         "react-dom": ">=18",
       },
+      "optionalPeers": [
+        "@tanstack/react-table",
+      ],
     },
     "packages/core": {
       "name": "@matix/core",
