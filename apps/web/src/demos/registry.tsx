@@ -124,6 +124,9 @@ import { FieldDefault, FieldDefaultCode, FieldWithError, FieldWithErrorCode } fr
 // ── Form ────────────────────────────────────────────────────────────────────
 import { FormDefault, FormDefaultCode } from './form';
 
+// ── Combobox ────────────────────────────────────────────────────────────────
+import { ComboboxDefault, ComboboxDefaultCode, ComboboxDisabled, ComboboxDisabledCode } from './combobox';
+
 // ── Number Field ────────────────────────────────────────────────────────────
 import { NumberFieldDefault, NumberFieldDefaultCode } from './number-field';
 
@@ -284,6 +287,10 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   form: [
     { name: 'default', title: 'Usage', description: 'Compose Form, Field, Input, Textarea, and Button for a complete form.', component: FormDefault, code: FormDefaultCode },
+  ],
+  combobox: [
+    { name: 'default', title: 'Usage', component: ComboboxDefault, code: ComboboxDefaultCode },
+    { name: 'disabled', title: 'Disabled', component: ComboboxDisabled, code: ComboboxDisabledCode },
   ],
   'number-field': [
     { name: 'default', title: 'Usage', component: NumberFieldDefault, code: NumberFieldDefaultCode },
