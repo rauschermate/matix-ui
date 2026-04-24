@@ -32,7 +32,7 @@ import { TabsDefault, TabsDefaultCode, TabsPill, TabsPillCode, TabsDisabled, Tab
 import { SelectDefault, SelectDefaultCode, SelectGrouped, SelectGroupedCode, SelectPosition, SelectPositionCode } from './select';
 
 // ── Checkbox ────────────────────────────────────────────────────────────────
-import { CheckboxDefault, CheckboxDefaultCode } from './checkbox';
+import { CheckboxDefault, CheckboxDefaultCode, CheckboxIndeterminate, CheckboxIndeterminateCode } from './checkbox';
 
 // ── Switch ──────────────────────────────────────────────────────────────────
 import { SwitchDefault, SwitchDefaultCode } from './switch';
@@ -176,6 +176,7 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   checkbox: [
     { name: 'default', title: 'Usage', component: CheckboxDefault, code: CheckboxDefaultCode },
+    { name: 'indeterminate', title: 'Indeterminate', description: 'Opt into a third, half-checked state for select-all / tree patterns.', component: CheckboxIndeterminate, code: CheckboxIndeterminateCode },
   ],
   switch: [
     { name: 'default', title: 'Usage', component: SwitchDefault, code: SwitchDefaultCode },
