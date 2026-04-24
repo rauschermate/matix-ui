@@ -5,28 +5,14 @@ export const styles = stylex.create({
   root: {
     position: 'relative',
     overflow: 'hidden',
+    width: '100%',
+    height: '100%',
   },
 
   viewport: {
     width: '100%',
     height: '100%',
-    overflowX: 'hidden',
-    overflowY: 'scroll',
-    scrollbarWidth: 'none',
-    // Hide native scrollbar — replaced by custom scrollbar
-    '::-webkit-scrollbar': {
-      display: 'none',
-    },
-  },
-
-  viewportBothAxes: {
-    overflowX: 'scroll',
-    overflowY: 'scroll',
-  },
-
-  viewportHorizontal: {
-    overflowX: 'scroll',
-    overflowY: 'hidden',
+    overscrollBehavior: 'contain',
   },
 
   scrollbar: {
