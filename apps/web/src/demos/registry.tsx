@@ -41,7 +41,7 @@ import { SwitchDefault, SwitchDefaultCode } from './switch';
 import { AccordionDefault, AccordionDefaultCode } from './accordion';
 
 // ── Tooltip ─────────────────────────────────────────────────────────────────
-import { TooltipDefault, TooltipDefaultCode } from './tooltip';
+import { TooltipDefault, TooltipDefaultCode, TooltipPositions, TooltipPositionsCode, TooltipNoArrow, TooltipNoArrowCode } from './tooltip';
 
 // ── Slider ──────────────────────────────────────────────────────────────────
 import { SliderDefault, SliderDefaultCode, SliderRange, SliderRangeCode } from './slider';
@@ -176,6 +176,8 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   tooltip: [
     { name: 'default', title: 'Usage', component: TooltipDefault, code: TooltipDefaultCode },
+    { name: 'positions', title: 'Positions', description: 'Use the side prop to change where the tooltip appears.', component: TooltipPositions, code: TooltipPositionsCode },
+    { name: 'no-arrow', title: 'Without arrow', description: 'Hide the pointer for compact label tooltips.', component: TooltipNoArrow, code: TooltipNoArrowCode },
   ],
   slider: [
     { name: 'default', title: 'Usage', component: SliderDefault, code: SliderDefaultCode },
