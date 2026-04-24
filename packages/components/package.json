@@ -9,6 +9,11 @@
       "development": "./src/button/index.ts",
       "default": "./dist/button/index.js"
     },
+    "./icon-button": {
+      "types": "./src/icon-button/index.ts",
+      "development": "./src/icon-button/index.ts",
+      "default": "./dist/icon-button/index.js"
+    },
     "./toggle": {
       "types": "./src/toggle/index.ts",
       "development": "./src/toggle/index.ts",

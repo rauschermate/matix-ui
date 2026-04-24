@@ -11,7 +11,7 @@ export interface Demo {
 }
 
 // ── Button ──────────────────────────────────────────────────────────────────
-import { ButtonDefault, ButtonDefaultCode, ButtonVariants, ButtonVariantsCode, ButtonSizes, ButtonSizesCode, ButtonDisabled, ButtonDisabledCode } from './button';
+import { ButtonDefault, ButtonDefaultCode, ButtonVariants, ButtonVariantsCode, ButtonSizes, ButtonSizesCode, ButtonDisabled, ButtonDisabledCode, ButtonWithIcon, ButtonWithIconCode, ButtonIconOnly, ButtonIconOnlyCode } from './button';
 
 // ── Input ───────────────────────────────────────────────────────────────────
 import { InputDefault, InputDefaultCode, InputSizes, InputSizesCode, InputAdornments, InputAdornmentsCode, InputDisabled, InputDisabledCode } from './input';
@@ -135,6 +135,8 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'variants', title: 'Variants', description: 'Buttons come in five visual variants.', component: ButtonVariants, code: ButtonVariantsCode },
     { name: 'sizes', title: 'Sizes', component: ButtonSizes, code: ButtonSizesCode },
     { name: 'disabled', title: 'Disabled', component: ButtonDisabled, code: ButtonDisabledCode },
+    { name: 'with-icon', title: 'With icon', description: 'Pair text with a leading or trailing icon.', component: ButtonWithIcon, code: ButtonWithIconCode },
+    { name: 'icon-only', title: 'Icon only', description: 'Use IconButton when there is no visible label.', component: ButtonIconOnly, code: ButtonIconOnlyCode },
   ],
   input: [
     { name: 'default', title: 'Usage', component: InputDefault, code: InputDefaultCode },
