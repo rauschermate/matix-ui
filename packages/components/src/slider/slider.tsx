@@ -21,6 +21,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
     ref
   ) {
     const isVertical = props.orientation === 'vertical';
+    const source = props.value ?? props.defaultValue;
+    const thumbCount = Array.isArray(source) ? source.length : 1;
 
     return (
       <SliderPrimitive.Root
@@ -32,22 +34,35 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
           overrideSx,
         ).className}
       >
-        <SliderPrimitive.Track
+        <SliderPrimitive.Control
           className={stylex.props(
-            styles.track,
-            isVertical && styles.trackVertical,
+            styles.control,
+            isVertical && styles.controlVertical,
           ).className}
         >
-          <SliderPrimitive.Thumb
-            className={(state) =>
-              stylex.props(
-                styles.thumb,
-                state.focusVisible && styles.thumbFocusVisible,
-                state.disabled && styles.thumbDisabled,
-              ).className
-            }
-          />
-        </SliderPrimitive.Track>
+          <SliderPrimitive.Track
+            className={stylex.props(
+              styles.track,
+              isVertical && styles.trackVertical,
+            ).className}
+          >
+            <SliderPrimitive.Indicator
+              className={stylex.props(styles.indicator).className}
+            />
+          </SliderPrimitive.Track>
+          {Array.from({ length: thumbCount }, (_, i) => (
+            <SliderPrimitive.Thumb
+              key={i}
+              className={(state) =>
+                stylex.props(
+                  styles.thumb,
+                  state.focusVisible && styles.thumbFocusVisible,
+                  state.disabled && styles.thumbDisabled,
+                ).className
+              }
+            />
+          ))}
+        </SliderPrimitive.Control>
       </SliderPrimitive.Root>
     );
   }

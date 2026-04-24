@@ -21,12 +21,28 @@ export const styles = stylex.create({
     height: '200px',
   },
 
+  control: {
+    position: 'relative',
+    display: 'flex',
+    alignItems: 'center',
+    width: '100%',
+    height: '100%',
+  },
+
+  controlVertical: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    width: '100%',
+    height: '100%',
+  },
+
   track: {
     position: 'relative',
     flexGrow: 1,
     height: '4px',
     backgroundColor: colors.bgMuted,
     borderRadius: radii.full,
+    overflow: 'hidden',
   },
 
   trackVertical: {
@@ -35,11 +51,7 @@ export const styles = stylex.create({
     flexGrow: 1,
   },
 
-  fill: {
-    position: 'absolute',
-    insetBlockStart: 0,
-    insetBlockEnd: 0,
-    insetInlineStart: 0,
+  indicator: {
     backgroundColor: colors.accent,
     borderRadius: radii.full,
   },
@@ -56,8 +68,6 @@ export const styles = stylex.create({
     borderColor: colors.accent,
     outline: 'none',
     cursor: 'pointer',
-    transform: 'translate(-50%, -50%)',
-    top: '50%',
     boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
     transitionProperty: 'box-shadow',
     transitionDuration: '150ms',
