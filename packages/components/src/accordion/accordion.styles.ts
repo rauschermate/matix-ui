@@ -16,10 +16,12 @@ export const styles = stylex.create({
   },
 
   item: {
-    borderBottom: `1px solid ${String(colors.border)}`,
-    ':last-child': {
-      borderBottom: 'none',
+    borderBlockEndWidth: {
+      default: '1px',
+      ':last-child': '0',
     },
+    borderBlockEndStyle: 'solid',
+    borderBlockEndColor: colors.border,
   },
 
   header: {
