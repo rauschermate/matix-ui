@@ -121,6 +121,9 @@ import { ToastDefault, ToastDefaultCode } from './toast';
 // ── Field ───────────────────────────────────────────────────────────────────
 import { FieldDefault, FieldDefaultCode, FieldWithError, FieldWithErrorCode } from './field';
 
+// ── Form ────────────────────────────────────────────────────────────────────
+import { FormDefault, FormDefaultCode } from './form';
+
 // ── Number Field ────────────────────────────────────────────────────────────
 import { NumberFieldDefault, NumberFieldDefaultCode } from './number-field';
 
@@ -278,6 +281,9 @@ export const demoRegistry: Record<string, Demo[]> = {
   field: [
     { name: 'default', title: 'Usage', component: FieldDefault, code: FieldDefaultCode },
     { name: 'error', title: 'With Error', component: FieldWithError, code: FieldWithErrorCode },
+  ],
+  form: [
+    { name: 'default', title: 'Usage', description: 'Compose Form, Field, Input, Textarea, and Button for a complete form.', component: FormDefault, code: FormDefaultCode },
   ],
   'number-field': [
     { name: 'default', title: 'Usage', component: NumberFieldDefault, code: NumberFieldDefaultCode },
