@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { Menu } from '@matix/components/menu';
 import { Button } from '@matix/components/button';
 
@@ -7,7 +8,7 @@ export function MenuDefault() {
   return (
     <Menu.Root>
       <Menu.Trigger render={<Button variant="outline" />}>
-        Open Menu
+        Open menu
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner>
@@ -16,7 +17,7 @@ export function MenuDefault() {
             <Menu.Item>Settings</Menu.Item>
             <Menu.Item>Team</Menu.Item>
             <Menu.Separator />
-            <Menu.Item>Log out</Menu.Item>
+            <Menu.Item destructive>Log out</Menu.Item>
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>
@@ -28,7 +29,7 @@ import { Button } from '@matix/components/button';
 
 <Menu.Root>
   <Menu.Trigger>
-    <Button variant="outline">Open Menu</Button>
+    <Button variant="outline">Open menu</Button>
   </Menu.Trigger>
   <Menu.Portal>
     <Menu.Positioner>
@@ -37,7 +38,146 @@ import { Button } from '@matix/components/button';
         <Menu.Item>Settings</Menu.Item>
         <Menu.Item>Team</Menu.Item>
         <Menu.Separator />
-        <Menu.Item>Log out</Menu.Item>
+        <Menu.Item destructive>Log out</Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>`;
+
+export function MenuGrouped() {
+  return (
+    <Menu.Root>
+      <Menu.Trigger render={<Button variant="outline" />}>
+        Account
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.Group>
+              <Menu.GroupLabel>My account</Menu.GroupLabel>
+              <Menu.Item>Profile</Menu.Item>
+              <Menu.Item>Billing</Menu.Item>
+            </Menu.Group>
+            <Menu.Separator />
+            <Menu.Group>
+              <Menu.GroupLabel>Team</Menu.GroupLabel>
+              <Menu.Item>Invite members</Menu.Item>
+              <Menu.Item disabled>Create workspace</Menu.Item>
+            </Menu.Group>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+export const MenuGroupedCode = `<Menu.Root>
+  <Menu.Trigger>
+    <Button variant="outline">Account</Button>
+  </Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.Group>
+          <Menu.GroupLabel>My account</Menu.GroupLabel>
+          <Menu.Item>Profile</Menu.Item>
+          <Menu.Item>Billing</Menu.Item>
+        </Menu.Group>
+        <Menu.Separator />
+        <Menu.Group>
+          <Menu.GroupLabel>Team</Menu.GroupLabel>
+          <Menu.Item>Invite members</Menu.Item>
+          <Menu.Item disabled>Create workspace</Menu.Item>
+        </Menu.Group>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>`;
+
+export function MenuCheckboxes() {
+  const [bookmarks, setBookmarks] = useState(true);
+  const [fullUrls, setFullUrls] = useState(false);
+  const [activity, setActivity] = useState(true);
+
+  return (
+    <Menu.Root>
+      <Menu.Trigger render={<Button variant="outline" />}>
+        View options
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.GroupLabel>Show</Menu.GroupLabel>
+            <Menu.CheckboxItem checked={bookmarks} onCheckedChange={setBookmarks}>
+              Bookmarks
+            </Menu.CheckboxItem>
+            <Menu.CheckboxItem checked={fullUrls} onCheckedChange={setFullUrls}>
+              Full URLs
+            </Menu.CheckboxItem>
+            <Menu.CheckboxItem checked={activity} onCheckedChange={setActivity}>
+              Activity log
+            </Menu.CheckboxItem>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+export const MenuCheckboxesCode = `const [bookmarks, setBookmarks] = useState(true);
+
+<Menu.Root>
+  <Menu.Trigger>
+    <Button variant="outline">View options</Button>
+  </Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.GroupLabel>Show</Menu.GroupLabel>
+        <Menu.CheckboxItem checked={bookmarks} onCheckedChange={setBookmarks}>
+          Bookmarks
+        </Menu.CheckboxItem>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>`;
+
+export function MenuRadios() {
+  const [position, setPosition] = useState('bottom');
+
+  return (
+    <Menu.Root>
+      <Menu.Trigger render={<Button variant="outline" />}>
+        Panel position
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.GroupLabel>Position</Menu.GroupLabel>
+            <Menu.RadioGroup value={position} onValueChange={setPosition}>
+              <Menu.RadioItem value="top">Top</Menu.RadioItem>
+              <Menu.RadioItem value="right">Right</Menu.RadioItem>
+              <Menu.RadioItem value="bottom">Bottom</Menu.RadioItem>
+              <Menu.RadioItem value="left">Left</Menu.RadioItem>
+            </Menu.RadioGroup>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+export const MenuRadiosCode = `const [position, setPosition] = useState('bottom');
+
+<Menu.Root>
+  <Menu.Trigger>
+    <Button variant="outline">Panel position</Button>
+  </Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.GroupLabel>Position</Menu.GroupLabel>
+        <Menu.RadioGroup value={position} onValueChange={setPosition}>
+          <Menu.RadioItem value="top">Top</Menu.RadioItem>
+          <Menu.RadioItem value="bottom">Bottom</Menu.RadioItem>
+        </Menu.RadioGroup>
       </Menu.Popup>
     </Menu.Positioner>
   </Menu.Portal>

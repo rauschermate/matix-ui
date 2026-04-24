@@ -89,7 +89,7 @@ import { ToggleDefault, ToggleDefaultCode } from './toggle';
 import { PopoverDefault, PopoverDefaultCode, PopoverWithArrow, PopoverWithArrowCode, PopoverPositions, PopoverPositionsCode, PopoverWithForm, PopoverWithFormCode } from './popover';
 
 // ── Menu ────────────────────────────────────────────────────────────────────
-import { MenuDefault, MenuDefaultCode } from './menu';
+import { MenuDefault, MenuDefaultCode, MenuGrouped, MenuGroupedCode, MenuCheckboxes, MenuCheckboxesCode, MenuRadios, MenuRadiosCode } from './menu';
 
 // ── Radio Group ─────────────────────────────────────────────────────────────
 import { RadioGroupDefault, RadioGroupDefaultCode } from './radio-group';
@@ -240,6 +240,9 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   menu: [
     { name: 'default', title: 'Usage', component: MenuDefault, code: MenuDefaultCode },
+    { name: 'grouped', title: 'Groups', description: 'Organize items with Menu.Group and labels.', component: MenuGrouped, code: MenuGroupedCode },
+    { name: 'checkboxes', title: 'Checkbox items', description: 'Toggle multiple options without closing the menu.', component: MenuCheckboxes, code: MenuCheckboxesCode },
+    { name: 'radios', title: 'Radio items', description: 'Pick a single value from a group.', component: MenuRadios, code: MenuRadiosCode },
   ],
   'radio-group': [
     { name: 'default', title: 'Usage', component: RadioGroupDefault, code: RadioGroupDefaultCode },
