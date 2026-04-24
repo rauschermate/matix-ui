@@ -22,7 +22,7 @@ interface AlertBannerProps {
 
 function InfoIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
       <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
       <path d="M9 8v5M9 5v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
@@ -31,7 +31,7 @@ function InfoIcon() {
 
 function WarningIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
       <path d="M9 2L1.5 15.5h15L9 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
       <path d="M9 7v4M9 13v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
@@ -40,7 +40,7 @@ function WarningIcon() {
 
 function ErrorIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
       <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
       <path d="M9 5v5M9 12v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
@@ -49,7 +49,7 @@ function ErrorIcon() {
 
 function SuccessIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
       <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
       <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
     </svg>

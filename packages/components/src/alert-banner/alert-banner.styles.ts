@@ -7,7 +7,7 @@ import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.style
 export const styles = stylex.create({
   root: {
     display: 'flex',
-    alignItems: 'flex-start',
+    alignItems: 'center',
     gap: spacing['3'],
     paddingBlock: spacing['3'],
     paddingInline: spacing['4'],
@@ -44,9 +44,8 @@ export const styles = stylex.create({
 
   iconWrapper: {
     flexShrink: 0,
-    width: '18px',
-    height: '18px',
-    marginBlockStart: '1px',
+    width: '16px',
+    height: '16px',
   },
 
   iconInfo: { color: colors.info },
