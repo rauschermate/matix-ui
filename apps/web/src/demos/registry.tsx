@@ -86,7 +86,7 @@ import { TextareaDefault, TextareaDefaultCode } from './textarea';
 import { ToggleDefault, ToggleDefaultCode } from './toggle';
 
 // ── Popover ─────────────────────────────────────────────────────────────────
-import { PopoverDefault, PopoverDefaultCode } from './popover';
+import { PopoverDefault, PopoverDefaultCode, PopoverWithArrow, PopoverWithArrowCode, PopoverPositions, PopoverPositionsCode, PopoverWithForm, PopoverWithFormCode } from './popover';
 
 // ── Menu ────────────────────────────────────────────────────────────────────
 import { MenuDefault, MenuDefaultCode } from './menu';
@@ -234,6 +234,9 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   popover: [
     { name: 'default', title: 'Usage', component: PopoverDefault, code: PopoverDefaultCode },
+    { name: 'arrow', title: 'With arrow', description: 'Add an arrow pointer toward the trigger.', component: PopoverWithArrow, code: PopoverWithArrowCode },
+    { name: 'positions', title: 'Positions', description: 'Change where the popover opens with side.', component: PopoverPositions, code: PopoverPositionsCode },
+    { name: 'form', title: 'With form', description: 'Compose Field and Input inside a popover.', component: PopoverWithForm, code: PopoverWithFormCode },
   ],
   menu: [
     { name: 'default', title: 'Usage', component: MenuDefault, code: MenuDefaultCode },
