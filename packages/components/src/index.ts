@@ -4,6 +4,7 @@
 
 // Priority 1 — Foundation
 export { Button } from './button';
+export { IconButton } from './icon-button';
 export { Toggle } from './toggle';
 export { Separator } from './separator';
 export { Badge } from './badge';

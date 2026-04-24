@@ -12,6 +12,7 @@ import {
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
+import { IconButton } from '../icon-button';
 import { styles } from './toast.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -152,14 +153,14 @@ function Toast({ item, onDismiss, shouldAnimate }: ToastProps) {
           <div {...stylex.props(styles.description)}>{item.description}</div>
         )}
       </div>
-      <button
-        type="button"
+      <IconButton
+        variant="ghost"
+        size="xs"
         aria-label="Dismiss notification"
         onClick={() => onDismiss(item.id)}
-        {...stylex.props(styles.closeButton)}
       >
         <CloseIcon />
-      </button>
+      </IconButton>
     </div>
   );
 }

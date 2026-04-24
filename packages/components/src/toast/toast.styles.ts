@@ -116,29 +116,6 @@ export const styles = stylex.create({
     color: colors.fgMuted,
   },
 
-  closeButton: {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '20px',
-    height: '20px',
-    flexShrink: 0,
-    color: colors.fgMuted,
-    background: 'none',
-    border: 'none',
-    padding: 0,
-    cursor: 'pointer',
-    borderRadius: radii.sm,
-    outline: 'none',
-    ':hover': {
-      color: colors.fgBase,
-      backgroundColor: colors.bgSubtle,
-    },
-    ':focus-visible': {
-      boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
-    },
-  },
-
   iconWrapper: {
     flexShrink: 0,
     width: '18px',
