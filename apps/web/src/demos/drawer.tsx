@@ -7,20 +7,16 @@ export function DrawerDefault() {
   return (
     <Drawer.Root>
       <Drawer.Trigger render={<Button variant="outline" />}>
-        Open Drawer
+        Open drawer
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Backdrop />
         <Drawer.Popup>
-          <Drawer.Title>Drawer Title</Drawer.Title>
+          <Drawer.Close />
+          <Drawer.Title>Drawer title</Drawer.Title>
           <Drawer.Description>
             Slides in from the right by default.
           </Drawer.Description>
-          <div style={{ marginTop: 'auto', display: 'flex', justifyContent: 'flex-end' }}>
-            <Drawer.Close render={<Button variant="ghost" size="sm" />}>
-              Close
-            </Drawer.Close>
-          </div>
         </Drawer.Popup>
       </Drawer.Portal>
     </Drawer.Root>
@@ -29,15 +25,13 @@ export function DrawerDefault() {
 export const DrawerDefaultCode = `import { Drawer } from '@matix/components/drawer';
 
 <Drawer.Root>
-  <Drawer.Trigger>Open Drawer</Drawer.Trigger>
+  <Drawer.Trigger>Open drawer</Drawer.Trigger>
   <Drawer.Portal>
     <Drawer.Backdrop />
     <Drawer.Popup>
-      <Drawer.Title>Drawer Title</Drawer.Title>
-      <Drawer.Description>
-        Slides in from the right by default.
-      </Drawer.Description>
-      <Drawer.Close>Close</Drawer.Close>
+      <Drawer.Close />
+      <Drawer.Title>Drawer title</Drawer.Title>
+      <Drawer.Description>Slides in from the right by default.</Drawer.Description>
     </Drawer.Popup>
   </Drawer.Portal>
 </Drawer.Root>`;
@@ -53,15 +47,11 @@ export function DrawerSides() {
           <Drawer.Portal>
             <Drawer.Backdrop />
             <Drawer.Popup side={side}>
+              <Drawer.Close />
               <Drawer.Title>From {side}</Drawer.Title>
               <Drawer.Description>
                 This drawer slides in from the {side}.
               </Drawer.Description>
-              <div style={{ marginTop: 24 }}>
-                <Drawer.Close render={<Button variant="ghost" size="sm" />}>
-                  Close
-                </Drawer.Close>
-              </div>
             </Drawer.Popup>
           </Drawer.Portal>
         </Drawer.Root>
@@ -74,6 +64,7 @@ export const DrawerSidesCode = `<Drawer.Root>
   <Drawer.Portal>
     <Drawer.Backdrop />
     <Drawer.Popup side="left">
+      <Drawer.Close />
       <Drawer.Title>From left</Drawer.Title>
     </Drawer.Popup>
   </Drawer.Portal>

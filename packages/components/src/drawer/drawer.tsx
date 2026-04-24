@@ -136,12 +136,23 @@ function DrawerDescription({ sx: overrideSx, ...props }: DrawerDescriptionProps)
   );
 }
 
-function DrawerClose({ sx: overrideSx, ...props }: DrawerCloseProps) {
+function CloseIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function DrawerClose({ sx: overrideSx, children, ...props }: DrawerCloseProps) {
   return (
     <DialogPrimitive.Close
+      aria-label={props['aria-label'] ?? 'Close drawer'}
       {...stylex.props(styles.closeButton, animationStyles.transition, overrideSx)}
       {...props}
-    />
+    >
+      {children ?? <CloseIcon />}
+    </DialogPrimitive.Close>
   );
 }
 
