@@ -51,6 +51,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(
         )}
         {error != null && (
           <FieldPrimitive.Error
+            match
             className={stylex.props(styles.error).className}
           >
             {error}
