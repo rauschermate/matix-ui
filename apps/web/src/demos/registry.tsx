@@ -112,6 +112,9 @@ import { CodeDefault, CodeDefaultCode } from './code';
 // ── Table ───────────────────────────────────────────────────────────────────
 import { TableDefault, TableDefaultCode } from './table';
 
+// ── Data Table ──────────────────────────────────────────────────────────────
+import { DataTableDefault, DataTableDefaultCode, DataTableWithToolbar, DataTableWithToolbarCode } from './data-table';
+
 // ── Toast ───────────────────────────────────────────────────────────────────
 import { ToastDefault, ToastDefaultCode } from './toast';
 
@@ -253,6 +256,10 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   table: [
     { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },
+  ],
+  'data-table': [
+    { name: 'default', title: 'Usage', description: 'Sortable columns driven by TanStack Table.', component: DataTableDefault, code: DataTableDefaultCode },
+    { name: 'toolbar', title: 'Toolbar & Pagination', description: 'Slot search and pagination controls around the table.', component: DataTableWithToolbar, code: DataTableWithToolbarCode },
   ],
   toast: [
     { name: 'default', title: 'Usage', component: ToastDefault, code: ToastDefaultCode },
