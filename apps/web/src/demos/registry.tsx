@@ -26,7 +26,7 @@ import { CardDefault, CardDefaultCode, CardVariants, CardVariantsCode, CardStruc
 import { DialogDefault, DialogDefaultCode, DialogWithForm, DialogWithFormCode } from './dialog';
 
 // ── Tabs ────────────────────────────────────────────────────────────────────
-import { TabsDefault, TabsDefaultCode, TabsDisabled, TabsDisabledCode } from './tabs';
+import { TabsDefault, TabsDefaultCode, TabsPill, TabsPillCode, TabsDisabled, TabsDisabledCode } from './tabs';
 
 // ── Select ──────────────────────────────────────────────────────────────────
 import { SelectDefault, SelectDefaultCode, SelectGrouped, SelectGroupedCode } from './select';
@@ -155,6 +155,7 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   tabs: [
     { name: 'default', title: 'Usage', component: TabsDefault, code: TabsDefaultCode },
+    { name: 'pill', title: 'Pill Variant', description: 'Segmented-control look with a raised active pill.', component: TabsPill, code: TabsPillCode },
     { name: 'disabled', title: 'Disabled Tab', component: TabsDisabled, code: TabsDisabledCode },
   ],
   select: [

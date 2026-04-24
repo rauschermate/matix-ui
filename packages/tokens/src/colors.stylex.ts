@@ -29,10 +29,10 @@ export const colors = stylex.defineVars({
 
   // ─── Foregrounds ───────────────────────────────────────────────────────────
   // fgBase:   zinc-950 / zinc-50   → 21:1 / 19.6:1 (AAA)
-  // fgSubtle: zinc-700 / zinc-400  → 9.7:1 / 4.6:1 (AA) — was zinc-600/zinc-400
-  // fgMuted:  zinc-500 / zinc-400  → 5.9:1 / 4.6:1 (AA) — was zinc-500/zinc-500 at 4.0:1 in dark
+  // fgSubtle: zinc-700 / zinc-300  → 9.7:1 / 13.4:1 (AAA) — sits between fgBase and fgMuted
+  // fgMuted:  zinc-500 / zinc-400  → 5.9:1 / 7.7:1 (AA/AAA) — most demoted body text
   fgBase:    { default: '#09090b',  [DARK]: '#fafafa',  [HC]: 'CanvasText' },
-  fgSubtle:  { default: '#3f3f46',  [DARK]: '#a1a1aa',  [HC]: 'CanvasText' },
+  fgSubtle:  { default: '#3f3f46',  [DARK]: '#d4d4d8',  [HC]: 'CanvasText' },
   fgMuted:   { default: '#71717a',  [DARK]: '#a1a1aa',  [HC]: 'GrayText'   },
   fgInverse: { default: '#fafafa',  [DARK]: '#09090b',  [HC]: 'Canvas'     },
 

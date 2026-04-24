@@ -8,15 +8,19 @@ import { styles } from './tabs.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
+type TabsVariant = 'line' | 'pill';
+
 interface TabsRootProps extends Omit<TabsPrimitive.Root.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
 interface TabsListProps extends Omit<TabsPrimitive.List.Props, 'className'> {
+  variant?: TabsVariant;
   sx?: StyleXStyles;
 }
 
 interface TabProps extends Omit<TabsPrimitive.Tab.Props, 'className'> {
+  variant?: TabsVariant;
   sx?: StyleXStyles;
 }
 
@@ -35,25 +39,28 @@ function TabsRoot({ sx: overrideSx, ...props }: TabsRootProps) {
   );
 }
 
-function TabsList({ sx: overrideSx, ...props }: TabsListProps) {
+function TabsList({ variant = 'line', sx: overrideSx, ...props }: TabsListProps) {
   return (
     <TabsPrimitive.List
-      {...stylex.props(styles.list, overrideSx)}
+      {...stylex.props(
+        styles.list,
+        variant === 'pill' && styles.listPill,
+        overrideSx,
+      )}
       {...props}
     />
   );
 }
 
-function Tab({ sx: overrideSx, ...props }: TabProps) {
+function Tab({ variant = 'line', sx: overrideSx, ...props }: TabProps) {
   return (
     <TabsPrimitive.Tab
       className={(state) =>
         stylex.props(
           styles.tab,
-          styles.tabHover,
-          state.active && styles.tabSelected,
+          variant === 'pill' && styles.tabPill,
+          state.active && (variant === 'pill' ? styles.tabPillSelected : styles.tabSelected),
           state.disabled && styles.tabDisabled,
-          state.focusVisible && styles.tabFocusVisible,
           overrideSx,
         ).className
       }
