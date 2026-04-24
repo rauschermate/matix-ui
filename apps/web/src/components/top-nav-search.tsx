@@ -25,10 +25,11 @@ function score(entry: SearchEntry, query: string): number {
 export function TopNavSearch({ index }: TopNavSearchProps) {
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(-1);
   const router = useRouter();
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   const results = useMemo(() => {
     const q = query.trim();
@@ -42,8 +43,16 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
   }, [query, index]);
 
   useEffect(() => {
-    setActive(0);
+    setActive(-1);
   }, [query]);
+
+  useEffect(() => {
+    if (active < 0) return;
+    const el = listRef.current?.querySelector<HTMLElement>(
+      `[data-index="${active}"]`,
+    );
+    el?.scrollIntoView({ block: 'nearest' });
+  }, [active]);
 
   useEffect(() => {
     function onDocClick(e: MouseEvent) {
@@ -72,15 +81,20 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
 
   function onKeyDown(e: React.KeyboardEvent<HTMLInputElement>) {
     if (e.key === 'ArrowDown') {
+      if (results.length === 0) return;
       e.preventDefault();
-      setActive((i) => Math.min(results.length - 1, i + 1));
+      setOpen(true);
+      setActive((i) => (i + 1) % results.length);
     } else if (e.key === 'ArrowUp') {
+      if (results.length === 0) return;
       e.preventDefault();
-      setActive((i) => Math.max(0, i - 1));
+      setOpen(true);
+      setActive((i) => (i <= 0 ? results.length - 1 : i - 1));
     } else if (e.key === 'Enter') {
-      if (results[active]) {
+      const target = active >= 0 ? results[active] : results[0];
+      if (target) {
         e.preventDefault();
-        navigate(results[active]);
+        navigate(target);
       }
     } else if (e.key === 'Escape') {
       setOpen(false);
@@ -114,7 +128,7 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
       />
       <kbd className="top-nav-search-kbd" aria-hidden="true">⌘K</kbd>
       {showDropdown && (
-        <div className="top-nav-search-results" role="listbox">
+        <div className="top-nav-search-results" role="listbox" ref={listRef}>
           {results.length === 0 ? (
             <div className="top-nav-search-empty">No results for &ldquo;{query}&rdquo;</div>
           ) : (
@@ -126,6 +140,7 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
                 aria-selected={i === active}
                 className="top-nav-search-item"
                 data-active={i === active ? 'true' : 'false'}
+                data-index={i}
                 onMouseEnter={() => setActive(i)}
                 onClick={() => navigate(entry)}
               >
