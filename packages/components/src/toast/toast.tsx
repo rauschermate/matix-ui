@@ -13,6 +13,13 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { IconButton } from '../icon-button';
+import {
+  XIcon,
+  CircleCheckIcon,
+  CircleAlertIcon,
+  TriangleAlertIcon,
+  InfoIcon,
+} from '../_icons/icons';
 import { styles } from './toast.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -47,49 +54,13 @@ export function useToast(): ToastContextValue {
   return ctx;
 }
 
-// ── Icons ──────────────────────────────────────────────────────────
-
-function CloseIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
+// ── Variant icon ───────────────────────────────────────────────────
 
 function VariantIcon({ variant }: { variant: ToastVariant }) {
-  if (variant === 'success') {
-    return (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  if (variant === 'error') {
-    return (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M9 5v5M9 12v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (variant === 'warning') {
-    return (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <path d="M9 2L1.5 15.5h15L9 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-        <path d="M9 7v4M9 13v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    );
-  }
-  if (variant === 'info') {
-    return (
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-        <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M9 8v5M9 5v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    );
-  }
+  if (variant === 'success') return <CircleCheckIcon size={18} />;
+  if (variant === 'error') return <CircleAlertIcon size={18} />;
+  if (variant === 'warning') return <TriangleAlertIcon size={18} />;
+  if (variant === 'info') return <InfoIcon size={18} />;
   return null;
 }
 
@@ -159,7 +130,7 @@ function Toast({ item, onDismiss, shouldAnimate }: ToastProps) {
         aria-label="Dismiss notification"
         onClick={() => onDismiss(item.id)}
       >
-        <CloseIcon />
+        <XIcon size={14} />
       </IconButton>
     </div>
   );

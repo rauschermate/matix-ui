@@ -16,6 +16,7 @@ import {
   startOfDay,
   startOfMonth,
 } from '../calendar/date-utils';
+import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { styles } from './date-range-picker.styles';
 
 export interface DateRange {
@@ -146,9 +147,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
             onClick={() => setViewMonth(addMonths(viewMonth, -1))}
             {...stylex.props(styles.navButton)}
           >
-            <svg viewBox="0 0 16 16" fill="none" {...stylex.props(styles.navIcon)}>
-              <path d="M10 4L6 8L10 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <ChevronLeftIcon size={14} />
           </button>
           <div aria-live="polite" aria-atomic="true" {...stylex.props(styles.title)}>
             {formatMonthYear(viewMonth)}
@@ -159,9 +158,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
             onClick={() => setViewMonth(addMonths(viewMonth, 1))}
             {...stylex.props(styles.navButton)}
           >
-            <svg viewBox="0 0 16 16" fill="none" {...stylex.props(styles.navIcon)}>
-              <path d="M6 4L10 8L6 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
+            <ChevronRightIcon size={14} />
           </button>
         </div>
 

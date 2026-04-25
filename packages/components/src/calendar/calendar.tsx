@@ -11,6 +11,7 @@ import {
 } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
+import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { styles } from './calendar.styles';
 import {
   addDays,
@@ -246,20 +247,7 @@ function Header({
         onClick={onPrev}
         {...stylex.props(styles.navButton)}
       >
-        <svg
-          viewBox="0 0 16 16"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          {...stylex.props(styles.navIcon)}
-        >
-          <path
-            d="M10 4L6 8L10 12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <ChevronLeftIcon size={14} />
       </button>
 
       <div
@@ -277,20 +265,7 @@ function Header({
         onClick={onNext}
         {...stylex.props(styles.navButton)}
       >
-        <svg
-          viewBox="0 0 16 16"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          {...stylex.props(styles.navIcon)}
-        >
-          <path
-            d="M6 4L10 8L6 12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
+        <ChevronRightIcon size={14} />
       </button>
     </div>
   );

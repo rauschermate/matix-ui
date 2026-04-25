@@ -12,6 +12,7 @@ export function AlertDialogDefault() {
       <AlertDialog.Portal>
         <AlertDialog.Backdrop />
         <AlertDialog.Popup>
+          <AlertDialog.Close />
           <AlertDialog.Title>Are you absolutely sure?</AlertDialog.Title>
           <AlertDialog.Description>
             This action cannot be undone. This will permanently delete your account.
@@ -20,7 +21,7 @@ export function AlertDialogDefault() {
             <AlertDialog.Close render={<Button variant="ghost" size="sm" />}>
               Cancel
             </AlertDialog.Close>
-            <AlertDialog.Close render={<Button variant="solid" size="sm" />}>
+            <AlertDialog.Close render={<Button variant="destructive" size="sm" />}>
               Yes, delete
             </AlertDialog.Close>
           </div>
@@ -36,12 +37,15 @@ export const AlertDialogDefaultCode = `import { AlertDialog } from '@matix/compo
   <AlertDialog.Portal>
     <AlertDialog.Backdrop />
     <AlertDialog.Popup>
+      <AlertDialog.Close />
       <AlertDialog.Title>Are you absolutely sure?</AlertDialog.Title>
       <AlertDialog.Description>
         This action cannot be undone.
       </AlertDialog.Description>
       <AlertDialog.Close>Cancel</AlertDialog.Close>
-      <AlertDialog.Close>Yes, delete</AlertDialog.Close>
+      <AlertDialog.Close render={<Button variant="destructive" />}>
+        Yes, delete
+      </AlertDialog.Close>
     </AlertDialog.Popup>
   </AlertDialog.Portal>
 </AlertDialog.Root>`;

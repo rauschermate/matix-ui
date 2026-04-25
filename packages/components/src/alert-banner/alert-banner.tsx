@@ -2,7 +2,14 @@
 
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import type { ReactNode } from 'react';
+import type { ComponentType, ReactNode } from 'react';
+import {
+  InfoIcon,
+  TriangleAlertIcon,
+  CircleAlertIcon,
+  CircleCheckIcon,
+  type IconProps,
+} from '../_icons/icons';
 import { styles } from './alert-banner.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -18,49 +25,13 @@ interface AlertBannerProps {
   sx?: StyleXStyles;
 }
 
-// ── Icons ──────────────────────────────────────────────────────────
+// ── Variant icon mapping ───────────────────────────────────────────
 
-function InfoIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M9 8v5M9 5v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function WarningIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <path d="M9 2L1.5 15.5h15L9 2z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M9 7v4M9 13v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function ErrorIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M9 5v5M9 12v1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function SuccessIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-      <circle cx="9" cy="9" r="8" stroke="currentColor" strokeWidth="1.5" />
-      <path d="M5.5 9l2.5 2.5 4.5-4.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-const variantIcons: Record<AlertVariant, () => JSX.Element> = {
+const variantIcons: Record<AlertVariant, ComponentType<IconProps>> = {
   info: InfoIcon,
-  warning: WarningIcon,
-  error: ErrorIcon,
-  success: SuccessIcon,
+  warning: TriangleAlertIcon,
+  error: CircleAlertIcon,
+  success: CircleCheckIcon,
 };
 
 const variantIconStyles: Record<AlertVariant, StyleXStyles> = {
@@ -98,7 +69,7 @@ export function AlertBanner({
       )}
     >
       <span {...stylex.props(styles.iconWrapper, variantIconStyles[variant])}>
-        <Icon />
+        <Icon size={16} />
       </span>
       <div {...stylex.props(styles.content)}>
         {title != null && (

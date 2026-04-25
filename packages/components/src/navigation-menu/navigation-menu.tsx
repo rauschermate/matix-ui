@@ -4,6 +4,7 @@ import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui-components/r
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
+import { ChevronDownIcon } from '../_icons/icons';
 import { styles } from './navigation-menu.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -87,21 +88,7 @@ function Trigger({ sx: overrideSx, children, ...props }: TriggerProps) {
       {...props}
     >
       {children}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 12 12"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        {...stylex.props(styles.icon)}
-      >
-        <path
-          d="M3 4.5L6 7.5L9 4.5"
-          stroke="currentColor"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
+      <ChevronDownIcon size={12} {...stylex.props(styles.icon)} />
     </NavigationMenuPrimitive.Trigger>
   );
 }

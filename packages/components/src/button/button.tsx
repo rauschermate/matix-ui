@@ -9,7 +9,7 @@ import { styles } from './button.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'soft' | 'link';
+type ButtonVariant = 'solid' | 'outline' | 'ghost' | 'soft' | 'link' | 'destructive';
 type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends Omit<ButtonPrimitive.Props, 'className'> {

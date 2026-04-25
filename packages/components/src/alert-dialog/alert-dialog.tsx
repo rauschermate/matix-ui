@@ -4,6 +4,8 @@ import { AlertDialog as AlertDialogPrimitive } from '@base-ui-components/react/a
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
+import { animationStyles } from '@matix/core/animation/styles';
+import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './alert-dialog.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -101,8 +103,33 @@ function AlertDialogDescription({ sx: overrideSx, ...props }: AlertDialogDescrip
   );
 }
 
-function AlertDialogClose({ sx: overrideSx, ...props }: AlertDialogCloseProps) {
-  return <AlertDialogPrimitive.Close {...props} />;
+function AlertDialogClose({ sx: overrideSx, children, ...props }: AlertDialogCloseProps) {
+  if (children !== undefined) {
+    return (
+      <AlertDialogPrimitive.Close
+        {...(overrideSx ? stylex.props(overrideSx) : {})}
+        {...props}
+      >
+        {children}
+      </AlertDialogPrimitive.Close>
+    );
+  }
+  return (
+    <AlertDialogPrimitive.Close
+      aria-label={props['aria-label'] ?? 'Close dialog'}
+      className={(state) =>
+        stylex.props(
+          styles.closeButton,
+          animationStyles.transition,
+          state.focusVisible && styles.closeButtonFocusVisible,
+          overrideSx,
+        ).className
+      }
+      {...props}
+    >
+      <XIcon size={14} />
+    </AlertDialogPrimitive.Close>
+  );
 }
 
 function AlertDialogActions({ children, sx: overrideSx }: AlertDialogActionsProps) {

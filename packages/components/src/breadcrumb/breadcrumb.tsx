@@ -9,6 +9,7 @@ import type {
   OlHTMLAttributes,
   LiHTMLAttributes,
 } from 'react';
+import { ChevronRightIcon } from '../_icons/icons';
 import { styles } from './breadcrumb.styles';
 
 // ── Shared prop type ────────────────────────────────────────────────
@@ -158,22 +159,7 @@ function BreadcrumbSeparator({
       {...stylex.props(styles.separator, overrideSx)}
       {...props}
     >
-      {children ?? (
-        <svg
-          viewBox="0 0 16 16"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          {...stylex.props(styles.separatorDefault)}
-        >
-          <path
-            d="M6 4L10 8L6 12"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
-      )}
+      {children ?? <ChevronRightIcon size={14} />}
     </li>
   );
 }

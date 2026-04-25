@@ -5,25 +5,8 @@ import { NumberField as NumberFieldPrimitive } from '@base-ui-components/react/n
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
+import { MinusIcon, PlusIcon } from '../_icons/icons';
 import { styles } from './number-field.styles';
-
-// ── Icons ──────────────────────────────────────────────────────────
-
-function MinusIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M2 7h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -55,7 +38,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
             className={stylex.props(styles.button).className}
             aria-label="Decrease value"
           >
-            <MinusIcon />
+            <MinusIcon size={14} />
           </NumberFieldPrimitive.Decrement>
           <NumberFieldPrimitive.Input
             className={stylex.props(styles.input).className}
@@ -64,7 +47,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
             className={stylex.props(styles.button).className}
             aria-label="Increase value"
           >
-            <PlusIcon />
+            <PlusIcon size={14} />
           </NumberFieldPrimitive.Increment>
         </NumberFieldPrimitive.Group>
       </NumberFieldPrimitive.Root>

@@ -57,9 +57,6 @@ export function DialogWithForm() {
               <Input placeholder="Email" type="email" />
             </div>
             <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 16 }}>
-              <Dialog.Close render={<Button variant="ghost" size="sm" />}>
-                Cancel
-              </Dialog.Close>
               <Button type="submit" variant="solid" size="sm">Save</Button>
             </div>
           </form>
@@ -78,7 +75,6 @@ export const DialogWithFormCode = `<Dialog.Root>
       <form>
         <Input placeholder="Name" />
         <Input placeholder="Email" type="email" />
-        <Dialog.Close>Cancel</Dialog.Close>
         <Button type="submit">Save</Button>
       </form>
     </Dialog.Popup>

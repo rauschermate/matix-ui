@@ -71,6 +71,19 @@ export const styles = stylex.create({
       ':hover': 'underline',
     },
   },
+  destructive: {
+    backgroundColor: {
+      default: colors.destructive,
+      ':hover': colors.destructive,
+      ':active': colors.destructive,
+    },
+    color: colors.destructiveFg,
+    filter: {
+      default: 'none',
+      ':hover': 'brightness(0.92)',
+      ':active': 'brightness(0.85)',
+    },
+  },
 
   // ── Sizes ──
   // Inline padding tightens by one step on the side that holds an icon:

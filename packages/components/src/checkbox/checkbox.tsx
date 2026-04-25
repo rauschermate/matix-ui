@@ -5,6 +5,7 @@ import { Checkbox as CheckboxPrimitive } from '@base-ui-components/react/checkbo
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
+import { CheckIcon, MinusIcon } from '../_icons/icons';
 import { styles } from './checkbox.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -14,24 +15,6 @@ interface CheckboxProps extends Omit<CheckboxPrimitive.Root.Props, 'className'> 
   label?: ReactNode;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
-}
-
-// ── Indicator Icons ─────────────────────────────────────────────────
-
-function CheckIcon() {
-  return (
-    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-      <path d="M1.5 5L4 7.5L8.5 2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function IndeterminateIcon() {
-  return (
-    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-      <path d="M2 5H8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -46,8 +29,8 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
           className={(state) =>
             stylex.props(
               styles.checkbox,
-              (state.checked === true) && styles.checkboxChecked,
-              (state.checked === 'mixed') && styles.checkboxIndeterminate,
+              state.checked && !state.indeterminate && styles.checkboxChecked,
+              state.indeterminate && styles.checkboxIndeterminate,
               state.focusVisible && styles.checkboxFocusVisible,
               animationStyles.transition,
               overrideSx,
@@ -60,7 +43,7 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
             }
             render={(indicatorProps, state) => (
               <span {...indicatorProps}>
-                {state.indeterminate ? <IndeterminateIcon /> : <CheckIcon />}
+                {state.indeterminate ? <MinusIcon size={10} /> : <CheckIcon size={10} />}
               </span>
             )}
           />

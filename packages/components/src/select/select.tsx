@@ -5,6 +5,7 @@ import { Select as SelectPrimitive } from '@base-ui-components/react/select';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
+import { ChevronDownIcon, CheckIcon } from '../_icons/icons';
 import { styles } from './select.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -26,24 +27,6 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props, 'className'> {
   position?: 'align-item' | 'below';
   /** StyleX style override for the trigger — always wins over internal styles */
   sx?: StyleXStyles;
-}
-
-// ── Chevron Icon ───────────────────────────────────────────────────
-
-function ChevronDownIcon() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <path d="M4 6l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M2 7l3.5 3.5L12 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
 }
 
 // ── Select ─────────────────────────────────────────────────────────
@@ -72,7 +55,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
             {(value: string | null) => value ?? placeholder}
           </SelectPrimitive.Value>
           <span {...stylex.props(styles.icon)}>
-            <ChevronDownIcon />
+            <ChevronDownIcon size={16} />
           </span>
         </SelectPrimitive.Trigger>
 
@@ -104,7 +87,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
                       <SelectPrimitive.ItemIndicator
                         className={stylex.props(styles.itemIndicator).className}
                       >
-                        <CheckIcon />
+                        <CheckIcon size={14} />
                       </SelectPrimitive.ItemIndicator>
                     </SelectPrimitive.Item>
                   ))
@@ -141,7 +124,7 @@ export const SelectItem = forwardRef<HTMLDivElement, Omit<SelectPrimitive.Item.P
         <SelectPrimitive.ItemIndicator
           className={stylex.props(styles.itemIndicator).className}
         >
-          <CheckIcon />
+          <CheckIcon size={14} />
         </SelectPrimitive.ItemIndicator>
       </SelectPrimitive.Item>
     );

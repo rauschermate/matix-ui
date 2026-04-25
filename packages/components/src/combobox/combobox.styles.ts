@@ -57,32 +57,25 @@ export const styles = stylex.create({
     borderColor: colors.borderFocus,
   },
 
-  toggleButton: {
+  toggleIcon: {
     position: 'absolute',
     insetInlineEnd: spacing['2.5'],
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     color: colors.fgMuted,
-    background: 'none',
-    border: 'none',
-    padding: '0',
+    width: '16px',
+    height: '16px',
+    flexShrink: 0,
     cursor: 'pointer',
-    width: '20px',
-    height: '20px',
-    outline: 'none',
-    ':focus-visible': {
-      outline: `2px solid ${String(colors.borderFocus)}`,
-      outlineOffset: '2px',
-      borderRadius: radii.sm,
-    },
+  },
+
+  toggleIconDisabled: {
+    cursor: 'not-allowed',
+    opacity: 0.5,
   },
 
   listbox: {
-    position: 'absolute',
-    insetBlockStart: 'calc(100% + 4px)',
-    insetInlineStart: 0,
-    insetInlineEnd: 0,
     backgroundColor: colors.bgBase,
     borderWidth: '1px',
     borderStyle: 'solid',

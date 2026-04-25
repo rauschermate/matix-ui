@@ -7,6 +7,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { Calendar } from '../calendar';
 import { formatShortDate } from '../calendar/date-utils';
+import { CalendarIcon } from '../_icons/icons';
 import { styles as popoverStyles, overlayAnimations } from '../popover/popover.styles';
 import { styles } from './date-picker.styles';
 
@@ -87,29 +88,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
           <span {...stylex.props(selected ? undefined : styles.placeholder)}>
             {selected ? formatValue(selected) : placeholder}
           </span>
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 16 16"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            {...stylex.props(styles.icon)}
-          >
-            <rect
-              x="2.5"
-              y="3.5"
-              width="11"
-              height="10"
-              rx="1.5"
-              stroke="currentColor"
-              strokeWidth="1.25"
-            />
-            <path
-              d="M2.5 6.5H13.5M5.5 2V5M10.5 2V5"
-              stroke="currentColor"
-              strokeWidth="1.25"
-              strokeLinecap="round"
-            />
-          </svg>
+          <CalendarIcon size={14} {...stylex.props(styles.icon)} />
         </PopoverPrimitive.Trigger>
 
         <PopoverPrimitive.Portal>

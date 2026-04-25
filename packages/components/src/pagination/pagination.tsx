@@ -11,6 +11,7 @@ import type {
   AnchorHTMLAttributes,
   LiHTMLAttributes,
 } from 'react';
+import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { styles } from './pagination.styles';
 
 interface SxProps {
@@ -100,42 +101,6 @@ interface PaginationStepProps
   disabled?: boolean;
 }
 
-const ChevronLeft = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 16 16"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    {...stylex.props(styles.icon)}
-  >
-    <path
-      d="M10 4L6 8L10 12"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const ChevronRight = () => (
-  <svg
-    aria-hidden="true"
-    viewBox="0 0 16 16"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    {...stylex.props(styles.icon)}
-  >
-    <path
-      d="M6 4L10 8L6 12"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
 function PaginationPrevious({
   disabled = false,
   sx: overrideSx,
@@ -154,7 +119,7 @@ function PaginationPrevious({
       )}
       {...props}
     >
-      <ChevronLeft />
+      <ChevronLeftIcon size={14} />
       {children ?? 'Previous'}
     </a>
   );
@@ -179,7 +144,7 @@ function PaginationNext({
       {...props}
     >
       {children ?? 'Next'}
-      <ChevronRight />
+      <ChevronRightIcon size={14} />
     </a>
   );
 }

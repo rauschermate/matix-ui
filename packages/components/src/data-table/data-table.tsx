@@ -10,6 +10,7 @@ import { flexRender } from '@tanstack/react-table';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { Table } from '../table';
+import { ChevronUpIcon, ChevronDownIcon, ChevronsUpDownIcon } from '../_icons/icons';
 import { styles } from './data-table.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -31,25 +32,9 @@ interface DataTableProps<TData extends RowData> {
 // ── Sort Icon ──────────────────────────────────────────────────────
 
 function SortIcon({ direction }: { direction: 'asc' | 'desc' | false }) {
-  if (!direction) {
-    return (
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-        <path d="M5 5l2-2 2 2M5 9l2 2 2-2" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  if (direction === 'asc') {
-    return (
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-        <path d="M5 8l2-3 2 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    );
-  }
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M5 6l2 3 2-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
+  if (!direction) return <ChevronsUpDownIcon size={14} />;
+  if (direction === 'asc') return <ChevronUpIcon size={14} />;
+  return <ChevronDownIcon size={14} />;
 }
 
 // ── Component ──────────────────────────────────────────────────────

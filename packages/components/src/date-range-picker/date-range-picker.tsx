@@ -6,6 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { formatShortDate } from '../calendar/date-utils';
+import { CalendarIcon } from '../_icons/icons';
 import { styles as popoverStyles, overlayAnimations } from '../popover/popover.styles';
 import { DateRangeCalendar, type DateRange } from './date-range-calendar';
 import { styles } from './date-range-picker.styles';
@@ -82,10 +83,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
           <span {...stylex.props(label ? undefined : styles.placeholder)}>
             {label ?? placeholder}
           </span>
-          <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" {...stylex.props(styles.icon)}>
-            <rect x="2.5" y="3.5" width="11" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.25" />
-            <path d="M2.5 6.5H13.5M5.5 2V5M10.5 2V5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" />
-          </svg>
+          <CalendarIcon size={14} {...stylex.props(styles.icon)} />
         </PopoverPrimitive.Trigger>
 
         <PopoverPrimitive.Portal>
