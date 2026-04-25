@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import { Agentation } from 'agentation';
 import { SiteHeader } from '@/components/site-header';
 import './globals.css';
@@ -11,14 +12,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)})()`,
-          }}
-        />
-      </head>
       <body>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {`(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)})()`}
+        </Script>
         <SiteHeader />
         {children}
         {process.env.NODE_ENV === 'development' && <Agentation endpoint="http://localhost:4747" />}
