@@ -18,12 +18,24 @@ Always run `bun`, never `npm`.
 - **Monorepo:** `@matix/tokens` → `@matix/core` → `@matix/components` (+ `@matix/charts`, `@matix/cli`)
 - **Styling:** StyleX only. Zero runtime CSS. All tokens via `defineVars` (colors, spacing, radii, typography, motion, shadows, z-index).
 - **Headless:** Base UI primitives (`@base-ui-components/react`). We add StyleX styles on top. Use `className` function pattern for state-aware styling.
-- **Docs site:** Next.js 15 App Router in `apps/web/`. StyleX via PostCSS plugin. Runs on port 3001.
+- **Docs site:** Next.js 16 App Router in `apps/web/`. StyleX via PostCSS plugin. Runs on port 3001.
 - **Library build:** tsdown with per-component entry points. Output is ESM + `.d.ts`.
+
+## Issue tracking
+
+- **Linear team:** `MATIX` (workspace `matixui`)
+- **Backlog board:** https://linear.app/matixui/team/MATIX/backlog
+- Use the `linear-implement` skill (`/linear-implement`) to work the backlog. With no argument it defaults to this board.
+- Commit messages reference the issue ID, e.g. `MATIX-42 add date range picker component`.
 
 ## Git
 
 - Commit messages: very short, a few words only (e.g. `fix checkbox rendering`)
+
+## Docs site (`apps/web/`)
+
+- **Dogfood the library.** Anywhere the docs site needs a UI primitive that exists in `@matix/components` (tabs, buttons, selects, dialogs, badges, etc.), use it. Never hand-roll a replacement with raw divs/buttons and bespoke styles. If the component is missing a feature the docs need, add the feature to the component — don't work around it in the docs app. This is both a consistency guarantee and the best way to surface gaps in our own API.
+  - Past mistake to avoid: the ComponentPreview had custom Preview/Code buttons instead of using `Tabs`. Check before building.
 
 ## Conventions
 
