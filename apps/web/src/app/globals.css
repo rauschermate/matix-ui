@@ -786,7 +786,6 @@ a {
 }
 
 /* Cards, tables, code blocks, preview wrappers — translucent glass panels */
-.docs-main-glass .preview-content,
 .docs-main-glass .preview-code-wrapper,
 .docs-main-glass .block-preview-frame,
 .docs-main-glass .api-table-wrap,
@@ -872,7 +871,6 @@ a {
     0 0 36px rgba(255, 255, 255, 0.06);
 }
 
-:root[data-theme="dark"] .docs-main-glass .preview-content,
 :root[data-theme="dark"] .docs-main-glass .preview-code-wrapper,
 :root[data-theme="dark"] .docs-main-glass .block-preview-frame,
 :root[data-theme="dark"] .docs-main-glass .api-table-wrap,
@@ -1219,7 +1217,6 @@ a {
 }
 
 /* Surface panels — preview wrappers, tables, code, import chips */
-.docs-main-neumorph .preview-content,
 .docs-main-neumorph .preview-code-wrapper,
 .docs-main-neumorph .block-preview-frame,
 .docs-main-neumorph .api-table-wrap,
@@ -1303,7 +1300,6 @@ a {
     0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-:root[data-theme="dark"] .docs-main-neumorph .preview-content,
 :root[data-theme="dark"] .docs-main-neumorph .preview-code-wrapper,
 :root[data-theme="dark"] .docs-main-neumorph .block-preview-frame,
 :root[data-theme="dark"] .docs-main-neumorph .api-table-wrap,
@@ -1617,18 +1613,6 @@ a {
   color: var(--fg-base);
   background: var(--bg-subtle);
   border-color: var(--border);
-}
-
-.preview-content {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 200px;
-  padding: 40px 24px;
-  background: var(--bg-base);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
 }
 
 .preview-code-wrapper {
