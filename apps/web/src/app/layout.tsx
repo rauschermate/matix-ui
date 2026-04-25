@@ -14,7 +14,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body>
         <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)})()`}
+          {`(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');if(t==='modern'||t==='liquid-glass'||t==='neumorph')d.setAttribute('data-theme',t)})()`}
         </Script>
         <SiteHeader />
         {children}

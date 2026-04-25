@@ -74,17 +74,17 @@ function useGlobalMode(): Mode {
   const [mode, setMode] = useState<Mode>('light');
   useEffect(() => {
     function detect(): Mode {
-      const attr = document.documentElement.getAttribute('data-theme');
+      const attr = document.documentElement.getAttribute('data-appearance');
       if (attr === 'dark') return 'dark';
       if (attr === 'light') return 'light';
-      const stored = localStorage.getItem('theme');
+      const stored = localStorage.getItem('appearance');
       if (stored === 'dark') return 'dark';
       if (stored === 'light') return 'light';
       return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
     setMode(detect());
     const observer = new MutationObserver(() => setMode(detect()));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-appearance'] });
     const mql = window.matchMedia('(prefers-color-scheme: dark)');
     const onSystem = () => setMode(detect());
     mql.addEventListener('change', onSystem);

@@ -58,14 +58,14 @@ function useIsDark() {
   const [isDark, setIsDark] = useState(false);
   useEffect(() => {
     function check() {
-      const attr = document.documentElement.getAttribute('data-theme');
+      const attr = document.documentElement.getAttribute('data-appearance');
       if (attr === 'dark') return true;
       if (attr === 'light') return false;
       return window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
     setIsDark(check());
     const observer = new MutationObserver(() => setIsDark(check()));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-appearance'] });
     const mql = window.matchMedia('(prefers-color-scheme: dark)');
     const handler = () => setIsDark(check());
     mql.addEventListener('change', handler);

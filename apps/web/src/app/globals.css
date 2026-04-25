@@ -23,7 +23,7 @@
   --sidebar-width: 260px;
 }
 
-:root[data-theme="dark"] {
+:root[data-appearance="dark"] {
   --bg-base: #09090b;
   --bg-subtle: #0a0a0c;
   --bg-muted: #18181b;
@@ -40,7 +40,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-appearance="light"]) {
     --bg-base: #09090b;
     --bg-subtle: #0a0a0c;
     --bg-muted: #18181b;
@@ -313,7 +313,7 @@ a {
   }
 }
 
-.theme-switcher {
+.appearance-switcher {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -327,9 +327,60 @@ a {
   transition: color 0.15s, background 0.15s;
 }
 
-.theme-switcher:hover {
+.appearance-switcher:hover {
   color: var(--fg-base);
   background: var(--bg-muted);
+}
+
+.theme-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 6px;
+  background: none;
+  color: var(--fg-subtle);
+  cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+}
+
+.theme-picker-trigger:hover {
+  color: var(--fg-base);
+  background: var(--bg-muted);
+}
+
+.theme-picker-list {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  min-width: 180px;
+}
+
+.theme-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: var(--fg-base);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: start;
+}
+
+.theme-picker-item:hover {
+  background: var(--bg-subtle);
+}
+
+.theme-picker-item[aria-selected="true"] {
+  color: var(--accent);
+  font-weight: 500;
 }
 
 .github-stars {
@@ -720,7 +771,7 @@ a {
   background-repeat: no-repeat;
 }
 
-:root[data-theme="dark"] .customize-preview-glass {
+:root[data-appearance="dark"] .customize-preview-glass {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
     url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
@@ -737,15 +788,34 @@ a {
   gap: 24px;
 }
 
+/* Liquid Glass — site-wide background image (themes the entire viewport) */
+:root[data-theme="liquid-glass"] body {
+  background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+:root[data-theme="liquid-glass"][data-appearance="dark"] body {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
 /* Liquid Glass — apply glass sheen to controls, preserving variant bg via background-image layering */
 .customize-preview-glass button,
 .customize-preview-glass input:not([type="range"]):not([type="checkbox"]),
 .customize-preview-glass textarea,
 .customize-preview-glass [role="switch"],
-.docs-main-glass button,
-.docs-main-glass input:not([type="range"]):not([type="checkbox"]),
-.docs-main-glass textarea,
-.docs-main-glass [role="switch"] {
+:root[data-theme="liquid-glass"] button,
+:root[data-theme="liquid-glass"] input:not([type="range"]):not([type="checkbox"]),
+:root[data-theme="liquid-glass"] textarea,
+:root[data-theme="liquid-glass"] [role="switch"] {
   backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
   -webkit-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
   background-image:
@@ -768,8 +838,8 @@ a {
 
 .customize-preview-glass button:hover,
 .customize-preview-glass [role="switch"]:hover,
-.docs-main-glass button:hover,
-.docs-main-glass [role="switch"]:hover {
+:root[data-theme="liquid-glass"] button:hover,
+:root[data-theme="liquid-glass"] [role="switch"]:hover {
   backdrop-filter: blur(24px) saturate(2.05) brightness(1.08);
   -webkit-backdrop-filter: blur(24px) saturate(2.05) brightness(1.08);
   box-shadow:
@@ -781,18 +851,18 @@ a {
 }
 
 .customize-preview-glass button:active,
-.docs-main-glass button:active {
+:root[data-theme="liquid-glass"] button:active {
   transform: translateY(0.5px) scale(0.985);
 }
 
 /* Cards, tables, code blocks, preview wrappers — translucent glass panels */
-.docs-main-glass .preview-code-wrapper,
-.docs-main-glass .block-preview-frame,
-.docs-main-glass .api-table-wrap,
-.docs-main-glass .kbd-table,
-.docs-main-glass .docs-import,
-.docs-main-glass pre,
-.docs-main-glass [data-glass-surface] {
+:root[data-theme="liquid-glass"] .preview-code-wrapper,
+:root[data-theme="liquid-glass"] .block-preview-frame,
+:root[data-theme="liquid-glass"] .api-table-wrap,
+:root[data-theme="liquid-glass"] .kbd-table,
+:root[data-theme="liquid-glass"] .docs-import,
+:root[data-theme="liquid-glass"] pre,
+:root[data-theme="liquid-glass"] [data-glass-surface] {
   backdrop-filter: blur(24px) saturate(1.9) brightness(1.04);
   -webkit-backdrop-filter: blur(24px) saturate(1.9) brightness(1.04);
   background-image:
@@ -809,7 +879,7 @@ a {
 
 /* Slider track & thumb glass polish */
 .customize-preview-glass [data-slider-track],
-.docs-main-glass [data-slider-track] {
+:root[data-theme="liquid-glass"] [data-slider-track] {
   backdrop-filter: blur(10px) saturate(1.4);
   -webkit-backdrop-filter: blur(10px) saturate(1.4);
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.05));
@@ -817,7 +887,7 @@ a {
 }
 
 .customize-preview-glass [data-slider-thumb],
-.docs-main-glass [data-slider-thumb] {
+:root[data-theme="liquid-glass"] [data-slider-thumb] {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
@@ -826,21 +896,21 @@ a {
 
 /* Progress bar glass polish */
 .customize-preview-glass [role="progressbar"],
-.docs-main-glass [role="progressbar"] {
+:root[data-theme="liquid-glass"] [role="progressbar"] {
   backdrop-filter: blur(10px) saturate(1.4);
   -webkit-backdrop-filter: blur(10px) saturate(1.4);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 /* Dark mode */
-:root[data-theme="dark"] .customize-preview-glass button,
-:root[data-theme="dark"] .customize-preview-glass input:not([type="range"]):not([type="checkbox"]),
-:root[data-theme="dark"] .customize-preview-glass textarea,
-:root[data-theme="dark"] .customize-preview-glass [role="switch"],
-:root[data-theme="dark"] .docs-main-glass button,
-:root[data-theme="dark"] .docs-main-glass input:not([type="range"]):not([type="checkbox"]),
-:root[data-theme="dark"] .docs-main-glass textarea,
-:root[data-theme="dark"] .docs-main-glass [role="switch"] {
+:root[data-appearance="dark"] .customize-preview-glass button,
+:root[data-appearance="dark"] .customize-preview-glass input:not([type="range"]):not([type="checkbox"]),
+:root[data-appearance="dark"] .customize-preview-glass textarea,
+:root[data-appearance="dark"] .customize-preview-glass [role="switch"],
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] button,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] input:not([type="range"]):not([type="checkbox"]),
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] textarea,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] [role="switch"] {
   background-image:
     radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(
@@ -857,10 +927,10 @@ a {
     0 0 28px rgba(255, 255, 255, 0.04);
 }
 
-:root[data-theme="dark"] .customize-preview-glass button:hover,
-:root[data-theme="dark"] .customize-preview-glass [role="switch"]:hover,
-:root[data-theme="dark"] .docs-main-glass button:hover,
-:root[data-theme="dark"] .docs-main-glass [role="switch"]:hover {
+:root[data-appearance="dark"] .customize-preview-glass button:hover,
+:root[data-appearance="dark"] .customize-preview-glass [role="switch"]:hover,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] button:hover,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] [role="switch"]:hover {
   backdrop-filter: blur(28px) saturate(1.9) brightness(1.1);
   -webkit-backdrop-filter: blur(28px) saturate(1.9) brightness(1.1);
   box-shadow:
@@ -871,13 +941,13 @@ a {
     0 0 36px rgba(255, 255, 255, 0.06);
 }
 
-:root[data-theme="dark"] .docs-main-glass .preview-code-wrapper,
-:root[data-theme="dark"] .docs-main-glass .block-preview-frame,
-:root[data-theme="dark"] .docs-main-glass .api-table-wrap,
-:root[data-theme="dark"] .docs-main-glass .kbd-table,
-:root[data-theme="dark"] .docs-main-glass .docs-import,
-:root[data-theme="dark"] .docs-main-glass pre,
-:root[data-theme="dark"] .docs-main-glass [data-glass-surface] {
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .preview-code-wrapper,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .block-preview-frame,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .api-table-wrap,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .kbd-table,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .docs-import,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] pre,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] [data-glass-surface] {
   background-image:
     radial-gradient(130% 60% at 50% -10%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(180deg, rgba(28, 28, 30, 0.6) 0%, rgba(28, 28, 30, 0.4) 100%);
@@ -892,7 +962,7 @@ a {
 
 /* Glass text readability — stronger text against translucent backgrounds */
 .customize-preview-glass,
-.docs-main-glass {
+:root[data-theme="liquid-glass"] {
   color: #0b0d10;
 }
 
@@ -900,48 +970,48 @@ a {
 .customize-preview-glass h2,
 .customize-preview-glass h3,
 .customize-preview-glass h4,
-.docs-main-glass h1,
-.docs-main-glass h2,
-.docs-main-glass h3,
-.docs-main-glass h4 {
+:root[data-theme="liquid-glass"] h1,
+:root[data-theme="liquid-glass"] h2,
+:root[data-theme="liquid-glass"] h3,
+:root[data-theme="liquid-glass"] h4 {
   color: #0b0d10;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
 .customize-preview-glass p,
-.docs-main-glass p,
-.docs-main-glass li,
-.docs-main-glass td {
+:root[data-theme="liquid-glass"] p,
+:root[data-theme="liquid-glass"] li,
+:root[data-theme="liquid-glass"] td {
   color: #1a1d22;
 }
 
-:root[data-theme="dark"] .customize-preview-glass,
-:root[data-theme="dark"] .docs-main-glass {
+:root[data-appearance="dark"] .customize-preview-glass,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] {
   color: #f5f7fa;
 }
 
-:root[data-theme="dark"] .customize-preview-glass h1,
-:root[data-theme="dark"] .customize-preview-glass h2,
-:root[data-theme="dark"] .customize-preview-glass h3,
-:root[data-theme="dark"] .customize-preview-glass h4,
-:root[data-theme="dark"] .docs-main-glass h1,
-:root[data-theme="dark"] .docs-main-glass h2,
-:root[data-theme="dark"] .docs-main-glass h3,
-:root[data-theme="dark"] .docs-main-glass h4 {
+:root[data-appearance="dark"] .customize-preview-glass h1,
+:root[data-appearance="dark"] .customize-preview-glass h2,
+:root[data-appearance="dark"] .customize-preview-glass h3,
+:root[data-appearance="dark"] .customize-preview-glass h4,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] h1,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] h2,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] h3,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] h4 {
   color: #ffffff;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
 }
 
-:root[data-theme="dark"] .customize-preview-glass p,
-:root[data-theme="dark"] .docs-main-glass p,
-:root[data-theme="dark"] .docs-main-glass li,
-:root[data-theme="dark"] .docs-main-glass td {
+:root[data-appearance="dark"] .customize-preview-glass p,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] p,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] li,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] td {
   color: #e3e7ec;
 }
 
 /* Glass — button variant overrides */
 .customize-preview-glass button[data-variant="outline"],
-.docs-main-glass button[data-variant="outline"] {
+:root[data-theme="liquid-glass"] button[data-variant="outline"] {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.18) 0%,
@@ -956,7 +1026,7 @@ a {
 }
 
 .customize-preview-glass button[data-variant="ghost"],
-.docs-main-glass button[data-variant="ghost"] {
+:root[data-theme="liquid-glass"] button[data-variant="ghost"] {
   background-image: none;
   background-color: transparent;
   color: #0b0d10;
@@ -966,7 +1036,7 @@ a {
 }
 
 .customize-preview-glass button[data-variant="ghost"]:hover,
-.docs-main-glass button[data-variant="ghost"]:hover {
+:root[data-theme="liquid-glass"] button[data-variant="ghost"]:hover {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.32) 0%,
@@ -978,7 +1048,7 @@ a {
 }
 
 .customize-preview-glass button[data-variant="soft"],
-.docs-main-glass button[data-variant="soft"] {
+:root[data-theme="liquid-glass"] button[data-variant="soft"] {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.38) 0%,
@@ -992,7 +1062,7 @@ a {
 }
 
 .customize-preview-glass button[data-variant="link"],
-.docs-main-glass button[data-variant="link"] {
+:root[data-theme="liquid-glass"] button[data-variant="link"] {
   background-image: none;
   background-color: transparent;
   box-shadow: none;
@@ -1005,15 +1075,15 @@ a {
 }
 
 .customize-preview-glass button[data-variant="link"]:hover,
-.docs-main-glass button[data-variant="link"]:hover {
+:root[data-theme="liquid-glass"] button[data-variant="link"]:hover {
   text-decoration-color: rgba(11, 13, 16, 0.85);
   background-image: none;
   box-shadow: none;
 }
 
 /* Dark-mode button variant overrides */
-:root[data-theme="dark"] .customize-preview-glass button[data-variant="outline"],
-:root[data-theme="dark"] .docs-main-glass button[data-variant="outline"] {
+:root[data-appearance="dark"] .customize-preview-glass button[data-variant="outline"],
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] button[data-variant="outline"] {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.10) 0%,
@@ -1026,13 +1096,13 @@ a {
     0 1px 4px rgba(0, 0, 0, 0.3);
 }
 
-:root[data-theme="dark"] .customize-preview-glass button[data-variant="ghost"],
-:root[data-theme="dark"] .docs-main-glass button[data-variant="ghost"] {
+:root[data-appearance="dark"] .customize-preview-glass button[data-variant="ghost"],
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] button[data-variant="ghost"] {
   color: #f5f7fa;
 }
 
-:root[data-theme="dark"] .customize-preview-glass button[data-variant="ghost"]:hover,
-:root[data-theme="dark"] .docs-main-glass button[data-variant="ghost"]:hover {
+:root[data-appearance="dark"] .customize-preview-glass button[data-variant="ghost"]:hover,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] button[data-variant="ghost"]:hover {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.12) 0%,
@@ -1041,8 +1111,8 @@ a {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
-:root[data-theme="dark"] .customize-preview-glass button[data-variant="soft"],
-:root[data-theme="dark"] .docs-main-glass button[data-variant="soft"] {
+:root[data-appearance="dark"] .customize-preview-glass button[data-variant="soft"],
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] button[data-variant="soft"] {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.14) 0%,
@@ -1052,20 +1122,20 @@ a {
   color: #f5f7fa;
 }
 
-:root[data-theme="dark"] .customize-preview-glass button[data-variant="link"],
-:root[data-theme="dark"] .docs-main-glass button[data-variant="link"] {
+:root[data-appearance="dark"] .customize-preview-glass button[data-variant="link"],
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] button[data-variant="link"] {
   color: #f5f7fa;
   text-decoration-color: rgba(245, 247, 250, 0.35);
 }
 
-:root[data-theme="dark"] .customize-preview-glass button[data-variant="link"]:hover,
-:root[data-theme="dark"] .docs-main-glass button[data-variant="link"]:hover {
+:root[data-appearance="dark"] .customize-preview-glass button[data-variant="link"]:hover,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] button[data-variant="link"]:hover {
   text-decoration-color: rgba(245, 247, 250, 0.9);
 }
 
 /* Glass tables — card-like body rows and stronger headers */
-.docs-main-glass .api-table th,
-.docs-main-glass .kbd-table th {
+:root[data-theme="liquid-glass"] .api-table th,
+:root[data-theme="liquid-glass"] .kbd-table th {
   background-color: transparent;
   background-image: linear-gradient(
     180deg,
@@ -1077,31 +1147,31 @@ a {
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.06);
 }
 
-.docs-main-glass .api-table tbody tr,
-.docs-main-glass .kbd-table tbody tr {
+:root[data-theme="liquid-glass"] .api-table tbody tr,
+:root[data-theme="liquid-glass"] .kbd-table tbody tr {
   background-color: rgba(255, 255, 255, 0.55);
 }
 
-.docs-main-glass .api-table tbody tr:nth-child(even),
-.docs-main-glass .kbd-table tbody tr:nth-child(even) {
+:root[data-theme="liquid-glass"] .api-table tbody tr:nth-child(even),
+:root[data-theme="liquid-glass"] .kbd-table tbody tr:nth-child(even) {
   background-color: rgba(255, 255, 255, 0.42);
 }
 
-.docs-main-glass .api-table td,
-.docs-main-glass .kbd-table td {
+:root[data-theme="liquid-glass"] .api-table td,
+:root[data-theme="liquid-glass"] .kbd-table td {
   border-top: 1px solid rgba(255, 255, 255, 0.4);
   color: #1a1d22;
 }
 
-.docs-main-glass .api-table code,
-.docs-main-glass .kbd-table code {
+:root[data-theme="liquid-glass"] .api-table code,
+:root[data-theme="liquid-glass"] .kbd-table code {
   background-color: rgba(255, 255, 255, 0.55);
   color: #0b0d10;
   border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
-:root[data-theme="dark"] .docs-main-glass .api-table th,
-:root[data-theme="dark"] .docs-main-glass .kbd-table th {
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .api-table th,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .kbd-table th {
   background-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.14) 0%,
@@ -1112,24 +1182,24 @@ a {
   box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
 }
 
-:root[data-theme="dark"] .docs-main-glass .api-table tbody tr,
-:root[data-theme="dark"] .docs-main-glass .kbd-table tbody tr {
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .api-table tbody tr,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .kbd-table tbody tr {
   background-color: rgba(28, 28, 30, 0.55);
 }
 
-:root[data-theme="dark"] .docs-main-glass .api-table tbody tr:nth-child(even),
-:root[data-theme="dark"] .docs-main-glass .kbd-table tbody tr:nth-child(even) {
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .api-table tbody tr:nth-child(even),
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .kbd-table tbody tr:nth-child(even) {
   background-color: rgba(28, 28, 30, 0.4);
 }
 
-:root[data-theme="dark"] .docs-main-glass .api-table td,
-:root[data-theme="dark"] .docs-main-glass .kbd-table td {
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .api-table td,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .kbd-table td {
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   color: #e3e7ec;
 }
 
-:root[data-theme="dark"] .docs-main-glass .api-table code,
-:root[data-theme="dark"] .docs-main-glass .kbd-table code {
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .api-table code,
+:root[data-appearance="dark"] :root[data-theme="liquid-glass"] .kbd-table code {
   background-color: rgba(0, 0, 0, 0.28);
   color: #f5f7fa;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -1138,8 +1208,8 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .customize-preview-glass button,
   .customize-preview-glass [role="switch"],
-  .docs-main-glass button,
-  .docs-main-glass [role="switch"] {
+  :root[data-theme="liquid-glass"] button,
+  :root[data-theme="liquid-glass"] [role="switch"] {
     transition: none;
   }
 }
@@ -1147,15 +1217,15 @@ a {
 /* ── Neumorph Theme ───────────────────────────────────────────────────────── */
 
 .customize-preview-neumorph,
-.docs-main-neumorph {
+:root[data-theme="neumorph"] {
   background-color: var(--bg-base);
   background-image:
     radial-gradient(140% 90% at 50% -10%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%),
     radial-gradient(120% 80% at 50% 110%, rgba(163, 177, 198, 0.18) 0%, rgba(163, 177, 198, 0) 55%);
 }
 
-:root[data-theme="dark"] .customize-preview-neumorph,
-:root[data-theme="dark"] .docs-main-neumorph {
+:root[data-appearance="dark"] .customize-preview-neumorph,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] {
   background-image:
     radial-gradient(140% 90% at 50% -10%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 55%),
     radial-gradient(120% 80% at 50% 110%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 55%);
@@ -1166,10 +1236,10 @@ a {
 .customize-preview-neumorph input:not([type="range"]):not([type="checkbox"]),
 .customize-preview-neumorph textarea,
 .customize-preview-neumorph [role="switch"],
-.docs-main-neumorph button,
-.docs-main-neumorph input:not([type="range"]):not([type="checkbox"]),
-.docs-main-neumorph textarea,
-.docs-main-neumorph [role="switch"] {
+:root[data-theme="neumorph"] button,
+:root[data-theme="neumorph"] input:not([type="range"]):not([type="checkbox"]),
+:root[data-theme="neumorph"] textarea,
+:root[data-theme="neumorph"] [role="switch"] {
   background-image: linear-gradient(180deg, #f7f9fd 0%, #dde1ea 100%);
   border-color: rgba(163, 177, 198, 0.28);
   box-shadow:
@@ -1182,8 +1252,8 @@ a {
 
 .customize-preview-neumorph button:hover,
 .customize-preview-neumorph [role="switch"]:hover,
-.docs-main-neumorph button:hover,
-.docs-main-neumorph [role="switch"]:hover {
+:root[data-theme="neumorph"] button:hover,
+:root[data-theme="neumorph"] [role="switch"]:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 0 rgba(163, 177, 198, 0.4),
@@ -1192,7 +1262,7 @@ a {
 }
 
 .customize-preview-neumorph button:active,
-.docs-main-neumorph button:active {
+:root[data-theme="neumorph"] button:active {
   background-image: linear-gradient(180deg, #dde1ea 0%, #f0f3f9 100%);
   box-shadow:
     inset 0 2px 4px rgba(163, 177, 198, 0.55),
@@ -1203,7 +1273,7 @@ a {
 
 /* Primary accent buttons keep the gradient but tinted from accent */
 .customize-preview-neumorph button[data-variant="solid"],
-.docs-main-neumorph button[data-variant="solid"] {
+:root[data-theme="neumorph"] button[data-variant="solid"] {
   background-image: linear-gradient(180deg,
     color-mix(in srgb, var(--colors-accent, #5a67d8) 82%, white) 0%,
     var(--colors-accent, #5a67d8) 100%);
@@ -1217,13 +1287,13 @@ a {
 }
 
 /* Surface panels — preview wrappers, tables, code, import chips */
-.docs-main-neumorph .preview-code-wrapper,
-.docs-main-neumorph .block-preview-frame,
-.docs-main-neumorph .api-table-wrap,
-.docs-main-neumorph .kbd-table,
-.docs-main-neumorph .docs-import,
-.docs-main-neumorph pre,
-.docs-main-neumorph [data-glass-surface] {
+:root[data-theme="neumorph"] .preview-code-wrapper,
+:root[data-theme="neumorph"] .block-preview-frame,
+:root[data-theme="neumorph"] .api-table-wrap,
+:root[data-theme="neumorph"] .kbd-table,
+:root[data-theme="neumorph"] .docs-import,
+:root[data-theme="neumorph"] pre,
+:root[data-theme="neumorph"] [data-glass-surface] {
   background-color: transparent;
   background-image: linear-gradient(180deg, #f2f4f9 0%, #dfe3ed 100%);
   border-color: rgba(163, 177, 198, 0.22);
@@ -1237,7 +1307,7 @@ a {
 
 /* Slider — track sunken, thumb raised */
 .customize-preview-neumorph [data-slider-track],
-.docs-main-neumorph [data-slider-track] {
+:root[data-theme="neumorph"] [data-slider-track] {
   background-image: linear-gradient(180deg, #d6dae4 0%, #eaedf3 100%);
   box-shadow:
     inset 0 2px 4px rgba(163, 177, 198, 0.5),
@@ -1245,7 +1315,7 @@ a {
 }
 
 .customize-preview-neumorph [data-slider-thumb],
-.docs-main-neumorph [data-slider-thumb] {
+:root[data-theme="neumorph"] [data-slider-thumb] {
   background-image: linear-gradient(180deg, #ffffff 0%, #dde1ea 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
@@ -1255,7 +1325,7 @@ a {
 
 /* Progress track sunken */
 .customize-preview-neumorph [role="progressbar"],
-.docs-main-neumorph [role="progressbar"] {
+:root[data-theme="neumorph"] [role="progressbar"] {
   background-image: linear-gradient(180deg, #d6dae4 0%, #eaedf3 100%);
   box-shadow:
     inset 0 2px 4px rgba(163, 177, 198, 0.5),
@@ -1263,14 +1333,14 @@ a {
 }
 
 /* Dark mode */
-:root[data-theme="dark"] .customize-preview-neumorph button,
-:root[data-theme="dark"] .customize-preview-neumorph input:not([type="range"]):not([type="checkbox"]),
-:root[data-theme="dark"] .customize-preview-neumorph textarea,
-:root[data-theme="dark"] .customize-preview-neumorph [role="switch"],
-:root[data-theme="dark"] .docs-main-neumorph button,
-:root[data-theme="dark"] .docs-main-neumorph input:not([type="range"]):not([type="checkbox"]),
-:root[data-theme="dark"] .docs-main-neumorph textarea,
-:root[data-theme="dark"] .docs-main-neumorph [role="switch"] {
+:root[data-appearance="dark"] .customize-preview-neumorph button,
+:root[data-appearance="dark"] .customize-preview-neumorph input:not([type="range"]):not([type="checkbox"]),
+:root[data-appearance="dark"] .customize-preview-neumorph textarea,
+:root[data-appearance="dark"] .customize-preview-neumorph [role="switch"],
+:root[data-appearance="dark"] :root[data-theme="neumorph"] button,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] input:not([type="range"]):not([type="checkbox"]),
+:root[data-appearance="dark"] :root[data-theme="neumorph"] textarea,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] [role="switch"] {
   background-image: linear-gradient(180deg, #363a4a 0%, #23263c 100%);
   border-color: rgba(255, 255, 255, 0.06);
   box-shadow:
@@ -1280,10 +1350,10 @@ a {
     0 3px 6px rgba(0, 0, 0, 0.35);
 }
 
-:root[data-theme="dark"] .customize-preview-neumorph button:hover,
-:root[data-theme="dark"] .customize-preview-neumorph [role="switch"]:hover,
-:root[data-theme="dark"] .docs-main-neumorph button:hover,
-:root[data-theme="dark"] .docs-main-neumorph [role="switch"]:hover {
+:root[data-appearance="dark"] .customize-preview-neumorph button:hover,
+:root[data-appearance="dark"] .customize-preview-neumorph [role="switch"]:hover,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] button:hover,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] [role="switch"]:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 -1px 0 rgba(0, 0, 0, 0.55),
@@ -1291,8 +1361,8 @@ a {
     0 4px 8px rgba(0, 0, 0, 0.4);
 }
 
-:root[data-theme="dark"] .customize-preview-neumorph button:active,
-:root[data-theme="dark"] .docs-main-neumorph button:active {
+:root[data-appearance="dark"] .customize-preview-neumorph button:active,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] button:active {
   background-image: linear-gradient(180deg, #23263c 0%, #363a4a 100%);
   box-shadow:
     inset 0 2px 4px rgba(0, 0, 0, 0.6),
@@ -1300,13 +1370,13 @@ a {
     0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
-:root[data-theme="dark"] .docs-main-neumorph .preview-code-wrapper,
-:root[data-theme="dark"] .docs-main-neumorph .block-preview-frame,
-:root[data-theme="dark"] .docs-main-neumorph .api-table-wrap,
-:root[data-theme="dark"] .docs-main-neumorph .kbd-table,
-:root[data-theme="dark"] .docs-main-neumorph .docs-import,
-:root[data-theme="dark"] .docs-main-neumorph pre,
-:root[data-theme="dark"] .docs-main-neumorph [data-glass-surface] {
+:root[data-appearance="dark"] :root[data-theme="neumorph"] .preview-code-wrapper,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] .block-preview-frame,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] .api-table-wrap,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] .kbd-table,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] .docs-import,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] pre,
+:root[data-appearance="dark"] :root[data-theme="neumorph"] [data-glass-surface] {
   background-color: transparent;
   background-image: linear-gradient(180deg, #2e3142 0%, #1d2033 100%);
   border-color: rgba(255, 255, 255, 0.04);
@@ -1317,18 +1387,18 @@ a {
     0 4px 8px rgba(0, 0, 0, 0.35);
 }
 
-:root[data-theme="dark"] .customize-preview-neumorph [data-slider-track],
-:root[data-theme="dark"] .docs-main-neumorph [data-slider-track],
-:root[data-theme="dark"] .customize-preview-neumorph [role="progressbar"],
-:root[data-theme="dark"] .docs-main-neumorph [role="progressbar"] {
+:root[data-appearance="dark"] .customize-preview-neumorph [data-slider-track],
+:root[data-appearance="dark"] :root[data-theme="neumorph"] [data-slider-track],
+:root[data-appearance="dark"] .customize-preview-neumorph [role="progressbar"],
+:root[data-appearance="dark"] :root[data-theme="neumorph"] [role="progressbar"] {
   background-image: linear-gradient(180deg, #1d2033 0%, #2e3142 100%);
   box-shadow:
     inset 0 2px 4px rgba(0, 0, 0, 0.65),
     inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
-:root[data-theme="dark"] .customize-preview-neumorph [data-slider-thumb],
-:root[data-theme="dark"] .docs-main-neumorph [data-slider-thumb] {
+:root[data-appearance="dark"] .customize-preview-neumorph [data-slider-thumb],
+:root[data-appearance="dark"] :root[data-theme="neumorph"] [data-slider-thumb] {
   background-image: linear-gradient(180deg, #4a4e63 0%, #2a2d3d 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
@@ -1339,8 +1409,8 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .customize-preview-neumorph button,
   .customize-preview-neumorph [role="switch"],
-  .docs-main-neumorph button,
-  .docs-main-neumorph [role="switch"] {
+  :root[data-theme="neumorph"] button,
+  :root[data-theme="neumorph"] [role="switch"] {
     transition: none;
   }
 }
@@ -1493,40 +1563,6 @@ a {
 
 .sidebar-section {
   margin-bottom: 20px;
-}
-
-.sidebar-theme-selector {
-  padding: 0 16px;
-  margin-bottom: 4px;
-}
-
-.sidebar-theme-selector .sidebar-heading {
-  padding: 0 0 6px;
-  color: var(--fg-muted);
-  font-weight: 500;
-}
-
-.sidebar-theme-selector > * > [role="combobox"] {
-  width: 100%;
-}
-
-/* Glass preview on docs main */
-.docs-main.docs-main-glass {
-  background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-}
-
-:root[data-theme="dark"] .docs-main.docs-main-glass {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
 .sidebar-heading {
@@ -2381,7 +2417,7 @@ a {
   --tok-flag: #6f42c1;
 }
 
-:root[data-theme="dark"] {
+:root[data-appearance="dark"] {
   --tok-com: #8b949e;
   --tok-str: #a5d6ff;
   --tok-num: #79c0ff;
@@ -2394,7 +2430,7 @@ a {
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not([data-appearance="light"]) {
     --tok-com: #8b949e;
     --tok-str: #a5d6ff;
     --tok-num: #79c0ff;

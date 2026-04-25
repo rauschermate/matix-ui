@@ -1,7 +1,8 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
 import { Button } from '@matix/components/button';
-import { ThemeSwitcher } from './theme-switcher';
+import { AppearanceSwitcher } from './appearance-switcher';
+import { ThemePicker } from './theme-picker';
 import { GitHubStars } from './github-stars';
 import { TopNavSearch } from './top-nav-search';
 import { getSearchIndex } from '@/lib/search-index';
@@ -33,7 +34,8 @@ export function SiteHeader() {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <TopNavSearch index={searchIndex} />
-          <ThemeSwitcher />
+          <ThemePicker />
+          <AppearanceSwitcher />
           <Suspense>
             <GitHubStars />
           </Suspense>
