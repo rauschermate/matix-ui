@@ -1,31 +1,8 @@
 'use client';
 
+import { Plus, ArrowRight, Trash2 } from 'lucide-react';
 import { Button } from '@matix/components/button';
 import { IconButton } from '@matix/components/icon-button';
-
-function PlusIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M7 2v10M2 7h10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function ArrowRightIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M3 7h8m0 0L7 3m4 4l-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function TrashIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M2.5 4h9M5.5 4V2.5h3V4m-4 0l.5 7.5h4L10 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 export function ButtonDefault() {
   return <Button variant="solid">Click me</Button>;
@@ -83,30 +60,32 @@ export function ButtonWithIcon() {
   return (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
       <Button variant="solid">
-        <PlusIcon />
+        <Plus size="1em" aria-hidden="true" />
         New project
       </Button>
       <Button variant="outline">
         Continue
-        <ArrowRightIcon />
+        <ArrowRight size="1em" aria-hidden="true" />
       </Button>
       <Button variant="soft">
-        <TrashIcon />
+        <Trash2 size="1em" aria-hidden="true" />
         Delete
       </Button>
     </div>
   );
 }
-export const ButtonWithIconCode = `<Button variant="solid">
-  <PlusIcon />
+export const ButtonWithIconCode = `import { Plus, ArrowRight, Trash2 } from 'lucide-react';
+
+<Button variant="solid">
+  <Plus size="1em" aria-hidden="true" />
   New project
 </Button>
 <Button variant="outline">
   Continue
-  <ArrowRightIcon />
+  <ArrowRight size="1em" aria-hidden="true" />
 </Button>
 <Button variant="soft">
-  <TrashIcon />
+  <Trash2 size="1em" aria-hidden="true" />
   Delete
 </Button>`;
 
@@ -114,28 +93,29 @@ export function ButtonIconOnly() {
   return (
     <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
       <IconButton variant="solid" aria-label="Add item">
-        <PlusIcon />
+        <Plus size="1em" aria-hidden="true" />
       </IconButton>
       <IconButton variant="outline" aria-label="Next">
-        <ArrowRightIcon />
+        <ArrowRight size="1em" aria-hidden="true" />
       </IconButton>
       <IconButton variant="soft" aria-label="Delete">
-        <TrashIcon />
+        <Trash2 size="1em" aria-hidden="true" />
       </IconButton>
       <IconButton variant="ghost" aria-label="Delete">
-        <TrashIcon />
+        <Trash2 size="1em" aria-hidden="true" />
       </IconButton>
     </div>
   );
 }
-export const ButtonIconOnlyCode = `import { IconButton } from '@matix/components/icon-button';
+export const ButtonIconOnlyCode = `import { Plus, ArrowRight, Trash2 } from 'lucide-react';
+import { IconButton } from '@matix/components/icon-button';
 
 <IconButton variant="solid" aria-label="Add item">
-  <PlusIcon />
+  <Plus size="1em" aria-hidden="true" />
 </IconButton>
 <IconButton variant="outline" aria-label="Next">
-  <ArrowRightIcon />
+  <ArrowRight size="1em" aria-hidden="true" />
 </IconButton>
 <IconButton variant="ghost" aria-label="Delete">
-  <TrashIcon />
+  <Trash2 size="1em" aria-hidden="true" />
 </IconButton>`;

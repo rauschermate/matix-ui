@@ -56,11 +56,11 @@ export const styles = stylex.create({
     color: colors.fgSubtle,
   },
 
-  // ── Sizes — square aspect ratio ──
-  xs: { width: '24px', height: '24px' },
-  sm: { width: '28px', height: '28px' },
-  md: { width: '32px', height: '32px' },
-  lg: { width: '40px', height: '40px' },
+  // ── Sizes — square aspect ratio. fontSize drives child icon size via 1em. ──
+  xs: { width: '24px', height: '24px', fontSize: '14px' },
+  sm: { width: '28px', height: '28px', fontSize: '16px' },
+  md: { width: '32px', height: '32px', fontSize: '18px' },
+  lg: { width: '40px', height: '40px', fontSize: '20px' },
 
   // ── States ──
   disabled: {

@@ -52,6 +52,25 @@ Buttons come in five visual variants.
 </div>
 ```
 
+## With Icons
+
+Pass any SVG icon as a child. Use `size="1em"` so the icon scales with the button's font size automatically — no per-size juggling.
+
+```tsx live
+import { Plus, ArrowRight } from 'lucide-react';
+
+<Button>
+  <Plus size="1em" aria-hidden="true" />
+  New project
+</Button>
+<Button variant="outline">
+  Continue
+  <ArrowRight size="1em" aria-hidden="true" />
+</Button>
+```
+
+The button auto-tightens inline padding on the icon side — icons carry their own optical padding, so equal padding looks loose.
+
 ## Custom Styles
 
 Use the `sx` prop to override styles. Your styles always win over internal styles.

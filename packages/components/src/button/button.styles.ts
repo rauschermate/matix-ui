@@ -9,7 +9,7 @@ export const styles = stylex.create({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacing['2'],
+    gap: spacing['1.5'],
     fontFamily: 'inherit',
     fontWeight: fontWeight.medium,
     lineHeight: lineHeight.none,
@@ -73,10 +73,32 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  xs: { paddingBlock: spacing['1'],   paddingInline: spacing['2'],   fontSize: fontSize.xs },
-  sm: { paddingBlock: spacing['1.5'], paddingInline: spacing['3'],   fontSize: fontSize.sm },
-  md: { paddingBlock: spacing['2'],   paddingInline: spacing['4'],   fontSize: fontSize.base },
-  lg: { paddingBlock: spacing['2.5'], paddingInline: spacing['5'],   fontSize: fontSize.md },
+  // Inline padding tightens by one step on the side that holds an icon:
+  // visual centering reads better since icons carry their own optical padding.
+  xs: {
+    paddingBlock: spacing['1'],
+    paddingInlineStart: { default: spacing['2'], ':has(> svg:first-child)': spacing['1.5'] },
+    paddingInlineEnd:   { default: spacing['2'], ':has(> svg:last-child)':  spacing['1.5'] },
+    fontSize: fontSize.xs,
+  },
+  sm: {
+    paddingBlock: spacing['1.5'],
+    paddingInlineStart: { default: spacing['3'], ':has(> svg:first-child)': spacing['2.5'] },
+    paddingInlineEnd:   { default: spacing['3'], ':has(> svg:last-child)':  spacing['2.5'] },
+    fontSize: fontSize.sm,
+  },
+  md: {
+    paddingBlock: spacing['2'],
+    paddingInlineStart: { default: spacing['4'], ':has(> svg:first-child)': spacing['3'] },
+    paddingInlineEnd:   { default: spacing['4'], ':has(> svg:last-child)':  spacing['3'] },
+    fontSize: fontSize.base,
+  },
+  lg: {
+    paddingBlock: spacing['2.5'],
+    paddingInlineStart: { default: spacing['5'], ':has(> svg:first-child)': spacing['4'] },
+    paddingInlineEnd:   { default: spacing['5'], ':has(> svg:last-child)':  spacing['4'] },
+    fontSize: fontSize.md,
+  },
 
   // ── States ──
   disabled: {
