@@ -18,11 +18,6 @@ export function DialogDefault() {
           <Dialog.Description>
             This is a description of the dialog content.
           </Dialog.Description>
-          <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
-            <Dialog.Close render={<Button variant="solid" size="sm" />}>
-              Close
-            </Dialog.Close>
-          </div>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
@@ -35,11 +30,11 @@ export const DialogDefaultCode = `import { Dialog } from '@matix/components/dial
   <Dialog.Portal>
     <Dialog.Backdrop />
     <Dialog.Popup>
+      <Dialog.Close />
       <Dialog.Title>Dialog Title</Dialog.Title>
       <Dialog.Description>
         This is a description of the dialog content.
       </Dialog.Description>
-      <Dialog.Close>Close</Dialog.Close>
     </Dialog.Popup>
   </Dialog.Portal>
 </Dialog.Root>`;

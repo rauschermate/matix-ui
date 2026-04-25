@@ -1,36 +1,29 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ComponentType } from 'react';
+import {
+  Home,
+  Inbox,
+  Calendar,
+  Users,
+  Zap,
+  ChevronRight,
+  ArrowLeftRight,
+  type LucideProps,
+} from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
 import { Badge } from '@matix/components/badge';
 import { Menu } from '@matix/components/menu';
 import { Separator } from '@matix/components/separator';
 
-const iconProps = {
-  width: 16,
-  height: 16,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.75,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-};
+type IconComponent = ComponentType<LucideProps>;
 
-const HomeIcon = () => <svg {...iconProps}><path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h4a1 1 0 001-1v-4a1 1 0 011-1h0a1 1 0 011 1v4a1 1 0 001 1h4a1 1 0 001-1V10" /></svg>;
-const InboxIcon = () => <svg {...iconProps}><path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6L5.5 5z" /></svg>;
-const CalendarIcon = () => <svg {...iconProps}><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>;
-const UsersIcon = () => <svg {...iconProps}><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" /></svg>;
-const ZapIcon = () => <svg {...iconProps}><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>;
-const ChevronIcon = () => <svg {...iconProps}><path d="M9 18l6-6-6-6" /></svg>;
-const SwitchIcon = () => <svg {...iconProps}><path d="M8 7l-4 4 4 4M4 11h12M16 17l4-4-4-4M20 13H8" /></svg>;
-
-const items = [
-  { id: 'home', label: 'Home', icon: HomeIcon },
-  { id: 'inbox', label: 'Inbox', icon: InboxIcon, badge: '4' },
-  { id: 'calendar', label: 'Calendar', icon: CalendarIcon },
-  { id: 'team', label: 'Team', icon: UsersIcon },
-  { id: 'integrations', label: 'Integrations', icon: ZapIcon, badge: 'New' },
+const items: { id: string; label: string; icon: IconComponent; badge?: string }[] = [
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'inbox', label: 'Inbox', icon: Inbox, badge: '4' },
+  { id: 'calendar', label: 'Calendar', icon: Calendar },
+  { id: 'team', label: 'Team', icon: Users },
+  { id: 'integrations', label: 'Integrations', icon: Zap, badge: 'New' },
 ];
 
 const teams = [
@@ -125,8 +118,8 @@ function Floating({
             </div>
             <div style={{ fontSize: 11, color: 'var(--fg-muted)' }}>{team.plan} plan</div>
           </div>
-          <span style={{ color: 'var(--fg-muted)' }}>
-            <SwitchIcon />
+          <span style={{ color: 'var(--fg-muted)', display: 'inline-flex' }}>
+            <ArrowLeftRight size={16} aria-hidden="true" />
           </span>
         </Menu.Trigger>
         <Menu.Portal>
@@ -170,7 +163,7 @@ function Floating({
               }}
             >
               <span style={{ display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-                <Icon />
+                <Icon size={16} aria-hidden="true" />
               </span>
               <span style={{ flex: 1 }}>{item.label}</span>
               {item.badge && <Badge variant="soft">{item.badge}</Badge>}
@@ -191,8 +184,8 @@ function Floating({
               mate@matix.dev
             </div>
           </div>
-          <span style={{ color: 'var(--fg-muted)' }}>
-            <ChevronIcon />
+          <span style={{ color: 'var(--fg-muted)', display: 'inline-flex' }}>
+            <ChevronRight size={16} aria-hidden="true" />
           </span>
         </div>
       </div>

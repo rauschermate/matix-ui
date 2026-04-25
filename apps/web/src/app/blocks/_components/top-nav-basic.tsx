@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Search, Menu as MenuIcon, Bell } from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
 import { Badge } from '@matix/components/badge';
 import { Button } from '@matix/components/button';
@@ -9,29 +10,6 @@ import { Menu } from '@matix/components/menu';
 import { Drawer } from '@matix/components/drawer';
 import { NavigationMenu } from '@matix/components/navigation-menu';
 import { Separator } from '@matix/components/separator';
-
-// ── Icons ──────────────────────────────────────────────────────────
-
-const iconProps = {
-  width: 16,
-  height: 16,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.75,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-};
-
-const SearchIcon = () => (
-  <svg {...iconProps}><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" /></svg>
-);
-const MenuIcon = () => (
-  <svg {...iconProps}><path d="M3 6h18M3 12h18M3 18h18" /></svg>
-);
-const BellIcon = () => (
-  <svg {...iconProps}><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" /></svg>
-);
 
 // ── Block ──────────────────────────────────────────────────────────
 
@@ -84,10 +62,10 @@ function TopNav() {
         {/* Right cluster: search + notifications + avatar */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div className="top-nav-search" style={{ width: 240 }}>
-            <Input size="sm" placeholder="Search..." prefix={<SearchIcon />} />
+            <Input size="sm" placeholder="Search..." prefix={<Search size={16} aria-hidden="true" />} />
           </div>
           <Button variant="ghost" size="sm" aria-label="Notifications">
-            <BellIcon />
+            <Bell size={16} aria-hidden="true" />
           </Button>
           <UserMenu />
         </div>
@@ -231,7 +209,7 @@ function MobileNav() {
         <Drawer.Trigger
           render={
             <Button variant="ghost" size="sm" aria-label="Open menu">
-              <MenuIcon />
+              <MenuIcon size={16} aria-hidden="true" />
             </Button>
           }
         />
@@ -280,7 +258,7 @@ function MobileNav() {
             </div>
 
             <div>
-              <Input size="sm" placeholder="Search..." prefix={<SearchIcon />} />
+              <Input size="sm" placeholder="Search..." prefix={<Search size={16} aria-hidden="true" />} />
             </div>
           </Drawer.Popup>
         </Drawer.Portal>

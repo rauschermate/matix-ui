@@ -1,6 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ComponentType } from 'react';
+import {
+  Home,
+  Inbox,
+  Users,
+  Folder,
+  ChevronRight,
+  ChevronsUpDown,
+  Search,
+  Plus,
+  type LucideProps,
+} from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
 import { Badge } from '@matix/components/badge';
 import { Input } from '@matix/components/input';
@@ -9,50 +20,14 @@ import { Menu } from '@matix/components/menu';
 import { Collapsible } from '@matix/components/collapsible';
 import { ScrollArea } from '@matix/components/scroll-area';
 
-// ── Icons ──────────────────────────────────────────────────────────
-
-const iconProps = {
-  width: 16,
-  height: 16,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.75,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-};
-
-const HomeIcon = () => (
-  <svg {...iconProps}><path d="M3 11l9-8 9 8M5 10v10a1 1 0 001 1h4a1 1 0 001-1v-4a1 1 0 011-1h0a1 1 0 011 1v4a1 1 0 001 1h4a1 1 0 001-1V10" /></svg>
-);
-const InboxIcon = () => (
-  <svg {...iconProps}><path d="M22 12h-6l-2 3h-4l-2-3H2M5.5 5h13L22 12v6a2 2 0 01-2 2H4a2 2 0 01-2-2v-6L5.5 5z" /></svg>
-);
-const UsersIcon = () => (
-  <svg {...iconProps}><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" /></svg>
-);
-const FolderIcon = () => (
-  <svg {...iconProps}><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2v11z" /></svg>
-);
-const SettingsIcon = () => (
-  <svg {...iconProps}><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg>
-);
-const ChevronIcon = () => (
-  <svg {...iconProps}><path d="M9 18l6-6-6-6" /></svg>
-);
-const SearchIcon = () => (
-  <svg {...iconProps}><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" /></svg>
-);
-const PlusIcon = () => (
-  <svg {...iconProps}><path d="M12 5v14M5 12h14" /></svg>
-);
-
 // ── Data ───────────────────────────────────────────────────────────
+
+type IconComponent = ComponentType<LucideProps>;
 
 type NavItem = {
   id: string;
   label: string;
-  icon?: React.ComponentType;
+  icon?: IconComponent;
   badge?: string;
   children?: NavItem[];
 };
@@ -61,9 +36,9 @@ const sections: { title: string; items: NavItem[] }[] = [
   {
     title: 'Workspace',
     items: [
-      { id: 'home', label: 'Home', icon: HomeIcon },
-      { id: 'inbox', label: 'Inbox', icon: InboxIcon, badge: '12' },
-      { id: 'team', label: 'Team', icon: UsersIcon },
+      { id: 'home', label: 'Home', icon: Home },
+      { id: 'inbox', label: 'Inbox', icon: Inbox, badge: '12' },
+      { id: 'team', label: 'Team', icon: Users },
     ],
   },
   {
@@ -72,7 +47,7 @@ const sections: { title: string; items: NavItem[] }[] = [
       {
         id: 'matix',
         label: 'matix/ui',
-        icon: FolderIcon,
+        icon: Folder,
         children: [
           { id: 'components', label: 'Components' },
           { id: 'tokens', label: 'Tokens' },
@@ -82,7 +57,7 @@ const sections: { title: string; items: NavItem[] }[] = [
       {
         id: 'studio',
         label: 'Studio',
-        icon: FolderIcon,
+        icon: Folder,
         children: [
           { id: 'editor', label: 'Editor' },
           { id: 'preview', label: 'Preview' },
@@ -155,7 +130,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
         <Input
           size="sm"
           placeholder="Search..."
-          prefix={<SearchIcon />}
+          prefix={<Search size={16} aria-hidden="true" />}
         />
       </div>
 
@@ -196,7 +171,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
                       color: 'var(--fg-muted)',
                     }}
                   >
-                    <PlusIcon />
+                    <Plus size={14} aria-hidden="true" />
                   </button>
                 )}
               </div>
@@ -250,8 +225,8 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
                 mate@matix.dev
               </div>
             </div>
-            <span style={{ color: 'var(--fg-muted)', transform: 'rotate(-90deg)' }}>
-              <ChevronIcon />
+            <span style={{ color: 'var(--fg-muted)', display: 'inline-flex' }}>
+              <ChevronsUpDown size={16} aria-hidden="true" />
             </span>
           </Menu.Trigger>
           <Menu.Portal>
@@ -307,7 +282,7 @@ function NavButton({
     >
       {Icon && (
         <span style={{ display: 'grid', placeItems: 'center', color: 'inherit', flexShrink: 0 }}>
-          <Icon />
+          <Icon size={16} aria-hidden="true" />
         </span>
       )}
       <span style={{ flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -352,12 +327,12 @@ function NestedItem({
       >
         {Icon && (
           <span style={{ display: 'grid', placeItems: 'center', flexShrink: 0 }}>
-            <Icon />
+            <Icon size={16} aria-hidden="true" />
           </span>
         )}
         <span style={{ flex: 1, textAlign: 'left' }}>{item.label}</span>
-        <span style={{ color: 'var(--fg-muted)', transition: 'transform 200ms' }} className="nested-chevron">
-          <ChevronIcon />
+        <span style={{ color: 'var(--fg-muted)', transition: 'transform 200ms', display: 'inline-flex' }} className="nested-chevron">
+          <ChevronRight size={16} aria-hidden="true" />
         </span>
       </Collapsible.Trigger>
       <Collapsible.Panel>

@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { Menu } from 'lucide-react';
 
 export function DocsMobileNav({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
@@ -34,11 +35,7 @@ export function DocsMobileNav({ children }: { children: ReactNode }) {
         aria-expanded={open}
         onClick={() => setOpen(true)}
       >
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <line x1="3" y1="6" x2="21" y2="6" />
-          <line x1="3" y1="12" x2="21" y2="12" />
-          <line x1="3" y1="18" x2="21" y2="18" />
-        </svg>
+        <Menu size={18} aria-hidden="true" />
       </button>
       <div className="docs-mobile-drawer" data-open={open ? 'true' : 'false'} aria-hidden={!open}>
         <button

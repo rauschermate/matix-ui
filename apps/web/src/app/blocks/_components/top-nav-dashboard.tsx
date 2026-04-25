@@ -1,5 +1,6 @@
 'use client';
 
+import { Search, Bell, Plus, CircleHelp } from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
 import { Badge } from '@matix/components/badge';
 import { Button } from '@matix/components/button';
@@ -7,21 +8,6 @@ import { Input } from '@matix/components/input';
 import { Kbd } from '@matix/components/kbd';
 import { Menu } from '@matix/components/menu';
 import { Breadcrumb } from '@matix/components/breadcrumb';
-
-const iconProps = {
-  width: 16,
-  height: 16,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 1.75,
-  strokeLinecap: 'round' as const,
-  strokeLinejoin: 'round' as const,
-};
-const SearchIcon = () => <svg {...iconProps}><circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" /></svg>;
-const BellIcon = () => <svg {...iconProps}><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" /></svg>;
-const PlusIcon = () => <svg {...iconProps}><path d="M12 5v14M5 12h14" /></svg>;
-const HelpIcon = () => <svg {...iconProps}><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01" /></svg>;
 
 export function TopNavDashboardBlock() {
   return (
@@ -101,21 +87,21 @@ function DashboardNav() {
           <Input
             size="sm"
             placeholder="Search anything..."
-            prefix={<SearchIcon />}
+            prefix={<Search size={16} aria-hidden="true" />}
             suffix={<Kbd>⌘K</Kbd>}
           />
         </div>
 
         <Button variant="solid" size="sm">
-          <PlusIcon />
+          <Plus size="1em" aria-hidden="true" />
           New
         </Button>
 
         <Button variant="ghost" size="sm" aria-label="Help">
-          <HelpIcon />
+          <CircleHelp size="1em" aria-hidden="true" />
         </Button>
         <Button variant="ghost" size="sm" aria-label="Notifications">
-          <BellIcon />
+          <Bell size="1em" aria-hidden="true" />
         </Button>
 
         <Menu.Root>
