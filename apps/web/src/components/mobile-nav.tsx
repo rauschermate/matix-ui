@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, ChevronRight, ChevronLeft, Sun, Moon, Check } from 'lucide-react';
+import { IconButton } from '@matix/components/icon-button';
 import { Drawer } from '@matix/components/drawer';
 import { useSiteTheme } from '@/lib/use-site-theme';
 import { TopNavSearch } from './top-nav-search';
@@ -53,9 +54,9 @@ export function MobileNav({
     <Drawer.Root open={open} onOpenChange={setOpen}>
       <Drawer.Trigger
         render={
-          <button
-            type="button"
-            className="mobile-nav-trigger"
+          <IconButton
+            variant="ghost"
+            size="sm"
             aria-label="Open navigation"
           />
         }

@@ -17,7 +17,9 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="site-header-inner">
         <div className="site-header-left">
-          <MobileNav categories={categories} index={searchIndex} />
+          <span className="site-header-mobile-nav">
+            <MobileNav categories={categories} index={searchIndex} />
+          </span>
           <Link href="/" className="site-logo">
             matix<span>/ui</span>
           </Link>
@@ -40,8 +42,12 @@ export function SiteHeader() {
           <span className="site-header-search">
             <TopNavSearch index={searchIndex} />
           </span>
-          <ThemePicker />
-          <AppearanceSwitcher />
+          <span className="site-header-theme-picker">
+            <ThemePicker />
+          </span>
+          <span className="site-header-appearance">
+            <AppearanceSwitcher />
+          </span>
           <Suspense>
             <GitHubStars />
           </Suspense>

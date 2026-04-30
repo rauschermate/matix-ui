@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Palette, Check } from 'lucide-react';
+import { IconButton } from '@matix/components/icon-button';
 import { Popover } from '@matix/components/popover';
 import { useSiteTheme } from '@/lib/use-site-theme';
 
@@ -14,9 +15,9 @@ export function ThemePicker() {
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
         render={
-          <button
-            type="button"
-            className="theme-picker-trigger"
+          <IconButton
+            variant="ghost"
+            size="sm"
             aria-label={`Theme: ${active?.name ?? 'Modern'}`}
             title={`Theme: ${active?.name ?? 'Modern'}`}
           />

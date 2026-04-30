@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { neumorphTheme } from '@matix/tokens/themes/neumorph';
+import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type { ThemeDefinition, ThemeSliderControl, ThemeColorControl } from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { ControlsPanel } from './controls-panel';
@@ -11,7 +12,7 @@ import { ComponentPreview } from './component-preview';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
-const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme];
+const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme, claymorphicTheme];
 
 // ── Google Fonts ────────────────────────────────────────────────────────────
 
@@ -217,10 +218,12 @@ export function CustomizePage() {
 
   const isGlass = theme.id === 'liquid-glass';
   const isNeumorph = theme.id === 'neumorph';
+  const isClay = theme.id === 'claymorphic';
   const previewClasses = [
     'customize-preview',
     isGlass ? 'customize-preview-glass' : '',
     isNeumorph ? 'customize-preview-neumorph' : '',
+    isClay ? 'customize-preview-clay' : '',
   ]
     .filter(Boolean)
     .join(' ');

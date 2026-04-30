@@ -48,6 +48,9 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['2.5'],
     fontSize: fontSize.sm,
+    ':focus-visible': {
+      boxShadow: `0 0 0 1px ${String(colors.bgBase)}, 0 0 0 2px ${String(colors.borderFocus)}`,
+    },
   },
   md: {
     paddingBlock: spacing['2'],
@@ -62,7 +65,7 @@ export const styles = stylex.create({
 
   // Adornment padding adjustments
   withPrefix: {
-    paddingInlineStart: spacing['8'],
+    paddingInlineStart: spacing['7'],
   },
   withSuffix: {
     paddingInlineEnd: spacing['8'],
@@ -71,6 +74,8 @@ export const styles = stylex.create({
   // Adornment containers
   adornment: {
     position: 'absolute',
+    top: 0,
+    bottom: 0,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -82,7 +87,7 @@ export const styles = stylex.create({
     insetInlineStart: spacing['2.5'],
   },
   suffixAdornment: {
-    insetInlineEnd: spacing['2.5'],
+    insetInlineEnd: spacing['2'],
   },
 
   // Invalid state

@@ -69,6 +69,10 @@
     "./themes/neumorph": {
       "development": "./src/themes/neumorph.ts",
       "default": "./src/themes/neumorph.ts"
+    },
+    "./themes/claymorphic": {
+      "development": "./src/themes/claymorphic.ts",
+      "default": "./src/themes/claymorphic.ts"
     }
   },
   "files": ["dist", "src"],

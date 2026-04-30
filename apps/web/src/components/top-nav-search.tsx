@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
+import { Input } from '@matix/components/input';
+import { Kbd } from '@matix/components/kbd';
 import type { SearchEntry } from '@/lib/search-index';
 
 interface TopNavSearchProps {
@@ -107,14 +109,13 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
 
   return (
     <div className="top-nav-search" ref={wrapRef}>
-      <Search className="top-nav-search-icon" size={14} aria-hidden="true" />
-      <input
+      <Input
         ref={inputRef}
         type="search"
-        className="top-nav-search-input"
+        size="sm"
         placeholder="Search..."
         value={query}
-        onChange={(e) => {
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
           setQuery(e.target.value);
           setOpen(true);
         }}
@@ -123,8 +124,13 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
         aria-label="Search"
         aria-autocomplete="list"
         aria-expanded={showDropdown}
+        prefix={<Search size={14} aria-hidden="true" />}
+        suffix={
+          <span className="top-nav-search-kbd-slot" aria-hidden="true">
+            <Kbd>⌘K</Kbd>
+          </span>
+        }
       />
-      <kbd className="top-nav-search-kbd" aria-hidden="true">⌘K</kbd>
       {showDropdown && (
         <div className="top-nav-search-results" role="listbox" ref={listRef}>
           {results.length === 0 ? (

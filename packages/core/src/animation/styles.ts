@@ -80,7 +80,7 @@ const spin = stylex.keyframes({
 
 export const animationStyles = stylex.create({
   transition: {
-    transitionProperty: 'background-color, color, border-color, opacity, box-shadow, transform',
+    transitionProperty: 'background-color, background-image, color, border-color, opacity, box-shadow, transform, backdrop-filter',
     transitionDuration: {
       default:    motion.durationFast,
       [NO_MOTION]: '0s',

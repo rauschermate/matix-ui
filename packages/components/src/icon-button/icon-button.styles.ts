@@ -3,6 +3,9 @@ import { colors } from '@matix/tokens/colors.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 
 export const styles = stylex.create({
+  // Theme-driven visual hooks. Themes set the `--mtx-btn-*` custom properties on
+  // `:root[data-theme="..."]`; the component consumes them with safe fallbacks
+  // so the modern theme (no overrides) renders cleanly.
   base: {
     display: 'inline-flex',
     alignItems: 'center',
@@ -17,6 +20,29 @@ export const styles = stylex.create({
     outline: 'none',
     padding: 0,
     WebkitTapHighlightColor: 'transparent',
+    backgroundImage: {
+      default: 'var(--mtx-btn-image, none)',
+      ':hover':  'var(--mtx-btn-image-hover, var(--mtx-btn-image, none))',
+      ':active': 'var(--mtx-btn-image-active, var(--mtx-btn-image, none))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-btn-shadow, none)',
+      ':hover':  'var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none))',
+      ':active': 'var(--mtx-btn-shadow-active, var(--mtx-btn-shadow, none))',
+    },
+    transform: {
+      default: 'var(--mtx-btn-transform, none)',
+      ':hover':  'var(--mtx-btn-transform-hover, none)',
+      ':active': 'var(--mtx-btn-transform-active, none)',
+    },
+    backdropFilter: {
+      default: 'var(--mtx-btn-backdrop-filter, none)',
+      ':hover': 'var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none))',
+    },
+    WebkitBackdropFilter: {
+      default: 'var(--mtx-btn-backdrop-filter, none)',
+      ':hover': 'var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none))',
+    },
   },
 
   // ── Variants ──
@@ -27,6 +53,16 @@ export const styles = stylex.create({
       ':active': colors.accentActive,
     },
     color: colors.accentFg,
+    backgroundImage: {
+      default: 'var(--mtx-btn-solid-image, var(--mtx-btn-image, none))',
+      ':hover':  'var(--mtx-btn-solid-image-hover, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
+      ':active': 'var(--mtx-btn-solid-image-active, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none))',
+      ':hover':  'var(--mtx-btn-solid-shadow-hover, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
+      ':active': 'var(--mtx-btn-solid-shadow-active, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
+    },
   },
   outline: {
     backgroundColor: {

@@ -4,10 +4,11 @@ import { useEffect, useState, useCallback, useRef } from 'react';
 import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { neumorphTheme } from '@matix/tokens/themes/neumorph';
+import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { resolveTokens } from '@/app/customize/token-resolver';
 
-const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme];
+const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme, claymorphicTheme];
 const STORAGE_KEY = 'theme';
 const PREV_VARS_KEY = 'siteThemeVars';
 

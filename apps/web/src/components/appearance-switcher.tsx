@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { Sun, Moon } from 'lucide-react';
+import { IconButton } from '@matix/components/icon-button';
 
 type Appearance = 'light' | 'dark';
 
@@ -25,9 +26,10 @@ export function AppearanceSwitcher() {
   }
 
   return (
-    <button
+    <IconButton
+      variant="ghost"
+      size="sm"
       onClick={toggle}
-      className="appearance-switcher"
       aria-label={`Switch to ${appearance === 'light' ? 'dark' : 'light'} mode`}
       title={appearance === 'light' ? 'Dark mode' : 'Light mode'}
     >
@@ -36,6 +38,6 @@ export function AppearanceSwitcher() {
       ) : (
         <Moon size={16} aria-hidden="true" />
       )}
-    </button>
+    </IconButton>
   );
 }
