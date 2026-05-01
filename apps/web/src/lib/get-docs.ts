@@ -230,6 +230,7 @@ export function getDocFull(slug: string): DocFull | null {
           i++;
         }
       }
+      i--;
       continue;
     }
 
@@ -238,7 +239,7 @@ export function getDocFull(slug: string): DocFull | null {
       i++;
       const result = parseAccessibilityNotes(lines, i);
       accessibilityNotes = result.notes;
-      i = result.endIdx;
+      i = result.endIdx - 1;
       continue;
     }
 
