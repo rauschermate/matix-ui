@@ -27,8 +27,8 @@ export function SiteHeader() {
             <Link href="/docs/button" className="site-nav-link">
               Components
             </Link>
-            <Link href="/colors" className="site-nav-link">
-              Colors
+            <Link href="/tokens" className="site-nav-link">
+              Tokens
             </Link>
             <Link href="/examples" className="site-nav-link">
               Examples

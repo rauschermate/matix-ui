@@ -9,7 +9,6 @@ export const styles = stylex.create({
   inline: {
     display: 'inline',
     fontFamily: fontFamily.mono,
-    fontSize: '0.875em', // relative to parent — scales with surrounding text
     fontWeight: fontWeight.normal,
     color: colors.fgSubtle,
     backgroundColor: colors.bgSubtle,
@@ -22,17 +21,26 @@ export const styles = stylex.create({
     wordBreak: 'break-all',
   },
 
+  // Inline sizes — relative to surrounding text so they scale with prose
+  inlineSm: { fontSize: '0.75em' },
+  inlineMd: { fontSize: '0.875em' },
+  inlineLg: { fontSize: '1em' },
+
   // Block code (pre > code)
   block: {
     display: 'block',
     fontFamily: fontFamily.mono,
-    fontSize: fontSize.sm,
     fontWeight: fontWeight.normal,
     color: colors.fgBase,
     lineHeight: lineHeight.relaxed,
     wordBreak: 'break-all',
     whiteSpace: 'pre-wrap',
   },
+
+  // Block sizes — absolute via the type scale
+  blockSm: { fontSize: fontSize.xs },
+  blockMd: { fontSize: fontSize.sm },
+  blockLg: { fontSize: fontSize.base },
 
   // Pre wrapper for block code
   pre: {

@@ -84,7 +84,7 @@ export function MobileNav({
                   </button>
                 </li>
                 <li>
-                  <Link href="/colors" className="mobile-nav-row">Colors</Link>
+                  <Link href="/tokens" className="mobile-nav-row">Tokens</Link>
                 </li>
                 <li>
                   <Link href="/examples" className="mobile-nav-row">Examples</Link>

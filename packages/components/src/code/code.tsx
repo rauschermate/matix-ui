@@ -7,22 +7,38 @@ import { styles } from './code.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
+type CodeSize = 'sm' | 'md' | 'lg';
+
 interface CodeProps extends Omit<HTMLAttributes<HTMLElement>, 'className' | 'style'> {
   children: ReactNode;
+  size?: CodeSize;
   sx?: StyleXStyles;
 }
 
 interface PreProps extends Omit<HTMLAttributes<HTMLPreElement>, 'className' | 'style'> {
   children: ReactNode;
+  size?: CodeSize;
   sx?: StyleXStyles;
 }
 
+const inlineSizeStyles = {
+  sm: styles.inlineSm,
+  md: styles.inlineMd,
+  lg: styles.inlineLg,
+} as const;
+
+const blockSizeStyles = {
+  sm: styles.blockSm,
+  md: styles.blockMd,
+  lg: styles.blockLg,
+} as const;
+
 // ── Code (inline) ─────────────────────────────────────────────────
 
-export function Code({ children, sx: overrideSx, ...props }: CodeProps) {
+export function Code({ children, size = 'md', sx: overrideSx, ...props }: CodeProps) {
   return (
     <code
-      {...stylex.props(styles.inline, overrideSx)}
+      {...stylex.props(styles.inline, inlineSizeStyles[size], overrideSx)}
       {...props}
     >
       {children}
@@ -33,13 +49,13 @@ export function Code({ children, sx: overrideSx, ...props }: CodeProps) {
 // ── Code.Block ────────────────────────────────────────────────────
 // For multi-line code blocks. Wraps in <pre> automatically.
 
-function CodeBlock({ children, sx: overrideSx, ...props }: PreProps) {
+function CodeBlock({ children, size = 'md', sx: overrideSx, ...props }: PreProps) {
   return (
     <pre
       {...stylex.props(styles.pre, overrideSx)}
       {...props}
     >
-      <code {...stylex.props(styles.block)}>
+      <code {...stylex.props(styles.block, blockSizeStyles[size])}>
         {children}
       </code>
     </pre>

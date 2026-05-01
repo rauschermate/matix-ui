@@ -43,11 +43,11 @@ const STATIC_ENTRIES: SearchEntry[] = [
     keywords: 'bundle size speed',
   },
   {
-    title: 'Colors',
-    description: 'Full color palette and semantic tokens',
-    url: '/colors',
+    title: 'Tokens',
+    description: 'All design tokens — colors, spacing, radii, typography, shadows, motion, z-index',
+    url: '/tokens',
     section: 'Reference',
-    keywords: 'palette tokens',
+    keywords: 'palette tokens colors spacing radii typography shadows motion z-index',
   },
   {
     title: 'Customize',
