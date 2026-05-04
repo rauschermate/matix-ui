@@ -46,6 +46,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['3'],
     paddingInline: spacing['4'],
     backgroundColor: surface.bg,
+    backgroundImage: surface.bg,
     backdropFilter: surface.blur,
     WebkitBackdropFilter: surface.blur,
     borderWidth: surface.borderWidth,

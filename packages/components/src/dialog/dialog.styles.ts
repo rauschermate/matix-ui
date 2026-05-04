@@ -44,6 +44,7 @@ export const styles = stylex.create({
     transform: 'translate(-50%, -50%)',
     zIndex: 51,
     backgroundColor: surface.bg,
+    backgroundImage: surface.bg,
     backdropFilter: surface.blur,
     WebkitBackdropFilter: surface.blur,
     borderWidth: surface.borderWidth,

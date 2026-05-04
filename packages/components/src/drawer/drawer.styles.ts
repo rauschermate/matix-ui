@@ -71,6 +71,7 @@ export const styles = stylex.create({
     position: 'fixed',
     zIndex: 51,
     backgroundColor: surface.bg,
+    backgroundImage: surface.bg,
     backdropFilter: surface.blur,
     WebkitBackdropFilter: surface.blur,
     borderStyle: 'solid',

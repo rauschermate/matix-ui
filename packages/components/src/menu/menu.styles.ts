@@ -23,6 +23,7 @@ export const styles = stylex.create({
     zIndex: 50,
     minWidth: '160px',
     backgroundColor: surface.bg,
+    backgroundImage: surface.bg,
     backdropFilter: surface.blur,
     WebkitBackdropFilter: surface.blur,
     borderWidth: surface.borderWidth,

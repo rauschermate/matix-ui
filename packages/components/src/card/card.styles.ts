@@ -9,6 +9,7 @@ import { surface } from '@matix/tokens/surface.stylex';
 export const styles = stylex.create({
   root: {
     backgroundColor: surface.bg,
+    backgroundImage: surface.bg,
     backdropFilter: surface.blur,
     WebkitBackdropFilter: surface.blur,
     borderWidth: surface.borderWidth,
