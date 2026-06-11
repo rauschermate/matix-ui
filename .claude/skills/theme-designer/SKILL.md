@@ -10,6 +10,7 @@ Skill for analyzing visual design styles and translating them into concrete mati
 ## When to Apply
 
 Use this skill when:
+
 - Creating a new prebuilt theme for matix/ui
 - Analyzing a design style (e.g., "brutalist", "neomorphic", "liquid glass", "retro")
 - Translating a screenshot or design reference into theme tokens
@@ -21,22 +22,23 @@ Use this skill when:
 
 Research the visual characteristics of the requested style. Identify:
 
-| Property | What to determine |
-|---|---|
-| **Surfaces** | Solid, semi-transparent, gradient, or textured? What opacity? |
-| **Blur** | Does the style use backdrop blur? How much? |
-| **Borders** | Solid, subtle, glowing, thick, none? |
-| **Shadows** | Sharp/deep, soft/diffuse, inner glow, none? |
-| **Colors** | Monochrome, vibrant, pastel, high-contrast? |
-| **Radii** | Sharp (0-4px), rounded (6-12px), pill (16px+)? |
-| **Typography** | Weight emphasis? Letter spacing? Size scaling? |
-| **Motion** | Snappy, smooth, bouncy, minimal? |
+| Property       | What to determine                                             |
+| -------------- | ------------------------------------------------------------- |
+| **Surfaces**   | Solid, semi-transparent, gradient, or textured? What opacity? |
+| **Blur**       | Does the style use backdrop blur? How much?                   |
+| **Borders**    | Solid, subtle, glowing, thick, none?                          |
+| **Shadows**    | Sharp/deep, soft/diffuse, inner glow, none?                   |
+| **Colors**     | Monochrome, vibrant, pastel, high-contrast?                   |
+| **Radii**      | Sharp (0-4px), rounded (6-12px), pill (16px+)?                |
+| **Typography** | Weight emphasis? Letter spacing? Size scaling?                |
+| **Motion**     | Snappy, smooth, bouncy, minimal?                              |
 
 ### 2. Map to Token Groups
 
 matix/ui has these token groups (all in `packages/tokens/src/`):
 
 **Surface tokens** (`surface.stylex.ts`) — the primary theme lever:
+
 - `surface.bg` — surface background (solid or semi-transparent)
 - `surface.bgSubtle` — subtle surface variant
 - `surface.blur` — `backdrop-filter` value (`none`, `blur(Npx)`, `blur(Npx) saturate(N)`)
@@ -46,6 +48,7 @@ matix/ui has these token groups (all in `packages/tokens/src/`):
 - `surface.innerGlow` — inner highlight effect
 
 **Color tokens** (`colors.stylex.ts`) — 30 tokens:
+
 - Backgrounds: `bgBase`, `bgSubtle`, `bgMuted`, `bgInverse`
 - Foregrounds: `fgBase`, `fgSubtle`, `fgMuted`, `fgInverse`
 - Accent: `accent`, `accentFg`, `accentHover`, `accentActive`
@@ -54,19 +57,23 @@ matix/ui has these token groups (all in `packages/tokens/src/`):
 - Overlay: `overlay`
 
 **Shadow tokens** (`shadows.stylex.ts`):
+
 - Scale: `xs`, `sm`, `md`, `lg`, `xl`
 - Focus rings: `ring`, `ringDestructive`
 
 **Radii tokens** (`radii.stylex.ts`):
+
 - Scale: `none`, `sm`, `md`, `lg`, `xl`, `2xl`, `full`
 
 **Typography** (`typography.stylex.ts`):
+
 - `fontSize`: xs (12px) through 5xl (48px)
 - `fontWeight`: normal, medium, semibold, bold
 - `lineHeight`: tight, snug, normal, relaxed
 - `fontFamily`: sans, mono
 
 **Motion** (`motion.stylex.ts`):
+
 - Durations: instant, fast, normal, slow, slower, lazy
 - Easings: enter, exit, default, spring, iOS
 
@@ -91,12 +98,12 @@ Token keys use the `group.property` format: `colors.accent`, `surface.bg`, `shad
 
 Choose controls that are meaningful for this specific style. Examples:
 
-| Style | Meaningful controls |
-|---|---|
-| Glass | Blur intensity, surface opacity, border glow, tint color, radius |
-| Brutalist | Border thickness, shadow offset, primary color, contrast |
-| Neomorphic | Light source angle, depth, base color, radius |
-| Retro | Palette picker, pixel grid, border style |
+| Style      | Meaningful controls                                              |
+| ---------- | ---------------------------------------------------------------- |
+| Glass      | Blur intensity, surface opacity, border glow, tint color, radius |
+| Brutalist  | Border thickness, shadow offset, primary color, contrast         |
+| Neomorphic | Light source angle, depth, base color, radius                    |
+| Retro      | Palette picker, pixel grid, border style                         |
 
 Each control maps to one or more token keys via transform functions.
 

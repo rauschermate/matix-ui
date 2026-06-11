@@ -43,12 +43,7 @@ function DialogRoot(props: DialogRootProps) {
 }
 
 function DialogTrigger({ sx: overrideSx, ...props }: DialogTriggerProps) {
-  return (
-    <DialogPrimitive.Trigger
-      {...(overrideSx ? stylex.props(overrideSx) : {})}
-      {...props}
-    />
-  );
+  return <DialogPrimitive.Trigger {...(overrideSx ? stylex.props(overrideSx) : {})} {...props} />;
 }
 
 function DialogPortal(props: DialogPrimitive.Portal.Props) {
@@ -61,11 +56,7 @@ function DialogBackdrop({ sx: overrideSx, ...props }: DialogBackdropProps) {
 
   return (
     <DialogPrimitive.Backdrop
-      {...stylex.props(
-        styles.backdrop,
-        shouldAnimate && overlayAnimations.backdrop,
-        overrideSx,
-      )}
+      {...stylex.props(styles.backdrop, shouldAnimate && overlayAnimations.backdrop, overrideSx)}
       {...props}
     />
   );
@@ -77,11 +68,7 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
 
   return (
     <DialogPrimitive.Popup
-      {...stylex.props(
-        styles.popup,
-        shouldAnimate && overlayAnimations.popup,
-        overrideSx,
-      )}
+      {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
     >
       {children}
@@ -90,20 +77,12 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
 }
 
 function DialogTitle({ sx: overrideSx, ...props }: DialogTitleProps) {
-  return (
-    <DialogPrimitive.Title
-      {...stylex.props(styles.title, overrideSx)}
-      {...props}
-    />
-  );
+  return <DialogPrimitive.Title {...stylex.props(styles.title, overrideSx)} {...props} />;
 }
 
 function DialogDescription({ sx: overrideSx, ...props }: DialogDescriptionProps) {
   return (
-    <DialogPrimitive.Description
-      {...stylex.props(styles.description, overrideSx)}
-      {...props}
-    />
+    <DialogPrimitive.Description {...stylex.props(styles.description, overrideSx)} {...props} />
   );
 }
 

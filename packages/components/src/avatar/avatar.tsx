@@ -33,22 +33,12 @@ interface AvatarProps {
 // in a client context. For a fully controlled experience, see the client-side
 // Avatar variant in a future iteration.
 
-export function Avatar({
-  src,
-  alt = '',
-  fallback,
-  size = 'md',
-  sx: overrideSx,
-}: AvatarProps) {
+export function Avatar({ src, alt = '', fallback, size = 'md', sx: overrideSx }: AvatarProps) {
   return (
     <span
       role="img"
       aria-label={alt || undefined}
-      {...stylex.props(
-        styles.root,
-        styles[size],
-        overrideSx,
-      )}
+      {...stylex.props(styles.root, styles[size], overrideSx)}
     >
       {/* Fallback layer — always rendered, sits behind the image */}
       {fallback != null && (
@@ -59,11 +49,7 @@ export function Avatar({
       {/* Image layer — overlays the fallback when it loads successfully */}
       {src && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={src}
-          alt={alt}
-          {...stylex.props(styles.image)}
-        />
+        <img src={src} alt={alt} {...stylex.props(styles.image)} />
       )}
     </span>
   );

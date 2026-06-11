@@ -18,34 +18,32 @@ interface IconButtonProps extends Omit<ButtonPrimitive.Props, 'className'> {
   sx?: StyleXStyles;
 }
 
-export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
-  function IconButton(
-    { variant = 'ghost', size = 'md', sx: overrideSx, disabled, children, ...props },
-    ref,
-  ) {
-    return (
-      <ButtonPrimitive
-        ref={ref}
-        disabled={disabled}
-        data-variant={variant}
-        data-size={size}
-        className={(state) =>
-          stylex.props(
-            styles.base,
-            styles[variant],
-            styles[size],
-            animationStyles.transition,
-            state.disabled && styles.disabled,
-            styles.focusVisible,
-            overrideSx,
-          ).className
-        }
-        {...props}
-      >
-        {children}
-      </ButtonPrimitive>
-    );
-  },
-);
+export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+  { variant = 'ghost', size = 'md', sx: overrideSx, disabled, children, ...props },
+  ref,
+) {
+  return (
+    <ButtonPrimitive
+      ref={ref}
+      disabled={disabled}
+      data-variant={variant}
+      data-size={size}
+      className={(state) =>
+        stylex.props(
+          styles.base,
+          styles[variant],
+          styles[size],
+          animationStyles.transition,
+          state.disabled && styles.disabled,
+          styles.focusVisible,
+          overrideSx,
+        ).className
+      }
+      {...props}
+    >
+      {children}
+    </ButtonPrimitive>
+  );
+});
 
 IconButton.displayName = 'IconButton';

@@ -18,7 +18,7 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  sm: { width: spacing['8'],  height: spacing['8'],  fontSize: fontSize.xs },
+  sm: { width: spacing['8'], height: spacing['8'], fontSize: fontSize.xs },
   md: { width: spacing['10'], height: spacing['10'], fontSize: fontSize.base },
   lg: { width: spacing['12'], height: spacing['12'], fontSize: fontSize.lg },
 

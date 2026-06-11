@@ -11,9 +11,7 @@ export function CardDefault() {
           <Card.Title>Project Alpha</Card.Title>
           <Card.Description>A brief summary of the project.</Card.Description>
         </Card.Header>
-        <Card.Body>
-          Card body content goes here.
-        </Card.Body>
+        <Card.Body>Card body content goes here.</Card.Body>
       </Card>
     </div>
   );
@@ -83,8 +81,12 @@ export function CardStructured() {
         </Card.Header>
         <Card.Body>You have 12 active members across 3 roles.</Card.Body>
         <Card.Footer>
-          <Button variant="ghost" size="sm">Cancel</Button>
-          <Button variant="solid" size="sm">Save</Button>
+          <Button variant="ghost" size="sm">
+            Cancel
+          </Button>
+          <Button variant="solid" size="sm">
+            Save
+          </Button>
         </Card.Footer>
       </Card>
     </div>

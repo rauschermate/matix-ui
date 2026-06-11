@@ -8,16 +8,12 @@ import { Field } from '@matix/components/field';
 export function PopoverDefault() {
   return (
     <Popover.Root>
-      <Popover.Trigger render={<Button variant="outline" />}>
-        Open popover
-      </Popover.Trigger>
+      <Popover.Trigger render={<Button variant="outline" />}>Open popover</Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner sideOffset={8}>
           <Popover.Popup>
             <Popover.Title>Dimensions</Popover.Title>
-            <Popover.Description>
-              Set the dimensions for the layer.
-            </Popover.Description>
+            <Popover.Description>Set the dimensions for the layer.</Popover.Description>
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>
@@ -46,16 +42,12 @@ import { Button } from '@matix/components/button';
 export function PopoverWithArrow() {
   return (
     <Popover.Root>
-      <Popover.Trigger render={<Button variant="outline" />}>
-        With arrow
-      </Popover.Trigger>
+      <Popover.Trigger render={<Button variant="outline" />}>With arrow</Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner sideOffset={8}>
           <Popover.Popup arrow>
             <Popover.Title>Pointer</Popover.Title>
-            <Popover.Description>
-              Pass arrow to show a directional pointer.
-            </Popover.Description>
+            <Popover.Description>Pass arrow to show a directional pointer.</Popover.Description>
           </Popover.Popup>
         </Popover.Positioner>
       </Popover.Portal>
@@ -83,9 +75,7 @@ type Side = 'top' | 'right' | 'bottom' | 'left';
 function SidePopover({ side }: { side: Side }) {
   return (
     <Popover.Root>
-      <Popover.Trigger render={<Button variant="outline" />}>
-        {side}
-      </Popover.Trigger>
+      <Popover.Trigger render={<Button variant="outline" />}>{side}</Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side={side} sideOffset={8}>
           <Popover.Popup>
@@ -131,9 +121,7 @@ export const PopoverPositionsCode = `<Popover.Root>
 export function PopoverWithForm() {
   return (
     <Popover.Root>
-      <Popover.Trigger render={<Button variant="outline" />}>
-        Edit profile
-      </Popover.Trigger>
+      <Popover.Trigger render={<Button variant="outline" />}>Edit profile</Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner sideOffset={8}>
           <Popover.Popup>
@@ -149,9 +137,7 @@ export function PopoverWithForm() {
                 <Input defaultValue="@ada" />
               </Field>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
-                <Popover.Close render={<Button variant="ghost" size="sm" />}>
-                  Cancel
-                </Popover.Close>
+                <Popover.Close render={<Button variant="ghost" size="sm" />}>Cancel</Popover.Close>
                 <Popover.Close render={<Button size="sm" />}>Save</Popover.Close>
               </div>
             </div>

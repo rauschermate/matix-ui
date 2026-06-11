@@ -4,13 +4,13 @@ A modern React component library built on [Base UI](https://base-ui.com) and [St
 
 ## Packages
 
-| Package | Description |
-|---------|-------------|
-| `@matix/tokens` | Design tokens via StyleX `defineVars` — colors, spacing, radii, typography, motion, shadows, z-index |
-| `@matix/core` | Shared utilities — `sx()` style helper, animation keyframes, `MatixProvider`, hooks |
-| `@matix/components` | 35+ styled components built on Base UI headless primitives |
-| `@matix/charts` | Chart components powered by uPlot with StyleX theming |
-| `@matix/cli` | CLI for scaffolding and adding components |
+| Package             | Description                                                                                          |
+| ------------------- | ---------------------------------------------------------------------------------------------------- |
+| `@matix/tokens`     | Design tokens via StyleX `defineVars` — colors, spacing, radii, typography, motion, shadows, z-index |
+| `@matix/core`       | Shared utilities — `sx()` style helper, animation keyframes, `MatixProvider`, hooks                  |
+| `@matix/components` | 35+ styled components built on Base UI headless primitives                                           |
+| `@matix/charts`     | Chart components powered by uPlot with StyleX theming                                                |
+| `@matix/cli`        | CLI for scaffolding and adding components                                                            |
 
 ## Components
 

@@ -18,11 +18,7 @@ export function CopyButton({ text }: CopyButtonProps) {
 
   return (
     <button className="copy-btn" onClick={copy} aria-label="Copy code">
-      {copied ? (
-        <Check size={14} aria-hidden="true" />
-      ) : (
-        <Copy size={14} aria-hidden="true" />
-      )}
+      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
     </button>
   );
 }

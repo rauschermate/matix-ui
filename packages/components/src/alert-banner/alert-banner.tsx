@@ -60,24 +60,13 @@ export function AlertBanner({
   const Icon = variantIcons[variant];
 
   return (
-    <div
-      role={roleMap[variant]}
-      {...stylex.props(
-        styles.root,
-        styles[variant],
-        overrideSx,
-      )}
-    >
+    <div role={roleMap[variant]} {...stylex.props(styles.root, styles[variant], overrideSx)}>
       <span {...stylex.props(styles.iconWrapper, variantIconStyles[variant])}>
         <Icon size={16} />
       </span>
       <div {...stylex.props(styles.content)}>
-        {title != null && (
-          <div {...stylex.props(styles.title)}>{title}</div>
-        )}
-        {description != null && (
-          <div {...stylex.props(styles.description)}>{description}</div>
-        )}
+        {title != null && <div {...stylex.props(styles.title)}>{title}</div>}
+        {description != null && <div {...stylex.props(styles.description)}>{description}</div>}
         {children}
       </div>
     </div>

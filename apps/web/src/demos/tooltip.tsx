@@ -7,9 +7,7 @@ export function TooltipDefault() {
   return (
     <div style={{ display: 'flex', gap: 16 }}>
       <Tooltip.Root>
-        <Tooltip.Trigger render={<Button variant="outline" />}>
-          Hover me
-        </Tooltip.Trigger>
+        <Tooltip.Trigger render={<Button variant="outline" />}>Hover me</Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner>
             <Tooltip.Popup>This is a tooltip</Tooltip.Popup>
@@ -38,9 +36,7 @@ type Side = 'top' | 'right' | 'bottom' | 'left';
 function SideTooltip({ side }: { side: Side }) {
   return (
     <Tooltip.Root>
-      <Tooltip.Trigger render={<Button variant="outline" />}>
-        {side}
-      </Tooltip.Trigger>
+      <Tooltip.Trigger render={<Button variant="outline" />}>{side}</Tooltip.Trigger>
       <Tooltip.Portal>
         <Tooltip.Positioner side={side} sideOffset={8}>
           <Tooltip.Popup>On {side}</Tooltip.Popup>
@@ -83,9 +79,7 @@ export function TooltipNoArrow() {
   return (
     <div style={{ display: 'flex', gap: 16 }}>
       <Tooltip.Root>
-        <Tooltip.Trigger render={<Button variant="outline" />}>
-          Without arrow
-        </Tooltip.Trigger>
+        <Tooltip.Trigger render={<Button variant="outline" />}>Without arrow</Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner sideOffset={6}>
             <Tooltip.Popup arrow={false}>Clean label tooltip</Tooltip.Popup>

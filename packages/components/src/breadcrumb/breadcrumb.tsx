@@ -23,20 +23,11 @@ interface SxProps {
 // Semantic <nav aria-label="breadcrumb">. Contains a Breadcrumb.List.
 
 interface BreadcrumbRootProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'className' | 'style'>,
-    SxProps {}
+  extends Omit<HTMLAttributes<HTMLElement>, 'className' | 'style'>, SxProps {}
 
-export function Breadcrumb({
-  sx: overrideSx,
-  children,
-  ...props
-}: BreadcrumbRootProps) {
+export function Breadcrumb({ sx: overrideSx, children, ...props }: BreadcrumbRootProps) {
   return (
-    <nav
-      aria-label="breadcrumb"
-      {...stylex.props(styles.root, overrideSx)}
-      {...props}
-    >
+    <nav aria-label="breadcrumb" {...stylex.props(styles.root, overrideSx)} {...props}>
       {children}
     </nav>
   );
@@ -45,14 +36,9 @@ export function Breadcrumb({
 // ── Breadcrumb.List ────────────────────────────────────────────────
 
 interface BreadcrumbListProps
-  extends Omit<OlHTMLAttributes<HTMLOListElement>, 'className' | 'style'>,
-    SxProps {}
+  extends Omit<OlHTMLAttributes<HTMLOListElement>, 'className' | 'style'>, SxProps {}
 
-function BreadcrumbList({
-  sx: overrideSx,
-  children,
-  ...props
-}: BreadcrumbListProps) {
+function BreadcrumbList({ sx: overrideSx, children, ...props }: BreadcrumbListProps) {
   return (
     <ol {...stylex.props(styles.list, overrideSx)} {...props}>
       {children}
@@ -63,14 +49,9 @@ function BreadcrumbList({
 // ── Breadcrumb.Item ────────────────────────────────────────────────
 
 interface BreadcrumbItemProps
-  extends Omit<LiHTMLAttributes<HTMLLIElement>, 'className' | 'style'>,
-    SxProps {}
+  extends Omit<LiHTMLAttributes<HTMLLIElement>, 'className' | 'style'>, SxProps {}
 
-function BreadcrumbItem({
-  sx: overrideSx,
-  children,
-  ...props
-}: BreadcrumbItemProps) {
+function BreadcrumbItem({ sx: overrideSx, children, ...props }: BreadcrumbItemProps) {
   return (
     <li {...stylex.props(styles.item, overrideSx)} {...props}>
       {children}
@@ -85,18 +66,12 @@ function BreadcrumbItem({
 // anchor — avoids invalid nested <a> markup.
 
 interface BreadcrumbLinkProps
-  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>,
-    SxProps {
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>, SxProps {
   /** Merge styles onto the single child element instead of rendering an `<a>`. */
   asChild?: boolean;
 }
 
-function BreadcrumbLink({
-  sx: overrideSx,
-  asChild,
-  children,
-  ...props
-}: BreadcrumbLinkProps) {
+function BreadcrumbLink({ sx: overrideSx, asChild, children, ...props }: BreadcrumbLinkProps) {
   const { className } = stylex.props(styles.link, overrideSx);
   if (asChild && isValidElement(children)) {
     const child = children as ReactElement<{ className?: string }>;
@@ -117,14 +92,9 @@ function BreadcrumbLink({
 // The current page — a <span> with aria-current="page". Not a link.
 
 interface BreadcrumbPageProps
-  extends Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'style'>,
-    SxProps {}
+  extends Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'style'>, SxProps {}
 
-function BreadcrumbPage({
-  sx: overrideSx,
-  children,
-  ...props
-}: BreadcrumbPageProps) {
+function BreadcrumbPage({ sx: overrideSx, children, ...props }: BreadcrumbPageProps) {
   return (
     <span
       role="link"
@@ -144,14 +114,9 @@ function BreadcrumbPage({
 // override by passing children (e.g. "/" or a custom icon).
 
 interface BreadcrumbSeparatorProps
-  extends Omit<HTMLAttributes<HTMLLIElement>, 'className' | 'style'>,
-    SxProps {}
+  extends Omit<HTMLAttributes<HTMLLIElement>, 'className' | 'style'>, SxProps {}
 
-function BreadcrumbSeparator({
-  sx: overrideSx,
-  children,
-  ...props
-}: BreadcrumbSeparatorProps) {
+function BreadcrumbSeparator({ sx: overrideSx, children, ...props }: BreadcrumbSeparatorProps) {
   return (
     <li
       role="presentation"
@@ -170,14 +135,9 @@ function BreadcrumbSeparator({
 // in a Menu trigger to expose the hidden items.
 
 interface BreadcrumbEllipsisProps
-  extends Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'style'>,
-    SxProps {}
+  extends Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'style'>, SxProps {}
 
-function BreadcrumbEllipsis({
-  sx: overrideSx,
-  children,
-  ...props
-}: BreadcrumbEllipsisProps) {
+function BreadcrumbEllipsis({ sx: overrideSx, children, ...props }: BreadcrumbEllipsisProps) {
   return (
     <span
       role="presentation"

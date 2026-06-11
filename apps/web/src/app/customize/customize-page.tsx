@@ -5,7 +5,11 @@ import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { neumorphTheme } from '@matix/tokens/themes/neumorph';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
-import type { ThemeDefinition, ThemeSliderControl, ThemeColorControl } from '@matix/tokens/themes/types';
+import type {
+  ThemeDefinition,
+  ThemeSliderControl,
+  ThemeColorControl,
+} from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
@@ -17,12 +21,18 @@ const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme,
 // ── Google Fonts ────────────────────────────────────────────────────────────
 
 const googleFontUrls: Record<string, string> = {
-  '"Inter", system-ui, sans-serif': 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
-  '"Nunito", system-ui, sans-serif': 'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap',
-  '"Plus Jakarta Sans", system-ui, sans-serif': 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
-  '"JetBrains Mono", monospace': 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap',
-  '"Fira Code", monospace': 'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap',
-  '"Source Code Pro", monospace': 'https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap',
+  '"Inter", system-ui, sans-serif':
+    'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+  '"Nunito", system-ui, sans-serif':
+    'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap',
+  '"Plus Jakarta Sans", system-ui, sans-serif':
+    'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
+  '"JetBrains Mono", monospace':
+    'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap',
+  '"Fira Code", monospace':
+    'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap',
+  '"Source Code Pro", monospace':
+    'https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap',
 };
 
 // ── Types ───────────────────────────────────────────────────────────────────
@@ -66,11 +76,17 @@ function useIsDark() {
     }
     setIsDark(check());
     const observer = new MutationObserver(() => setIsDark(check()));
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-appearance'] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-appearance'],
+    });
     const mql = window.matchMedia('(prefers-color-scheme: dark)');
     const handler = () => setIsDark(check());
     mql.addEventListener('change', handler);
-    return () => { observer.disconnect(); mql.removeEventListener('change', handler); };
+    return () => {
+      observer.disconnect();
+      mql.removeEventListener('change', handler);
+    };
   }, []);
   return isDark;
 }
@@ -161,7 +177,11 @@ export function CustomizePage() {
     if (baseTokens['colors.bgBase'] && !baseTokens['surface.bg'] && theme.id === 'modern') {
       baseTokens['surface.bg'] = baseTokens['colors.bgBase'];
     }
-    if (baseTokens['colors.border'] && !baseTokens['surface.borderColor'] && theme.id === 'modern') {
+    if (
+      baseTokens['colors.border'] &&
+      !baseTokens['surface.borderColor'] &&
+      theme.id === 'modern'
+    ) {
       baseTokens['surface.borderColor'] = baseTokens['colors.border'];
     }
 

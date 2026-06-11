@@ -119,23 +119,23 @@ const custom = stylex.create({
       </AlertDialog.Actions>
     </AlertDialog.Popup>
   </AlertDialog.Portal>
-</AlertDialog.Root>
+</AlertDialog.Root>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `AlertDialog.Root` | `open` | `boolean` | — | Controlled open state |
-| `AlertDialog.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
-| `AlertDialog.Trigger` | — | — | — | Renders a button that opens the alert dialog |
-| `AlertDialog.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
-| `AlertDialog.Backdrop` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `AlertDialog.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `AlertDialog.Title` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `AlertDialog.Description` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `AlertDialog.Close` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `AlertDialog.Actions` | `sx` | `StyleXStyles` | — | StyleX style override for the actions container |
+| Component                 | Prop           | Type                      | Default         | Description                                     |
+| ------------------------- | -------------- | ------------------------- | --------------- | ----------------------------------------------- |
+| `AlertDialog.Root`        | `open`         | `boolean`                 | —               | Controlled open state                           |
+| `AlertDialog.Root`        | `onOpenChange` | `(open: boolean) => void` | —               | Called when the open state changes              |
+| `AlertDialog.Trigger`     | —              | —                         | —               | Renders a button that opens the alert dialog    |
+| `AlertDialog.Portal`      | `container`    | `HTMLElement`             | `document.body` | Portal target                                   |
+| `AlertDialog.Backdrop`    | `sx`           | `StyleXStyles`            | —               | StyleX style override                           |
+| `AlertDialog.Popup`       | `sx`           | `StyleXStyles`            | —               | StyleX style override                           |
+| `AlertDialog.Title`       | `sx`           | `StyleXStyles`            | —               | StyleX style override                           |
+| `AlertDialog.Description` | `sx`           | `StyleXStyles`            | —               | StyleX style override                           |
+| `AlertDialog.Close`       | `sx`           | `StyleXStyles`            | —               | StyleX style override                           |
+| `AlertDialog.Actions`     | `sx`           | `StyleXStyles`            | —               | StyleX style override for the actions container |
 
 All sub-components forward additional props to their underlying Base UI elements. `AlertDialog.Actions` renders a `<div>` with flex layout for button alignment.
 
@@ -148,7 +148,7 @@ All sub-components forward additional props to their underlying Base UI elements
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Tab` | Moves focus to the next focusable element inside the alert dialog |
+| Key           | Action                                                                |
+| ------------- | --------------------------------------------------------------------- |
+| `Tab`         | Moves focus to the next focusable element inside the alert dialog     |
 | `Shift + Tab` | Moves focus to the previous focusable element inside the alert dialog |

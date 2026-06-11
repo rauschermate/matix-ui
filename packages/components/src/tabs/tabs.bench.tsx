@@ -14,7 +14,7 @@ describe('Tabs SSR benchmark', () => {
         <Tabs.Panel value="tab1">Panel 1</Tabs.Panel>
         <Tabs.Panel value="tab2">Panel 2</Tabs.Panel>
         <Tabs.Panel value="tab3">Panel 3</Tabs.Panel>
-      </Tabs.Root>
+      </Tabs.Root>,
     );
   });
 });

@@ -45,19 +45,19 @@ const custom = stylex.create({
   wide: { width: '56px' },
 });
 
-<Switch sx={custom.wide} label="Wide switch" />
+<Switch sx={custom.wide} label="Wide switch" />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `label` | `ReactNode` | — | Label rendered next to the switch |
-| `defaultChecked` | `boolean` | `false` | Initial on/off state (uncontrolled) |
-| `checked` | `boolean` | — | Controlled on/off state |
-| `onCheckedChange` | `(checked: boolean, event: Event) => void` | — | Called when state changes |
-| `disabled` | `boolean` | `false` | Disable the switch |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop              | Type                                       | Default | Description                         |
+| ----------------- | ------------------------------------------ | ------- | ----------------------------------- |
+| `label`           | `ReactNode`                                | —       | Label rendered next to the switch   |
+| `defaultChecked`  | `boolean`                                  | `false` | Initial on/off state (uncontrolled) |
+| `checked`         | `boolean`                                  | —       | Controlled on/off state             |
+| `onCheckedChange` | `(checked: boolean, event: Event) => void` | —       | Called when state changes           |
+| `disabled`        | `boolean`                                  | `false` | Disable the switch                  |
+| `sx`              | `StyleXStyles`                             | —       | StyleX style override               |
 
 All other props are forwarded to the underlying Base UI Switch.
 
@@ -70,7 +70,7 @@ All other props are forwarded to the underlying Base UI Switch.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Space` | Toggles the switch |
-| `Tab` | Moves focus to / from the switch |
+| Key     | Action                           |
+| ------- | -------------------------------- |
+| `Space` | Toggles the switch               |
+| `Tab`   | Moves focus to / from the switch |

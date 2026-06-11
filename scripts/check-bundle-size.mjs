@@ -73,20 +73,26 @@ async function main() {
     const budget = BUDGET_EXCEPTIONS[name] ?? COMPONENT_BUDGET;
     const over = size > budget;
     const note = name in BUDGET_EXCEPTIONS ? ` (exception: ${kb(budget)})` : '';
-    console.log(`${over ? '❌ OVER' : '✅'} ${name}: ${kb(size)} gzipped (${files.size} files)${note}`);
+    console.log(
+      `${over ? '❌ OVER' : '✅'} ${name}: ${kb(size)} gzipped (${files.size} files)${note}`,
+    );
     if (over) failed = true;
   }
 
   const librarySize = await gzipped(libraryFiles);
   const libraryOver = librarySize > LIBRARY_BUDGET;
-  console.log(`\n${libraryOver ? '❌ OVER' : '✅'} full library: ${kb(librarySize)} gzipped (budget ${kb(LIBRARY_BUDGET)})`);
+  console.log(
+    `\n${libraryOver ? '❌ OVER' : '✅'} full library: ${kb(librarySize)} gzipped (budget ${kb(LIBRARY_BUDGET)})`,
+  );
   if (libraryOver) failed = true;
 
   try {
     const coreFiles = await collectFiles(join(CORE_DIST, 'index.js'));
     const coreSize = await gzipped(coreFiles);
     const coreOver = coreSize > CORE_BUDGET;
-    console.log(`${coreOver ? '❌ OVER' : '✅'} @matix/core: ${kb(coreSize)} gzipped (budget ${kb(CORE_BUDGET)})`);
+    console.log(
+      `${coreOver ? '❌ OVER' : '✅'} @matix/core: ${kb(coreSize)} gzipped (budget ${kb(CORE_BUDGET)})`,
+    );
     if (coreOver) failed = true;
   } catch {
     console.warn('⚠️  @matix/core dist not found — run turbo build first');

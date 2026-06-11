@@ -10,7 +10,12 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
   size?: number | string;
 }
 
-function Svg({ size = 16, strokeWidth = 1.75, children, ...props }: IconProps & { children: React.ReactNode }) {
+function Svg({
+  size = 16,
+  strokeWidth = 1.75,
+  children,
+  ...props
+}: IconProps & { children: React.ReactNode }) {
   return (
     <svg
       width={size}

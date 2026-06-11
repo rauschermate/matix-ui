@@ -12,12 +12,12 @@ function BasicAlertDialog({ onConfirm = () => {} }: { onConfirm?: () => void }) 
         <AlertDialog.Backdrop />
         <AlertDialog.Popup>
           <AlertDialog.Title>Are you sure?</AlertDialog.Title>
-          <AlertDialog.Description>
-            This action cannot be undone.
-          </AlertDialog.Description>
+          <AlertDialog.Description>This action cannot be undone.</AlertDialog.Description>
           <AlertDialog.Actions>
             <AlertDialog.Close>Cancel</AlertDialog.Close>
-            <button type="button" onClick={onConfirm}>Confirm</button>
+            <button type="button" onClick={onConfirm}>
+              Confirm
+            </button>
           </AlertDialog.Actions>
         </AlertDialog.Popup>
       </AlertDialog.Portal>
@@ -72,7 +72,13 @@ describe('AlertDialog', () => {
   it('calls onConfirm when confirm button is clicked', async () => {
     const user = userEvent.setup();
     let confirmed = false;
-    render(<BasicAlertDialog onConfirm={() => { confirmed = true; }} />);
+    render(
+      <BasicAlertDialog
+        onConfirm={() => {
+          confirmed = true;
+        }}
+      />,
+    );
     await user.click(screen.getByRole('button', { name: 'Delete item' }));
     await waitFor(() => screen.getByRole('alertdialog'));
     await user.click(screen.getByRole('button', { name: 'Confirm' }));

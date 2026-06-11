@@ -4,7 +4,11 @@ import { Button } from './button';
 
 describe('Button SSR benchmark', () => {
   bench('render solid md button to HTML', () => {
-    renderToStaticMarkup(<Button variant="solid" size="md">Click me</Button>);
+    renderToStaticMarkup(
+      <Button variant="solid" size="md">
+        Click me
+      </Button>,
+    );
   });
 
   bench('render all variants', () => {

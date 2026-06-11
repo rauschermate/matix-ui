@@ -22,17 +22,17 @@ export const styles = stylex.create({
     WebkitTapHighlightColor: 'transparent',
     backgroundImage: {
       default: 'var(--mtx-btn-image, none)',
-      ':hover':  'var(--mtx-btn-image-hover, var(--mtx-btn-image, none))',
+      ':hover': 'var(--mtx-btn-image-hover, var(--mtx-btn-image, none))',
       ':active': 'var(--mtx-btn-image-active, var(--mtx-btn-image, none))',
     },
     boxShadow: {
       default: 'var(--mtx-btn-shadow, none)',
-      ':hover':  'var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none))',
+      ':hover': 'var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none))',
       ':active': 'var(--mtx-btn-shadow-active, var(--mtx-btn-shadow, none))',
     },
     transform: {
       default: 'var(--mtx-btn-transform, none)',
-      ':hover':  'var(--mtx-btn-transform-hover, none)',
+      ':hover': 'var(--mtx-btn-transform-hover, none)',
       ':active': 'var(--mtx-btn-transform-active, none)',
     },
     backdropFilter: {
@@ -55,13 +55,17 @@ export const styles = stylex.create({
     color: colors.accentFg,
     backgroundImage: {
       default: 'var(--mtx-btn-solid-image, var(--mtx-btn-image, none))',
-      ':hover':  'var(--mtx-btn-solid-image-hover, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
-      ':active': 'var(--mtx-btn-solid-image-active, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
+      ':hover':
+        'var(--mtx-btn-solid-image-hover, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
+      ':active':
+        'var(--mtx-btn-solid-image-active, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
     },
     boxShadow: {
       default: 'var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none))',
-      ':hover':  'var(--mtx-btn-solid-shadow-hover, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
-      ':active': 'var(--mtx-btn-solid-shadow-active, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
+      ':hover':
+        'var(--mtx-btn-solid-shadow-hover, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
+      ':active':
+        'var(--mtx-btn-solid-shadow-active, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
     },
   },
   outline: {

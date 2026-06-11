@@ -35,8 +35,8 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  sm:  { width: '16px', height: '16px' },
-  md:  { width: '20px', height: '20px' },
-  lg:  { width: '28px', height: '28px' },
-  xl:  { width: '36px', height: '36px' },
+  sm: { width: '16px', height: '16px' },
+  md: { width: '20px', height: '20px' },
+  lg: { width: '28px', height: '28px' },
+  xl: { width: '36px', height: '36px' },
 });

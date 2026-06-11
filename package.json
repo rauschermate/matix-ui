@@ -1,11 +1,11 @@
 {
   "name": "matix-ui",
   "private": true,
-  "type": "module",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
+  "type": "module",
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
@@ -15,6 +15,12 @@
     "format": "oxfmt --check .",
     "typecheck": "turbo typecheck",
     "check-size": "node scripts/check-bundle-size.mjs"
+  },
+  "dependencies": {
+    "@base-ui-components/react": "^1.0.0-rc.0",
+    "next-mdx-remote": "^6.0.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
@@ -45,11 +51,5 @@
     "vitest": "^3.0.0",
     "vitest-axe": "^0.1.0"
   },
-  "packageManager": "bun@1.2.0",
-  "dependencies": {
-    "@base-ui-components/react": "^1.0.0-rc.0",
-    "next-mdx-remote": "^6.0.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
-  }
+  "packageManager": "bun@1.2.0"
 }

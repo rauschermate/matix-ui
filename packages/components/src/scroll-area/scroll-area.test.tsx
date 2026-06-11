@@ -4,7 +4,12 @@ import { axe } from 'vitest-axe';
 import { ScrollArea } from './scroll-area';
 import * as stylex from '@stylexjs/stylex';
 
-const testSx = stylex.create({ o9: { opacity: 0.9 }, o8: { opacity: 0.8 }, o7: { opacity: 0.7 }, pad: { padding: '8px' } });
+const testSx = stylex.create({
+  o9: { opacity: 0.9 },
+  o8: { opacity: 0.8 },
+  o7: { opacity: 0.7 },
+  pad: { padding: '8px' },
+});
 
 function BasicScrollArea() {
   return (
@@ -54,7 +59,7 @@ describe('ScrollArea', () => {
           <ScrollArea.Thumb />
         </ScrollArea.Scrollbar>
         <ScrollArea.Corner />
-      </ScrollArea.Root>
+      </ScrollArea.Root>,
     );
     expect(container.firstChild).toBeDefined();
   });
@@ -64,10 +69,14 @@ describe('ScrollArea', () => {
     void ref;
     render(
       <ScrollArea.Root style={{ height: '200px' }}>
-        <ScrollArea.Viewport ref={(el) => { ref = el; }}>
+        <ScrollArea.Viewport
+          ref={(el) => {
+            ref = el;
+          }}
+        >
           <div>Content</div>
         </ScrollArea.Viewport>
-      </ScrollArea.Root>
+      </ScrollArea.Root>,
     );
     // Ref may not be available in jsdom SSR but should not throw
   });
@@ -81,7 +90,7 @@ describe('ScrollArea', () => {
         <ScrollArea.Scrollbar orientation="vertical" sx={testSx.o8}>
           <ScrollArea.Thumb sx={testSx.o7} />
         </ScrollArea.Scrollbar>
-      </ScrollArea.Root>
+      </ScrollArea.Root>,
     );
     expect(screen.getByText('Content')).toBeDefined();
   });

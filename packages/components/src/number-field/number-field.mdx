@@ -46,21 +46,21 @@ const custom = stylex.create({
   wide: { width: '200px' },
 });
 
-<NumberField sx={custom.wide} defaultValue={42} />
+<NumberField sx={custom.wide} defaultValue={42} />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `defaultValue` | `number` | — | Initial value (uncontrolled) |
-| `value` | `number` | — | Controlled value |
-| `onValueChange` | `(value: number) => void` | — | Called when value changes |
-| `min` | `number` | — | Minimum allowed value |
-| `max` | `number` | — | Maximum allowed value |
-| `step` | `number` | `1` | Increment / decrement step |
-| `disabled` | `boolean` | `false` | Disable the field |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop            | Type                      | Default | Description                  |
+| --------------- | ------------------------- | ------- | ---------------------------- |
+| `defaultValue`  | `number`                  | —       | Initial value (uncontrolled) |
+| `value`         | `number`                  | —       | Controlled value             |
+| `onValueChange` | `(value: number) => void` | —       | Called when value changes    |
+| `min`           | `number`                  | —       | Minimum allowed value        |
+| `max`           | `number`                  | —       | Maximum allowed value        |
+| `step`          | `number`                  | `1`     | Increment / decrement step   |
+| `disabled`      | `boolean`                 | `false` | Disable the field            |
+| `sx`            | `StyleXStyles`            | —       | StyleX style override        |
 
 All other props are forwarded to the underlying Base UI NumberField.
 
@@ -72,10 +72,10 @@ All other props are forwarded to the underlying Base UI NumberField.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Arrow Up` | Increment by one step |
-| `Arrow Down` | Decrement by one step |
-| `Home` | Set to minimum value |
-| `End` | Set to maximum value |
-| `Tab` | Move focus between input and buttons |
+| Key          | Action                               |
+| ------------ | ------------------------------------ |
+| `Arrow Up`   | Increment by one step                |
+| `Arrow Down` | Decrement by one step                |
+| `Home`       | Set to minimum value                 |
+| `End`        | Set to maximum value                 |
+| `Tab`        | Move focus between input and buttons |

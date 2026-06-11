@@ -94,30 +94,30 @@ const custom = stylex.create({
     { value: 'a', label: 'Option A' },
     { value: 'b', label: 'Option B' },
   ]}
-/>
+/>;
 ```
 
 ## API Reference
 
 **RadioGroup**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `options` | `RadioOption[]` | — | Array of `{ value, label, disabled? }` for quick setup |
-| `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction |
-| `defaultValue` | `string` | — | Initial selected value (uncontrolled) |
-| `value` | `string` | — | Controlled selected value |
-| `onValueChange` | `(value: string) => void` | — | Called when selection changes |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop            | Type                         | Default      | Description                                            |
+| --------------- | ---------------------------- | ------------ | ------------------------------------------------------ |
+| `options`       | `RadioOption[]`              | —            | Array of `{ value, label, disabled? }` for quick setup |
+| `orientation`   | `'vertical' \| 'horizontal'` | `'vertical'` | Layout direction                                       |
+| `defaultValue`  | `string`                     | —            | Initial selected value (uncontrolled)                  |
+| `value`         | `string`                     | —            | Controlled selected value                              |
+| `onValueChange` | `(value: string) => void`    | —            | Called when selection changes                          |
+| `sx`            | `StyleXStyles`               | —            | StyleX style override                                  |
 
 **RadioItem**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `string` | — | Value for this option |
-| `label` | `ReactNode` | — | Label rendered next to the radio |
-| `disabled` | `boolean` | `false` | Disable this option |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop       | Type           | Default | Description                      |
+| ---------- | -------------- | ------- | -------------------------------- |
+| `value`    | `string`       | —       | Value for this option            |
+| `label`    | `ReactNode`    | —       | Label rendered next to the radio |
+| `disabled` | `boolean`      | `false` | Disable this option              |
+| `sx`       | `StyleXStyles` | —       | StyleX style override            |
 
 ## Accessibility
 
@@ -128,8 +128,8 @@ const custom = stylex.create({
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Arrow Down` / `Arrow Right` | Select next option |
-| `Arrow Up` / `Arrow Left` | Select previous option |
-| `Tab` | Moves focus into / out of the group |
+| Key                          | Action                              |
+| ---------------------------- | ----------------------------------- |
+| `Arrow Down` / `Arrow Right` | Select next option                  |
+| `Arrow Up` / `Arrow Left`    | Select previous option              |
+| `Tab`                        | Moves focus into / out of the group |

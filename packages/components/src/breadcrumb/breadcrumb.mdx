@@ -87,31 +87,33 @@ const custom = stylex.create({
 <Breadcrumb>
   <Breadcrumb.List>
     <Breadcrumb.Item>
-      <Breadcrumb.Link href="/" sx={custom.link}>Home</Breadcrumb.Link>
+      <Breadcrumb.Link href="/" sx={custom.link}>
+        Home
+      </Breadcrumb.Link>
     </Breadcrumb.Item>
     <Breadcrumb.Separator />
     <Breadcrumb.Item>
       <Breadcrumb.Page>Current</Breadcrumb.Page>
     </Breadcrumb.Item>
   </Breadcrumb.List>
-</Breadcrumb>
+</Breadcrumb>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `Breadcrumb` | `sx` | `StyleXStyles` | — | StyleX override for the root `<nav>` |
-| `Breadcrumb.List` | `sx` | `StyleXStyles` | — | StyleX override for the `<ol>` |
-| `Breadcrumb.Item` | `sx` | `StyleXStyles` | — | StyleX override for the `<li>` |
-| `Breadcrumb.Link` | `href` | `string` | — | Href for the anchor |
-| `Breadcrumb.Link` | `asChild` | `boolean` | `false` | Merge styles onto the single child element (e.g. Next.js `<Link>`) instead of wrapping it |
-| `Breadcrumb.Link` | `sx` | `StyleXStyles` | — | StyleX override |
-| `Breadcrumb.Page` | `sx` | `StyleXStyles` | — | StyleX override for the current-page `<span>` |
-| `Breadcrumb.Separator` | `children` | `ReactNode` | — | Custom separator (defaults to chevron) |
-| `Breadcrumb.Separator` | `sx` | `StyleXStyles` | — | StyleX override |
-| `Breadcrumb.Ellipsis` | `children` | `ReactNode` | — | Custom content (defaults to three dots) |
-| `Breadcrumb.Ellipsis` | `sx` | `StyleXStyles` | — | StyleX override |
+| Component              | Prop       | Type           | Default | Description                                                                               |
+| ---------------------- | ---------- | -------------- | ------- | ----------------------------------------------------------------------------------------- |
+| `Breadcrumb`           | `sx`       | `StyleXStyles` | —       | StyleX override for the root `<nav>`                                                      |
+| `Breadcrumb.List`      | `sx`       | `StyleXStyles` | —       | StyleX override for the `<ol>`                                                            |
+| `Breadcrumb.Item`      | `sx`       | `StyleXStyles` | —       | StyleX override for the `<li>`                                                            |
+| `Breadcrumb.Link`      | `href`     | `string`       | —       | Href for the anchor                                                                       |
+| `Breadcrumb.Link`      | `asChild`  | `boolean`      | `false` | Merge styles onto the single child element (e.g. Next.js `<Link>`) instead of wrapping it |
+| `Breadcrumb.Link`      | `sx`       | `StyleXStyles` | —       | StyleX override                                                                           |
+| `Breadcrumb.Page`      | `sx`       | `StyleXStyles` | —       | StyleX override for the current-page `<span>`                                             |
+| `Breadcrumb.Separator` | `children` | `ReactNode`    | —       | Custom separator (defaults to chevron)                                                    |
+| `Breadcrumb.Separator` | `sx`       | `StyleXStyles` | —       | StyleX override                                                                           |
+| `Breadcrumb.Ellipsis`  | `children` | `ReactNode`    | —       | Custom content (defaults to three dots)                                                   |
+| `Breadcrumb.Ellipsis`  | `sx`       | `StyleXStyles` | —       | StyleX override                                                                           |
 
 All other HTML attributes on each sub-component are forwarded.
 
@@ -125,8 +127,8 @@ All other HTML attributes on each sub-component are forwarded.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Tab` | Moves focus to the next link |
+| Key           | Action                           |
+| ------------- | -------------------------------- |
+| `Tab`         | Moves focus to the next link     |
 | `Shift + Tab` | Moves focus to the previous link |
-| `Enter` | Follows the focused link |
+| `Enter`       | Follows the focused link         |

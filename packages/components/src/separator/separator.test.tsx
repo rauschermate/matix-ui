@@ -26,7 +26,7 @@ describe('Separator', () => {
     const { container } = render(
       <div style={{ height: '100px', display: 'flex' }}>
         <Separator decorative={false} orientation="vertical" />
-      </div>
+      </div>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });

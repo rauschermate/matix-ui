@@ -30,73 +30,70 @@ interface RadioItemProps extends Omit<RadioPrimitive.Root.Props, 'className'> {
 
 // ── RadioItem ──────────────────────────────────────────────────────
 
-export const RadioItem = forwardRef<HTMLElement, RadioItemProps>(
-  function RadioItem({ label, sx: overrideSx, ...props }, ref) {
-    // role="radio" sits on a non-labelable element — the <label> wrapper
-    // alone gives it no accessible name, so associate explicitly.
-    const labelId = useId();
-    return (
-      <label {...stylex.props(styles.item)}>
-        <RadioPrimitive.Root
-          ref={ref}
-          aria-labelledby={label != null ? labelId : undefined}
-          {...props}
+export const RadioItem = forwardRef<HTMLElement, RadioItemProps>(function RadioItem(
+  { label, sx: overrideSx, ...props },
+  ref,
+) {
+  // role="radio" sits on a non-labelable element — the <label> wrapper
+  // alone gives it no accessible name, so associate explicitly.
+  const labelId = useId();
+  return (
+    <label {...stylex.props(styles.item)}>
+      <RadioPrimitive.Root
+        ref={ref}
+        aria-labelledby={label != null ? labelId : undefined}
+        {...props}
+        className={(state) =>
+          stylex.props(
+            styles.radio,
+            state.checked && styles.radioChecked,
+            styles.radioFocusVisible,
+            state.disabled && styles.radioDisabled,
+            animationStyles.transition,
+            overrideSx,
+          ).className
+        }
+      >
+        <RadioPrimitive.Indicator
           className={(state) =>
-            stylex.props(
-              styles.radio,
-              state.checked && styles.radioChecked,
-              styles.radioFocusVisible,
-              state.disabled && styles.radioDisabled,
-              animationStyles.transition,
-              overrideSx,
-            ).className
+            stylex.props(styles.indicator, state.checked && styles.indicatorChecked).className
           }
-        >
-          <RadioPrimitive.Indicator
-            className={(state) =>
-              stylex.props(
-                styles.indicator,
-                state.checked && styles.indicatorChecked,
-              ).className
-            }
-          />
-        </RadioPrimitive.Root>
-        {label != null && (
-          <span id={labelId} {...stylex.props(styles.label)}>{label}</span>
-        )}
-      </label>
-    );
-  }
-);
+        />
+      </RadioPrimitive.Root>
+      {label != null && (
+        <span id={labelId} {...stylex.props(styles.label)}>
+          {label}
+        </span>
+      )}
+    </label>
+  );
+});
 
 // ── RadioGroup ─────────────────────────────────────────────────────
 
-export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
-  function RadioGroup(
-    { options, orientation = 'vertical', sx: overrideSx, children, ...props },
-    ref
-  ) {
-    return (
-      <RadioGroupPrimitive
-        ref={ref}
-        {...props}
-        className={stylex.props(
-          styles.root,
-          orientation === 'horizontal' && styles.rootHorizontal,
-          overrideSx,
-        ).className}
-      >
-        {options != null
-          ? options.map((opt) => (
-              <RadioItem
-                key={opt.value}
-                value={opt.value}
-                label={opt.label}
-                disabled={opt.disabled}
-              />
-            ))
-          : children}
-      </RadioGroupPrimitive>
-    );
-  }
-);
+export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function RadioGroup(
+  { options, orientation = 'vertical', sx: overrideSx, children, ...props },
+  ref,
+) {
+  return (
+    <RadioGroupPrimitive
+      ref={ref}
+      {...props}
+      className={
+        stylex.props(styles.root, orientation === 'horizontal' && styles.rootHorizontal, overrideSx)
+          .className
+      }
+    >
+      {options != null
+        ? options.map((opt) => (
+            <RadioItem
+              key={opt.value}
+              value={opt.value}
+              label={opt.label}
+              disabled={opt.disabled}
+            />
+          ))
+        : children}
+    </RadioGroupPrimitive>
+  );
+});

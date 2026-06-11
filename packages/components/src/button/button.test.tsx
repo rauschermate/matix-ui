@@ -44,7 +44,15 @@ describe('Button', () => {
   it('calls onClick when clicked', async () => {
     const user = userEvent.setup();
     let clicked = false;
-    render(<Button onClick={() => { clicked = true; }}>Click me</Button>);
+    render(
+      <Button
+        onClick={() => {
+          clicked = true;
+        }}
+      >
+        Click me
+      </Button>,
+    );
     await user.click(screen.getByRole('button', { name: 'Click me' }));
     expect(clicked).toBe(true);
   });
@@ -52,7 +60,16 @@ describe('Button', () => {
   it('does not call onClick when disabled', async () => {
     const user = userEvent.setup();
     let clicked = false;
-    render(<Button disabled onClick={() => { clicked = true; }}>Disabled</Button>);
+    render(
+      <Button
+        disabled
+        onClick={() => {
+          clicked = true;
+        }}
+      >
+        Disabled
+      </Button>,
+    );
     await user.click(screen.getByRole('button', { name: 'Disabled' }));
     expect(clicked).toBe(false);
   });
@@ -60,7 +77,15 @@ describe('Button', () => {
   it('can be triggered with keyboard Enter', async () => {
     const user = userEvent.setup();
     let clicked = false;
-    render(<Button onClick={() => { clicked = true; }}>Press Enter</Button>);
+    render(
+      <Button
+        onClick={() => {
+          clicked = true;
+        }}
+      >
+        Press Enter
+      </Button>,
+    );
     screen.getByRole('button', { name: 'Press Enter' }).focus();
     await user.keyboard('{Enter}');
     expect(clicked).toBe(true);
@@ -75,7 +100,13 @@ describe('Button', () => {
   it('forwards ref', () => {
     let ref: HTMLButtonElement | null = null;
     render(
-      <Button ref={(el) => { ref = el; }}>Ref button</Button>
+      <Button
+        ref={(el) => {
+          ref = el;
+        }}
+      >
+        Ref button
+      </Button>,
     );
     expect(ref).not.toBeNull();
   });

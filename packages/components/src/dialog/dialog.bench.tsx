@@ -15,7 +15,7 @@ describe('Dialog SSR benchmark', () => {
             <Dialog.Close>Close</Dialog.Close>
           </Dialog.Popup>
         </Dialog.Portal>
-      </Dialog.Root>
+      </Dialog.Root>,
     );
   });
 });

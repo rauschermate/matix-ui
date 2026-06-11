@@ -27,9 +27,7 @@ function DemoSection({ demo }: { demo: Demo }) {
       <h2 className="docs-section-title" id={demo.name}>
         {demo.title}
       </h2>
-      {demo.description && (
-        <p className="docs-section-description">{demo.description}</p>
-      )}
+      {demo.description && <p className="docs-section-description">{demo.description}</p>}
       <ComponentPreview code={demo.code}>
         <Component />
       </ComponentPreview>

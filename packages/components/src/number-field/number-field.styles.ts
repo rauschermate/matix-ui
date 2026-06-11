@@ -84,5 +84,4 @@ export const styles = stylex.create({
       backgroundColor: colors.bgSubtle,
     },
   },
-
 });

@@ -24,10 +24,7 @@ interface KbdGroupProps {
 
 export function Kbd({ children, sx: overrideSx, ...props }: KbdProps) {
   return (
-    <kbd
-      {...stylex.props(styles.root, overrideSx)}
-      {...props}
-    >
+    <kbd {...stylex.props(styles.root, overrideSx)} {...props}>
       {children}
     </kbd>
   );

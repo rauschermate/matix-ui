@@ -72,11 +72,13 @@ describe('Tabs', () => {
       <Tabs.Root defaultValue="tab1">
         <Tabs.List>
           <Tabs.Tab value="tab1">Tab 1</Tabs.Tab>
-          <Tabs.Tab value="tab2" disabled>Tab 2</Tabs.Tab>
+          <Tabs.Tab value="tab2" disabled>
+            Tab 2
+          </Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="tab1">Panel 1</Tabs.Panel>
         <Tabs.Panel value="tab2">Panel 2</Tabs.Panel>
-      </Tabs.Root>
+      </Tabs.Root>,
     );
     const tab2 = screen.getByRole('tab', { name: 'Tab 2' });
     expect(tab2.getAttribute('aria-disabled')).toBe('true');

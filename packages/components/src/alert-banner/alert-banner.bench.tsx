@@ -14,7 +14,7 @@ describe('AlertBanner SSR benchmark', () => {
         <AlertBanner variant="warning" title="Warning" />
         <AlertBanner variant="error" title="Error" />
         <AlertBanner variant="success" title="Success" />
-      </>
+      </>,
     );
   });
 });

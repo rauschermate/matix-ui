@@ -61,20 +61,20 @@ const custom = stylex.create({
   large: { transform: 'scale(1.25)' },
 });
 
-<Checkbox sx={custom.large} label="Larger checkbox" />
+<Checkbox sx={custom.large} label="Larger checkbox" />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `label` | `ReactNode` | — | Label rendered next to the checkbox |
-| `defaultChecked` | `boolean` | `false` | Initial checked state (uncontrolled) |
-| `checked` | `boolean` | — | Controlled checked state |
-| `onCheckedChange` | `(checked: boolean, event: Event) => void` | — | Called when checked state changes |
-| `indeterminate` | `boolean` | `false` | Show indeterminate (mixed) state |
-| `disabled` | `boolean` | `false` | Disable the checkbox |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop              | Type                                       | Default | Description                          |
+| ----------------- | ------------------------------------------ | ------- | ------------------------------------ |
+| `label`           | `ReactNode`                                | —       | Label rendered next to the checkbox  |
+| `defaultChecked`  | `boolean`                                  | `false` | Initial checked state (uncontrolled) |
+| `checked`         | `boolean`                                  | —       | Controlled checked state             |
+| `onCheckedChange` | `(checked: boolean, event: Event) => void` | —       | Called when checked state changes    |
+| `indeterminate`   | `boolean`                                  | `false` | Show indeterminate (mixed) state     |
+| `disabled`        | `boolean`                                  | `false` | Disable the checkbox                 |
+| `sx`              | `StyleXStyles`                             | —       | StyleX style override                |
 
 All other props are forwarded to the underlying Base UI Checkbox.
 
@@ -87,7 +87,7 @@ All other props are forwarded to the underlying Base UI Checkbox.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Space` | Toggles the checkbox |
-| `Tab` | Moves focus to / from the checkbox |
+| Key     | Action                             |
+| ------- | ---------------------------------- |
+| `Space` | Toggles the checkbox               |
+| `Tab`   | Moves focus to / from the checkbox |

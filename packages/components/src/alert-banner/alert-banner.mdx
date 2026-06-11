@@ -50,8 +50,10 @@ import { Button } from '@matix/components/button';
   title="Deployment failed"
   description="Build exited with code 1. Check the logs for details."
 >
-  <Button variant="outline" size="sm">View logs</Button>
-</AlertBanner>
+  <Button variant="outline" size="sm">
+    View logs
+  </Button>
+</AlertBanner>;
 ```
 
 ## Custom Styles
@@ -63,22 +65,18 @@ const custom = stylex.create({
   rounded: { borderRadius: '12px' },
 });
 
-<AlertBanner
-  variant="info"
-  title="Custom styled banner"
-  sx={custom.rounded}
-/>
+<AlertBanner variant="info" title="Custom styled banner" sx={custom.rounded} />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `variant` | `'info' \| 'warning' \| 'error' \| 'success'` | `'info'` | Semantic color variant |
-| `title` | `ReactNode` | — | Banner heading |
-| `description` | `ReactNode` | — | Optional body text |
-| `children` | `ReactNode` | — | Optional action slot (buttons, links) |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop          | Type                                          | Default  | Description                           |
+| ------------- | --------------------------------------------- | -------- | ------------------------------------- |
+| `variant`     | `'info' \| 'warning' \| 'error' \| 'success'` | `'info'` | Semantic color variant                |
+| `title`       | `ReactNode`                                   | —        | Banner heading                        |
+| `description` | `ReactNode`                                   | —        | Optional body text                    |
+| `children`    | `ReactNode`                                   | —        | Optional action slot (buttons, links) |
+| `sx`          | `StyleXStyles`                                | —        | StyleX style override                 |
 
 ## Accessibility
 

@@ -13,7 +13,8 @@ interface SxProps {
 
 // ── Table ──────────────────────────────────────────────────────────
 
-interface TableProps extends Omit<HTMLAttributes<HTMLTableElement>, 'className' | 'style'>, SxProps {
+interface TableProps
+  extends Omit<HTMLAttributes<HTMLTableElement>, 'className' | 'style'>, SxProps {
   /** Wrap in a scroll container with border */
   contained?: boolean;
   caption?: ReactNode;
@@ -27,13 +28,8 @@ export function Table({
   ...props
 }: TableProps) {
   const table = (
-    <table
-      {...stylex.props(styles.table, overrideSx)}
-      {...props}
-    >
-      {caption != null && (
-        <caption {...stylex.props(styles.caption)}>{caption}</caption>
-      )}
+    <table {...stylex.props(styles.table, overrideSx)} {...props}>
+      {caption != null && <caption {...stylex.props(styles.caption)}>{caption}</caption>}
       {children}
     </table>
   );
@@ -88,7 +84,8 @@ function TableFoot({
 
 // ── Table.Row ──────────────────────────────────────────────────────
 
-interface TableRowProps extends Omit<HTMLAttributes<HTMLTableRowElement>, 'className' | 'style'>, SxProps {
+interface TableRowProps
+  extends Omit<HTMLAttributes<HTMLTableRowElement>, 'className' | 'style'>, SxProps {
   hoverable?: boolean;
   selected?: boolean;
 }
@@ -118,21 +115,14 @@ function TableRow({
 
 // ── Table.Header (th) ──────────────────────────────────────────────
 
-interface TableHeaderProps extends Omit<ThHTMLAttributes<HTMLTableCellElement>, 'className' | 'style'>, SxProps {
+interface TableHeaderProps
+  extends Omit<ThHTMLAttributes<HTMLTableCellElement>, 'className' | 'style'>, SxProps {
   sortable?: boolean;
 }
 
-function TableHeader({
-  sortable = false,
-  sx: overrideSx,
-  children,
-  ...props
-}: TableHeaderProps) {
+function TableHeader({ sortable = false, sx: overrideSx, children, ...props }: TableHeaderProps) {
   return (
-    <th
-      {...stylex.props(styles.th, sortable && styles.thSortable, overrideSx)}
-      {...props}
-    >
+    <th {...stylex.props(styles.th, sortable && styles.thSortable, overrideSx)} {...props}>
       {children}
     </th>
   );

@@ -13,9 +13,7 @@ describe('Avatar', () => {
   });
 
   it('renders with an image src', () => {
-    const { container } = render(
-      <Avatar src="https://example.com/photo.jpg" alt="User photo" />
-    );
+    const { container } = render(<Avatar src="https://example.com/photo.jpg" alt="User photo" />);
     const img = container.querySelector('img');
     expect(img).toBeDefined();
     expect(img?.getAttribute('src')).toBe('https://example.com/photo.jpg');
@@ -28,9 +26,7 @@ describe('Avatar', () => {
   });
 
   it('has no accessibility violations (with image)', async () => {
-    const { container } = render(
-      <Avatar src="https://example.com/photo.jpg" alt="User photo" />
-    );
+    const { container } = render(<Avatar src="https://example.com/photo.jpg" alt="User photo" />);
     expect(await axe(container)).toHaveNoViolations();
   });
 

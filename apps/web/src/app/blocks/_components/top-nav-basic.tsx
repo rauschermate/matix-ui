@@ -18,12 +18,10 @@ export function TopNavBasicBlock() {
     <div className="example-frame">
       <TopNav />
       <div style={{ padding: 48, maxWidth: 960, margin: '0 auto' }}>
-        <h1 style={{ fontSize: 32, fontWeight: 600, letterSpacing: '-0.02em' }}>
-          Main content
-        </h1>
+        <h1 style={{ fontSize: 32, fontWeight: 600, letterSpacing: '-0.02em' }}>Main content</h1>
         <p style={{ color: 'var(--fg-muted)', marginTop: 12, fontSize: 15 }}>
-          The top nav is sticky, uses NavigationMenu on desktop, and collapses into a
-          Drawer on mobile. Resize the viewport to see the mobile trigger.
+          The top nav is sticky, uses NavigationMenu on desktop, and collapses into a Drawer on
+          mobile. Resize the viewport to see the mobile trigger.
         </p>
       </div>
     </div>
@@ -62,7 +60,11 @@ function TopNav() {
         {/* Right cluster: search + notifications + avatar */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
           <div className="top-nav-search" style={{ width: 240 }}>
-            <Input size="sm" placeholder="Search..." prefix={<Search size={16} aria-hidden="true" />} />
+            <Input
+              size="sm"
+              placeholder="Search..."
+              prefix={<Search size={16} aria-hidden="true" />}
+            />
           </div>
           <Button variant="ghost" size="sm" aria-label="Notifications">
             <Bell size={16} aria-hidden="true" />
@@ -164,9 +166,7 @@ function FeatureLink({
         <span style={{ fontWeight: 500, fontSize: 13 }}>{title}</span>
         {badge && <Badge variant="soft">{badge}</Badge>}
       </div>
-      <div style={{ fontSize: 12, color: 'var(--fg-muted)', marginTop: 2 }}>
-        {description}
-      </div>
+      <div style={{ fontSize: 12, color: 'var(--fg-muted)', marginTop: 2 }}>{description}</div>
     </NavigationMenu.Link>
   );
 }
@@ -258,7 +258,11 @@ function MobileNav() {
             </div>
 
             <div>
-              <Input size="sm" placeholder="Search..." prefix={<Search size={16} aria-hidden="true" />} />
+              <Input
+                size="sm"
+                placeholder="Search..."
+                prefix={<Search size={16} aria-hidden="true" />}
+              />
             </div>
           </Drawer.Popup>
         </Drawer.Portal>

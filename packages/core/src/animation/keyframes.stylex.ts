@@ -31,12 +31,12 @@ import * as stylex from '@stylexjs/stylex';
 
 export const fadeIn: string = stylex.keyframes({
   from: { opacity: 0 },
-  to:   { opacity: 1 },
+  to: { opacity: 1 },
 });
 
 export const fadeOut: string = stylex.keyframes({
   from: { opacity: 1 },
-  to:   { opacity: 0 },
+  to: { opacity: 0 },
 });
 
 // ─── Scale (Popup) ────────────────────────────────────────────────────────────
@@ -46,12 +46,12 @@ export const fadeOut: string = stylex.keyframes({
 
 export const scalePopupIn: string = stylex.keyframes({
   from: { opacity: 0, transform: 'scale(0.97)' },
-  to:   { opacity: 1, transform: 'scale(1)' },
+  to: { opacity: 1, transform: 'scale(1)' },
 });
 
 export const scalePopupOut: string = stylex.keyframes({
   from: { opacity: 1, transform: 'scale(1)' },
-  to:   { opacity: 0, transform: 'scale(0.97)' },
+  to: { opacity: 0, transform: 'scale(0.97)' },
 });
 
 // Legacy aliases — kept for backward compatibility during migration
@@ -64,12 +64,12 @@ export const scaleOut: string = scalePopupOut;
 
 export const slideFromTopIn: string = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(-6px)' },
-  to:   { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
 });
 
 export const slideFromTopOut: string = stylex.keyframes({
   from: { opacity: 1, transform: 'translateY(0)' },
-  to:   { opacity: 0, transform: 'translateY(-6px)' },
+  to: { opacity: 0, transform: 'translateY(-6px)' },
 });
 
 // Legacy alias
@@ -81,12 +81,12 @@ export const slideInFromTop: string = slideFromTopIn;
 
 export const slideFromBottomIn: string = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(6px)' },
-  to:   { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
 });
 
 export const slideFromBottomOut: string = stylex.keyframes({
   from: { opacity: 1, transform: 'translateY(0)' },
-  to:   { opacity: 0, transform: 'translateY(6px)' },
+  to: { opacity: 0, transform: 'translateY(6px)' },
 });
 
 // Legacy alias
@@ -97,22 +97,22 @@ export const slideInFromBottom: string = slideFromBottomIn;
 
 export const slideFromLeftIn: string = stylex.keyframes({
   from: { opacity: 0, transform: 'translateX(-8px)' },
-  to:   { opacity: 1, transform: 'translateX(0)' },
+  to: { opacity: 1, transform: 'translateX(0)' },
 });
 
 export const slideFromLeftOut: string = stylex.keyframes({
   from: { opacity: 1, transform: 'translateX(0)' },
-  to:   { opacity: 0, transform: 'translateX(-8px)' },
+  to: { opacity: 0, transform: 'translateX(-8px)' },
 });
 
 export const slideFromRightIn: string = stylex.keyframes({
   from: { opacity: 0, transform: 'translateX(8px)' },
-  to:   { opacity: 1, transform: 'translateX(0)' },
+  to: { opacity: 1, transform: 'translateX(0)' },
 });
 
 export const slideFromRightOut: string = stylex.keyframes({
   from: { opacity: 1, transform: 'translateX(0)' },
-  to:   { opacity: 0, transform: 'translateX(8px)' },
+  to: { opacity: 0, transform: 'translateX(8px)' },
 });
 
 // Legacy aliases
@@ -126,12 +126,12 @@ export const slideInFromRight: string = slideFromRightIn;
 
 export const tooltipSlideIn: string = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(4px) scale(0.98)' },
-  to:   { opacity: 1, transform: 'translateY(0) scale(1)' },
+  to: { opacity: 1, transform: 'translateY(0) scale(1)' },
 });
 
 export const tooltipSlideOut: string = stylex.keyframes({
   from: { opacity: 1, transform: 'translateY(0) scale(1)' },
-  to:   { opacity: 0, transform: 'translateY(4px) scale(0.98)' },
+  to: { opacity: 0, transform: 'translateY(4px) scale(0.98)' },
 });
 
 // ─── Collapsible ─────────────────────────────────────────────────────────────
@@ -142,12 +142,12 @@ export const tooltipSlideOut: string = stylex.keyframes({
 
 export const collapsibleContentIn: string = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(-4px)' },
-  to:   { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
 });
 
 export const collapsibleContentOut: string = stylex.keyframes({
   from: { opacity: 1, transform: 'translateY(0)' },
-  to:   { opacity: 0, transform: 'translateY(-4px)' },
+  to: { opacity: 0, transform: 'translateY(-4px)' },
 });
 
 // ─── Utility ─────────────────────────────────────────────────────────────────
@@ -155,13 +155,13 @@ export const collapsibleContentOut: string = stylex.keyframes({
 // Pulse — skeleton loaders, loading indicators.
 // Only opacity — no transform, to prevent layout shifts on inline elements.
 export const pulse: string = stylex.keyframes({
-  '0%':   { opacity: 1 },
-  '50%':  { opacity: 0.4 },
+  '0%': { opacity: 1 },
+  '50%': { opacity: 0.4 },
   '100%': { opacity: 1 },
 });
 
 // Spin — loading spinners. Transform: rotate is GPU-composited.
 export const spin: string = stylex.keyframes({
   from: { transform: 'rotate(0deg)' },
-  to:   { transform: 'rotate(360deg)' },
+  to: { transform: 'rotate(360deg)' },
 });

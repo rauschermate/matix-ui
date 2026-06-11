@@ -5,8 +5,7 @@ import type { Plugin } from 'vite';
 const monoRoot = __dirname;
 
 // Calls that the StyleX compiler must rewrite — anything else runs fine untransformed.
-const NEEDS_COMPILE_RE =
-  /stylex\.(create|defineVars|defineConsts|keyframes|createTheme)\s*\(/;
+const NEEDS_COMPILE_RE = /stylex\.(create|defineVars|defineConsts|keyframes|createTheme)\s*\(/;
 
 /**
  * Vite plugin that runs the StyleX Babel plugin over workspace source files

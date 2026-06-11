@@ -24,12 +24,7 @@ interface CollapsiblePanelProps extends Omit<CollapsiblePrimitive.Panel.Props, '
 // ── Sub-components ──────────────────────────────────────────────────
 
 function CollapsibleRoot({ sx: overrideSx, ...props }: CollapsibleRootProps) {
-  return (
-    <CollapsiblePrimitive.Root
-      {...stylex.props(styles.root, overrideSx)}
-      {...props}
-    />
-  );
+  return <CollapsiblePrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props} />;
 }
 
 function CollapsibleTrigger({ sx: overrideSx, ...props }: CollapsibleTriggerProps) {
@@ -55,11 +50,7 @@ function CollapsiblePanel({ sx: overrideSx, ...props }: CollapsiblePanelProps) {
 
   return (
     <CollapsiblePrimitive.Panel
-      {...stylex.props(
-        styles.panel,
-        shouldAnimate && overlayAnimations.panel,
-        overrideSx,
-      )}
+      {...stylex.props(styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
       {...props}
     />
   );

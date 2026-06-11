@@ -46,10 +46,7 @@ function parseFrontmatter(content: string): Record<string, string> {
   return result;
 }
 
-const COMPONENTS_ROOT = path.resolve(
-  process.cwd(),
-  '../../packages/components/src',
-);
+const COMPONENTS_ROOT = path.resolve(process.cwd(), '../../packages/components/src');
 
 function readComponentDoc(componentDir: string): DocMeta | null {
   const dirName = path.basename(componentDir);
@@ -142,7 +139,10 @@ function parseApiTable(lines: string[], startIdx: number): { props: ApiProp[]; e
 
 // ── Parse keyboard shortcuts table ──────────────────────────────────────────
 
-function parseKeyboardTable(lines: string[], startIdx: number): { shortcuts: { key: string; action: string }[]; endIdx: number } {
+function parseKeyboardTable(
+  lines: string[],
+  startIdx: number,
+): { shortcuts: { key: string; action: string }[]; endIdx: number } {
   const shortcuts: { key: string; action: string }[] = [];
   let i = startIdx;
 
@@ -170,7 +170,10 @@ function parseKeyboardTable(lines: string[], startIdx: number): { shortcuts: { k
 
 // ── Parse accessibility notes ───────────────────────────────────────────────
 
-function parseAccessibilityNotes(lines: string[], startIdx: number): { notes: string[]; endIdx: number } {
+function parseAccessibilityNotes(
+  lines: string[],
+  startIdx: number,
+): { notes: string[]; endIdx: number } {
   const notes: string[] = [];
   let i = startIdx;
 
@@ -222,7 +225,11 @@ export function getDocFull(slug: string): DocFull | null {
       i = result.endIdx;
       // Check for additional sub-tables after the first one
       while (i < lines.length && !lines[i]?.startsWith('## ')) {
-        if (lines[i]?.includes('|') && i + 1 < lines.length && /^\|?[\s-:|]+\|?$/.test(lines[i + 1]?.trim() ?? '')) {
+        if (
+          lines[i]?.includes('|') &&
+          i + 1 < lines.length &&
+          /^\|?[\s-:|]+\|?$/.test(lines[i + 1]?.trim() ?? '')
+        ) {
           const sub = parseApiTable(lines, i);
           apiProps.push(...sub.props);
           i = sub.endIdx;
@@ -274,26 +281,52 @@ export function getDocBySlug(slug: string): (DocMeta & { content: string }) | nu
 }
 
 const CATEGORY_MAP: Record<string, string> = {
-  button: 'Foundation', toggle: 'Foundation', separator: 'Foundation',
-  badge: 'Foundation', avatar: 'Foundation', skeleton: 'Foundation',
-  spinner: 'Foundation', 'visually-hidden': 'Foundation',
-  input: 'Forms', textarea: 'Forms', checkbox: 'Forms', switch: 'Forms',
-  'radio-group': 'Forms', slider: 'Forms', select: 'Forms',
-  combobox: 'Forms', 'number-field': 'Forms', field: 'Forms', form: 'Forms',
-  dialog: 'Overlays', 'alert-dialog': 'Overlays', popover: 'Overlays',
-  tooltip: 'Overlays', menu: 'Overlays',
-  tabs: 'Navigation', accordion: 'Navigation', collapsible: 'Navigation',
-  'navigation-menu': 'Navigation', 'scroll-area': 'Navigation',
-  breadcrumb: 'Navigation', pagination: 'Navigation', drawer: 'Overlays',
-  calendar: 'Forms', 'date-picker': 'Forms', 'date-range-picker': 'Forms',
-  toast: 'Feedback', progress: 'Feedback', 'alert-banner': 'Feedback',
-  card: 'Display', table: 'Display', 'data-table': 'Display',
-  kbd: 'Display', code: 'Display',
+  button: 'Foundation',
+  toggle: 'Foundation',
+  separator: 'Foundation',
+  badge: 'Foundation',
+  avatar: 'Foundation',
+  skeleton: 'Foundation',
+  spinner: 'Foundation',
+  'visually-hidden': 'Foundation',
+  input: 'Forms',
+  textarea: 'Forms',
+  checkbox: 'Forms',
+  switch: 'Forms',
+  'radio-group': 'Forms',
+  slider: 'Forms',
+  select: 'Forms',
+  combobox: 'Forms',
+  'number-field': 'Forms',
+  field: 'Forms',
+  form: 'Forms',
+  dialog: 'Overlays',
+  'alert-dialog': 'Overlays',
+  popover: 'Overlays',
+  tooltip: 'Overlays',
+  menu: 'Overlays',
+  tabs: 'Navigation',
+  accordion: 'Navigation',
+  collapsible: 'Navigation',
+  'navigation-menu': 'Navigation',
+  'scroll-area': 'Navigation',
+  breadcrumb: 'Navigation',
+  pagination: 'Navigation',
+  drawer: 'Overlays',
+  calendar: 'Forms',
+  'date-picker': 'Forms',
+  'date-range-picker': 'Forms',
+  toast: 'Feedback',
+  progress: 'Feedback',
+  'alert-banner': 'Feedback',
+  card: 'Display',
+  table: 'Display',
+  'data-table': 'Display',
+  kbd: 'Display',
+  code: 'Display',
 };
 
-const CATEGORY_ORDER = [
-  'Foundation', 'Forms', 'Overlays', 'Navigation', 'Feedback', 'Display',
-];
+const CATEGORY_ORDER = ['Foundation', 'Forms', 'Overlays', 'Navigation', 'Feedback', 'Display'];
 
 export function getDocsByCategory(): DocCategory[] {
   const docs = getAllDocs();

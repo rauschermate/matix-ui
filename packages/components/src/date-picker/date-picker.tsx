@@ -42,76 +42,71 @@ export interface DatePickerProps {
 
 // ── Component ──────────────────────────────────────────────────────
 
-export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(
-  function DatePicker(
-    {
-      value,
-      defaultValue = null,
-      onValueChange,
-      placeholder = 'Pick a date',
-      disabled,
-      minDate,
-      maxDate,
-      isDateDisabled,
-      weekStartsOn = 0,
-      formatValue = formatShortDate,
-      'aria-label': ariaLabel,
-      sx: overrideSx,
-    },
-    ref,
-  ) {
-    const isControlled = value !== undefined;
-    const [internalValue, setInternalValue] = useState<Date | null>(defaultValue);
-    const [open, setOpen] = useState(false);
-    const selected = isControlled ? value ?? null : internalValue;
-
-    const { animate } = useMatixConfig();
-    const shouldAnimate = animate !== false;
-
-    const handleChange = useCallback(
-      (date: Date | null) => {
-        if (!isControlled) setInternalValue(date);
-        onValueChange?.(date);
-        setOpen(false);
-      },
-      [isControlled, onValueChange],
-    );
-
-    return (
-      <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-        <PopoverPrimitive.Trigger
-          ref={ref}
-          disabled={disabled}
-          aria-label={ariaLabel}
-          {...stylex.props(styles.trigger, overrideSx)}
-        >
-          <span {...stylex.props(selected ? undefined : styles.placeholder)}>
-            {selected ? formatValue(selected) : placeholder}
-          </span>
-          <CalendarIcon size={14} {...stylex.props(styles.icon)} />
-        </PopoverPrimitive.Trigger>
-
-        <PopoverPrimitive.Portal>
-          <PopoverPrimitive.Positioner sideOffset={6} align="start">
-            <PopoverPrimitive.Popup
-              {...stylex.props(
-                popoverStyles.popup,
-                shouldAnimate && overlayAnimations.popup,
-              )}
-            >
-              <Calendar
-                value={selected}
-                onValueChange={handleChange}
-                minDate={minDate}
-                maxDate={maxDate}
-                isDateDisabled={isDateDisabled}
-                weekStartsOn={weekStartsOn}
-                sx={styles.calendarBare}
-              />
-            </PopoverPrimitive.Popup>
-          </PopoverPrimitive.Positioner>
-        </PopoverPrimitive.Portal>
-      </PopoverPrimitive.Root>
-    );
+export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(function DatePicker(
+  {
+    value,
+    defaultValue = null,
+    onValueChange,
+    placeholder = 'Pick a date',
+    disabled,
+    minDate,
+    maxDate,
+    isDateDisabled,
+    weekStartsOn = 0,
+    formatValue = formatShortDate,
+    'aria-label': ariaLabel,
+    sx: overrideSx,
   },
-);
+  ref,
+) {
+  const isControlled = value !== undefined;
+  const [internalValue, setInternalValue] = useState<Date | null>(defaultValue);
+  const [open, setOpen] = useState(false);
+  const selected = isControlled ? (value ?? null) : internalValue;
+
+  const { animate } = useMatixConfig();
+  const shouldAnimate = animate !== false;
+
+  const handleChange = useCallback(
+    (date: Date | null) => {
+      if (!isControlled) setInternalValue(date);
+      onValueChange?.(date);
+      setOpen(false);
+    },
+    [isControlled, onValueChange],
+  );
+
+  return (
+    <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
+      <PopoverPrimitive.Trigger
+        ref={ref}
+        disabled={disabled}
+        aria-label={ariaLabel}
+        {...stylex.props(styles.trigger, overrideSx)}
+      >
+        <span {...stylex.props(selected ? undefined : styles.placeholder)}>
+          {selected ? formatValue(selected) : placeholder}
+        </span>
+        <CalendarIcon size={14} {...stylex.props(styles.icon)} />
+      </PopoverPrimitive.Trigger>
+
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Positioner sideOffset={6} align="start">
+          <PopoverPrimitive.Popup
+            {...stylex.props(popoverStyles.popup, shouldAnimate && overlayAnimations.popup)}
+          >
+            <Calendar
+              value={selected}
+              onValueChange={handleChange}
+              minDate={minDate}
+              maxDate={maxDate}
+              isDateDisabled={isDateDisabled}
+              weekStartsOn={weekStartsOn}
+              sx={styles.calendarBare}
+            />
+          </PopoverPrimitive.Popup>
+        </PopoverPrimitive.Positioner>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
+  );
+});

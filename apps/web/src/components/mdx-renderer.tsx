@@ -16,13 +16,15 @@ function escapeHtml(str: string): string {
 }
 
 function parseInline(text: string): string {
-  return text
-    // bold
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    // inline code
-    .replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>')
-    // links
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+  return (
+    text
+      // bold
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      // inline code
+      .replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>')
+      // links
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
+  );
 }
 
 function markdownToHtml(source: string): string {
@@ -73,12 +75,24 @@ function markdownToHtml(source: string): string {
     }
 
     // Table
-    if (line.includes('|') && i + 1 < lines.length && /^\|?[\s-:|]+\|?$/.test(lines[i + 1].trim())) {
-      const headerCells = line.split('|').map((c) => c.trim()).filter(Boolean);
+    if (
+      line.includes('|') &&
+      i + 1 < lines.length &&
+      /^\|?[\s-:|]+\|?$/.test(lines[i + 1].trim())
+    ) {
+      const headerCells = line
+        .split('|')
+        .map((c) => c.trim())
+        .filter(Boolean);
       i += 2; // skip header + separator
       const rows: string[][] = [];
       while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
-        rows.push(lines[i].split('|').map((c) => c.trim()).filter(Boolean));
+        rows.push(
+          lines[i]
+            .split('|')
+            .map((c) => c.trim())
+            .filter(Boolean),
+        );
         i++;
       }
       out.push('<div class="md-table-wrap"><table class="md-table">');
@@ -130,7 +144,11 @@ function markdownToHtml(source: string): string {
       !lines[i].trim().startsWith('---') &&
       !/^[-*]\s/.test(lines[i].trim()) &&
       !/^\d+\.\s/.test(lines[i].trim()) &&
-      !(lines[i].includes('|') && i + 1 < lines.length && /^\|?[\s-:|]+\|?$/.test(lines[i + 1]?.trim() ?? ''))
+      !(
+        lines[i].includes('|') &&
+        i + 1 < lines.length &&
+        /^\|?[\s-:|]+\|?$/.test(lines[i + 1]?.trim() ?? '')
+      )
     ) {
       paraLines.push(lines[i]);
       i++;

@@ -56,16 +56,16 @@ const custom = stylex.create({
   tall: { minHeight: '160px', borderRadius: '12px' },
 });
 
-<Textarea sx={custom.tall} placeholder="Tall textarea" />
+<Textarea sx={custom.tall} placeholder="Tall textarea" />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `autoResize` | `boolean` | `false` | Grow height with content via CSS `field-sizing` |
-| `invalid` | `boolean` | `false` | Show invalid styling |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop         | Type           | Default | Description                                     |
+| ------------ | -------------- | ------- | ----------------------------------------------- |
+| `autoResize` | `boolean`      | `false` | Grow height with content via CSS `field-sizing` |
+| `invalid`    | `boolean`      | `false` | Show invalid styling                            |
+| `sx`         | `StyleXStyles` | —       | StyleX style override                           |
 
 All other props are forwarded to the underlying `<textarea>` element.
 
@@ -77,6 +77,6 @@ All other props are forwarded to the underlying `<textarea>` element.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
+| Key   | Action                                 |
+| ----- | -------------------------------------- |
 | `Tab` | Moves focus into / out of the textarea |

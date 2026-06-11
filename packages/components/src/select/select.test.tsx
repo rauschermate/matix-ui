@@ -43,7 +43,7 @@ describe('Select', () => {
   it('selects an option on click', async () => {
     const onValueChange = vi.fn();
     const { user } = render(
-      <Select options={options} aria-label="Fruit" onValueChange={onValueChange} />
+      <Select options={options} aria-label="Fruit" onValueChange={onValueChange} />,
     );
     await user.click(screen.getByRole('combobox'));
     await user.click(screen.getByText('Banana'));
@@ -64,7 +64,7 @@ describe('Select', () => {
       <Select aria-label="Fruit">
         <SelectItem value="apple">Apple</SelectItem>
         <SelectItem value="banana">Banana</SelectItem>
-      </Select>
+      </Select>,
     );
     await user.click(screen.getByRole('combobox'));
     expect(screen.getByText('Apple')).toBeInTheDocument();

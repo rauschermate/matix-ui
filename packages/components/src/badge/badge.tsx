@@ -19,21 +19,9 @@ interface BadgeProps {
 
 // ── Component ──────────────────────────────────────────────────────
 
-export function Badge({
-  variant = 'soft',
-  size = 'md',
-  sx: overrideSx,
-  children,
-}: BadgeProps) {
+export function Badge({ variant = 'soft', size = 'md', sx: overrideSx, children }: BadgeProps) {
   return (
-    <span
-      {...stylex.props(
-        styles.base,
-        styles[variant],
-        styles[size],
-        overrideSx,
-      )}
-    >
+    <span {...stylex.props(styles.base, styles[variant], styles[size], overrideSx)}>
       {children}
     </span>
   );

@@ -137,8 +137,12 @@ Use the `selected` prop to highlight rows.
   </Table.Body>
   <Table.Foot>
     <Table.Row>
-      <Table.Cell><strong>Total</strong></Table.Cell>
-      <Table.Cell><strong>$41.00</strong></Table.Cell>
+      <Table.Cell>
+        <strong>Total</strong>
+      </Table.Cell>
+      <Table.Cell>
+        <strong>$41.00</strong>
+      </Table.Cell>
     </Table.Row>
   </Table.Foot>
 </Table>
@@ -166,43 +170,43 @@ const custom = stylex.create({
       <Table.Cell>production</Table.Cell>
     </Table.Row>
   </Table.Body>
-</Table>
+</Table>;
 ```
 
 ## API Reference
 
 ### Table
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `contained` | `boolean` | `true` | Wraps the table in a bordered container with rounded corners |
-| `caption` | `ReactNode` | — | Table caption for accessibility |
-| `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Table sections (Head, Body, Foot) |
+| Prop        | Type           | Default | Description                                                  |
+| ----------- | -------------- | ------- | ------------------------------------------------------------ |
+| `contained` | `boolean`      | `true`  | Wraps the table in a bordered container with rounded corners |
+| `caption`   | `ReactNode`    | —       | Table caption for accessibility                              |
+| `sx`        | `StyleXStyles` | —       | StyleX style override                                        |
+| `children`  | `ReactNode`    | —       | Table sections (Head, Body, Foot)                            |
 
 ### Table.Row
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `hoverable` | `boolean` | `true` | Highlight row on hover |
-| `selected` | `boolean` | `false` | Apply selected background |
-| `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Row cells |
+| Prop        | Type           | Default | Description               |
+| ----------- | -------------- | ------- | ------------------------- |
+| `hoverable` | `boolean`      | `true`  | Highlight row on hover    |
+| `selected`  | `boolean`      | `false` | Apply selected background |
+| `sx`        | `StyleXStyles` | —       | StyleX style override     |
+| `children`  | `ReactNode`    | —       | Row cells                 |
 
 ### Table.Header
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `sortable` | `boolean` | `false` | Renders a sort indicator and makes the header interactive |
-| `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Header label |
+| Prop       | Type           | Default | Description                                               |
+| ---------- | -------------- | ------- | --------------------------------------------------------- |
+| `sortable` | `boolean`      | `false` | Renders a sort indicator and makes the header interactive |
+| `sx`       | `StyleXStyles` | —       | StyleX style override                                     |
+| `children` | `ReactNode`    | —       | Header label                                              |
 
 ### Table.Cell
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Cell content |
+| Prop       | Type           | Default | Description           |
+| ---------- | -------------- | ------- | --------------------- |
+| `sx`       | `StyleXStyles` | —       | StyleX style override |
+| `children` | `ReactNode`    | —       | Cell content          |
 
 All native `<td>` attributes are forwarded.
 

@@ -45,7 +45,7 @@ describe('Combobox', () => {
   it('selects option on click', async () => {
     const onValueChange = vi.fn();
     const { user } = render(
-      <Combobox options={options} aria-label="Fruit" onValueChange={onValueChange} />
+      <Combobox options={options} aria-label="Fruit" onValueChange={onValueChange} />,
     );
     await user.click(screen.getByRole('combobox'));
     await user.click(screen.getByText('Cherry'));
@@ -71,7 +71,7 @@ describe('Combobox', () => {
 
   it('shows empty message when no options match', async () => {
     const { user } = render(
-      <Combobox options={options} aria-label="Fruit" emptyMessage="Nothing found" />
+      <Combobox options={options} aria-label="Fruit" emptyMessage="Nothing found" />,
     );
     await user.type(screen.getByRole('combobox'), 'xyz');
     expect(screen.getByText('Nothing found')).toBeInTheDocument();
@@ -80,7 +80,13 @@ describe('Combobox', () => {
   it('forwards ref', () => {
     let ref: HTMLInputElement | null = null;
     render(
-      <Combobox options={options} aria-label="ref" ref={(el) => { ref = el; }} />
+      <Combobox
+        options={options}
+        aria-label="ref"
+        ref={(el) => {
+          ref = el;
+        }}
+      />,
     );
     expect(ref).toBeInstanceOf(HTMLInputElement);
   });

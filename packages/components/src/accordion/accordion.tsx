@@ -33,30 +33,15 @@ interface AccordionPanelProps extends Omit<AccordionPrimitive.Panel.Props, 'clas
 // ── Sub-components ──────────────────────────────────────────────────
 
 function AccordionRoot({ sx: overrideSx, ...props }: AccordionRootProps) {
-  return (
-    <AccordionPrimitive.Root
-      {...stylex.props(styles.root, overrideSx)}
-      {...props}
-    />
-  );
+  return <AccordionPrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props} />;
 }
 
 function AccordionItem({ sx: overrideSx, ...props }: AccordionItemProps) {
-  return (
-    <AccordionPrimitive.Item
-      {...stylex.props(styles.item, overrideSx)}
-      {...props}
-    />
-  );
+  return <AccordionPrimitive.Item {...stylex.props(styles.item, overrideSx)} {...props} />;
 }
 
 function AccordionHeader({ sx: overrideSx, ...props }: AccordionHeaderProps) {
-  return (
-    <AccordionPrimitive.Header
-      {...stylex.props(styles.header, overrideSx)}
-      {...props}
-    />
-  );
+  return <AccordionPrimitive.Header {...stylex.props(styles.header, overrideSx)} {...props} />;
 }
 
 function AccordionTrigger({ sx: overrideSx, children, ...props }: AccordionTriggerProps) {
@@ -85,16 +70,10 @@ function AccordionPanel({ sx: overrideSx, children, ...props }: AccordionPanelPr
 
   return (
     <AccordionPrimitive.Panel
-      {...stylex.props(
-        styles.panel,
-        shouldAnimate && overlayAnimations.panel,
-        overrideSx,
-      )}
+      {...stylex.props(styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
       {...props}
     >
-      <div {...stylex.props(styles.panelContent)}>
-        {children}
-      </div>
+      <div {...stylex.props(styles.panelContent)}>{children}</div>
     </AccordionPrimitive.Panel>
   );
 }

@@ -8,7 +8,7 @@ describe('Field SSR benchmark', () => {
     renderToString(
       <Field label="Email">
         <Input type="email" />
-      </Field>
+      </Field>,
     );
   });
 
@@ -16,7 +16,7 @@ describe('Field SSR benchmark', () => {
     renderToString(
       <Field label="Email" description="Enter your email." error="Required.">
         <Input type="email" />
-      </Field>
+      </Field>,
     );
   });
 });

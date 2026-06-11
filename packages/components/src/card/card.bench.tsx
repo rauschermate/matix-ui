@@ -16,7 +16,7 @@ describe('Card SSR benchmark', () => {
         </Card.Header>
         <Card.Body>Card body content.</Card.Body>
         <Card.Footer>Footer actions</Card.Footer>
-      </Card>
+      </Card>,
     );
   });
 
@@ -25,11 +25,13 @@ describe('Card SSR benchmark', () => {
       <>
         {Array.from({ length: 10 }, (_, i) => (
           <Card key={i}>
-            <Card.Header><Card.Title>Card {i + 1}</Card.Title></Card.Header>
+            <Card.Header>
+              <Card.Title>Card {i + 1}</Card.Title>
+            </Card.Header>
             <Card.Body>Content {i + 1}</Card.Body>
           </Card>
         ))}
-      </>
+      </>,
     );
   });
 });

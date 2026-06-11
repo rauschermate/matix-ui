@@ -27,7 +27,11 @@ When the image fails to load or no `src` is provided, Avatar displays the `fallb
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8 }}>
-  <Avatar src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg" alt="Mate Rauscher" fallback="MR" />
+  <Avatar
+    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+    alt="Mate Rauscher"
+    fallback="MR"
+  />
   <Avatar fallback="JD" />
   <Avatar src="/broken-url.png" alt="Broken" fallback="BR" />
 </div>
@@ -37,9 +41,24 @@ When the image fails to load or no `src` is provided, Avatar displays the `fallb
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-  <Avatar size="sm" src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg" alt="Mate Rauscher" fallback="MR" />
-  <Avatar size="md" src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg" alt="Mate Rauscher" fallback="MR" />
-  <Avatar size="lg" src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg" alt="Mate Rauscher" fallback="MR" />
+  <Avatar
+    size="sm"
+    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+    alt="Mate Rauscher"
+    fallback="MR"
+  />
+  <Avatar
+    size="md"
+    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+    alt="Mate Rauscher"
+    fallback="MR"
+  />
+  <Avatar
+    size="lg"
+    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+    alt="Mate Rauscher"
+    fallback="MR"
+  />
 </div>
 ```
 
@@ -52,18 +71,18 @@ const custom = stylex.create({
   square: { borderRadius: '4px' },
 });
 
-<Avatar fallback="SQ" sx={custom.square} />
+<Avatar fallback="SQ" sx={custom.square} />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `src` | `string` | — | Image source URL |
-| `alt` | `string` | — | Alt text for the image |
-| `fallback` | `ReactNode` | — | Content shown when the image fails to load (usually initials) |
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Avatar size |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop       | Type                   | Default | Description                                                   |
+| ---------- | ---------------------- | ------- | ------------------------------------------------------------- |
+| `src`      | `string`               | —       | Image source URL                                              |
+| `alt`      | `string`               | —       | Alt text for the image                                        |
+| `fallback` | `ReactNode`            | —       | Content shown when the image fails to load (usually initials) |
+| `size`     | `'sm' \| 'md' \| 'lg'` | `'md'`  | Avatar size                                                   |
+| `sx`       | `StyleXStyles`         | —       | StyleX style override                                         |
 
 ## Accessibility
 

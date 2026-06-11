@@ -38,14 +38,31 @@ export function LeftNavFloatingBlock() {
 
   return (
     <div className="example-frame">
-      <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: '100vh', padding: 16, gap: 16, background: 'var(--bg-subtle)' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: '260px 1fr',
+          minHeight: '100vh',
+          padding: 16,
+          gap: 16,
+          background: 'var(--bg-subtle)',
+        }}
+      >
         <Floating active={active} onSelect={setActive} team={team} onTeamChange={setTeam} />
-        <main style={{ padding: 24, background: 'var(--bg-base)', borderRadius: 12, border: '1px solid var(--border-subtle)' }}>
+        <main
+          style={{
+            padding: 24,
+            background: 'var(--bg-base)',
+            borderRadius: 12,
+            border: '1px solid var(--border-subtle)',
+          }}
+        >
           <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
             Floating sidebar
           </h1>
           <p style={{ color: 'var(--fg-muted)', marginTop: 8 }}>
-            Elevated card-style sidebar with team switcher. Active: <strong>{active}</strong> · Team: <strong>{team.label}</strong>
+            Elevated card-style sidebar with team switcher. Active: <strong>{active}</strong> ·
+            Team: <strong>{team.label}</strong>
           </p>
         </main>
       </div>
@@ -113,7 +130,15 @@ function Floating({
             {team.label.charAt(0)}
           </div>
           <div style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-            <div style={{ fontWeight: 600, fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div
+              style={{
+                fontWeight: 600,
+                fontSize: 13,
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
               {team.label}
             </div>
             <div style={{ fontSize: 11, color: 'var(--fg-muted)' }}>{team.plan} plan</div>
@@ -138,7 +163,16 @@ function Floating({
       </Menu.Root>
 
       {/* Nav */}
-      <nav style={{ flex: 1, padding: 8, display: 'flex', flexDirection: 'column', gap: 2, overflowY: 'auto' }}>
+      <nav
+        style={{
+          flex: 1,
+          padding: 8,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 2,
+          overflowY: 'auto',
+        }}
+      >
         {items.map((item) => {
           const Icon = item.icon;
           const isActive = active === item.id;
@@ -176,11 +210,21 @@ function Floating({
 
       {/* User */}
       <div style={{ padding: 8 }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 8, borderRadius: 8 }}>
+        <div
+          style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 8, borderRadius: 8 }}
+        >
           <Avatar fallback="MR" size="sm" />
           <div style={{ flex: 1, minWidth: 0 }}>
             <div style={{ fontWeight: 500, fontSize: 13 }}>Mate Rauscher</div>
-            <div style={{ fontSize: 11, color: 'var(--fg-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+            <div
+              style={{
+                fontSize: 11,
+                color: 'var(--fg-muted)',
+                overflow: 'hidden',
+                textOverflow: 'ellipsis',
+                whiteSpace: 'nowrap',
+              }}
+            >
               mate@matix.dev
             </div>
           </div>

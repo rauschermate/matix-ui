@@ -10,20 +10,27 @@ export default function ThemingPage() {
   return (
     <article>
       <header style={{ marginBottom: '32px' }}>
-        <h1 style={{ fontSize: '28px', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: '8px' }}>
+        <h1
+          style={{
+            fontSize: '28px',
+            fontWeight: 700,
+            letterSpacing: '-0.02em',
+            marginBottom: '8px',
+          }}
+        >
           Theming
         </h1>
         <p style={{ fontSize: '15px', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
-          How matix/ui theming works, creating custom themes with stylex.createTheme(), manual dark mode toggle, brand token customization, and high-contrast mode.
+          How matix/ui theming works, creating custom themes with stylex.createTheme(), manual dark
+          mode toggle, brand token customization, and high-contrast mode.
         </p>
       </header>
 
       <div className="md-content">
         <p className="md-p">
-          matix/ui themes are browser-native. Light mode, dark mode, and
-          high-contrast mode are all handled via CSS media queries baked into the
-          token definitions — no JavaScript, no React context, no hydration
-          mismatch. The browser resolves the correct theme before first paint.
+          matix/ui themes are browser-native. Light mode, dark mode, and high-contrast mode are all
+          handled via CSS media queries baked into the token definitions — no JavaScript, no React
+          context, no hydration mismatch. The browser resolves the correct theme before first paint.
         </p>
 
         <hr className="md-hr" />
@@ -39,12 +46,16 @@ export default function ThemingPage() {
             <strong>default</strong> — used in light mode
           </li>
           <li className="md-li">
-            <strong><code className="md-inline-code">@media (prefers-color-scheme: dark)</code></strong> —
-            used when the OS is in dark mode
+            <strong>
+              <code className="md-inline-code">@media (prefers-color-scheme: dark)</code>
+            </strong>{' '}
+            — used when the OS is in dark mode
           </li>
           <li className="md-li">
-            <strong><code className="md-inline-code">@media (forced-colors: active)</code></strong> —
-            used in Windows High Contrast Mode, mapped to system colors
+            <strong>
+              <code className="md-inline-code">@media (forced-colors: active)</code>
+            </strong>{' '}
+            — used in Windows High Contrast Mode, mapped to system colors
           </li>
         </ul>
 
@@ -66,23 +77,23 @@ export const colors = stylex.defineVars({
 `}</CodeBlock>
 
         <p className="md-p">
-          StyleX compiles these into nested <code className="md-inline-code">@media</code> rules inside the{' '}
-          <code className="md-inline-code">:root</code> declaration. No JavaScript runs. No context reads
-          happen. The browser does all the work.
+          StyleX compiles these into nested <code className="md-inline-code">@media</code> rules
+          inside the <code className="md-inline-code">:root</code> declaration. No JavaScript runs.
+          No context reads happen. The browser does all the work.
         </p>
 
         <p className="md-p">
           Non-color tokens (spacing, radii, typography, motion, z-index) use{' '}
-          <code className="md-inline-code">stylex.defineConsts()</code> and are inlined at compile time —
-          they compile away entirely and add zero CSS variables.
+          <code className="md-inline-code">stylex.defineConsts()</code> and are inlined at compile
+          time — they compile away entirely and add zero CSS variables.
         </p>
 
         <hr className="md-hr" />
 
         <h2 className="md-h2">Creating a Custom Theme</h2>
         <p className="md-p">
-          Use <code className="md-inline-code">stylex.createTheme()</code> to override any subset of the
-          color tokens. Unspecified tokens fall back to their defaults.
+          Use <code className="md-inline-code">stylex.createTheme()</code> to override any subset of
+          the color tokens. Unspecified tokens fall back to their defaults.
         </p>
 
         <CodeBlock>{`// brand-theme.stylex.ts
@@ -123,8 +134,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 `}</CodeBlock>
 
         <p className="md-p">
-          The theme applies to all matix/ui components inside the wrapped
-          element. You can nest themes to scope them to specific subtrees.
+          The theme applies to all matix/ui components inside the wrapped element. You can nest
+          themes to scope them to specific subtrees.
         </p>
 
         <CodeBlock>{`// Scoping a theme to a specific section of the UI
@@ -144,11 +155,11 @@ export function MarketingSection({ children }: { children: React.ReactNode }) {
 
         <h2 className="md-h2">Manual Dark Mode Toggle</h2>
         <p className="md-p">
-          By default, matix/ui follows the OS <code className="md-inline-code">prefers-color-scheme</code>{' '}
-          setting automatically via CSS. If your product needs a manual dark mode
-          toggle (e.g., a button in the UI that lets users override the OS
-          setting), create a theme that replaces the light-mode values with the
-          dark-mode values:
+          By default, matix/ui follows the OS{' '}
+          <code className="md-inline-code">prefers-color-scheme</code> setting automatically via
+          CSS. If your product needs a manual dark mode toggle (e.g., a button in the UI that lets
+          users override the OS setting), create a theme that replaces the light-mode values with
+          the dark-mode values:
         </p>
 
         <CodeBlock>{`// tokens/force-dark.stylex.ts
@@ -201,11 +212,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 `}</CodeBlock>
 
         <p className="md-p">
-          When <code className="md-inline-code">isDark</code> is <code className="md-inline-code">false</code>, the element has no
-          theme applied and CSS media queries determine the color scheme as usual.
-          When <code className="md-inline-code">isDark</code> is <code className="md-inline-code">true</code>, the <code className="md-inline-code">forceDark</code>{' '}
-          theme overrides all color tokens to dark values — even on a
-          light-mode OS.
+          When <code className="md-inline-code">isDark</code> is{' '}
+          <code className="md-inline-code">false</code>, the element has no theme applied and CSS
+          media queries determine the color scheme as usual. When{' '}
+          <code className="md-inline-code">isDark</code> is{' '}
+          <code className="md-inline-code">true</code>, the{' '}
+          <code className="md-inline-code">forceDark</code> theme overrides all color tokens to dark
+          values — even on a light-mode OS.
         </p>
 
         <p className="md-p">
@@ -252,11 +265,12 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
         <h2 className="md-h2">Brand Token Customization</h2>
         <p className="md-p">
-          The token shape in <code className="md-inline-code">@matix/tokens</code> is intentionally minimal.
-          Every token that varies between light and dark mode is a{' '}
-          <code className="md-inline-code">defineVars</code> CSS variable. All you need to do to apply a
-          brand color is override <code className="md-inline-code">accent</code>,{' '}
-          <code className="md-inline-code">accentFg</code>, <code className="md-inline-code">accentHover</code>, and{' '}
+          The token shape in <code className="md-inline-code">@matix/tokens</code> is intentionally
+          minimal. Every token that varies between light and dark mode is a{' '}
+          <code className="md-inline-code">defineVars</code> CSS variable. All you need to do to
+          apply a brand color is override <code className="md-inline-code">accent</code>,{' '}
+          <code className="md-inline-code">accentFg</code>,{' '}
+          <code className="md-inline-code">accentHover</code>, and{' '}
           <code className="md-inline-code">accentActive</code>.
         </p>
 
@@ -284,8 +298,8 @@ export const roseTheme = stylex.createTheme(colors, {
 `}</CodeBlock>
 
         <p className="md-p">
-          Because these are CSS variables scoped to a DOM element, you can even
-          apply different themes to different parts of the same page:
+          Because these are CSS variables scoped to a DOM element, you can even apply different
+          themes to different parts of the same page:
         </p>
 
         <CodeBlock>{`// Two themed sections on the same page
@@ -302,39 +316,76 @@ export const roseTheme = stylex.createTheme(colors, {
 
         <h2 className="md-h2">High-Contrast Mode</h2>
         <p className="md-p">
-          matix/ui's color tokens handle Windows High Contrast Mode automatically
-          via the <code className="md-inline-code">forced-colors: active</code> media query. Every token maps
-          to a semantic system color:
+          matix/ui's color tokens handle Windows High Contrast Mode automatically via the{' '}
+          <code className="md-inline-code">forced-colors: active</code> media query. Every token
+          maps to a semantic system color:
         </p>
 
-        <div className="md-table-wrap"><table className="md-table">
-          <thead>
-            <tr>
-              <th className="md-th">Token category</th>
-              <th className="md-th">System color used</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td className="md-td">Backgrounds</td><td className="md-td"><code className="md-inline-code">Canvas</code></td></tr>
-            <tr><td className="md-td">Text / foregrounds</td><td className="md-td"><code className="md-inline-code">CanvasText</code></td></tr>
-            <tr><td className="md-td">Muted text</td><td className="md-td"><code className="md-inline-code">GrayText</code></td></tr>
-            <tr><td className="md-td">Focus rings / accent</td><td className="md-td"><code className="md-inline-code">Highlight</code></td></tr>
-            <tr><td className="md-td">Accent text</td><td className="md-td"><code className="md-inline-code">HighlightText</code></td></tr>
-            <tr><td className="md-td">Borders</td><td className="md-td"><code className="md-inline-code">CanvasText</code></td></tr>
-            <tr><td className="md-td">Semantic: destructive, success, warning, info</td><td className="md-td"><code className="md-inline-code">LinkText</code></td></tr>
-          </tbody>
-        </table></div>
+        <div className="md-table-wrap">
+          <table className="md-table">
+            <thead>
+              <tr>
+                <th className="md-th">Token category</th>
+                <th className="md-th">System color used</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="md-td">Backgrounds</td>
+                <td className="md-td">
+                  <code className="md-inline-code">Canvas</code>
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Text / foregrounds</td>
+                <td className="md-td">
+                  <code className="md-inline-code">CanvasText</code>
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Muted text</td>
+                <td className="md-td">
+                  <code className="md-inline-code">GrayText</code>
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Focus rings / accent</td>
+                <td className="md-td">
+                  <code className="md-inline-code">Highlight</code>
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Accent text</td>
+                <td className="md-td">
+                  <code className="md-inline-code">HighlightText</code>
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Borders</td>
+                <td className="md-td">
+                  <code className="md-inline-code">CanvasText</code>
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Semantic: destructive, success, warning, info</td>
+                <td className="md-td">
+                  <code className="md-inline-code">LinkText</code>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <p className="md-p">
-          When a user has forced colors enabled, the browser forces all CSS
-          properties that use these system colors to the user's chosen high-contrast
-          palette — no additional configuration required. matix/ui components will
-          be readable and usable in all Windows High Contrast themes out of the box.
+          When a user has forced colors enabled, the browser forces all CSS properties that use
+          these system colors to the user's chosen high-contrast palette — no additional
+          configuration required. matix/ui components will be readable and usable in all Windows
+          High Contrast themes out of the box.
         </p>
 
         <p className="md-p">
-          If you create a custom theme with <code className="md-inline-code">createTheme()</code>, include
-          the <code className="md-inline-code">forced-colors</code> overrides:
+          If you create a custom theme with <code className="md-inline-code">createTheme()</code>,
+          include the <code className="md-inline-code">forced-colors</code> overrides:
         </p>
 
         <CodeBlock>{`// brand-theme.stylex.ts — with forced-colors support
@@ -354,10 +405,9 @@ export const brandTheme = stylex.createTheme(colors, {
 `}</CodeBlock>
 
         <p className="md-p">
-          Without the <code className="md-inline-code">forced-colors</code> overrides, high-contrast mode
-          still works (the browser overrides any non-system color), but including
-          explicit mappings ensures your theme is intentional rather than letting
-          the browser guess.
+          Without the <code className="md-inline-code">forced-colors</code> overrides, high-contrast
+          mode still works (the browser overrides any non-system color), but including explicit
+          mappings ensures your theme is intentional rather than letting the browser guess.
         </p>
 
         <hr className="md-hr" />
@@ -365,60 +415,76 @@ export const brandTheme = stylex.createTheme(colors, {
         <h2 className="md-h2">Important Constraints</h2>
         <ul className="md-ul">
           <li className="md-li">
-            <strong><code className="md-inline-code">createTheme()</code> calls must be in <code className="md-inline-code">.stylex.ts</code> files.</strong>{' '}
-            The StyleX compiler requires static analysis of theme definitions. If
-            you put a <code className="md-inline-code">createTheme()</code> call in a regular{' '}
-            <code className="md-inline-code">.ts</code> or <code className="md-inline-code">.tsx</code> file, the compiler will not
-            process it correctly.
+            <strong>
+              <code className="md-inline-code">createTheme()</code> calls must be in{' '}
+              <code className="md-inline-code">.stylex.ts</code> files.
+            </strong>{' '}
+            The StyleX compiler requires static analysis of theme definitions. If you put a{' '}
+            <code className="md-inline-code">createTheme()</code> call in a regular{' '}
+            <code className="md-inline-code">.ts</code> or{' '}
+            <code className="md-inline-code">.tsx</code> file, the compiler will not process it
+            correctly.
           </li>
           <li className="md-li">
-            <strong>Import paths must be exact across package boundaries.</strong>{' '}
-            StyleX's static analysis is strict. If you import tokens as{' '}
-            <code className="md-inline-code">@matix/tokens</code> in one file and as a relative path in
-            another, <code className="md-inline-code">createTheme()</code> may not correctly associate the
-            theme with the token object.
+            <strong>Import paths must be exact across package boundaries.</strong> StyleX's static
+            analysis is strict. If you import tokens as{' '}
+            <code className="md-inline-code">@matix/tokens</code> in one file and as a relative path
+            in another, <code className="md-inline-code">createTheme()</code> may not correctly
+            associate the theme with the token object.
           </li>
           <li className="md-li">
-            <strong>Only <code className="md-inline-code">defineVars</code> tokens are themeable.</strong>{' '}
+            <strong>
+              Only <code className="md-inline-code">defineVars</code> tokens are themeable.
+            </strong>{' '}
             Spacing, radii, typography, motion, and z-index use{' '}
-            <code className="md-inline-code">defineConsts</code> and are inlined at compile time. You cannot
-            override them with <code className="md-inline-code">createTheme()</code>.
+            <code className="md-inline-code">defineConsts</code> and are inlined at compile time.
+            You cannot override them with <code className="md-inline-code">createTheme()</code>.
           </li>
         </ul>
 
         <hr className="md-hr" />
 
         <h2 className="md-h2">Summary</h2>
-        <div className="md-table-wrap"><table className="md-table">
-          <thead>
-            <tr>
-              <th className="md-th">Use case</th>
-              <th className="md-th">Solution</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="md-td">Follow OS dark mode</td>
-              <td className="md-td">Nothing — works automatically</td>
-            </tr>
-            <tr>
-              <td className="md-td">Custom brand colors</td>
-              <td className="md-td"><code className="md-inline-code">stylex.createTheme(colors, &#123; accent: '...' &#125;)</code></td>
-            </tr>
-            <tr>
-              <td className="md-td">Manual dark mode toggle</td>
-              <td className="md-td"><code className="md-inline-code">forceDark</code> theme applied conditionally</td>
-            </tr>
-            <tr>
-              <td className="md-td">Scoped theme (one section)</td>
-              <td className="md-td">Apply theme to a wrapper element, not the root</td>
-            </tr>
-            <tr>
-              <td className="md-td">High-contrast mode</td>
-              <td className="md-td">Automatic via <code className="md-inline-code">forced-colors</code> token values</td>
-            </tr>
-          </tbody>
-        </table></div>
+        <div className="md-table-wrap">
+          <table className="md-table">
+            <thead>
+              <tr>
+                <th className="md-th">Use case</th>
+                <th className="md-th">Solution</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="md-td">Follow OS dark mode</td>
+                <td className="md-td">Nothing — works automatically</td>
+              </tr>
+              <tr>
+                <td className="md-td">Custom brand colors</td>
+                <td className="md-td">
+                  <code className="md-inline-code">
+                    stylex.createTheme(colors, &#123; accent: '...' &#125;)
+                  </code>
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Manual dark mode toggle</td>
+                <td className="md-td">
+                  <code className="md-inline-code">forceDark</code> theme applied conditionally
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Scoped theme (one section)</td>
+                <td className="md-td">Apply theme to a wrapper element, not the root</td>
+              </tr>
+              <tr>
+                <td className="md-td">High-contrast mode</td>
+                <td className="md-td">
+                  Automatic via <code className="md-inline-code">forced-colors</code> token values
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </article>
   );

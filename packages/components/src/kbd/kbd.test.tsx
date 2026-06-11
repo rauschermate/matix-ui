@@ -11,7 +11,9 @@ describe('Kbd', () => {
 
   it('passes axe accessibility audit', async () => {
     const { container } = render(
-      <span>Press <Kbd>Escape</Kbd> to close</span>
+      <span>
+        Press <Kbd>Escape</Kbd> to close
+      </span>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

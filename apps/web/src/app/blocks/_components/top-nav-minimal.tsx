@@ -66,8 +66,12 @@ function MinimalNav() {
         </div>
 
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-          <Button variant="ghost" size="sm">Sign in</Button>
-          <Button variant="solid" size="sm">Get started</Button>
+          <Button variant="ghost" size="sm">
+            Sign in
+          </Button>
+          <Button variant="solid" size="sm">
+            Get started
+          </Button>
         </div>
       </div>
     </header>

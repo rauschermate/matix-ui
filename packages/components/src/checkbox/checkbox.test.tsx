@@ -33,9 +33,7 @@ describe('Checkbox', () => {
 
   it('calls onCheckedChange when toggled', async () => {
     const onCheckedChange = vi.fn();
-    const { user } = render(
-      <Checkbox label="Toggle" onCheckedChange={onCheckedChange} />
-    );
+    const { user } = render(<Checkbox label="Toggle" onCheckedChange={onCheckedChange} />);
     await user.click(screen.getByRole('checkbox'));
     expect(onCheckedChange.mock.lastCall?.[0]).toBe(true);
   });
@@ -43,7 +41,7 @@ describe('Checkbox', () => {
   it('does not fire when disabled', async () => {
     const onCheckedChange = vi.fn();
     const { user } = render(
-      <Checkbox label="Disabled" disabled onCheckedChange={onCheckedChange} />
+      <Checkbox label="Disabled" disabled onCheckedChange={onCheckedChange} />,
     );
     await user.click(screen.getByRole('checkbox'));
     expect(onCheckedChange).not.toHaveBeenCalled();
@@ -59,7 +57,14 @@ describe('Checkbox', () => {
 
   it('forwards ref', () => {
     let ref: HTMLElement | null = null;
-    render(<Checkbox label="ref" ref={(el) => { ref = el; }} />);
+    render(
+      <Checkbox
+        label="ref"
+        ref={(el) => {
+          ref = el;
+        }}
+      />,
+    );
     expect(ref).toBeInstanceOf(HTMLElement);
   });
 });

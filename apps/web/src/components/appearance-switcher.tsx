@@ -11,9 +11,12 @@ export function AppearanceSwitcher() {
 
   useEffect(() => {
     const stored = localStorage.getItem('appearance') as Appearance | null;
-    const initial: Appearance = stored === 'light' || stored === 'dark'
-      ? stored
-      : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const initial: Appearance =
+      stored === 'light' || stored === 'dark'
+        ? stored
+        : window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light';
     setAppearance(initial);
     document.documentElement.setAttribute('data-appearance', initial);
   }, []);

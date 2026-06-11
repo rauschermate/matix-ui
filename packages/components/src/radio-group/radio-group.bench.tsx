@@ -14,8 +14,6 @@ describe('RadioGroup SSR benchmark', () => {
   });
 
   bench('renders horizontal RadioGroup', () => {
-    renderToString(
-      <RadioGroup aria-label="Options" options={options} orientation="horizontal" />
-    );
+    renderToString(<RadioGroup aria-label="Options" options={options} orientation="horizontal" />);
   });
 });

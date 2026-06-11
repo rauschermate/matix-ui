@@ -40,12 +40,7 @@ function PopoverRoot(props: PopoverRootProps) {
 }
 
 function PopoverTrigger({ sx: overrideSx, ...props }: PopoverTriggerProps) {
-  return (
-    <PopoverPrimitive.Trigger
-      {...(overrideSx ? stylex.props(overrideSx) : {})}
-      {...props}
-    />
-  );
+  return <PopoverPrimitive.Trigger {...(overrideSx ? stylex.props(overrideSx) : {})} {...props} />;
 }
 
 function PopoverPortal(props: PopoverPrimitive.Portal.Props) {
@@ -62,38 +57,22 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
 
   return (
     <PopoverPrimitive.Popup
-      {...stylex.props(
-        styles.popup,
-        shouldAnimate && overlayAnimations.popup,
-        overrideSx,
-      )}
+      {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
     >
-      {arrow && (
-        <PopoverPrimitive.Arrow
-          {...stylex.props(styles.arrow)}
-        />
-      )}
+      {arrow && <PopoverPrimitive.Arrow {...stylex.props(styles.arrow)} />}
       {children}
     </PopoverPrimitive.Popup>
   );
 }
 
 function PopoverTitle({ sx: overrideSx, ...props }: PopoverTitleProps) {
-  return (
-    <PopoverPrimitive.Title
-      {...stylex.props(styles.title, overrideSx)}
-      {...props}
-    />
-  );
+  return <PopoverPrimitive.Title {...stylex.props(styles.title, overrideSx)} {...props} />;
 }
 
 function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProps) {
   return (
-    <PopoverPrimitive.Description
-      {...stylex.props(styles.description, overrideSx)}
-      {...props}
-    />
+    <PopoverPrimitive.Description {...stylex.props(styles.description, overrideSx)} {...props} />
   );
 }
 

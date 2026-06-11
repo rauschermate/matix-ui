@@ -52,6 +52,16 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  sm: { paddingBlock: spacing['0.5'], paddingInline: spacing['2'],   fontSize: fontSize.xs, gap: spacing['1'] },
-  md: { paddingBlock: spacing['1'],   paddingInline: spacing['2.5'], fontSize: fontSize.xs, gap: spacing['1'] },
+  sm: {
+    paddingBlock: spacing['0.5'],
+    paddingInline: spacing['2'],
+    fontSize: fontSize.xs,
+    gap: spacing['1'],
+  },
+  md: {
+    paddingBlock: spacing['1'],
+    paddingInline: spacing['2.5'],
+    fontSize: fontSize.xs,
+    gap: spacing['1'],
+  },
 });

@@ -27,17 +27,17 @@ export const styles = stylex.create({
     WebkitTapHighlightColor: 'transparent',
     backgroundImage: {
       default: 'var(--mtx-btn-image, none)',
-      ':hover':  'var(--mtx-btn-image-hover, var(--mtx-btn-image, none))',
+      ':hover': 'var(--mtx-btn-image-hover, var(--mtx-btn-image, none))',
       ':active': 'var(--mtx-btn-image-active, var(--mtx-btn-image, none))',
     },
     boxShadow: {
       default: 'var(--mtx-btn-shadow, none)',
-      ':hover':  'var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none))',
+      ':hover': 'var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none))',
       ':active': 'var(--mtx-btn-shadow-active, var(--mtx-btn-shadow, none))',
     },
     transform: {
       default: 'var(--mtx-btn-transform, none)',
-      ':hover':  'var(--mtx-btn-transform-hover, none)',
+      ':hover': 'var(--mtx-btn-transform-hover, none)',
       ':active': 'var(--mtx-btn-transform-active, none)',
     },
     backdropFilter: {
@@ -60,13 +60,17 @@ export const styles = stylex.create({
     color: colors.accentFg,
     backgroundImage: {
       default: 'var(--mtx-btn-solid-image, var(--mtx-btn-image, none))',
-      ':hover':  'var(--mtx-btn-solid-image-hover, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
-      ':active': 'var(--mtx-btn-solid-image-active, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
+      ':hover':
+        'var(--mtx-btn-solid-image-hover, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
+      ':active':
+        'var(--mtx-btn-solid-image-active, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
     },
     boxShadow: {
       default: 'var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none))',
-      ':hover':  'var(--mtx-btn-solid-shadow-hover, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
-      ':active': 'var(--mtx-btn-solid-shadow-active, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
+      ':hover':
+        'var(--mtx-btn-solid-shadow-hover, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
+      ':active':
+        'var(--mtx-btn-solid-shadow-active, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
     },
   },
   outline: {
@@ -127,25 +131,25 @@ export const styles = stylex.create({
   xs: {
     paddingBlock: spacing['1'],
     paddingInlineStart: { default: spacing['2'], ':has(> svg:first-child)': spacing['1.5'] },
-    paddingInlineEnd:   { default: spacing['2'], ':has(> svg:last-child)':  spacing['1.5'] },
+    paddingInlineEnd: { default: spacing['2'], ':has(> svg:last-child)': spacing['1.5'] },
     fontSize: fontSize.xs,
   },
   sm: {
     paddingBlock: spacing['1.5'],
     paddingInlineStart: { default: spacing['3'], ':has(> svg:first-child)': spacing['2.5'] },
-    paddingInlineEnd:   { default: spacing['3'], ':has(> svg:last-child)':  spacing['2.5'] },
+    paddingInlineEnd: { default: spacing['3'], ':has(> svg:last-child)': spacing['2.5'] },
     fontSize: fontSize.sm,
   },
   md: {
     paddingBlock: spacing['2'],
     paddingInlineStart: { default: spacing['4'], ':has(> svg:first-child)': spacing['3'] },
-    paddingInlineEnd:   { default: spacing['4'], ':has(> svg:last-child)':  spacing['3'] },
+    paddingInlineEnd: { default: spacing['4'], ':has(> svg:last-child)': spacing['3'] },
     fontSize: fontSize.base,
   },
   lg: {
     paddingBlock: spacing['2.5'],
     paddingInlineStart: { default: spacing['5'], ':has(> svg:first-child)': spacing['4'] },
-    paddingInlineEnd:   { default: spacing['5'], ':has(> svg:last-child)':  spacing['4'] },
+    paddingInlineEnd: { default: spacing['5'], ':has(> svg:last-child)': spacing['4'] },
     fontSize: fontSize.md,
   },
 

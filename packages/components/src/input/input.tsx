@@ -23,39 +23,33 @@ interface InputProps extends Omit<InputPrimitive.Props, 'className' | 'size' | '
 
 // ── Component ──────────────────────────────────────────────────────
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(
-  function Input(
-    { size = 'md', prefix, suffix, sx: overrideSx, ...props },
-    ref
-  ) {
-    return (
-      <div {...stylex.props(styles.wrapper)}>
-        {prefix != null && (
-          <span {...stylex.props(styles.adornment, styles.prefixAdornment)}>
-            {prefix}
-          </span>
-        )}
-        <InputPrimitive
-          ref={ref}
-          {...props}
-          className={(state) =>
-            stylex.props(
-              styles.base,
-              styles[size],
-              prefix != null && styles.withPrefix,
-              suffix != null && styles.withSuffix,
-              state.valid === false && styles.invalid,
-              animationStyles.transition,
-              overrideSx,
-            ).className
-          }
-        />
-        {suffix != null && (
-          <span {...stylex.props(styles.adornment, styles.suffixAdornment)}>
-            {suffix}
-          </span>
-        )}
-      </div>
-    );
-  }
-);
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { size = 'md', prefix, suffix, sx: overrideSx, ...props },
+  ref,
+) {
+  return (
+    <div {...stylex.props(styles.wrapper)}>
+      {prefix != null && (
+        <span {...stylex.props(styles.adornment, styles.prefixAdornment)}>{prefix}</span>
+      )}
+      <InputPrimitive
+        ref={ref}
+        {...props}
+        className={(state) =>
+          stylex.props(
+            styles.base,
+            styles[size],
+            prefix != null && styles.withPrefix,
+            suffix != null && styles.withSuffix,
+            state.valid === false && styles.invalid,
+            animationStyles.transition,
+            overrideSx,
+          ).className
+        }
+      />
+      {suffix != null && (
+        <span {...stylex.props(styles.adornment, styles.suffixAdornment)}>{suffix}</span>
+      )}
+    </div>
+  );
+});

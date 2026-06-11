@@ -69,13 +69,11 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
 ) {
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<Date | null>(defaultValue);
-  const selected = isControlled ? value ?? null : internalValue;
+  const selected = isControlled ? (value ?? null) : internalValue;
 
   // View month — anchored on the selected date, or today.
   const today = useMemo(() => startOfDay(new Date()), []);
-  const [viewMonth, setViewMonth] = useState<Date>(() =>
-    startOfMonth(selected ?? today),
-  );
+  const [viewMonth, setViewMonth] = useState<Date>(() => startOfMonth(selected ?? today));
 
   // Focused cell — the one users are navigating with the keyboard.
   const [focusedDate, setFocusedDate] = useState<Date>(() => selected ?? today);
@@ -182,12 +180,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
         {...stylex.props(styles.grid)}
       >
         {weekdayLabels.map((label) => (
-          <div
-            key={label}
-            role="columnheader"
-            aria-label={label}
-            {...stylex.props(styles.weekday)}
-          >
+          <div key={label} role="columnheader" aria-label={label} {...stylex.props(styles.weekday)}>
             {label.slice(0, 2)}
           </div>
         ))}
@@ -250,11 +243,7 @@ function Header({
         <ChevronLeftIcon size={14} />
       </button>
 
-      <div
-        aria-live="polite"
-        aria-atomic="true"
-        {...stylex.props(styles.title)}
-      >
+      <div aria-live="polite" aria-atomic="true" {...stylex.props(styles.title)}>
         {formatMonthYear(viewMonth)}
       </div>
 

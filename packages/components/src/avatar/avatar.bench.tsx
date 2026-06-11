@@ -9,7 +9,7 @@ describe('Avatar SSR benchmark', () => {
 
   bench('render avatar with image + fallback', () => {
     renderToStaticMarkup(
-      <Avatar src="https://example.com/photo.jpg" alt="User photo" fallback="UP" />
+      <Avatar src="https://example.com/photo.jpg" alt="User photo" fallback="UP" />,
     );
   });
 

@@ -8,13 +8,7 @@ describe('Input SSR benchmark', () => {
   });
 
   bench('renders Input with prefix and suffix', () => {
-    renderToString(
-      <Input
-        aria-label="bench"
-        prefix={<span>$</span>}
-        suffix={<span>USD</span>}
-      />
-    );
+    renderToString(<Input aria-label="bench" prefix={<span>$</span>} suffix={<span>USD</span>} />);
   });
 
   bench('renders all sizes', () => {
@@ -23,7 +17,7 @@ describe('Input SSR benchmark', () => {
         <Input aria-label="sm" size="sm" />
         <Input aria-label="md" size="md" />
         <Input aria-label="lg" size="lg" />
-      </>
+      </>,
     );
   });
 });

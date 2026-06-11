@@ -24,14 +24,26 @@ import * as stylex from '@stylexjs/stylex';
  *   durationSlow:    250ms  — large surface enters (full-screen, command palette)
  *   durationLazy:    500ms  — drawer/sheet animations (iOS-style, feels deliberate)
  */
-export const motion: { durationInstant: string; durationFast: string; durationNormal: string; durationModerate: string; durationSlow: string; durationLazy: string; easingEnter: string; easingExit: string; easingDefault: string; easingSpring: string; easingIOS: string } = stylex.defineConsts({
+export const motion: {
+  durationInstant: string;
+  durationFast: string;
+  durationNormal: string;
+  durationModerate: string;
+  durationSlow: string;
+  durationLazy: string;
+  easingEnter: string;
+  easingExit: string;
+  easingDefault: string;
+  easingSpring: string;
+  easingIOS: string;
+} = stylex.defineConsts({
   // Durations
-  durationInstant:  '0ms',
-  durationFast:     '100ms',
-  durationNormal:   '150ms',
+  durationInstant: '0ms',
+  durationFast: '100ms',
+  durationNormal: '150ms',
   durationModerate: '200ms',
-  durationSlow:     '250ms',
-  durationLazy:     '500ms',
+  durationSlow: '250ms',
+  durationLazy: '500ms',
 
   // Easing curves
   // ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1)

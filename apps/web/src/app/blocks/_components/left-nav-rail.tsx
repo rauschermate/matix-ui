@@ -24,9 +24,7 @@ export function LeftNavRailBlock() {
       <div style={{ display: 'grid', gridTemplateColumns: '64px 1fr', minHeight: '100vh' }}>
         <Rail active={active} onSelect={setActive} />
         <main style={{ padding: 32, background: 'var(--bg-subtle)' }}>
-          <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
-            Icon rail
-          </h1>
+          <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>Icon rail</h1>
           <p style={{ color: 'var(--fg-muted)', marginTop: 8 }}>
             Compact icon-only sidebar with tooltips on hover. Active: <strong>{active}</strong>
           </p>

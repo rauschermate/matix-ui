@@ -4,7 +4,11 @@ import { Badge } from './badge';
 
 describe('Badge SSR benchmark', () => {
   bench('render soft md badge to HTML', () => {
-    renderToStaticMarkup(<Badge variant="soft" size="md">Beta</Badge>);
+    renderToStaticMarkup(
+      <Badge variant="soft" size="md">
+        Beta
+      </Badge>,
+    );
   });
 
   bench('render all variants', () => {

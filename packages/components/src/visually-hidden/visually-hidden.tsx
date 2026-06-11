@@ -18,14 +18,5 @@ interface VisuallyHiddenProps {
 // Used to provide accessible labels for icon-only buttons, decorative images, etc.
 
 export function VisuallyHidden({ children, sx: overrideSx }: VisuallyHiddenProps) {
-  return (
-    <span
-      {...stylex.props(
-        styles.base,
-        overrideSx,
-      )}
-    >
-      {children}
-    </span>
-  );
+  return <span {...stylex.props(styles.base, overrideSx)}>{children}</span>;
 }

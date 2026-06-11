@@ -47,8 +47,8 @@ import { colors } from '@matix/tokens';
 const status = stylex.create({
   success: { backgroundColor: colors.success, color: '#fff' },
   warning: { backgroundColor: colors.warning, color: '#fff' },
-  error:   { backgroundColor: colors.destructive, color: colors.destructiveFg },
-  info:    { backgroundColor: colors.info, color: '#fff' },
+  error: { backgroundColor: colors.destructive, color: colors.destructiveFg },
+  info: { backgroundColor: colors.info, color: '#fff' },
 });
 
 <div style={{ display: 'flex', gap: 8 }}>
@@ -56,7 +56,7 @@ const status = stylex.create({
   <Badge sx={status.warning}>Pending</Badge>
   <Badge sx={status.error}>Failed</Badge>
   <Badge sx={status.info}>Draft</Badge>
-</div>
+</div>;
 ```
 
 ## Custom Styles
@@ -68,17 +68,19 @@ const custom = stylex.create({
   pill: { borderRadius: '9999px' },
 });
 
-<Badge sx={custom.pill} variant="solid">Pill</Badge>
+<Badge sx={custom.pill} variant="solid">
+  Pill
+</Badge>;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `variant` | `'solid' \| 'outline' \| 'soft'` | `'soft'` | Visual style |
-| `size` | `'sm' \| 'md'` | `'md'` | Size preset |
-| `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Badge content |
+| Prop       | Type                             | Default  | Description           |
+| ---------- | -------------------------------- | -------- | --------------------- |
+| `variant`  | `'solid' \| 'outline' \| 'soft'` | `'soft'` | Visual style          |
+| `size`     | `'sm' \| 'md'`                   | `'md'`   | Size preset           |
+| `sx`       | `StyleXStyles`                   | —        | StyleX style override |
+| `children` | `ReactNode`                      | —        | Badge content         |
 
 ## Accessibility
 

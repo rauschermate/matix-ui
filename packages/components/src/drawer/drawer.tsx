@@ -67,12 +67,7 @@ function DrawerRoot(props: DrawerRootProps) {
 }
 
 function DrawerTrigger({ sx: overrideSx, ...props }: DrawerTriggerProps) {
-  return (
-    <DialogPrimitive.Trigger
-      {...(overrideSx ? stylex.props(overrideSx) : {})}
-      {...props}
-    />
-  );
+  return <DialogPrimitive.Trigger {...(overrideSx ? stylex.props(overrideSx) : {})} {...props} />;
 }
 
 function DrawerPortal(props: DialogPrimitive.Portal.Props) {
@@ -85,22 +80,13 @@ function DrawerBackdrop({ sx: overrideSx, ...props }: DrawerBackdropProps) {
 
   return (
     <DialogPrimitive.Backdrop
-      {...stylex.props(
-        styles.backdrop,
-        shouldAnimate && overlayAnimations.backdrop,
-        overrideSx,
-      )}
+      {...stylex.props(styles.backdrop, shouldAnimate && overlayAnimations.backdrop, overrideSx)}
       {...props}
     />
   );
 }
 
-function DrawerPopup({
-  side = 'right',
-  sx: overrideSx,
-  children,
-  ...props
-}: DrawerPopupProps) {
+function DrawerPopup({ side = 'right', sx: overrideSx, children, ...props }: DrawerPopupProps) {
   const { animate } = useMatixConfig();
   const shouldAnimate = animate !== false;
 
@@ -120,20 +106,12 @@ function DrawerPopup({
 }
 
 function DrawerTitle({ sx: overrideSx, ...props }: DrawerTitleProps) {
-  return (
-    <DialogPrimitive.Title
-      {...stylex.props(styles.title, overrideSx)}
-      {...props}
-    />
-  );
+  return <DialogPrimitive.Title {...stylex.props(styles.title, overrideSx)} {...props} />;
 }
 
 function DrawerDescription({ sx: overrideSx, ...props }: DrawerDescriptionProps) {
   return (
-    <DialogPrimitive.Description
-      {...stylex.props(styles.description, overrideSx)}
-      {...props}
-    />
+    <DialogPrimitive.Description {...stylex.props(styles.description, overrideSx)} {...props} />
   );
 }
 

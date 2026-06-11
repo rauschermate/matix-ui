@@ -18,7 +18,7 @@ describe('Accordion SSR benchmark', () => {
           </Accordion.Header>
           <Accordion.Panel>Content for section 2</Accordion.Panel>
         </Accordion.Item>
-      </Accordion.Root>
+      </Accordion.Root>,
     );
   });
 });

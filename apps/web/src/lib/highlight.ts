@@ -1,26 +1,107 @@
 const KEYWORDS = new Set([
-  'const', 'let', 'var', 'function', 'return', 'if', 'else', 'for', 'while',
-  'do', 'switch', 'case', 'break', 'continue', 'new', 'class', 'extends',
-  'import', 'from', 'export', 'default', 'as', 'async', 'await',
-  'typeof', 'instanceof', 'in', 'of', 'yield', 'try', 'catch', 'finally',
-  'throw', 'delete', 'this', 'super',
-  'interface', 'type', 'enum', 'namespace', 'module', 'declare',
-  'public', 'private', 'protected', 'readonly', 'static', 'abstract',
-  'implements', 'satisfies', 'keyof', 'infer', 'is',
+  'const',
+  'let',
+  'var',
+  'function',
+  'return',
+  'if',
+  'else',
+  'for',
+  'while',
+  'do',
+  'switch',
+  'case',
+  'break',
+  'continue',
+  'new',
+  'class',
+  'extends',
+  'import',
+  'from',
+  'export',
+  'default',
+  'as',
+  'async',
+  'await',
+  'typeof',
+  'instanceof',
+  'in',
+  'of',
+  'yield',
+  'try',
+  'catch',
+  'finally',
+  'throw',
+  'delete',
+  'this',
+  'super',
+  'interface',
+  'type',
+  'enum',
+  'namespace',
+  'module',
+  'declare',
+  'public',
+  'private',
+  'protected',
+  'readonly',
+  'static',
+  'abstract',
+  'implements',
+  'satisfies',
+  'keyof',
+  'infer',
+  'is',
 ]);
 
 const LITERALS = new Set(['true', 'false', 'null', 'undefined']);
 
 const BUILTIN_TYPES = new Set([
-  'any', 'never', 'unknown', 'number', 'string', 'boolean', 'object',
-  'symbol', 'bigint', 'void',
+  'any',
+  'never',
+  'unknown',
+  'number',
+  'string',
+  'boolean',
+  'object',
+  'symbol',
+  'bigint',
+  'void',
 ]);
 
 const SHELL_KEYWORDS = new Set([
-  'if', 'then', 'else', 'elif', 'fi', 'for', 'in', 'do', 'done',
-  'while', 'case', 'esac', 'function', 'return', 'export',
-  'npm', 'bun', 'yarn', 'pnpm', 'git', 'cd', 'ls', 'cat', 'echo',
-  'curl', 'wget', 'mkdir', 'rm', 'cp', 'mv', 'chmod', 'chown',
+  'if',
+  'then',
+  'else',
+  'elif',
+  'fi',
+  'for',
+  'in',
+  'do',
+  'done',
+  'while',
+  'case',
+  'esac',
+  'function',
+  'return',
+  'export',
+  'npm',
+  'bun',
+  'yarn',
+  'pnpm',
+  'git',
+  'cd',
+  'ls',
+  'cat',
+  'echo',
+  'curl',
+  'wget',
+  'mkdir',
+  'rm',
+  'cp',
+  'mv',
+  'chmod',
+  'chown',
 ]);
 
 function escapeHtml(s: string): string {
@@ -78,8 +159,14 @@ function highlightJsTs(code: string): string {
       const quote = c;
       let j = i + 1;
       while (j < n) {
-        if (code[j] === '\\') { j += 2; continue; }
-        if (code[j] === quote) { j++; break; }
+        if (code[j] === '\\') {
+          j += 2;
+          continue;
+        }
+        if (code[j] === quote) {
+          j++;
+          break;
+        }
         j++;
       }
       out += wrap('str', code.slice(i, j));
@@ -157,8 +244,14 @@ function highlightShell(code: string): string {
       const quote = c;
       let j = i + 1;
       while (j < n) {
-        if (code[j] === '\\') { j += 2; continue; }
-        if (code[j] === quote) { j++; break; }
+        if (code[j] === '\\') {
+          j += 2;
+          continue;
+        }
+        if (code[j] === quote) {
+          j++;
+          break;
+        }
         j++;
       }
       out += wrap('str', code.slice(i, j));
@@ -217,7 +310,14 @@ function highlightShell(code: string): string {
 
 export function highlight(code: string, lang: string = 'tsx'): string {
   const l = lang.toLowerCase();
-  if (l === 'sh' || l === 'bash' || l === 'shell' || l === 'yaml' || l === 'yml' || l === 'dockerfile') {
+  if (
+    l === 'sh' ||
+    l === 'bash' ||
+    l === 'shell' ||
+    l === 'yaml' ||
+    l === 'yml' ||
+    l === 'dockerfile'
+  ) {
     return highlightShell(code);
   }
   return highlightJsTs(code);

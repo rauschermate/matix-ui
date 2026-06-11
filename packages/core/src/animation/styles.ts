@@ -7,82 +7,83 @@ const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 const fadeIn = stylex.keyframes({
   from: { opacity: 0 },
-  to:   { opacity: 1 },
+  to: { opacity: 1 },
 });
 
 const fadeOut = stylex.keyframes({
   from: { opacity: 1 },
-  to:   { opacity: 0 },
+  to: { opacity: 0 },
 });
 
 const scalePopupIn = stylex.keyframes({
   from: { opacity: 0, transform: 'scale(0.97)' },
-  to:   { opacity: 1, transform: 'scale(1)' },
+  to: { opacity: 1, transform: 'scale(1)' },
 });
 
 const scalePopupOut = stylex.keyframes({
   from: { opacity: 1, transform: 'scale(1)' },
-  to:   { opacity: 0, transform: 'scale(0.97)' },
+  to: { opacity: 0, transform: 'scale(0.97)' },
 });
 
 const slideFromTopIn = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(-6px)' },
-  to:   { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
 });
 
 const slideFromTopOut = stylex.keyframes({
   from: { opacity: 1, transform: 'translateY(0)' },
-  to:   { opacity: 0, transform: 'translateY(-6px)' },
+  to: { opacity: 0, transform: 'translateY(-6px)' },
 });
 
 const slideFromBottomIn = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(6px)' },
-  to:   { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
 });
 
 const slideFromBottomOut = stylex.keyframes({
   from: { opacity: 1, transform: 'translateY(0)' },
-  to:   { opacity: 0, transform: 'translateY(6px)' },
+  to: { opacity: 0, transform: 'translateY(6px)' },
 });
 
 const tooltipSlideIn = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(4px) scale(0.98)' },
-  to:   { opacity: 1, transform: 'translateY(0) scale(1)' },
+  to: { opacity: 1, transform: 'translateY(0) scale(1)' },
 });
 
 const tooltipSlideOut = stylex.keyframes({
   from: { opacity: 1, transform: 'translateY(0) scale(1)' },
-  to:   { opacity: 0, transform: 'translateY(4px) scale(0.98)' },
+  to: { opacity: 0, transform: 'translateY(4px) scale(0.98)' },
 });
 
 const collapsibleContentIn = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(-4px)' },
-  to:   { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
 });
 
 const collapsibleContentOut = stylex.keyframes({
   from: { opacity: 1, transform: 'translateY(0)' },
-  to:   { opacity: 0, transform: 'translateY(-4px)' },
+  to: { opacity: 0, transform: 'translateY(-4px)' },
 });
 
 const pulse = stylex.keyframes({
-  '0%':   { opacity: 1 },
-  '50%':  { opacity: 0.4 },
+  '0%': { opacity: 1 },
+  '50%': { opacity: 0.4 },
   '100%': { opacity: 1 },
 });
 
 const spin = stylex.keyframes({
   from: { transform: 'rotate(0deg)' },
-  to:   { transform: 'rotate(360deg)' },
+  to: { transform: 'rotate(360deg)' },
 });
 
 // ─── Base Transitions ─────────────────────────────────────────────────────────
 
 export const animationStyles: ReturnType<typeof stylex.create> = stylex.create({
   transition: {
-    transitionProperty: 'background-color, background-image, color, border-color, opacity, box-shadow, transform, backdrop-filter',
+    transitionProperty:
+      'background-color, background-image, color, border-color, opacity, box-shadow, transform, backdrop-filter',
     transitionDuration: {
-      default:    motion.durationFast,
+      default: motion.durationFast,
       [NO_MOTION]: '0s',
     },
     transitionTimingFunction: motion.easingDefault,
@@ -91,7 +92,7 @@ export const animationStyles: ReturnType<typeof stylex.create> = stylex.create({
   transitionSlow: {
     transitionProperty: 'background-color, color, border-color, opacity, box-shadow, transform',
     transitionDuration: {
-      default:    motion.durationModerate,
+      default: motion.durationModerate,
       [NO_MOTION]: '0s',
     },
     transitionTimingFunction: motion.easingDefault,
@@ -100,7 +101,7 @@ export const animationStyles: ReturnType<typeof stylex.create> = stylex.create({
   fadeIn: {
     animationName: fadeIn,
     animationDuration: {
-      default:    motion.durationNormal,
+      default: motion.durationNormal,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
@@ -130,7 +131,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   overlayFadeIn: {
     animationName: fadeIn,
     animationDuration: {
-      default:    motion.durationModerate,
+      default: motion.durationModerate,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
@@ -140,7 +141,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   overlayFadeOut: {
     animationName: fadeOut,
     animationDuration: {
-      default:    motion.durationNormal,
+      default: motion.durationNormal,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingExit,
@@ -150,7 +151,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   popupScaleIn: {
     animationName: scalePopupIn,
     animationDuration: {
-      default:    motion.durationNormal,
+      default: motion.durationNormal,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
@@ -160,7 +161,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   popupScaleOut: {
     animationName: scalePopupOut,
     animationDuration: {
-      default:    motion.durationFast,
+      default: motion.durationFast,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingExit,
@@ -170,7 +171,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   tooltipSlideIn: {
     animationName: tooltipSlideIn,
     animationDuration: {
-      default:    motion.durationNormal,
+      default: motion.durationNormal,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
@@ -180,7 +181,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   tooltipSlideOut: {
     animationName: tooltipSlideOut,
     animationDuration: {
-      default:    motion.durationFast,
+      default: motion.durationFast,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingExit,
@@ -190,7 +191,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   menuSlideIn: {
     animationName: slideFromTopIn,
     animationDuration: {
-      default:    motion.durationNormal,
+      default: motion.durationNormal,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
@@ -200,7 +201,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   menuSlideOut: {
     animationName: slideFromTopOut,
     animationDuration: {
-      default:    motion.durationFast,
+      default: motion.durationFast,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingExit,
@@ -210,7 +211,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   menuSlideUpIn: {
     animationName: slideFromBottomIn,
     animationDuration: {
-      default:    motion.durationNormal,
+      default: motion.durationNormal,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
@@ -220,7 +221,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   menuSlideUpOut: {
     animationName: slideFromBottomOut,
     animationDuration: {
-      default:    motion.durationFast,
+      default: motion.durationFast,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingExit,
@@ -230,7 +231,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   collapsibleExpand: {
     animationName: collapsibleContentIn,
     animationDuration: {
-      default:    motion.durationModerate,
+      default: motion.durationModerate,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
@@ -240,7 +241,7 @@ export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create
   collapsibleCollapse: {
     animationName: collapsibleContentOut,
     animationDuration: {
-      default:    motion.durationNormal,
+      default: motion.durationNormal,
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingExit,

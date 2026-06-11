@@ -27,18 +27,14 @@ describe('Switch', () => {
 
   it('calls onCheckedChange when toggled', async () => {
     const onCheckedChange = vi.fn();
-    const { user } = render(
-      <Switch label="Toggle" onCheckedChange={onCheckedChange} />
-    );
+    const { user } = render(<Switch label="Toggle" onCheckedChange={onCheckedChange} />);
     await user.click(screen.getByRole('switch'));
     expect(onCheckedChange.mock.lastCall?.[0]).toBe(true);
   });
 
   it('does not fire when disabled', async () => {
     const onCheckedChange = vi.fn();
-    const { user } = render(
-      <Switch label="Disabled" disabled onCheckedChange={onCheckedChange} />
-    );
+    const { user } = render(<Switch label="Disabled" disabled onCheckedChange={onCheckedChange} />);
     await user.click(screen.getByRole('switch'));
     expect(onCheckedChange).not.toHaveBeenCalled();
   });
@@ -53,7 +49,14 @@ describe('Switch', () => {
 
   it('forwards ref', () => {
     let ref: HTMLElement | null = null;
-    render(<Switch label="ref" ref={(el) => { ref = el; }} />);
+    render(
+      <Switch
+        label="ref"
+        ref={(el) => {
+          ref = el;
+        }}
+      />,
+    );
     expect(ref).toBeInstanceOf(HTMLElement);
   });
 });

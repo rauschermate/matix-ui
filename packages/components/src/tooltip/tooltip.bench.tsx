@@ -14,7 +14,7 @@ describe('Tooltip SSR benchmark', () => {
             <Tooltip.Popup>Tooltip content</Tooltip.Popup>
           </Tooltip.Positioner>
         </Tooltip.Portal>
-      </Tooltip.Root>
+      </Tooltip.Root>,
     );
   });
 });

@@ -17,17 +17,13 @@ interface FormProps extends Omit<FormHTMLAttributes<HTMLFormElement>, 'className
 // Validation is delegated to native HTML constraint validation or external libraries
 // (react-hook-form, zod, etc.). We don't re-implement validation logic.
 
-export const Form = forwardRef<HTMLFormElement, FormProps>(
-  function Form({ sx: overrideSx, children, ...props }, ref) {
-    return (
-      <form
-        ref={ref}
-        noValidate
-        {...stylex.props(styles.root, overrideSx)}
-        {...props}
-      >
-        {children}
-      </form>
-    );
-  }
-);
+export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
+  { sx: overrideSx, children, ...props },
+  ref,
+) {
+  return (
+    <form ref={ref} noValidate {...stylex.props(styles.root, overrideSx)} {...props}>
+      {children}
+    </form>
+  );
+});

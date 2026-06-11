@@ -14,7 +14,7 @@ describe('Input', () => {
       <label>
         Email
         <Input type="email" />
-      </label>
+      </label>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -44,8 +44,10 @@ describe('Input', () => {
     render(
       <Input
         aria-label="ref test"
-        ref={(el) => { inputRef = el; }}
-      />
+        ref={(el) => {
+          inputRef = el;
+        }}
+      />,
     );
     expect(inputRef).toBeInstanceOf(HTMLInputElement);
   });

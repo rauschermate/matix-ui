@@ -30,17 +30,13 @@ export default function ExamplesPage() {
       <div className="examples-header">
         <h1>Examples</h1>
         <p>
-          Full-page examples built with matix/ui components. Use these as starting
-          points for your own projects.
+          Full-page examples built with matix/ui components. Use these as starting points for your
+          own projects.
         </p>
       </div>
       <div className="examples-grid">
         {examples.map((example) => (
-          <Link
-            key={example.slug}
-            href={`/examples/${example.slug}`}
-            className="example-card"
-          >
+          <Link key={example.slug} href={`/examples/${example.slug}`} className="example-card">
             <div className="example-card-preview">
               <div
                 style={{

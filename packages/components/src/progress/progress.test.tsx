@@ -40,7 +40,15 @@ describe('Progress', () => {
 
   it('forwards ref', () => {
     let ref: HTMLDivElement | null = null;
-    render(<Progress aria-label="ref" value={50} ref={(el) => { ref = el; }} />);
+    render(
+      <Progress
+        aria-label="ref"
+        value={50}
+        ref={(el) => {
+          ref = el;
+        }}
+      />,
+    );
     expect(ref).toBeInstanceOf(HTMLDivElement);
   });
 

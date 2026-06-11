@@ -11,7 +11,7 @@ describe('AlertBanner', () => {
 
   it('passes axe accessibility audit — info', async () => {
     const { container } = render(
-      <AlertBanner variant="info" title="Info" description="Some info." />
+      <AlertBanner variant="info" title="Info" description="Some info." />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -19,7 +19,7 @@ describe('AlertBanner', () => {
 
   it('passes axe accessibility audit — error', async () => {
     const { container } = render(
-      <AlertBanner variant="error" title="Error" description="Something went wrong." />
+      <AlertBanner variant="error" title="Error" description="Something went wrong." />,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -46,9 +46,7 @@ describe('AlertBanner', () => {
   });
 
   it('renders description', () => {
-    render(
-      <AlertBanner title="Notice" description="This is a description." />
-    );
+    render(<AlertBanner title="Notice" description="This is a description." />);
     expect(screen.getByText('This is a description.')).toBeInTheDocument();
   });
 
@@ -56,7 +54,7 @@ describe('AlertBanner', () => {
     render(
       <AlertBanner title="Notice">
         <a href="#">Learn more</a>
-      </AlertBanner>
+      </AlertBanner>,
     );
     expect(screen.getByText('Learn more')).toBeInTheDocument();
   });

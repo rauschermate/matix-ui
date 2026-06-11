@@ -11,7 +11,9 @@ describe('Code', () => {
 
   it('passes axe accessibility audit — inline', async () => {
     const { container } = render(
-      <p>Use the <Code>useState</Code> hook.</p>
+      <p>
+        Use the <Code>useState</Code> hook.
+      </p>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -19,7 +21,7 @@ describe('Code', () => {
 
   it('passes axe accessibility audit — block', async () => {
     const { container } = render(
-      <Code.Block>{`function hello() {\n  return 'world';\n}`}</Code.Block>
+      <Code.Block>{`function hello() {\n  return 'world';\n}`}</Code.Block>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();

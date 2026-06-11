@@ -29,7 +29,9 @@ export function ComponentPreview() {
           <Button variant="soft">Soft</Button>
           <Button variant="link">Link</Button>
         </div>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginTop: 12 }}>
+        <div
+          style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginTop: 12 }}
+        >
           <Button size="xs">Extra Small</Button>
           <Button size="sm">Small</Button>
           <Button size="md">Medium</Button>
@@ -52,22 +54,34 @@ export function ComponentPreview() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ display: 'flex', gap: 12 }}>
                 <div style={{ flex: 1 }}>
-                  <label style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}>First name</label>
+                  <label
+                    style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}
+                  >
+                    First name
+                  </label>
                   <Input placeholder="John" />
                 </div>
                 <div style={{ flex: 1 }}>
-                  <label style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}>Last name</label>
+                  <label
+                    style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}
+                  >
+                    Last name
+                  </label>
                   <Input placeholder="Doe" />
                 </div>
               </div>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}>Bio</label>
+                <label style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}>
+                  Bio
+                </label>
                 <Textarea placeholder="Tell us about yourself..." />
               </div>
               <Switch label="Email notifications" defaultChecked />
               <Checkbox label="I agree to the terms of service" defaultChecked />
               <div>
-                <label style={{ fontSize: 13, fontWeight: 500, marginBottom: 8, display: 'block' }}>Volume</label>
+                <label style={{ fontSize: 13, fontWeight: 500, marginBottom: 8, display: 'block' }}>
+                  Volume
+                </label>
                 <Slider defaultValue={65} />
               </div>
             </div>
@@ -120,7 +134,8 @@ export function ComponentPreview() {
           </Tabs.List>
           <Tabs.Panel value="overview">
             <p style={{ fontSize: 14, padding: '16px 0' }}>
-              Overview content goes here. This panel demonstrates how tabs look with your custom theme.
+              Overview content goes here. This panel demonstrates how tabs look with your custom
+              theme.
             </p>
           </Tabs.Panel>
           <Tabs.Panel value="analytics">
@@ -149,21 +164,39 @@ export function ComponentPreview() {
           <Table.Body>
             <Table.Row>
               <Table.Cell>Alice Johnson</Table.Cell>
-              <Table.Cell><Badge variant="soft">Active</Badge></Table.Cell>
+              <Table.Cell>
+                <Badge variant="soft">Active</Badge>
+              </Table.Cell>
               <Table.Cell>Admin</Table.Cell>
-              <Table.Cell sx={previewSx.alignRight}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
+              <Table.Cell sx={previewSx.alignRight}>
+                <Button variant="ghost" size="xs">
+                  Edit
+                </Button>
+              </Table.Cell>
             </Table.Row>
             <Table.Row>
               <Table.Cell>Bob Smith</Table.Cell>
-              <Table.Cell><Badge variant="soft">Pending</Badge></Table.Cell>
+              <Table.Cell>
+                <Badge variant="soft">Pending</Badge>
+              </Table.Cell>
               <Table.Cell>Member</Table.Cell>
-              <Table.Cell sx={previewSx.alignRight}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
+              <Table.Cell sx={previewSx.alignRight}>
+                <Button variant="ghost" size="xs">
+                  Edit
+                </Button>
+              </Table.Cell>
             </Table.Row>
             <Table.Row>
               <Table.Cell>Carol Davis</Table.Cell>
-              <Table.Cell><Badge variant="outline">Inactive</Badge></Table.Cell>
+              <Table.Cell>
+                <Badge variant="outline">Inactive</Badge>
+              </Table.Cell>
               <Table.Cell>Viewer</Table.Cell>
-              <Table.Cell sx={previewSx.alignRight}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
+              <Table.Cell sx={previewSx.alignRight}>
+                <Button variant="ghost" size="xs">
+                  Edit
+                </Button>
+              </Table.Cell>
             </Table.Row>
           </Table.Body>
         </Table>

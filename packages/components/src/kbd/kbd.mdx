@@ -14,7 +14,9 @@ import { Kbd } from '@matix/components/kbd';
 ## Usage
 
 ```tsx live
-<p>Press <Kbd>Esc</Kbd> to close.</p>
+<p>
+  Press <Kbd>Esc</Kbd> to close.
+</p>
 ```
 
 ## Key Group
@@ -47,25 +49,25 @@ const custom = stylex.create({
   large: { fontSize: '1rem', padding: '4px 8px' },
 });
 
-<Kbd sx={custom.large}>Enter</Kbd>
+<Kbd sx={custom.large}>Enter</Kbd>;
 ```
 
 ## API Reference
 
 ### Kbd
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | — | Key label text |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop       | Type           | Default | Description           |
+| ---------- | -------------- | ------- | --------------------- |
+| `children` | `ReactNode`    | —       | Key label text        |
+| `sx`       | `StyleXStyles` | —       | StyleX style override |
 
 ### Kbd.Group
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `keys` | `string[]` | — | Array of key labels to display |
-| `separator` | `string` | `'+'` | Character or string shown between keys |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop        | Type           | Default | Description                            |
+| ----------- | -------------- | ------- | -------------------------------------- |
+| `keys`      | `string[]`     | —       | Array of key labels to display         |
+| `separator` | `string`       | `'+'`   | Character or string shown between keys |
+| `sx`        | `StyleXStyles` | —       | StyleX style override                  |
 
 ## Accessibility
 

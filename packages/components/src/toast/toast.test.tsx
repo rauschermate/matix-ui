@@ -5,11 +5,7 @@ import { ToastProvider, useToast } from './toast';
 
 function ToastTrigger({ title = 'Test toast', variant }: { title?: string; variant?: string }) {
   const { toast } = useToast();
-  return (
-    <button onClick={() => toast({ title, variant: variant as never })}>
-      Show toast
-    </button>
-  );
+  return <button onClick={() => toast({ title, variant: variant as never })}>Show toast</button>;
 }
 
 function Wrapper({ children }: { children: React.ReactNode }) {
@@ -18,7 +14,11 @@ function Wrapper({ children }: { children: React.ReactNode }) {
 
 describe('Toast', () => {
   it('renders ToastProvider without crashing', () => {
-    render(<Wrapper><div>content</div></Wrapper>);
+    render(
+      <Wrapper>
+        <div>content</div>
+      </Wrapper>,
+    );
     expect(screen.getByText('content')).toBeInTheDocument();
   });
 
@@ -26,7 +26,7 @@ describe('Toast', () => {
     const { user } = render(
       <Wrapper>
         <ToastTrigger title="Hello toast" />
-      </Wrapper>
+      </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
     expect(screen.getByText('Hello toast')).toBeInTheDocument();
@@ -36,7 +36,7 @@ describe('Toast', () => {
     const { container, user } = render(
       <Wrapper>
         <ToastTrigger title="Accessible toast" />
-      </Wrapper>
+      </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
     const results = await axe(container);
@@ -47,7 +47,7 @@ describe('Toast', () => {
     const { user } = render(
       <Wrapper>
         <ToastTrigger title="Dismissible" />
-      </Wrapper>
+      </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
     expect(screen.getByText('Dismissible')).toBeInTheDocument();
@@ -60,11 +60,13 @@ describe('Toast', () => {
     const { user } = render(
       <Wrapper>
         <ToastTrigger title="Auto-dismiss" />
-      </Wrapper>
+      </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
     expect(screen.getByText('Auto-dismiss')).toBeInTheDocument();
-    act(() => { vi.advanceTimersByTime(5001); });
+    act(() => {
+      vi.advanceTimersByTime(5001);
+    });
     expect(screen.queryByText('Auto-dismiss')).not.toBeInTheDocument();
     vi.useRealTimers();
   });
@@ -73,7 +75,7 @@ describe('Toast', () => {
     const { user } = render(
       <Wrapper>
         <ToastTrigger title="Success!" variant="success" />
-      </Wrapper>
+      </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
     expect(screen.getByText('Success!')).toBeInTheDocument();
@@ -83,7 +85,7 @@ describe('Toast', () => {
     const { user } = render(
       <Wrapper>
         <ToastTrigger title="Error!" variant="error" />
-      </Wrapper>
+      </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
     expect(screen.getByText('Error!')).toBeInTheDocument();
@@ -102,7 +104,7 @@ describe('Toast', () => {
       <Wrapper>
         <ToastTrigger title="Toast 1" />
         <ToastTrigger title="Toast 2" />
-      </Wrapper>
+      </Wrapper>,
     );
     await user.click(screen.getAllByText('Show toast')[0]);
     await user.click(screen.getAllByText('Show toast')[1]);

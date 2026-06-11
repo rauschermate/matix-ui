@@ -27,7 +27,7 @@ describe('VisuallyHidden', () => {
       <button type="button">
         <span aria-hidden="true">🔍</span>
         <VisuallyHidden>Search</VisuallyHidden>
-      </button>
+      </button>,
     );
     expect(await axe(container)).toHaveNoViolations();
     expect(screen.getByRole('button', { name: 'Search' })).toBeDefined();

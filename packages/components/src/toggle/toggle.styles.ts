@@ -30,7 +30,7 @@ export const styles = stylex.create({
 
   // ── Sizes ──
   sm: { paddingBlock: spacing['1.5'], paddingInline: spacing['2.5'], fontSize: fontSize.sm },
-  md: { paddingBlock: spacing['2'],   paddingInline: spacing['3'],   fontSize: fontSize.base },
+  md: { paddingBlock: spacing['2'], paddingInline: spacing['3'], fontSize: fontSize.base },
   lg: { paddingBlock: spacing['2.5'], paddingInline: spacing['3.5'], fontSize: fontSize.md },
 
   // ── States ──

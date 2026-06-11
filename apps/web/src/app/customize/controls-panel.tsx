@@ -69,10 +69,7 @@ export function ControlsPanel({
       <section className="customize-section">
         <h3>Theme</h3>
         <div className="customize-theme-select">
-          <Select
-            value={state.themeId}
-            onValueChange={(v) => v != null && onThemeChange(v)}
-          >
+          <Select value={state.themeId} onValueChange={(v) => v != null && onThemeChange(v)}>
             {themes.map((t) => (
               <SelectItem key={t.id} value={t.id}>
                 {t.name}
@@ -95,10 +92,7 @@ export function ControlsPanel({
                 onClick={() => setPreset(id)}
                 title={preset.label}
               >
-                <span
-                  className="customize-preset-swatch"
-                  style={{ background: preset.swatch }}
-                />
+                <span className="customize-preset-swatch" style={{ background: preset.swatch }} />
                 <span>{preset.label}</span>
               </button>
             ))}
@@ -215,11 +209,7 @@ function DynamicControl({
       <section className="customize-section">
         <label className="customize-toggle-row">
           <span>{control.label}</span>
-          <input
-            type="checkbox"
-            checked={boolValue}
-            onChange={(e) => onChange(e.target.checked)}
-          />
+          <input type="checkbox" checked={boolValue} onChange={(e) => onChange(e.target.checked)} />
         </label>
       </section>
     );
@@ -231,10 +221,7 @@ function DynamicControl({
       <section className="customize-section">
         <div className="customize-select-label">
           <span>{control.label}</span>
-          <Select
-            value={selectValue}
-            onValueChange={(v) => v != null && onChange(v)}
-          >
+          <Select value={selectValue} onValueChange={(v) => v != null && onChange(v)}>
             {control.options.map((o) => (
               <SelectItem key={o.value} value={o.value}>
                 {o.label}

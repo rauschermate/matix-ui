@@ -38,7 +38,7 @@ describe('Tooltip', () => {
             <Tooltip.Popup>Tooltip content</Tooltip.Popup>
           </Tooltip.Positioner>
         </Tooltip.Portal>
-      </Tooltip.Root>
+      </Tooltip.Root>,
     );
     await user.hover(screen.getByRole('button', { name: 'Hover me' }));
     await waitFor(() => {
@@ -61,7 +61,7 @@ describe('Tooltip', () => {
             <Tooltip.Popup>Focus tooltip</Tooltip.Popup>
           </Tooltip.Positioner>
         </Tooltip.Portal>
-      </Tooltip.Root>
+      </Tooltip.Root>,
     );
     await user.tab();
     await waitFor(() => {

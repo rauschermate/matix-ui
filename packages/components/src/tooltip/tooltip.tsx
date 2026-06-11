@@ -42,11 +42,7 @@ function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: Tool
 
   return (
     <TooltipPrimitive.Popup
-      {...stylex.props(
-        styles.popup,
-        shouldAnimate && overlayAnimations.popup,
-        overrideSx,
-      )}
+      {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
     >
       {arrow && <TooltipPrimitive.Arrow {...stylex.props(styles.arrow)} />}

@@ -46,27 +46,27 @@ const fruits = [
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `options` | `ComboboxOption[]` | — | List of options (required) |
-| `value` | `string` | — | Controlled selected value |
-| `onValueChange` | `(value: string) => void` | — | Called when option is selected |
-| `inputValue` | `string` | — | Controlled input value (for external filtering) |
-| `onInputChange` | `(value: string) => void` | — | Called on every keystroke |
-| `placeholder` | `string` | `"Search…"` | Input placeholder |
-| `emptyMessage` | `ReactNode` | `"No options found."` | Message when filter returns no results |
-| `disabled` | `boolean` | `false` | Disables the input |
-| `sx` | `StyleXStyles` | — | StyleX override for the input |
+| Prop            | Type                      | Default               | Description                                     |
+| --------------- | ------------------------- | --------------------- | ----------------------------------------------- |
+| `options`       | `ComboboxOption[]`        | —                     | List of options (required)                      |
+| `value`         | `string`                  | —                     | Controlled selected value                       |
+| `onValueChange` | `(value: string) => void` | —                     | Called when option is selected                  |
+| `inputValue`    | `string`                  | —                     | Controlled input value (for external filtering) |
+| `onInputChange` | `(value: string) => void` | —                     | Called on every keystroke                       |
+| `placeholder`   | `string`                  | `"Search…"`           | Input placeholder                               |
+| `emptyMessage`  | `ReactNode`               | `"No options found."` | Message when filter returns no results          |
+| `disabled`      | `boolean`                 | `false`               | Disables the input                              |
+| `sx`            | `StyleXStyles`            | —                     | StyleX override for the input                   |
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `↓` / `↑` | Navigate options |
-| `Enter` | Select highlighted option |
-| `Escape` | Close listbox |
-| `Tab` | Close listbox, move focus |
-| `Any character` | Filter options |
+| Key             | Action                    |
+| --------------- | ------------------------- |
+| `↓` / `↑`       | Navigate options          |
+| `Enter`         | Select highlighted option |
+| `Escape`        | Close listbox             |
+| `Tab`           | Close listbox, move focus |
+| `Any character` | Filter options            |
 
 ## Accessibility
 
@@ -99,9 +99,7 @@ function VirtualCombobox({ options }: VirtualComboboxProps) {
   const [open, setOpen] = useState(false);
   const listRef = useRef<HTMLUListElement>(null);
 
-  const filtered = options.filter((opt) =>
-    opt.label.toLowerCase().includes(query.toLowerCase())
-  );
+  const filtered = options.filter((opt) => opt.label.toLowerCase().includes(query.toLowerCase()));
 
   const virtualizer = useVirtualizer({
     count: filtered.length,
@@ -117,7 +115,10 @@ function VirtualCombobox({ options }: VirtualComboboxProps) {
         aria-expanded={open}
         aria-autocomplete="list"
         value={query}
-        onChange={(e) => { setQuery(e.target.value); setOpen(true); }}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setOpen(true);
+        }}
         onFocus={() => setOpen(true)}
         onBlur={() => setOpen(false)}
         placeholder="Search…"
@@ -202,7 +203,7 @@ useEffect(() => {
   inputValue={query}
   onInputChange={setQuery}
   aria-label="Search users"
-/>
+/>;
 ```
 
 ## Theming

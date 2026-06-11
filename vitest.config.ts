@@ -12,12 +12,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['packages/*/src/**/*.{ts,tsx}'],
-      exclude: [
-        '**/*.test.{ts,tsx}',
-        '**/*.bench.{ts,tsx}',
-        '**/*.mdx',
-        '**/index.ts',
-      ],
+      exclude: ['**/*.test.{ts,tsx}', '**/*.bench.{ts,tsx}', '**/*.mdx', '**/index.ts'],
       thresholds: {
         statements: 90,
         branches: 90,

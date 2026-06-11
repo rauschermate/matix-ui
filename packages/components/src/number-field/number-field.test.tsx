@@ -34,7 +34,7 @@ describe('NumberField', () => {
 
   it('respects min and max', async () => {
     const { user } = render(
-      <NumberField aria-label="Quantity" defaultValue={10} min={0} max={10} />
+      <NumberField aria-label="Quantity" defaultValue={10} min={0} max={10} />,
     );
     await user.click(screen.getByLabelText('Increase value'));
     expect(screen.getByRole('textbox')).toHaveValue('10');
@@ -43,7 +43,7 @@ describe('NumberField', () => {
   it('calls onValueChange', async () => {
     const onValueChange = vi.fn();
     const { user } = render(
-      <NumberField aria-label="Quantity" defaultValue={1} onValueChange={onValueChange} />
+      <NumberField aria-label="Quantity" defaultValue={1} onValueChange={onValueChange} />,
     );
     await user.click(screen.getByLabelText('Increase value'));
     expect(onValueChange.mock.lastCall?.[0]).toBe(2);
@@ -59,7 +59,14 @@ describe('NumberField', () => {
 
   it('forwards ref', () => {
     let ref: HTMLDivElement | null = null;
-    render(<NumberField aria-label="ref" ref={(el) => { ref = el; }} />);
+    render(
+      <NumberField
+        aria-label="ref"
+        ref={(el) => {
+          ref = el;
+        }}
+      />,
+    );
     expect(ref).toBeInstanceOf(HTMLDivElement);
   });
 });

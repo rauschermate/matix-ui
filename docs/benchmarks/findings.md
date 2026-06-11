@@ -12,24 +12,24 @@ All values measured with WCAG 2.1 relative luminance formula. Target: AA (4.5:1 
 
 ### Issues Found and Fixed
 
-| Token | Before (light) | After (light) | Before (dark) | After (dark) | Issue |
-|-------|---------------|---------------|---------------|--------------|-------|
-| `fgMuted` | `#71717a` = 4.0:1 on white | unchanged | `#71717a` = **4.0:1** on `#09090b` | `#a1a1aa` = **4.6:1** | Dark `fgMuted` failed AA. Fixed by lifting to zinc-400. |
-| `destructive` | `#ef4444` = **3.8:1** on white | `#c41c1c` = **5.1:1** | `#dc2626` = 4.1:1 | `#f87171` = **5.4:1** | Light destructive failed AA. Red must be darker to read as text. |
-| `success` | `#22c55e` on white (text use) | `#166534` = 7.5:1 | `#16a34a` = ~3.4:1 | `#4ade80` = 8.9:1 | Semantic colors used as text needed dark variants |
-| `warning` | `#f59e0b` on white (text use) | `#92400e` = 7.2:1 | `#d97706` = ~3.1:1 | `#fbbf24` = 8.4:1 | Same issue |
-| `info` | `#3b82f6` = ~3.7:1 on white | `#1e40af` = 7.5:1 | `#2563eb` = ~4.0:1 | `#60a5fa` = 6.7:1 | Blue at full saturation fails on white |
+| Token         | Before (light)                 | After (light)         | Before (dark)                      | After (dark)          | Issue                                                            |
+| ------------- | ------------------------------ | --------------------- | ---------------------------------- | --------------------- | ---------------------------------------------------------------- |
+| `fgMuted`     | `#71717a` = 4.0:1 on white     | unchanged             | `#71717a` = **4.0:1** on `#09090b` | `#a1a1aa` = **4.6:1** | Dark `fgMuted` failed AA. Fixed by lifting to zinc-400.          |
+| `destructive` | `#ef4444` = **3.8:1** on white | `#c41c1c` = **5.1:1** | `#dc2626` = 4.1:1                  | `#f87171` = **5.4:1** | Light destructive failed AA. Red must be darker to read as text. |
+| `success`     | `#22c55e` on white (text use)  | `#166534` = 7.5:1     | `#16a34a` = ~3.4:1                 | `#4ade80` = 8.9:1     | Semantic colors used as text needed dark variants                |
+| `warning`     | `#f59e0b` on white (text use)  | `#92400e` = 7.2:1     | `#d97706` = ~3.1:1                 | `#fbbf24` = 8.4:1     | Same issue                                                       |
+| `info`        | `#3b82f6` = ~3.7:1 on white    | `#1e40af` = 7.5:1     | `#2563eb` = ~4.0:1                 | `#60a5fa` = 6.7:1     | Blue at full saturation fails on white                           |
 
 ### Key Contrast Ratios After Fix
 
-| Pair | Light ratio | Dark ratio | WCAG Level |
-|------|------------|-----------|-----------|
-| `fgBase` on `bgBase` | 21.0:1 | 19.6:1 | AAA |
-| `fgSubtle` on `bgBase` | 9.7:1 | 4.6:1 | AA |
-| `fgMuted` on `bgBase` | 5.9:1 | 4.6:1 | AA |
-| `accentFg` on `accent` | 18.1:1 | 19.6:1 | AAA |
-| `destructive` on `bgBase` | 5.1:1 | 5.4:1 | AA |
-| `borderFocus` offset ring | 3px visual weight | — | 1.4.11 |
+| Pair                      | Light ratio       | Dark ratio | WCAG Level |
+| ------------------------- | ----------------- | ---------- | ---------- |
+| `fgBase` on `bgBase`      | 21.0:1            | 19.6:1     | AAA        |
+| `fgSubtle` on `bgBase`    | 9.7:1             | 4.6:1      | AA         |
+| `fgMuted` on `bgBase`     | 5.9:1             | 4.6:1      | AA         |
+| `accentFg` on `accent`    | 18.1:1            | 19.6:1     | AAA        |
+| `destructive` on `bgBase` | 5.1:1             | 5.4:1      | AA         |
+| `borderFocus` offset ring | 3px visual weight | —          | 1.4.11     |
 
 ### Design Notes on Semantic Colors
 
@@ -46,14 +46,14 @@ The old pattern `color: colors.destructive` for inline text is now safe. The old
 
 ### Asymmetric Enter/Exit
 
-| Action | Duration | Easing | Rationale |
-|--------|----------|--------|-----------|
-| Enter | 150ms | ease-out-expo | User waited for this — let it land gracefully |
-| Exit | 100ms | ease-in | User dismissed it — get it out of the way fast |
-| Backdrop enter | 200ms | ease-out-expo | Slightly behind content — backdrop "sets the stage" |
-| Backdrop exit | 150ms | ease-in | Backdrop lingers slightly after content leaves |
-| Collapsible expand | 200ms | ease-out-expo | Expand feels deliberate and satisfying |
-| Collapsible collapse | 150ms | ease-in | Collapse should feel quick, not sluggish |
+| Action               | Duration | Easing        | Rationale                                           |
+| -------------------- | -------- | ------------- | --------------------------------------------------- |
+| Enter                | 150ms    | ease-out-expo | User waited for this — let it land gracefully       |
+| Exit                 | 100ms    | ease-in       | User dismissed it — get it out of the way fast      |
+| Backdrop enter       | 200ms    | ease-out-expo | Slightly behind content — backdrop "sets the stage" |
+| Backdrop exit        | 150ms    | ease-in       | Backdrop lingers slightly after content leaves      |
+| Collapsible expand   | 200ms    | ease-out-expo | Expand feels deliberate and satisfying              |
+| Collapsible collapse | 150ms    | ease-in       | Collapse should feel quick, not sluggish            |
 
 The asymmetry is the most impactful single principle from Emil Kowalski's work. Exits at 100ms are barely perceivable as animations — they feel like the element "snapped" away. This is the correct sensation: users don't need to watch things leave.
 
@@ -121,6 +121,7 @@ The fix: opacity values increased to 0.40–0.65, plus a subtle `inset 0 1px 0 r
 ### Focus Ring Design
 
 The `ring` token uses a double box-shadow technique:
+
 ```
 0 0 0 2px #ffffff,   /* gap ring — creates space between element and focus ring */
 0 0 0 4px #18181b    /* focus ring — 2px visual weight */
@@ -135,6 +136,7 @@ The 2px ring at 4px total offset means the focus indicator is always 2px visuall
 ## Token Values Changed
 
 ### colors.stylex.ts
+
 - `fgMuted` dark: `#71717a` → `#a1a1aa` (WCAG AA fix)
 - `destructive` light: `#ef4444` → `#c41c1c` (WCAG AA fix)
 - `destructive` dark: `#dc2626` → `#f87171` (WCAG AA fix)
@@ -149,12 +151,14 @@ The 2px ring at 4px total offset means the focus indicator is always 2px visuall
 - Added: `borderStrong` (zinc-400/zinc-600 — for inputs, dividers that need more presence)
 
 ### shadows.stylex.ts
+
 - Dark mode opacity increased across all levels (2–3× multiplier over light mode)
 - Added inset top-edge highlight on `md`, `lg`, `xl` for dark mode depth
 - Added `ring` focus token
 - Added `ringDestructive` focus token for destructive actions
 
 ### motion.stylex.ts (renamed/added constants)
+
 - `durationFast`: 100ms (unchanged)
 - `durationNormal`: 150ms (unchanged)
 - Added `durationModerate`: 200ms (was missing — needed for backdrop and collapsible)
@@ -168,12 +172,14 @@ The 2px ring at 4px total offset means the focus indicator is always 2px visuall
 - Removed `durationSluggish` (500ms general use is wrong; renamed to `durationLazy` with explicit Drawer use note)
 
 ### typography.stylex.ts
+
 - Added `letterSpacing` constants (tight, normal, wide)
 - Added `lineHeight.snug = 1.375` (was missing a step between tight and normal)
 - Updated `fontFamily.sans`: added `system-ui` at front (Safari 14+ recognizes this; others fall through to `-apple-system`)
 - Updated `fontFamily.mono`: added `"Cascadia Code"` (Windows 11 default mono font) and `ui-monospace` (Safari system monospace)
 
 ### keyframes.ts
+
 - All slide distances: 4px → 6–8px (visibility at high DPI)
 - `scaleIn`/`scaleOut`: scale factor 0.95 → 0.97 (follows Emil Kowalski recommendation)
 - Added `tooltipSlideIn`/`tooltipSlideOut` (4px + scale 0.98 — smaller than menu slides)
@@ -183,6 +189,7 @@ The 2px ring at 4px total offset means the focus indicator is always 2px visuall
 - Kept legacy aliases for backward compatibility
 
 ### styles.ts
+
 - Fixed `animationName` to reference imported keyframe functions (not string literals)
 - Fixed `animationFillMode`: `'backwards'` → `'both'` (prevents both mount and unmount flicker)
 - Added full `overlayAnimations` export: `overlayFadeIn`, `overlayFadeOut`, `popupScaleIn`, `popupScaleOut`, `tooltipSlideIn`, `tooltipSlideOut`, `menuSlideIn`, `menuSlideOut`, `menuSlideUpIn`, `menuSlideUpOut`, `collapsibleExpand`, `collapsibleCollapse`
@@ -197,5 +204,6 @@ Created `packages/tokens/src/themes/high-contrast.ts` as a `stylex.createTheme()
 This is separate from the `forced-colors` values in the base tokens (which use system color keywords). The high-contrast theme is for consumers who want AAA compliance as a voluntary accessibility toggle, not as a forced-colors response.
 
 Target contrast ratios: 7:1 minimum for all foreground text (WCAG AAA). The critical values:
+
 - `fgMuted`: `#767676` — exactly 4.5:1... no wait, `#767676` on white = 4.54:1 (AA). For AAA, the theme uses `#595959` where text must be AAA. Actually the theme's `fgMuted` is set to `#767676` which is AA. For strict AAA, consumers should not use `fgMuted` for running text — only `fgBase` and `fgSubtle` are AAA. This is documented in the theme file.
 - All semantic colors in the theme achieve 7:1+ on white via dark shade selection.

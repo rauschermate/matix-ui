@@ -14,7 +14,9 @@ function BasicMenu({ onSelect = () => {} }: { onSelect?: (value: string) => void
             <Menu.Item onClick={() => onSelect('edit')}>Edit</Menu.Item>
             <Menu.Item onClick={() => onSelect('copy')}>Copy</Menu.Item>
             <Menu.Separator />
-            <Menu.Item destructive onClick={() => onSelect('delete')}>Delete</Menu.Item>
+            <Menu.Item destructive onClick={() => onSelect('delete')}>
+              Delete
+            </Menu.Item>
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>
@@ -69,7 +71,13 @@ describe('Menu', () => {
   it('calls onSelect when item is clicked', async () => {
     const user = userEvent.setup();
     let selected = '';
-    render(<BasicMenu onSelect={(v) => { selected = v; }} />);
+    render(
+      <BasicMenu
+        onSelect={(v) => {
+          selected = v;
+        }}
+      />,
+    );
     await user.click(screen.getByRole('button', { name: 'Open Menu' }));
     await waitFor(() => screen.getByRole('menu'));
     await user.click(screen.getByRole('menuitem', { name: 'Edit' }));
