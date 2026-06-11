@@ -179,6 +179,9 @@ a {
 }
 
 .top-nav-search-kbd-slot {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
   pointer-events: none;
 }
 

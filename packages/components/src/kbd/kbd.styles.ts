@@ -3,7 +3,6 @@ import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontFamily, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
-import { shadows } from '@matix/tokens/shadows.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -22,7 +21,6 @@ export const styles = stylex.create({
     borderStyle: 'solid',
     borderColor: colors.border,
     borderRadius: radii.sm,
-    boxShadow: shadows.xs,
     whiteSpace: 'nowrap',
   },
 
