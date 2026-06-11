@@ -144,7 +144,7 @@ Use the interactive [Customize](http://localhost:3001/customize) page in the doc
 
 ```
 apps/
-  web/              Next.js 15 docs site
+  web/              Next.js 16 docs site
   registry/         Component registry
 packages/
   tokens/           StyleX design tokens

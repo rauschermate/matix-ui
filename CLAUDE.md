@@ -16,7 +16,7 @@ Always run `bun`, never `npm`.
 ## Architecture
 
 - **Monorepo:** `@matix/tokens` → `@matix/core` → `@matix/components` (+ `@matix/charts`, `@matix/cli`)
-- **Styling:** StyleX only. Zero runtime CSS. All tokens via `defineVars` (colors, spacing, radii, typography, motion, shadows, z-index).
+- **Styling:** StyleX only. Zero runtime CSS. Themeable tokens via `defineVars` (colors, spacing, radii, typography, shadows, surface); `motion` and `z-index` are `defineConsts` (inlined, never themed).
 - **Headless:** Base UI primitives (`@base-ui-components/react`). We add StyleX styles on top. Use `className` function pattern for state-aware styling.
 - **Docs site:** Next.js 16 App Router in `apps/web/`. StyleX via PostCSS plugin. Runs on port 3001.
 - **Library build:** tsdown with per-component entry points. Output is ESM + `.d.ts`.
@@ -57,7 +57,7 @@ Always run `bun`, never `npm`.
 - StyleX `defineVars` must be in `.stylex.ts` files — the compiler requires it
 - `stylex.createTheme()` has strict static analysis — breaks across package boundaries if import paths aren't exact
 - Base UI uses `data-*` attributes (e.g. `data-open`); only use `:is([data-*])` selectors for overlay enter/exit animations — nowhere else
-- Bundle budget: **<5KB gzipped per component** — hard CI fail
+- Bundle budget: **<5KB gzipped per component** — hard CI fail (documented exceptions for date-picker/date-range-picker live in `scripts/check-bundle-size.mjs`)
 - Always set `"sideEffects": ["*.css"]` in package.json for tree-shaking
 - After changing component styles, the Next.js dev server must be restarted to pick up StyleX recompilation (HMR does not recompile StyleX from `transpilePackages` sources)
 

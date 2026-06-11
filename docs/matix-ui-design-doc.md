@@ -211,6 +211,11 @@ packages/tokens/src/
 
 #### Token Strategy: defineVars vs defineConsts
 
+> **Amended 2026-06:** the theme system (Liquid Glass, Neumorph, Claymorphic, density
+> presets) needs to override spacing, radii, typography, shadows and surface tokens, so
+> those are `defineVars` in the implementation. Only `motion` and `z-index` — which no
+> theme touches — use `defineConsts` as originally planned.
+
 Performance-critical decision: `defineConsts` values are inlined at compile time — zero CSS variables, zero browser overhead. `defineVars` creates CSS custom properties that can be overridden via `createTheme`.
 
 | Token Category | API            | Rationale                                    |
@@ -1135,6 +1140,11 @@ jobs:
 ```
 
 ### Bundle Size Budgets
+
+> **Amended 2026-06:** budgets recalibrated for 44 components (the original table predates
+> the date pickers, drawer, navigation and pagination components): full library < 60 KB,
+> `@matix/core` < 2.5 KB. The 5 KB per-component budget stands, with documented exceptions
+> for `date-picker` / `date-range-picker` in `scripts/check-bundle-size.mjs`.
 
 | Package                       | Budget (minified + gzipped)           |
 | ----------------------------- | ------------------------------------- |

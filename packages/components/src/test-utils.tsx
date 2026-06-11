@@ -30,6 +30,9 @@ export function render(
     advanceTimers: (ms) => {
       if (vi.isFakeTimers()) vi.advanceTimersByTime(ms);
     },
+    // Base UI popups carry pointer-events: none during enter transitions,
+    // which never settle under jsdom — skip the check for determinism.
+    pointerEventsCheck: 0,
   });
   return { user, ...rtlRender(ui, options) };
 }

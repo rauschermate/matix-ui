@@ -50,6 +50,9 @@ jobs:
       - name: Run tests
         run: bunx vitest run --coverage
 
+      - name: Run benchmarks
+        run: bunx vitest bench --run
+
   build:
     name: Build & Size Check
     runs-on: ubuntu-latest

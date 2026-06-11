@@ -91,3 +91,41 @@ describe('Combobox', () => {
     expect(ref).toBeInstanceOf(HTMLInputElement);
   });
 });
+
+describe('Combobox variants', () => {
+  it('respects disabled', () => {
+    render(<Combobox options={options} aria-label="Fruit" disabled />);
+    expect(screen.getByRole('combobox')).toBeDisabled();
+  });
+
+  it('skips disabled options on selection', async () => {
+    const onValueChange = vi.fn();
+    const withDisabled = [...options, { value: 'kiwi', label: 'Kiwi', disabled: true }];
+    const { user } = render(
+      <Combobox options={withDisabled} aria-label="Fruit" onValueChange={onValueChange} />,
+    );
+    await user.click(screen.getByRole('combobox'));
+    await user.click(screen.getByText('Kiwi'));
+    expect(onValueChange).not.toHaveBeenCalled();
+  });
+
+  it('supports controlled input value', async () => {
+    const onInputChange = vi.fn();
+    const { user } = render(
+      <Combobox
+        options={options}
+        aria-label="Fruit"
+        inputValue="ban"
+        onInputChange={onInputChange}
+      />,
+    );
+    await user.click(screen.getByRole('combobox'));
+    expect(screen.getByText('Banana')).toBeInTheDocument();
+    expect(screen.queryByText('Apple')).not.toBeInTheDocument();
+  });
+
+  it('supports controlled value', () => {
+    render(<Combobox options={options} aria-label="Fruit" value="cherry" />);
+    expect(screen.getByRole('combobox')).toHaveValue('Cherry');
+  });
+});

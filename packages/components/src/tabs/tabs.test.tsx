@@ -84,3 +84,19 @@ describe('Tabs', () => {
     expect(tab2.getAttribute('aria-disabled')).toBe('true');
   });
 });
+
+describe('Tabs orientation', () => {
+  it('renders vertical orientation', () => {
+    render(
+      <Tabs.Root defaultValue="one" orientation="vertical">
+        <Tabs.List>
+          <Tabs.Tab value="one">One</Tabs.Tab>
+          <Tabs.Tab value="two">Two</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="one">Panel one</Tabs.Panel>
+        <Tabs.Panel value="two">Panel two</Tabs.Panel>
+      </Tabs.Root>,
+    );
+    expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+  });
+});

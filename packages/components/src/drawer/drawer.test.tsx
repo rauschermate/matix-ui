@@ -1,0 +1,70 @@
+import { render, screen, waitFor, runAxe } from '../test-utils';
+import { describe, it, expect } from 'vitest';
+import { Drawer } from './drawer';
+
+function BasicDrawer() {
+  return (
+    <Drawer.Root>
+      <Drawer.Trigger>Open drawer</Drawer.Trigger>
+      <Drawer.Portal>
+        <Drawer.Backdrop />
+        <Drawer.Popup side="right">
+          <Drawer.Title>Drawer title</Drawer.Title>
+          <Drawer.Description>Drawer description</Drawer.Description>
+          <Drawer.Close>Close</Drawer.Close>
+        </Drawer.Popup>
+      </Drawer.Portal>
+    </Drawer.Root>
+  );
+}
+
+describe('Drawer', () => {
+  it('renders trigger and stays closed initially', () => {
+    render(<BasicDrawer />);
+    expect(screen.getByRole('button', { name: 'Open drawer' })).toBeInTheDocument();
+    expect(screen.queryByText('Drawer title')).not.toBeInTheDocument();
+  });
+
+  it('opens on trigger click', async () => {
+    const { user } = render(<BasicDrawer />);
+    await user.click(screen.getByRole('button', { name: 'Open drawer' }));
+    expect(screen.getByText('Drawer title')).toBeInTheDocument();
+    expect(screen.getByText('Drawer description')).toBeInTheDocument();
+  });
+
+  it('closes via the close button', async () => {
+    const { user } = render(<BasicDrawer />);
+    await user.click(screen.getByRole('button', { name: 'Open drawer' }));
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await waitFor(() => {
+      expect(screen.queryByText('Drawer title')).not.toBeInTheDocument();
+    });
+  });
+
+  it('has no accessibility violations when open', async () => {
+    const { container, user } = render(<BasicDrawer />);
+    await user.click(screen.getByRole('button', { name: 'Open drawer' }));
+    await waitFor(() => screen.getByText('Drawer title'));
+    expect(await runAxe(container)).toHaveNoViolations();
+  });
+});
+
+describe('Drawer sides', () => {
+  for (const side of ['left', 'right', 'top', 'bottom'] as const) {
+    it(`renders from the ${side}`, async () => {
+      const { user } = render(
+        <Drawer.Root>
+          <Drawer.Trigger>Open {side}</Drawer.Trigger>
+          <Drawer.Portal>
+            <Drawer.Backdrop />
+            <Drawer.Popup side={side}>
+              <Drawer.Title>{side} drawer</Drawer.Title>
+            </Drawer.Popup>
+          </Drawer.Portal>
+        </Drawer.Root>,
+      );
+      await user.click(screen.getByRole('button', { name: `Open ${side}` }));
+      expect(screen.getByText(`${side} drawer`)).toBeInTheDocument();
+    });
+  }
+});

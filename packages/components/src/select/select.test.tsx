@@ -70,3 +70,21 @@ describe('Select', () => {
     expect(screen.getByText('Apple')).toBeInTheDocument();
   });
 });
+
+describe('Select composition', () => {
+  it('renders below position', async () => {
+    const { user } = render(<Select options={options} position="below" aria-label="Fruit" />);
+    screen.getByRole('combobox').focus();
+    await user.keyboard('{Enter}');
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
+  });
+
+  it('renders disabled options', async () => {
+    const withDisabled = [...options, { value: 'kiwi', label: 'Kiwi', disabled: true }];
+    const { user } = render(<Select options={withDisabled} aria-label="Fruit" />);
+    screen.getByRole('combobox').focus();
+    await user.keyboard('{Enter}');
+    await screen.findByRole('listbox');
+    expect(screen.getByRole('option', { name: 'Kiwi' })).toHaveAttribute('aria-disabled', 'true');
+  });
+});

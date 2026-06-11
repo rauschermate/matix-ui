@@ -3,9 +3,12 @@ import { afterEach, expect, vi } from 'vitest';
 import * as axeMatchers from 'vitest-axe/matchers';
 
 // A test that fails mid-flight with fake timers active would otherwise hang
-// every later test that awaits a real timer.
+// every later test that awaits a real timer. Base UI's scroll lock also leaves
+// inline styles on <body>/<html> when an open popup is unmounted by cleanup.
 afterEach(() => {
   vi.useRealTimers();
+  document.body.style.cssText = '';
+  document.documentElement.style.cssText = '';
 });
 
 // vitest-axe's extend-expect entry targets vitest v0/v1 — register manually.
