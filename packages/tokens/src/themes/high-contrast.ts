@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { Theme } from '@stylexjs/stylex';
 import { colors } from '../colors.stylex';
 
 /**
@@ -34,7 +35,7 @@ import { colors } from '../colors.stylex';
  * Note: StyleX createTheme() has strict static analysis — this file must be imported
  * directly, not re-exported through a barrel, for the compiler to resolve correctly.
  */
-export const highContrastTheme = stylex.createTheme(colors, {
+export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors, {
   // ─── Backgrounds ─────────────────────────────────────────────────────────
   // Pure white / pure black — maximum canvas contrast
   bgBase:    '#ffffff',

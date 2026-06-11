@@ -14,6 +14,7 @@ import { Avatar } from '@matix/components/avatar';
 import { Progress } from '@matix/components/progress';
 import { Table } from '@matix/components/table';
 import { Kbd } from '@matix/components/kbd';
+import { previewSx } from './component-preview.styles';
 
 export function ComponentPreview() {
   return (
@@ -142,7 +143,7 @@ export function ComponentPreview() {
               <Table.Header>Name</Table.Header>
               <Table.Header>Status</Table.Header>
               <Table.Header>Role</Table.Header>
-              <Table.Header style={{ textAlign: 'right' }}>Actions</Table.Header>
+              <Table.Header sx={previewSx.alignRight}>Actions</Table.Header>
             </Table.Row>
           </Table.Head>
           <Table.Body>
@@ -150,19 +151,19 @@ export function ComponentPreview() {
               <Table.Cell>Alice Johnson</Table.Cell>
               <Table.Cell><Badge variant="soft">Active</Badge></Table.Cell>
               <Table.Cell>Admin</Table.Cell>
-              <Table.Cell style={{ textAlign: 'right' }}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
+              <Table.Cell sx={previewSx.alignRight}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
             </Table.Row>
             <Table.Row>
               <Table.Cell>Bob Smith</Table.Cell>
               <Table.Cell><Badge variant="soft">Pending</Badge></Table.Cell>
               <Table.Cell>Member</Table.Cell>
-              <Table.Cell style={{ textAlign: 'right' }}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
+              <Table.Cell sx={previewSx.alignRight}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
             </Table.Row>
             <Table.Row>
               <Table.Cell>Carol Davis</Table.Cell>
               <Table.Cell><Badge variant="outline">Inactive</Badge></Table.Cell>
               <Table.Cell>Viewer</Table.Cell>
-              <Table.Cell style={{ textAlign: 'right' }}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
+              <Table.Cell sx={previewSx.alignRight}><Button variant="ghost" size="xs">Edit</Button></Table.Cell>
             </Table.Row>
           </Table.Body>
         </Table>

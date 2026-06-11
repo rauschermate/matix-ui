@@ -31,8 +31,8 @@ describe('Tooltip', () => {
   it('shows tooltip on hover', async () => {
     const user = userEvent.setup({ delay: null });
     render(
-      <Tooltip.Root delay={0}>
-        <Tooltip.Trigger>Hover me</Tooltip.Trigger>
+      <Tooltip.Root>
+        <Tooltip.Trigger delay={0}>Hover me</Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner>
             <Tooltip.Popup>Tooltip content</Tooltip.Popup>
@@ -54,8 +54,8 @@ describe('Tooltip', () => {
   it('shows tooltip on focus', async () => {
     const user = userEvent.setup();
     render(
-      <Tooltip.Root delay={0}>
-        <Tooltip.Trigger>Focus me</Tooltip.Trigger>
+      <Tooltip.Root>
+        <Tooltip.Trigger delay={0}>Focus me</Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner>
             <Tooltip.Popup>Focus tooltip</Tooltip.Popup>

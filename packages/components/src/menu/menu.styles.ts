@@ -70,8 +70,14 @@ export const styles = stylex.create({
   },
 
   itemFocusVisible: {
-    backgroundColor: colors.bgSubtle,
-    boxShadow: `inset 0 0 0 2px ${String(colors.borderFocus)}`,
+    backgroundColor: {
+      default: null,
+      ':focus-visible': colors.bgSubtle,
+    },
+    boxShadow: {
+      default: null,
+      ':focus-visible': `inset 0 0 0 2px ${String(colors.borderFocus)}`,
+    },
   },
 
   separator: {

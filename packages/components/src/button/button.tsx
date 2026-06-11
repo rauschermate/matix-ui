@@ -15,6 +15,8 @@ type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 interface ButtonProps extends Omit<ButtonPrimitive.Props, 'className'> {
   variant?: ButtonVariant;
   size?: ButtonSize;
+  /** Native button type — defaults to 'button' */
+  type?: 'button' | 'submit' | 'reset';
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -40,7 +42,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             styles[size],
             animationStyles.transition, // CSS handles reduced-motion natively
             state.disabled && styles.disabled,
-            state.focusVisible && styles.focusVisible,
+            styles.focusVisible,
             overrideSx,
           ).className
         }

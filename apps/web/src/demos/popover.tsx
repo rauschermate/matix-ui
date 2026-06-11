@@ -142,14 +142,12 @@ export function PopoverWithForm() {
                 <Popover.Title>Profile</Popover.Title>
                 <Popover.Description>Update your display details.</Popover.Description>
               </div>
-              <Field.Root>
-                <Field.Label>Name</Field.Label>
+              <Field label="Name">
                 <Input defaultValue="Ada Lovelace" />
-              </Field.Root>
-              <Field.Root>
-                <Field.Label>Handle</Field.Label>
+              </Field>
+              <Field label="Handle">
                 <Input defaultValue="@ada" />
-              </Field.Root>
+              </Field>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
                 <Popover.Close render={<Button variant="ghost" size="sm" />}>
                   Cancel

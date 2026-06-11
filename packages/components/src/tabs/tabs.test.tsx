@@ -68,7 +68,6 @@ describe('Tabs', () => {
   });
 
   it('supports disabled tabs', async () => {
-    const user = userEvent.setup();
     render(
       <Tabs.Root defaultValue="tab1">
         <Tabs.List>

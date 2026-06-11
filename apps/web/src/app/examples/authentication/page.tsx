@@ -6,6 +6,7 @@ import { Input } from '@matix/components/input';
 import { Checkbox } from '@matix/components/checkbox';
 import { Separator } from '@matix/components/separator';
 import { Tabs } from '@matix/components/tabs';
+import { pageSx } from './page.styles';
 
 export default function AuthenticationExample() {
   return (
@@ -61,7 +62,7 @@ export default function AuthenticationExample() {
                   <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
                     <Checkbox /> Remember me
                   </label>
-                  <Button variant="solid" type="submit" style={{ width: '100%' }}>
+                  <Button variant="solid" type="submit" sx={pageSx.fullWidth}>
                     Sign In
                   </Button>
                 </div>
@@ -146,7 +147,7 @@ export default function AuthenticationExample() {
                   <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
                     <Checkbox /> I agree to the Terms of Service and Privacy Policy
                   </label>
-                  <Button variant="solid" type="submit" style={{ width: '100%' }}>
+                  <Button variant="solid" type="submit" sx={pageSx.fullWidth}>
                     Create Account
                   </Button>
                 </div>

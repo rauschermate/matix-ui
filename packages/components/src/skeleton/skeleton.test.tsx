@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { Skeleton } from './skeleton';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ custom: { opacity: 0.5 } });
 
 describe('Skeleton', () => {
   it('renders without crashing', () => {
@@ -44,7 +47,7 @@ describe('Skeleton', () => {
   });
 
   it('accepts sx override prop', () => {
-    const { container } = render(<Skeleton sx={{ opacity: 0.5 }} />);
+    const { container } = render(<Skeleton sx={testSx.custom} />);
     expect(container.querySelector('span')).toBeDefined();
   });
 });

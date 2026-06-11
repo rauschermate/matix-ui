@@ -50,7 +50,10 @@ export const styles = stylex.create({
   },
 
   groupFocusVisible: {
-    boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    boxShadow: {
+      default: null,
+      ':focus-within': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
   },
 
   button: {

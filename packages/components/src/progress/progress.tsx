@@ -10,7 +10,9 @@ import { styles } from './progress.styles';
 
 type ProgressSize = 'sm' | 'md' | 'lg';
 
-interface ProgressProps extends Omit<ProgressPrimitive.Root.Props, 'className'> {
+interface ProgressProps extends Omit<ProgressPrimitive.Root.Props, 'className' | 'value'> {
+  /** Current value. Omit (or pass null) for indeterminate state. */
+  value?: number | null;
   size?: ProgressSize;
   label?: ReactNode;
   showValue?: boolean;
@@ -32,7 +34,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(
     return (
       <ProgressPrimitive.Root
         ref={ref}
-        value={value}
+        value={value ?? null}
         max={max}
         {...props}
         className={stylex.props(styles.root, overrideSx).className}

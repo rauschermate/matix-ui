@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { Theme } from '@stylexjs/stylex';
 import { spacing } from '../spacing.stylex';
 import { fontSize } from '../typography.stylex';
 import { lineHeight } from '../typography.stylex';
@@ -25,7 +26,7 @@ import { lineHeight } from '../typography.stylex';
  */
 
 // Spacing × 1.25
-export const densityComfortableSpacing = stylex.createTheme(spacing, {
+export const densityComfortableSpacing: Theme<typeof spacing> = stylex.createTheme(spacing, {
   '0':    '0px',
   '0.5':  '3px',
   '1':    '5px',
@@ -49,7 +50,7 @@ export const densityComfortableSpacing = stylex.createTheme(spacing, {
 });
 
 // Body font sizes +1px; headings unchanged
-export const densityComfortableFontSize = stylex.createTheme(fontSize, {
+export const densityComfortableFontSize: Theme<typeof fontSize> = stylex.createTheme(fontSize, {
   xs:    '13px',
   sm:    '14px',
   base:  '15px',
@@ -63,7 +64,7 @@ export const densityComfortableFontSize = stylex.createTheme(fontSize, {
 });
 
 // Relaxed line heights
-export const densityComfortableLineHeight = stylex.createTheme(lineHeight, {
+export const densityComfortableLineHeight: Theme<typeof lineHeight> = stylex.createTheme(lineHeight, {
   tight:   '1.3',
   snug:    '1.425',
   normal:  '1.6',
@@ -71,8 +72,8 @@ export const densityComfortableLineHeight = stylex.createTheme(lineHeight, {
 });
 
 /** Convenience tuple — spread into stylex.props() */
-export const densityComfortable = [
+export const densityComfortable: readonly [Theme<typeof spacing>, Theme<typeof fontSize>, Theme<typeof lineHeight>] = [
   densityComfortableSpacing,
   densityComfortableFontSize,
   densityComfortableLineHeight,
-] as const;
+];

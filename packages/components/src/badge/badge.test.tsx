@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { Badge } from './badge';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ custom: { opacity: 0.8 } });
 
 describe('Badge', () => {
   it('renders without crashing', () => {
@@ -37,7 +40,7 @@ describe('Badge', () => {
   });
 
   it('accepts sx override prop', () => {
-    render(<Badge sx={{ opacity: 0.8 }}>Custom</Badge>);
+    render(<Badge sx={testSx.custom}>Custom</Badge>);
     expect(screen.getByText('Custom')).toBeDefined();
   });
 });

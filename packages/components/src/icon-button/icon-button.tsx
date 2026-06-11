@@ -36,7 +36,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
             styles[size],
             animationStyles.transition,
             state.disabled && styles.disabled,
-            state.focusVisible && styles.focusVisible,
+            styles.focusVisible,
             overrideSx,
           ).className
         }

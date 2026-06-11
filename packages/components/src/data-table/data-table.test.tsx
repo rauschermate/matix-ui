@@ -60,7 +60,7 @@ describe('DataTable', () => {
   });
 
   it('renders with toolbar slot', () => {
-    const table = (() => {
+    void (() => {
       // eslint-disable-next-line react-hooks/rules-of-hooks
       return useReactTable({
         data,

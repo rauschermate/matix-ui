@@ -100,11 +100,11 @@ function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProp
 function PopoverClose({ sx: overrideSx, ...props }: PopoverCloseProps) {
   return (
     <PopoverPrimitive.Close
-      className={(state) =>
+      className={() =>
         stylex.props(
           styles.closeButton,
           animationStyles.transition,
-          state.focusVisible && styles.closeButtonFocusVisible,
+          styles.closeButtonFocusVisible,
           overrideSx,
         ).className
       }

@@ -71,7 +71,7 @@ export function ControlsPanel({
         <div className="customize-theme-select">
           <Select
             value={state.themeId}
-            onValueChange={(v: string) => onThemeChange(v)}
+            onValueChange={(v) => v != null && onThemeChange(v)}
           >
             {themes.map((t) => (
               <SelectItem key={t.id} value={t.id}>
@@ -123,7 +123,7 @@ export function ControlsPanel({
           <span>Sans font</span>
           <Select
             value={state.fontSans}
-            onValueChange={(v: string) => onChange({ ...state, fontSans: v })}
+            onValueChange={(v) => v != null && onChange({ ...state, fontSans: v })}
           >
             {fontOptions.sans.map((o) => (
               <SelectItem key={o.label} value={o.value}>
@@ -136,7 +136,7 @@ export function ControlsPanel({
           <span>Mono font</span>
           <Select
             value={state.fontMono}
-            onValueChange={(v: string) => onChange({ ...state, fontMono: v })}
+            onValueChange={(v) => v != null && onChange({ ...state, fontMono: v })}
           >
             {fontOptions.mono.map((o) => (
               <SelectItem key={o.label} value={o.value}>
@@ -233,7 +233,7 @@ function DynamicControl({
           <span>{control.label}</span>
           <Select
             value={selectValue}
-            onValueChange={(v: string) => onChange(v)}
+            onValueChange={(v) => v != null && onChange(v)}
           >
             {control.options.map((o) => (
               <SelectItem key={o.value} value={o.value}>

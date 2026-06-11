@@ -35,10 +35,10 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
         className={stylex.props(styles.root, overrideSx).className}
       >
         <NumberFieldPrimitive.Group
-          className={(state) =>
+          className={() =>
             stylex.props(
               styles.group,
-              state.focusVisible && styles.groupFocusVisible,
+              styles.groupFocusVisible,
               animationStyles.transition,
             ).className
           }

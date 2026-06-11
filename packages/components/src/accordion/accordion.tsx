@@ -66,7 +66,7 @@ function AccordionTrigger({ sx: overrideSx, children, ...props }: AccordionTrigg
         stylex.props(
           styles.trigger,
           animationStyles.transition,
-          state.focusVisible && styles.triggerFocusVisible,
+          styles.triggerFocusVisible,
           state.disabled && styles.triggerDisabled,
           overrideSx,
         ).className

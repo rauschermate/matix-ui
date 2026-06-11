@@ -35,6 +35,21 @@ export const styles = stylex.create({
     color: colors.fgSubtle,
     borderColor: colors.bgSubtle,
   },
+  success: {
+    backgroundColor: colors.successBg,
+    color: colors.success,
+    borderColor: colors.successBg,
+  },
+  info: {
+    backgroundColor: colors.infoBg,
+    color: colors.info,
+    borderColor: colors.infoBg,
+  },
+  destructive: {
+    backgroundColor: colors.destructiveBg,
+    color: colors.destructive,
+    borderColor: colors.destructiveBg,
+  },
 
   // ── Sizes ──
   sm: { paddingBlock: spacing['0.5'], paddingInline: spacing['2'],   fontSize: fontSize.xs, gap: spacing['1'] },

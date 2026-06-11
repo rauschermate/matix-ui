@@ -11,7 +11,7 @@ import { styles } from './input.styles';
 
 type InputSize = 'sm' | 'md' | 'lg';
 
-interface InputProps extends Omit<BaseInput.Props, 'className'> {
+interface InputProps extends Omit<InputPrimitive.Props, 'className' | 'size' | 'prefix'> {
   size?: InputSize;
   /** Element rendered before the input (e.g. an icon) */
   prefix?: ReactNode;
@@ -44,7 +44,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
               styles[size],
               prefix != null && styles.withPrefix,
               suffix != null && styles.withSuffix,
-              state.invalid && styles.invalid,
+              state.valid === false && styles.invalid,
               animationStyles.transition,
               overrideSx,
             ).className

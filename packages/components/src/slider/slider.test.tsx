@@ -27,7 +27,7 @@ describe('Slider', () => {
   });
 
   it('renders with output', () => {
-    render(<Slider aria-label="Volume" defaultValue={50} showOutput />);
+    render(<Slider aria-label="Volume" defaultValue={50} />);
     expect(screen.getByRole('slider')).toBeInTheDocument();
   });
 

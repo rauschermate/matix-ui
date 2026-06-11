@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { Avatar } from './avatar';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ custom: { opacity: 0.8 } });
 
 describe('Avatar', () => {
   it('renders without crashing with fallback only', () => {
@@ -48,7 +51,7 @@ describe('Avatar', () => {
   });
 
   it('accepts sx override prop', () => {
-    render(<Avatar fallback="AB" alt="Test" sx={{ opacity: 0.8 }} />);
+    render(<Avatar fallback="AB" alt="Test" sx={testSx.custom} />);
     expect(screen.getByRole('img', { name: 'Test' })).toBeDefined();
   });
 });

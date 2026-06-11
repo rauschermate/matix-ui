@@ -3,6 +3,9 @@ import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Button } from './button';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ custom: { opacity: 0.9 } });
 
 describe('Button', () => {
   it('renders without crashing', () => {
@@ -65,7 +68,7 @@ describe('Button', () => {
 
   it('accepts sx override prop', () => {
     // Just render without error — StyleX handles the merge
-    render(<Button sx={{ opacity: 0.9 }}>Styled</Button>);
+    render(<Button sx={testSx.custom}>Styled</Button>);
     expect(screen.getByRole('button', { name: 'Styled' })).toBeDefined();
   });
 

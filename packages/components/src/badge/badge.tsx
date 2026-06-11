@@ -6,7 +6,7 @@ import { styles } from './badge.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-type BadgeVariant = 'solid' | 'outline' | 'soft';
+type BadgeVariant = 'solid' | 'outline' | 'soft' | 'success' | 'info' | 'destructive';
 type BadgeSize = 'sm' | 'md';
 
 interface BadgeProps {

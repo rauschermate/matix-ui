@@ -34,7 +34,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(
             animationStyles.transition,
             state.pressed && styles.pressed,
             state.disabled && styles.disabled,
-            state.focusVisible && styles.focusVisible,
+            styles.focusVisible,
             overrideSx,
           ).className
         }

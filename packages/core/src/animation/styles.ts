@@ -78,7 +78,7 @@ const spin = stylex.keyframes({
 
 // ─── Base Transitions ─────────────────────────────────────────────────────────
 
-export const animationStyles = stylex.create({
+export const animationStyles: ReturnType<typeof stylex.create> = stylex.create({
   transition: {
     transitionProperty: 'background-color, background-image, color, border-color, opacity, box-shadow, transform, backdrop-filter',
     transitionDuration: {
@@ -126,7 +126,7 @@ export const animationStyles = stylex.create({
 
 // ─── Overlay Animation Presets ────────────────────────────────────────────────
 
-export const overlayAnimations = stylex.create({
+export const overlayAnimations: ReturnType<typeof stylex.create> = stylex.create({
   overlayFadeIn: {
     animationName: fadeIn,
     animationDuration: {

@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { VarGroup } from '@stylexjs/stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
 
@@ -13,7 +14,7 @@ const DARK = '@media (prefers-color-scheme: dark)';
  *   Not a shadow — a 2px solid outline simulation via box-shadow.
  *   Keeps focus style out of the shadow scale conceptually but co-located for convenience.
  */
-export const shadows = stylex.defineVars({
+export const shadows: VarGroup<{ xs: string; sm: string; md: string; lg: string; xl: string; ring: string; ringDestructive: string }> = stylex.defineVars({
   // xs — card hover, input resting state
   xs: {
     default: '0 1px 2px 0 rgba(0,0,0,0.06)',

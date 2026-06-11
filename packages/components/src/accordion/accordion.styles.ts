@@ -53,7 +53,10 @@ export const styles = stylex.create({
   },
 
   triggerFocusVisible: {
-    boxShadow: `inset 0 0 0 2px ${String(colors.borderFocus)}`,
+    boxShadow: {
+      default: null,
+      ':focus-visible': `inset 0 0 0 2px ${String(colors.borderFocus)}`,
+    },
   },
 
   triggerDisabled: {

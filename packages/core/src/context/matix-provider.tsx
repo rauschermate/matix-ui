@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactElement, type ReactNode } from 'react';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { fontSize } from '@matix/tokens/typography.stylex';
 import { lineHeight } from '@matix/tokens/typography.stylex';
@@ -73,7 +73,7 @@ export function MatixProvider({
   children,
   animate,
   density,
-}: { children: ReactNode } & MatixConfig) {
+}: { children: ReactNode } & MatixConfig): ReactElement {
   const config = useMemo(() => ({ animate, density }), [animate, density]);
 
   const content = (
@@ -93,4 +93,4 @@ export function MatixProvider({
   return content;
 }
 
-export const useMatixConfig = () => useContext(MatixContext);
+export const useMatixConfig = (): MatixConfig => useContext(MatixContext);

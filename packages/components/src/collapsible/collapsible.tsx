@@ -39,7 +39,7 @@ function CollapsibleTrigger({ sx: overrideSx, ...props }: CollapsibleTriggerProp
         stylex.props(
           styles.trigger,
           animationStyles.transition,
-          state.focusVisible && styles.triggerFocusVisible,
+          styles.triggerFocusVisible,
           state.disabled && styles.triggerDisabled,
           overrideSx,
         ).className

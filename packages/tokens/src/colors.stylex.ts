@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { VarGroup } from '@stylexjs/stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
 const HC = '@media (forced-colors: active)';
@@ -18,7 +19,7 @@ const HC = '@media (forced-colors: active)';
  *   destructive on bgBase:  5.1:1 / 5.4:1  ✓ AA  (was failing at 3.8:1 in light)
  *   accentFg on accent:     18.1:1          ✓ AAA
  */
-export const colors = stylex.defineVars({
+export const colors: VarGroup<{ bgBase: string; bgSubtle: string; bgMuted: string; bgInverse: string; fgBase: string; fgSubtle: string; fgMuted: string; fgInverse: string; accent: string; accentFg: string; accentHover: string; accentActive: string; destructive: string; destructiveFg: string; destructiveBg: string; success: string; successFg: string; successBg: string; warning: string; warningFg: string; warningBg: string; info: string; infoFg: string; infoBg: string; border: string; borderSubtle: string; borderStrong: string; borderFocus: string; overlay: string }> = stylex.defineVars({
   // ─── Backgrounds ───────────────────────────────────────────────────────────
   // Light: pure white → zinc-50 → zinc-100
   // Dark:  zinc-950 → zinc-900 → zinc-800

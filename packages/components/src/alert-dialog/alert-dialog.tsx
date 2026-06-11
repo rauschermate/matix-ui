@@ -117,11 +117,11 @@ function AlertDialogClose({ sx: overrideSx, children, ...props }: AlertDialogClo
   return (
     <AlertDialogPrimitive.Close
       aria-label={props['aria-label'] ?? 'Close dialog'}
-      className={(state) =>
+      className={() =>
         stylex.props(
           styles.closeButton,
           animationStyles.transition,
-          state.focusVisible && styles.closeButtonFocusVisible,
+          styles.closeButtonFocusVisible,
           overrideSx,
         ).className
       }

@@ -16,7 +16,7 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-interface SelectProps extends Omit<SelectPrimitive.Root.Props, 'className'> {
+interface SelectProps extends Omit<SelectPrimitive.Root.Props<string>, 'className'> {
   placeholder?: string;
   options?: SelectOption[];
   /**
@@ -34,7 +34,7 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props, 'className'> {
 
 // ── Select ─────────────────────────────────────────────────────────
 
-export const Select = forwardRef<HTMLDivElement, SelectProps>(
+export const Select = forwardRef<HTMLButtonElement, SelectProps>(
   function Select(
     {
       placeholder = 'Select…',
@@ -60,7 +60,7 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
             stylex.props(
               styles.trigger,
               state.open && styles.triggerOpen,
-              state.focusVisible && styles.triggerFocusVisible,
+              styles.triggerFocusVisible,
               animationStyles.transition,
               overrideSx,
             ).className

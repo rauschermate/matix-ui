@@ -17,6 +17,7 @@ class StyleXCompilePlugin {
       include: [
         path.resolve(monoRoot, 'packages'),
         path.resolve(monoRoot, 'node_modules/@matix'),
+        path.resolve(__dirname, 'src'),
       ],
       enforce: 'pre',
       use: [

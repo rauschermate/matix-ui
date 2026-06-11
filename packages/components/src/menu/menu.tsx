@@ -96,7 +96,7 @@ function MenuItem({ destructive = false, sx: overrideSx, ...props }: MenuItemPro
           destructive && styles.destructiveItem,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
-          state.focusVisible && styles.itemFocusVisible,
+          styles.itemFocusVisible,
           overrideSx,
         ).className
       }

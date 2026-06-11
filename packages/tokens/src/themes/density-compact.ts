@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { Theme } from '@stylexjs/stylex';
 import { spacing } from '../spacing.stylex';
 import { fontSize } from '../typography.stylex';
 import { lineHeight } from '../typography.stylex';
@@ -25,7 +26,7 @@ import { lineHeight } from '../typography.stylex';
  */
 
 // Spacing × 0.75
-export const densityCompactSpacing = stylex.createTheme(spacing, {
+export const densityCompactSpacing: Theme<typeof spacing> = stylex.createTheme(spacing, {
   '0':    '0px',
   '0.5':  '1px',
   '1':    '3px',
@@ -49,7 +50,7 @@ export const densityCompactSpacing = stylex.createTheme(spacing, {
 });
 
 // Body font sizes -1px; headings unchanged
-export const densityCompactFontSize = stylex.createTheme(fontSize, {
+export const densityCompactFontSize: Theme<typeof fontSize> = stylex.createTheme(fontSize, {
   xs:    '11px',
   sm:    '12px',
   base:  '13px',
@@ -63,7 +64,7 @@ export const densityCompactFontSize = stylex.createTheme(fontSize, {
 });
 
 // Tighter line heights
-export const densityCompactLineHeight = stylex.createTheme(lineHeight, {
+export const densityCompactLineHeight: Theme<typeof lineHeight> = stylex.createTheme(lineHeight, {
   tight:   '1.2',
   snug:    '1.325',
   normal:  '1.4',
@@ -71,8 +72,8 @@ export const densityCompactLineHeight = stylex.createTheme(lineHeight, {
 });
 
 /** Convenience tuple — spread into stylex.props() */
-export const densityCompact = [
+export const densityCompact: readonly [Theme<typeof spacing>, Theme<typeof fontSize>, Theme<typeof lineHeight>] = [
   densityCompactSpacing,
   densityCompactFontSize,
   densityCompactLineHeight,
-] as const;
+];

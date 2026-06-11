@@ -3,7 +3,6 @@ import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
-import { shadows } from '@matix/tokens/shadows.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 
 export const styles = stylex.create({
@@ -42,7 +41,10 @@ export const styles = stylex.create({
   },
 
   triggerFocusVisible: {
-    boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    boxShadow: {
+      default: null,
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
   },
 
   triggerOpen: {

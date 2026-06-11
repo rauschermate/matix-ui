@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { ScrollArea } from './scroll-area';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ o9: { opacity: 0.9 }, o8: { opacity: 0.8 }, o7: { opacity: 0.7 }, pad: { padding: '8px' } });
 
 function BasicScrollArea() {
   return (
@@ -58,6 +61,7 @@ describe('ScrollArea', () => {
 
   it('viewport forwards ref', () => {
     let ref: HTMLDivElement | null = null;
+    void ref;
     render(
       <ScrollArea.Root style={{ height: '200px' }}>
         <ScrollArea.Viewport ref={(el) => { ref = el; }}>
@@ -70,12 +74,12 @@ describe('ScrollArea', () => {
 
   it('accepts sx override props', () => {
     render(
-      <ScrollArea.Root sx={{ opacity: 0.9 }}>
-        <ScrollArea.Viewport sx={{ padding: '8px' }}>
+      <ScrollArea.Root sx={testSx.o9}>
+        <ScrollArea.Viewport sx={testSx.pad}>
           <div>Content</div>
         </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar orientation="vertical" sx={{ opacity: 0.8 }}>
-          <ScrollArea.Thumb sx={{ opacity: 0.7 }} />
+        <ScrollArea.Scrollbar orientation="vertical" sx={testSx.o8}>
+          <ScrollArea.Thumb sx={testSx.o7} />
         </ScrollArea.Scrollbar>
       </ScrollArea.Root>
     );

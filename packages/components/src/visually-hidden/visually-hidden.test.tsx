@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { VisuallyHidden } from './visually-hidden';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ custom: { color: 'red' } });
 
 describe('VisuallyHidden', () => {
   it('renders children in the DOM', () => {
@@ -31,7 +34,7 @@ describe('VisuallyHidden', () => {
   });
 
   it('accepts sx override prop', () => {
-    render(<VisuallyHidden sx={{ color: 'red' }}>Custom</VisuallyHidden>);
+    render(<VisuallyHidden sx={testSx.custom}>Custom</VisuallyHidden>);
     expect(screen.getByText('Custom')).toBeDefined();
   });
 });

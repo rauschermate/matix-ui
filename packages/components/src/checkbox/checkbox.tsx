@@ -35,14 +35,14 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(
               styles.checkbox,
               state.checked && !state.indeterminate && styles.checkboxChecked,
               state.indeterminate && styles.checkboxIndeterminate,
-              state.focusVisible && styles.checkboxFocusVisible,
+              styles.checkboxFocusVisible,
               animationStyles.transition,
               overrideSx,
             ).className
           }
         >
           <CheckboxPrimitive.Indicator
-            className={(state) =>
+            className={() =>
               stylex.props(styles.indicator).className
             }
             render={(indicatorProps, state) => (

@@ -45,6 +45,9 @@ export const styles = stylex.create({
     pointerEvents: 'none',
   },
   focusVisible: {
-    boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    boxShadow: {
+      default: null,
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
   },
 });

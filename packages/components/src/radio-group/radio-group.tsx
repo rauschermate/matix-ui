@@ -45,7 +45,7 @@ export const RadioItem = forwardRef<HTMLElement, RadioItemProps>(
             stylex.props(
               styles.radio,
               state.checked && styles.radioChecked,
-              state.focusVisible && styles.radioFocusVisible,
+              styles.radioFocusVisible,
               state.disabled && styles.radioDisabled,
               animationStyles.transition,
               overrideSx,

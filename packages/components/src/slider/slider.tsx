@@ -64,7 +64,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
               className={(state) =>
                 stylex.props(
                   styles.thumb,
-                  state.focusVisible && styles.thumbFocusVisible,
+                  styles.thumbFocusVisible,
                   state.disabled && styles.thumbDisabled,
                 ).className
               }
