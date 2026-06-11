@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, runAxe } from '../test-utils';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Menu } from './menu';
@@ -47,7 +47,7 @@ describe('Menu', () => {
     const { container } = render(<BasicMenu />);
     await user.click(screen.getByRole('button', { name: 'Open Menu' }));
     await waitFor(() => screen.getByRole('menu'));
-    expect(await axe(container)).toHaveNoViolations();
+    expect(await runAxe(container)).toHaveNoViolations();
   });
 
   it('has no accessibility violations when closed', async () => {

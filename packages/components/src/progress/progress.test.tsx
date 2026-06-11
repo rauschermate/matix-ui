@@ -28,7 +28,7 @@ describe('Progress', () => {
   it('renders indeterminate state', () => {
     render(<Progress aria-label="Loading" />);
     const bar = screen.getByRole('progressbar');
-    expect(bar).toHaveAttribute('aria-valuenow', null as never);
+    expect(bar).not.toHaveAttribute('aria-valuenow');
   });
 
   it('renders size variants', () => {

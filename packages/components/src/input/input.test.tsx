@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import { Input } from './input';

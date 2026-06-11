@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { RadioGroup, RadioItem } from './radio-group';
@@ -54,7 +54,7 @@ describe('RadioGroup', () => {
       <RadioGroup aria-label="Fruit" options={options} onValueChange={onValueChange} />
     );
     await user.click(screen.getAllByRole('radio')[2]);
-    expect(onValueChange).toHaveBeenCalledWith('cherry');
+    expect(onValueChange.mock.lastCall?.[0]).toBe('cherry');
   });
 
   it('supports keyboard navigation', async () => {

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Form } from './form';
@@ -8,7 +8,7 @@ import { Input } from '../input';
 describe('Form', () => {
   it('renders without crashing', () => {
     render(
-      <Form>
+      <Form aria-label="Test form">
         <Field label="Email">
           <Input type="email" />
         </Field>

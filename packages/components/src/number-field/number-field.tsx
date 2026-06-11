@@ -18,7 +18,16 @@ interface NumberFieldProps extends Omit<NumberFieldPrimitive.Root.Props, 'classN
 // ── Component ──────────────────────────────────────────────────────
 
 export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
-  function NumberField({ sx: overrideSx, ...props }, ref) {
+  function NumberField(
+    {
+      sx: overrideSx,
+      // The accessible name belongs on the input, not the Root div.
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      ...props
+    },
+    ref
+  ) {
     return (
       <NumberFieldPrimitive.Root
         ref={ref}
@@ -41,6 +50,8 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(
             <MinusIcon size={14} />
           </NumberFieldPrimitive.Decrement>
           <NumberFieldPrimitive.Input
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledBy}
             className={stylex.props(styles.input).className}
           />
           <NumberFieldPrimitive.Increment

@@ -110,7 +110,7 @@ function DialogDescription({ sx: overrideSx, ...props }: DialogDescriptionProps)
 function DialogClose({ sx: overrideSx, children, ...props }: DialogCloseProps) {
   return (
     <DialogPrimitive.Close
-      aria-label={props['aria-label'] ?? 'Close dialog'}
+      aria-label={props['aria-label'] ?? (children == null ? 'Close dialog' : undefined)}
       className={(state) =>
         stylex.props(
           styles.closeButton,

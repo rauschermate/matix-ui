@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Select, SelectItem } from './select';
@@ -47,14 +47,16 @@ describe('Select', () => {
     );
     await user.click(screen.getByRole('combobox'));
     await user.click(screen.getByText('Banana'));
-    expect(onValueChange).toHaveBeenCalledWith('banana');
+    expect(onValueChange.mock.lastCall?.[0]).toBe('banana');
   });
 
   it('closes on Escape', async () => {
     const { user } = render(<Select options={options} aria-label="Fruit" />);
     await user.click(screen.getByRole('combobox'));
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    });
   });
 
   it('renders compositional SelectItem children', async () => {

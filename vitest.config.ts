@@ -1,6 +1,8 @@
 import { defineConfig } from 'vitest/config';
+import { stylexPlugin } from './vitest.stylex-plugin';
 
 export default defineConfig({
+  plugins: [stylexPlugin()],
   test: {
     globals: true,
     environment: 'jsdom',

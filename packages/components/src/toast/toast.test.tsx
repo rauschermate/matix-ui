@@ -1,4 +1,4 @@
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { ToastProvider, useToast } from './toast';
@@ -56,7 +56,7 @@ describe('Toast', () => {
   });
 
   it('auto-dismisses after duration', async () => {
-    vi.useFakeTimers();
+    vi.useFakeTimers({ shouldAdvanceTime: true });
     const { user } = render(
       <Wrapper>
         <ToastTrigger title="Auto-dismiss" />

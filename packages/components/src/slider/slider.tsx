@@ -17,7 +17,13 @@ interface SliderProps extends Omit<SliderPrimitive.Root.Props, 'className'> {
 
 export const Slider = forwardRef<HTMLDivElement, SliderProps>(
   function Slider(
-    { sx: overrideSx, ...props },
+    {
+      sx: overrideSx,
+      // The accessible name belongs on the thumb's input, not the Root div.
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      ...props
+    },
     ref
   ) {
     const isVertical = props.orientation === 'vertical';
@@ -53,6 +59,8 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(
           {Array.from({ length: thumbCount }, (_, i) => (
             <SliderPrimitive.Thumb
               key={i}
+              aria-label={ariaLabel}
+              aria-labelledby={ariaLabelledBy}
               className={(state) =>
                 stylex.props(
                   styles.thumb,

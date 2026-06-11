@@ -27,13 +27,26 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props, 'className'> {
   position?: 'align-item' | 'below';
   /** StyleX style override for the trigger — always wins over internal styles */
   sx?: StyleXStyles;
+  /** Accessible name, applied to the trigger button */
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
 }
 
 // ── Select ─────────────────────────────────────────────────────────
 
 export const Select = forwardRef<HTMLDivElement, SelectProps>(
   function Select(
-    { placeholder = 'Select…', options, position = 'align-item', sx: overrideSx, children, ...props },
+    {
+      placeholder = 'Select…',
+      options,
+      position = 'align-item',
+      sx: overrideSx,
+      children,
+      // The accessible name belongs on the trigger button, not the Root.
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      ...props
+    },
     ref
   ) {
     const alignItem = position === 'align-item';
@@ -41,6 +54,8 @@ export const Select = forwardRef<HTMLDivElement, SelectProps>(
       <SelectPrimitive.Root {...props}>
         <SelectPrimitive.Trigger
           ref={ref}
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
           className={(state) =>
             stylex.props(
               styles.trigger,

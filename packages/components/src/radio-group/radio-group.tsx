@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, useId, type ReactNode } from 'react';
 import { RadioGroup as RadioGroupPrimitive } from '@base-ui-components/react/radio-group';
 import { Radio as RadioPrimitive } from '@base-ui-components/react/radio';
 import * as stylex from '@stylexjs/stylex';
@@ -30,12 +30,16 @@ interface RadioItemProps extends Omit<RadioPrimitive.Root.Props, 'className'> {
 
 // ── RadioItem ──────────────────────────────────────────────────────
 
-export const RadioItem = forwardRef<HTMLButtonElement, RadioItemProps>(
+export const RadioItem = forwardRef<HTMLElement, RadioItemProps>(
   function RadioItem({ label, sx: overrideSx, ...props }, ref) {
+    // role="radio" sits on a non-labelable element — the <label> wrapper
+    // alone gives it no accessible name, so associate explicitly.
+    const labelId = useId();
     return (
       <label {...stylex.props(styles.item)}>
         <RadioPrimitive.Root
           ref={ref}
+          aria-labelledby={label != null ? labelId : undefined}
           {...props}
           className={(state) =>
             stylex.props(
@@ -58,7 +62,7 @@ export const RadioItem = forwardRef<HTMLButtonElement, RadioItemProps>(
           />
         </RadioPrimitive.Root>
         {label != null && (
-          <span {...stylex.props(styles.label)}>{label}</span>
+          <span id={labelId} {...stylex.props(styles.label)}>{label}</span>
         )}
       </label>
     );

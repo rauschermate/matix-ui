@@ -39,8 +39,8 @@ describe('Slider', () => {
   it('respects min and max', () => {
     render(<Slider aria-label="Volume" min={10} max={90} defaultValue={50} />);
     const slider = screen.getByRole('slider');
-    expect(slider).toHaveAttribute('aria-valuemin', '10');
-    expect(slider).toHaveAttribute('aria-valuemax', '90');
+    expect(slider).toHaveAttribute('min', '10');
+    expect(slider).toHaveAttribute('max', '90');
   });
 
   it('calls onValueChange when dragged', async () => {
