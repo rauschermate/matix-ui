@@ -1,0 +1,5 @@
+# Generated files — not subject to oxfmt
+next-env.d.ts
+.next/
+dist/
+coverage/
