@@ -3,18 +3,15 @@ import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
-import { shadows } from '@matix/tokens/shadows.stylex';
+import { motion } from '@matix/tokens/motion.stylex';
+import { surface } from '@matix/tokens/surface.stylex';
 
 export const styles = stylex.create({
   root: {
     position: 'relative',
-    width: '100%',
-  },
-
-  inputWrapper: {
-    position: 'relative',
     display: 'flex',
     alignItems: 'center',
+    width: '100%',
   },
 
   input: {
@@ -57,40 +54,58 @@ export const styles = stylex.create({
     borderColor: colors.borderFocus,
   },
 
-  toggleIcon: {
+  trigger: {
     position: 'absolute',
     insetInlineEnd: spacing['2.5'],
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: colors.fgMuted,
     width: '16px',
     height: '16px',
-    flexShrink: 0,
+    padding: 0,
+    borderWidth: 0,
+    borderStyle: 'none',
+    backgroundColor: 'transparent',
+    color: colors.fgMuted,
     cursor: 'pointer',
+    transitionProperty: 'transform',
+    transitionDuration: {
+      default: motion.durationFast,
+      '@media (prefers-reduced-motion: reduce)': '0s',
+    },
+    transitionTimingFunction: motion.easingDefault,
   },
 
-  toggleIconDisabled: {
+  triggerOpen: {
+    transform: 'rotate(180deg)',
+  },
+
+  triggerDisabled: {
     cursor: 'not-allowed',
     opacity: 0.5,
   },
 
-  listbox: {
-    backgroundColor: colors.bgBase,
-    borderWidth: '1px',
+  positioner: {
+    zIndex: 50,
+  },
+
+  popup: {
+    width: 'var(--anchor-width)',
+    backgroundColor: surface.bg,
+    backgroundImage: surface.bg,
+    backdropFilter: surface.blur,
+    WebkitBackdropFilter: surface.blur,
+    borderWidth: surface.borderWidth,
     borderStyle: 'solid',
-    borderColor: colors.border,
+    borderColor: surface.borderColor,
     borderRadius: radii.lg,
-    boxShadow: shadows.md,
+    boxShadow: surface.shadow,
     padding: spacing['1'],
     maxHeight: '320px',
     overflowY: 'auto',
-    zIndex: 50,
-    margin: 0,
-    listStyle: 'none',
   },
 
-  option: {
+  item: {
     display: 'flex',
     alignItems: 'center',
     gap: spacing['2'],
@@ -101,21 +116,28 @@ export const styles = stylex.create({
     borderRadius: radii.sm,
     cursor: 'pointer',
     userSelect: 'none',
+    outline: 'none',
   },
 
-  optionHighlighted: {
+  itemHighlighted: {
     backgroundColor: colors.bgSubtle,
   },
 
-  optionSelected: {
+  itemSelected: {
     fontWeight: fontWeight.medium,
     color: colors.accent,
   },
 
-  optionDisabled: {
+  itemDisabled: {
     opacity: 0.5,
     cursor: 'not-allowed',
     pointerEvents: 'none',
+  },
+
+  itemIndicator: {
+    display: 'flex',
+    alignItems: 'center',
+    marginInlineStart: 'auto',
   },
 
   emptyMessage: {
