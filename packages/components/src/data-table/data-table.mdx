@@ -42,7 +42,7 @@ function Demo() {
   return <DataTable table={table} />;
 }
 
-<Demo />
+<Demo />;
 ```
 
 ## With Toolbar
@@ -72,15 +72,10 @@ function Demo() {
     getCoreRowModel: getCoreRowModel(),
   });
 
-  return (
-    <DataTable
-      table={table}
-      toolbar={<Input placeholder="Search projects…" />}
-    />
-  );
+  return <DataTable table={table} toolbar={<Input placeholder="Search projects…" />} />;
 }
 
-<Demo />
+<Demo />;
 ```
 
 ## With Sorting
@@ -124,7 +119,7 @@ function Demo() {
   return <DataTable table={table} />;
 }
 
-<Demo />
+<Demo />;
 ```
 
 ## With Pagination
@@ -159,15 +154,19 @@ function Demo() {
       table={table}
       pagination={
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-          <Button variant="outline" size="sm">Previous</Button>
-          <Button variant="outline" size="sm">Next</Button>
+          <Button variant="outline" size="sm">
+            Previous
+          </Button>
+          <Button variant="outline" size="sm">
+            Next
+          </Button>
         </div>
       }
     />
   );
 }
 
-<Demo />
+<Demo />;
 ```
 
 ## Custom Styles
@@ -202,17 +201,17 @@ function Demo() {
   return <DataTable table={table} sx={custom.striped} />;
 }
 
-<Demo />
+<Demo />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `table` | `Table<TData>` | — | TanStack Table instance from `useReactTable()` (required) |
-| `toolbar` | `ReactNode` | — | Slot rendered above the table |
-| `pagination` | `ReactNode` | — | Slot rendered below the table |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop         | Type           | Default | Description                                               |
+| ------------ | -------------- | ------- | --------------------------------------------------------- |
+| `table`      | `Table<TData>` | —       | TanStack Table instance from `useReactTable()` (required) |
+| `toolbar`    | `ReactNode`    | —       | Slot rendered above the table                             |
+| `pagination` | `ReactNode`    | —       | Slot rendered below the table                             |
+| `sx`         | `StyleXStyles` | —       | StyleX style override                                     |
 
 > **Note:** `@tanstack/react-table` is a peer dependency. Install it separately: `bun add @tanstack/react-table`.
 

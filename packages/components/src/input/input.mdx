@@ -66,17 +66,17 @@ const custom = stylex.create({
   rounded: { borderRadius: '9999px', paddingInline: '16px' },
 });
 
-<Input sx={custom.rounded} placeholder="Rounded input" />
+<Input sx={custom.rounded} placeholder="Rounded input" />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Input size preset |
-| `prefix` | `ReactNode` | — | Element rendered before the input |
-| `suffix` | `ReactNode` | — | Element rendered after the input |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop     | Type                   | Default | Description                       |
+| -------- | ---------------------- | ------- | --------------------------------- |
+| `size`   | `'sm' \| 'md' \| 'lg'` | `'md'`  | Input size preset                 |
+| `prefix` | `ReactNode`            | —       | Element rendered before the input |
+| `suffix` | `ReactNode`            | —       | Element rendered after the input  |
+| `sx`     | `StyleXStyles`         | —       | StyleX style override             |
 
 All other props are forwarded to the underlying `<input>` element via Base UI.
 
@@ -89,6 +89,6 @@ All other props are forwarded to the underlying `<input>` element via Base UI.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
+| Key   | Action                              |
+| ----- | ----------------------------------- |
 | `Tab` | Moves focus into / out of the input |

@@ -13,7 +13,7 @@ describe('ScrollArea SSR benchmark', () => {
           <ScrollArea.Thumb />
         </ScrollArea.Scrollbar>
         <ScrollArea.Corner />
-      </ScrollArea.Root>
+      </ScrollArea.Root>,
     );
   });
 });

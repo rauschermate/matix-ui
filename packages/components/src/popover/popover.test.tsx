@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, runAxe } from '../test-utils';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Popover } from './popover';
@@ -46,7 +46,7 @@ describe('Popover', () => {
     const { container } = render(<BasicPopover />);
     await user.click(screen.getByRole('button', { name: 'Open Popover' }));
     await waitFor(() => screen.getByText('Popover Title'));
-    expect(await axe(container)).toHaveNoViolations();
+    expect(await runAxe(container)).toHaveNoViolations();
   });
 
   it('has no accessibility violations when closed', async () => {

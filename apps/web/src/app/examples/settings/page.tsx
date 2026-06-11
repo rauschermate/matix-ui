@@ -50,7 +50,14 @@ export default function SettingsExample() {
                   <form onSubmit={(e) => e.preventDefault()}>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                       <div>
-                        <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}>
+                        <label
+                          style={{
+                            display: 'block',
+                            fontSize: 13,
+                            fontWeight: 500,
+                            marginBottom: 6,
+                          }}
+                        >
                           Display name
                         </label>
                         <div style={{ maxWidth: 360 }}>
@@ -61,7 +68,14 @@ export default function SettingsExample() {
                         </p>
                       </div>
                       <div>
-                        <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}>
+                        <label
+                          style={{
+                            display: 'block',
+                            fontSize: 13,
+                            fontWeight: 500,
+                            marginBottom: 6,
+                          }}
+                        >
                           Email
                         </label>
                         <div style={{ maxWidth: 360 }}>
@@ -69,20 +83,32 @@ export default function SettingsExample() {
                         </div>
                       </div>
                       <div>
-                        <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}>
+                        <label
+                          style={{
+                            display: 'block',
+                            fontSize: 13,
+                            fontWeight: 500,
+                            marginBottom: 6,
+                          }}
+                        >
                           Bio
                         </label>
                         <div style={{ maxWidth: 480 }}>
-                          <Textarea
-                            defaultValue="Building high-performance UI components."
-                          />
+                          <Textarea defaultValue="Building high-performance UI components." />
                         </div>
                         <p style={{ fontSize: 12, color: 'var(--fg-muted)', marginTop: 6 }}>
                           Brief description for your profile. URLs are hyperlinked.
                         </p>
                       </div>
                       <div>
-                        <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}>
+                        <label
+                          style={{
+                            display: 'block',
+                            fontSize: 13,
+                            fontWeight: 500,
+                            marginBottom: 6,
+                          }}
+                        >
                           Role
                         </label>
                         <div style={{ maxWidth: 240 }}>
@@ -118,11 +144,31 @@ export default function SettingsExample() {
                 <Card.Body>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
                     {[
-                      { label: 'Push notifications', description: 'Receive push notifications on your device.', defaultChecked: true },
-                      { label: 'Email notifications', description: 'Receive email notifications for important updates.', defaultChecked: true },
-                      { label: 'Marketing emails', description: 'Receive emails about new features and updates.', defaultChecked: false },
-                      { label: 'Social notifications', description: 'Receive notifications when someone follows you.', defaultChecked: true },
-                      { label: 'Security alerts', description: 'Get notified about security-related events.', defaultChecked: true },
+                      {
+                        label: 'Push notifications',
+                        description: 'Receive push notifications on your device.',
+                        defaultChecked: true,
+                      },
+                      {
+                        label: 'Email notifications',
+                        description: 'Receive email notifications for important updates.',
+                        defaultChecked: true,
+                      },
+                      {
+                        label: 'Marketing emails',
+                        description: 'Receive emails about new features and updates.',
+                        defaultChecked: false,
+                      },
+                      {
+                        label: 'Social notifications',
+                        description: 'Receive notifications when someone follows you.',
+                        defaultChecked: true,
+                      },
+                      {
+                        label: 'Security alerts',
+                        description: 'Get notified about security-related events.',
+                        defaultChecked: true,
+                      },
                     ].map((item, i) => (
                       <div key={i}>
                         <div
@@ -156,14 +202,14 @@ export default function SettingsExample() {
               <Card>
                 <Card.Header>
                   <Card.Title>Appearance</Card.Title>
-                  <Card.Description>
-                    Customize the appearance of the application.
-                  </Card.Description>
+                  <Card.Description>Customize the appearance of the application.</Card.Description>
                 </Card.Header>
                 <Card.Body>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                     <div>
-                      <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}>
+                      <label
+                        style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}
+                      >
                         Theme
                       </label>
                       <div style={{ maxWidth: 240 }}>
@@ -178,7 +224,9 @@ export default function SettingsExample() {
                       </p>
                     </div>
                     <div>
-                      <label style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}>
+                      <label
+                        style={{ display: 'block', fontSize: 13, fontWeight: 500, marginBottom: 6 }}
+                      >
                         Font
                       </label>
                       <div style={{ maxWidth: 240 }}>
@@ -190,7 +238,13 @@ export default function SettingsExample() {
                       </div>
                     </div>
                     <div>
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                        }}
+                      >
                         <div>
                           <p style={{ fontSize: 14, fontWeight: 500 }}>Reduce motion</p>
                           <p style={{ fontSize: 13, color: 'var(--fg-muted)' }}>

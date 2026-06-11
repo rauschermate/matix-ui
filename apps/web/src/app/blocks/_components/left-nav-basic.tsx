@@ -77,9 +77,7 @@ export function LeftNavBasicBlock() {
       <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: '100vh' }}>
         <Sidebar active={active} onSelect={setActive} />
         <main style={{ padding: 32, background: 'var(--bg-subtle)' }}>
-          <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
-            Main content
-          </h1>
+          <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>Main content</h1>
           <p style={{ color: 'var(--fg-muted)', marginTop: 8 }}>
             Active section: <strong>{active}</strong>
           </p>
@@ -127,11 +125,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
 
       {/* Search */}
       <div style={{ padding: '0 12px 12px' }}>
-        <Input
-          size="sm"
-          placeholder="Search..."
-          prefix={<Search size={16} aria-hidden="true" />}
-        />
+        <Input size="sm" placeholder="Search..." prefix={<Search size={16} aria-hidden="true" />} />
       </div>
 
       <Separator />
@@ -139,60 +133,73 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
       {/* Scrollable nav */}
       <div style={{ flex: 1, minHeight: 0 }}>
         <ScrollArea.Root style={{ height: '100%' }}>
-        <ScrollArea.Viewport style={{ padding: 12 }}>
-          {sections.map((section, i) => (
-            <div key={section.title} style={{ marginTop: i === 0 ? 0 : 16 }}>
-              <div
-                style={{
-                  fontSize: 11,
-                  fontWeight: 500,
-                  color: 'var(--fg-muted)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.04em',
-                  padding: '4px 8px 6px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                }}
-              >
-                <span>{section.title}</span>
-                {section.title === 'Projects' && (
-                  <button
-                    type="button"
-                    aria-label="New project"
-                    style={{
-                      all: 'unset',
-                      cursor: 'pointer',
-                      display: 'grid',
-                      placeItems: 'center',
-                      width: 18,
-                      height: 18,
-                      borderRadius: 4,
-                      color: 'var(--fg-muted)',
-                    }}
-                  >
-                    <Plus size={14} aria-hidden="true" />
-                  </button>
-                )}
+          <ScrollArea.Viewport style={{ padding: 12 }}>
+            {sections.map((section, i) => (
+              <div key={section.title} style={{ marginTop: i === 0 ? 0 : 16 }}>
+                <div
+                  style={{
+                    fontSize: 11,
+                    fontWeight: 500,
+                    color: 'var(--fg-muted)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.04em',
+                    padding: '4px 8px 6px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                  }}
+                >
+                  <span>{section.title}</span>
+                  {section.title === 'Projects' && (
+                    <button
+                      type="button"
+                      aria-label="New project"
+                      style={{
+                        all: 'unset',
+                        cursor: 'pointer',
+                        display: 'grid',
+                        placeItems: 'center',
+                        width: 18,
+                        height: 18,
+                        borderRadius: 4,
+                        color: 'var(--fg-muted)',
+                      }}
+                    >
+                      <Plus size={14} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+                <ul
+                  style={{
+                    listStyle: 'none',
+                    padding: 0,
+                    margin: 0,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 2,
+                  }}
+                >
+                  {section.items.map((item) => (
+                    <li key={item.id}>
+                      {item.children ? (
+                        <NestedItem item={item} active={active} onSelect={onSelect} />
+                      ) : (
+                        <NavButton
+                          item={item}
+                          active={active === item.id}
+                          onSelect={() => onSelect(item.id)}
+                        />
+                      )}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
-                {section.items.map((item) => (
-                  <li key={item.id}>
-                    {item.children ? (
-                      <NestedItem item={item} active={active} onSelect={onSelect} />
-                    ) : (
-                      <NavButton item={item} active={active === item.id} onSelect={() => onSelect(item.id)} />
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </ScrollArea.Viewport>
-        <ScrollArea.Scrollbar>
-          <ScrollArea.Thumb />
-        </ScrollArea.Scrollbar>
-      </ScrollArea.Root>
+            ))}
+          </ScrollArea.Viewport>
+          <ScrollArea.Scrollbar>
+            <ScrollArea.Thumb />
+          </ScrollArea.Scrollbar>
+        </ScrollArea.Root>
       </div>
 
       {/* User footer */}
@@ -218,10 +225,26 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
           >
             <Avatar fallback="MR" size="sm" />
             <div style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-              <div style={{ fontWeight: 500, fontSize: 13, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div
+                style={{
+                  fontWeight: 500,
+                  fontSize: 13,
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 Mate Rauscher
               </div>
-              <div style={{ fontSize: 11, color: 'var(--fg-muted)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <div
+                style={{
+                  fontSize: 11,
+                  color: 'var(--fg-muted)',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap',
+                }}
+              >
                 mate@matix.dev
               </div>
             </div>
@@ -331,12 +354,29 @@ function NestedItem({
           </span>
         )}
         <span style={{ flex: 1, textAlign: 'left' }}>{item.label}</span>
-        <span style={{ color: 'var(--fg-muted)', transition: 'transform 200ms', display: 'inline-flex' }} className="nested-chevron">
+        <span
+          style={{
+            color: 'var(--fg-muted)',
+            transition: 'transform 200ms',
+            display: 'inline-flex',
+          }}
+          className="nested-chevron"
+        >
           <ChevronRight size={16} aria-hidden="true" />
         </span>
       </Collapsible.Trigger>
       <Collapsible.Panel>
-        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 2, marginTop: 2 }}>
+        <ul
+          style={{
+            listStyle: 'none',
+            padding: 0,
+            margin: 0,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 2,
+            marginTop: 2,
+          }}
+        >
           {item.children?.map((child) => (
             <li key={child.id}>
               <NavButton

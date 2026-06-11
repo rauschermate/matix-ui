@@ -11,8 +11,7 @@ export const metadata = {
 };
 
 const componentsDir = join(process.cwd(), 'src/app/blocks/_components');
-const readSource = (file: string) =>
-  readFileSync(join(componentsDir, file), 'utf8');
+const readSource = (file: string) => readFileSync(join(componentsDir, file), 'utf8');
 
 const examples = [
   {

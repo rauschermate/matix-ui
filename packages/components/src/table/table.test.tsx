@@ -55,15 +55,27 @@ describe('Table', () => {
   });
 
   it('renders without container', () => {
-    render(<Table contained={false}><Table.Body><Table.Row><Table.Cell>Data</Table.Cell></Table.Row></Table.Body></Table>);
+    render(
+      <Table contained={false}>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Data</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
     expect(screen.getByText('Data')).toBeInTheDocument();
   });
 
   it('renders with caption', () => {
     render(
       <Table caption="User list">
-        <Table.Body><Table.Row><Table.Cell>Data</Table.Cell></Table.Row></Table.Body>
-      </Table>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Data</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
     );
     expect(screen.getByText('User list')).toBeInTheDocument();
   });
@@ -76,7 +88,7 @@ describe('Table', () => {
             <Table.Cell>Selected</Table.Cell>
           </Table.Row>
         </Table.Body>
-      </Table>
+      </Table>,
     );
     expect(screen.getByRole('row', { name: /selected/i })).toHaveAttribute('aria-selected', 'true');
   });
@@ -85,9 +97,11 @@ describe('Table', () => {
     render(
       <Table>
         <Table.Foot>
-          <Table.Row><Table.Cell>Total: 2</Table.Cell></Table.Row>
+          <Table.Row>
+            <Table.Cell>Total: 2</Table.Cell>
+          </Table.Row>
         </Table.Foot>
-      </Table>
+      </Table>,
     );
     expect(screen.getByText('Total: 2')).toBeInTheDocument();
   });

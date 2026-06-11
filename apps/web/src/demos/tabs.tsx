@@ -12,13 +12,19 @@ export function TabsDefault() {
           <Tabs.Tab value="notifications">Notifications</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="account">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>Manage your account settings and preferences.</p>
+          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
+            Manage your account settings and preferences.
+          </p>
         </Tabs.Panel>
         <Tabs.Panel value="password">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>Change your password here.</p>
+          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
+            Change your password here.
+          </p>
         </Tabs.Panel>
         <Tabs.Panel value="notifications">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>Configure notification preferences.</p>
+          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
+            Configure notification preferences.
+          </p>
         </Tabs.Panel>
       </Tabs.Root>
     </div>
@@ -53,13 +59,19 @@ export function TabsPill() {
           </Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="overview">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>A high-level view of your workspace.</p>
+          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
+            A high-level view of your workspace.
+          </p>
         </Tabs.Panel>
         <Tabs.Panel value="activity">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>Recent events and changes.</p>
+          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
+            Recent events and changes.
+          </p>
         </Tabs.Panel>
         <Tabs.Panel value="settings">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>Tune preferences for your workspace.</p>
+          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
+            Tune preferences for your workspace.
+          </p>
         </Tabs.Panel>
       </Tabs.Root>
     </div>
@@ -88,10 +100,14 @@ export function TabsDisabled() {
           <Tabs.Tab value="another">Another</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="active">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>This tab is active.</p>
+          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
+            This tab is active.
+          </p>
         </Tabs.Panel>
         <Tabs.Panel value="another">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>Another panel.</p>
+          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
+            Another panel.
+          </p>
         </Tabs.Panel>
       </Tabs.Root>
     </div>

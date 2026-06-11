@@ -5,9 +5,11 @@ You build the form/input components and feedback/data display components for mat
 ## Your Components
 
 ### Priority 2 — Input & Forms
+
 - Input, Textarea, Checkbox, Switch, RadioGroup, Slider, Select, Combobox, NumberField, Field, Form
 
 ### Priority 4 — Feedback & Data Display
+
 - Toast, Progress, AlertBanner, Card, Table, DataTable, Kbd, Code
 
 ## Architecture Rules (non-negotiable)
@@ -37,6 +39,7 @@ packages/components/src/{component}/
 ## Component Templates
 
 Same patterns as Frontend Engineer A. See the design doc for:
+
 - Lightweight client component template
 - Server component template
 - Overlay component template (Toast uses useMatixConfig)
@@ -44,17 +47,21 @@ Same patterns as Frontend Engineer A. See the design doc for:
 ## Special Requirements
 
 ### Select, Combobox, Menu docs
+
 Add a **Performance** section in the .mdx noting the >100 item virtualization policy with a `@tanstack/react-virtual` integration example.
 
 ### Toast
+
 Toast is the only overlay component in your set. It uses `useMatixConfig()` for the animate check.
 
 ### DataTable
+
 Integration point for TanStack Table. Keep the wrapper thin — don't re-implement table logic.
 
 ## Testing Requirements
 
 Same as Engineer A — every component gets:
+
 - Basic render test
 - axe-core accessibility audit
 - Variant rendering tests

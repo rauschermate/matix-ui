@@ -20,9 +20,7 @@ import { Dialog } from '@matix/components/dialog';
     <Dialog.Backdrop />
     <Dialog.Popup>
       <Dialog.Title>Dialog Title</Dialog.Title>
-      <Dialog.Description>
-        This is a description of the dialog content.
-      </Dialog.Description>
+      <Dialog.Description>This is a description of the dialog content.</Dialog.Description>
       <Dialog.Close>Close</Dialog.Close>
     </Dialog.Popup>
   </Dialog.Portal>
@@ -45,9 +43,7 @@ function ControlledDialog() {
           <Dialog.Backdrop />
           <Dialog.Popup>
             <Dialog.Title>Controlled Dialog</Dialog.Title>
-            <Dialog.Description>
-              This dialog is controlled by external state.
-            </Dialog.Description>
+            <Dialog.Description>This dialog is controlled by external state.</Dialog.Description>
             <Dialog.Close>Done</Dialog.Close>
           </Dialog.Popup>
         </Dialog.Portal>
@@ -68,9 +64,7 @@ Dialogs work well for collecting user input via forms.
     <Dialog.Backdrop />
     <Dialog.Popup>
       <Dialog.Title>Edit Profile</Dialog.Title>
-      <Dialog.Description>
-        Make changes to your profile here.
-      </Dialog.Description>
+      <Dialog.Description>Make changes to your profile here.</Dialog.Description>
       <form onSubmit={(e) => e.preventDefault()}>
         <Input placeholder="Name" />
         <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 16 }}>
@@ -130,29 +124,27 @@ const custom = stylex.create({
     <Dialog.Backdrop />
     <Dialog.Popup sx={custom.popup}>
       <Dialog.Title sx={custom.title}>Custom Styled</Dialog.Title>
-      <Dialog.Description>
-        This dialog uses custom StyleX overrides.
-      </Dialog.Description>
+      <Dialog.Description>This dialog uses custom StyleX overrides.</Dialog.Description>
       <Dialog.Close>Close</Dialog.Close>
     </Dialog.Popup>
   </Dialog.Portal>
-</Dialog.Root>
+</Dialog.Root>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `Dialog.Root` | `open` | `boolean` | — | Controlled open state |
-| `Dialog.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
-| `Dialog.Root` | `modal` | `boolean` | `true` | Whether the dialog is modal |
-| `Dialog.Trigger` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Dialog.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
-| `Dialog.Backdrop` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Dialog.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Dialog.Title` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Dialog.Description` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Dialog.Close` | `sx` | `StyleXStyles` | — | StyleX style override |
+| Component            | Prop           | Type                      | Default         | Description                        |
+| -------------------- | -------------- | ------------------------- | --------------- | ---------------------------------- |
+| `Dialog.Root`        | `open`         | `boolean`                 | —               | Controlled open state              |
+| `Dialog.Root`        | `onOpenChange` | `(open: boolean) => void` | —               | Called when the open state changes |
+| `Dialog.Root`        | `modal`        | `boolean`                 | `true`          | Whether the dialog is modal        |
+| `Dialog.Trigger`     | `sx`           | `StyleXStyles`            | —               | StyleX style override              |
+| `Dialog.Portal`      | `container`    | `HTMLElement`             | `document.body` | Portal target                      |
+| `Dialog.Backdrop`    | `sx`           | `StyleXStyles`            | —               | StyleX style override              |
+| `Dialog.Popup`       | `sx`           | `StyleXStyles`            | —               | StyleX style override              |
+| `Dialog.Title`       | `sx`           | `StyleXStyles`            | —               | StyleX style override              |
+| `Dialog.Description` | `sx`           | `StyleXStyles`            | —               | StyleX style override              |
+| `Dialog.Close`       | `sx`           | `StyleXStyles`            | —               | StyleX style override              |
 
 All sub-components forward additional props to their underlying Base UI elements.
 
@@ -165,8 +157,8 @@ All sub-components forward additional props to their underlying Base UI elements
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Escape` | Closes the dialog |
-| `Tab` | Moves focus to the next focusable element inside the dialog |
+| Key           | Action                                                          |
+| ------------- | --------------------------------------------------------------- |
+| `Escape`      | Closes the dialog                                               |
+| `Tab`         | Moves focus to the next focusable element inside the dialog     |
 | `Shift + Tab` | Moves focus to the previous focusable element inside the dialog |

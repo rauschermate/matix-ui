@@ -39,7 +39,9 @@ function Example() {
 export function ProgressSizes() {
   const value = useCyclingValue();
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, width: '100%', maxWidth: 400 }}>
+    <div
+      style={{ display: 'flex', flexDirection: 'column', gap: 16, width: '100%', maxWidth: 400 }}
+    >
       <Progress value={value} size="sm" />
       <Progress value={value} size="md" />
       <Progress value={value} size="lg" />

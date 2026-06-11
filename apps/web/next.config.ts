@@ -12,9 +12,6 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: monoRoot,
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   webpack(config) {
     // Use "development" export condition so workspace packages resolve to source .ts files
     config.resolve.conditionNames = ['development', 'import', 'require', 'default'];

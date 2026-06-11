@@ -6,7 +6,8 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'matix/ui — High-Performance React Components',
-  description: 'Zero-runtime component library built on Base UI and StyleX. Accessible, composable, fast.',
+  description:
+    'Zero-runtime component library built on Base UI and StyleX. Accessible, composable, fast.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

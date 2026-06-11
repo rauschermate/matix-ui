@@ -6,8 +6,12 @@ export function ToggleDefault() {
   return (
     <div style={{ display: 'flex', gap: 8 }}>
       <Toggle aria-label="Toggle bold">B</Toggle>
-      <Toggle aria-label="Toggle italic"><em>I</em></Toggle>
-      <Toggle aria-label="Toggle underline"><u>U</u></Toggle>
+      <Toggle aria-label="Toggle italic">
+        <em>I</em>
+      </Toggle>
+      <Toggle aria-label="Toggle underline">
+        <u>U</u>
+      </Toggle>
     </div>
   );
 }

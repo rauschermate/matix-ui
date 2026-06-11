@@ -19,25 +19,19 @@ import { Accordion } from '@matix/components/accordion';
     <Accordion.Header>
       <Accordion.Trigger>What is Matix UI?</Accordion.Trigger>
     </Accordion.Header>
-    <Accordion.Panel>
-      A design system built with StyleX and Base UI primitives.
-    </Accordion.Panel>
+    <Accordion.Panel>A design system built with StyleX and Base UI primitives.</Accordion.Panel>
   </Accordion.Item>
   <Accordion.Item>
     <Accordion.Header>
       <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
     </Accordion.Header>
-    <Accordion.Panel>
-      Yes. All components follow WAI-ARIA patterns.
-    </Accordion.Panel>
+    <Accordion.Panel>Yes. All components follow WAI-ARIA patterns.</Accordion.Panel>
   </Accordion.Item>
   <Accordion.Item>
     <Accordion.Header>
       <Accordion.Trigger>Can I customize the styles?</Accordion.Trigger>
     </Accordion.Header>
-    <Accordion.Panel>
-      Every sub-component accepts an sx prop for StyleX overrides.
-    </Accordion.Panel>
+    <Accordion.Panel>Every sub-component accepts an sx prop for StyleX overrides.</Accordion.Panel>
   </Accordion.Item>
 </Accordion.Root>
 ```
@@ -135,24 +129,24 @@ const custom = stylex.create({
     </Accordion.Header>
     <Accordion.Panel sx={custom.panel}>Custom panel content with muted text.</Accordion.Panel>
   </Accordion.Item>
-</Accordion.Root>
+</Accordion.Root>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `Accordion.Root` | `type` | `'single' \| 'multiple'` | `'single'` | Whether one or many items can be open |
-| `Accordion.Root` | `defaultValue` | `number[]` | — | Indices of initially expanded items |
-| `Accordion.Root` | `value` | `number[]` | — | Controlled expanded indices |
-| `Accordion.Root` | `onValueChange` | `(value: number[]) => void` | — | Called when expanded items change |
-| `Accordion.Root` | `collapsible` | `boolean` | `true` | Whether an open item can be collapsed in single mode |
-| `Accordion.Root` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Accordion.Item` | `disabled` | `boolean` | `false` | Disables the item |
-| `Accordion.Item` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Accordion.Header` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Accordion.Trigger` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Accordion.Panel` | `sx` | `StyleXStyles` | — | StyleX style override |
+| Component           | Prop            | Type                        | Default    | Description                                          |
+| ------------------- | --------------- | --------------------------- | ---------- | ---------------------------------------------------- |
+| `Accordion.Root`    | `type`          | `'single' \| 'multiple'`    | `'single'` | Whether one or many items can be open                |
+| `Accordion.Root`    | `defaultValue`  | `number[]`                  | —          | Indices of initially expanded items                  |
+| `Accordion.Root`    | `value`         | `number[]`                  | —          | Controlled expanded indices                          |
+| `Accordion.Root`    | `onValueChange` | `(value: number[]) => void` | —          | Called when expanded items change                    |
+| `Accordion.Root`    | `collapsible`   | `boolean`                   | `true`     | Whether an open item can be collapsed in single mode |
+| `Accordion.Root`    | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
+| `Accordion.Item`    | `disabled`      | `boolean`                   | `false`    | Disables the item                                    |
+| `Accordion.Item`    | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
+| `Accordion.Header`  | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
+| `Accordion.Trigger` | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
+| `Accordion.Panel`   | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
 
 All other props on each sub-component are forwarded to the underlying Base UI element.
 
@@ -167,10 +161,10 @@ All other props on each sub-component are forwarded to the underlying Base UI el
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Enter` / `Space` | Toggles the focused section |
-| `ArrowDown` | Moves focus to the next trigger |
-| `ArrowUp` | Moves focus to the previous trigger |
-| `Home` | Moves focus to the first trigger |
-| `End` | Moves focus to the last trigger |
+| Key               | Action                              |
+| ----------------- | ----------------------------------- |
+| `Enter` / `Space` | Toggles the focused section         |
+| `ArrowDown`       | Moves focus to the next trigger     |
+| `ArrowUp`         | Moves focus to the previous trigger |
+| `Home`            | Moves focus to the first trigger    |
+| `End`             | Moves focus to the last trigger     |

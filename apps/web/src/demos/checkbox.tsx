@@ -12,7 +12,15 @@ export function CheckboxDefault() {
       <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14 }}>
         <Checkbox /> Send me marketing emails
       </label>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: 'var(--fg-muted)' }}>
+      <label
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 8,
+          fontSize: 14,
+          color: 'var(--fg-muted)',
+        }}
+      >
         <Checkbox disabled /> Disabled option
       </label>
     </div>
@@ -38,7 +46,9 @@ export function CheckboxIndeterminate() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 500 }}>
+      <label
+        style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 500 }}
+      >
         <Checkbox
           checked={allChecked}
           indeterminate={indeterminate}
@@ -48,7 +58,10 @@ export function CheckboxIndeterminate() {
       </label>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingInlineStart: 24 }}>
         {['Apples', 'Bananas', 'Cherries'].map((label, i) => (
-          <label key={label} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14 }}>
+          <label
+            key={label}
+            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14 }}
+          >
             <Checkbox
               checked={items[i]}
               onCheckedChange={(checked) =>

@@ -53,12 +53,7 @@ function MenuRoot(props: MenuRootProps) {
 }
 
 function MenuTrigger({ sx: overrideSx, ...props }: MenuTriggerProps) {
-  return (
-    <MenuPrimitive.Trigger
-      {...(overrideSx ? stylex.props(overrideSx) : {})}
-      {...props}
-    />
-  );
+  return <MenuPrimitive.Trigger {...(overrideSx ? stylex.props(overrideSx) : {})} {...props} />;
 }
 
 function MenuPortal(props: MenuPrimitive.Portal.Props) {
@@ -75,11 +70,7 @@ function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
 
   return (
     <MenuPrimitive.Popup
-      {...stylex.props(
-        styles.popup,
-        shouldAnimate && overlayAnimations.popup,
-        overrideSx,
-      )}
+      {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
     >
       {children}
@@ -96,7 +87,7 @@ function MenuItem({ destructive = false, sx: overrideSx, ...props }: MenuItemPro
           destructive && styles.destructiveItem,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
-          state.focusVisible && styles.itemFocusVisible,
+          styles.itemFocusVisible,
           overrideSx,
         ).className
       }
@@ -106,12 +97,7 @@ function MenuItem({ destructive = false, sx: overrideSx, ...props }: MenuItemPro
 }
 
 function MenuSeparator({ sx: overrideSx, ...props }: MenuSeparatorProps) {
-  return (
-    <MenuPrimitive.Separator
-      {...stylex.props(styles.separator, overrideSx)}
-      {...props}
-    />
-  );
+  return <MenuPrimitive.Separator {...stylex.props(styles.separator, overrideSx)} {...props} />;
 }
 
 function MenuGroup(props: MenuPrimitive.Group.Props) {
@@ -119,12 +105,7 @@ function MenuGroup(props: MenuPrimitive.Group.Props) {
 }
 
 function MenuGroupLabel({ sx: overrideSx, ...props }: MenuGroupLabelProps) {
-  return (
-    <MenuPrimitive.GroupLabel
-      {...stylex.props(styles.label, overrideSx)}
-      {...props}
-    />
-  );
+  return <MenuPrimitive.GroupLabel {...stylex.props(styles.label, overrideSx)} {...props} />;
 }
 
 function MenuSubmenuTrigger({ sx: overrideSx, ...props }: MenuSubmenuTriggerProps) {

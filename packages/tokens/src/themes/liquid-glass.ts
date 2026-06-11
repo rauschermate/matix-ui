@@ -19,8 +19,10 @@ export const liquidGlassTheme: ThemeDefinition = {
       'surface.blur': 'blur(24px) saturate(1.9) brightness(1.04)',
       'surface.borderColor': 'rgba(255, 255, 255, 0.5)',
       'surface.borderWidth': '1px',
-      'surface.shadow': '0 10px 40px rgba(0, 0, 0, 0.08), 0 0 48px rgba(255, 255, 255, 0.08), inset 0 0 0 0.5px rgba(255, 255, 255, 0.45)',
-      'surface.innerGlow': 'inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.06)',
+      'surface.shadow':
+        '0 10px 40px rgba(0, 0, 0, 0.08), 0 0 48px rgba(255, 255, 255, 0.08), inset 0 0 0 0.5px rgba(255, 255, 255, 0.45)',
+      'surface.innerGlow':
+        'inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.06)',
       // Colors — slightly tinted for glass feel
       'colors.accent': '#0071e3',
       'colors.accentFg': '#ffffff',
@@ -49,8 +51,10 @@ export const liquidGlassTheme: ThemeDefinition = {
       'surface.blur': 'blur(28px) saturate(1.9) brightness(1.08)',
       'surface.borderColor': 'rgba(255, 255, 255, 0.12)',
       'surface.borderWidth': '1px',
-      'surface.shadow': '0 10px 40px rgba(0, 0, 0, 0.35), 0 0 48px rgba(255, 255, 255, 0.04), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08)',
-      'surface.innerGlow': 'inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.28)',
+      'surface.shadow':
+        '0 10px 40px rgba(0, 0, 0, 0.35), 0 0 48px rgba(255, 255, 255, 0.04), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08)',
+      'surface.innerGlow':
+        'inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.28)',
       // Colors — Apple dark palette
       'colors.accent': '#0a84ff',
       'colors.accentFg': '#ffffff',

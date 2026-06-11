@@ -59,7 +59,12 @@ Field works with any matix form control.
     <Textarea placeholder="Your message…" />
   </Field>
   <Field label="Country">
-    <Select options={[{ value: 'us', label: 'United States' }, { value: 'uk', label: 'United Kingdom' }]} />
+    <Select
+      options={[
+        { value: 'us', label: 'United States' },
+        { value: 'uk', label: 'United Kingdom' },
+      ]}
+    />
   </Field>
 </div>
 ```
@@ -75,19 +80,19 @@ const custom = stylex.create({
 
 <Field sx={custom.compact} label="Compact field">
   <Input placeholder="Less spacing" />
-</Field>
+</Field>;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `label` | `ReactNode` | — | Field label text |
-| `description` | `ReactNode` | — | Helper text below the control |
-| `error` | `ReactNode` | — | Error message — sets control to invalid when present |
-| `required` | `boolean` | `false` | Show required indicator on label |
-| `children` | `ReactNode` | — | The form control (Input, Textarea, Select, etc.) |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop          | Type           | Default | Description                                          |
+| ------------- | -------------- | ------- | ---------------------------------------------------- |
+| `label`       | `ReactNode`    | —       | Field label text                                     |
+| `description` | `ReactNode`    | —       | Helper text below the control                        |
+| `error`       | `ReactNode`    | —       | Error message — sets control to invalid when present |
+| `required`    | `boolean`      | `false` | Show required indicator on label                     |
+| `children`    | `ReactNode`    | —       | The form control (Input, Textarea, Select, etc.)     |
+| `sx`          | `StyleXStyles` | —       | StyleX style override                                |
 
 All other props are forwarded to the underlying Base UI Field.
 

@@ -44,7 +44,11 @@ export function DataTableDefault() {
           const status = info.getValue();
           const variant =
             status === 'Active' ? 'success' : status === 'Invited' ? 'info' : 'destructive';
-          return <Badge variant={variant} size="sm">{status}</Badge>;
+          return (
+            <Badge variant={variant} size="sm">
+              {status}
+            </Badge>
+          );
         },
       }),
     ],
@@ -147,8 +151,12 @@ export function DataTableWithToolbar() {
           <span style={{ fontSize: 13, color: 'var(--fg-muted)' }}>
             {filtered.length} of {USERS.length}
           </span>
-          <Button variant="outline" size="sm">Previous</Button>
-          <Button variant="outline" size="sm">Next</Button>
+          <Button variant="outline" size="sm">
+            Previous
+          </Button>
+          <Button variant="outline" size="sm">
+            Next
+          </Button>
         </div>
       }
     />

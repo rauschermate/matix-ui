@@ -20,9 +20,7 @@ import { Popover } from '@matix/components/popover';
     <Popover.Positioner>
       <Popover.Popup>
         <Popover.Title>Popover Title</Popover.Title>
-        <Popover.Description>
-          This is a popover with some descriptive content.
-        </Popover.Description>
+        <Popover.Description>This is a popover with some descriptive content.</Popover.Description>
         <Popover.Close>Close</Popover.Close>
       </Popover.Popup>
     </Popover.Positioner>
@@ -65,7 +63,9 @@ Popovers can contain interactive form elements.
           <Input placeholder="Display name" />
           <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 12 }}>
             <Popover.Close>Cancel</Popover.Close>
-            <Button type="submit" variant="solid">Save</Button>
+            <Button type="submit" variant="solid">
+              Save
+            </Button>
           </div>
         </form>
       </Popover.Popup>
@@ -122,30 +122,28 @@ const custom = stylex.create({
     <Popover.Positioner>
       <Popover.Popup sx={custom.popup}>
         <Popover.Title sx={custom.title}>Custom Styled</Popover.Title>
-        <Popover.Description>
-          This popover uses custom StyleX overrides.
-        </Popover.Description>
+        <Popover.Description>This popover uses custom StyleX overrides.</Popover.Description>
       </Popover.Popup>
     </Popover.Positioner>
   </Popover.Portal>
-</Popover.Root>
+</Popover.Root>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `Popover.Root` | `open` | `boolean` | — | Controlled open state |
-| `Popover.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
-| `Popover.Trigger` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Popover.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
-| `Popover.Positioner` | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Preferred side |
-| `Popover.Positioner` | `align` | `'start' \| 'center' \| 'end'` | `'center'` | Alignment along the side |
-| `Popover.Popup` | `arrow` | `boolean` | `false` | Show arrow pointer toward the trigger |
-| `Popover.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Popover.Title` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Popover.Description` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Popover.Close` | `sx` | `StyleXStyles` | — | StyleX style override |
+| Component             | Prop           | Type                                     | Default         | Description                           |
+| --------------------- | -------------- | ---------------------------------------- | --------------- | ------------------------------------- |
+| `Popover.Root`        | `open`         | `boolean`                                | —               | Controlled open state                 |
+| `Popover.Root`        | `onOpenChange` | `(open: boolean) => void`                | —               | Called when the open state changes    |
+| `Popover.Trigger`     | `sx`           | `StyleXStyles`                           | —               | StyleX style override                 |
+| `Popover.Portal`      | `container`    | `HTMLElement`                            | `document.body` | Portal target                         |
+| `Popover.Positioner`  | `side`         | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`      | Preferred side                        |
+| `Popover.Positioner`  | `align`        | `'start' \| 'center' \| 'end'`           | `'center'`      | Alignment along the side              |
+| `Popover.Popup`       | `arrow`        | `boolean`                                | `false`         | Show arrow pointer toward the trigger |
+| `Popover.Popup`       | `sx`           | `StyleXStyles`                           | —               | StyleX style override                 |
+| `Popover.Title`       | `sx`           | `StyleXStyles`                           | —               | StyleX style override                 |
+| `Popover.Description` | `sx`           | `StyleXStyles`                           | —               | StyleX style override                 |
+| `Popover.Close`       | `sx`           | `StyleXStyles`                           | —               | StyleX style override                 |
 
 All sub-components forward additional props to their underlying Base UI elements.
 
@@ -158,8 +156,8 @@ All sub-components forward additional props to their underlying Base UI elements
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Escape` | Closes the popover |
-| `Tab` | Moves focus to the next focusable element inside the popover |
+| Key           | Action                                                           |
+| ------------- | ---------------------------------------------------------------- |
+| `Escape`      | Closes the popover                                               |
+| `Tab`         | Moves focus to the next focusable element inside the popover     |
 | `Shift + Tab` | Moves focus to the previous focusable element inside the popover |

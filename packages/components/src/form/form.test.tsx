@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Form } from './form';
@@ -8,11 +8,11 @@ import { Input } from '../input';
 describe('Form', () => {
   it('renders without crashing', () => {
     render(
-      <Form>
+      <Form aria-label="Test form">
         <Field label="Email">
           <Input type="email" />
         </Field>
-      </Form>
+      </Form>,
     );
     expect(screen.getByRole('form')).toBeInTheDocument();
   });
@@ -23,7 +23,7 @@ describe('Form', () => {
         <Field label="Email">
           <Input type="email" />
         </Field>
-      </Form>
+      </Form>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -34,7 +34,7 @@ describe('Form', () => {
     const { user } = render(
       <Form aria-label="test" onSubmit={onSubmit}>
         <button type="submit">Submit</button>
-      </Form>
+      </Form>,
     );
     await user.click(screen.getByText('Submit'));
     expect(onSubmit).toHaveBeenCalled();
@@ -47,7 +47,14 @@ describe('Form', () => {
 
   it('forwards ref', () => {
     let ref: HTMLFormElement | null = null;
-    render(<Form aria-label="test" ref={(el) => { ref = el; }} />);
+    render(
+      <Form
+        aria-label="test"
+        ref={(el) => {
+          ref = el;
+        }}
+      />,
+    );
     expect(ref).toBeInstanceOf(HTMLFormElement);
   });
 });

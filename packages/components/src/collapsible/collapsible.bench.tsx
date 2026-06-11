@@ -10,7 +10,7 @@ describe('Collapsible SSR benchmark', () => {
         <Collapsible.Panel>
           <p>Hidden content</p>
         </Collapsible.Panel>
-      </Collapsible.Root>
+      </Collapsible.Root>,
     );
   });
 
@@ -21,7 +21,7 @@ describe('Collapsible SSR benchmark', () => {
         <Collapsible.Panel>
           <p>Visible content</p>
         </Collapsible.Panel>
-      </Collapsible.Root>
+      </Collapsible.Root>,
     );
   });
 });

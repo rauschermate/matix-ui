@@ -1,8 +1,14 @@
 {
   "name": "@matix/tokens",
   "version": "0.1.0",
+  "files": [
+    "dist",
+    "src"
+  ],
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.stylex.ts",
@@ -75,7 +81,6 @@
       "default": "./src/themes/claymorphic.ts"
     }
   },
-  "files": ["dist", "src"],
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit"

@@ -25,17 +25,13 @@ export default function BlocksPage() {
       <div className="examples-header examples-header-centered">
         <h1>Building blocks for your next app</h1>
         <p>
-          Larger, opinionated compositions built from matix/ui primitives. Copy-paste
-          directly into your project — not distributed as library exports.
+          Larger, opinionated compositions built from matix/ui primitives. Copy-paste directly into
+          your project — not distributed as library exports.
         </p>
       </div>
       <div className="examples-grid">
         {blocks.map((block) => (
-          <Link
-            key={block.slug}
-            href={`/blocks/${block.slug}`}
-            className="example-card"
-          >
+          <Link key={block.slug} href={`/blocks/${block.slug}`} className="example-card">
             <div className="example-card-preview">
               <div
                 style={{

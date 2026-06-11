@@ -61,7 +61,7 @@ describe('Collapsible', () => {
         <Collapsible.Panel>
           <p>Default open content</p>
         </Collapsible.Panel>
-      </Collapsible.Root>
+      </Collapsible.Root>,
     );
     expect(screen.getByText('Default open content')).toBeDefined();
   });

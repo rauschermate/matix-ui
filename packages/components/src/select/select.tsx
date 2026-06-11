@@ -16,7 +16,7 @@ export interface SelectOption {
   disabled?: boolean;
 }
 
-interface SelectProps extends Omit<SelectPrimitive.Root.Props, 'className'> {
+interface SelectProps extends Omit<SelectPrimitive.Root.Props<string>, 'className'> {
   placeholder?: string;
   options?: SelectOption[];
   /**
@@ -27,121 +27,129 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props, 'className'> {
   position?: 'align-item' | 'below';
   /** StyleX style override for the trigger — always wins over internal styles */
   sx?: StyleXStyles;
+  /** Accessible name, applied to the trigger button */
+  'aria-label'?: string;
+  'aria-labelledby'?: string;
 }
 
 // ── Select ─────────────────────────────────────────────────────────
 
-export const Select = forwardRef<HTMLDivElement, SelectProps>(
-  function Select(
-    { placeholder = 'Select…', options, position = 'align-item', sx: overrideSx, children, ...props },
-    ref
-  ) {
-    const alignItem = position === 'align-item';
-    return (
-      <SelectPrimitive.Root {...props}>
-        <SelectPrimitive.Trigger
-          ref={ref}
-          className={(state) =>
-            stylex.props(
-              styles.trigger,
-              state.open && styles.triggerOpen,
-              state.focusVisible && styles.triggerFocusVisible,
-              animationStyles.transition,
-              overrideSx,
-            ).className
-          }
-        >
-          <SelectPrimitive.Value>
-            {(value: string | null) => value ?? placeholder}
-          </SelectPrimitive.Value>
-          <span {...stylex.props(styles.icon)}>
-            <ChevronDownIcon size={16} />
-          </span>
-        </SelectPrimitive.Trigger>
+export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(
+  {
+    placeholder = 'Select…',
+    options,
+    position = 'align-item',
+    sx: overrideSx,
+    children,
+    // The accessible name belongs on the trigger button, not the Root.
+    'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
+    ...props
+  },
+  ref,
+) {
+  const alignItem = position === 'align-item';
+  return (
+    <SelectPrimitive.Root {...props}>
+      <SelectPrimitive.Trigger
+        ref={ref}
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledBy}
+        className={(state) =>
+          stylex.props(
+            styles.trigger,
+            state.open && styles.triggerOpen,
+            styles.triggerFocusVisible,
+            animationStyles.transition,
+            overrideSx,
+          ).className
+        }
+      >
+        <SelectPrimitive.Value>
+          {(value: string | null) => value ?? placeholder}
+        </SelectPrimitive.Value>
+        <span {...stylex.props(styles.icon)}>
+          <ChevronDownIcon size={16} />
+        </span>
+      </SelectPrimitive.Trigger>
 
-        <SelectPrimitive.Portal>
-          <SelectPrimitive.Positioner
-            alignItemWithTrigger={alignItem}
-            sideOffset={alignItem ? 0 : 4}
-            className={stylex.props(styles.positioner).className}
+      <SelectPrimitive.Portal>
+        <SelectPrimitive.Positioner
+          alignItemWithTrigger={alignItem}
+          sideOffset={alignItem ? 0 : 4}
+          className={stylex.props(styles.positioner).className}
+        >
+          <SelectPrimitive.Popup
+            className={stylex.props(styles.popup, animationStyles.scaleIn).className}
           >
-            <SelectPrimitive.Popup
-              className={stylex.props(styles.popup, animationStyles.scaleIn).className}
-            >
-              {options != null
-                ? options.map((opt) => (
-                    <SelectPrimitive.Item
-                      key={opt.value}
-                      value={opt.value}
-                      disabled={opt.disabled}
-                      className={(state) =>
-                        stylex.props(
-                          styles.item,
-                          state.highlighted && styles.itemHighlighted,
-                          state.selected && styles.itemSelected,
-                          state.disabled && styles.itemDisabled,
-                        ).className
-                      }
+            {options != null
+              ? options.map((opt) => (
+                  <SelectPrimitive.Item
+                    key={opt.value}
+                    value={opt.value}
+                    disabled={opt.disabled}
+                    className={(state) =>
+                      stylex.props(
+                        styles.item,
+                        state.highlighted && styles.itemHighlighted,
+                        state.selected && styles.itemSelected,
+                        state.disabled && styles.itemDisabled,
+                      ).className
+                    }
+                  >
+                    <SelectPrimitive.ItemText>{opt.label}</SelectPrimitive.ItemText>
+                    <SelectPrimitive.ItemIndicator
+                      className={stylex.props(styles.itemIndicator).className}
                     >
-                      <SelectPrimitive.ItemText>{opt.label}</SelectPrimitive.ItemText>
-                      <SelectPrimitive.ItemIndicator
-                        className={stylex.props(styles.itemIndicator).className}
-                      >
-                        <CheckIcon size={14} />
-                      </SelectPrimitive.ItemIndicator>
-                    </SelectPrimitive.Item>
-                  ))
-                : children}
-            </SelectPrimitive.Popup>
-          </SelectPrimitive.Positioner>
-        </SelectPrimitive.Portal>
-      </SelectPrimitive.Root>
-    );
-  }
-);
+                      <CheckIcon size={14} />
+                    </SelectPrimitive.ItemIndicator>
+                  </SelectPrimitive.Item>
+                ))
+              : children}
+          </SelectPrimitive.Popup>
+        </SelectPrimitive.Positioner>
+      </SelectPrimitive.Portal>
+    </SelectPrimitive.Root>
+  );
+});
 
 // ── Compound components for compositional usage ────────────────────
 
 Select.displayName = 'Select';
 
-export const SelectItem = forwardRef<HTMLDivElement, Omit<SelectPrimitive.Item.Props, 'className'> & { sx?: StyleXStyles }>(
-  function SelectItem({ sx: overrideSx, children, ...props }, ref) {
-    return (
-      <SelectPrimitive.Item
-        ref={ref}
-        {...props}
-        className={(state) =>
-          stylex.props(
-            styles.item,
-            state.highlighted && styles.itemHighlighted,
-            state.selected && styles.itemSelected,
-            state.disabled && styles.itemDisabled,
-            overrideSx,
-          ).className
-        }
-      >
-        <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
-        <SelectPrimitive.ItemIndicator
-          className={stylex.props(styles.itemIndicator).className}
-        >
-          <CheckIcon size={14} />
-        </SelectPrimitive.ItemIndicator>
-      </SelectPrimitive.Item>
-    );
-  }
-);
+export const SelectItem = forwardRef<
+  HTMLDivElement,
+  Omit<SelectPrimitive.Item.Props, 'className'> & { sx?: StyleXStyles }
+>(function SelectItem({ sx: overrideSx, children, ...props }, ref) {
+  return (
+    <SelectPrimitive.Item
+      ref={ref}
+      {...props}
+      className={(state) =>
+        stylex.props(
+          styles.item,
+          state.highlighted && styles.itemHighlighted,
+          state.selected && styles.itemSelected,
+          state.disabled && styles.itemDisabled,
+          overrideSx,
+        ).className
+      }
+    >
+      <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
+      <SelectPrimitive.ItemIndicator className={stylex.props(styles.itemIndicator).className}>
+        <CheckIcon size={14} />
+      </SelectPrimitive.ItemIndicator>
+    </SelectPrimitive.Item>
+  );
+});
 
 export const SelectGroup = ({ label, children }: { label: string; children: ReactNode }) => (
   <SelectPrimitive.Group>
-    <SelectPrimitive.GroupLabel
-      className={stylex.props(styles.groupLabel).className}
-    >
+    <SelectPrimitive.GroupLabel className={stylex.props(styles.groupLabel).className}>
       {label}
     </SelectPrimitive.GroupLabel>
     {children}
   </SelectPrimitive.Group>
 );
 
-export const SelectSeparator = () => (
-  <div {...stylex.props(styles.separator)} role="separator" />
-);
+export const SelectSeparator = () => <div {...stylex.props(styles.separator)} role="separator" />;

@@ -5,9 +5,11 @@ You build the foundation and overlay components for matix/ui.
 ## Your Components
 
 ### Priority 1 — Foundation
+
 - Button, Toggle, Separator, Badge, Avatar, Skeleton, Spinner, VisuallyHidden
 
 ### Priority 3 — Overlay & Navigation
+
 - Dialog, AlertDialog, Popover, Tooltip, Menu, Tabs, Accordion, NavigationMenu, Collapsible, ScrollArea
 
 ## Architecture Rules (non-negotiable)
@@ -37,6 +39,7 @@ packages/components/src/{component}/
 ## Component Templates
 
 ### Lightweight Client Component (Button, Toggle)
+
 - `'use client'` directive
 - Use `forwardRef`
 - Import `animationStyles.transition` from `@matix/core/animation/styles`
@@ -44,11 +47,13 @@ packages/components/src/{component}/
 - NO `useMatixConfig()` — animation is pure CSS
 
 ### Server Component (Badge, Separator, Skeleton, Spinner, VisuallyHidden, Avatar)
+
 - NO `'use client'` directive
 - Use `stylex.props()` spread directly
 - NO hooks, NO event handlers
 
 ### Overlay Component (Dialog, Popover, Tooltip, Menu, Collapsible, Accordion)
+
 - `'use client'` directive
 - Import `useMatixConfig` from `@matix/core`
 - Check `animate !== false` for enter/exit animations
@@ -58,6 +63,7 @@ packages/components/src/{component}/
 ## Testing Requirements
 
 Every component test file must include:
+
 - Basic render test
 - axe-core accessibility audit via `vitest-axe`
 - Variant rendering tests

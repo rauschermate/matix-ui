@@ -46,9 +46,15 @@ export const ButtonSizesCode = `<Button size="xs">Extra Small</Button>
 export function ButtonDisabled() {
   return (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      <Button variant="solid" disabled>Solid</Button>
-      <Button variant="outline" disabled>Outline</Button>
-      <Button variant="ghost" disabled>Ghost</Button>
+      <Button variant="solid" disabled>
+        Solid
+      </Button>
+      <Button variant="outline" disabled>
+        Outline
+      </Button>
+      <Button variant="ghost" disabled>
+        Ghost
+      </Button>
     </div>
   );
 }

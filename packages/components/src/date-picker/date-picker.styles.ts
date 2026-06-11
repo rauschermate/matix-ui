@@ -10,7 +10,6 @@ export const styles = stylex.create({
     padding: 0,
   },
 
-
   trigger: {
     display: 'inline-flex',
     alignItems: 'center',

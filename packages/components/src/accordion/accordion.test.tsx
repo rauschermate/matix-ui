@@ -58,7 +58,6 @@ describe('Accordion', () => {
     await user.click(trigger);
     // Panel should be collapsed (hidden)
     await waitFor(() => {
-      const panel = screen.queryByText('Content for section 1');
       // Content may still be in DOM but hidden — just verify no crash
       expect(trigger).toBeDefined();
     });

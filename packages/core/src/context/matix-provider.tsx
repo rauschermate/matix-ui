@@ -1,4 +1,4 @@
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactElement, type ReactNode } from 'react';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { fontSize } from '@matix/tokens/typography.stylex';
 import { lineHeight } from '@matix/tokens/typography.stylex';
@@ -32,17 +32,41 @@ function varName(token: string): string {
 }
 
 const spacingDefaults: Record<string, number> = {
-  '0': 0, '0.5': 2, '1': 4, '1.5': 6, '2': 8, '2.5': 10,
-  '3': 12, '3.5': 14, '4': 16, '5': 20, '6': 24, '7': 28,
-  '8': 32, '9': 36, '10': 40, '12': 48, '14': 56, '16': 64, '20': 80, '24': 96,
+  '0': 0,
+  '0.5': 2,
+  '1': 4,
+  '1.5': 6,
+  '2': 8,
+  '2.5': 10,
+  '3': 12,
+  '3.5': 14,
+  '4': 16,
+  '5': 20,
+  '6': 24,
+  '7': 28,
+  '8': 32,
+  '9': 36,
+  '10': 40,
+  '12': 48,
+  '14': 56,
+  '16': 64,
+  '20': 80,
+  '24': 96,
 };
 
 const fontSizeDefaults: Record<string, number> = {
-  xs: 12, sm: 13, base: 14, md: 15, lg: 16,
+  xs: 12,
+  sm: 13,
+  base: 14,
+  md: 15,
+  lg: 16,
 };
 
 const lineHeightDefaults: Record<string, number> = {
-  tight: 1.25, snug: 1.375, normal: 1.5, relaxed: 1.625,
+  tight: 1.25,
+  snug: 1.375,
+  normal: 1.5,
+  relaxed: 1.625,
 };
 
 function buildDensityStyle(density: 'compact' | 'comfortable'): Record<string, string> {
@@ -52,15 +76,19 @@ function buildDensityStyle(density: 'compact' | 'comfortable'): Record<string, s
   const lineHeightDelta = density === 'compact' ? -0.05 : 0.1;
 
   for (const [key, base] of Object.entries(spacingDefaults)) {
-    s[varName(spacing[key as keyof typeof spacing] as unknown as string)] = `${Math.round(base * spacingFactor)}px`;
+    s[varName(spacing[key as keyof typeof spacing] as unknown as string)] =
+      `${Math.round(base * spacingFactor)}px`;
   }
 
   for (const [key, base] of Object.entries(fontSizeDefaults)) {
-    s[varName(fontSize[key as keyof typeof fontSize] as unknown as string)] = `${Math.round(base * fontFactor)}px`;
+    s[varName(fontSize[key as keyof typeof fontSize] as unknown as string)] =
+      `${Math.round(base * fontFactor)}px`;
   }
 
   for (const [key, base] of Object.entries(lineHeightDefaults)) {
-    s[varName(lineHeight[key as keyof typeof lineHeight] as unknown as string)] = String(base + lineHeightDelta);
+    s[varName(lineHeight[key as keyof typeof lineHeight] as unknown as string)] = String(
+      base + lineHeightDelta,
+    );
   }
 
   return s;
@@ -73,14 +101,10 @@ export function MatixProvider({
   children,
   animate,
   density,
-}: { children: ReactNode } & MatixConfig) {
+}: { children: ReactNode } & MatixConfig): ReactElement {
   const config = useMemo(() => ({ animate, density }), [animate, density]);
 
-  const content = (
-    <MatixContext.Provider value={config}>
-      {children}
-    </MatixContext.Provider>
-  );
+  const content = <MatixContext.Provider value={config}>{children}</MatixContext.Provider>;
 
   if (density === 'compact') {
     return <div style={compactStyle}>{content}</div>;
@@ -93,4 +117,4 @@ export function MatixProvider({
   return content;
 }
 
-export const useMatixConfig = () => useContext(MatixContext);
+export const useMatixConfig = (): MatixConfig => useContext(MatixContext);

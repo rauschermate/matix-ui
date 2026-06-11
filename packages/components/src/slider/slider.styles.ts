@@ -41,6 +41,9 @@ export const styles = stylex.create({
     flexGrow: 1,
     height: '4px',
     backgroundColor: colors.bgMuted,
+    // Theme-driven hooks — themes set --mtx-slider-* on :root[data-theme="..."].
+    backgroundImage: 'var(--mtx-slider-track-image, none)',
+    boxShadow: 'var(--mtx-slider-track-shadow, none)',
     borderRadius: radii.full,
     overflow: 'hidden',
   },
@@ -68,13 +71,13 @@ export const styles = stylex.create({
     borderColor: colors.accent,
     outline: 'none',
     cursor: 'pointer',
-    boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
+    backgroundImage: 'var(--mtx-slider-thumb-image, none)',
+    boxShadow: {
+      default: 'var(--mtx-slider-thumb-shadow, 0 1px 3px rgba(0,0,0,0.15))',
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
     transitionProperty: 'box-shadow',
     transitionDuration: '150ms',
-  },
-
-  thumbFocusVisible: {
-    boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
   },
 
   thumbDisabled: {

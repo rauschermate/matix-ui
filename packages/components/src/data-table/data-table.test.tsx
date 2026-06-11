@@ -1,7 +1,12 @@
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
-import { useReactTable, getCoreRowModel, getSortedRowModel, type ColumnDef } from '@tanstack/react-table';
+import {
+  useReactTable,
+  getCoreRowModel,
+  getSortedRowModel,
+  type ColumnDef,
+} from '@tanstack/react-table';
 import { DataTable } from './data-table';
 
 interface Person {
@@ -60,7 +65,7 @@ describe('DataTable', () => {
   });
 
   it('renders with toolbar slot', () => {
-    const table = (() => {
+    void (() => {
       // eslint-disable-next-line react-hooks/rules-of-hooks
       return useReactTable({
         data,

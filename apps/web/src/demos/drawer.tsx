@@ -6,17 +6,13 @@ import { Button } from '@matix/components/button';
 export function DrawerDefault() {
   return (
     <Drawer.Root>
-      <Drawer.Trigger render={<Button variant="outline" />}>
-        Open drawer
-      </Drawer.Trigger>
+      <Drawer.Trigger render={<Button variant="outline" />}>Open drawer</Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Backdrop />
         <Drawer.Popup>
           <Drawer.Close />
           <Drawer.Title>Drawer title</Drawer.Title>
-          <Drawer.Description>
-            Slides in from the right by default.
-          </Drawer.Description>
+          <Drawer.Description>Slides in from the right by default.</Drawer.Description>
         </Drawer.Popup>
       </Drawer.Portal>
     </Drawer.Root>
@@ -49,9 +45,7 @@ export function DrawerSides() {
             <Drawer.Popup side={side}>
               <Drawer.Close />
               <Drawer.Title>From {side}</Drawer.Title>
-              <Drawer.Description>
-                This drawer slides in from the {side}.
-              </Drawer.Description>
+              <Drawer.Description>This drawer slides in from the {side}.</Drawer.Description>
             </Drawer.Popup>
           </Drawer.Portal>
         </Drawer.Root>

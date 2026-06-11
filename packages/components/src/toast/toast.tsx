@@ -107,11 +107,7 @@ function Toast({ item, onDismiss, shouldAnimate }: ToastProps) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
-      {...stylex.props(
-        styles.toast,
-        variantStyleMap[variant],
-        shouldAnimate && styles.toastEnter,
-      )}
+      {...stylex.props(styles.toast, variantStyleMap[variant], shouldAnimate && styles.toastEnter)}
     >
       {variant !== 'default' && (
         <span {...stylex.props(styles.iconWrapper, variantIconStyleMap[variant])}>
@@ -174,7 +170,7 @@ export function ToastProvider({
       });
       return id;
     },
-    [maxToasts]
+    [maxToasts],
   );
 
   const dismiss = useCallback((id: string) => {
@@ -186,18 +182,10 @@ export function ToastProvider({
       {children}
       <div
         aria-label="Notifications"
-        {...stylex.props(
-          styles.viewport,
-          positionStyleMap[position],
-        )}
+        {...stylex.props(styles.viewport, positionStyleMap[position])}
       >
         {toasts.map((item) => (
-          <Toast
-            key={item.id}
-            item={item}
-            onDismiss={dismiss}
-            shouldAnimate={shouldAnimate}
-          />
+          <Toast key={item.id} item={item} onDismiss={dismiss} shouldAnimate={shouldAnimate} />
         ))}
       </div>
     </ToastContext.Provider>

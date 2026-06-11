@@ -68,18 +68,35 @@ describe('Tabs', () => {
   });
 
   it('supports disabled tabs', async () => {
-    const user = userEvent.setup();
     render(
       <Tabs.Root defaultValue="tab1">
         <Tabs.List>
           <Tabs.Tab value="tab1">Tab 1</Tabs.Tab>
-          <Tabs.Tab value="tab2" disabled>Tab 2</Tabs.Tab>
+          <Tabs.Tab value="tab2" disabled>
+            Tab 2
+          </Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="tab1">Panel 1</Tabs.Panel>
         <Tabs.Panel value="tab2">Panel 2</Tabs.Panel>
-      </Tabs.Root>
+      </Tabs.Root>,
     );
     const tab2 = screen.getByRole('tab', { name: 'Tab 2' });
     expect(tab2.getAttribute('aria-disabled')).toBe('true');
+  });
+});
+
+describe('Tabs orientation', () => {
+  it('renders vertical orientation', () => {
+    render(
+      <Tabs.Root defaultValue="one" orientation="vertical">
+        <Tabs.List>
+          <Tabs.Tab value="one">One</Tabs.Tab>
+          <Tabs.Tab value="two">Two</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="one">Panel one</Tabs.Panel>
+        <Tabs.Panel value="two">Panel two</Tabs.Panel>
+      </Tabs.Root>,
+    );
+    expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
   });
 });

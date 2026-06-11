@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { Separator } from './separator';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ custom: { opacity: 0.5 } });
 
 describe('Separator', () => {
   it('renders without crashing', () => {
@@ -23,7 +26,7 @@ describe('Separator', () => {
     const { container } = render(
       <div style={{ height: '100px', display: 'flex' }}>
         <Separator decorative={false} orientation="vertical" />
-      </div>
+      </div>,
     );
     expect(await axe(container)).toHaveNoViolations();
   });
@@ -45,7 +48,7 @@ describe('Separator', () => {
   });
 
   it('accepts sx override prop', () => {
-    const { container } = render(<Separator sx={{ opacity: 0.5 }} />);
+    const { container } = render(<Separator sx={testSx.custom} />);
     expect(container.querySelector('hr')).toBeDefined();
   });
 });

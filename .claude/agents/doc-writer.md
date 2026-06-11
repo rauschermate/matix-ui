@@ -31,6 +31,7 @@ import { ComponentName } from '@matix/components/component-name';
 Description of variants with live examples.
 
 \`\`\`tsx live
+
 <div style={{ display: 'flex', gap: 8 }}>
   <ComponentName variant="a">A</ComponentName>
   <ComponentName variant="b">B</ComponentName>
@@ -40,6 +41,7 @@ Description of variants with live examples.
 ## Sizes
 
 \`\`\`tsx live
+
 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
   <ComponentName size="sm">Small</ComponentName>
   <ComponentName size="md">Medium</ComponentName>
@@ -48,8 +50,8 @@ Description of variants with live examples.
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
+| Prop      | Type    | Default | Description  |
+| --------- | ------- | ------- | ------------ |
 | `variant` | `'...'` | `'...'` | Visual style |
 
 ## Accessibility
@@ -58,26 +60,29 @@ Description of variants with live examples.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
+| Key     | Action |
+| ------- | ------ |
 | `Enter` | Does X |
 ```
 
 ## Guides to Write
 
 ### /guides/for-platform-teams
+
 - How to wrap matix/ui components with constrained `sx` types using `StyleXStylesWithout<>`
 - Token lockdown patterns
 - Variant restriction
 - TypeScript `satisfies` audit pattern
 
 ### /guides/theming
+
 - Custom themes via `stylex.createTheme()`
 - Dark mode toggle (manual override)
 - Brand tokens
 - High-contrast mode
 
 ### /guides/performance
+
 - Virtualization for >100 items (Select, Combobox, Menu, DataTable)
 - Bundle budgets and how they're enforced
 - Profiling with React DevTools

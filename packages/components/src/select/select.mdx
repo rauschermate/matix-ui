@@ -35,32 +35,32 @@ import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/compone
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `options` | `SelectOption[]` | — | Data-driven option list |
-| `placeholder` | `string` | `"Select…"` | Placeholder text when no value selected |
-| `position` | `'align-item' \| 'below'` | `'align-item'` | Popup placement: align selected item with trigger, or drop below |
-| `value` | `string` | — | Controlled value |
-| `defaultValue` | `string` | — | Uncontrolled default value |
-| `onValueChange` | `(value: string) => void` | — | Called when selection changes |
-| `disabled` | `boolean` | `false` | Disables the trigger |
-| `sx` | `StyleXStyles` | — | StyleX override for the trigger |
+| Prop            | Type                      | Default        | Description                                                      |
+| --------------- | ------------------------- | -------------- | ---------------------------------------------------------------- |
+| `options`       | `SelectOption[]`          | —              | Data-driven option list                                          |
+| `placeholder`   | `string`                  | `"Select…"`    | Placeholder text when no value selected                          |
+| `position`      | `'align-item' \| 'below'` | `'align-item'` | Popup placement: align selected item with trigger, or drop below |
+| `value`         | `string`                  | —              | Controlled value                                                 |
+| `defaultValue`  | `string`                  | —              | Uncontrolled default value                                       |
+| `onValueChange` | `(value: string) => void` | —              | Called when selection changes                                    |
+| `disabled`      | `boolean`                 | `false`        | Disables the trigger                                             |
+| `sx`            | `StyleXStyles`            | —              | StyleX override for the trigger                                  |
 
 ### SelectItem
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `string` | — | Option value |
-| `disabled` | `boolean` | — | Disable this option |
-| `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Option label content |
+| Prop       | Type           | Default | Description           |
+| ---------- | -------------- | ------- | --------------------- |
+| `value`    | `string`       | —       | Option value          |
+| `disabled` | `boolean`      | —       | Disable this option   |
+| `sx`       | `StyleXStyles` | —       | StyleX style override |
+| `children` | `ReactNode`    | —       | Option label content  |
 
 ### SelectGroup
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `label` | `string` | — | Group label |
-| `children` | `ReactNode` | — | Group items |
+| Prop       | Type        | Default | Description |
+| ---------- | ----------- | ------- | ----------- |
+| `label`    | `string`    | —       | Group label |
+| `children` | `ReactNode` | —       | Group items |
 
 ### SelectSeparator
 
@@ -78,7 +78,7 @@ Visual divider between options. No additional props.
 
 ```tsx
 const [value, setValue] = useState('');
-<Select value={value} onValueChange={setValue} options={options} />
+<Select value={value} onValueChange={setValue} options={options} />;
 ```
 
 ### With groups
@@ -125,10 +125,7 @@ function VirtualizedSelect({ options }: { options: SelectOption[] }) {
         <BaseSelect.Positioner>
           <BaseSelect.Popup>
             {/* Fixed-height scroll container */}
-            <div
-              ref={parentRef}
-              style={{ height: '320px', overflowY: 'auto' }}
-            >
+            <div ref={parentRef} style={{ height: '320px', overflowY: 'auto' }}>
               {/* Spacer div that represents total list height */}
               <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
                 {virtualizer.getVirtualItems().map((virtualRow) => {

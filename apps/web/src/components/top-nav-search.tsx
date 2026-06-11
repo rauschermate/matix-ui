@@ -51,9 +51,7 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
 
   useEffect(() => {
     if (active < 0) return;
-    const el = listRef.current?.querySelector<HTMLElement>(
-      `[data-index="${active}"]`,
-    );
+    const el = listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`);
     el?.scrollIntoView({ block: 'nearest' });
   }, [active]);
 

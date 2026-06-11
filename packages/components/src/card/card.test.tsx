@@ -18,7 +18,7 @@ describe('Card', () => {
         </Card.Header>
         <Card.Body>Body content</Card.Body>
         <Card.Footer>Footer</Card.Footer>
-      </Card>
+      </Card>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -43,7 +43,7 @@ describe('Card', () => {
     render(
       <Card>
         <Card.Header>Header content</Card.Header>
-      </Card>
+      </Card>,
     );
     expect(screen.getByText('Header content')).toBeInTheDocument();
   });
@@ -54,7 +54,7 @@ describe('Card', () => {
         <Card.Header>
           <Card.Title>The Title</Card.Title>
         </Card.Header>
-      </Card>
+      </Card>,
     );
     expect(screen.getByRole('heading', { name: 'The Title' })).toBeInTheDocument();
   });
@@ -64,7 +64,7 @@ describe('Card', () => {
       <Card>
         <Card.Body>Body</Card.Body>
         <Card.Footer>Footer</Card.Footer>
-      </Card>
+      </Card>,
     );
     expect(screen.getByText('Body')).toBeInTheDocument();
     expect(screen.getByText('Footer')).toBeInTheDocument();

@@ -17,7 +17,7 @@ describe('AlertDialog SSR benchmark', () => {
             </AlertDialog.Actions>
           </AlertDialog.Popup>
         </AlertDialog.Portal>
-      </AlertDialog.Root>
+      </AlertDialog.Root>,
     );
   });
 });

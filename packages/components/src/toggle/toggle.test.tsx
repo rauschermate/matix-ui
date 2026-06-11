@@ -18,7 +18,11 @@ describe('Toggle', () => {
   it('renders all sizes', () => {
     const sizes = ['sm', 'md', 'lg'] as const;
     for (const size of sizes) {
-      const { unmount } = render(<Toggle size={size} aria-label={`Toggle ${size}`}>T</Toggle>);
+      const { unmount } = render(
+        <Toggle size={size} aria-label={`Toggle ${size}`}>
+          T
+        </Toggle>,
+      );
       expect(screen.getByRole('button', { name: `Toggle ${size}` })).toBeDefined();
       unmount();
     }
@@ -38,8 +42,14 @@ describe('Toggle', () => {
   it('can be controlled', async () => {
     const user = userEvent.setup();
     let pressedValue = false;
-    const onPressedChange = (val: boolean) => { pressedValue = val; };
-    render(<Toggle aria-label="Italic" pressed={false} onPressedChange={onPressedChange}>I</Toggle>);
+    const onPressedChange = (val: boolean) => {
+      pressedValue = val;
+    };
+    render(
+      <Toggle aria-label="Italic" pressed={false} onPressedChange={onPressedChange}>
+        I
+      </Toggle>,
+    );
     await user.click(screen.getByRole('button', { name: 'Italic' }));
     expect(pressedValue).toBe(true);
   });
@@ -55,7 +65,16 @@ describe('Toggle', () => {
 
   it('forwards ref', () => {
     let ref: HTMLButtonElement | null = null;
-    render(<Toggle ref={(el) => { ref = el; }} aria-label="Toggle">T</Toggle>);
+    render(
+      <Toggle
+        ref={(el) => {
+          ref = el;
+        }}
+        aria-label="Toggle"
+      >
+        T
+      </Toggle>,
+    );
     expect(ref).not.toBeNull();
   });
 });

@@ -9,7 +9,7 @@ describe('Field', () => {
     render(
       <Field label="Email">
         <Input type="email" />
-      </Field>
+      </Field>,
     );
     expect(screen.getByText('Email')).toBeInTheDocument();
   });
@@ -18,7 +18,7 @@ describe('Field', () => {
     const { container } = render(
       <Field label="Email" description="Enter your email address.">
         <Input type="email" />
-      </Field>
+      </Field>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -28,7 +28,7 @@ describe('Field', () => {
     render(
       <Field label="Email" description="We will not spam you.">
         <Input type="email" />
-      </Field>
+      </Field>,
     );
     expect(screen.getByText('We will not spam you.')).toBeInTheDocument();
   });
@@ -37,7 +37,7 @@ describe('Field', () => {
     render(
       <Field label="Email" error="Invalid email address.">
         <Input type="email" />
-      </Field>
+      </Field>,
     );
     expect(screen.getByText('Invalid email address.')).toBeInTheDocument();
   });
@@ -46,7 +46,7 @@ describe('Field', () => {
     render(
       <Field label="Email" required>
         <Input type="email" />
-      </Field>
+      </Field>,
     );
     expect(screen.getByText('Email')).toBeInTheDocument();
   });
@@ -55,7 +55,7 @@ describe('Field', () => {
     const { container } = render(
       <Field label="Username">
         <Input id="username" />
-      </Field>
+      </Field>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -64,9 +64,14 @@ describe('Field', () => {
   it('forwards ref', () => {
     let ref: HTMLDivElement | null = null;
     render(
-      <Field label="test" ref={(el) => { ref = el; }}>
+      <Field
+        label="test"
+        ref={(el) => {
+          ref = el;
+        }}
+      >
         <Input />
-      </Field>
+      </Field>,
     );
     expect(ref).toBeInstanceOf(HTMLDivElement);
   });

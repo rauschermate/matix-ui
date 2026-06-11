@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { Avatar } from './avatar';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ custom: { opacity: 0.8 } });
 
 describe('Avatar', () => {
   it('renders without crashing with fallback only', () => {
@@ -10,9 +13,7 @@ describe('Avatar', () => {
   });
 
   it('renders with an image src', () => {
-    const { container } = render(
-      <Avatar src="https://example.com/photo.jpg" alt="User photo" />
-    );
+    const { container } = render(<Avatar src="https://example.com/photo.jpg" alt="User photo" />);
     const img = container.querySelector('img');
     expect(img).toBeDefined();
     expect(img?.getAttribute('src')).toBe('https://example.com/photo.jpg');
@@ -25,9 +26,7 @@ describe('Avatar', () => {
   });
 
   it('has no accessibility violations (with image)', async () => {
-    const { container } = render(
-      <Avatar src="https://example.com/photo.jpg" alt="User photo" />
-    );
+    const { container } = render(<Avatar src="https://example.com/photo.jpg" alt="User photo" />);
     expect(await axe(container)).toHaveNoViolations();
   });
 
@@ -48,7 +47,7 @@ describe('Avatar', () => {
   });
 
   it('accepts sx override prop', () => {
-    render(<Avatar fallback="AB" alt="Test" sx={{ opacity: 0.8 }} />);
+    render(<Avatar fallback="AB" alt="Test" sx={testSx.custom} />);
     expect(screen.getByRole('img', { name: 'Test' })).toBeDefined();
   });
 });

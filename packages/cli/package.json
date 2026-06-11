@@ -1,17 +1,19 @@
 {
   "name": "@matix/cli",
   "version": "0.1.0",
-  "type": "module",
   "bin": {
     "matix": "./dist/index.js"
   },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
   "exports": {
     ".": {
       "import": "./dist/index.js",
       "types": "./dist/index.d.ts"
     }
   },
-  "files": ["dist"],
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit"

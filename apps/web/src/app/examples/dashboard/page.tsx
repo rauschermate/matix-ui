@@ -25,7 +25,14 @@ export default function DashboardExample() {
 
       <div className="example-frame-content">
         {/* Stats Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 16, marginBottom: 24 }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: 16,
+            marginBottom: 24,
+          }}
+        >
           <Card>
             <Card.Header>
               <Card.Description>Total Revenue</Card.Description>
@@ -87,7 +94,9 @@ export default function DashboardExample() {
                     <Table.Header>Customer</Table.Header>
                     <Table.Header>Status</Table.Header>
                     <Table.Header>Date</Table.Header>
-                    <Table.Header><span style={{ display: 'block', textAlign: 'right' }}>Amount</span></Table.Header>
+                    <Table.Header>
+                      <span style={{ display: 'block', textAlign: 'right' }}>Amount</span>
+                    </Table.Header>
                   </Table.Row>
                 </Table.Head>
                 <Table.Body>
@@ -101,9 +110,15 @@ export default function DashboardExample() {
                         </div>
                       </div>
                     </Table.Cell>
-                    <Table.Cell><Badge variant="soft">Completed</Badge></Table.Cell>
+                    <Table.Cell>
+                      <Badge variant="soft">Completed</Badge>
+                    </Table.Cell>
                     <Table.Cell>Mar 23, 2026</Table.Cell>
-                    <Table.Cell><span style={{ display: 'block', textAlign: 'right', fontWeight: 500 }}>+$1,999.00</span></Table.Cell>
+                    <Table.Cell>
+                      <span style={{ display: 'block', textAlign: 'right', fontWeight: 500 }}>
+                        +$1,999.00
+                      </span>
+                    </Table.Cell>
                   </Table.Row>
                   <Table.Row>
                     <Table.Cell>
@@ -111,13 +126,21 @@ export default function DashboardExample() {
                         <Avatar fallback="JW" />
                         <div>
                           <p style={{ fontSize: 13, fontWeight: 500 }}>Jackson Wilson</p>
-                          <p style={{ fontSize: 12, color: 'var(--fg-muted)' }}>jackson@email.com</p>
+                          <p style={{ fontSize: 12, color: 'var(--fg-muted)' }}>
+                            jackson@email.com
+                          </p>
                         </div>
                       </div>
                     </Table.Cell>
-                    <Table.Cell><Badge variant="outline">Pending</Badge></Table.Cell>
+                    <Table.Cell>
+                      <Badge variant="outline">Pending</Badge>
+                    </Table.Cell>
                     <Table.Cell>Mar 22, 2026</Table.Cell>
-                    <Table.Cell><span style={{ display: 'block', textAlign: 'right', fontWeight: 500 }}>+$39.00</span></Table.Cell>
+                    <Table.Cell>
+                      <span style={{ display: 'block', textAlign: 'right', fontWeight: 500 }}>
+                        +$39.00
+                      </span>
+                    </Table.Cell>
                   </Table.Row>
                   <Table.Row>
                     <Table.Cell>
@@ -129,9 +152,15 @@ export default function DashboardExample() {
                         </div>
                       </div>
                     </Table.Cell>
-                    <Table.Cell><Badge variant="soft">Completed</Badge></Table.Cell>
+                    <Table.Cell>
+                      <Badge variant="soft">Completed</Badge>
+                    </Table.Cell>
                     <Table.Cell>Mar 21, 2026</Table.Cell>
-                    <Table.Cell><span style={{ display: 'block', textAlign: 'right', fontWeight: 500 }}>+$299.00</span></Table.Cell>
+                    <Table.Cell>
+                      <span style={{ display: 'block', textAlign: 'right', fontWeight: 500 }}>
+                        +$299.00
+                      </span>
+                    </Table.Cell>
                   </Table.Row>
                   <Table.Row>
                     <Table.Cell>
@@ -143,9 +172,15 @@ export default function DashboardExample() {
                         </div>
                       </div>
                     </Table.Cell>
-                    <Table.Cell><Badge variant="soft">Completed</Badge></Table.Cell>
+                    <Table.Cell>
+                      <Badge variant="soft">Completed</Badge>
+                    </Table.Cell>
                     <Table.Cell>Mar 20, 2026</Table.Cell>
-                    <Table.Cell><span style={{ display: 'block', textAlign: 'right', fontWeight: 500 }}>+$99.00</span></Table.Cell>
+                    <Table.Cell>
+                      <span style={{ display: 'block', textAlign: 'right', fontWeight: 500 }}>
+                        +$99.00
+                      </span>
+                    </Table.Cell>
                   </Table.Row>
                 </Table.Body>
               </Table>
@@ -161,9 +196,24 @@ export default function DashboardExample() {
             <Card.Body>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {[
-                  { initials: 'OC', name: 'Olivia Chen', action: 'created a new project', time: '2m ago' },
-                  { initials: 'JW', name: 'Jackson Wilson', action: 'pushed to main', time: '1h ago' },
-                  { initials: 'SP', name: 'Sofia Patel', action: 'deployed to production', time: '3h ago' },
+                  {
+                    initials: 'OC',
+                    name: 'Olivia Chen',
+                    action: 'created a new project',
+                    time: '2m ago',
+                  },
+                  {
+                    initials: 'JW',
+                    name: 'Jackson Wilson',
+                    action: 'pushed to main',
+                    time: '1h ago',
+                  },
+                  {
+                    initials: 'SP',
+                    name: 'Sofia Patel',
+                    action: 'deployed to production',
+                    time: '3h ago',
+                  },
                   { initials: 'WK', name: 'William Kim', action: 'opened a PR', time: '5h ago' },
                   { initials: 'ER', name: 'Emma Rodriguez', action: 'merged a PR', time: '8h ago' },
                 ].map((activity, i) => (

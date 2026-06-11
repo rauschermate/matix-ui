@@ -7,9 +7,7 @@ import { Button } from '@matix/components/button';
 export function MenuDefault() {
   return (
     <Menu.Root>
-      <Menu.Trigger render={<Button variant="outline" />}>
-        Open menu
-      </Menu.Trigger>
+      <Menu.Trigger render={<Button variant="outline" />}>Open menu</Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner>
           <Menu.Popup>
@@ -47,9 +45,7 @@ import { Button } from '@matix/components/button';
 export function MenuGrouped() {
   return (
     <Menu.Root>
-      <Menu.Trigger render={<Button variant="outline" />}>
-        Account
-      </Menu.Trigger>
+      <Menu.Trigger render={<Button variant="outline" />}>Account</Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner>
           <Menu.Popup>
@@ -100,9 +96,7 @@ export function MenuCheckboxes() {
 
   return (
     <Menu.Root>
-      <Menu.Trigger render={<Button variant="outline" />}>
-        View options
-      </Menu.Trigger>
+      <Menu.Trigger render={<Button variant="outline" />}>View options</Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner>
           <Menu.Popup>
@@ -145,9 +139,7 @@ export function MenuRadios() {
 
   return (
     <Menu.Root>
-      <Menu.Trigger render={<Button variant="outline" />}>
-        Panel position
-      </Menu.Trigger>
+      <Menu.Trigger render={<Button variant="outline" />}>Panel position</Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner>
           <Menu.Popup>

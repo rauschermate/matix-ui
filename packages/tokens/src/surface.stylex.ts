@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { VarGroup } from '@stylexjs/stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
 const HC = '@media (forced-colors: active)';
@@ -17,21 +18,29 @@ const HC = '@media (forced-colors: active)';
  * The `blur` token defaults to `none` — zero GPU cost in modern theme.
  * Glass themes set it to `blur(20px) saturate(1.8)` etc.
  */
-export const surface = stylex.defineVars({
+export const surface: VarGroup<{
+  bg: string;
+  bgSubtle: string;
+  blur: string;
+  borderColor: string;
+  borderWidth: string;
+  shadow: string;
+  innerGlow: string;
+}> = stylex.defineVars({
   // Surface background — solid for modern, semi-transparent for glass
-  bg:          { default: '#ffffff',  [DARK]: '#09090b',  [HC]: 'Canvas' },
-  bgSubtle:    { default: '#f4f4f5',  [DARK]: '#18181b',  [HC]: 'Canvas' },
+  bg: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'Canvas' },
 
   // Backdrop filter — `none` is a no-op (no compositing layer cost)
-  blur:        { default: 'none',     [DARK]: 'none' },
+  blur: { default: 'none', [DARK]: 'none' },
 
   // Surface border
-  borderColor: { default: '#e4e4e7',  [DARK]: '#27272a',  [HC]: 'CanvasText' },
+  borderColor: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
   borderWidth: '1px',
 
   // Surface shadow — `none` for modern (cards use shadows.* for elevation instead)
-  shadow:      { default: 'none',     [DARK]: 'none' },
+  shadow: { default: 'none', [DARK]: 'none' },
 
   // Inner glow — subtle top-edge highlight for glass refraction effect
-  innerGlow:   'none',
+  innerGlow: 'none',
 });

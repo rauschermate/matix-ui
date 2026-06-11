@@ -10,7 +10,11 @@ describe('Toggle SSR benchmark', () => {
   bench('render all sizes', () => {
     const sizes = ['sm', 'md', 'lg'] as const;
     for (const size of sizes) {
-      renderToStaticMarkup(<Toggle size={size} aria-label="Toggle">T</Toggle>);
+      renderToStaticMarkup(
+        <Toggle size={size} aria-label="Toggle">
+          T
+        </Toggle>,
+      );
     }
   });
 });

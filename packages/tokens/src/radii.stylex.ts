@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { VarGroup } from '@stylexjs/stylex';
 
 /**
  * Matix UI border-radius tokens.
@@ -15,12 +16,20 @@ import * as stylex from '@stylexjs/stylex';
  * 2xl (16px): Expressive — marketing cards, feature callouts
  * full (9999px): Circular — avatars, pills, toggle switches
  */
-export const radii = stylex.defineVars({
+export const radii: VarGroup<{
+  none: string;
+  sm: string;
+  md: string;
+  lg: string;
+  xl: string;
+  '2xl': string;
+  full: string;
+}> = stylex.defineVars({
   none: '0px',
-  sm:   '4px',
-  md:   '6px',
-  lg:   '8px',
-  xl:   '12px',
+  sm: '4px',
+  md: '6px',
+  lg: '8px',
+  xl: '12px',
   '2xl': '16px',
   full: '9999px',
 });

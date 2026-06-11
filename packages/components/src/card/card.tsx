@@ -27,12 +27,7 @@ interface CardDividerProps extends CardSectionProps {
 
 // ── Card ───────────────────────────────────────────────────────────
 
-export function Card({
-  variant = 'default',
-  sx: overrideSx,
-  children,
-  ...props
-}: CardProps) {
+export function Card({ variant = 'default', sx: overrideSx, children, ...props }: CardProps) {
   return (
     <div
       {...stylex.props(

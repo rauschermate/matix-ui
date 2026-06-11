@@ -11,7 +11,7 @@ import { styles } from './input.styles';
 
 type InputSize = 'sm' | 'md' | 'lg';
 
-interface InputProps extends Omit<BaseInput.Props, 'className'> {
+interface InputProps extends Omit<InputPrimitive.Props, 'className' | 'size' | 'prefix'> {
   size?: InputSize;
   /** Element rendered before the input (e.g. an icon) */
   prefix?: ReactNode;
@@ -23,39 +23,33 @@ interface InputProps extends Omit<BaseInput.Props, 'className'> {
 
 // ── Component ──────────────────────────────────────────────────────
 
-export const Input = forwardRef<HTMLInputElement, InputProps>(
-  function Input(
-    { size = 'md', prefix, suffix, sx: overrideSx, ...props },
-    ref
-  ) {
-    return (
-      <div {...stylex.props(styles.wrapper)}>
-        {prefix != null && (
-          <span {...stylex.props(styles.adornment, styles.prefixAdornment)}>
-            {prefix}
-          </span>
-        )}
-        <InputPrimitive
-          ref={ref}
-          {...props}
-          className={(state) =>
-            stylex.props(
-              styles.base,
-              styles[size],
-              prefix != null && styles.withPrefix,
-              suffix != null && styles.withSuffix,
-              state.invalid && styles.invalid,
-              animationStyles.transition,
-              overrideSx,
-            ).className
-          }
-        />
-        {suffix != null && (
-          <span {...stylex.props(styles.adornment, styles.suffixAdornment)}>
-            {suffix}
-          </span>
-        )}
-      </div>
-    );
-  }
-);
+export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
+  { size = 'md', prefix, suffix, sx: overrideSx, ...props },
+  ref,
+) {
+  return (
+    <div {...stylex.props(styles.wrapper)}>
+      {prefix != null && (
+        <span {...stylex.props(styles.adornment, styles.prefixAdornment)}>{prefix}</span>
+      )}
+      <InputPrimitive
+        ref={ref}
+        {...props}
+        className={(state) =>
+          stylex.props(
+            styles.base,
+            styles[size],
+            prefix != null && styles.withPrefix,
+            suffix != null && styles.withSuffix,
+            state.valid === false && styles.invalid,
+            animationStyles.transition,
+            overrideSx,
+          ).className
+        }
+      />
+      {suffix != null && (
+        <span {...stylex.props(styles.adornment, styles.suffixAdornment)}>{suffix}</span>
+      )}
+    </div>
+  );
+});

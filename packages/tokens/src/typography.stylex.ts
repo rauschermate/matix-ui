@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import type { VarGroup } from '@stylexjs/stylex';
 
 /**
  * Matix UI typography tokens.
@@ -28,46 +29,69 @@ import * as stylex from '@stylexjs/stylex';
  *   normal:  0em     — body text
  *   wide:    0.025em — all-caps labels, badges, small metadata
  */
-export const fontSize = stylex.defineVars({
-  xs:   '12px',
-  sm:   '13px',
+export const fontSize: VarGroup<{
+  xs: string;
+  sm: string;
+  base: string;
+  md: string;
+  lg: string;
+  xl: string;
+  '2xl': string;
+  '3xl': string;
+  '4xl': string;
+  '5xl': string;
+}> = stylex.defineVars({
+  xs: '12px',
+  sm: '13px',
   base: '14px',
-  md:   '15px',
-  lg:   '16px',
-  xl:   '18px',
+  md: '15px',
+  lg: '16px',
+  xl: '18px',
   '2xl': '20px',
   '3xl': '24px',
   '4xl': '30px',
   '5xl': '36px',
 });
 
-export const fontWeight = stylex.defineVars({
-  normal:   '400',
-  medium:   '500',
+export const fontWeight: VarGroup<{
+  normal: string;
+  medium: string;
+  semibold: string;
+  bold: string;
+}> = stylex.defineVars({
+  normal: '400',
+  medium: '500',
   semibold: '600',
-  bold:     '700',
+  bold: '700',
 });
 
-export const lineHeight = stylex.defineVars({
-  none:    '1',
-  tight:   '1.25',
-  snug:    '1.375',
-  normal:  '1.5',
+export const lineHeight: VarGroup<{
+  none: string;
+  tight: string;
+  snug: string;
+  normal: string;
+  relaxed: string;
+}> = stylex.defineVars({
+  none: '1',
+  tight: '1.25',
+  snug: '1.375',
+  normal: '1.5',
   relaxed: '1.625',
 });
 
-export const letterSpacing = stylex.defineVars({
-  tight:  '-0.025em',
-  normal: '0em',
-  wide:   '0.025em',
-});
+export const letterSpacing: VarGroup<{ tight: string; normal: string; wide: string }> =
+  stylex.defineVars({
+    tight: '-0.025em',
+    normal: '0em',
+    wide: '0.025em',
+  });
 
 /**
  * Font family stacks.
  * sans: System UI stack — zero font download, matches OS native feel.
  * mono: Prefers SF Mono / Fira Code for coding aesthetics.
  */
-export const fontFamily = stylex.defineVars({
+export const fontFamily: VarGroup<{ sans: string; mono: string }> = stylex.defineVars({
   sans: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
   mono: '"SF Mono", "Fira Code", "Cascadia Code", "Roboto Mono", ui-monospace, monospace',
 });

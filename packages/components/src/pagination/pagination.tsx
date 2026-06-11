@@ -6,11 +6,7 @@
 
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import type {
-  HTMLAttributes,
-  AnchorHTMLAttributes,
-  LiHTMLAttributes,
-} from 'react';
+import type { HTMLAttributes, AnchorHTMLAttributes, LiHTMLAttributes } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { styles } from './pagination.styles';
 
@@ -21,20 +17,11 @@ interface SxProps {
 // ── Root ────────────────────────────────────────────────────────────
 
 interface PaginationProps
-  extends Omit<HTMLAttributes<HTMLElement>, 'className' | 'style'>,
-    SxProps {}
+  extends Omit<HTMLAttributes<HTMLElement>, 'className' | 'style'>, SxProps {}
 
-export function Pagination({
-  sx: overrideSx,
-  children,
-  ...props
-}: PaginationProps) {
+export function Pagination({ sx: overrideSx, children, ...props }: PaginationProps) {
   return (
-    <nav
-      aria-label="pagination"
-      {...stylex.props(styles.root, overrideSx)}
-      {...props}
-    >
+    <nav aria-label="pagination" {...stylex.props(styles.root, overrideSx)} {...props}>
       {children}
     </nav>
   );
@@ -71,8 +58,7 @@ function PaginationItem({
 // ── Link (page number) ─────────────────────────────────────────────
 
 interface PaginationLinkProps
-  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>,
-    SxProps {
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>, SxProps {
   active?: boolean;
 }
 
@@ -96,8 +82,7 @@ function PaginationLink({
 // ── Previous / Next ────────────────────────────────────────────────
 
 interface PaginationStepProps
-  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>,
-    SxProps {
+  extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>, SxProps {
   disabled?: boolean;
 }
 
@@ -111,12 +96,7 @@ function PaginationPrevious({
     <a
       aria-label="Go to previous page"
       aria-disabled={disabled || undefined}
-      {...stylex.props(
-        styles.link,
-        styles.stepLink,
-        disabled && styles.linkDisabled,
-        overrideSx,
-      )}
+      {...stylex.props(styles.link, styles.stepLink, disabled && styles.linkDisabled, overrideSx)}
       {...props}
     >
       <ChevronLeftIcon size={14} />
@@ -135,12 +115,7 @@ function PaginationNext({
     <a
       aria-label="Go to next page"
       aria-disabled={disabled || undefined}
-      {...stylex.props(
-        styles.link,
-        styles.stepLink,
-        disabled && styles.linkDisabled,
-        overrideSx,
-      )}
+      {...stylex.props(styles.link, styles.stepLink, disabled && styles.linkDisabled, overrideSx)}
       {...props}
     >
       {children ?? 'Next'}

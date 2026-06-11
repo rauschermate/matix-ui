@@ -19,11 +19,7 @@ export function PaginationDefault() {
     <Pagination>
       <Pagination.List>
         <Pagination.Item>
-          <Pagination.Previous
-            href="#"
-            onClick={go(page - 1)}
-            disabled={page === 1}
-          />
+          <Pagination.Previous href="#" onClick={go(page - 1)} disabled={page === 1} />
         </Pagination.Item>
         {pages.map((p) => (
           <Pagination.Item key={p}>
@@ -36,20 +32,12 @@ export function PaginationDefault() {
           <Pagination.Ellipsis />
         </Pagination.Item>
         <Pagination.Item>
-          <Pagination.Link
-            href="#"
-            active={page === TOTAL_PAGES}
-            onClick={go(TOTAL_PAGES)}
-          >
+          <Pagination.Link href="#" active={page === TOTAL_PAGES} onClick={go(TOTAL_PAGES)}>
             {TOTAL_PAGES}
           </Pagination.Link>
         </Pagination.Item>
         <Pagination.Item>
-          <Pagination.Next
-            href="#"
-            onClick={go(page + 1)}
-            disabled={page === TOTAL_PAGES}
-          />
+          <Pagination.Next href="#" onClick={go(page + 1)} disabled={page === TOTAL_PAGES} />
         </Pagination.Item>
       </Pagination.List>
     </Pagination>
@@ -77,7 +65,9 @@ export function PaginationDisabled() {
           <Pagination.Previous disabled />
         </Pagination.Item>
         <Pagination.Item>
-          <Pagination.Link href="#" active>1</Pagination.Link>
+          <Pagination.Link href="#" active>
+            1
+          </Pagination.Link>
         </Pagination.Item>
         <Pagination.Item>
           <Pagination.Link href="#">2</Pagination.Link>

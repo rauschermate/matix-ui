@@ -198,36 +198,36 @@ const custom = stylex.create({
       </Menu.Popup>
     </Menu.Positioner>
   </Menu.Portal>
-</Menu.Root>
+</Menu.Root>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `Menu.Root` | `open` | `boolean` | — | Controlled open state |
-| `Menu.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
-| `Menu.Trigger` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
-| `Menu.Positioner` | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | Preferred side |
-| `Menu.Positioner` | `align` | `'start' \| 'center' \| 'end'` | `'start'` | Alignment along the side |
-| `Menu.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.Item` | `destructive` | `boolean` | `false` | Renders the item in a danger style |
-| `Menu.Item` | `disabled` | `boolean` | `false` | Disables the item |
-| `Menu.Item` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.Separator` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.GroupLabel` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.SubmenuTrigger` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.CheckboxItem` | `checked` | `boolean` | — | Checkbox checked state |
-| `Menu.CheckboxItem` | `onCheckedChange` | `(checked: boolean) => void` | — | Called when checked state changes |
-| `Menu.CheckboxItem` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.RadioGroup` | `value` | `string` | — | Selected radio value |
-| `Menu.RadioGroup` | `onValueChange` | `(value: string) => void` | — | Called when selection changes |
-| `Menu.RadioItem` | `value` | `string` | — | The value of this radio item |
-| `Menu.RadioItem` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.Group` | `children` | `ReactNode` | — | Group items |
-| `Menu.CheckboxItemIndicator` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Menu.RadioItemIndicator` | `sx` | `StyleXStyles` | — | StyleX style override |
+| Component                    | Prop              | Type                                     | Default         | Description                        |
+| ---------------------------- | ----------------- | ---------------------------------------- | --------------- | ---------------------------------- |
+| `Menu.Root`                  | `open`            | `boolean`                                | —               | Controlled open state              |
+| `Menu.Root`                  | `onOpenChange`    | `(open: boolean) => void`                | —               | Called when the open state changes |
+| `Menu.Trigger`               | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.Portal`                | `container`       | `HTMLElement`                            | `document.body` | Portal target                      |
+| `Menu.Positioner`            | `side`            | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`      | Preferred side                     |
+| `Menu.Positioner`            | `align`           | `'start' \| 'center' \| 'end'`           | `'start'`       | Alignment along the side           |
+| `Menu.Popup`                 | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.Item`                  | `destructive`     | `boolean`                                | `false`         | Renders the item in a danger style |
+| `Menu.Item`                  | `disabled`        | `boolean`                                | `false`         | Disables the item                  |
+| `Menu.Item`                  | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.Separator`             | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.GroupLabel`            | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.SubmenuTrigger`        | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.CheckboxItem`          | `checked`         | `boolean`                                | —               | Checkbox checked state             |
+| `Menu.CheckboxItem`          | `onCheckedChange` | `(checked: boolean) => void`             | —               | Called when checked state changes  |
+| `Menu.CheckboxItem`          | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.RadioGroup`            | `value`           | `string`                                 | —               | Selected radio value               |
+| `Menu.RadioGroup`            | `onValueChange`   | `(value: string) => void`                | —               | Called when selection changes      |
+| `Menu.RadioItem`             | `value`           | `string`                                 | —               | The value of this radio item       |
+| `Menu.RadioItem`             | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.Group`                 | `children`        | `ReactNode`                              | —               | Group items                        |
+| `Menu.CheckboxItemIndicator` | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| `Menu.RadioItemIndicator`    | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
 
 All sub-components forward additional props to their underlying Base UI elements.
 
@@ -240,13 +240,13 @@ All sub-components forward additional props to their underlying Base UI elements
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
+| Key               | Action                                                        |
+| ----------------- | ------------------------------------------------------------- |
 | `Enter` / `Space` | Opens the menu (on trigger) or activates the highlighted item |
-| `ArrowDown` | Moves highlight to the next item |
-| `ArrowUp` | Moves highlight to the previous item |
-| `ArrowRight` | Opens a submenu (on submenu trigger) |
-| `ArrowLeft` | Closes a submenu and returns to the parent menu |
-| `Escape` | Closes the menu |
-| `Home` | Moves highlight to the first item |
-| `End` | Moves highlight to the last item |
+| `ArrowDown`       | Moves highlight to the next item                              |
+| `ArrowUp`         | Moves highlight to the previous item                          |
+| `ArrowRight`      | Opens a submenu (on submenu trigger)                          |
+| `ArrowLeft`       | Closes a submenu and returns to the parent menu               |
+| `Escape`          | Closes the menu                                               |
+| `Home`            | Moves highlight to the first item                             |
+| `End`             | Moves highlight to the last item                              |

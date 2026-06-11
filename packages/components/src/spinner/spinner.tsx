@@ -18,17 +18,9 @@ interface SpinnerProps {
 
 // ── Component ──────────────────────────────────────────────────────
 
-export function Spinner({
-  size = 'md',
-  label = 'Loading\u2026',
-  sx: overrideSx,
-}: SpinnerProps) {
+export function Spinner({ size = 'md', label = 'Loading\u2026', sx: overrideSx }: SpinnerProps) {
   return (
-    <span
-      role="status"
-      aria-label={label}
-      {...stylex.props(styles.root, styles[size], overrideSx)}
-    >
+    <span role="status" aria-label={label} {...stylex.props(styles.root, styles[size], overrideSx)}>
       <svg
         viewBox="0 0 24 24"
         fill="none"

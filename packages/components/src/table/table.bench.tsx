@@ -29,7 +29,7 @@ describe('Table SSR benchmark', () => {
             </Table.Row>
           ))}
         </Table.Body>
-      </Table>
+      </Table>,
     );
   });
 });

@@ -69,24 +69,26 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
 ) {
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<Date | null>(defaultValue);
-  const selected = isControlled ? value ?? null : internalValue;
+  const selected = isControlled ? (value ?? null) : internalValue;
 
   // View month — anchored on the selected date, or today.
   const today = useMemo(() => startOfDay(new Date()), []);
-  const [viewMonth, setViewMonth] = useState<Date>(() =>
-    startOfMonth(selected ?? today),
-  );
+  const [viewMonth, setViewMonth] = useState<Date>(() => startOfMonth(selected ?? today));
 
   // Focused cell — the one users are navigating with the keyboard.
   const [focusedDate, setFocusedDate] = useState<Date>(() => selected ?? today);
   const shouldFocusRef = useRef(false);
 
-  // Keep view in sync if the controlled value jumps to a different month.
+  // Keep view in sync when the selected value jumps to a different month.
+  // Only react to `selected` changing — re-running on viewMonth changes would
+  // snap the view back and make month navigation impossible.
+  const prevSelectedRef = useRef(selected);
   useEffect(() => {
-    if (selected && !isSameMonth(selected, viewMonth)) {
+    if (selected && prevSelectedRef.current !== selected && !isSameMonth(selected, viewMonth)) {
       setViewMonth(startOfMonth(selected));
       setFocusedDate(selected);
     }
+    prevSelectedRef.current = selected;
   }, [selected, viewMonth]);
 
   const isDisabled = useCallback(
@@ -181,38 +183,44 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
         onKeyDown={handleKeyDown}
         {...stylex.props(styles.grid)}
       >
-        {weekdayLabels.map((label) => (
-          <div
-            key={label}
-            role="columnheader"
-            aria-label={label}
-            {...stylex.props(styles.weekday)}
-          >
-            {label.slice(0, 2)}
+        <div role="row" {...stylex.props(styles.row)}>
+          {weekdayLabels.map((label) => (
+            <div
+              key={label}
+              role="columnheader"
+              aria-label={label}
+              {...stylex.props(styles.weekday)}
+            >
+              {label.slice(0, 2)}
+            </div>
+          ))}
+        </div>
+
+        {Array.from({ length: Math.ceil(cells.length / 7) }, (_, w) => (
+          <div role="row" key={w} {...stylex.props(styles.row)}>
+            {cells.slice(w * 7, w * 7 + 7).map((date) => {
+              const outside = !isSameMonth(date, viewMonth);
+              const isToday = isSameDay(date, today);
+              const isSelected = selected != null && isSameDay(date, selected);
+              const disabled = isDisabled(date);
+              const focused = isSameDay(date, focusedDate);
+
+              return (
+                <DayCell
+                  key={date.toISOString()}
+                  date={date}
+                  outside={outside}
+                  isToday={isToday}
+                  isSelected={isSelected}
+                  disabled={disabled}
+                  focused={focused}
+                  shouldFocusRef={shouldFocusRef}
+                  onSelect={commit}
+                />
+              );
+            })}
           </div>
         ))}
-
-        {cells.map((date) => {
-          const outside = !isSameMonth(date, viewMonth);
-          const isToday = isSameDay(date, today);
-          const isSelected = selected != null && isSameDay(date, selected);
-          const disabled = isDisabled(date);
-          const focused = isSameDay(date, focusedDate);
-
-          return (
-            <DayCell
-              key={date.toISOString()}
-              date={date}
-              outside={outside}
-              isToday={isToday}
-              isSelected={isSelected}
-              disabled={disabled}
-              focused={focused}
-              shouldFocusRef={shouldFocusRef}
-              onSelect={commit}
-            />
-          );
-        })}
       </div>
     </div>
   );
@@ -250,11 +258,7 @@ function Header({
         <ChevronLeftIcon size={14} />
       </button>
 
-      <div
-        aria-live="polite"
-        aria-atomic="true"
-        {...stylex.props(styles.title)}
-      >
+      <div aria-live="polite" aria-atomic="true" {...stylex.props(styles.title)}>
         {formatMonthYear(viewMonth)}
       </div>
 

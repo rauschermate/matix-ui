@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import { Textarea } from './textarea';
@@ -14,7 +14,7 @@ describe('Textarea', () => {
       <label>
         Notes
         <Textarea />
-      </label>
+      </label>,
     );
     const results = await axe(container);
     expect(results).toHaveNoViolations();
@@ -32,7 +32,14 @@ describe('Textarea', () => {
 
   it('forwards ref', () => {
     let ref: HTMLTextAreaElement | null = null;
-    render(<Textarea aria-label="ref" ref={(el) => { ref = el; }} />);
+    render(
+      <Textarea
+        aria-label="ref"
+        ref={(el) => {
+          ref = el;
+        }}
+      />,
+    );
     expect(ref).toBeInstanceOf(HTMLTextAreaElement);
   });
 

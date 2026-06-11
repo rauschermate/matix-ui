@@ -39,7 +39,9 @@ import { Form } from '@matix/components/form';
   <Field label="Password" error="Password must be at least 8 characters.">
     <Input type="password" />
   </Field>
-  <Button type="submit" variant="solid">Sign in</Button>
+  <Button type="submit" variant="solid">
+    Sign in
+  </Button>
 </Form>
 ```
 
@@ -57,16 +59,16 @@ const custom = stylex.create({
     <Input placeholder="Search…" />
   </Field>
   <Button type="submit">Go</Button>
-</Form>
+</Form>;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Form content — typically `Field` components |
-| `onSubmit` | `React.FormEventHandler<HTMLFormElement>` | — | Submit handler |
+| Prop       | Type                                      | Default | Description                                 |
+| ---------- | ----------------------------------------- | ------- | ------------------------------------------- |
+| `sx`       | `StyleXStyles`                            | —       | StyleX style override                       |
+| `children` | `ReactNode`                               | —       | Form content — typically `Field` components |
+| `onSubmit` | `React.FormEventHandler<HTMLFormElement>` | —       | Submit handler                              |
 
 All other props are forwarded to the underlying `<form>` element.
 

@@ -51,7 +51,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
     const isControlled = value !== undefined;
     const [internalValue, setInternalValue] = useState<DateRange>(defaultValue);
     const [open, setOpen] = useState(false);
-    const selected = isControlled ? value ?? EMPTY_RANGE : internalValue;
+    const selected = isControlled ? (value ?? EMPTY_RANGE) : internalValue;
 
     const { animate } = useMatixConfig();
     const shouldAnimate = animate !== false;
@@ -89,10 +89,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
         <PopoverPrimitive.Portal>
           <PopoverPrimitive.Positioner sideOffset={6} align="start">
             <PopoverPrimitive.Popup
-              {...stylex.props(
-                popoverStyles.popup,
-                shouldAnimate && overlayAnimations.popup,
-              )}
+              {...stylex.props(popoverStyles.popup, shouldAnimate && overlayAnimations.popup)}
             >
               <DateRangeCalendar
                 value={selected}

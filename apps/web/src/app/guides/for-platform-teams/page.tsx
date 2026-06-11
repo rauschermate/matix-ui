@@ -10,47 +10,69 @@ export default function ForPlatformTeamsPage() {
   return (
     <article>
       <header style={{ marginBottom: '32px' }}>
-        <h1 style={{ fontSize: '28px', fontWeight: 700, letterSpacing: '-0.02em', marginBottom: '8px' }}>
+        <h1
+          style={{
+            fontSize: '28px',
+            fontWeight: 700,
+            letterSpacing: '-0.02em',
+            marginBottom: '8px',
+          }}
+        >
           For Platform Teams
         </h1>
         <p style={{ fontSize: '15px', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
-          How to wrap matix/ui components with constrained sx types, lock down tokens, restrict variants, and enforce design system compliance at compile time.
+          How to wrap matix/ui components with constrained sx types, lock down tokens, restrict
+          variants, and enforce design system compliance at compile time.
         </p>
       </header>
 
       <div className="md-content">
         <p className="md-p">
-          matix/ui is designed to be consumed directly by product engineers — but
-          it is equally designed to be wrapped by platform teams building internal
-          design systems on top of it. StyleX's type system makes style governance
-          a <strong>compiler feature, not a code review task.</strong>
+          matix/ui is designed to be consumed directly by product engineers — but it is equally
+          designed to be wrapped by platform teams building internal design systems on top of it.
+          StyleX's type system makes style governance a{' '}
+          <strong>compiler feature, not a code review task.</strong>
         </p>
         <p className="md-p">
-          This guide covers four patterns that platform teams use to prevent
-          design drift without manual review burden:
+          This guide covers four patterns that platform teams use to prevent design drift without
+          manual review burden:
         </p>
         <ol className="md-ol">
-          <li className="md-li">Constraining the <code className="md-inline-code">sx</code> prop with <code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code></li>
-          <li className="md-li">Token lockdown: publishing a fixed theme and blocking ad-hoc overrides</li>
-          <li className="md-li">Variant restriction: re-exporting components with narrowed variant sets</li>
-          <li className="md-li">TypeScript <code className="md-inline-code">satisfies</code> audit pattern for codebase-wide compliance</li>
+          <li className="md-li">
+            Constraining the <code className="md-inline-code">sx</code> prop with{' '}
+            <code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code>
+          </li>
+          <li className="md-li">
+            Token lockdown: publishing a fixed theme and blocking ad-hoc overrides
+          </li>
+          <li className="md-li">
+            Variant restriction: re-exporting components with narrowed variant sets
+          </li>
+          <li className="md-li">
+            TypeScript <code className="md-inline-code">satisfies</code> audit pattern for
+            codebase-wide compliance
+          </li>
         </ol>
 
         <hr className="md-hr" />
 
-        <h2 className="md-h2">1. Constraining the <code className="md-inline-code">sx</code> Prop</h2>
+        <h2 className="md-h2">
+          1. Constraining the <code className="md-inline-code">sx</code> Prop
+        </h2>
         <p className="md-p">
-          Every matix/ui component accepts an <code className="md-inline-code">sx</code> prop typed as{' '}
-          <code className="md-inline-code">StyleXStyles</code>, which allows overriding any CSS property.
-          When you re-export a component as part of your own design system, you
-          can narrow this type so product engineers can only override what you
-          permit.
+          Every matix/ui component accepts an <code className="md-inline-code">sx</code> prop typed
+          as <code className="md-inline-code">StyleXStyles</code>, which allows overriding any CSS
+          property. When you re-export a component as part of your own design system, you can narrow
+          this type so product engineers can only override what you permit.
         </p>
 
-        <h3 className="md-h3">Block specific properties with <code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code></h3>
+        <h3 className="md-h3">
+          Block specific properties with{' '}
+          <code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code>
+        </h3>
         <p className="md-p">
-          Use <code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code> to create a denylist. Any
-          property in the type argument becomes a compile-time error if a consumer
+          Use <code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code> to create a
+          denylist. Any property in the type argument becomes a compile-time error if a consumer
           tries to set it.
         </p>
 
@@ -102,7 +124,8 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
         <p className="md-p">
           With this wrapper in place, product engineers import{' '}
           <code className="md-inline-code">Button</code> from your design system package, never from{' '}
-          <code className="md-inline-code">@matix/components/button</code> directly. If they try to write:
+          <code className="md-inline-code">@matix/components/button</code> directly. If they try to
+          write:
         </p>
 
         <CodeBlock>{`// This is a compile-time error — not a runtime surprise or a lint rule
@@ -113,10 +136,13 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
 // type 'StyleXStylesWithout<{ backgroundColor: unknown; ... }>'
 `}</CodeBlock>
 
-        <h3 className="md-h3">Allow only specific properties with <code className="md-inline-code">StyleXStyles&lt;&gt;</code></h3>
+        <h3 className="md-h3">
+          Allow only specific properties with{' '}
+          <code className="md-inline-code">StyleXStyles&lt;&gt;</code>
+        </h3>
         <p className="md-p">
-          For tighter control, use an allowlist instead. Only the properties you
-          enumerate can be set — everything else is blocked.
+          For tighter control, use an allowlist instead. Only the properties you enumerate can be
+          set — everything else is blocked.
         </p>
 
         <CodeBlock>{`import type { StyleXStyles } from '@stylexjs/stylex';
@@ -137,19 +163,19 @@ interface DSCardProps {
 `}</CodeBlock>
 
         <p className="md-p">
-          This is the strictest mode — a product engineer can adjust the card's
-          external spacing to fit their layout, but cannot touch any visual
-          property.
+          This is the strictest mode — a product engineer can adjust the card's external spacing to
+          fit their layout, but cannot touch any visual property.
         </p>
 
         <hr className="md-hr" />
 
         <h2 className="md-h2">2. Token Lockdown</h2>
         <p className="md-p">
-          By default, any consumer with access to <code className="md-inline-code">@matix/tokens</code> and{' '}
-          <code className="md-inline-code">stylex.createTheme()</code> can create an ad-hoc theme override.
-          Platform teams often want to publish a single, approved theme and
-          prevent product teams from creating their own.
+          By default, any consumer with access to{' '}
+          <code className="md-inline-code">@matix/tokens</code> and{' '}
+          <code className="md-inline-code">stylex.createTheme()</code> can create an ad-hoc theme
+          override. Platform teams often want to publish a single, approved theme and prevent
+          product teams from creating their own.
         </p>
 
         <h3 className="md-h3">Step 1: Create and publish your fixed theme</h3>
@@ -196,9 +222,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
         <h3 className="md-h3">Step 3: Block direct imports from @matix/tokens in product code</h3>
         <p className="md-p">
-          Add an ESLint rule (or use a module boundary tool) to prevent product
-          engineers from importing <code className="md-inline-code">@matix/tokens</code> directly. This
-          ensures all theme customization goes through your design system package.
+          Add an ESLint rule (or use a module boundary tool) to prevent product engineers from
+          importing <code className="md-inline-code">@matix/tokens</code> directly. This ensures all
+          theme customization goes through your design system package.
         </p>
 
         <CodeBlock>{`// .eslintrc.js (in your product app or monorepo)
@@ -229,10 +255,12 @@ module.exports = {
         <h2 className="md-h2">3. Variant Restriction</h2>
         <p className="md-p">
           matix/ui's <code className="md-inline-code">Button</code> ships five variants:{' '}
-          <code className="md-inline-code">solid</code>, <code className="md-inline-code">outline</code>, <code className="md-inline-code">ghost</code>,{' '}
-          <code className="md-inline-code">soft</code>, and <code className="md-inline-code">link</code>. Your design system might only
-          sanction three of these. Re-exporting with a narrowed type is all you
-          need.
+          <code className="md-inline-code">solid</code>,{' '}
+          <code className="md-inline-code">outline</code>,{' '}
+          <code className="md-inline-code">ghost</code>,{' '}
+          <code className="md-inline-code">soft</code>, and{' '}
+          <code className="md-inline-code">link</code>. Your design system might only sanction three
+          of these. Re-exporting with a narrowed type is all you need.
         </p>
 
         <CodeBlock>{`// packages/design-system/src/button.tsx
@@ -288,25 +316,26 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
 `}</CodeBlock>
 
         <p className="md-p">
-          Now if a product engineer writes <code className="md-inline-code">variant="ghost"</code>, they get
-          a TypeScript error immediately — before any code review, before any CI
-          run.
+          Now if a product engineer writes <code className="md-inline-code">variant="ghost"</code>,
+          they get a TypeScript error immediately — before any code review, before any CI run.
         </p>
 
         <hr className="md-hr" />
 
-        <h2 className="md-h2">4. TypeScript <code className="md-inline-code">satisfies</code> Audit Pattern</h2>
+        <h2 className="md-h2">
+          4. TypeScript <code className="md-inline-code">satisfies</code> Audit Pattern
+        </h2>
         <p className="md-p">
-          The <code className="md-inline-code">satisfies</code> operator (TypeScript 4.9+) lets you audit
-          that a value conforms to a type without widening it. Combined with
-          StyleX types, this gives you a codebase-wide compliance check.
+          The <code className="md-inline-code">satisfies</code> operator (TypeScript 4.9+) lets you
+          audit that a value conforms to a type without widening it. Combined with StyleX types,
+          this gives you a codebase-wide compliance check.
         </p>
 
         <h3 className="md-h3">Auditing a component's style object</h3>
         <p className="md-p">
-          Use <code className="md-inline-code">satisfies</code> to verify that a style object only contains
-          approved properties. If a designer adds an unapproved property to a
-          shared style file, TypeScript will catch it immediately.
+          Use <code className="md-inline-code">satisfies</code> to verify that a style object only
+          contains approved properties. If a designer adds an unapproved property to a shared style
+          file, TypeScript will catch it immediately.
         </p>
 
         <CodeBlock>{`// packages/design-system/src/tokens/approved-overrides.ts
@@ -343,8 +372,8 @@ const buttonOverride = stylex.create({
 
         <h3 className="md-h3">Auditing a full design system component set</h3>
         <p className="md-p">
-          Use <code className="md-inline-code">satisfies</code> to verify that all your wrapped components
-          expose exactly the approved prop surface — no more, no fewer.
+          Use <code className="md-inline-code">satisfies</code> to verify that all your wrapped
+          components expose exactly the approved prop surface — no more, no fewer.
         </p>
 
         <CodeBlock>{`// packages/design-system/src/__tests__/compliance.ts
@@ -378,9 +407,8 @@ const _check: _ButtonCheck = true;
 
         <h3 className="md-h3">Automated audit via tsc</h3>
         <p className="md-p">
-          Add this audit file to your CI pipeline. Since it contains only type
-          assertions, it compiles in milliseconds and catches regressions
-          instantly.
+          Add this audit file to your CI pipeline. Since it contains only type assertions, it
+          compiles in milliseconds and catches regressions instantly.
         </p>
 
         <CodeBlock>{`# CI step — runs after build
@@ -393,8 +421,9 @@ tsc --noEmit --project packages/design-system/tsconfig.json
 
         <h2 className="md-h2">Full Example: A Complete Platform Button Wrapper</h2>
         <p className="md-p">
-          Putting all four patterns together — constrained <code className="md-inline-code">sx</code>,
-          locked tokens, restricted variants, and the satisfies audit:
+          Putting all four patterns together — constrained{' '}
+          <code className="md-inline-code">sx</code>, locked tokens, restricted variants, and the
+          satisfies audit:
         </p>
 
         <CodeBlock>{`// packages/design-system/src/button.tsx
@@ -478,40 +507,52 @@ export function Button({
         <hr className="md-hr" />
 
         <h2 className="md-h2">Summary</h2>
-        <div className="md-table-wrap"><table className="md-table">
-          <thead>
-            <tr>
-              <th className="md-th">Pattern</th>
-              <th className="md-th">What it prevents</th>
-              <th className="md-th">How it's enforced</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td className="md-td"><code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code></td>
-              <td className="md-td">Overriding locked visual properties</td>
-              <td className="md-td">TypeScript compile error</td>
-            </tr>
-            <tr>
-              <td className="md-td">Token lockdown</td>
-              <td className="md-td">Ad-hoc <code className="md-inline-code">createTheme()</code> calls</td>
-              <td className="md-td">ESLint <code className="md-inline-code">no-restricted-imports</code></td>
-            </tr>
-            <tr>
-              <td className="md-td">Variant restriction</td>
-              <td className="md-td">Using unsanctioned component variants</td>
-              <td className="md-td">TypeScript compile error</td>
-            </tr>
-            <tr>
-              <td className="md-td"><code className="md-inline-code">satisfies</code> audit</td>
-              <td className="md-td">API surface drift over time</td>
-              <td className="md-td"><code className="md-inline-code">tsc --noEmit</code> in CI</td>
-            </tr>
-          </tbody>
-        </table></div>
+        <div className="md-table-wrap">
+          <table className="md-table">
+            <thead>
+              <tr>
+                <th className="md-th">Pattern</th>
+                <th className="md-th">What it prevents</th>
+                <th className="md-th">How it's enforced</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className="md-td">
+                  <code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code>
+                </td>
+                <td className="md-td">Overriding locked visual properties</td>
+                <td className="md-td">TypeScript compile error</td>
+              </tr>
+              <tr>
+                <td className="md-td">Token lockdown</td>
+                <td className="md-td">
+                  Ad-hoc <code className="md-inline-code">createTheme()</code> calls
+                </td>
+                <td className="md-td">
+                  ESLint <code className="md-inline-code">no-restricted-imports</code>
+                </td>
+              </tr>
+              <tr>
+                <td className="md-td">Variant restriction</td>
+                <td className="md-td">Using unsanctioned component variants</td>
+                <td className="md-td">TypeScript compile error</td>
+              </tr>
+              <tr>
+                <td className="md-td">
+                  <code className="md-inline-code">satisfies</code> audit
+                </td>
+                <td className="md-td">API surface drift over time</td>
+                <td className="md-td">
+                  <code className="md-inline-code">tsc --noEmit</code> in CI
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
         <p className="md-p">
-          All four patterns enforce at compile time. No runtime checks, no custom
-          ESLint plugins to maintain, no code review checklists.
+          All four patterns enforce at compile time. No runtime checks, no custom ESLint plugins to
+          maintain, no code review checklists.
         </p>
       </div>
     </article>

@@ -1,10 +1,6 @@
 import { Sidebar } from '@/components/sidebar';
 
-export default function GuidesLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function GuidesLayout({ children }: { children: React.ReactNode }) {
   return (
     <div
       style={{

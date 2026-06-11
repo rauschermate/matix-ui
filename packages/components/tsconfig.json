@@ -2,7 +2,11 @@
   "extends": "../../tsconfig.json",
   "compilerOptions": {
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    // 44 components × stylex.create exports make isolatedDeclarations
+    // impractical here (annotating them erases StyleX's inferred key types).
+    // tokens and core keep it on — they are the stable public dts surface.
+    "isolatedDeclarations": false
   },
   "include": ["src"]
 }

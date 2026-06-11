@@ -135,13 +135,13 @@ function Button({ size }) {
 
 **Examples:**
 
-| Behavior | ✗ JS approach | ✓ CSS approach |
-|---|---|---|
-| Hover style | `onMouseEnter` → `setState` → conditional class | `:hover` pseudo-class in StyleX |
-| Dark mode | React context + conditional styles | `@media (prefers-color-scheme: dark)` in token `defineVars` |
-| Reduced motion | `useReducedMotion()` hook → conditional | `@media (prefers-reduced-motion: reduce)` in animation styles |
-| Focus ring | `onFocus`/`onBlur` → state | `:focus-visible` pseudo-class in StyleX |
-| Disabled opacity | JS conditional in render | Base UI's `data-disabled` + `:is([data-disabled])` or state callback |
+| Behavior         | ✗ JS approach                                   | ✓ CSS approach                                                       |
+| ---------------- | ----------------------------------------------- | -------------------------------------------------------------------- |
+| Hover style      | `onMouseEnter` → `setState` → conditional class | `:hover` pseudo-class in StyleX                                      |
+| Dark mode        | React context + conditional styles              | `@media (prefers-color-scheme: dark)` in token `defineVars`          |
+| Reduced motion   | `useReducedMotion()` hook → conditional         | `@media (prefers-reduced-motion: reduce)` in animation styles        |
+| Focus ring       | `onFocus`/`onBlur` → state                      | `:focus-visible` pseudo-class in StyleX                              |
+| Disabled opacity | JS conditional in render                        | Base UI's `data-disabled` + `:is([data-disabled])` or state callback |
 
 ### 3.6 Uncontrolled by Default
 
@@ -175,15 +175,15 @@ const [value, setValue] = useState('apple');
 
 For quick reference during code review:
 
-| Question | If yes → | If no → |
-|---|---|---|
-| Does this component need React Context? | Justify in PR (overlay components only) | Do not add |
-| Does this component need useState? | Justify in PR (must be required by Base UI or genuinely stateful) | Do not add |
-| Am I creating an object/array/closure in render? | Move it outside or memoize with justification | Good |
-| Am I using the `style` prop for visual properties? | Move to StyleX | Allowed only for dynamic computed values |
-| Can this behavior be expressed in CSS? | Use CSS | Justify JS approach in comment |
-| Is this component controlled by default? | Switch to uncontrolled default | Good |
-| Am I adding a new prop? | Demonstrate the use case | Good |
+| Question                                           | If yes →                                                          | If no →                                  |
+| -------------------------------------------------- | ----------------------------------------------------------------- | ---------------------------------------- |
+| Does this component need React Context?            | Justify in PR (overlay components only)                           | Do not add                               |
+| Does this component need useState?                 | Justify in PR (must be required by Base UI or genuinely stateful) | Do not add                               |
+| Am I creating an object/array/closure in render?   | Move it outside or memoize with justification                     | Good                                     |
+| Am I using the `style` prop for visual properties? | Move to StyleX                                                    | Allowed only for dynamic computed values |
+| Can this behavior be expressed in CSS?             | Use CSS                                                           | Justify JS approach in comment           |
+| Is this component controlled by default?           | Switch to uncontrolled default                                    | Good                                     |
+| Am I adding a new prop?                            | Demonstrate the use case                                          | Good                                     |
 
 ---
 
@@ -211,17 +211,22 @@ packages/tokens/src/
 
 #### Token Strategy: defineVars vs defineConsts
 
+> **Amended 2026-06:** the theme system (Liquid Glass, Neumorph, Claymorphic, density
+> presets) needs to override spacing, radii, typography, shadows and surface tokens, so
+> those are `defineVars` in the implementation. Only `motion` and `z-index` — which no
+> theme touches — use `defineConsts` as originally planned.
+
 Performance-critical decision: `defineConsts` values are inlined at compile time — zero CSS variables, zero browser overhead. `defineVars` creates CSS custom properties that can be overridden via `createTheme`.
 
-| Token Category | API | Rationale |
-|---|---|---|
-| Colors | `defineVars` | Must be themeable (light/dark/high-contrast) |
-| Shadows | `defineVars` | Change between light and dark modes |
-| Spacing | `defineConsts` | Fixed scale, no reason to theme |
-| Radii | `defineConsts` | Fixed scale |
-| Typography | `defineConsts` | Fixed scale |
-| Motion | `defineConsts` | Fixed durations and easings |
-| Z-index | `defineConsts` | Fixed scale |
+| Token Category | API            | Rationale                                    |
+| -------------- | -------------- | -------------------------------------------- |
+| Colors         | `defineVars`   | Must be themeable (light/dark/high-contrast) |
+| Shadows        | `defineVars`   | Change between light and dark modes          |
+| Spacing        | `defineConsts` | Fixed scale, no reason to theme              |
+| Radii          | `defineConsts` | Fixed scale                                  |
+| Typography     | `defineConsts` | Fixed scale                                  |
+| Motion         | `defineConsts` | Fixed durations and easings                  |
+| Z-index        | `defineConsts` | Fixed scale                                  |
 
 This keeps the CSS variable count minimal. Only ~30–40 CSS variables total (colors + shadows), well within the browser performance threshold the StyleX team warns about.
 
@@ -234,41 +239,41 @@ Colors respond to `prefers-color-scheme` and `forced-colors` via CSS media queri
 import * as stylex from '@stylexjs/stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
-const HC   = '@media (forced-colors: active)';
+const HC = '@media (forced-colors: active)';
 
 export const colors = stylex.defineVars({
   // Backgrounds
-  bgBase:        { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas' },
-  bgSubtle:      { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'Canvas' },
-  bgMuted:       { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'Canvas' },
-  bgInverse:     { default: '#09090b', [DARK]: '#fafafa', [HC]: 'Canvas' },
+  bgBase: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'Canvas' },
+  bgMuted: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'Canvas' },
+  bgInverse: { default: '#09090b', [DARK]: '#fafafa', [HC]: 'Canvas' },
 
   // Foregrounds
-  fgBase:        { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
-  fgSubtle:      { default: '#3f3f46', [DARK]: '#a1a1aa', [HC]: 'CanvasText' },
-  fgMuted:       { default: '#71717a', [DARK]: '#71717a', [HC]: 'GrayText' },
-  fgInverse:     { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
+  fgBase: { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
+  fgSubtle: { default: '#3f3f46', [DARK]: '#a1a1aa', [HC]: 'CanvasText' },
+  fgMuted: { default: '#71717a', [DARK]: '#71717a', [HC]: 'GrayText' },
+  fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
 
   // Accent
-  accent:        { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
-  accentFg:      { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText' },
-  accentHover:   { default: '#27272a', [DARK]: '#e4e4e7', [HC]: 'Highlight' },
-  accentActive:  { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'Highlight' },
+  accent: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
+  accentFg: { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText' },
+  accentHover: { default: '#27272a', [DARK]: '#e4e4e7', [HC]: 'Highlight' },
+  accentActive: { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'Highlight' },
 
   // Semantic
-  destructive:   { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText' },
+  destructive: { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText' },
   destructiveFg: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'HighlightText' },
-  success:       { default: '#22c55e', [DARK]: '#16a34a', [HC]: 'LinkText' },
-  warning:       { default: '#f59e0b', [DARK]: '#d97706', [HC]: 'LinkText' },
-  info:          { default: '#3b82f6', [DARK]: '#2563eb', [HC]: 'LinkText' },
+  success: { default: '#22c55e', [DARK]: '#16a34a', [HC]: 'LinkText' },
+  warning: { default: '#f59e0b', [DARK]: '#d97706', [HC]: 'LinkText' },
+  info: { default: '#3b82f6', [DARK]: '#2563eb', [HC]: 'LinkText' },
 
   // Borders
-  border:        { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
-  borderSubtle:  { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'CanvasText' },
-  borderFocus:   { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
+  border: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
+  borderSubtle: { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'CanvasText' },
+  borderFocus: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
 
   // Overlays
-  overlay:       { default: 'rgba(0,0,0,0.5)', [DARK]: 'rgba(0,0,0,0.7)', [HC]: 'rgba(0,0,0,0.8)' },
+  overlay: { default: 'rgba(0,0,0,0.5)', [DARK]: 'rgba(0,0,0,0.7)', [HC]: 'rgba(0,0,0,0.8)' },
 });
 ```
 
@@ -281,15 +286,15 @@ export const colors = stylex.defineVars({
 import * as stylex from '@stylexjs/stylex';
 
 export const motion = stylex.defineConsts({
-  durationFast:    '100ms',
-  durationNormal:  '150ms',
-  durationSlow:    '250ms',
-  durationSluggish:'400ms',
+  durationFast: '100ms',
+  durationNormal: '150ms',
+  durationSlow: '250ms',
+  durationSluggish: '400ms',
 
-  easingDefault:   'cubic-bezier(0.16, 1, 0.3, 1)',     // ease-out-expo
-  easingEmphasis:  'cubic-bezier(0.34, 1.56, 0.64, 1)', // overshoot
-  easingDecelerate:'cubic-bezier(0, 0, 0.2, 1)',
-  easingAccelerate:'cubic-bezier(0.4, 0, 1, 1)',
+  easingDefault: 'cubic-bezier(0.16, 1, 0.3, 1)', // ease-out-expo
+  easingEmphasis: 'cubic-bezier(0.34, 1.56, 0.64, 1)', // overshoot
+  easingDecelerate: 'cubic-bezier(0, 0, 0.2, 1)',
+  easingAccelerate: 'cubic-bezier(0.4, 0, 1, 1)',
 });
 ```
 
@@ -416,9 +421,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
  * PUBLIC: Convert StyleX styles to a className string.
  * Exported from @matix/core for consumer use.
  */
-export function sx(
-  ...styles: (StyleXStyles | false | null | undefined)[]
-): string | undefined {
+export function sx(...styles: (StyleXStyles | false | null | undefined)[]): string | undefined {
   return stylex.props(...styles.filter(Boolean)).className ?? undefined;
 }
 
@@ -435,7 +438,7 @@ export function sx(
  */
 export function sxState<S extends Record<string, boolean>>(
   base: StyleXStyles,
-  stateMap: Partial<Record<keyof S, StyleXStyles>>
+  stateMap: Partial<Record<keyof S, StyleXStyles>>,
 ): (state: S) => string | undefined {
   return (state: S) => {
     const active = Object.entries(stateMap)
@@ -449,10 +452,7 @@ export function sxState<S extends Record<string, boolean>>(
  * INTERNAL: Merge StyleX styles with an optional consumer override.
  * Consumer styles always win (StyleX deterministic resolution).
  */
-export function sxMerge(
-  internal: StyleXStyles,
-  override?: StyleXStyles
-): StyleXStyles[] {
+export function sxMerge(internal: StyleXStyles, override?: StyleXStyles): StyleXStyles[] {
   return override ? [internal, override] : [internal];
 }
 ```
@@ -469,27 +469,27 @@ import * as stylex from '@stylexjs/stylex';
 
 export const fadeIn = stylex.keyframes({
   from: { opacity: 0 },
-  to:   { opacity: 1 },
+  to: { opacity: 1 },
 });
 
 export const fadeOut = stylex.keyframes({
   from: { opacity: 1 },
-  to:   { opacity: 0 },
+  to: { opacity: 0 },
 });
 
 export const scaleIn = stylex.keyframes({
   from: { opacity: 0, transform: 'scale(0.95)' },
-  to:   { opacity: 1, transform: 'scale(1)' },
+  to: { opacity: 1, transform: 'scale(1)' },
 });
 
 export const slideInFromTop = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(-4px)' },
-  to:   { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
 });
 
 export const slideInFromBottom = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(4px)' },
-  to:   { opacity: 1, transform: 'translateY(0)' },
+  to: { opacity: 1, transform: 'translateY(0)' },
 });
 ```
 
@@ -590,41 +590,41 @@ Components are explicitly categorized by whether they require client-side JavaSc
 
 These render entirely on the server. They ship no JavaScript to the browser.
 
-| Component | Notes |
-|---|---|
-| Badge | Pure styled `<span>` |
-| Separator | Pure styled `<hr>` |
-| Card | Pure styled container |
-| Skeleton | CSS-only pulse animation |
-| Kbd | Pure styled `<kbd>` |
-| Code | Pure styled `<code>` |
-| VisuallyHidden | Pure styled `<span>` |
-| Avatar | Image with CSS fallback |
-| AlertBanner | Pure styled container (no dismiss) |
-| Table | Semantic `<table>` with styles |
-| Spinner | CSS-only rotating SVG |
+| Component      | Notes                              |
+| -------------- | ---------------------------------- |
+| Badge          | Pure styled `<span>`               |
+| Separator      | Pure styled `<hr>`                 |
+| Card           | Pure styled container              |
+| Skeleton       | CSS-only pulse animation           |
+| Kbd            | Pure styled `<kbd>`                |
+| Code           | Pure styled `<code>`               |
+| VisuallyHidden | Pure styled `<span>`               |
+| Avatar         | Image with CSS fallback            |
+| AlertBanner    | Pure styled container (no dismiss) |
+| Table          | Semantic `<table>` with styles     |
+| Spinner        | CSS-only rotating SVG              |
 
 **Client Components (require `"use client"`)**
 
 These use hooks, event handlers, or Base UI primitives that require hydration.
 
-| Component | Reason |
-|---|---|
-| Button | Base UI `Button` primitive (keyboard/press handling) |
-| Toggle | State management |
-| Input, Textarea | Base UI `Input` (focus, validation) |
-| Checkbox, Switch, RadioGroup | Base UI primitives (checked state) |
-| Slider, NumberField | Base UI primitives (value state) |
-| Select, Combobox | Base UI primitives (popup, keyboard nav) |
-| Dialog, AlertDialog | Base UI primitives (focus trap, portal) |
-| Popover, Tooltip | Base UI primitives (positioning, portal) |
-| Menu | Base UI primitives (keyboard nav, submenus) |
-| Tabs, Accordion, Collapsible | Base UI primitives (open/close state) |
-| ScrollArea | Base UI primitive (scroll tracking) |
-| Toast | Timer, dismiss handling |
-| Progress | Base UI primitive (value tracking) |
-| Field, Form | Validation state |
-| All charts | uPlot lifecycle (useRef, useEffect) |
+| Component                    | Reason                                               |
+| ---------------------------- | ---------------------------------------------------- |
+| Button                       | Base UI `Button` primitive (keyboard/press handling) |
+| Toggle                       | State management                                     |
+| Input, Textarea              | Base UI `Input` (focus, validation)                  |
+| Checkbox, Switch, RadioGroup | Base UI primitives (checked state)                   |
+| Slider, NumberField          | Base UI primitives (value state)                     |
+| Select, Combobox             | Base UI primitives (popup, keyboard nav)             |
+| Dialog, AlertDialog          | Base UI primitives (focus trap, portal)              |
+| Popover, Tooltip             | Base UI primitives (positioning, portal)             |
+| Menu                         | Base UI primitives (keyboard nav, submenus)          |
+| Tabs, Accordion, Collapsible | Base UI primitives (open/close state)                |
+| ScrollArea                   | Base UI primitive (scroll tracking)                  |
+| Toast                        | Timer, dismiss handling                              |
+| Progress                     | Base UI primitive (value tracking)                   |
+| Field, Form                  | Validation state                                     |
+| All charts                   | uPlot lifecycle (useRef, useEffect)                  |
 
 #### Component Template — Client Component (Lightweight)
 
@@ -847,9 +847,9 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  xs: { paddingBlock: '4px',  paddingInline: '8px',  fontSize: '12px', borderRadius: '4px' },
-  sm: { paddingBlock: '6px',  paddingInline: '12px', fontSize: '13px', borderRadius: '5px' },
-  md: { paddingBlock: '8px',  paddingInline: '16px', fontSize: '14px', borderRadius: '6px' },
+  xs: { paddingBlock: '4px', paddingInline: '8px', fontSize: '12px', borderRadius: '4px' },
+  sm: { paddingBlock: '6px', paddingInline: '12px', fontSize: '13px', borderRadius: '5px' },
+  md: { paddingBlock: '8px', paddingInline: '16px', fontSize: '14px', borderRadius: '6px' },
   lg: { paddingBlock: '10px', paddingInline: '20px', fontSize: '15px', borderRadius: '8px' },
 
   // ── States ──
@@ -914,60 +914,60 @@ export default {
 
 These are the building blocks that other components depend on.
 
-| Component | Base UI Primitive | RSC-Safe | Notes |
-|---|---|---|---|
-| Button | `Button` | No | Variants: solid, outline, ghost, soft, link. Sizes: xs–lg. Icon support. |
-| Toggle | `Toggle` | No | Pressed/unpressed states |
-| Separator | — | **Yes** | Pure StyleX, no Base UI needed |
-| Badge | — | **Yes** | Pure StyleX |
-| Avatar | — | **Yes** | Image with CSS fallback initials |
-| Skeleton | — | **Yes** | CSS-only pulse animation |
-| Spinner | — | **Yes** | CSS-only rotating SVG |
-| VisuallyHidden | — | **Yes** | Accessibility utility |
+| Component      | Base UI Primitive | RSC-Safe | Notes                                                                    |
+| -------------- | ----------------- | -------- | ------------------------------------------------------------------------ |
+| Button         | `Button`          | No       | Variants: solid, outline, ghost, soft, link. Sizes: xs–lg. Icon support. |
+| Toggle         | `Toggle`          | No       | Pressed/unpressed states                                                 |
+| Separator      | —                 | **Yes**  | Pure StyleX, no Base UI needed                                           |
+| Badge          | —                 | **Yes**  | Pure StyleX                                                              |
+| Avatar         | —                 | **Yes**  | Image with CSS fallback initials                                         |
+| Skeleton       | —                 | **Yes**  | CSS-only pulse animation                                                 |
+| Spinner        | —                 | **Yes**  | CSS-only rotating SVG                                                    |
+| VisuallyHidden | —                 | **Yes**  | Accessibility utility                                                    |
 
 ### Priority 2 — Input & Forms (Week 3–6)
 
-| Component | Base UI Primitive | RSC-Safe | Notes |
-|---|---|---|---|
-| Input | `Input` | No | Sizes, adornments (prefix/suffix slots) |
-| Textarea | — | No | Auto-resize variant |
-| Checkbox | `Checkbox` | No | Indeterminate support |
-| Switch | `Switch` | No | |
-| RadioGroup | `RadioGroup` | No | |
-| Slider | `Slider` | No | Range support |
-| Select | `Select` | No | Single + multi-select, data-driven |
-| Combobox | `Combobox` | No | Autocomplete, async loading |
-| NumberField | `NumberField` | No | Increment/decrement buttons |
-| Field | `Field` | No | Label, description, error message wrapper |
-| Form | — | No | Thin wrapper for form validation integration |
+| Component   | Base UI Primitive | RSC-Safe | Notes                                        |
+| ----------- | ----------------- | -------- | -------------------------------------------- |
+| Input       | `Input`           | No       | Sizes, adornments (prefix/suffix slots)      |
+| Textarea    | —                 | No       | Auto-resize variant                          |
+| Checkbox    | `Checkbox`        | No       | Indeterminate support                        |
+| Switch      | `Switch`          | No       |                                              |
+| RadioGroup  | `RadioGroup`      | No       |                                              |
+| Slider      | `Slider`          | No       | Range support                                |
+| Select      | `Select`          | No       | Single + multi-select, data-driven           |
+| Combobox    | `Combobox`        | No       | Autocomplete, async loading                  |
+| NumberField | `NumberField`     | No       | Increment/decrement buttons                  |
+| Field       | `Field`           | No       | Label, description, error message wrapper    |
+| Form        | —                 | No       | Thin wrapper for form validation integration |
 
 ### Priority 3 — Overlay & Navigation (Week 5–8)
 
-| Component | Base UI Primitive | RSC-Safe | Notes |
-|---|---|---|---|
-| Dialog | `Dialog` | No | Modal + non-modal |
-| AlertDialog | `AlertDialog` | No | Confirmation dialogs |
-| Popover | `Popover` | No | Positioning, arrow |
-| Tooltip | `Tooltip` | No | Hover + focus, delay configuration |
-| Menu | `Menu` | No | Context menu, dropdown menu, nested submenus |
-| Tabs | `Tabs` | No | Horizontal + vertical |
-| Accordion | `Accordion` | No | Single + multiple open |
-| NavigationMenu | — | No | Built from Menu primitives |
-| Collapsible | `Collapsible` | No | Animated expand/collapse |
-| ScrollArea | `ScrollArea` | No | Custom scrollbars |
+| Component      | Base UI Primitive | RSC-Safe | Notes                                        |
+| -------------- | ----------------- | -------- | -------------------------------------------- |
+| Dialog         | `Dialog`          | No       | Modal + non-modal                            |
+| AlertDialog    | `AlertDialog`     | No       | Confirmation dialogs                         |
+| Popover        | `Popover`         | No       | Positioning, arrow                           |
+| Tooltip        | `Tooltip`         | No       | Hover + focus, delay configuration           |
+| Menu           | `Menu`            | No       | Context menu, dropdown menu, nested submenus |
+| Tabs           | `Tabs`            | No       | Horizontal + vertical                        |
+| Accordion      | `Accordion`       | No       | Single + multiple open                       |
+| NavigationMenu | —                 | No       | Built from Menu primitives                   |
+| Collapsible    | `Collapsible`     | No       | Animated expand/collapse                     |
+| ScrollArea     | `ScrollArea`      | No       | Custom scrollbars                            |
 
 ### Priority 4 — Feedback & Data Display (Week 7–10)
 
-| Component | Base UI Primitive | RSC-Safe | Notes |
-|---|---|---|---|
-| Toast | — | No | Stacking, auto-dismiss, swipe-to-dismiss |
-| Progress | `Progress` | No | Linear bar |
-| AlertBanner | `Alert` | **Yes** | Info, warning, error, success (no dismiss) |
-| Card | — | **Yes** | Pure StyleX |
-| Table | — | **Yes** | Semantic HTML table with StyleX |
-| DataTable | — | No | Integration point for TanStack Table |
-| Kbd | — | **Yes** | Keyboard shortcut display |
-| Code | — | **Yes** | Inline code styling |
+| Component   | Base UI Primitive | RSC-Safe | Notes                                      |
+| ----------- | ----------------- | -------- | ------------------------------------------ |
+| Toast       | —                 | No       | Stacking, auto-dismiss, swipe-to-dismiss   |
+| Progress    | `Progress`        | No       | Linear bar                                 |
+| AlertBanner | `Alert`           | **Yes**  | Info, warning, error, success (no dismiss) |
+| Card        | —                 | **Yes**  | Pure StyleX                                |
+| Table       | —                 | **Yes**  | Semantic HTML table with StyleX            |
+| DataTable   | —                 | No       | Integration point for TanStack Table       |
+| Kbd         | —                 | **Yes**  | Keyboard shortcut display                  |
+| Code        | —                 | **Yes**  | Inline code styling                        |
 
 ### Priority 5 — Charts (Separate Design Doc)
 
@@ -1001,12 +1001,12 @@ import { defineConfig } from 'tsdown';
 
 export default defineConfig({
   entry: {
-    'button/index':    'src/button/index.ts',
-    'dialog/index':    'src/dialog/index.ts',
-    'select/index':    'src/select/index.ts',
-    'badge/index':     'src/badge/index.ts',
+    'button/index': 'src/button/index.ts',
+    'dialog/index': 'src/dialog/index.ts',
+    'select/index': 'src/select/index.ts',
+    'badge/index': 'src/badge/index.ts',
     // ... per-component entry points
-    'index':           'src/index.ts',
+    index: 'src/index.ts',
   },
   format: 'esm',
   dts: true,
@@ -1045,25 +1045,25 @@ For the registry distribution, consumers have StyleX configured in their own bui
   "exports": {
     "./button": {
       "import": "./dist/button/index.js",
-      "types": "./dist/button/index.d.ts"
+      "types": "./dist/button/index.d.ts",
     },
     "./badge": {
       "import": "./dist/badge/index.js",
-      "types": "./dist/badge/index.d.ts"
+      "types": "./dist/badge/index.d.ts",
     },
     "./dialog": {
       "import": "./dist/dialog/index.js",
-      "types": "./dist/dialog/index.d.ts"
+      "types": "./dist/dialog/index.d.ts",
     },
     // ... every component
-    "./globals.css": "./dist/globals.css"
+    "./globals.css": "./dist/globals.css",
   },
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18",
     "@stylexjs/stylex": ">=0.10.0",
-    "@base-ui/react": ">=1.0.0"
-  }
+    "@base-ui/react": ">=1.0.0",
+  },
 }
 ```
 
@@ -1077,21 +1077,21 @@ For the registry distribution, consumers have StyleX configured in their own bui
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**"],
-      "inputs": ["src/**", "tsdown.config.ts", "package.json"]
+      "inputs": ["src/**", "tsdown.config.ts", "package.json"],
     },
     "test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
     },
     "bench": {
-      "dependsOn": ["build"]
+      "dependsOn": ["build"],
     },
     "dev": {
       "cache": false,
-      "persistent": true
+      "persistent": true,
     },
     "lint": {},
-    "format": {}
-  }
+    "format": {},
+  },
 }
 ```
 
@@ -1099,19 +1099,19 @@ For the registry distribution, consumers have StyleX configured in their own bui
 
 ## 7. Dev Tooling
 
-| Tool | Purpose | Configuration |
-|---|---|---|
-| **Bun** | Package manager + runtime | `bun.lock`, workspaces in root `package.json` |
-| **Turborepo** | Build orchestration + caching | `turbo.json` |
-| **tsdown** | Library bundling (Rolldown-powered) | Per-package `tsdown.config.ts` |
-| **Next.js 15** | Docs site (App Router + RSC) | `apps/web/next.config.ts` |
-| **Vitest** | Unit + integration testing | `vitest.config.ts` at root |
-| **Oxlint** | Linting (Rust-native) | `oxlint.config.ts` |
-| **Oxfmt** | Formatting (Rust-native) | `oxfmt.config.ts` |
-| **StyleX** | Styling (Babel plugin for tsdown, PostCSS plugin for Next.js) | Per-app/package config |
-| **TypeScript 5.8+** | Type checking | `tsconfig.json` with isolated declarations |
-| **Changesets** | Version management + changelogs | `.changeset/config.json` |
-| **GitHub Actions** | CI/CD | `.github/workflows/` |
+| Tool                | Purpose                                                       | Configuration                                 |
+| ------------------- | ------------------------------------------------------------- | --------------------------------------------- |
+| **Bun**             | Package manager + runtime                                     | `bun.lock`, workspaces in root `package.json` |
+| **Turborepo**       | Build orchestration + caching                                 | `turbo.json`                                  |
+| **tsdown**          | Library bundling (Rolldown-powered)                           | Per-package `tsdown.config.ts`                |
+| **Next.js 15**      | Docs site (App Router + RSC)                                  | `apps/web/next.config.ts`                     |
+| **Vitest**          | Unit + integration testing                                    | `vitest.config.ts` at root                    |
+| **Oxlint**          | Linting (Rust-native)                                         | `oxlint.config.ts`                            |
+| **Oxfmt**           | Formatting (Rust-native)                                      | `oxfmt.config.ts`                             |
+| **StyleX**          | Styling (Babel plugin for tsdown, PostCSS plugin for Next.js) | Per-app/package config                        |
+| **TypeScript 5.8+** | Type checking                                                 | `tsconfig.json` with isolated declarations    |
+| **Changesets**      | Version management + changelogs                               | `.changeset/config.json`                      |
+| **GitHub Actions**  | CI/CD                                                         | `.github/workflows/`                          |
 
 ### CI Pipeline
 
@@ -1141,13 +1141,18 @@ jobs:
 
 ### Bundle Size Budgets
 
-| Package | Budget (minified + gzipped) |
-|---|---|
-| `@matix/tokens` | < 0 KB (compiles away) |
-| `@matix/core` | < 2 KB |
-| Any single component | < 5 KB (excluding peers) |
-| `@matix/charts` (per chart) | < 2 KB wrapper + 15 KB uPlot (shared) |
-| Full library (all components) | < 45 KB |
+> **Amended 2026-06:** budgets recalibrated for 44 components (the original table predates
+> the date pickers, drawer, navigation and pagination components): full library < 60 KB,
+> `@matix/core` < 2.5 KB. The 5 KB per-component budget stands, with documented exceptions
+> for `date-picker` / `date-range-picker` in `scripts/check-bundle-size.mjs`.
+
+| Package                       | Budget (minified + gzipped)           |
+| ----------------------------- | ------------------------------------- |
+| `@matix/tokens`               | < 0 KB (compiles away)                |
+| `@matix/core`                 | < 2 KB                                |
+| Any single component          | < 5 KB (excluding peers)              |
+| `@matix/charts` (per chart)   | < 2 KB wrapper + 15 KB uPlot (shared) |
+| Full library (all components) | < 45 KB                               |
 
 ---
 
@@ -1161,15 +1166,15 @@ We do not set hard thresholds that block CI on day one. Instead, we establish a 
 
 ### What We Measure
 
-| Metric | Tool | Aspirational Target | Regression Policy |
-|---|---|---|---|
-| Time to first render (single instance) | Vitest + `performance.now()` | < 1ms | Must not regress > 10% from baseline |
-| Time to render 1000 instances | Vitest + `performance.now()` | < 50ms | Must not regress > 10% from baseline |
-| Re-render on prop change | React DevTools Profiler | < 0.5ms | Must not regress > 10% from baseline |
-| CSS extraction size (per component) | StyleX output analysis | Plateaus, doesn't grow linearly | Must not increase > 5% per component addition |
-| Bundle size (per component) | tsdown output | < 5 KB gzipped | Hard budget — blocks CI |
-| Interaction to Next Paint (INP) | Playwright + Web Vitals | < 50ms | Must not regress > 20% from baseline |
-| Memory allocation per instance | Chrome DevTools heap snapshot | < 1 KB | Must not regress > 25% from baseline |
+| Metric                                 | Tool                          | Aspirational Target             | Regression Policy                             |
+| -------------------------------------- | ----------------------------- | ------------------------------- | --------------------------------------------- |
+| Time to first render (single instance) | Vitest + `performance.now()`  | < 1ms                           | Must not regress > 10% from baseline          |
+| Time to render 1000 instances          | Vitest + `performance.now()`  | < 50ms                          | Must not regress > 10% from baseline          |
+| Re-render on prop change               | React DevTools Profiler       | < 0.5ms                         | Must not regress > 10% from baseline          |
+| CSS extraction size (per component)    | StyleX output analysis        | Plateaus, doesn't grow linearly | Must not increase > 5% per component addition |
+| Bundle size (per component)            | tsdown output                 | < 5 KB gzipped                  | Hard budget — blocks CI                       |
+| Interaction to Next Paint (INP)        | Playwright + Web Vitals       | < 50ms                          | Must not regress > 20% from baseline          |
+| Memory allocation per instance         | Chrome DevTools heap snapshot | < 1 KB                          | Must not regress > 25% from baseline          |
 
 **Bundle size is the one hard budget.** If a component exceeds 5 KB gzipped (excluding peer dependencies), the CI build fails. This is non-negotiable because bundle size directly impacts every consumer and is easy to measure precisely.
 
@@ -1242,6 +1247,7 @@ import { Button } from '@matix/components/button';
 Buttons come in five visual variants.
 
 \`\`\`tsx live
+
 <div style={{ display: 'flex', gap: 8 }}>
   <Button variant="solid">Solid</Button>
   <Button variant="outline">Outline</Button>
@@ -1254,6 +1260,7 @@ Buttons come in five visual variants.
 ## Sizes
 
 \`\`\`tsx live
+
 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
   <Button size="xs">Extra Small</Button>
   <Button size="sm">Small</Button>
@@ -1273,21 +1280,21 @@ Buttons come in five visual variants.
 Use the `sx` prop to override styles. Your styles always win.
 
 \`\`\`tsx live
-import * as stylex from '@stylexjs/stylex';
+import \* as stylex from '@stylexjs/stylex';
 const override = stylex.create({
-  custom: { borderRadius: '9999px', paddingInline: '24px' }
+custom: { borderRadius: '9999px', paddingInline: '24px' }
 });
 <Button sx={override.custom}>Pill Button</Button>
 \`\`\`
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link'` | `'solid'` | Visual style |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
-| `disabled` | `boolean` | `false` | Disables the button |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop       | Type                                                  | Default   | Description           |
+| ---------- | ----------------------------------------------------- | --------- | --------------------- |
+| `variant`  | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link'` | `'solid'` | Visual style          |
+| `size`     | `'xs' \| 'sm' \| 'md' \| 'lg'`                        | `'md'`    | Size preset           |
+| `disabled` | `boolean`                                             | `false`   | Disables the button   |
+| `sx`       | `StyleXStyles`                                        | —         | StyleX style override |
 
 ## Accessibility
 
@@ -1298,8 +1305,8 @@ const override = stylex.create({
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
+| Key     | Action               |
+| ------- | -------------------- |
 | `Enter` | Activates the button |
 | `Space` | Activates the button |
 ```
@@ -1411,7 +1418,11 @@ Consumer setup:
 import '@matix/components/globals.css';
 
 export default function RootLayout({ children }) {
-  return <html><body>{children}</body></html>;
+  return (
+    <html>
+      <body>{children}</body>
+    </html>
+  );
 }
 ```
 
@@ -1445,7 +1456,7 @@ const brandTheme = stylex.createTheme(colors, {
 // Apply at root — all matix components inside inherit the theme
 <div {...stylex.props(brandTheme)}>
   <App />
-</div>
+</div>;
 ```
 
 ### Option B: Registry (Copy-Paste)
@@ -1566,7 +1577,7 @@ export const overlayAnimations = stylex.create({
     transform: {
       default: 'scale(1) translateY(0)',
       ':is([data-starting-style])': 'scale(0.97) translateY(4px)',
-      ':is([data-ending-style])':   'scale(0.97) translateY(4px)',
+      ':is([data-ending-style])': 'scale(0.97) translateY(4px)',
     },
     transitionProperty: 'opacity, transform',
     transitionDuration: {
@@ -1611,12 +1622,12 @@ matix/ui does not guarantee performance for large collections (>100 items) witho
 
 ### Affected Components
 
-| Component | Default Behavior | Virtualization Path |
-|---|---|---|
-| Select | Renders all `<option>` items | `render` prop on `Select.Popup` to provide a virtualized list container |
-| Combobox | Renders all matching items | Same pattern — replace the popup list body with a virtualized container |
-| Menu | Renders all items | `render` prop on `Menu.Popup` for virtualized menus |
-| DataTable | Delegates to TanStack Table | TanStack Table's built-in row virtualization via `@tanstack/react-virtual` |
+| Component | Default Behavior             | Virtualization Path                                                        |
+| --------- | ---------------------------- | -------------------------------------------------------------------------- |
+| Select    | Renders all `<option>` items | `render` prop on `Select.Popup` to provide a virtualized list container    |
+| Combobox  | Renders all matching items   | Same pattern — replace the popup list body with a virtualized container    |
+| Menu      | Renders all items            | `render` prop on `Menu.Popup` for virtualized menus                        |
+| DataTable | Delegates to TanStack Table  | TanStack Table's built-in row virtualization via `@tanstack/react-virtual` |
 
 ### Documentation Requirement
 
@@ -1634,42 +1645,42 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 
 // Example: Virtualized Select with 10,000 items
 function VirtualizedSelect({ items }) {
-  const parentRef = useRef(null);
-  const virtualizer = useVirtualizer({
-    count: items.length,
-    getScrollElement: () => parentRef.current,
-    estimateSize: () => 36,
-  });
+const parentRef = useRef(null);
+const virtualizer = useVirtualizer({
+count: items.length,
+getScrollElement: () => parentRef.current,
+estimateSize: () => 36,
+});
 
-  return (
-    <Select.Root>
-      <Select.Trigger>Choose...</Select.Trigger>
-      <Select.Portal>
-        <Select.Positioner>
-          <Select.Popup>
-            <div ref={parentRef} style={{ height: 300, overflow: 'auto' }}>
-              <div style={{ height: virtualizer.getTotalSize() }}>
-                {virtualizer.getVirtualItems().map((vItem) => (
-                  <Select.Option
-                    key={items[vItem.index].id}
-                    value={items[vItem.index].id}
-                    style={{
+return (
+<Select.Root>
+<Select.Trigger>Choose...</Select.Trigger>
+<Select.Portal>
+<Select.Positioner>
+<Select.Popup>
+
+<div ref={parentRef} style={{ height: 300, overflow: 'auto' }}>
+<div style={{ height: virtualizer.getTotalSize() }}>
+{virtualizer.getVirtualItems().map((vItem) => (
+<Select.Option
+key={items[vItem.index].id}
+value={items[vItem.index].id}
+style={{
                       position: 'absolute',
                       top: 0,
                       transform: `translateY(${vItem.start}px)`,
                       height: vItem.size,
-                    }}
-                  >
-                    {items[vItem.index].label}
-                  </Select.Option>
-                ))}
-              </div>
-            </div>
-          </Select.Popup>
-        </Select.Positioner>
-      </Select.Portal>
-    </Select.Root>
-  );
+                    }} >
+{items[vItem.index].label}
+</Select.Option>
+))}
+</div>
+</div>
+</Select.Popup>
+</Select.Positioner>
+</Select.Portal>
+</Select.Root>
+);
 }
 \`\`\`
 ```
@@ -1694,7 +1705,7 @@ By default, the `sx` prop accepts `StyleXStyles`, which allows overriding any CS
 
 ```typescript
 interface ButtonProps {
-  sx?: StyleXStyles;  // Consumer can override anything
+  sx?: StyleXStyles; // Consumer can override anything
 }
 ```
 
@@ -1845,71 +1856,71 @@ bun add @matix/components@next
 
 ## 16. Open Questions
 
-| Question | Options | Decision Needed By |
-|---|---|---|
-| React minimum version | React 18 vs React 19 only | Week 1 |
-| StyleX minimum version | 0.10+ vs 0.14+ | Week 1 |
-| Toast implementation | Build custom vs wrap Sonner | Week 7 |
-| DataTable integration | TanStack Table adapter vs headless | Week 8 |
-| uPlot CSS file | Bundle with chart wrapper vs require consumer import | Week 8 |
-| Next.js docs hosting | Vercel vs self-hosted | Week 9 |
+| Question               | Options                                              | Decision Needed By |
+| ---------------------- | ---------------------------------------------------- | ------------------ |
+| React minimum version  | React 18 vs React 19 only                            | Week 1             |
+| StyleX minimum version | 0.10+ vs 0.14+                                       | Week 1             |
+| Toast implementation   | Build custom vs wrap Sonner                          | Week 7             |
+| DataTable integration  | TanStack Table adapter vs headless                   | Week 8             |
+| uPlot CSS file         | Bundle with chart wrapper vs require consumer import | Week 8             |
+| Next.js docs hosting   | Vercel vs self-hosted                                | Week 9             |
 
 ---
 
 ## 17. Success Metrics
 
-| Metric | Target | Measurement |
-|---|---|---|
-| Metric | Target | Type | Measurement |
-|---|---|---|---|
-| Bundle size (full library) | < 45 KB gzipped | Hard — blocks CI | CI size check |
-| Bundle size (per component) | < 5 KB gzipped | Hard — blocks CI | CI size check |
-| Time to Interactive (docs site) | < 1.5s on 3G | Aspirational | Lighthouse CI |
-| Component render time (single) | < 1ms | Aspirational (ratcheted) | Vitest benchmarks |
-| Lighthouse Performance (docs) | 100 | Aspirational | Lighthouse CI |
-| INP (Interaction to Next Paint) | < 50ms | Aspirational (ratcheted) | Web Vitals |
-| npm install time | < 3s | Aspirational | Manual benchmark |
-| `npx @matix/cli add button` time | < 2s | Aspirational | Manual benchmark |
-| Accessibility audit pass rate | 100% | Hard — blocks CI | axe-core in CI |
-| Test coverage | > 90% | Hard — blocks CI | Vitest coverage |
+| Metric                           | Target          | Measurement              |
+| -------------------------------- | --------------- | ------------------------ | ----------------- |
+| Metric                           | Target          | Type                     | Measurement       |
+| ---                              | ---             | ---                      | ---               |
+| Bundle size (full library)       | < 45 KB gzipped | Hard — blocks CI         | CI size check     |
+| Bundle size (per component)      | < 5 KB gzipped  | Hard — blocks CI         | CI size check     |
+| Time to Interactive (docs site)  | < 1.5s on 3G    | Aspirational             | Lighthouse CI     |
+| Component render time (single)   | < 1ms           | Aspirational (ratcheted) | Vitest benchmarks |
+| Lighthouse Performance (docs)    | 100             | Aspirational             | Lighthouse CI     |
+| INP (Interaction to Next Paint)  | < 50ms          | Aspirational (ratcheted) | Web Vitals        |
+| npm install time                 | < 3s            | Aspirational             | Manual benchmark  |
+| `npx @matix/cli add button` time | < 2s            | Aspirational             | Manual benchmark  |
+| Accessibility audit pass rate    | 100%            | Hard — blocks CI         | axe-core in CI    |
+| Test coverage                    | > 90%           | Hard — blocks CI         | Vitest coverage   |
 
 ---
 
 ## Appendix A: Full Technology Stack
 
-| Layer | Tool | Version |
-|---|---|---|
-| Language | TypeScript | 5.8+ |
-| UI Framework | React | 18+ |
-| Headless Primitives | Base UI | 1.x |
-| Styling | StyleX | 0.10+ |
-| Charting | uPlot | 1.6+ |
-| Package Manager | Bun | 1.2+ |
-| Monorepo | Turborepo | 2.x |
-| Library Bundler | tsdown | latest |
-| Docs Framework | Next.js (App Router) | 15.x |
-| Linter | Oxlint | 1.x |
-| Formatter | Oxfmt | alpha+ |
-| Test Runner | Vitest | 4.x |
-| Test Utilities | @testing-library/react | 16.x |
-| Accessibility Testing | vitest-axe + axe-core | latest |
-| CI/CD | GitHub Actions | — |
-| Versioning | Changesets | latest |
-| CSS Post-Processing | LightningCSS (via Next.js) | — |
-| StyleX Integration | PostCSS plugin (Next.js), Babel plugin (tsdown) | — |
+| Layer                 | Tool                                            | Version |
+| --------------------- | ----------------------------------------------- | ------- |
+| Language              | TypeScript                                      | 5.8+    |
+| UI Framework          | React                                           | 18+     |
+| Headless Primitives   | Base UI                                         | 1.x     |
+| Styling               | StyleX                                          | 0.10+   |
+| Charting              | uPlot                                           | 1.6+    |
+| Package Manager       | Bun                                             | 1.2+    |
+| Monorepo              | Turborepo                                       | 2.x     |
+| Library Bundler       | tsdown                                          | latest  |
+| Docs Framework        | Next.js (App Router)                            | 15.x    |
+| Linter                | Oxlint                                          | 1.x     |
+| Formatter             | Oxfmt                                           | alpha+  |
+| Test Runner           | Vitest                                          | 4.x     |
+| Test Utilities        | @testing-library/react                          | 16.x    |
+| Accessibility Testing | vitest-axe + axe-core                           | latest  |
+| CI/CD                 | GitHub Actions                                  | —       |
+| Versioning            | Changesets                                      | latest  |
+| CSS Post-Processing   | LightningCSS (via Next.js)                      | —       |
+| StyleX Integration    | PostCSS plugin (Next.js), Babel plugin (tsdown) | —       |
 
 ## Appendix B: Browser-Native Theming Summary
 
 matix/ui defers to the browser for all preference-based theming. No JavaScript is required for the default light/dark/high-contrast/motion behavior.
 
-| User Preference | CSS Mechanism | What Happens |
-|---|---|---|
-| Prefers light mode | `@media (prefers-color-scheme: light)` | Default color token values apply |
-| Prefers dark mode | `@media (prefers-color-scheme: dark)` | Dark token values apply automatically |
-| High contrast / forced colors | `@media (forced-colors: active)` | System color keywords apply (Canvas, CanvasText, etc.) |
-| Reduce motion | `@media (prefers-reduced-motion: reduce)` | All transition/animation durations become 0s |
-| Manual override (dark toggle) | `stylex.createTheme()` applied to a DOM subtree | Consumer creates and applies a theme explicitly |
-| Manual override (animations off) | `<MatixProvider animate={false}>` | Overlay components (Dialog, Popover, Menu, Toast, Collapsible, Accordion) skip enter/exit animation styles. Lightweight components are unaffected — they always defer to CSS. |
+| User Preference                  | CSS Mechanism                                   | What Happens                                                                                                                                                                  |
+| -------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prefers light mode               | `@media (prefers-color-scheme: light)`          | Default color token values apply                                                                                                                                              |
+| Prefers dark mode                | `@media (prefers-color-scheme: dark)`           | Dark token values apply automatically                                                                                                                                         |
+| High contrast / forced colors    | `@media (forced-colors: active)`                | System color keywords apply (Canvas, CanvasText, etc.)                                                                                                                        |
+| Reduce motion                    | `@media (prefers-reduced-motion: reduce)`       | All transition/animation durations become 0s                                                                                                                                  |
+| Manual override (dark toggle)    | `stylex.createTheme()` applied to a DOM subtree | Consumer creates and applies a theme explicitly                                                                                                                               |
+| Manual override (animations off) | `<MatixProvider animate={false}>`               | Overlay components (Dialog, Popover, Menu, Toast, Collapsible, Accordion) skip enter/exit animation styles. Lightweight components are unaffected — they always defer to CSS. |
 
 The first four rows require zero JavaScript. The last two are opt-in escape hatches for consumers who need programmatic control.
 

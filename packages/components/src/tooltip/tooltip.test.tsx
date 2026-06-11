@@ -7,9 +7,7 @@ import { Tooltip } from './tooltip';
 function BasicTooltip() {
   return (
     <Tooltip.Root>
-      <Tooltip.Trigger>
-        <button type="button">Hover me</button>
-      </Tooltip.Trigger>
+      <Tooltip.Trigger>Hover me</Tooltip.Trigger>
       <Tooltip.Portal>
         <Tooltip.Positioner>
           <Tooltip.Popup>Tooltip content</Tooltip.Popup>
@@ -33,16 +31,14 @@ describe('Tooltip', () => {
   it('shows tooltip on hover', async () => {
     const user = userEvent.setup({ delay: null });
     render(
-      <Tooltip.Root delay={0}>
-        <Tooltip.Trigger>
-          <button type="button">Hover me</button>
-        </Tooltip.Trigger>
+      <Tooltip.Root>
+        <Tooltip.Trigger delay={0}>Hover me</Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner>
             <Tooltip.Popup>Tooltip content</Tooltip.Popup>
           </Tooltip.Positioner>
         </Tooltip.Portal>
-      </Tooltip.Root>
+      </Tooltip.Root>,
     );
     await user.hover(screen.getByRole('button', { name: 'Hover me' }));
     await waitFor(() => {
@@ -58,16 +54,14 @@ describe('Tooltip', () => {
   it('shows tooltip on focus', async () => {
     const user = userEvent.setup();
     render(
-      <Tooltip.Root delay={0}>
-        <Tooltip.Trigger>
-          <button type="button">Focus me</button>
-        </Tooltip.Trigger>
+      <Tooltip.Root>
+        <Tooltip.Trigger delay={0}>Focus me</Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Positioner>
             <Tooltip.Popup>Focus tooltip</Tooltip.Popup>
           </Tooltip.Positioner>
         </Tooltip.Portal>
-      </Tooltip.Root>
+      </Tooltip.Root>,
     );
     await user.tab();
     await waitFor(() => {

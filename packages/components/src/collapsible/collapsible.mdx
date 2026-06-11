@@ -16,9 +16,7 @@ import { Collapsible } from '@matix/components/collapsible';
 ```tsx live
 <Collapsible.Root>
   <Collapsible.Trigger>Toggle details</Collapsible.Trigger>
-  <Collapsible.Panel>
-    Here is some content that can be shown or hidden.
-  </Collapsible.Panel>
+  <Collapsible.Panel>Here is some content that can be shown or hidden.</Collapsible.Panel>
 </Collapsible.Root>
 ```
 
@@ -29,9 +27,7 @@ Set `defaultOpen` to render the panel expanded on mount.
 ```tsx live
 <Collapsible.Root defaultOpen>
   <Collapsible.Trigger>Collapse details</Collapsible.Trigger>
-  <Collapsible.Panel>
-    This content is visible by default.
-  </Collapsible.Panel>
+  <Collapsible.Panel>This content is visible by default.</Collapsible.Panel>
 </Collapsible.Root>
 ```
 
@@ -48,9 +44,7 @@ function ControlledCollapsible() {
     <div>
       <Collapsible.Root open={open} onOpenChange={setOpen}>
         <Collapsible.Trigger>{open ? 'Hide' : 'Show'} content</Collapsible.Trigger>
-        <Collapsible.Panel>
-          Controlled collapsible content.
-        </Collapsible.Panel>
+        <Collapsible.Panel>Controlled collapsible content.</Collapsible.Panel>
       </Collapsible.Root>
       <span style={{ fontSize: 13 }}>Open: {String(open)}</span>
     </div>
@@ -76,23 +70,21 @@ const custom = stylex.create({
 
 <Collapsible.Root>
   <Collapsible.Trigger sx={custom.trigger}>Styled trigger</Collapsible.Trigger>
-  <Collapsible.Panel sx={custom.panel}>
-    Styled panel content with muted text.
-  </Collapsible.Panel>
-</Collapsible.Root>
+  <Collapsible.Panel sx={custom.panel}>Styled panel content with muted text.</Collapsible.Panel>
+</Collapsible.Root>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `Collapsible.Root` | `defaultOpen` | `boolean` | `false` | Whether the panel is open initially (uncontrolled) |
-| `Collapsible.Root` | `open` | `boolean` | — | Open state (controlled) |
-| `Collapsible.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
-| `Collapsible.Root` | `disabled` | `boolean` | `false` | Disables the collapsible |
-| `Collapsible.Root` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Collapsible.Trigger` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Collapsible.Panel` | `sx` | `StyleXStyles` | — | StyleX style override |
+| Component             | Prop           | Type                      | Default | Description                                        |
+| --------------------- | -------------- | ------------------------- | ------- | -------------------------------------------------- |
+| `Collapsible.Root`    | `defaultOpen`  | `boolean`                 | `false` | Whether the panel is open initially (uncontrolled) |
+| `Collapsible.Root`    | `open`         | `boolean`                 | —       | Open state (controlled)                            |
+| `Collapsible.Root`    | `onOpenChange` | `(open: boolean) => void` | —       | Called when the open state changes                 |
+| `Collapsible.Root`    | `disabled`     | `boolean`                 | `false` | Disables the collapsible                           |
+| `Collapsible.Root`    | `sx`           | `StyleXStyles`            | —       | StyleX style override                              |
+| `Collapsible.Trigger` | `sx`           | `StyleXStyles`            | —       | StyleX style override                              |
+| `Collapsible.Panel`   | `sx`           | `StyleXStyles`            | —       | StyleX style override                              |
 
 All other props on each sub-component are forwarded to the underlying Base UI element.
 
@@ -106,7 +98,7 @@ All other props on each sub-component are forwarded to the underlying Base UI el
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
+| Key     | Action                           |
+| ------- | -------------------------------- |
 | `Enter` | Toggles the panel open or closed |
 | `Space` | Toggles the panel open or closed |

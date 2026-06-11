@@ -8,9 +8,7 @@ describe('Code SSR benchmark', () => {
   });
 
   bench('renders Code.Block', () => {
-    renderToString(
-      <Code.Block>{`function hello() {\n  console.log('world');\n}`}</Code.Block>
-    );
+    renderToString(<Code.Block>{`function hello() {\n  console.log('world');\n}`}</Code.Block>);
   });
 
   bench('renders 20 inline Code elements', () => {
@@ -19,7 +17,7 @@ describe('Code SSR benchmark', () => {
         {Array.from({ length: 20 }, (_, i) => (
           <Code key={i}>token_{i}</Code>
         ))}
-      </>
+      </>,
     );
   });
 });

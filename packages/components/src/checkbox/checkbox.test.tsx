@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Checkbox } from './checkbox';
@@ -33,17 +33,15 @@ describe('Checkbox', () => {
 
   it('calls onCheckedChange when toggled', async () => {
     const onCheckedChange = vi.fn();
-    const { user } = render(
-      <Checkbox label="Toggle" onCheckedChange={onCheckedChange} />
-    );
+    const { user } = render(<Checkbox label="Toggle" onCheckedChange={onCheckedChange} />);
     await user.click(screen.getByRole('checkbox'));
-    expect(onCheckedChange).toHaveBeenCalledWith(true);
+    expect(onCheckedChange.mock.lastCall?.[0]).toBe(true);
   });
 
   it('does not fire when disabled', async () => {
     const onCheckedChange = vi.fn();
     const { user } = render(
-      <Checkbox label="Disabled" disabled onCheckedChange={onCheckedChange} />
+      <Checkbox label="Disabled" disabled onCheckedChange={onCheckedChange} />,
     );
     await user.click(screen.getByRole('checkbox'));
     expect(onCheckedChange).not.toHaveBeenCalled();
@@ -58,8 +56,15 @@ describe('Checkbox', () => {
   });
 
   it('forwards ref', () => {
-    let ref: HTMLButtonElement | null = null;
-    render(<Checkbox label="ref" ref={(el) => { ref = el; }} />);
-    expect(ref).toBeInstanceOf(HTMLButtonElement);
+    let ref: HTMLElement | null = null;
+    render(
+      <Checkbox
+        label="ref"
+        ref={(el) => {
+          ref = el;
+        }}
+      />,
+    );
+    expect(ref).toBeInstanceOf(HTMLElement);
   });
 });

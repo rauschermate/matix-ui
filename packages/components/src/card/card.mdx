@@ -68,10 +68,14 @@ import { Button } from '@matix/components/button';
     <p>You have 12 active members across 3 roles.</p>
   </Card.Body>
   <Card.Footer>
-    <Button variant="ghost" size="sm">Cancel</Button>
-    <Button variant="solid" size="sm">Save</Button>
+    <Button variant="ghost" size="sm">
+      Cancel
+    </Button>
+    <Button variant="solid" size="sm">
+      Save
+    </Button>
   </Card.Footer>
-</Card>
+</Card>;
 ```
 
 ## Custom Styles
@@ -89,55 +93,55 @@ const custom = stylex.create({
     <Card.Title>Highlighted</Card.Title>
   </Card.Header>
   <Card.Body>A card with a custom accent border.</Card.Body>
-</Card>
+</Card>;
 ```
 
 ## API Reference
 
 ### Card
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `variant` | `'default' \| 'elevated' \| 'ghost'` | `'default'` | Visual style |
-| `sx` | `StyleXStyles` | — | StyleX style override |
-| `children` | `ReactNode` | — | Card content |
+| Prop       | Type                                 | Default     | Description           |
+| ---------- | ------------------------------------ | ----------- | --------------------- |
+| `variant`  | `'default' \| 'elevated' \| 'ghost'` | `'default'` | Visual style          |
+| `sx`       | `StyleXStyles`                       | —           | StyleX style override |
+| `children` | `ReactNode`                          | —           | Card content          |
 
 ### Card.Header
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | — | Header content |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop       | Type           | Default | Description           |
+| ---------- | -------------- | ------- | --------------------- |
+| `children` | `ReactNode`    | —       | Header content        |
+| `sx`       | `StyleXStyles` | —       | StyleX style override |
 
 ### Card.Title
 
 Renders an `<h3>` element.
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | — | Title text |
+| Prop       | Type        | Default | Description |
+| ---------- | ----------- | ------- | ----------- |
+| `children` | `ReactNode` | —       | Title text  |
 
 ### Card.Description
 
 Renders a `<p>` element with muted styling.
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | — | Description text |
+| Prop       | Type        | Default | Description      |
+| ---------- | ----------- | ------- | ---------------- |
+| `children` | `ReactNode` | —       | Description text |
 
 ### Card.Body
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | — | Body content |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop       | Type           | Default | Description           |
+| ---------- | -------------- | ------- | --------------------- |
+| `children` | `ReactNode`    | —       | Body content          |
+| `sx`       | `StyleXStyles` | —       | StyleX style override |
 
 ### Card.Footer
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `children` | `ReactNode` | — | Footer content |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop       | Type           | Default | Description           |
+| ---------- | -------------- | ------- | --------------------- |
+| `children` | `ReactNode`    | —       | Footer content        |
+| `sx`       | `StyleXStyles` | —       | StyleX style override |
 
 ## Accessibility
 

@@ -44,9 +44,7 @@ export const TOKEN_MAP: Record<string, string> = {
 /**
  * Resolve a theme's semantic token map to compiled CSS variable overrides.
  */
-export function resolveTokens(
-  semanticTokens: Record<string, string>,
-): Record<string, string> {
+export function resolveTokens(semanticTokens: Record<string, string>): Record<string, string> {
   const resolved: Record<string, string> = {};
   for (const [key, value] of Object.entries(semanticTokens)) {
     const compiledName = TOKEN_MAP[key];

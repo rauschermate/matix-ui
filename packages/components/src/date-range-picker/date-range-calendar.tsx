@@ -59,7 +59,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
     const isControlled = value !== undefined;
     const [internalValue, setInternalValue] = useState<DateRange>(defaultValue);
     const [hover, setHover] = useState<Date | null>(null);
-    const selected = isControlled ? value ?? EMPTY_RANGE : internalValue;
+    const selected = isControlled ? (value ?? EMPTY_RANGE) : internalValue;
 
     const today = useMemo(() => startOfDay(new Date()), []);
     const anchorDate = selected.from ?? today;
@@ -105,18 +105,31 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
       (event: KeyboardEvent<HTMLDivElement>) => {
         let next: Date | null = null;
         switch (event.key) {
-          case 'ArrowLeft': next = addDays(focusedDate, -1); break;
-          case 'ArrowRight': next = addDays(focusedDate, 1); break;
-          case 'ArrowUp': next = addDays(focusedDate, -7); break;
-          case 'ArrowDown': next = addDays(focusedDate, 7); break;
-          case 'PageUp': next = addMonths(focusedDate, event.shiftKey ? -12 : -1); break;
-          case 'PageDown': next = addMonths(focusedDate, event.shiftKey ? 12 : 1); break;
+          case 'ArrowLeft':
+            next = addDays(focusedDate, -1);
+            break;
+          case 'ArrowRight':
+            next = addDays(focusedDate, 1);
+            break;
+          case 'ArrowUp':
+            next = addDays(focusedDate, -7);
+            break;
+          case 'ArrowDown':
+            next = addDays(focusedDate, 7);
+            break;
+          case 'PageUp':
+            next = addMonths(focusedDate, event.shiftKey ? -12 : -1);
+            break;
+          case 'PageDown':
+            next = addMonths(focusedDate, event.shiftKey ? 12 : 1);
+            break;
           case 'Enter':
           case ' ':
             event.preventDefault();
             pick(focusedDate);
             return;
-          default: return;
+          default:
+            return;
         }
         event.preventDefault();
         setFocusedDate(next);
@@ -169,7 +182,12 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
           {...stylex.props(styles.grid)}
         >
           {weekdayLabels.map((label) => (
-            <div key={label} role="columnheader" aria-label={label} {...stylex.props(styles.weekday)}>
+            <div
+              key={label}
+              role="columnheader"
+              aria-label={label}
+              {...stylex.props(styles.weekday)}
+            >
               {label.slice(0, 2)}
             </div>
           ))}

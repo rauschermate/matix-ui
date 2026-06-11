@@ -5,9 +5,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
  * PUBLIC: Convert StyleX styles to a className string.
  * Exported from @matix/core for consumer use.
  */
-export function sx(
-  ...styles: (StyleXStyles | false | null | undefined)[]
-): string | undefined {
+export function sx(...styles: (StyleXStyles | false | null | undefined)[]): string | undefined {
   return stylex.props(...styles.filter(Boolean)).className ?? undefined;
 }
 
@@ -18,7 +16,7 @@ export function sx(
  */
 export function sxState<S extends Record<string, boolean>>(
   base: StyleXStyles,
-  stateMap: Partial<Record<keyof S, StyleXStyles>>
+  stateMap: Partial<Record<keyof S, StyleXStyles>>,
 ): (state: S) => string | undefined {
   return (state: S) => {
     const active = Object.entries(stateMap)
@@ -32,9 +30,6 @@ export function sxState<S extends Record<string, boolean>>(
  * INTERNAL: Merge StyleX styles with an optional consumer override.
  * Consumer styles always win (StyleX deterministic resolution).
  */
-export function sxMerge(
-  internal: StyleXStyles,
-  override?: StyleXStyles
-): StyleXStyles[] {
+export function sxMerge(internal: StyleXStyles, override?: StyleXStyles): StyleXStyles[] {
   return override ? [internal, override] : [internal];
 }

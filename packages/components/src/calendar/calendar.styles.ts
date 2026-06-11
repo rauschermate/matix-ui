@@ -68,6 +68,12 @@ export const styles = stylex.create({
   },
 
   grid: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '2px',
+  },
+
+  row: {
     display: 'grid',
     gridTemplateColumns: 'repeat(7, 1fr)',
     gap: '2px',

@@ -38,9 +38,7 @@ module.exports = {
                 '@matix/tokens/z-index.stylex': [
                   path.join(__dirname, '../../packages/tokens/src/z-index.stylex.ts'),
                 ],
-                '@matix/core/*': [
-                  path.join(__dirname, '../../packages/core/src/*'),
-                ],
+                '@matix/core/*': [path.join(__dirname, '../../packages/core/src/*')],
               },
               unstable_moduleResolution: {
                 type: 'commonJS',

@@ -1,11 +1,7 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import type {
-  Table as TanstackTable,
-  ColumnDef,
-  RowData,
-} from '@tanstack/react-table';
+import type { Table as TanstackTable, ColumnDef, RowData } from '@tanstack/react-table';
 import { flexRender } from '@tanstack/react-table';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -41,13 +37,11 @@ function SortIcon({ direction }: { direction: 'asc' | 'desc' | false }) {
 
 function DataTableInner<TData extends RowData>(
   { table, toolbar, pagination, sx: overrideSx }: DataTableProps<TData>,
-  ref: React.ForwardedRef<HTMLDivElement>
+  ref: React.ForwardedRef<HTMLDivElement>,
 ) {
   return (
     <div ref={ref} {...stylex.props(styles.root, overrideSx)}>
-      {toolbar != null && (
-        <div {...stylex.props(styles.toolbar)}>{toolbar}</div>
-      )}
+      {toolbar != null && <div {...stylex.props(styles.toolbar)}>{toolbar}</div>}
 
       <Table>
         <Table.Head>
@@ -58,9 +52,9 @@ function DataTableInner<TData extends RowData>(
                   key={header.id}
                   colSpan={header.colSpan}
                   sortable={header.column.getCanSort()}
-                  onClick={header.column.getCanSort()
-                    ? header.column.getToggleSortingHandler()
-                    : undefined}
+                  onClick={
+                    header.column.getCanSort() ? header.column.getToggleSortingHandler() : undefined
+                  }
                   aria-sort={
                     header.column.getIsSorted() === 'asc'
                       ? 'ascending'
@@ -97,16 +91,14 @@ function DataTableInner<TData extends RowData>(
         </Table.Body>
       </Table>
 
-      {pagination != null && (
-        <div {...stylex.props(styles.pagination)}>{pagination}</div>
-      )}
+      {pagination != null && <div {...stylex.props(styles.pagination)}>{pagination}</div>}
     </div>
   );
 }
 
 // TypeScript + forwardRef with generics requires this pattern
 export const DataTable = forwardRef(DataTableInner) as <TData extends RowData>(
-  props: DataTableProps<TData> & { ref?: React.ForwardedRef<HTMLDivElement> }
+  props: DataTableProps<TData> & { ref?: React.ForwardedRef<HTMLDivElement> },
 ) => React.ReactElement;
 
 // Re-export ColumnDef for convenience

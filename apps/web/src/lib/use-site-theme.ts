@@ -57,7 +57,10 @@ export function useSiteTheme() {
 
     const reapply = () => applyThemeVars(themeIdRef.current);
     const observer = new MutationObserver(reapply);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-appearance'] });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-appearance'],
+    });
     const mql = window.matchMedia('(prefers-color-scheme: dark)');
     mql.addEventListener('change', reapply);
     return () => {

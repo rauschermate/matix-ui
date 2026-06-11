@@ -15,7 +15,8 @@ export function AccordionDefault() {
         <Accordion.Item value="item-2">
           <Accordion.Trigger>Is it styled?</Accordion.Trigger>
           <Accordion.Panel>
-            Yes. It comes with default styles built with StyleX that match the matix/ui design system.
+            Yes. It comes with default styles built with StyleX that match the matix/ui design
+            system.
           </Accordion.Panel>
         </Accordion.Item>
         <Accordion.Item value="item-3">

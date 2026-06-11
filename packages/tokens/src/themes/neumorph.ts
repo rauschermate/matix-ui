@@ -14,10 +14,8 @@ export const neumorphTheme: ThemeDefinition = {
   tokens: {
     light: {
       // Surface — gradient fill, dual inset highlight + bottom shadow, soft drop shadow
-      'surface.bg':
-        'linear-gradient(180deg, #f2f4f9 0%, #dfe3ed 100%)',
-      'surface.bgSubtle':
-        'linear-gradient(180deg, #e8ebf2 0%, #d6dae4 100%)',
+      'surface.bg': 'linear-gradient(180deg, #f2f4f9 0%, #dfe3ed 100%)',
+      'surface.bgSubtle': 'linear-gradient(180deg, #e8ebf2 0%, #d6dae4 100%)',
       'surface.blur': 'none',
       'surface.borderColor': 'rgba(163, 177, 198, 0.28)',
       'surface.borderWidth': '1px',
@@ -48,10 +46,8 @@ export const neumorphTheme: ThemeDefinition = {
       'radii.2xl': '24px',
     },
     dark: {
-      'surface.bg':
-        'linear-gradient(180deg, #363a4a 0%, #23263c 100%)',
-      'surface.bgSubtle':
-        'linear-gradient(180deg, #2e3142 0%, #1d2033 100%)',
+      'surface.bg': 'linear-gradient(180deg, #363a4a 0%, #23263c 100%)',
+      'surface.bgSubtle': 'linear-gradient(180deg, #2e3142 0%, #1d2033 100%)',
       'surface.blur': 'none',
       'surface.borderColor': 'rgba(255, 255, 255, 0.06)',
       'surface.borderWidth': '1px',

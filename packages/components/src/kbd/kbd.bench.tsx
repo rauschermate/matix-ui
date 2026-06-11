@@ -17,7 +17,7 @@ describe('Kbd SSR benchmark', () => {
         {['⌘', 'Ctrl', 'Alt', 'Shift', 'Enter', 'Escape', 'Tab', '↑', '↓', 'K'].map((k) => (
           <Kbd key={k}>{k}</Kbd>
         ))}
-      </>
+      </>,
     );
   });
 });

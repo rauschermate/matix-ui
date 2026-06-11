@@ -48,22 +48,22 @@ const custom = stylex.create({
   thick: { height: '8px' },
 });
 
-<Slider sx={custom.thick} defaultValue={60} />
+<Slider sx={custom.thick} defaultValue={60} />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `defaultValue` | `number` | — | Initial value (uncontrolled) |
-| `value` | `number` | — | Controlled value |
-| `onValueChange` | `(value: number) => void` | — | Called when value changes |
-| `min` | `number` | `0` | Minimum value |
-| `max` | `number` | `100` | Maximum value |
-| `step` | `number` | `1` | Step increment |
-| `disabled` | `boolean` | `false` | Disable the slider |
-| `orientation` | `'horizontal' \| 'vertical'` | `'horizontal'` | Slider orientation |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop            | Type                         | Default        | Description                  |
+| --------------- | ---------------------------- | -------------- | ---------------------------- |
+| `defaultValue`  | `number`                     | —              | Initial value (uncontrolled) |
+| `value`         | `number`                     | —              | Controlled value             |
+| `onValueChange` | `(value: number) => void`    | —              | Called when value changes    |
+| `min`           | `number`                     | `0`            | Minimum value                |
+| `max`           | `number`                     | `100`          | Maximum value                |
+| `step`          | `number`                     | `1`            | Step increment               |
+| `disabled`      | `boolean`                    | `false`        | Disable the slider           |
+| `orientation`   | `'horizontal' \| 'vertical'` | `'horizontal'` | Slider orientation           |
+| `sx`            | `StyleXStyles`               | —              | StyleX style override        |
 
 All other props are forwarded to the underlying Base UI Slider.
 
@@ -74,11 +74,11 @@ All other props are forwarded to the underlying Base UI Slider.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Arrow Right` / `Arrow Up` | Increase value by one step |
+| Key                         | Action                     |
+| --------------------------- | -------------------------- |
+| `Arrow Right` / `Arrow Up`  | Increase value by one step |
 | `Arrow Left` / `Arrow Down` | Decrease value by one step |
-| `Home` | Set to minimum value |
-| `End` | Set to maximum value |
-| `Page Up` | Increase by a larger step |
-| `Page Down` | Decrease by a larger step |
+| `Home`                      | Set to minimum value       |
+| `End`                       | Set to maximum value       |
+| `Page Up`                   | Increase by a larger step  |
+| `Page Down`                 | Decrease by a larger step  |

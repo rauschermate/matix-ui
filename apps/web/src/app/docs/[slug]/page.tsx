@@ -75,9 +75,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
                 {doc.apiProps.map((prop, i) => (
                   <tr key={i}>
                     {doc.apiProps.some((p) => p.component) && (
-                      <td>
-                        {prop.component && <code>{prop.component}</code>}
-                      </td>
+                      <td>{prop.component && <code>{prop.component}</code>}</td>
                     )}
                     <td>
                       <code>{prop.prop}</code>
@@ -85,9 +83,7 @@ export default async function DocsPage({ params }: DocsPageProps) {
                     <td>
                       <code>{prop.type}</code>
                     </td>
-                    <td>
-                      {prop.default !== '—' ? <code>{prop.default}</code> : '—'}
-                    </td>
+                    <td>{prop.default !== '—' ? <code>{prop.default}</code> : '—'}</td>
                     <td>{prop.description}</td>
                   </tr>
                 ))}
@@ -103,7 +99,9 @@ export default async function DocsPage({ params }: DocsPageProps) {
           <h2 className="docs-section-title" id="accessibility">
             Accessibility
           </h2>
-          <ul style={{ paddingLeft: 20, fontSize: 14, lineHeight: 1.65, color: 'var(--fg-subtle)' }}>
+          <ul
+            style={{ paddingLeft: 20, fontSize: 14, lineHeight: 1.65, color: 'var(--fg-subtle)' }}
+          >
             {doc.accessibilityNotes.map((note, i) => (
               <li key={i} style={{ marginBottom: 6 }}>
                 {note}

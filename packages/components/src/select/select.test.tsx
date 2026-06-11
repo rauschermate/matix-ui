@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Select, SelectItem } from './select';
@@ -43,18 +43,20 @@ describe('Select', () => {
   it('selects an option on click', async () => {
     const onValueChange = vi.fn();
     const { user } = render(
-      <Select options={options} aria-label="Fruit" onValueChange={onValueChange} />
+      <Select options={options} aria-label="Fruit" onValueChange={onValueChange} />,
     );
     await user.click(screen.getByRole('combobox'));
     await user.click(screen.getByText('Banana'));
-    expect(onValueChange).toHaveBeenCalledWith('banana');
+    expect(onValueChange.mock.lastCall?.[0]).toBe('banana');
   });
 
   it('closes on Escape', async () => {
     const { user } = render(<Select options={options} aria-label="Fruit" />);
     await user.click(screen.getByRole('combobox'));
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    });
   });
 
   it('renders compositional SelectItem children', async () => {
@@ -62,9 +64,27 @@ describe('Select', () => {
       <Select aria-label="Fruit">
         <SelectItem value="apple">Apple</SelectItem>
         <SelectItem value="banana">Banana</SelectItem>
-      </Select>
+      </Select>,
     );
     await user.click(screen.getByRole('combobox'));
     expect(screen.getByText('Apple')).toBeInTheDocument();
+  });
+});
+
+describe('Select composition', () => {
+  it('renders below position', async () => {
+    const { user } = render(<Select options={options} position="below" aria-label="Fruit" />);
+    screen.getByRole('combobox').focus();
+    await user.keyboard('{Enter}');
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
+  });
+
+  it('renders disabled options', async () => {
+    const withDisabled = [...options, { value: 'kiwi', label: 'Kiwi', disabled: true }];
+    const { user } = render(<Select options={withDisabled} aria-label="Fruit" />);
+    screen.getByRole('combobox').focus();
+    await user.keyboard('{Enter}');
+    await screen.findByRole('listbox');
+    expect(screen.getByRole('option', { name: 'Kiwi' })).toHaveAttribute('aria-disabled', 'true');
   });
 });

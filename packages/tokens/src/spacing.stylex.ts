@@ -1,6 +1,28 @@
 import * as stylex from '@stylexjs/stylex';
+import type { VarGroup } from '@stylexjs/stylex';
 
-export const spacing = stylex.defineVars({
+export const spacing: VarGroup<{
+  '0': string;
+  '0.5': string;
+  '1': string;
+  '1.5': string;
+  '2': string;
+  '2.5': string;
+  '3': string;
+  '3.5': string;
+  '4': string;
+  '5': string;
+  '6': string;
+  '7': string;
+  '8': string;
+  '9': string;
+  '10': string;
+  '12': string;
+  '14': string;
+  '16': string;
+  '20': string;
+  '24': string;
+}> = stylex.defineVars({
   '0': '0px',
   '0.5': '2px',
   '1': '4px',

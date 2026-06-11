@@ -2,6 +2,9 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { Spinner } from './spinner';
+import * as stylex from '@stylexjs/stylex';
+
+const testSx = stylex.create({ custom: { opacity: 0.5 } });
 
 describe('Spinner', () => {
   it('renders without crashing', () => {
@@ -40,7 +43,7 @@ describe('Spinner', () => {
   });
 
   it('accepts sx override prop', () => {
-    render(<Spinner sx={{ opacity: 0.5 }} />);
+    render(<Spinner sx={testSx.custom} />);
     expect(screen.getByRole('status')).toBeDefined();
   });
 });

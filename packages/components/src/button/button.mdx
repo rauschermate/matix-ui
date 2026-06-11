@@ -46,9 +46,15 @@ Buttons come in five visual variants.
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8 }}>
-  <Button variant="solid" disabled>Solid</Button>
-  <Button variant="outline" disabled>Outline</Button>
-  <Button variant="ghost" disabled>Ghost</Button>
+  <Button variant="solid" disabled>
+    Solid
+  </Button>
+  <Button variant="outline" disabled>
+    Outline
+  </Button>
+  <Button variant="ghost" disabled>
+    Ghost
+  </Button>
 </div>
 ```
 
@@ -82,17 +88,17 @@ const custom = stylex.create({
   pill: { borderRadius: '9999px', paddingInline: '24px' },
 });
 
-<Button sx={custom.pill}>Pill Button</Button>
+<Button sx={custom.pill}>Pill Button</Button>;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `variant` | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link'` | `'solid'` | Visual style |
-| `size` | `'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
-| `disabled` | `boolean` | — | Disables the button |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop       | Type                                                  | Default   | Description           |
+| ---------- | ----------------------------------------------------- | --------- | --------------------- |
+| `variant`  | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link'` | `'solid'` | Visual style          |
+| `size`     | `'xs' \| 'sm' \| 'md' \| 'lg'`                        | `'md'`    | Size preset           |
+| `disabled` | `boolean`                                             | —         | Disables the button   |
+| `sx`       | `StyleXStyles`                                        | —         | StyleX style override |
 
 All other props are forwarded to the underlying `<button>` element.
 
@@ -105,7 +111,7 @@ All other props are forwarded to the underlying `<button>` element.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
+| Key     | Action               |
+| ------- | -------------------- |
 | `Enter` | Activates the button |
 | `Space` | Activates the button |

@@ -7,7 +7,7 @@ describe('ToastProvider SSR benchmark', () => {
     renderToString(
       <ToastProvider>
         <div>App content</div>
-      </ToastProvider>
+      </ToastProvider>,
     );
   });
 });

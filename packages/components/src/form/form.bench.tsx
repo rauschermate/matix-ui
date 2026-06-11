@@ -12,10 +12,16 @@ describe('Form SSR benchmark', () => {
   bench('renders Form with fields', () => {
     renderToString(
       <Form aria-label="bench">
-        <Field label="Name"><Input /></Field>
-        <Field label="Email"><Input type="email" /></Field>
-        <Field label="Message"><Input /></Field>
-      </Form>
+        <Field label="Name">
+          <Input />
+        </Field>
+        <Field label="Email">
+          <Input type="email" />
+        </Field>
+        <Field label="Message">
+          <Input />
+        </Field>
+      </Form>,
     );
   });
 });

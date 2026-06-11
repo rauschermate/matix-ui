@@ -28,11 +28,7 @@ function useResolved(cssRef: string): string {
   useEffect(() => {
     const name = varName(cssRef);
     const read = () =>
-      setValue(
-        getComputedStyle(document.documentElement)
-          .getPropertyValue(name)
-          .trim(),
-      );
+      setValue(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
     read();
     const observer = new MutationObserver(read);
     observer.observe(document.documentElement, {
@@ -134,7 +130,11 @@ const COLOR_GROUPS: ColorGroup[] = [
       { name: 'Default', ref: 'colors.accent', cssVar: colors.accent as unknown as string },
       { name: 'Foreground', ref: 'colors.accentFg', cssVar: colors.accentFg as unknown as string },
       { name: 'Hover', ref: 'colors.accentHover', cssVar: colors.accentHover as unknown as string },
-      { name: 'Active', ref: 'colors.accentActive', cssVar: colors.accentActive as unknown as string },
+      {
+        name: 'Active',
+        ref: 'colors.accentActive',
+        cssVar: colors.accentActive as unknown as string,
+      },
     ],
   },
   {
@@ -144,25 +144,53 @@ const COLOR_GROUPS: ColorGroup[] = [
       {
         title: 'Destructive',
         items: [
-          { name: 'Default', ref: 'colors.destructive', cssVar: colors.destructive as unknown as string },
-          { name: 'Foreground', ref: 'colors.destructiveFg', cssVar: colors.destructiveFg as unknown as string },
-          { name: 'Background', ref: 'colors.destructiveBg', cssVar: colors.destructiveBg as unknown as string },
+          {
+            name: 'Default',
+            ref: 'colors.destructive',
+            cssVar: colors.destructive as unknown as string,
+          },
+          {
+            name: 'Foreground',
+            ref: 'colors.destructiveFg',
+            cssVar: colors.destructiveFg as unknown as string,
+          },
+          {
+            name: 'Background',
+            ref: 'colors.destructiveBg',
+            cssVar: colors.destructiveBg as unknown as string,
+          },
         ],
       },
       {
         title: 'Success',
         items: [
           { name: 'Default', ref: 'colors.success', cssVar: colors.success as unknown as string },
-          { name: 'Foreground', ref: 'colors.successFg', cssVar: colors.successFg as unknown as string },
-          { name: 'Background', ref: 'colors.successBg', cssVar: colors.successBg as unknown as string },
+          {
+            name: 'Foreground',
+            ref: 'colors.successFg',
+            cssVar: colors.successFg as unknown as string,
+          },
+          {
+            name: 'Background',
+            ref: 'colors.successBg',
+            cssVar: colors.successBg as unknown as string,
+          },
         ],
       },
       {
         title: 'Warning',
         items: [
           { name: 'Default', ref: 'colors.warning', cssVar: colors.warning as unknown as string },
-          { name: 'Foreground', ref: 'colors.warningFg', cssVar: colors.warningFg as unknown as string },
-          { name: 'Background', ref: 'colors.warningBg', cssVar: colors.warningBg as unknown as string },
+          {
+            name: 'Foreground',
+            ref: 'colors.warningFg',
+            cssVar: colors.warningFg as unknown as string,
+          },
+          {
+            name: 'Background',
+            ref: 'colors.warningBg',
+            cssVar: colors.warningBg as unknown as string,
+          },
         ],
       },
       {
@@ -180,8 +208,16 @@ const COLOR_GROUPS: ColorGroup[] = [
     description: 'Dividers, outlines, and focus indicators.',
     items: [
       { name: 'Default', ref: 'colors.border', cssVar: colors.border as unknown as string },
-      { name: 'Subtle', ref: 'colors.borderSubtle', cssVar: colors.borderSubtle as unknown as string },
-      { name: 'Strong', ref: 'colors.borderStrong', cssVar: colors.borderStrong as unknown as string },
+      {
+        name: 'Subtle',
+        ref: 'colors.borderSubtle',
+        cssVar: colors.borderSubtle as unknown as string,
+      },
+      {
+        name: 'Strong',
+        ref: 'colors.borderStrong',
+        cssVar: colors.borderStrong as unknown as string,
+      },
       { name: 'Focus', ref: 'colors.borderFocus', cssVar: colors.borderFocus as unknown as string },
     ],
   },
@@ -222,8 +258,26 @@ function TokenCard({ name, reference, cssVar, visual }: TokenCardProps) {
 // ─── Spacing ───────────────────────────────────────────────────────────────
 
 const SPACING_KEYS = [
-  '0', '0.5', '1', '1.5', '2', '2.5', '3', '3.5', '4', '5',
-  '6', '7', '8', '9', '10', '12', '14', '16', '20', '24',
+  '0',
+  '0.5',
+  '1',
+  '1.5',
+  '2',
+  '2.5',
+  '3',
+  '3.5',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '10',
+  '12',
+  '14',
+  '16',
+  '20',
+  '24',
 ] as const;
 
 function SpacingVisual({ cssVar }: { cssVar: string }) {
@@ -246,9 +300,7 @@ function RadiiVisual({ cssVar }: { cssVar: string }) {
 
 // ─── Typography ────────────────────────────────────────────────────────────
 
-const FONT_SIZE_KEYS = [
-  'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl',
-] as const;
+const FONT_SIZE_KEYS = ['xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl'] as const;
 
 function FontSizeVisual({ cssVar }: { cssVar: string }) {
   return (
@@ -309,8 +361,12 @@ function ShadowVisual({ cssVar }: { cssVar: string }) {
 // ─── Motion ────────────────────────────────────────────────────────────────
 
 const DURATION_KEYS = [
-  'durationInstant', 'durationFast', 'durationNormal',
-  'durationModerate', 'durationSlow', 'durationLazy',
+  'durationInstant',
+  'durationFast',
+  'durationNormal',
+  'durationModerate',
+  'durationSlow',
+  'durationLazy',
 ] as const;
 
 function DurationVisual({ cssVar }: { cssVar: string }) {
@@ -322,13 +378,20 @@ function DurationVisual({ cssVar }: { cssVar: string }) {
 }
 
 const EASING_KEYS = [
-  'easingEnter', 'easingExit', 'easingDefault', 'easingSpring', 'easingIOS',
+  'easingEnter',
+  'easingExit',
+  'easingDefault',
+  'easingSpring',
+  'easingIOS',
 ] as const;
 
 function EasingVisual({ cssVar }: { cssVar: string }) {
   return (
     <div className="token-motion-track">
-      <div className="token-motion-dot" style={{ animationTimingFunction: cssVar, animationDuration: '1200ms' }} />
+      <div
+        className="token-motion-dot"
+        style={{ animationTimingFunction: cssVar, animationDuration: '1200ms' }}
+      />
     </div>
   );
 }
@@ -352,12 +415,7 @@ function SurfaceBlurVisual({ cssVar }: { cssVar: string }) {
 }
 
 function SurfaceBorderWidthVisual({ cssVar }: { cssVar: string }) {
-  return (
-    <div
-      className="token-surface-borderwidth"
-      style={{ borderWidth: cssVar }}
-    />
-  );
+  return <div className="token-surface-borderwidth" style={{ borderWidth: cssVar }} />;
 }
 
 function SurfaceShadowVisual({ cssVar }: { cssVar: string }) {
@@ -367,8 +425,15 @@ function SurfaceShadowVisual({ cssVar }: { cssVar: string }) {
 // ─── Z-index ───────────────────────────────────────────────────────────────
 
 const ZINDEX_KEYS = [
-  'base', 'raised', 'dropdown', 'sticky',
-  'overlay', 'modal', 'popover', 'tooltip', 'toast',
+  'base',
+  'raised',
+  'dropdown',
+  'sticky',
+  'overlay',
+  'modal',
+  'popover',
+  'tooltip',
+  'toast',
 ] as const;
 
 function ZIndexVisual({ cssVar }: { cssVar: string }) {
@@ -390,8 +455,8 @@ export function TokensPage() {
       <header className="tokens-header">
         <h1>Design Tokens</h1>
         <p>
-          Every token in matix/ui — resolved live for the active theme.
-          Switch the theme or appearance from the top bar to see values update.
+          Every token in matix/ui — resolved live for the active theme. Switch the theme or
+          appearance from the top bar to see values update.
         </p>
       </header>
 
@@ -582,7 +647,11 @@ export function TokensPage() {
         <section className="tokens-supersection">
           <header className="tokens-supersection-header">
             <h2>Elevation</h2>
-            <p>Visual depth — surfaces, shadows, and stacking order. Surface tokens drive elevated panels (Card, Dialog, Popover, Menu, Toast) and are the primary theming hook for Liquid Glass and Claymorphic looks.</p>
+            <p>
+              Visual depth — surfaces, shadows, and stacking order. Surface tokens drive elevated
+              panels (Card, Dialog, Popover, Menu, Toast) and are the primary theming hook for
+              Liquid Glass and Claymorphic looks.
+            </p>
           </header>
           <div className="tokens-sections">
             <section className="tokens-section">
@@ -619,7 +688,9 @@ export function TokensPage() {
                   name="borderWidth"
                   reference="surface.borderWidth"
                   cssVar={surface.borderWidth as unknown as string}
-                  visual={<SurfaceBorderWidthVisual cssVar={surface.borderWidth as unknown as string} />}
+                  visual={
+                    <SurfaceBorderWidthVisual cssVar={surface.borderWidth as unknown as string} />
+                  }
                 />
                 <TokenCard
                   name="shadow"

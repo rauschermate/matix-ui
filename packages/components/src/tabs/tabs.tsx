@@ -31,22 +31,13 @@ interface TabPanelProps extends Omit<TabsPrimitive.Panel.Props, 'className'> {
 // ── Sub-components ──────────────────────────────────────────────────
 
 function TabsRoot({ sx: overrideSx, ...props }: TabsRootProps) {
-  return (
-    <TabsPrimitive.Root
-      {...stylex.props(styles.root, overrideSx)}
-      {...props}
-    />
-  );
+  return <TabsPrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props} />;
 }
 
 function TabsList({ variant = 'line', sx: overrideSx, ...props }: TabsListProps) {
   return (
     <TabsPrimitive.List
-      {...stylex.props(
-        styles.list,
-        variant === 'pill' && styles.listPill,
-        overrideSx,
-      )}
+      {...stylex.props(styles.list, variant === 'pill' && styles.listPill, overrideSx)}
       {...props}
     />
   );
@@ -70,12 +61,7 @@ function Tab({ variant = 'line', sx: overrideSx, ...props }: TabProps) {
 }
 
 function TabPanel({ sx: overrideSx, ...props }: TabPanelProps) {
-  return (
-    <TabsPrimitive.Panel
-      {...stylex.props(styles.panel, overrideSx)}
-      {...props}
-    />
-  );
+  return <TabsPrimitive.Panel {...stylex.props(styles.panel, overrideSx)} {...props} />;
 }
 
 // ── Compound export ─────────────────────────────────────────────────

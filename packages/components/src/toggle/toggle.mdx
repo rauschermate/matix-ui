@@ -36,10 +36,7 @@ function ControlledToggle() {
   const [pressed, setPressed] = useState(false);
   return (
     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-      <Toggle
-        pressed={pressed}
-        onPressedChange={setPressed}
-      >
+      <Toggle pressed={pressed} onPressedChange={setPressed}>
         {pressed ? 'On' : 'Off'}
       </Toggle>
       <span style={{ fontSize: 13 }}>State: {String(pressed)}</span>
@@ -57,19 +54,19 @@ const custom = stylex.create({
   bold: { fontWeight: 700, letterSpacing: '-0.01em' },
 });
 
-<Toggle sx={custom.bold}>B</Toggle>
+<Toggle sx={custom.bold}>B</Toggle>;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Size preset |
-| `pressed` | `boolean` | — | Controlled pressed state |
-| `defaultPressed` | `boolean` | `false` | Initial pressed state (uncontrolled) |
-| `onPressedChange` | `(pressed: boolean) => void` | — | Called when pressed state changes |
-| `disabled` | `boolean` | — | Disables the toggle |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop              | Type                         | Default | Description                          |
+| ----------------- | ---------------------------- | ------- | ------------------------------------ |
+| `size`            | `'sm' \| 'md' \| 'lg'`       | `'md'`  | Size preset                          |
+| `pressed`         | `boolean`                    | —       | Controlled pressed state             |
+| `defaultPressed`  | `boolean`                    | `false` | Initial pressed state (uncontrolled) |
+| `onPressedChange` | `(pressed: boolean) => void` | —       | Called when pressed state changes    |
+| `disabled`        | `boolean`                    | —       | Disables the toggle                  |
+| `sx`              | `StyleXStyles`               | —       | StyleX style override                |
 
 ## Accessibility
 
@@ -80,7 +77,7 @@ const custom = stylex.create({
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
+| Key     | Action                    |
+| ------- | ------------------------- |
 | `Enter` | Toggles the pressed state |
 | `Space` | Toggles the pressed state |

@@ -59,7 +59,9 @@ Individual tabs can be disabled while the rest remain interactive.
 <Tabs.Root defaultValue="active">
   <Tabs.List>
     <Tabs.Tab value="active">Active</Tabs.Tab>
-    <Tabs.Tab value="disabled" disabled>Disabled</Tabs.Tab>
+    <Tabs.Tab value="disabled" disabled>
+      Disabled
+    </Tabs.Tab>
     <Tabs.Tab value="another">Another</Tabs.Tab>
   </Tabs.List>
   <Tabs.Panel value="active">This tab is active.</Tabs.Panel>
@@ -83,28 +85,36 @@ const custom = stylex.create({
 
 <Tabs.Root defaultValue="one">
   <Tabs.List sx={custom.list}>
-    <Tabs.Tab value="one" sx={custom.tab}>First</Tabs.Tab>
-    <Tabs.Tab value="two" sx={custom.tab}>Second</Tabs.Tab>
+    <Tabs.Tab value="one" sx={custom.tab}>
+      First
+    </Tabs.Tab>
+    <Tabs.Tab value="two" sx={custom.tab}>
+      Second
+    </Tabs.Tab>
   </Tabs.List>
-  <Tabs.Panel value="one" sx={custom.panel}>Styled first panel.</Tabs.Panel>
-  <Tabs.Panel value="two" sx={custom.panel}>Styled second panel.</Tabs.Panel>
-</Tabs.Root>
+  <Tabs.Panel value="one" sx={custom.panel}>
+    Styled first panel.
+  </Tabs.Panel>
+  <Tabs.Panel value="two" sx={custom.panel}>
+    Styled second panel.
+  </Tabs.Panel>
+</Tabs.Root>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `Tabs.Root` | `defaultValue` | `string` | — | Initially active tab (uncontrolled) |
-| `Tabs.Root` | `value` | `string` | — | Active tab (controlled) |
-| `Tabs.Root` | `onValueChange` | `(value: string) => void` | — | Called when the active tab changes |
-| `Tabs.Root` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Tabs.List` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Tabs.Tab` | `value` | `string` | — | Unique identifier for the tab |
-| `Tabs.Tab` | `disabled` | `boolean` | `false` | Disables the tab |
-| `Tabs.Tab` | `sx` | `StyleXStyles` | — | StyleX style override |
-| `Tabs.Panel` | `value` | `string` | — | Matches the corresponding `Tabs.Tab` value |
-| `Tabs.Panel` | `sx` | `StyleXStyles` | — | StyleX style override |
+| Component    | Prop            | Type                      | Default | Description                                |
+| ------------ | --------------- | ------------------------- | ------- | ------------------------------------------ |
+| `Tabs.Root`  | `defaultValue`  | `string`                  | —       | Initially active tab (uncontrolled)        |
+| `Tabs.Root`  | `value`         | `string`                  | —       | Active tab (controlled)                    |
+| `Tabs.Root`  | `onValueChange` | `(value: string) => void` | —       | Called when the active tab changes         |
+| `Tabs.Root`  | `sx`            | `StyleXStyles`            | —       | StyleX style override                      |
+| `Tabs.List`  | `sx`            | `StyleXStyles`            | —       | StyleX style override                      |
+| `Tabs.Tab`   | `value`         | `string`                  | —       | Unique identifier for the tab              |
+| `Tabs.Tab`   | `disabled`      | `boolean`                 | `false` | Disables the tab                           |
+| `Tabs.Tab`   | `sx`            | `StyleXStyles`            | —       | StyleX style override                      |
+| `Tabs.Panel` | `value`         | `string`                  | —       | Matches the corresponding `Tabs.Tab` value |
+| `Tabs.Panel` | `sx`            | `StyleXStyles`            | —       | StyleX style override                      |
 
 All other props on each sub-component are forwarded to the underlying Base UI element.
 
@@ -118,10 +128,10 @@ All other props on each sub-component are forwarded to the underlying Base UI el
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `ArrowRight` | Moves focus to the next tab |
-| `ArrowLeft` | Moves focus to the previous tab |
-| `Home` | Moves focus to the first tab |
-| `End` | Moves focus to the last tab |
-| `Enter` / `Space` | Activates the focused tab |
+| Key               | Action                          |
+| ----------------- | ------------------------------- |
+| `ArrowRight`      | Moves focus to the next tab     |
+| `ArrowLeft`       | Moves focus to the previous tab |
+| `Home`            | Moves focus to the first tab    |
+| `End`             | Moves focus to the last tab     |
+| `Enter` / `Space` | Activates the focused tab       |

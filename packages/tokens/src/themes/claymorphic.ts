@@ -14,10 +14,8 @@ export const claymorphicTheme: ThemeDefinition = {
   tokens: {
     light: {
       // Surface — warm clay slab with outer drop, inner top highlight, inner bottom edge
-      'surface.bg':
-        'linear-gradient(180deg, #fbf3e9 0%, #efe2d1 100%)',
-      'surface.bgSubtle':
-        'linear-gradient(180deg, #f4e8d8 0%, #e7d6c0 100%)',
+      'surface.bg': 'linear-gradient(180deg, #fbf3e9 0%, #efe2d1 100%)',
+      'surface.bgSubtle': 'linear-gradient(180deg, #f4e8d8 0%, #e7d6c0 100%)',
       'surface.blur': 'none',
       'surface.borderColor': 'rgba(120, 70, 45, 0.22)',
       'surface.borderWidth': '1.5px',
@@ -48,10 +46,8 @@ export const claymorphicTheme: ThemeDefinition = {
       'radii.2xl': '26px',
     },
     dark: {
-      'surface.bg':
-        'linear-gradient(180deg, #3d2a20 0%, #261810 100%)',
-      'surface.bgSubtle':
-        'linear-gradient(180deg, #34241b 0%, #1f130c 100%)',
+      'surface.bg': 'linear-gradient(180deg, #3d2a20 0%, #261810 100%)',
+      'surface.bgSubtle': 'linear-gradient(180deg, #34241b 0%, #1f130c 100%)',
       'surface.blur': 'none',
       'surface.borderColor': 'rgba(255, 220, 190, 0.08)',
       'surface.borderWidth': '1.5px',

@@ -1,11 +1,11 @@
 {
   "name": "matix-ui",
   "private": true,
-  "type": "module",
   "workspaces": [
     "packages/*",
     "apps/*"
   ],
+  "type": "module",
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
@@ -16,7 +16,14 @@
     "typecheck": "turbo typecheck",
     "check-size": "node scripts/check-bundle-size.mjs"
   },
+  "dependencies": {
+    "@base-ui-components/react": "^1.0.0-rc.0",
+    "next-mdx-remote": "^6.0.0",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
   "devDependencies": {
+    "@babel/core": "^7.29.7",
     "@babel/plugin-transform-class-properties": "^7.28.6",
     "@babel/plugin-transform-private-methods": "^7.28.6",
     "@babel/plugin-transform-private-property-in-object": "^7.28.6",
@@ -29,7 +36,11 @@
     "@stylexjs/stylex": "^0.18.0",
     "@testing-library/jest-dom": "^6.0.0",
     "@testing-library/react": "^16.0.0",
+    "@testing-library/user-event": "^14.6.1",
     "@types/node": "^25.5.0",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^3",
     "agentation": "^3.0.2",
     "babel-loader": "^10.1.1",
     "jsdom": "^25.0.0",
@@ -40,11 +51,5 @@
     "vitest": "^3.0.0",
     "vitest-axe": "^0.1.0"
   },
-  "packageManager": "bun@1.2.0",
-  "dependencies": {
-    "@base-ui-components/react": "^1.0.0-rc.0",
-    "next-mdx-remote": "^6.0.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
-  }
+  "packageManager": "bun@1.2.0"
 }

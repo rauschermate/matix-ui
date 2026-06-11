@@ -3,9 +3,7 @@
   "changelog": "@changesets/cli/changelog",
   "commit": false,
   "fixed": [],
-  "linked": [
-    ["@matix/tokens", "@matix/core", "@matix/components"]
-  ],
+  "linked": [["@matix/tokens", "@matix/core", "@matix/components"]],
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",

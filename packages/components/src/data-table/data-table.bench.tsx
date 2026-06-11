@@ -30,7 +30,7 @@ describe('DataTable SSR benchmark (underlying Table)', () => {
             </Table.Row>
           ))}
         </Table.Body>
-      </Table>
+      </Table>,
     );
   });
 });

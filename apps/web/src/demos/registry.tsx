@@ -11,28 +11,83 @@ export interface Demo {
 }
 
 // ── Button ──────────────────────────────────────────────────────────────────
-import { ButtonDefault, ButtonDefaultCode, ButtonVariants, ButtonVariantsCode, ButtonSizes, ButtonSizesCode, ButtonDisabled, ButtonDisabledCode, ButtonWithIcon, ButtonWithIconCode, ButtonIconOnly, ButtonIconOnlyCode } from './button';
+import {
+  ButtonDefault,
+  ButtonDefaultCode,
+  ButtonVariants,
+  ButtonVariantsCode,
+  ButtonSizes,
+  ButtonSizesCode,
+  ButtonDisabled,
+  ButtonDisabledCode,
+  ButtonWithIcon,
+  ButtonWithIconCode,
+  ButtonIconOnly,
+  ButtonIconOnlyCode,
+} from './button';
 
 // ── Input ───────────────────────────────────────────────────────────────────
-import { InputDefault, InputDefaultCode, InputSizes, InputSizesCode, InputAdornments, InputAdornmentsCode, InputDisabled, InputDisabledCode } from './input';
+import {
+  InputDefault,
+  InputDefaultCode,
+  InputSizes,
+  InputSizesCode,
+  InputAdornments,
+  InputAdornmentsCode,
+  InputDisabled,
+  InputDisabledCode,
+} from './input';
 
 // ── Badge ───────────────────────────────────────────────────────────────────
-import { BadgeDefault, BadgeDefaultCode, BadgeVariants, BadgeVariantsCode, BadgeSizes, BadgeSizesCode } from './badge';
+import {
+  BadgeDefault,
+  BadgeDefaultCode,
+  BadgeVariants,
+  BadgeVariantsCode,
+  BadgeSizes,
+  BadgeSizesCode,
+} from './badge';
 
 // ── Card ────────────────────────────────────────────────────────────────────
-import { CardDefault, CardDefaultCode, CardVariants, CardVariantsCode, CardStructured, CardStructuredCode } from './card';
+import {
+  CardDefault,
+  CardDefaultCode,
+  CardVariants,
+  CardVariantsCode,
+  CardStructured,
+  CardStructuredCode,
+} from './card';
 
 // ── Dialog ──────────────────────────────────────────────────────────────────
 import { DialogDefault, DialogDefaultCode, DialogWithForm, DialogWithFormCode } from './dialog';
 
 // ── Tabs ────────────────────────────────────────────────────────────────────
-import { TabsDefault, TabsDefaultCode, TabsPill, TabsPillCode, TabsDisabled, TabsDisabledCode } from './tabs';
+import {
+  TabsDefault,
+  TabsDefaultCode,
+  TabsPill,
+  TabsPillCode,
+  TabsDisabled,
+  TabsDisabledCode,
+} from './tabs';
 
 // ── Select ──────────────────────────────────────────────────────────────────
-import { SelectDefault, SelectDefaultCode, SelectGrouped, SelectGroupedCode, SelectPosition, SelectPositionCode } from './select';
+import {
+  SelectDefault,
+  SelectDefaultCode,
+  SelectGrouped,
+  SelectGroupedCode,
+  SelectPosition,
+  SelectPositionCode,
+} from './select';
 
 // ── Checkbox ────────────────────────────────────────────────────────────────
-import { CheckboxDefault, CheckboxDefaultCode, CheckboxIndeterminate, CheckboxIndeterminateCode } from './checkbox';
+import {
+  CheckboxDefault,
+  CheckboxDefaultCode,
+  CheckboxIndeterminate,
+  CheckboxIndeterminateCode,
+} from './checkbox';
 
 // ── Switch ──────────────────────────────────────────────────────────────────
 import { SwitchDefault, SwitchDefaultCode } from './switch';
@@ -41,7 +96,14 @@ import { SwitchDefault, SwitchDefaultCode } from './switch';
 import { AccordionDefault, AccordionDefaultCode } from './accordion';
 
 // ── Tooltip ─────────────────────────────────────────────────────────────────
-import { TooltipDefault, TooltipDefaultCode, TooltipPositions, TooltipPositionsCode, TooltipNoArrow, TooltipNoArrowCode } from './tooltip';
+import {
+  TooltipDefault,
+  TooltipDefaultCode,
+  TooltipPositions,
+  TooltipPositionsCode,
+  TooltipNoArrow,
+  TooltipNoArrowCode,
+} from './tooltip';
 
 // ── Slider ──────────────────────────────────────────────────────────────────
 import { SliderDefault, SliderDefaultCode, SliderRange, SliderRangeCode } from './slider';
@@ -56,16 +118,42 @@ import { SeparatorDefault, SeparatorDefaultCode } from './separator';
 import { AvatarDefault, AvatarDefaultCode, AvatarSizes, AvatarSizesCode } from './avatar';
 
 // ── Breadcrumb ──────────────────────────────────────────────────────────────
-import { BreadcrumbDefault, BreadcrumbDefaultCode, BreadcrumbCustomSeparator, BreadcrumbCustomSeparatorCode, BreadcrumbCollapsed, BreadcrumbCollapsedCode } from './breadcrumb';
+import {
+  BreadcrumbDefault,
+  BreadcrumbDefaultCode,
+  BreadcrumbCustomSeparator,
+  BreadcrumbCustomSeparatorCode,
+  BreadcrumbCollapsed,
+  BreadcrumbCollapsedCode,
+} from './breadcrumb';
 
 // ── Calendar ────────────────────────────────────────────────────────────────
-import { CalendarDefault, CalendarDefaultCode, CalendarBounded, CalendarBoundedCode, CalendarMondayStart, CalendarMondayStartCode } from './calendar';
+import {
+  CalendarDefault,
+  CalendarDefaultCode,
+  CalendarBounded,
+  CalendarBoundedCode,
+  CalendarMondayStart,
+  CalendarMondayStartCode,
+} from './calendar';
 
 // ── DatePicker ──────────────────────────────────────────────────────────────
-import { DatePickerDefault, DatePickerDefaultCode, DatePickerBounded, DatePickerBoundedCode, DatePickerDisabled, DatePickerDisabledCode } from './date-picker';
+import {
+  DatePickerDefault,
+  DatePickerDefaultCode,
+  DatePickerBounded,
+  DatePickerBoundedCode,
+  DatePickerDisabled,
+  DatePickerDisabledCode,
+} from './date-picker';
 
 // ── DateRangePicker ─────────────────────────────────────────────────────────
-import { DateRangePickerDefault, DateRangePickerDefaultCode, DateRangePickerBounded, DateRangePickerBoundedCode } from './date-range-picker';
+import {
+  DateRangePickerDefault,
+  DateRangePickerDefaultCode,
+  DateRangePickerBounded,
+  DateRangePickerBoundedCode,
+} from './date-range-picker';
 
 // ── Drawer ──────────────────────────────────────────────────────────────────
 import { DrawerDefault, DrawerDefaultCode, DrawerSides, DrawerSidesCode } from './drawer';
@@ -74,7 +162,12 @@ import { DrawerDefault, DrawerDefaultCode, DrawerSides, DrawerSidesCode } from '
 import { NavigationMenuDefault, NavigationMenuDefaultCode } from './navigation-menu';
 
 // ── Pagination ──────────────────────────────────────────────────────────────
-import { PaginationDefault, PaginationDefaultCode, PaginationDisabled, PaginationDisabledCode } from './pagination';
+import {
+  PaginationDefault,
+  PaginationDefaultCode,
+  PaginationDisabled,
+  PaginationDisabledCode,
+} from './pagination';
 
 // ── Spinner ─────────────────────────────────────────────────────────────────
 import { SpinnerDefault, SpinnerDefaultCode } from './spinner';
@@ -89,10 +182,28 @@ import { TextareaDefault, TextareaDefaultCode } from './textarea';
 import { ToggleDefault, ToggleDefaultCode } from './toggle';
 
 // ── Popover ─────────────────────────────────────────────────────────────────
-import { PopoverDefault, PopoverDefaultCode, PopoverWithArrow, PopoverWithArrowCode, PopoverPositions, PopoverPositionsCode, PopoverWithForm, PopoverWithFormCode } from './popover';
+import {
+  PopoverDefault,
+  PopoverDefaultCode,
+  PopoverWithArrow,
+  PopoverWithArrowCode,
+  PopoverPositions,
+  PopoverPositionsCode,
+  PopoverWithForm,
+  PopoverWithFormCode,
+} from './popover';
 
 // ── Menu ────────────────────────────────────────────────────────────────────
-import { MenuDefault, MenuDefaultCode, MenuGrouped, MenuGroupedCode, MenuCheckboxes, MenuCheckboxesCode, MenuRadios, MenuRadiosCode } from './menu';
+import {
+  MenuDefault,
+  MenuDefaultCode,
+  MenuGrouped,
+  MenuGroupedCode,
+  MenuCheckboxes,
+  MenuCheckboxesCode,
+  MenuRadios,
+  MenuRadiosCode,
+} from './menu';
 
 // ── Radio Group ─────────────────────────────────────────────────────────────
 import { RadioGroupDefault, RadioGroupDefaultCode } from './radio-group';
@@ -116,7 +227,12 @@ import { CodeDefault, CodeDefaultCode } from './code';
 import { TableDefault, TableDefaultCode } from './table';
 
 // ── Data Table ──────────────────────────────────────────────────────────────
-import { DataTableDefault, DataTableDefaultCode, DataTableWithToolbar, DataTableWithToolbarCode } from './data-table';
+import {
+  DataTableDefault,
+  DataTableDefaultCode,
+  DataTableWithToolbar,
+  DataTableWithToolbarCode,
+} from './data-table';
 
 // ── Toast ───────────────────────────────────────────────────────────────────
 import { ToastDefault, ToastDefaultCode } from './toast';
@@ -128,7 +244,12 @@ import { FieldDefault, FieldDefaultCode, FieldWithError, FieldWithErrorCode } fr
 import { FormDefault, FormDefaultCode } from './form';
 
 // ── Combobox ────────────────────────────────────────────────────────────────
-import { ComboboxDefault, ComboboxDefaultCode, ComboboxDisabled, ComboboxDisabledCode } from './combobox';
+import {
+  ComboboxDefault,
+  ComboboxDefaultCode,
+  ComboboxDisabled,
+  ComboboxDisabledCode,
+} from './combobox';
 
 // ── Number Field ────────────────────────────────────────────────────────────
 import { NumberFieldDefault, NumberFieldDefaultCode } from './number-field';
@@ -141,16 +262,40 @@ import { ScrollAreaDefault, ScrollAreaDefaultCode } from './scroll-area';
 export const demoRegistry: Record<string, Demo[]> = {
   button: [
     { name: 'default', title: 'Usage', component: ButtonDefault, code: ButtonDefaultCode },
-    { name: 'variants', title: 'Variants', description: 'Buttons come in five visual variants.', component: ButtonVariants, code: ButtonVariantsCode },
+    {
+      name: 'variants',
+      title: 'Variants',
+      description: 'Buttons come in five visual variants.',
+      component: ButtonVariants,
+      code: ButtonVariantsCode,
+    },
     { name: 'sizes', title: 'Sizes', component: ButtonSizes, code: ButtonSizesCode },
     { name: 'disabled', title: 'Disabled', component: ButtonDisabled, code: ButtonDisabledCode },
-    { name: 'with-icon', title: 'With icon', description: 'Pair text with a leading or trailing icon.', component: ButtonWithIcon, code: ButtonWithIconCode },
-    { name: 'icon-only', title: 'Icon only', description: 'Use IconButton when there is no visible label.', component: ButtonIconOnly, code: ButtonIconOnlyCode },
+    {
+      name: 'with-icon',
+      title: 'With icon',
+      description: 'Pair text with a leading or trailing icon.',
+      component: ButtonWithIcon,
+      code: ButtonWithIconCode,
+    },
+    {
+      name: 'icon-only',
+      title: 'Icon only',
+      description: 'Use IconButton when there is no visible label.',
+      component: ButtonIconOnly,
+      code: ButtonIconOnlyCode,
+    },
   ],
   input: [
     { name: 'default', title: 'Usage', component: InputDefault, code: InputDefaultCode },
     { name: 'sizes', title: 'Sizes', component: InputSizes, code: InputSizesCode },
-    { name: 'adornments', title: 'Prefix & Suffix', description: 'Render elements before or after the input.', component: InputAdornments, code: InputAdornmentsCode },
+    {
+      name: 'adornments',
+      title: 'Prefix & Suffix',
+      description: 'Render elements before or after the input.',
+      component: InputAdornments,
+      code: InputAdornmentsCode,
+    },
     { name: 'disabled', title: 'Disabled', component: InputDisabled, code: InputDisabledCode },
   ],
   badge: [
@@ -161,40 +306,93 @@ export const demoRegistry: Record<string, Demo[]> = {
   card: [
     { name: 'default', title: 'Usage', component: CardDefault, code: CardDefaultCode },
     { name: 'variants', title: 'Variants', component: CardVariants, code: CardVariantsCode },
-    { name: 'structured', title: 'Structured Card', description: 'Use all sub-components together for a complete card layout.', component: CardStructured, code: CardStructuredCode },
+    {
+      name: 'structured',
+      title: 'Structured Card',
+      description: 'Use all sub-components together for a complete card layout.',
+      component: CardStructured,
+      code: CardStructuredCode,
+    },
   ],
   dialog: [
     { name: 'default', title: 'Usage', component: DialogDefault, code: DialogDefaultCode },
-    { name: 'form', title: 'With Form Content', description: 'Dialogs work well for collecting user input.', component: DialogWithForm, code: DialogWithFormCode },
+    {
+      name: 'form',
+      title: 'With Form Content',
+      description: 'Dialogs work well for collecting user input.',
+      component: DialogWithForm,
+      code: DialogWithFormCode,
+    },
   ],
   tabs: [
     { name: 'default', title: 'Usage', component: TabsDefault, code: TabsDefaultCode },
-    { name: 'pill', title: 'Pill Variant', description: 'Segmented-control look with a raised active pill.', component: TabsPill, code: TabsPillCode },
+    {
+      name: 'pill',
+      title: 'Pill Variant',
+      description: 'Segmented-control look with a raised active pill.',
+      component: TabsPill,
+      code: TabsPillCode,
+    },
     { name: 'disabled', title: 'Disabled Tab', component: TabsDisabled, code: TabsDisabledCode },
   ],
   select: [
     { name: 'default', title: 'Usage', component: SelectDefault, code: SelectDefaultCode },
-    { name: 'grouped', title: 'Grouped', description: 'Organize options into labeled groups.', component: SelectGrouped, code: SelectGroupedCode },
-    { name: 'position', title: 'Position', description: 'Choose whether the popup aligns to the selected item (default) or drops below the trigger.', component: SelectPosition, code: SelectPositionCode },
+    {
+      name: 'grouped',
+      title: 'Grouped',
+      description: 'Organize options into labeled groups.',
+      component: SelectGrouped,
+      code: SelectGroupedCode,
+    },
+    {
+      name: 'position',
+      title: 'Position',
+      description:
+        'Choose whether the popup aligns to the selected item (default) or drops below the trigger.',
+      component: SelectPosition,
+      code: SelectPositionCode,
+    },
   ],
   checkbox: [
     { name: 'default', title: 'Usage', component: CheckboxDefault, code: CheckboxDefaultCode },
-    { name: 'indeterminate', title: 'Indeterminate', description: 'Opt into a third, half-checked state for select-all / tree patterns.', component: CheckboxIndeterminate, code: CheckboxIndeterminateCode },
+    {
+      name: 'indeterminate',
+      title: 'Indeterminate',
+      description: 'Opt into a third, half-checked state for select-all / tree patterns.',
+      component: CheckboxIndeterminate,
+      code: CheckboxIndeterminateCode,
+    },
   ],
-  switch: [
-    { name: 'default', title: 'Usage', component: SwitchDefault, code: SwitchDefaultCode },
-  ],
+  switch: [{ name: 'default', title: 'Usage', component: SwitchDefault, code: SwitchDefaultCode }],
   accordion: [
     { name: 'default', title: 'Usage', component: AccordionDefault, code: AccordionDefaultCode },
   ],
   tooltip: [
     { name: 'default', title: 'Usage', component: TooltipDefault, code: TooltipDefaultCode },
-    { name: 'positions', title: 'Positions', description: 'Use the side prop to change where the tooltip appears.', component: TooltipPositions, code: TooltipPositionsCode },
-    { name: 'no-arrow', title: 'Without arrow', description: 'Hide the pointer for compact label tooltips.', component: TooltipNoArrow, code: TooltipNoArrowCode },
+    {
+      name: 'positions',
+      title: 'Positions',
+      description: 'Use the side prop to change where the tooltip appears.',
+      component: TooltipPositions,
+      code: TooltipPositionsCode,
+    },
+    {
+      name: 'no-arrow',
+      title: 'Without arrow',
+      description: 'Hide the pointer for compact label tooltips.',
+      component: TooltipNoArrow,
+      code: TooltipNoArrowCode,
+    },
   ],
   slider: [
     { name: 'default', title: 'Usage', component: SliderDefault, code: SliderDefaultCode },
-    { name: 'range', title: 'Range', description: 'Select a range of values.', component: SliderRange, code: SliderRangeCode },
+    {
+      name: 'range',
+      title: 'Range',
+      description: 'Select a range of values.',
+      component: SliderRange,
+      code: SliderRangeCode,
+    },
   ],
   progress: [
     { name: 'default', title: 'Usage', component: ProgressDefault, code: ProgressDefaultCode },
@@ -209,33 +407,94 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   breadcrumb: [
     { name: 'default', title: 'Usage', component: BreadcrumbDefault, code: BreadcrumbDefaultCode },
-    { name: 'custom-separator', title: 'Custom Separator', description: 'Replace the default chevron with any node.', component: BreadcrumbCustomSeparator, code: BreadcrumbCustomSeparatorCode },
-    { name: 'collapsed', title: 'Collapsed', description: 'Use Ellipsis to hide intermediate items.', component: BreadcrumbCollapsed, code: BreadcrumbCollapsedCode },
+    {
+      name: 'custom-separator',
+      title: 'Custom Separator',
+      description: 'Replace the default chevron with any node.',
+      component: BreadcrumbCustomSeparator,
+      code: BreadcrumbCustomSeparatorCode,
+    },
+    {
+      name: 'collapsed',
+      title: 'Collapsed',
+      description: 'Use Ellipsis to hide intermediate items.',
+      component: BreadcrumbCollapsed,
+      code: BreadcrumbCollapsedCode,
+    },
   ],
   calendar: [
     { name: 'default', title: 'Usage', component: CalendarDefault, code: CalendarDefaultCode },
-    { name: 'bounded', title: 'Min / Max & Disabled Days', description: 'Constrain the range and disable arbitrary dates.', component: CalendarBounded, code: CalendarBoundedCode },
-    { name: 'monday-start', title: 'Week Starts Monday', component: CalendarMondayStart, code: CalendarMondayStartCode },
+    {
+      name: 'bounded',
+      title: 'Min / Max & Disabled Days',
+      description: 'Constrain the range and disable arbitrary dates.',
+      component: CalendarBounded,
+      code: CalendarBoundedCode,
+    },
+    {
+      name: 'monday-start',
+      title: 'Week Starts Monday',
+      component: CalendarMondayStart,
+      code: CalendarMondayStartCode,
+    },
   ],
   'date-picker': [
     { name: 'default', title: 'Usage', component: DatePickerDefault, code: DatePickerDefaultCode },
-    { name: 'bounded', title: 'Constrained Range', component: DatePickerBounded, code: DatePickerBoundedCode },
-    { name: 'disabled', title: 'Disabled', component: DatePickerDisabled, code: DatePickerDisabledCode },
+    {
+      name: 'bounded',
+      title: 'Constrained Range',
+      component: DatePickerBounded,
+      code: DatePickerBoundedCode,
+    },
+    {
+      name: 'disabled',
+      title: 'Disabled',
+      component: DatePickerDisabled,
+      code: DatePickerDisabledCode,
+    },
   ],
   'date-range-picker': [
-    { name: 'default', title: 'Usage', component: DateRangePickerDefault, code: DateRangePickerDefaultCode },
-    { name: 'bounded', title: 'Constrained Range', description: 'Limit selection to a min/max window.', component: DateRangePickerBounded, code: DateRangePickerBoundedCode },
+    {
+      name: 'default',
+      title: 'Usage',
+      component: DateRangePickerDefault,
+      code: DateRangePickerDefaultCode,
+    },
+    {
+      name: 'bounded',
+      title: 'Constrained Range',
+      description: 'Limit selection to a min/max window.',
+      component: DateRangePickerBounded,
+      code: DateRangePickerBoundedCode,
+    },
   ],
   drawer: [
     { name: 'default', title: 'Usage', component: DrawerDefault, code: DrawerDefaultCode },
-    { name: 'sides', title: 'Sides', description: 'Slides in from any edge.', component: DrawerSides, code: DrawerSidesCode },
+    {
+      name: 'sides',
+      title: 'Sides',
+      description: 'Slides in from any edge.',
+      component: DrawerSides,
+      code: DrawerSidesCode,
+    },
   ],
   'navigation-menu': [
-    { name: 'default', title: 'Usage', component: NavigationMenuDefault, code: NavigationMenuDefaultCode },
+    {
+      name: 'default',
+      title: 'Usage',
+      component: NavigationMenuDefault,
+      code: NavigationMenuDefaultCode,
+    },
   ],
   pagination: [
     { name: 'default', title: 'Usage', component: PaginationDefault, code: PaginationDefaultCode },
-    { name: 'disabled', title: 'Disabled Step', description: 'Use disabled on Previous/Next when at the first or last page.', component: PaginationDisabled, code: PaginationDisabledCode },
+    {
+      name: 'disabled',
+      title: 'Disabled Step',
+      description: 'Use disabled on Previous/Next when at the first or last page.',
+      component: PaginationDisabled,
+      code: PaginationDisabledCode,
+    },
   ],
   spinner: [
     { name: 'default', title: 'Usage', component: SpinnerDefault, code: SpinnerDefaultCode },
@@ -246,62 +505,131 @@ export const demoRegistry: Record<string, Demo[]> = {
   textarea: [
     { name: 'default', title: 'Usage', component: TextareaDefault, code: TextareaDefaultCode },
   ],
-  toggle: [
-    { name: 'default', title: 'Usage', component: ToggleDefault, code: ToggleDefaultCode },
-  ],
+  toggle: [{ name: 'default', title: 'Usage', component: ToggleDefault, code: ToggleDefaultCode }],
   popover: [
     { name: 'default', title: 'Usage', component: PopoverDefault, code: PopoverDefaultCode },
-    { name: 'arrow', title: 'With arrow', description: 'Add an arrow pointer toward the trigger.', component: PopoverWithArrow, code: PopoverWithArrowCode },
-    { name: 'positions', title: 'Positions', description: 'Change where the popover opens with side.', component: PopoverPositions, code: PopoverPositionsCode },
-    { name: 'form', title: 'With form', description: 'Compose Field and Input inside a popover.', component: PopoverWithForm, code: PopoverWithFormCode },
+    {
+      name: 'arrow',
+      title: 'With arrow',
+      description: 'Add an arrow pointer toward the trigger.',
+      component: PopoverWithArrow,
+      code: PopoverWithArrowCode,
+    },
+    {
+      name: 'positions',
+      title: 'Positions',
+      description: 'Change where the popover opens with side.',
+      component: PopoverPositions,
+      code: PopoverPositionsCode,
+    },
+    {
+      name: 'form',
+      title: 'With form',
+      description: 'Compose Field and Input inside a popover.',
+      component: PopoverWithForm,
+      code: PopoverWithFormCode,
+    },
   ],
   menu: [
     { name: 'default', title: 'Usage', component: MenuDefault, code: MenuDefaultCode },
-    { name: 'grouped', title: 'Groups', description: 'Organize items with Menu.Group and labels.', component: MenuGrouped, code: MenuGroupedCode },
-    { name: 'checkboxes', title: 'Checkbox items', description: 'Toggle multiple options without closing the menu.', component: MenuCheckboxes, code: MenuCheckboxesCode },
-    { name: 'radios', title: 'Radio items', description: 'Pick a single value from a group.', component: MenuRadios, code: MenuRadiosCode },
+    {
+      name: 'grouped',
+      title: 'Groups',
+      description: 'Organize items with Menu.Group and labels.',
+      component: MenuGrouped,
+      code: MenuGroupedCode,
+    },
+    {
+      name: 'checkboxes',
+      title: 'Checkbox items',
+      description: 'Toggle multiple options without closing the menu.',
+      component: MenuCheckboxes,
+      code: MenuCheckboxesCode,
+    },
+    {
+      name: 'radios',
+      title: 'Radio items',
+      description: 'Pick a single value from a group.',
+      component: MenuRadios,
+      code: MenuRadiosCode,
+    },
   ],
   'radio-group': [
     { name: 'default', title: 'Usage', component: RadioGroupDefault, code: RadioGroupDefaultCode },
   ],
   'alert-dialog': [
-    { name: 'default', title: 'Usage', component: AlertDialogDefault, code: AlertDialogDefaultCode },
+    {
+      name: 'default',
+      title: 'Usage',
+      component: AlertDialogDefault,
+      code: AlertDialogDefaultCode,
+    },
   ],
   collapsible: [
-    { name: 'default', title: 'Usage', component: CollapsibleDefault, code: CollapsibleDefaultCode },
+    {
+      name: 'default',
+      title: 'Usage',
+      component: CollapsibleDefault,
+      code: CollapsibleDefaultCode,
+    },
   ],
   'alert-banner': [
-    { name: 'default', title: 'Usage', component: AlertBannerDefault, code: AlertBannerDefaultCode },
+    {
+      name: 'default',
+      title: 'Usage',
+      component: AlertBannerDefault,
+      code: AlertBannerDefaultCode,
+    },
   ],
-  kbd: [
-    { name: 'default', title: 'Usage', component: KbdDefault, code: KbdDefaultCode },
-  ],
-  code: [
-    { name: 'default', title: 'Usage', component: CodeDefault, code: CodeDefaultCode },
-  ],
-  table: [
-    { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },
-  ],
+  kbd: [{ name: 'default', title: 'Usage', component: KbdDefault, code: KbdDefaultCode }],
+  code: [{ name: 'default', title: 'Usage', component: CodeDefault, code: CodeDefaultCode }],
+  table: [{ name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode }],
   'data-table': [
-    { name: 'default', title: 'Usage', description: 'Sortable columns driven by TanStack Table.', component: DataTableDefault, code: DataTableDefaultCode },
-    { name: 'toolbar', title: 'Toolbar & Pagination', description: 'Slot search and pagination controls around the table.', component: DataTableWithToolbar, code: DataTableWithToolbarCode },
+    {
+      name: 'default',
+      title: 'Usage',
+      description: 'Sortable columns driven by TanStack Table.',
+      component: DataTableDefault,
+      code: DataTableDefaultCode,
+    },
+    {
+      name: 'toolbar',
+      title: 'Toolbar & Pagination',
+      description: 'Slot search and pagination controls around the table.',
+      component: DataTableWithToolbar,
+      code: DataTableWithToolbarCode,
+    },
   ],
-  toast: [
-    { name: 'default', title: 'Usage', component: ToastDefault, code: ToastDefaultCode },
-  ],
+  toast: [{ name: 'default', title: 'Usage', component: ToastDefault, code: ToastDefaultCode }],
   field: [
     { name: 'default', title: 'Usage', component: FieldDefault, code: FieldDefaultCode },
     { name: 'error', title: 'With Error', component: FieldWithError, code: FieldWithErrorCode },
   ],
   form: [
-    { name: 'default', title: 'Usage', description: 'Compose Form, Field, Input, Textarea, and Button for a complete form.', component: FormDefault, code: FormDefaultCode },
+    {
+      name: 'default',
+      title: 'Usage',
+      description: 'Compose Form, Field, Input, Textarea, and Button for a complete form.',
+      component: FormDefault,
+      code: FormDefaultCode,
+    },
   ],
   combobox: [
     { name: 'default', title: 'Usage', component: ComboboxDefault, code: ComboboxDefaultCode },
-    { name: 'disabled', title: 'Disabled', component: ComboboxDisabled, code: ComboboxDisabledCode },
+    {
+      name: 'disabled',
+      title: 'Disabled',
+      component: ComboboxDisabled,
+      code: ComboboxDisabledCode,
+    },
   ],
   'number-field': [
-    { name: 'default', title: 'Usage', component: NumberFieldDefault, code: NumberFieldDefaultCode },
+    {
+      name: 'default',
+      title: 'Usage',
+      component: NumberFieldDefault,
+      code: NumberFieldDefaultCode,
+    },
   ],
   'scroll-area': [
     { name: 'default', title: 'Usage', component: ScrollAreaDefault, code: ScrollAreaDefaultCode },

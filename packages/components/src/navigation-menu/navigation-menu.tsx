@@ -48,30 +48,15 @@ interface ViewportProps extends Omit<NavigationMenuPrimitive.Viewport.Props, 'cl
 // ── Sub-components ──────────────────────────────────────────────────
 
 function Root({ sx: overrideSx, ...props }: RootProps) {
-  return (
-    <NavigationMenuPrimitive.Root
-      {...stylex.props(styles.root, overrideSx)}
-      {...props}
-    />
-  );
+  return <NavigationMenuPrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props} />;
 }
 
 function List({ sx: overrideSx, ...props }: ListProps) {
-  return (
-    <NavigationMenuPrimitive.List
-      {...stylex.props(styles.list, overrideSx)}
-      {...props}
-    />
-  );
+  return <NavigationMenuPrimitive.List {...stylex.props(styles.list, overrideSx)} {...props} />;
 }
 
 function Item({ sx: overrideSx, ...props }: ItemProps) {
-  return (
-    <NavigationMenuPrimitive.Item
-      {...stylex.props(styles.item, overrideSx)}
-      {...props}
-    />
-  );
+  return <NavigationMenuPrimitive.Item {...stylex.props(styles.item, overrideSx)} {...props} />;
 }
 
 function Trigger({ sx: overrideSx, children, ...props }: TriggerProps) {
@@ -95,10 +80,7 @@ function Trigger({ sx: overrideSx, children, ...props }: TriggerProps) {
 
 function Content({ sx: overrideSx, ...props }: ContentProps) {
   return (
-    <NavigationMenuPrimitive.Content
-      {...stylex.props(styles.content, overrideSx)}
-      {...props}
-    />
+    <NavigationMenuPrimitive.Content {...stylex.props(styles.content, overrideSx)} {...props} />
   );
 }
 
@@ -125,20 +107,12 @@ function Positioner({ sx: overrideSx, ...props }: PositionerProps) {
 }
 
 function Popup({ sx: overrideSx, ...props }: PopupProps) {
-  return (
-    <NavigationMenuPrimitive.Popup
-      {...stylex.props(styles.popup, overrideSx)}
-      {...props}
-    />
-  );
+  return <NavigationMenuPrimitive.Popup {...stylex.props(styles.popup, overrideSx)} {...props} />;
 }
 
 function Viewport({ sx: overrideSx, ...props }: ViewportProps) {
   return (
-    <NavigationMenuPrimitive.Viewport
-      {...stylex.props(styles.viewport, overrideSx)}
-      {...props}
-    />
+    <NavigationMenuPrimitive.Viewport {...stylex.props(styles.viewport, overrideSx)} {...props} />
   );
 }
 

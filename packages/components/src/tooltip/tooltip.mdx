@@ -109,23 +109,23 @@ const custom = stylex.create({
       <Tooltip.Popup sx={custom.popup}>Custom styled tooltip</Tooltip.Popup>
     </Tooltip.Positioner>
   </Tooltip.Portal>
-</Tooltip.Root>
+</Tooltip.Root>;
 ```
 
 ## API Reference
 
-| Component | Prop | Type | Default | Description |
-|---|---|---|---|---|
-| `Tooltip.Root` | `open` | `boolean` | — | Controlled open state |
-| `Tooltip.Root` | `onOpenChange` | `(open: boolean) => void` | — | Called when the open state changes |
-| `Tooltip.Root` | `delay` | `number` | `200` | Milliseconds to wait before showing the tooltip |
-| `Tooltip.Root` | `closeDelay` | `number` | `0` | Milliseconds to wait before hiding the tooltip |
-| `Tooltip.Trigger` | — | — | — | The element that triggers the tooltip on hover/focus |
-| `Tooltip.Portal` | `container` | `HTMLElement` | `document.body` | Portal target |
-| `Tooltip.Positioner` | `side` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Preferred side |
-| `Tooltip.Positioner` | `align` | `'start' \| 'center' \| 'end'` | `'center'` | Alignment along the side |
-| `Tooltip.Popup` | `arrow` | `boolean` | `true` | Show arrow pointer toward the trigger |
-| `Tooltip.Popup` | `sx` | `StyleXStyles` | — | StyleX style override |
+| Component            | Prop           | Type                                     | Default         | Description                                          |
+| -------------------- | -------------- | ---------------------------------------- | --------------- | ---------------------------------------------------- |
+| `Tooltip.Root`       | `open`         | `boolean`                                | —               | Controlled open state                                |
+| `Tooltip.Root`       | `onOpenChange` | `(open: boolean) => void`                | —               | Called when the open state changes                   |
+| `Tooltip.Root`       | `delay`        | `number`                                 | `200`           | Milliseconds to wait before showing the tooltip      |
+| `Tooltip.Root`       | `closeDelay`   | `number`                                 | `0`             | Milliseconds to wait before hiding the tooltip       |
+| `Tooltip.Trigger`    | —              | —                                        | —               | The element that triggers the tooltip on hover/focus |
+| `Tooltip.Portal`     | `container`    | `HTMLElement`                            | `document.body` | Portal target                                        |
+| `Tooltip.Positioner` | `side`         | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'`         | Preferred side                                       |
+| `Tooltip.Positioner` | `align`        | `'start' \| 'center' \| 'end'`           | `'center'`      | Alignment along the side                             |
+| `Tooltip.Popup`      | `arrow`        | `boolean`                                | `true`          | Show arrow pointer toward the trigger                |
+| `Tooltip.Popup`      | `sx`           | `StyleXStyles`                           | —               | StyleX style override                                |
 
 All sub-components forward additional props to their underlying Base UI elements.
 
@@ -138,8 +138,8 @@ All sub-components forward additional props to their underlying Base UI elements
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Escape` | Closes the tooltip |
+| Key                | Action                      |
+| ------------------ | --------------------------- |
+| `Escape`           | Closes the tooltip          |
 | `Tab` (to trigger) | Shows the tooltip via focus |
-| `Tab` (away) | Hides the tooltip via blur |
+| `Tab` (away)       | Hides the tooltip via blur  |

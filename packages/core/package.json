@@ -1,8 +1,14 @@
 {
   "name": "@matix/core",
   "version": "0.1.0",
+  "files": [
+    "dist",
+    "src"
+  ],
   "type": "module",
-  "sideEffects": ["*.css"],
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.ts",
@@ -20,7 +26,6 @@
       "default": "./dist/animation/styles.js"
     }
   },
-  "files": ["dist", "src"],
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit"

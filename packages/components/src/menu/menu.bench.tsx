@@ -17,7 +17,7 @@ describe('Menu SSR benchmark', () => {
             </Menu.Popup>
           </Menu.Positioner>
         </Menu.Portal>
-      </Menu.Root>
+      </Menu.Root>,
     );
   });
 });

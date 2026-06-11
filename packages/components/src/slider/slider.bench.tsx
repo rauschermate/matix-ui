@@ -12,6 +12,6 @@ describe('Slider SSR benchmark', () => {
   });
 
   bench('renders Slider with output', () => {
-    renderToString(<Slider aria-label="bench" defaultValue={50} showOutput />);
+    renderToString(<Slider aria-label="bench" defaultValue={50} />);
   });
 });

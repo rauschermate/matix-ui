@@ -38,28 +38,32 @@ Pass `formatValue` to control how the selected date renders in the trigger.
 
 ```tsx live
 <DatePicker
-  formatValue={(d) => d.toLocaleDateString('en-GB', {
-    weekday: 'short', day: 'numeric', month: 'short'
-  })}
+  formatValue={(d) =>
+    d.toLocaleDateString('en-GB', {
+      weekday: 'short',
+      day: 'numeric',
+      month: 'short',
+    })
+  }
 />
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `value` | `Date \| null` | — | Controlled selected date |
-| `defaultValue` | `Date \| null` | `null` | Uncontrolled initial value |
-| `onValueChange` | `(date: Date \| null) => void` | — | Fires when a new day is picked |
-| `placeholder` | `string` | `'Pick a date'` | Text when no date is selected |
-| `disabled` | `boolean` | `false` | Disable the trigger |
-| `minDate` | `Date` | — | Earliest selectable date (inclusive) |
-| `maxDate` | `Date` | — | Latest selectable date (inclusive) |
-| `isDateDisabled` | `(date: Date) => boolean` | — | Disable arbitrary dates |
-| `weekStartsOn` | `0 \| 1` | `0` | `0` = Sunday, `1` = Monday |
-| `formatValue` | `(date: Date) => string` | — | Custom formatter for the trigger label |
-| `aria-label` | `string` | — | Accessible label for the trigger |
-| `sx` | `StyleXStyles` | — | StyleX override for the trigger |
+| Prop             | Type                           | Default         | Description                            |
+| ---------------- | ------------------------------ | --------------- | -------------------------------------- |
+| `value`          | `Date \| null`                 | —               | Controlled selected date               |
+| `defaultValue`   | `Date \| null`                 | `null`          | Uncontrolled initial value             |
+| `onValueChange`  | `(date: Date \| null) => void` | —               | Fires when a new day is picked         |
+| `placeholder`    | `string`                       | `'Pick a date'` | Text when no date is selected          |
+| `disabled`       | `boolean`                      | `false`         | Disable the trigger                    |
+| `minDate`        | `Date`                         | —               | Earliest selectable date (inclusive)   |
+| `maxDate`        | `Date`                         | —               | Latest selectable date (inclusive)     |
+| `isDateDisabled` | `(date: Date) => boolean`      | —               | Disable arbitrary dates                |
+| `weekStartsOn`   | `0 \| 1`                       | `0`             | `0` = Sunday, `1` = Monday             |
+| `formatValue`    | `(date: Date) => string`       | —               | Custom formatter for the trigger label |
+| `aria-label`     | `string`                       | —               | Accessible label for the trigger       |
+| `sx`             | `StyleXStyles`                 | —               | StyleX override for the trigger        |
 
 ## Accessibility
 
@@ -69,9 +73,9 @@ Pass `formatValue` to control how the selected date renders in the trigger.
 
 ## Keyboard
 
-| Key | Action |
-|---|---|
-| `Enter` / `Space` (on trigger) | Open calendar |
-| `Escape` | Close and return focus to trigger |
-| Arrow keys (in calendar) | Navigate dates |
-| `Enter` (in calendar) | Select focused day and close |
+| Key                            | Action                            |
+| ------------------------------ | --------------------------------- |
+| `Enter` / `Space` (on trigger) | Open calendar                     |
+| `Escape`                       | Close and return focus to trigger |
+| Arrow keys (in calendar)       | Navigate dates                    |
+| `Enter` (in calendar)          | Select focused day and close      |

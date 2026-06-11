@@ -15,7 +15,7 @@ describe('Popover SSR benchmark', () => {
             </Popover.Popup>
           </Popover.Positioner>
         </Popover.Portal>
-      </Popover.Root>
+      </Popover.Root>,
     );
   });
 });

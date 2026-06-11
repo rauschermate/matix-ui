@@ -32,7 +32,9 @@ export function MobileNav({
     setAppearance(
       stored === 'dark' || stored === 'light'
         ? stored
-        : window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'dark'
+          : 'light',
     );
   }, []);
 
@@ -53,13 +55,7 @@ export function MobileNav({
   return (
     <Drawer.Root open={open} onOpenChange={setOpen}>
       <Drawer.Trigger
-        render={
-          <IconButton
-            variant="ghost"
-            size="sm"
-            aria-label="Open navigation"
-          />
-        }
+        render={<IconButton variant="ghost" size="sm" aria-label="Open navigation" />}
       >
         <Menu size={18} aria-hidden="true" />
       </Drawer.Trigger>
@@ -73,89 +69,93 @@ export function MobileNav({
                   <TopNavSearch index={index} />
                 </div>
                 <ul className="mobile-nav-list">
-                <li>
-                  <button
-                    type="button"
-                    className="mobile-nav-row mobile-nav-row-button"
-                    onClick={() => setLevel('components')}
-                  >
-                    <span>Components</span>
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </button>
-                </li>
-                <li>
-                  <Link href="/tokens" className="mobile-nav-row">Tokens</Link>
-                </li>
-                <li>
-                  <Link href="/examples" className="mobile-nav-row">Examples</Link>
-                </li>
-                <li>
-                  <Link href="/blocks" className="mobile-nav-row">Blocks</Link>
-                </li>
-                <li>
-                  <Link href="/customize" className="mobile-nav-row">Customize</Link>
-                </li>
+                  <li>
+                    <button
+                      type="button"
+                      className="mobile-nav-row mobile-nav-row-button"
+                      onClick={() => setLevel('components')}
+                    >
+                      <span>Components</span>
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </button>
+                  </li>
+                  <li>
+                    <Link href="/tokens" className="mobile-nav-row">
+                      Tokens
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/examples" className="mobile-nav-row">
+                      Examples
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/blocks" className="mobile-nav-row">
+                      Blocks
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/customize" className="mobile-nav-row">
+                      Customize
+                    </Link>
+                  </li>
 
-                <li className="mobile-nav-divider" aria-hidden="true" />
+                  <li className="mobile-nav-divider" aria-hidden="true" />
 
-                <li className="mobile-nav-section-label">Theme</li>
-                {themes.map((t) => {
-                  const selected = t.id === themeId;
-                  return (
-                    <li key={t.id}>
-                      <button
-                        type="button"
-                        className="mobile-nav-row mobile-nav-row-button"
-                        aria-pressed={selected}
-                        onClick={() => setTheme(t.id)}
-                      >
-                        <span>{t.name}</span>
-                        {selected && <Check size={16} aria-hidden="true" />}
-                      </button>
-                    </li>
-                  );
-                })}
+                  <li className="mobile-nav-section-label">Theme</li>
+                  {themes.map((t) => {
+                    const selected = t.id === themeId;
+                    return (
+                      <li key={t.id}>
+                        <button
+                          type="button"
+                          className="mobile-nav-row mobile-nav-row-button"
+                          aria-pressed={selected}
+                          onClick={() => setTheme(t.id)}
+                        >
+                          <span>{t.name}</span>
+                          {selected && <Check size={16} aria-hidden="true" />}
+                        </button>
+                      </li>
+                    );
+                  })}
 
-                <li className="mobile-nav-divider" aria-hidden="true" />
+                  <li className="mobile-nav-divider" aria-hidden="true" />
 
-                <li className="mobile-nav-section-label">Appearance</li>
-                <li>
-                  <button
-                    type="button"
-                    className="mobile-nav-row mobile-nav-row-button"
-                    aria-pressed={appearance === 'light'}
-                    onClick={() => setAppearanceMode('light')}
-                  >
-                    <span className="mobile-nav-row-label">
-                      <Sun size={16} aria-hidden="true" />
-                      Light
-                    </span>
-                    {appearance === 'light' && <Check size={16} aria-hidden="true" />}
-                  </button>
-                </li>
-                <li>
-                  <button
-                    type="button"
-                    className="mobile-nav-row mobile-nav-row-button"
-                    aria-pressed={appearance === 'dark'}
-                    onClick={() => setAppearanceMode('dark')}
-                  >
-                    <span className="mobile-nav-row-label">
-                      <Moon size={16} aria-hidden="true" />
-                      Dark
-                    </span>
-                    {appearance === 'dark' && <Check size={16} aria-hidden="true" />}
-                  </button>
-                </li>
+                  <li className="mobile-nav-section-label">Appearance</li>
+                  <li>
+                    <button
+                      type="button"
+                      className="mobile-nav-row mobile-nav-row-button"
+                      aria-pressed={appearance === 'light'}
+                      onClick={() => setAppearanceMode('light')}
+                    >
+                      <span className="mobile-nav-row-label">
+                        <Sun size={16} aria-hidden="true" />
+                        Light
+                      </span>
+                      {appearance === 'light' && <Check size={16} aria-hidden="true" />}
+                    </button>
+                  </li>
+                  <li>
+                    <button
+                      type="button"
+                      className="mobile-nav-row mobile-nav-row-button"
+                      aria-pressed={appearance === 'dark'}
+                      onClick={() => setAppearanceMode('dark')}
+                    >
+                      <span className="mobile-nav-row-label">
+                        <Moon size={16} aria-hidden="true" />
+                        Dark
+                      </span>
+                      {appearance === 'dark' && <Check size={16} aria-hidden="true" />}
+                    </button>
+                  </li>
                 </ul>
               </>
             ) : (
               <>
-                <button
-                  type="button"
-                  className="mobile-nav-back"
-                  onClick={() => setLevel('root')}
-                >
+                <button type="button" className="mobile-nav-back" onClick={() => setLevel('root')}>
                   <ChevronLeft size={16} aria-hidden="true" />
                   Back
                 </button>

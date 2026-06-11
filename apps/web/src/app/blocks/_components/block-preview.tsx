@@ -23,11 +23,7 @@ export function BlockPreview({ children, code }: BlockPreviewProps) {
         >
           Preview
         </button>
-        <button
-          className="preview-tab"
-          data-active={tab === 'code'}
-          onClick={() => setTab('code')}
-        >
+        <button className="preview-tab" data-active={tab === 'code'} onClick={() => setTab('code')}>
           Code
         </button>
       </div>

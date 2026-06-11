@@ -38,17 +38,19 @@ import { VisuallyHidden } from '@matix/components/visually-hidden';
 <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
   <Spinner size="sm" />
   <span>Loading…</span>
-</div>
+</div>;
 ```
 
 ```tsx live
 import { VisuallyHidden } from '@matix/components/visually-hidden';
 
-{/* Screen reader only — no visible label */}
+{
+  /* Screen reader only — no visible label */
+}
 <div role="status">
   <Spinner />
   <VisuallyHidden>Loading content</VisuallyHidden>
-</div>
+</div>;
 ```
 
 ## Inside a Button
@@ -59,7 +61,7 @@ import { Button } from '@matix/components/button';
 <Button disabled>
   <Spinner size="xs" />
   Saving…
-</Button>
+</Button>;
 ```
 
 ## Custom Styles
@@ -72,16 +74,16 @@ const custom = stylex.create({
   accent: { color: colors.accent },
 });
 
-<Spinner sx={custom.accent} />
+<Spinner sx={custom.accent} />;
 ```
 
 ## API Reference
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Spinner size |
-| `label` | `string` | `'Loading…'` | Accessible label for screen readers |
-| `sx` | `StyleXStyles` | — | StyleX style override |
+| Prop    | Type                           | Default      | Description                         |
+| ------- | ------------------------------ | ------------ | ----------------------------------- |
+| `size`  | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`       | Spinner size                        |
+| `label` | `string`                       | `'Loading…'` | Accessible label for screen readers |
+| `sx`    | `StyleXStyles`                 | —            | StyleX style override               |
 
 ## Accessibility
 
