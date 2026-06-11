@@ -36,6 +36,11 @@ export const styles = stylex.create({
     height: '6px',
     width: '100%',
     backgroundColor: colors.bgMuted,
+    // Theme-driven hooks — themes set --mtx-progress-* on :root[data-theme="..."].
+    backgroundImage: 'var(--mtx-progress-image, none)',
+    boxShadow: 'var(--mtx-progress-shadow, none)',
+    backdropFilter: 'var(--mtx-progress-backdrop-filter, none)',
+    WebkitBackdropFilter: 'var(--mtx-progress-backdrop-filter, none)',
     borderRadius: radii.full,
     overflow: 'hidden',
   },

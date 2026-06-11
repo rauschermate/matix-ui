@@ -49,11 +49,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy}
             className={(state) =>
-              stylex.props(
-                styles.thumb,
-                styles.thumbFocusVisible,
-                state.disabled && styles.thumbDisabled,
-              ).className
+              stylex.props(styles.thumb, state.disabled && styles.thumbDisabled).className
             }
           />
         ))}

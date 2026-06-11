@@ -34,7 +34,6 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
           stylex.props(
             styles.track,
             state.checked && styles.trackChecked,
-            styles.trackFocusVisible,
             state.disabled && styles.trackDisabled,
             overrideSx,
           ).className

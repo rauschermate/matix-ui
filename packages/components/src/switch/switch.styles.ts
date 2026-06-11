@@ -23,6 +23,24 @@ export const styles = stylex.create({
     backgroundColor: {
       default: colors.bgMuted,
     },
+    // Theme-driven hooks — themes set --mtx-switch-* on :root[data-theme="..."].
+    backgroundImage: {
+      default: 'var(--mtx-switch-image, none)',
+      ':hover': 'var(--mtx-switch-image-hover, var(--mtx-switch-image, none))',
+    },
+    backdropFilter: {
+      default: 'var(--mtx-switch-backdrop-filter, none)',
+      ':hover': 'var(--mtx-switch-backdrop-filter-hover, var(--mtx-switch-backdrop-filter, none))',
+    },
+    WebkitBackdropFilter: {
+      default: 'var(--mtx-switch-backdrop-filter, none)',
+      ':hover': 'var(--mtx-switch-backdrop-filter-hover, var(--mtx-switch-backdrop-filter, none))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-switch-shadow, none)',
+      ':hover': 'var(--mtx-switch-shadow-hover, var(--mtx-switch-shadow, none))',
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
     borderWidth: '0',
     padding: '2px',
     cursor: 'pointer',
@@ -35,13 +53,6 @@ export const styles = stylex.create({
 
   trackChecked: {
     backgroundColor: colors.accent,
-  },
-
-  trackFocusVisible: {
-    boxShadow: {
-      default: null,
-      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
-    },
   },
 
   trackDisabled: {

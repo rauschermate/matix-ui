@@ -1037,18 +1037,56 @@ a {
   --mtx-btn-transform-active: translateY(0.5px) scale(0.985);
   --mtx-btn-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
   --mtx-btn-backdrop-filter-hover: blur(24px) saturate(2.05) brightness(1.08);
+  --mtx-field-image:
+    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.08) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(0, 0, 0, 0.06) 100%
+    );
+  --mtx-field-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.4), 0 2px 14px rgba(0, 0, 0, 0.08),
+    0 0 24px rgba(255, 255, 255, 0.06);
+  --mtx-field-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
+  --mtx-switch-image:
+    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.08) 40%,
+      rgba(255, 255, 255, 0) 60%,
+      rgba(0, 0, 0, 0.06) 100%
+    );
+  --mtx-switch-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.08),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.4), 0 2px 14px rgba(0, 0, 0, 0.08),
+    0 0 24px rgba(255, 255, 255, 0.06);
+  --mtx-switch-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.55), 0 4px 20px rgba(0, 0, 0, 0.14),
+    0 0 32px rgba(255, 255, 255, 0.1);
+  --mtx-switch-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
+  --mtx-switch-backdrop-filter-hover: blur(24px) saturate(2.05) brightness(1.08);
+  --mtx-slider-track-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.05));
+  --mtx-slider-track-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+  --mtx-slider-thumb-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6),
+    rgba(255, 255, 255, 0.1)
+  );
+  --mtx-slider-thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.15);
+  --mtx-progress-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  --mtx-progress-backdrop-filter: blur(10px) saturate(1.4);
 }
 
-/* Bare <button>, inputs, textareas, switches — keep the legacy direct treatment.
-   Matix Button/IconButton are excluded via :not([data-variant]); they self-style via vars. */
+/* Bare <button> elements (block demos) — matix components self-style via the
+   --mtx-* hooks above; Button/IconButton are excluded via :not([data-variant]). */
 .customize-preview-glass button:not([data-variant]),
-.customize-preview-glass input:not([type='range']):not([type='checkbox']),
-.customize-preview-glass textarea,
-.customize-preview-glass [role='switch'],
-:root[data-theme='liquid-glass'] button:not([data-variant]),
-:root[data-theme='liquid-glass'] input:not([type='range']):not([type='checkbox']),
-:root[data-theme='liquid-glass'] textarea,
-:root[data-theme='liquid-glass'] [role='switch'] {
+:root[data-theme='liquid-glass'] button:not([data-variant]) {
   backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
   -webkit-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
   background-image:
@@ -1073,9 +1111,7 @@ a {
 }
 
 .customize-preview-glass button:not([data-variant]):hover,
-.customize-preview-glass [role='switch']:hover,
-:root[data-theme='liquid-glass'] button:not([data-variant]):hover,
-:root[data-theme='liquid-glass'] [role='switch']:hover {
+:root[data-theme='liquid-glass'] button:not([data-variant]):hover {
   backdrop-filter: blur(24px) saturate(2.05) brightness(1.08);
   -webkit-backdrop-filter: blur(24px) saturate(2.05) brightness(1.08);
   box-shadow:
@@ -1085,60 +1121,6 @@ a {
     0 4px 20px rgba(0, 0, 0, 0.14),
     0 0 32px rgba(255, 255, 255, 0.1);
 }
-
-.customize-preview-glass button:not([data-variant]):active,
-:root[data-theme='liquid-glass'] button:not([data-variant]):active {
-  transform: translateY(0.5px) scale(0.985);
-}
-
-/* Cards, tables, code blocks, preview wrappers — translucent glass panels */
-:root[data-theme='liquid-glass'] .preview-code-wrapper,
-:root[data-theme='liquid-glass'] .block-preview-frame,
-:root[data-theme='liquid-glass'] .api-table-wrap,
-:root[data-theme='liquid-glass'] .kbd-table,
-:root[data-theme='liquid-glass'] .docs-import,
-:root[data-theme='liquid-glass'] pre,
-:root[data-theme='liquid-glass'] [data-glass-surface] {
-  backdrop-filter: blur(24px) saturate(1.9) brightness(1.04);
-  -webkit-backdrop-filter: blur(24px) saturate(1.9) brightness(1.04);
-  background-image:
-    radial-gradient(130% 60% at 50% -10%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.35) 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.06),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.45),
-    0 10px 40px rgba(0, 0, 0, 0.08),
-    0 0 48px rgba(255, 255, 255, 0.08);
-}
-
-/* Slider track & thumb glass polish */
-.customize-preview-glass [data-slider-track],
-:root[data-theme='liquid-glass'] [data-slider-track] {
-  backdrop-filter: blur(10px) saturate(1.4);
-  -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.05));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.05);
-}
-
-.customize-preview-glass [data-slider-thumb],
-:root[data-theme='liquid-glass'] [data-slider-thumb] {
-  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1));
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 2px 8px rgba(0, 0, 0, 0.15);
-}
-
-/* Progress bar glass polish */
-.customize-preview-glass [role='progressbar'],
-:root[data-theme='liquid-glass'] [role='progressbar'] {
-  backdrop-filter: blur(10px) saturate(1.4);
-  -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
 /* Dark mode — var overrides for matix Buttons + direct treatment for bare elements */
 :root[data-appearance='dark'][data-theme='liquid-glass'],
 :root[data-appearance='dark'] .customize-preview-glass {
@@ -1159,19 +1141,39 @@ a {
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 4px 24px rgba(0, 0, 0, 0.45),
     0 0 36px rgba(255, 255, 255, 0.06);
   --mtx-btn-backdrop-filter-hover: blur(28px) saturate(1.9) brightness(1.1);
+  --mtx-field-image:
+    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.02) 45%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+  --mtx-field-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 2px 18px rgba(0, 0, 0, 0.35),
+    0 0 28px rgba(255, 255, 255, 0.04);
+  --mtx-switch-image:
+    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.02) 45%,
+      rgba(0, 0, 0, 0.25) 100%
+    );
+  --mtx-switch-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.3),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 2px 18px rgba(0, 0, 0, 0.35),
+    0 0 28px rgba(255, 255, 255, 0.04);
+  --mtx-switch-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.35),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 4px 24px rgba(0, 0, 0, 0.45),
+    0 0 36px rgba(255, 255, 255, 0.06);
+  --mtx-switch-backdrop-filter-hover: blur(28px) saturate(1.9) brightness(1.1);
 }
 
 :root[data-appearance='dark'] .customize-preview-glass button:not([data-variant]),
-:root[data-appearance='dark']
-  .customize-preview-glass
-  input:not([type='range']):not([type='checkbox']),
-:root[data-appearance='dark'] .customize-preview-glass textarea,
-:root[data-appearance='dark'] .customize-preview-glass [role='switch'],
-:root[data-appearance='dark'][data-theme='liquid-glass'] button:not([data-variant]),
-:root[data-appearance='dark'][data-theme='liquid-glass']
-  input:not([type='range']):not([type='checkbox']),
-:root[data-appearance='dark'][data-theme='liquid-glass'] textarea,
-:root[data-appearance='dark'][data-theme='liquid-glass'] [role='switch'] {
+:root[data-appearance='dark'][data-theme='liquid-glass'] button:not([data-variant]) {
   background-image:
     radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(
@@ -1189,9 +1191,7 @@ a {
 }
 
 :root[data-appearance='dark'] .customize-preview-glass button:not([data-variant]):hover,
-:root[data-appearance='dark'] .customize-preview-glass [role='switch']:hover,
-:root[data-appearance='dark'][data-theme='liquid-glass'] button:not([data-variant]):hover,
-:root[data-appearance='dark'][data-theme='liquid-glass'] [role='switch']:hover {
+:root[data-appearance='dark'][data-theme='liquid-glass'] button:not([data-variant]):hover {
   backdrop-filter: blur(28px) saturate(1.9) brightness(1.1);
   -webkit-backdrop-filter: blur(28px) saturate(1.9) brightness(1.1);
   box-shadow:
@@ -1207,8 +1207,7 @@ a {
 :root[data-appearance='dark'][data-theme='liquid-glass'] .api-table-wrap,
 :root[data-appearance='dark'][data-theme='liquid-glass'] .kbd-table,
 :root[data-appearance='dark'][data-theme='liquid-glass'] .docs-import,
-:root[data-appearance='dark'][data-theme='liquid-glass'] pre,
-:root[data-appearance='dark'][data-theme='liquid-glass'] [data-glass-surface] {
+:root[data-appearance='dark'][data-theme='liquid-glass'] pre {
   background-image:
     radial-gradient(130% 60% at 50% -10%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(180deg, rgba(28, 28, 30, 0.6) 0%, rgba(28, 28, 30, 0.4) 100%);
@@ -1468,9 +1467,7 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .customize-preview-glass button,
-  .customize-preview-glass [role='switch'],
-  :root[data-theme='liquid-glass'] button,
-  :root[data-theme='liquid-glass'] [role='switch'] {
+  :root[data-theme='liquid-glass'] button {
     transition: none;
   }
 }
@@ -1515,18 +1512,34 @@ a {
   --mtx-btn-solid-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.15),
     0 6px 14px rgba(90, 103, 216, 0.35), 0 2px 4px rgba(90, 103, 216, 0.25);
+  --mtx-field-image: linear-gradient(180deg, #f7f9fd 0%, #dde1ea 100%);
+  --mtx-field-border-color: rgba(163, 177, 198, 0.28);
+  --mtx-field-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(163, 177, 198, 0.35),
+    0 6px 14px rgba(163, 177, 198, 0.45), 0 2px 4px rgba(163, 177, 198, 0.25);
+  --mtx-switch-image: linear-gradient(180deg, #f7f9fd 0%, #dde1ea 100%);
+  --mtx-switch-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(163, 177, 198, 0.35),
+    0 6px 14px rgba(163, 177, 198, 0.45), 0 2px 4px rgba(163, 177, 198, 0.25);
+  --mtx-switch-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(163, 177, 198, 0.4),
+    0 8px 18px rgba(163, 177, 198, 0.5), 0 3px 6px rgba(163, 177, 198, 0.3);
+  --mtx-slider-track-image: linear-gradient(180deg, #d6dae4 0%, #eaedf3 100%);
+  --mtx-slider-track-shadow:
+    inset 0 2px 4px rgba(163, 177, 198, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.6);
+  --mtx-slider-thumb-image: linear-gradient(180deg, #ffffff 0%, #dde1ea 100%);
+  --mtx-slider-thumb-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(163, 177, 198, 0.35),
+    0 3px 8px rgba(163, 177, 198, 0.45);
+  --mtx-progress-image: linear-gradient(180deg, #d6dae4 0%, #eaedf3 100%);
+  --mtx-progress-shadow:
+    inset 0 2px 4px rgba(163, 177, 198, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.6);
 }
 
-/* Bare <button>, inputs, textareas, switches — direct treatment.
-   Matix Button/IconButton are excluded via :not([data-variant]); they self-style via vars. */
+/* Bare <button> elements (block demos) — matix components self-style via the
+   --mtx-* hooks above; Button/IconButton are excluded via :not([data-variant]). */
 .customize-preview-neumorph button:not([data-variant]),
-.customize-preview-neumorph input:not([type='range']):not([type='checkbox']),
-.customize-preview-neumorph textarea,
-.customize-preview-neumorph [role='switch'],
-:root[data-theme='neumorph'] button:not([data-variant]),
-:root[data-theme='neumorph'] input:not([type='range']):not([type='checkbox']),
-:root[data-theme='neumorph'] textarea,
-:root[data-theme='neumorph'] [role='switch'] {
+:root[data-theme='neumorph'] button:not([data-variant]) {
   background-image: linear-gradient(180deg, #f7f9fd 0%, #dde1ea 100%);
   border-color: rgba(163, 177, 198, 0.28);
   box-shadow:
@@ -1540,71 +1553,13 @@ a {
 }
 
 .customize-preview-neumorph button:not([data-variant]):hover,
-.customize-preview-neumorph [role='switch']:hover,
-:root[data-theme='neumorph'] button:not([data-variant]):hover,
-:root[data-theme='neumorph'] [role='switch']:hover {
+:root[data-theme='neumorph'] button:not([data-variant]):hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 1),
     inset 0 -1px 0 rgba(163, 177, 198, 0.4),
     0 8px 18px rgba(163, 177, 198, 0.5),
     0 3px 6px rgba(163, 177, 198, 0.3);
 }
-
-.customize-preview-neumorph button:not([data-variant]):active,
-:root[data-theme='neumorph'] button:not([data-variant]):active {
-  background-image: linear-gradient(180deg, #dde1ea 0%, #f0f3f9 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(163, 177, 198, 0.55),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 2px rgba(163, 177, 198, 0.2);
-  transform: translateY(0.5px);
-}
-
-/* Surface panels — preview wrappers, tables, code, import chips */
-:root[data-theme='neumorph'] .preview-code-wrapper,
-:root[data-theme='neumorph'] .block-preview-frame,
-:root[data-theme='neumorph'] .api-table-wrap,
-:root[data-theme='neumorph'] .kbd-table,
-:root[data-theme='neumorph'] .docs-import,
-:root[data-theme='neumorph'] pre,
-:root[data-theme='neumorph'] [data-glass-surface] {
-  background-color: transparent;
-  background-image: linear-gradient(180deg, #f2f4f9 0%, #dfe3ed 100%);
-  border-color: rgba(163, 177, 198, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 rgba(163, 177, 198, 0.3),
-    0 10px 24px rgba(163, 177, 198, 0.4),
-    0 3px 6px rgba(163, 177, 198, 0.2);
-}
-
-/* Slider — track sunken, thumb raised */
-.customize-preview-neumorph [data-slider-track],
-:root[data-theme='neumorph'] [data-slider-track] {
-  background-image: linear-gradient(180deg, #d6dae4 0%, #eaedf3 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(163, 177, 198, 0.5),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.6);
-}
-
-.customize-preview-neumorph [data-slider-thumb],
-:root[data-theme='neumorph'] [data-slider-thumb] {
-  background-image: linear-gradient(180deg, #ffffff 0%, #dde1ea 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 0 rgba(163, 177, 198, 0.35),
-    0 3px 8px rgba(163, 177, 198, 0.45);
-}
-
-/* Progress track sunken */
-.customize-preview-neumorph [role='progressbar'],
-:root[data-theme='neumorph'] [role='progressbar'] {
-  background-image: linear-gradient(180deg, #d6dae4 0%, #eaedf3 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(163, 177, 198, 0.5),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.6);
-}
-
 /* Dark mode — var overrides for matix Buttons + direct treatment for bare elements */
 :root[data-appearance='dark'][data-theme='neumorph'],
 :root[data-appearance='dark'] .customize-preview-neumorph {
@@ -1619,19 +1574,32 @@ a {
   --mtx-btn-shadow-active:
     inset 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.05),
     0 1px 2px rgba(0, 0, 0, 0.3);
+  --mtx-field-image: linear-gradient(180deg, #363a4a 0%, #23263c 100%);
+  --mtx-field-border-color: rgba(255, 255, 255, 0.06);
+  --mtx-field-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 8px 18px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.35);
+  --mtx-switch-image: linear-gradient(180deg, #363a4a 0%, #23263c 100%);
+  --mtx-switch-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 8px 18px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.35);
+  --mtx-switch-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.55),
+    0 10px 22px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.4);
+  --mtx-slider-track-image: linear-gradient(180deg, #1d2033 0%, #2e3142 100%);
+  --mtx-slider-track-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --mtx-slider-thumb-image: linear-gradient(180deg, #4a4e63 0%, #2a2d3d 100%);
+  --mtx-slider-thumb-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+    0 4px 10px rgba(0, 0, 0, 0.5);
+  --mtx-progress-image: linear-gradient(180deg, #1d2033 0%, #2e3142 100%);
+  --mtx-progress-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
 }
 
 :root[data-appearance='dark'] .customize-preview-neumorph button:not([data-variant]),
-:root[data-appearance='dark']
-  .customize-preview-neumorph
-  input:not([type='range']):not([type='checkbox']),
-:root[data-appearance='dark'] .customize-preview-neumorph textarea,
-:root[data-appearance='dark'] .customize-preview-neumorph [role='switch'],
-:root[data-appearance='dark'][data-theme='neumorph'] button:not([data-variant]),
-:root[data-appearance='dark'][data-theme='neumorph']
-  input:not([type='range']):not([type='checkbox']),
-:root[data-appearance='dark'][data-theme='neumorph'] textarea,
-:root[data-appearance='dark'][data-theme='neumorph'] [role='switch'] {
+:root[data-appearance='dark'][data-theme='neumorph'] button:not([data-variant]) {
   background-image: linear-gradient(180deg, #363a4a 0%, #23263c 100%);
   border-color: rgba(255, 255, 255, 0.06);
   box-shadow:
@@ -1642,9 +1610,7 @@ a {
 }
 
 :root[data-appearance='dark'] .customize-preview-neumorph button:not([data-variant]):hover,
-:root[data-appearance='dark'] .customize-preview-neumorph [role='switch']:hover,
-:root[data-appearance='dark'][data-theme='neumorph'] button:not([data-variant]):hover,
-:root[data-appearance='dark'][data-theme='neumorph'] [role='switch']:hover {
+:root[data-appearance='dark'][data-theme='neumorph'] button:not([data-variant]):hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 -1px 0 rgba(0, 0, 0, 0.55),
@@ -1660,48 +1626,9 @@ a {
     inset 0 -1px 0 rgba(255, 255, 255, 0.05),
     0 1px 2px rgba(0, 0, 0, 0.3);
 }
-
-:root[data-appearance='dark'][data-theme='neumorph'] .preview-code-wrapper,
-:root[data-appearance='dark'][data-theme='neumorph'] .block-preview-frame,
-:root[data-appearance='dark'][data-theme='neumorph'] .api-table-wrap,
-:root[data-appearance='dark'][data-theme='neumorph'] .kbd-table,
-:root[data-appearance='dark'][data-theme='neumorph'] .docs-import,
-:root[data-appearance='dark'][data-theme='neumorph'] pre,
-:root[data-appearance='dark'][data-theme='neumorph'] [data-glass-surface] {
-  background-color: transparent;
-  background-image: linear-gradient(180deg, #2e3142 0%, #1d2033 100%);
-  border-color: rgba(255, 255, 255, 0.04);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
-    0 12px 28px rgba(0, 0, 0, 0.6),
-    0 4px 8px rgba(0, 0, 0, 0.35);
-}
-
-:root[data-appearance='dark'] .customize-preview-neumorph [data-slider-track],
-:root[data-appearance='dark'][data-theme='neumorph'] [data-slider-track],
-:root[data-appearance='dark'] .customize-preview-neumorph [role='progressbar'],
-:root[data-appearance='dark'][data-theme='neumorph'] [role='progressbar'] {
-  background-image: linear-gradient(180deg, #1d2033 0%, #2e3142 100%);
-  box-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.65),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-}
-
-:root[data-appearance='dark'] .customize-preview-neumorph [data-slider-thumb],
-:root[data-appearance='dark'][data-theme='neumorph'] [data-slider-thumb] {
-  background-image: linear-gradient(180deg, #4a4e63 0%, #2a2d3d 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-    0 4px 10px rgba(0, 0, 0, 0.5);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .customize-preview-neumorph button,
-  .customize-preview-neumorph [role='switch'],
-  :root[data-theme='neumorph'] button,
-  :root[data-theme='neumorph'] [role='switch'] {
+  :root[data-theme='neumorph'] button {
     transition: none;
   }
 }
@@ -1802,18 +1729,60 @@ a {
     inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.35), inset 0 -3px 4px rgba(0, 0, 0, 0.18),
     0 12px 20px color-mix(in srgb, var(--colors-accent) 40%, transparent),
     0 4px 8px color-mix(in srgb, var(--colors-accent) 28%, transparent);
+  --mtx-field-image: linear-gradient(
+    180deg,
+    var(--clay-surface-top) 0%,
+    var(--clay-surface-bottom) 100%
+  );
+  --mtx-field-border-width: var(--clay-border-width);
+  --mtx-field-border-color: rgba(var(--clay-edge-rgb), 0.2);
+  --mtx-field-shadow:
+    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55),
+    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18),
+    0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2);
+  --mtx-switch-image: linear-gradient(
+    180deg,
+    var(--clay-surface-top) 0%,
+    var(--clay-surface-bottom) 100%
+  );
+  --mtx-switch-shadow:
+    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55),
+    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18),
+    0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2);
+  --mtx-switch-shadow-hover:
+    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.65),
+    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.22),
+    0 12px 22px rgba(var(--clay-shadow-rgb), 0.4), 0 3px 6px rgba(var(--clay-shadow-rgb), 0.24);
+  --mtx-slider-track-image: linear-gradient(
+    180deg,
+    var(--clay-track-top) 0%,
+    var(--clay-track-bottom) 100%
+  );
+  --mtx-slider-track-shadow:
+    inset 0 2px 4px rgba(var(--clay-edge-rgb), 0.34),
+    inset 0 -1px 0 rgba(var(--clay-highlight-rgb), 0.4);
+  --mtx-slider-thumb-image: linear-gradient(
+    180deg,
+    var(--clay-thumb-top) 0%,
+    var(--clay-thumb-bottom) 100%
+  );
+  --mtx-slider-thumb-shadow:
+    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.7),
+    inset 0 -2px 3px rgba(var(--clay-edge-rgb), 0.2), 0 4px 8px rgba(var(--clay-shadow-rgb), 0.42);
+  --mtx-progress-image: linear-gradient(
+    180deg,
+    var(--clay-track-top) 0%,
+    var(--clay-track-bottom) 100%
+  );
+  --mtx-progress-shadow:
+    inset 0 2px 4px rgba(var(--clay-edge-rgb), 0.34),
+    inset 0 -1px 0 rgba(var(--clay-highlight-rgb), 0.4);
 }
 
-/* Bare <button>, inputs, textareas, switches — direct treatment.
-   Matix Button/IconButton are excluded via :not([data-variant]); they self-style via vars. */
+/* Bare <button> elements (block demos) — matix components self-style via the
+   --mtx-* hooks above; Button/IconButton are excluded via :not([data-variant]). */
 .customize-preview-clay button:not([data-variant]),
-.customize-preview-clay input:not([type='range']):not([type='checkbox']),
-.customize-preview-clay textarea,
-.customize-preview-clay [role='switch'],
-:root[data-theme='claymorphic'] button:not([data-variant]),
-:root[data-theme='claymorphic'] input:not([type='range']):not([type='checkbox']),
-:root[data-theme='claymorphic'] textarea,
-:root[data-theme='claymorphic'] [role='switch'] {
+:root[data-theme='claymorphic'] button:not([data-variant]) {
   background-image: linear-gradient(
     180deg,
     var(--clay-surface-top) 0%,
@@ -1831,9 +1800,7 @@ a {
 }
 
 .customize-preview-clay button:not([data-variant]):hover,
-.customize-preview-clay [role='switch']:hover,
-:root[data-theme='claymorphic'] button:not([data-variant]):hover,
-:root[data-theme='claymorphic'] [role='switch']:hover {
+:root[data-theme='claymorphic'] button:not([data-variant]):hover {
   transform: translateY(-1px);
   box-shadow:
     inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.65),
@@ -1850,62 +1817,9 @@ a {
     inset 0 -1px 2px rgba(var(--clay-edge-rgb), 0.18),
     0 4px 8px rgba(var(--clay-shadow-rgb), 0.3);
 }
-
-/* Surface panels — code blocks, tables, preview frames */
-:root[data-theme='claymorphic'] .preview-code-wrapper,
-:root[data-theme='claymorphic'] .block-preview-frame,
-:root[data-theme='claymorphic'] .api-table-wrap,
-:root[data-theme='claymorphic'] .kbd-table,
-:root[data-theme='claymorphic'] .docs-import,
-:root[data-theme='claymorphic'] pre,
-:root[data-theme='claymorphic'] [data-glass-surface] {
-  background-color: transparent;
-  background-image: linear-gradient(
-    180deg,
-    var(--clay-surface-top) 0%,
-    var(--clay-surface-bottom) 100%
-  );
-  border-color: rgba(var(--clay-edge-rgb), 0.16);
-  box-shadow:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55),
-    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.16),
-    0 12px 24px rgba(var(--clay-shadow-rgb), 0.34),
-    0 4px 8px rgba(var(--clay-shadow-rgb), 0.2);
-}
-
-/* Slider — track sunken, thumb raised clay nub */
-.customize-preview-clay [data-slider-track],
-:root[data-theme='claymorphic'] [data-slider-track],
-.customize-preview-clay [role='progressbar'],
-:root[data-theme='claymorphic'] [role='progressbar'] {
-  background-image: linear-gradient(
-    180deg,
-    var(--clay-track-top) 0%,
-    var(--clay-track-bottom) 100%
-  );
-  box-shadow:
-    inset 0 2px 4px rgba(var(--clay-edge-rgb), 0.34),
-    inset 0 -1px 0 rgba(var(--clay-highlight-rgb), 0.4);
-}
-
-.customize-preview-clay [data-slider-thumb],
-:root[data-theme='claymorphic'] [data-slider-thumb] {
-  background-image: linear-gradient(
-    180deg,
-    var(--clay-thumb-top) 0%,
-    var(--clay-thumb-bottom) 100%
-  );
-  box-shadow:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.7),
-    inset 0 -2px 3px rgba(var(--clay-edge-rgb), 0.2),
-    0 4px 8px rgba(var(--clay-shadow-rgb), 0.42);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .customize-preview-clay button,
-  .customize-preview-clay [role='switch'],
-  :root[data-theme='claymorphic'] button,
-  :root[data-theme='claymorphic'] [role='switch'] {
+  :root[data-theme='claymorphic'] button {
     transition: none;
   }
 }

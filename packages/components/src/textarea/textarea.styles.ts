@@ -13,11 +13,15 @@ export const styles = stylex.create({
     fontSize: fontSize.base,
     lineHeight: lineHeight.normal,
     backgroundColor: colors.bgBase,
+    // Theme-driven hooks — themes set --mtx-field-* on :root[data-theme="..."].
+    backgroundImage: 'var(--mtx-field-image, none)',
+    backdropFilter: 'var(--mtx-field-backdrop-filter, none)',
+    WebkitBackdropFilter: 'var(--mtx-field-backdrop-filter, none)',
     color: colors.fgBase,
-    borderWidth: '1px',
+    borderWidth: 'var(--mtx-field-border-width, 1px)',
     borderStyle: 'solid',
     borderColor: {
-      default: colors.border,
+      default: `var(--mtx-field-border-color, ${String(colors.border)})`,
       ':hover': colors.borderFocus,
       ':focus': colors.borderFocus,
     },
@@ -37,8 +41,9 @@ export const styles = stylex.create({
       cursor: 'not-allowed',
       backgroundColor: colors.bgSubtle,
     },
-    ':focus-visible': {
-      boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    boxShadow: {
+      default: 'var(--mtx-field-shadow, none)',
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
   },
 
