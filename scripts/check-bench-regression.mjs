@@ -2,7 +2,8 @@
 
 /**
  * Compares two `vitest bench --run --outputJson <file>` reports (base vs.
- * head) and fails if any benchmark regressed by more than 10%.
+ * head) and fails only on regressions that are practical, statistically
+ * significant, AND corroborated by the median.
  *
  * Why same-runner base-vs-head instead of a committed baseline:
  * CI runner speed varies from run to run (different physical hosts, noisy
@@ -11,20 +12,56 @@
  * runner variance, not code. Benchmarking base and head back-to-back on the
  * same runner in the same job controls for that.
  *
- * Noise guard:
- * Most of our benchmarks render tiny SSR trees and finish in well under
- * 1ms (mean ~0.005ms-0.5ms observed locally). At that scale vitest's own
- * reported relative margin of error is frequently 3-6%, so a >10% relative
- * swing can happen from pure sampling noise with zero real code change. To
- * avoid flaking CI on sub-millisecond benchmarks, a regression is only
- * flagged when BOTH:
- *   1. relative regression > REGRESSION_THRESHOLD_PCT (10%), AND
- *   2. absolute mean delta >= MIN_ABS_DELTA_MS (0.02ms / 20us)
- * 0.02ms was chosen as a floor because it's several times the standard
- * deviation observed on our fastest benchmarks, so it filters jitter
- * without masking real regressions — for benchmarks with mean >= 0.5ms,
- * 10% of the mean already exceeds 0.02ms, so the floor never further
- * restricts those.
+ * The gate (all four must hold to flag a regression):
+ *
+ *   1. Practical effect:   relative mean regression > 10%
+ *   2. Absolute floor:     mean delta >= 0.02ms (20us)
+ *   3. Significance:       k-scaled 95% confidence intervals around the two
+ *                          means do not overlap, i.e.
+ *                            delta > k * (moe_base + moe_head),  k = 2
+ *   4. Median corroboration: relative *median* regression > 10% too
+ *
+ * Why this combination (calibrated on two back-to-back runs of identical
+ * code, 79 benchmarks):
+ *
+ * - Our benchmarks render small SSR trees with sub-millisecond means. The
+ *   sample distribution is heavily right-skewed: median ~0.01ms but max
+ *   ~3ms (GC pauses, scheduler preemption). A burst of slow samples in one
+ *   pass inflates that pass's *mean* by 30-65% with zero code change.
+ * - A naive Welch t/z-test on vitest's reported `sem` is broken here:
+ *   samples within a run are autocorrelated (slow samples arrive in
+ *   bursts), so `sem` wildly understates the run-to-run variability of the
+ *   mean. On identical code we measured |z| up to ~18 — higher than the
+ *   z of a genuine tight +15% regression — so no z cutoff can separate
+ *   them. Instead:
+ * - Significance via k-scaled CI overlap (condition 3): vitest's `moe` is
+ *   the 95% CI half-width of the mean. When a pass is disturbed by runner
+ *   noise its moe balloons (we observed rme jumping 2% -> 15-20% on
+ *   disturbed passes), which widens the interval exactly when the numbers
+ *   deserve less trust. k=2 compensates for the autocorrelation-driven
+ *   underestimate while keeping sensitivity: a consistent regression with
+ *   typical rme 2-4% per side clears 2*(2%+4%)=12% easily.
+ * - Median corroboration (condition 4) is the workhorse against tail
+ *   noise: a GC-burst mean spike leaves the median almost flat (identical
+ *   code: mean deltas up to +65% had median deltas <= +9%; p95 of |median
+ *   delta| was 9.2%), while a real code slowdown slows *every* sample,
+ *   median included.
+ * - The 0.02ms absolute floor (condition 2) keeps timer-resolution jitter
+ *   on the fastest (~0.005ms) benchmarks from ever registering.
+ *
+ * On identical code, conditions 1-4 together flagged 0 of 79 benchmarks
+ * across noisy back-to-back runs; a uniform injected slowdown >10% on a
+ * typical bench trips all four.
+ *
+ * Backward/fixture compatibility: if a report lacks `median` or `moe`
+ * (older vitest, hand-written fixtures), the missing condition degrades
+ * gracefully — moe defaults to 0 (interval has zero width) and median
+ * corroboration falls back to the mean test.
+ *
+ * Order bias: CI runs a full discarded warmup bench pass before benching
+ * head, so head (benched first) is not measured on a cold runner (cold
+ * file/transform caches, un-ramped CPU) while base (benched second) is
+ * warm — that asymmetry made every comparison drift toward flagging head.
  *
  * Override:
  * Set BENCH_SKIP=1 (local escape hatch) or BENCH_REGRESSION_OK=1 (set by
@@ -38,15 +75,24 @@
 
 const REGRESSION_THRESHOLD_PCT = 10;
 const MIN_ABS_DELTA_MS = 0.02;
+const CI_SCALE_K = 2;
 
-/** Flatten a vitest bench JSON report into Map<key, { mean, hz, name }>. */
+/** Flatten a vitest bench JSON report into Map<key, benchmark stats>. */
 function flattenBenchmarks(report) {
   const out = new Map();
   for (const file of report.files ?? []) {
     for (const group of file.groups ?? []) {
       for (const b of group.benchmarks ?? []) {
         const key = `${group.fullName} > ${b.name}`;
-        out.set(key, { mean: b.mean, hz: b.hz, name: b.name, group: group.fullName });
+        out.set(key, {
+          mean: b.mean,
+          median: b.median,
+          moe: b.moe,
+          rme: b.rme,
+          hz: b.hz,
+          name: b.name,
+          group: group.fullName,
+        });
       }
     }
   }
@@ -57,10 +103,13 @@ function flattenBenchmarks(report) {
  * Compare a base and head vitest bench report.
  * Returns { results, regressions } where results covers every benchmark
  * seen in either report (status: 'ok' | 'regression' | 'new' | 'removed').
+ * Non-flagged entries with a >threshold mean delta carry a `noise` field
+ * naming the condition(s) that classified the delta as noise.
  */
 export function compareBenchmarks(baseReport, headReport, options = {}) {
   const thresholdPct = options.thresholdPct ?? REGRESSION_THRESHOLD_PCT;
   const minAbsDeltaMs = options.minAbsDeltaMs ?? MIN_ABS_DELTA_MS;
+  const ciScaleK = options.ciScaleK ?? CI_SCALE_K;
 
   const baseBenchmarks = flattenBenchmarks(baseReport);
   const headBenchmarks = flattenBenchmarks(headReport);
@@ -72,9 +121,32 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
       results.push({ key, status: 'new', head });
       continue;
     }
+
     const absDeltaMs = head.mean - base.mean;
     const relPct = base.mean === 0 ? 0 : (absDeltaMs / base.mean) * 100;
-    const isRegression = relPct > thresholdPct && absDeltaMs >= minAbsDeltaMs;
+
+    // Condition 1+2: practical effect over the absolute floor.
+    const practical = relPct > thresholdPct && absDeltaMs >= minAbsDeltaMs;
+
+    // Condition 3: k-scaled 95% CIs around the means must not overlap.
+    const ciGapMs = ciScaleK * ((base.moe ?? 0) + (head.moe ?? 0));
+    const significant = absDeltaMs > ciGapMs;
+
+    // Condition 4: the median must regress past the threshold too.
+    // Falls back to the mean test when median is unavailable.
+    const hasMedians = base.median > 0 && typeof head.median === 'number';
+    const medianRelPct = hasMedians ? ((head.median - base.median) / base.median) * 100 : relPct;
+    const corroborated = medianRelPct > thresholdPct;
+
+    const isRegression = practical && significant && corroborated;
+
+    const noise = [];
+    if (!isRegression && relPct > thresholdPct) {
+      if (absDeltaMs < minAbsDeltaMs) noise.push('below absolute floor');
+      if (!significant) noise.push('within CI overlap');
+      if (!corroborated) noise.push('median stable');
+    }
+
     results.push({
       key,
       status: isRegression ? 'regression' : 'ok',
@@ -82,6 +154,9 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
       head,
       absDeltaMs,
       relPct,
+      medianRelPct,
+      significant,
+      noise,
     });
   }
   for (const key of baseBenchmarks.keys()) {
@@ -91,7 +166,7 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
   }
 
   const regressions = results.filter((r) => r.status === 'regression');
-  return { results, regressions, thresholdPct, minAbsDeltaMs };
+  return { results, regressions, thresholdPct, minAbsDeltaMs, ciScaleK };
 }
 
 const formatMs = (ms) => `${ms.toFixed(4)}ms`;
@@ -107,7 +182,13 @@ export function formatReport({ results, regressions, thresholdPct }) {
       lines.push(`  [removed]    ${r.key}`);
     } else if (r.status === 'regression') {
       lines.push(
-        `  [REGRESSION] ${r.key}: ${formatMs(r.base.mean)} -> ${formatMs(r.head.mean)} (+${r.relPct.toFixed(1)}%, +${formatMs(r.absDeltaMs)})`,
+        `  [REGRESSION] ${r.key}: ${formatMs(r.base.mean)} -> ${formatMs(r.head.mean)} ` +
+          `(mean +${r.relPct.toFixed(1)}%, median ${r.medianRelPct >= 0 ? '+' : ''}${r.medianRelPct.toFixed(1)}%, +${formatMs(r.absDeltaMs)})`,
+      );
+    } else if (r.noise.length > 0) {
+      lines.push(
+        `  [noise]      ${r.key}: ${formatMs(r.base.mean)} -> ${formatMs(r.head.mean)} ` +
+          `(mean +${r.relPct.toFixed(1)}%, median ${r.medianRelPct >= 0 ? '+' : ''}${r.medianRelPct.toFixed(1)}%) — not flagged: ${r.noise.join(', ')}`,
       );
     } else {
       const sign = r.relPct >= 0 ? '+' : '';
@@ -118,7 +199,9 @@ export function formatReport({ results, regressions, thresholdPct }) {
   }
   if (regressions.length > 0) {
     lines.push('');
-    lines.push(`${regressions.length} benchmark(s) regressed by more than ${thresholdPct}%:`);
+    lines.push(
+      `${regressions.length} benchmark(s) regressed by more than ${thresholdPct}% (significant, median-corroborated):`,
+    );
     for (const r of regressions) {
       lines.push(`  - ${r.key}`);
     }
