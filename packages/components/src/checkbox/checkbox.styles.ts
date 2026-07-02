@@ -11,10 +11,11 @@ export const styles = stylex.create({
     gap: spacing['2'],
     cursor: 'pointer',
     userSelect: 'none',
-    ':is([data-disabled])': {
-      opacity: 0.5,
-      cursor: 'not-allowed',
-    },
+  },
+
+  rootDisabled: {
+    opacity: 0.5,
+    cursor: 'not-allowed',
   },
 
   checkbox: {

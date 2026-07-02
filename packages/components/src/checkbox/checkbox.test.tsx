@@ -47,6 +47,14 @@ describe('Checkbox', () => {
     expect(onCheckedChange).not.toHaveBeenCalled();
   });
 
+  it('applies the disabled visual to the wrapping label', () => {
+    const { container: enabled } = render(<Checkbox label="Option" />);
+    const { container: disabled } = render(<Checkbox label="Option" disabled />);
+    const enabledLabel = enabled.querySelector('label');
+    const disabledLabel = disabled.querySelector('label');
+    expect(disabledLabel?.className).not.toBe(enabledLabel?.className);
+  });
+
   it('can be toggled via keyboard Space', async () => {
     const { user } = render(<Checkbox label="Keyboard" />);
     const checkbox = screen.getByRole('checkbox');

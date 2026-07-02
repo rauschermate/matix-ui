@@ -41,7 +41,7 @@ Always run `bun`, never `npm`.
 
 ## Conventions
 
-- No React Context except overlay components (Dialog, Popover, Menu, Toast, Tooltip, Collapsible, Accordion)
+- No React Context except overlay components (Dialog, AlertDialog, Popover, Menu, Toast, Tooltip, Collapsible, Accordion, Drawer, DatePicker, DateRangePicker, NavigationMenu)
 - No `useState` unless Base UI requires it
 - No inline style objects for visual properties — StyleX only
 - CSS over JS for all visual behavior (hover, focus, dark mode, reduced motion)

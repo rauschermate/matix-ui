@@ -73,9 +73,10 @@ export const styles = stylex.create({
     transitionProperty: 'transform',
     transitionDuration: motion.durationFast,
     transitionTimingFunction: motion.easingDefault,
-    ':is([data-open]) &': {
-      transform: 'rotate(180deg)',
-    },
+  },
+
+  iconOpen: {
+    transform: 'rotate(180deg)',
   },
 
   link: {
