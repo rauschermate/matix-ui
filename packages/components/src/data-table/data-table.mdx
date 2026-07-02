@@ -220,3 +220,107 @@ function Demo() {
 - Renders semantic `<table>`, `<thead>`, `<tbody>`, `<th>`, and `<td>` elements.
 - Sortable column headers include `aria-sort` and are keyboard-accessible.
 - The toolbar and pagination slots are outside the `<table>` element so they do not interfere with table semantics.
+
+## Performance
+
+For row counts exceeding **100**, use row virtualization. `DataTable` renders every row from `table.getRowModel().rows` to the DOM by default, which is correct for the common case (< 100 rows) but costs paint time and memory at scale.
+
+`Table.Row` and `Table.Cell` intentionally don't accept a `style` prop — matix/ui styles are StyleX-only — so the standard virtualization technique, which positions each row with a dynamic inline `transform`, can't be composed through `<DataTable>` or the `Table.*` primitives directly. For virtualized tables, render the row model from the same `table` instance (still created with `useReactTable()`) through plain table elements instead of `<DataTable>`.
+
+### Row virtualization with @tanstack/react-virtual
+
+```tsx
+import { useRef } from 'react';
+import {
+  useReactTable,
+  getCoreRowModel,
+  createColumnHelper,
+  flexRender,
+} from '@tanstack/react-table';
+import { useVirtualizer } from '@tanstack/react-virtual';
+
+const ROW_HEIGHT = 40; // px — must match the CSS height of a rendered row
+
+interface Person {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const columnHelper = createColumnHelper<Person>();
+
+const columns = [
+  columnHelper.accessor('name', { header: 'Name' }),
+  columnHelper.accessor('email', { header: 'Email' }),
+];
+
+function VirtualizedTable({ data }: { data: Person[] }) {
+  const parentRef = useRef<HTMLDivElement>(null);
+
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  const { rows } = table.getRowModel();
+
+  const virtualizer = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => parentRef.current,
+    estimateSize: () => ROW_HEIGHT,
+    overscan: 10,
+  });
+
+  return (
+    // Fixed-height scroll container — the virtualizer measures against this element
+    <div ref={parentRef} style={{ height: '480px', overflow: 'auto' }}>
+      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <thead>
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map((header) => (
+                <th key={header.id}>
+                  {header.isPlaceholder
+                    ? null
+                    : flexRender(header.column.columnDef.header, header.getContext())}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        {/* Sized to the full virtual row count so the scrollbar reflects total rows */}
+        <tbody
+          style={{ display: 'grid', height: virtualizer.getTotalSize(), position: 'relative' }}
+        >
+          {virtualizer.getVirtualItems().map((virtualRow) => {
+            const row = rows[virtualRow.index];
+            return (
+              <tr
+                key={row.id}
+                style={{
+                  display: 'flex',
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: ROW_HEIGHT,
+                  transform: `translateY(${virtualRow.start}px)`,
+                }}
+              >
+                {row.getVisibleCells().map((cell) => (
+                  <td key={cell.id} style={{ flex: 1 }}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </td>
+                ))}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+```
+
+> **Rule:** Virtualize when the row count exceeds 100. Below that, `<DataTable table={table} />` renders all rows eagerly — the DOM overhead is negligible and you keep the full `Table.*` styling (hover states, row selection, sortable headers) for free.
