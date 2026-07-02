@@ -1627,12 +1627,12 @@ matix/ui does not guarantee performance for large collections (>100 items) witho
 
 ### Affected Components
 
-| Component | Default Behavior             | Virtualization Path                                                        |
-| --------- | ---------------------------- | -------------------------------------------------------------------------- |
-| Select    | Renders all `<option>` items | `render` prop on `Select.Popup` to provide a virtualized list container    |
-| Combobox  | Renders all matching items   | Same pattern — replace the popup list body with a virtualized container    |
-| Menu      | Renders all items            | `render` prop on `Menu.Popup` for virtualized menus                        |
-| DataTable | Delegates to TanStack Table  | TanStack Table's built-in row virtualization via `@tanstack/react-virtual` |
+| Component | Default Behavior             | Virtualization Path                                                                                                                               |
+| --------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Select    | Renders all `<option>` items | `render` prop on `Select.Popup` to provide a virtualized list container                                                                           |
+| Combobox  | Renders all matching items   | Same pattern — replace the popup list body with a virtualized container                                                                           |
+| Menu      | Renders all items            | `render` prop on `Menu.Popup` for virtualized menus                                                                                               |
+| DataTable | Delegates to TanStack Table  | `renderBody` render prop replaces the default `<Table.Body>`; `Table.Body`/`Table.Row`/`Table.Cell` accept `style` for virtualizer offsets (§3.4) |
 
 ### Documentation Requirement
 

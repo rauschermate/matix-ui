@@ -206,12 +206,13 @@ function Demo() {
 
 ## API Reference
 
-| Prop         | Type           | Default | Description                                               |
-| ------------ | -------------- | ------- | --------------------------------------------------------- |
-| `table`      | `Table<TData>` | —       | TanStack Table instance from `useReactTable()` (required) |
-| `toolbar`    | `ReactNode`    | —       | Slot rendered above the table                             |
-| `pagination` | `ReactNode`    | —       | Slot rendered below the table                             |
-| `sx`         | `StyleXStyles` | —       | StyleX style override                                     |
+| Prop         | Type                                | Default | Description                                                                         |
+| ------------ | ----------------------------------- | ------- | ----------------------------------------------------------------------------------- |
+| `table`      | `Table<TData>`                      | —       | TanStack Table instance from `useReactTable()` (required)                           |
+| `toolbar`    | `ReactNode`                         | —       | Slot rendered above the table                                                       |
+| `pagination` | `ReactNode`                         | —       | Slot rendered below the table                                                       |
+| `renderBody` | `(rows: Row<TData>[]) => ReactNode` | —       | Replaces the default `<Table.Body>` with your own — see [Performance](#performance) |
+| `sx`         | `StyleXStyles`                      | —       | StyleX style override                                                               |
 
 > **Note:** `@tanstack/react-table` is a peer dependency. Install it separately: `bun add @tanstack/react-table`.
 
@@ -223,14 +224,15 @@ function Demo() {
 
 ## Performance
 
-For row counts exceeding **100**, use row virtualization. `DataTable` renders every row from `table.getRowModel().rows` to the DOM by default, which is correct for the common case (< 100 rows) but costs paint time and memory at scale.
+matix/ui does not guarantee performance for large collections (>100 items) without virtualization. `DataTable` renders every row from `table.getRowModel().rows` to the DOM by default, which is correct for the common case (< 100 rows) but costs paint time and memory at scale. For larger row counts, integrate a virtualization library like `@tanstack/react-virtual`.
 
-`Table.Row` and `Table.Cell` intentionally don't accept a `style` prop — matix/ui styles are StyleX-only — so the standard virtualization technique, which positions each row with a dynamic inline `transform`, can't be composed through `<DataTable>` or the `Table.*` primitives directly. For virtualized tables, render the row model from the same `table` instance (still created with `useReactTable()`) through plain table elements instead of `<DataTable>`.
+The integration point is the `renderBody` render prop: it replaces the default `<Table.Body>` with one you build from the row model, so you can render only the virtualizer's visible subset while the header, toolbar, and pagination keep working. `Table.Body`, `Table.Row`, and `Table.Cell` accept `style` for exactly this case — dynamic computed values (the body's total height, each row's `translateY` offset) that CSS cannot express. Keep static styling in `sx`.
 
 ### Row virtualization with @tanstack/react-virtual
 
 ```tsx
 import { useRef } from 'react';
+import * as stylex from '@stylexjs/stylex';
 import {
   useReactTable,
   getCoreRowModel,
@@ -238,8 +240,18 @@ import {
   flexRender,
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import { DataTable } from '@matix/components/data-table';
+import { Table } from '@matix/components/table';
 
-const ROW_HEIGHT = 40; // px — must match the CSS height of a rendered row
+const ROW_HEIGHT = 40; // px — must match the rendered row height
+
+// Static layout styles go through sx; only per-frame computed values use `style`
+const virtual = stylex.create({
+  scroller: { height: '480px', overflowY: 'auto' },
+  body: { display: 'grid', position: 'relative' },
+  row: { display: 'flex', position: 'absolute', top: 0, left: 0, width: '100%' },
+  cell: { display: 'flex', flexGrow: 1, flexBasis: 0, alignItems: 'center' },
+});
 
 interface Person {
   id: number;
@@ -254,8 +266,9 @@ const columns = [
   columnHelper.accessor('email', { header: 'Email' }),
 ];
 
-function VirtualizedTable({ data }: { data: Person[] }) {
-  const parentRef = useRef<HTMLDivElement>(null);
+function VirtualizedDataTable({ data }: { data: Person[] }) {
+  // DataTable forwards its ref to the root container — use it as the scroll element
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const table = useReactTable({
     data,
@@ -263,64 +276,46 @@ function VirtualizedTable({ data }: { data: Person[] }) {
     getCoreRowModel: getCoreRowModel(),
   });
 
-  const { rows } = table.getRowModel();
-
   const virtualizer = useVirtualizer({
-    count: rows.length,
-    getScrollElement: () => parentRef.current,
+    count: table.getRowModel().rows.length,
+    getScrollElement: () => scrollRef.current,
     estimateSize: () => ROW_HEIGHT,
     overscan: 10,
   });
 
   return (
-    // Fixed-height scroll container — the virtualizer measures against this element
-    <div ref={parentRef} style={{ height: '480px', overflow: 'auto' }}>
-      <table style={{ width: '100%', borderCollapse: 'collapse' }}>
-        <thead>
-          {table.getHeaderGroups().map((headerGroup) => (
-            <tr key={headerGroup.id}>
-              {headerGroup.headers.map((header) => (
-                <th key={header.id}>
-                  {header.isPlaceholder
-                    ? null
-                    : flexRender(header.column.columnDef.header, header.getContext())}
-                </th>
-              ))}
-            </tr>
-          ))}
-        </thead>
-        {/* Sized to the full virtual row count so the scrollbar reflects total rows */}
-        <tbody
-          style={{ display: 'grid', height: virtualizer.getTotalSize(), position: 'relative' }}
-        >
+    <DataTable
+      ref={scrollRef}
+      table={table}
+      sx={virtual.scroller}
+      renderBody={(rows) => (
+        // Body sized to the full virtual height so the scrollbar reflects total rows
+        <Table.Body sx={virtual.body} style={{ height: virtualizer.getTotalSize() }}>
           {virtualizer.getVirtualItems().map((virtualRow) => {
             const row = rows[virtualRow.index];
             return (
-              <tr
+              <Table.Row
                 key={row.id}
+                selected={row.getIsSelected()}
+                sx={virtual.row}
                 style={{
-                  display: 'flex',
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: ROW_HEIGHT,
+                  height: virtualRow.size,
                   transform: `translateY(${virtualRow.start}px)`,
                 }}
               >
                 {row.getVisibleCells().map((cell) => (
-                  <td key={cell.id} style={{ flex: 1 }}>
+                  <Table.Cell key={cell.id} sx={virtual.cell}>
                     {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                  </td>
+                  </Table.Cell>
                 ))}
-              </tr>
+              </Table.Row>
             );
           })}
-        </tbody>
-      </table>
-    </div>
+        </Table.Body>
+      )}
+    />
   );
 }
 ```
 
-> **Rule:** Virtualize when the row count exceeds 100. Below that, `<DataTable table={table} />` renders all rows eagerly — the DOM overhead is negligible and you keep the full `Table.*` styling (hover states, row selection, sortable headers) for free.
+> **Rule:** Virtualize when the row count exceeds 100. Below that, `<DataTable table={table} />` renders all rows eagerly — the DOM overhead is negligible and you keep the default body (hover states, row selection) with zero extra code.

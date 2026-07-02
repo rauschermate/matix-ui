@@ -186,12 +186,13 @@ const custom = stylex.create({
 
 ### Table.Row
 
-| Prop        | Type           | Default | Description               |
-| ----------- | -------------- | ------- | ------------------------- |
-| `hoverable` | `boolean`      | `true`  | Highlight row on hover    |
-| `selected`  | `boolean`      | `false` | Apply selected background |
-| `sx`        | `StyleXStyles` | —       | StyleX style override     |
-| `children`  | `ReactNode`    | —       | Row cells                 |
+| Prop        | Type            | Default | Description                                                                                |
+| ----------- | --------------- | ------- | ------------------------------------------------------------------------------------------ |
+| `hoverable` | `boolean`       | `true`  | Highlight row on hover                                                                     |
+| `selected`  | `boolean`       | `false` | Apply selected background                                                                  |
+| `sx`        | `StyleXStyles`  | —       | StyleX style override                                                                      |
+| `style`     | `CSSProperties` | —       | Dynamic computed values only (e.g. virtualizer `transform`) — use `sx` for everything else |
+| `children`  | `ReactNode`     | —       | Row cells                                                                                  |
 
 ### Table.Header
 
@@ -203,16 +204,17 @@ const custom = stylex.create({
 
 ### Table.Cell
 
-| Prop       | Type           | Default | Description           |
-| ---------- | -------------- | ------- | --------------------- |
-| `sx`       | `StyleXStyles` | —       | StyleX style override |
-| `children` | `ReactNode`    | —       | Cell content          |
+| Prop       | Type            | Default | Description                                                 |
+| ---------- | --------------- | ------- | ----------------------------------------------------------- |
+| `sx`       | `StyleXStyles`  | —       | StyleX style override                                       |
+| `style`    | `CSSProperties` | —       | Dynamic computed values only — use `sx` for everything else |
+| `children` | `ReactNode`     | —       | Cell content                                                |
 
 All native `<td>` attributes are forwarded.
 
 ### Table.Head / Table.Body / Table.Foot
 
-Semantic wrappers (`<thead>`, `<tbody>`, `<tfoot>`). Accept `children` and `sx`.
+Semantic wrappers (`<thead>`, `<tbody>`, `<tfoot>`). Accept `children` and `sx`. `Table.Body` also accepts `style` for dynamic computed values (e.g. a virtualizer's total height).
 
 ## Accessibility
 

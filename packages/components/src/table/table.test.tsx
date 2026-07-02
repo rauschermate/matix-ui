@@ -93,6 +93,23 @@ describe('Table', () => {
     expect(screen.getByRole('row', { name: /selected/i })).toHaveAttribute('aria-selected', 'true');
   });
 
+  it('passes style through Body, Row, and Cell for virtualizer positioning', () => {
+    render(
+      <Table>
+        <Table.Body data-testid="body" style={{ height: 4000, position: 'relative' }}>
+          <Table.Row data-testid="row" style={{ transform: 'translateY(120px)' }}>
+            <Table.Cell data-testid="cell" style={{ height: 40 }}>
+              Data
+            </Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
+    expect(screen.getByTestId('body')).toHaveStyle({ height: '4000px' });
+    expect(screen.getByTestId('row')).toHaveStyle({ transform: 'translateY(120px)' });
+    expect(screen.getByTestId('cell')).toHaveStyle({ height: '40px' });
+  });
+
   it('renders Table.Foot', () => {
     render(
       <Table>
