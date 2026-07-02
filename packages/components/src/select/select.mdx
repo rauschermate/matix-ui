@@ -83,7 +83,7 @@ const [value, setValue] = useState('');
 
 ### With groups
 
-```tsx
+```tsx live=grouped
 <Select>
   <SelectGroup label="Fruits">
     <SelectItem value="apple">Apple</SelectItem>
@@ -93,6 +93,15 @@ const [value, setValue] = useState('');
     <SelectItem value="carrot">Carrot</SelectItem>
   </SelectGroup>
 </Select>
+```
+
+## Position
+
+Control where the popup opens relative to the trigger. `align-item` (the default) aligns the selected item over the trigger; `below` drops the list beneath it.
+
+```tsx live=position
+<Select position="align-item" options={options} />
+<Select position="below" options={options} />
 ```
 
 ## Performance

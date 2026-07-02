@@ -3,10 +3,18 @@
  *
  * Renders the full markdown body of a component's `.mdx` file as static,
  * near-zero-JS HTML (headings, prose, tables, lists, blockquotes, code).
- * Code fences whose section heading matches a registered demo are replaced
- * with an interactive demo island (ComponentPreview). Any registered demos
- * that were not matched to a heading are appended at the end so nothing is
- * dropped. Non-matched code fences render as static highlighted code blocks.
+ *
+ * Code fences become interactive demo islands (ComponentPreview) in two ways:
+ *   1. Explicit (preferred): ```tsx live=<demoName> binds the fence to the
+ *      registry demo whose `name` is `<demoName>`. This is exact and silent
+ *      relocation is impossible.
+ *   2. Fallback (legacy): a fence whose section heading fuzzily matches a
+ *      demo title (see `normalizeTitle`). Kept so older docs keep working.
+ *
+ * Any registered demos that never matched a fence are appended at the end so
+ * nothing is dropped — and each such append emits a BUILD-TIME warning so a
+ * silent relocation can never slip through unnoticed. Non-matched code fences
+ * render as static highlighted code blocks.
  *
  * This is a server component — the only client islands it emits are the
  * ComponentPreview demos and the CopyButton on static code blocks.
@@ -32,7 +40,10 @@ function parseInline(text: string): string {
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) =>
+      // Reject unsafe URL schemes; fall back to plain text (strip the href).
+      /^\s*(?:javascript|data|vbscript):/i.test(href) ? label : `<a href="${href}">${label}</a>`,
+    );
 }
 
 function slugify(text: string): string {
@@ -73,13 +84,22 @@ type Block =
   | { kind: 'code'; code: string; lang: string }
   | { kind: 'demo'; demo: Demo };
 
-function parseBlocks(source: string, slug: string): { blocks: Block[]; appended: Demo[] } {
+interface ParsedBlocks {
+  blocks: Block[];
+  /** Registry demos that never matched a fence — appended, and warned about. */
+  appended: Demo[];
+  /** `live=<key>` annotations that pointed at a non-existent demo. */
+  unknownKeys: string[];
+}
+
+function parseBlocks(source: string, slug: string): ParsedBlocks {
   const lines = source.split('\n');
   const blocks: Block[] = [];
 
   // Demos not yet placed inline; matched ones are spliced out as we go.
   const remaining: Demo[] = [...(demoRegistry[slug] ?? [])];
   const consumedHeadings = new Set<string>();
+  const unknownKeys: string[] = [];
   let currentHeading = '';
 
   let i = 0;
@@ -93,7 +113,11 @@ function parseBlocks(source: string, slug: string): { blocks: Block[]; appended:
 
     // Fenced code block ─ may become an interactive demo.
     if (line.trim().startsWith('```')) {
-      const lang = line.trim().slice(3).split(/\s/)[0] || 'tsx';
+      const info = line.trim().slice(3).trim();
+      const lang = info.split(/\s+/)[0] || 'tsx';
+      // Explicit binding: ```tsx live=<demoName> (exact, non-fuzzy). A bare
+      // `live` is only a hint — matching still falls through to the heading.
+      const explicitKey = info.match(/\blive=([\w-]+)/)?.[1];
       const codeLines: string[] = [];
       i++;
       while (i < lines.length && !lines[i].trim().startsWith('```')) {
@@ -103,9 +127,14 @@ function parseBlocks(source: string, slug: string): { blocks: Block[]; appended:
       i++; // closing ```
       const code = codeLines.join('\n');
 
-      // First fence under a heading that matches an unused demo → demo island.
       let matched: Demo | undefined;
-      if (currentHeading && !consumedHeadings.has(currentHeading)) {
+      if (explicitKey) {
+        // Primary mechanism: bind by demo `name`. No fuzziness, no silence.
+        const idx = remaining.findIndex((d) => d.name === explicitKey);
+        if (idx !== -1) matched = remaining.splice(idx, 1)[0];
+        else unknownKeys.push(explicitKey);
+      } else if (currentHeading && !consumedHeadings.has(currentHeading)) {
+        // Fallback: first fence under a heading that fuzzily matches a demo.
         const target = normalizeTitle(currentHeading);
         const idx = remaining.findIndex((d) => normalizeTitle(d.title) === target);
         if (idx !== -1) {
@@ -182,6 +211,12 @@ function parseBlocks(source: string, slug: string): { blocks: Block[]; appended:
     }
 
     // Unordered list.
+    //
+    // Flat lists only — nested / indented sub-lists are NOT supported. Because
+    // each line is trimmed before matching, an indented sub-item is treated as
+    // a top-level item, so nesting is flattened into a single flat list rather
+    // than rendered as a hierarchy. This degrades to readable flat text, never
+    // to broken markup. (Same applies to the ordered-list branch below.)
     if (/^[-*]\s/.test(line.trim())) {
       const items: string[] = [];
       while (i < lines.length && /^[-*]\s/.test(lines[i].trim())) {
@@ -229,7 +264,7 @@ function parseBlocks(source: string, slug: string): { blocks: Block[]; appended:
     }
   }
 
-  return { blocks, appended: remaining };
+  return { blocks, appended: remaining, unknownKeys };
 }
 
 // ── Components ───────────────────────────────────────────────────────────────
@@ -261,7 +296,22 @@ interface MdxContentProps {
 }
 
 export function MdxContent({ source, slug }: MdxContentProps) {
-  const { blocks, appended } = parseBlocks(source, slug);
+  const { blocks, appended, unknownKeys } = parseBlocks(source, slug);
+
+  // Build-time visibility: surface anything that was placed non-inline (or a
+  // dangling `live=<key>`) so a demo can never be silently relocated to the
+  // page bottom. Runs during static generation → shows in `next build` output.
+  for (const key of unknownKeys) {
+    console.warn(
+      `[mdx:${slug}] fence \`live=${key}\` references an unknown demo — rendered as static code.`,
+    );
+  }
+  for (const demo of appended) {
+    console.warn(
+      `[mdx:${slug}] registry demo "${demo.name}" (title: "${demo.title}") matched no fence — ` +
+        `appended at page end. Add a \`\`\`tsx live=${demo.name} fence to place it inline.`,
+    );
+  }
 
   return (
     <div className="md-content">

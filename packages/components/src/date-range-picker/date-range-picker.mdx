@@ -15,6 +15,14 @@ import { DateRangePicker } from '@matix/components/date-range-picker';
 <DateRangePicker onValueChange={(range) => console.log(range)} />;
 ```
 
+## Constrained Range
+
+Pass `minDate` and `maxDate` to limit selection to a window. Dates outside the range are disabled.
+
+```tsx live=bounded
+<DateRangePicker minDate={minDate} maxDate={maxDate} />
+```
+
 ## API Reference
 
 | Prop             | Type                                       | Default                    | Description                                    |
