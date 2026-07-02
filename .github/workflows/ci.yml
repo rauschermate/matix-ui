@@ -85,6 +85,14 @@ jobs:
       # *same runner*, back-to-back, then diff them. A committed baseline
       # would be compared against numbers from a different, differently
       # loaded runner, which is not a reliable comparison.
+      #
+      # The first pass is a discarded warmup: benching head on a cold runner
+      # (cold file/transform caches, un-ramped CPU) while base runs warm
+      # systematically biased every comparison against head.
+      - name: Warmup benchmark pass (discarded)
+        if: github.event_name == 'pull_request'
+        run: bunx vitest bench --run
+
       - name: Benchmark PR head
         if: github.event_name == 'pull_request'
         run: bunx vitest bench --run --outputJson bench-head.json

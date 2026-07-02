@@ -61,13 +61,21 @@ turbo test
 
 ### Benchmarks
 
-Every component has a `.bench.tsx` file (Vitest bench, SSR render timing). CI enforces a **regression ratchet**: a pull request may not slow down a benchmark's mean time by more than **10%** relative to the merge-base with `master`, unless the delta is smaller than a noise floor of **0.02ms** (sub-millisecond benchmarks have enough sampling jitter that a >10% relative swing can happen with no real change — see the comment header in `scripts/check-bench-regression.mjs` for the reasoning).
+Every component has a `.bench.tsx` file (Vitest bench, SSR render timing). CI enforces a **regression ratchet**: a pull request fails the Benchmarks check only when a benchmark's slowdown relative to the merge-base with `master` clears **all four** of these gates:
 
-The comparison runs base and head on the _same_ CI runner, back-to-back, rather than against a committed baseline — runner speed varies too much between separate CI runs for an absolute-time baseline to be a fair comparison.
+1. **Practical effect** — mean regressed by more than **10%**
+2. **Absolute floor** — mean delta is at least **0.02ms** (filters timer jitter on the fastest benches)
+3. **Statistical significance** — the 2×-scaled 95% confidence intervals of the two means don't overlap
+4. **Median corroboration** — the _median_ also regressed by more than 10% (a GC-burst noise spike inflates the mean but leaves the median flat; a real slowdown moves every sample)
+
+Sub-millisecond SSR benchmarks are noisy enough that the mean alone can swing 30%+ between two runs of identical code — the significance and median gates are what keep that from flaking CI while still catching tight, consistent regressions. The math, calibration data, and reasoning live in the comment header of `scripts/check-bench-regression.mjs`.
+
+The comparison runs base and head on the _same_ CI runner, back-to-back, rather than against a committed baseline — runner speed varies too much between separate CI runs for an absolute-time baseline to be a fair comparison. CI also runs a **discarded warmup pass** before benching head, so head (benched first) isn't measured on a colder runner than base.
 
 To check locally:
 
 ```bash
+bunx vitest bench --run                                # warmup (discard)
 bunx vitest bench --run --outputJson bench-head.json
 git checkout <merge-base-sha>
 bunx vitest bench --run --outputJson bench-base.json
