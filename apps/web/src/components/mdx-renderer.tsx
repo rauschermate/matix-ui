@@ -42,7 +42,12 @@ function parseInline(text: string): string {
     .replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>')
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) =>
       // Reject unsafe URL schemes; fall back to plain text (strip the href).
-      /^\s*(?:javascript|data|vbscript):/i.test(href) ? label : `<a href="${href}">${label}</a>`,
+      // Control chars are stripped before the test — browsers ignore them when
+      // parsing schemes, so `java\tscript:` would otherwise slip through.
+      // oxlint-disable-next-line no-control-regex -- matching control chars is the point
+      /^\s*(?:javascript|data|vbscript):/i.test(href.replace(/[\x00-\x1f\x7f]/g, ''))
+        ? label
+        : `<a href="${href}">${label}</a>`,
     );
 }
 
