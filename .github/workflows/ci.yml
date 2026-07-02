@@ -54,8 +54,74 @@ jobs:
       - name: Run tests
         run: bunx vitest run --coverage
 
+  bench:
+    name: Benchmarks
+    runs-on: ubuntu-latest
+    needs: quality
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history so we can find the merge-base with master for the
+          # PR comparison below.
+          fetch-depth: 0
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build packages
+        run: bun run build
+
+      # Push to master: no baseline to compare against here, just run the
+      # suite so failures/crashes in a bench file are still surfaced.
       - name: Run benchmarks
+        if: github.event_name == 'push'
         run: bunx vitest bench --run
+
+      # Pull request: benchmark head and the merge-base with master on the
+      # *same runner*, back-to-back, then diff them. A committed baseline
+      # would be compared against numbers from a different, differently
+      # loaded runner, which is not a reliable comparison.
+      - name: Benchmark PR head
+        if: github.event_name == 'pull_request'
+        run: bunx vitest bench --run --outputJson bench-head.json
+
+      - name: Checkout merge-base with master
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin master
+          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          echo "BASE_SHA=$(git merge-base HEAD origin/master)" >> "$GITHUB_ENV"
+          git checkout "$(git merge-base HEAD origin/master)"
+
+      - name: Install & build base
+        if: github.event_name == 'pull_request'
+        run: |
+          bun install --frozen-lockfile
+          bun run build
+
+      - name: Benchmark base
+        if: github.event_name == 'pull_request'
+        run: bunx vitest bench --run --outputJson bench-base.json
+
+      # Restores the PR's source tree (including this script) so the
+      # comparison below runs against the head version of the checker.
+      # node_modules may now reflect base's lockfile, not head's — fine,
+      # since the comparison script has zero dependencies.
+      - name: Restore PR head
+        if: github.event_name == 'pull_request'
+        run: git checkout "$HEAD_SHA"
+
+      - name: Compare benchmarks (base vs. head)
+        if: github.event_name == 'pull_request'
+        env:
+          # Set by the `bench-regression-ok` PR label — an explicit,
+          # reviewable way to justify and merge an intentional regression.
+          BENCH_REGRESSION_OK: ${{ contains(github.event.pull_request.labels.*.name, 'bench-regression-ok') && '1' || '0' }}
+        run: node scripts/check-bench-regression.mjs bench-base.json bench-head.json
 
   build:
     name: Build & Size Check

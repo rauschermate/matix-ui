@@ -59,6 +59,24 @@ turbo build
 turbo test
 ```
 
+### Benchmarks
+
+Every component has a `.bench.tsx` file (Vitest bench, SSR render timing). CI enforces a **regression ratchet**: a pull request may not slow down a benchmark's mean time by more than **10%** relative to the merge-base with `master`, unless the delta is smaller than a noise floor of **0.02ms** (sub-millisecond benchmarks have enough sampling jitter that a >10% relative swing can happen with no real change — see the comment header in `scripts/check-bench-regression.mjs` for the reasoning).
+
+The comparison runs base and head on the _same_ CI runner, back-to-back, rather than against a committed baseline — runner speed varies too much between separate CI runs for an absolute-time baseline to be a fair comparison.
+
+To check locally:
+
+```bash
+bunx vitest bench --run --outputJson bench-head.json
+git checkout <merge-base-sha>
+bunx vitest bench --run --outputJson bench-base.json
+git checkout -
+bun run bench:check bench-base.json bench-head.json
+```
+
+To intentionally land a regression (e.g. trading render time for a correctness fix), add the `bench-regression-ok` label to the PR — the CI check will print the regression but pass.
+
 ### Lint & format
 
 ```bash
