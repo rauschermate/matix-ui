@@ -68,16 +68,30 @@ export const styles = stylex.create({
         'var(--mtx-btn-solid-shadow-active, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
     },
   },
+  // Per-variant `--mtx-btn-<variant>-*` hooks mirror the Button component so a
+  // theme (e.g. Liquid Glass) drives both through the same custom properties.
+  // Fallbacks chain to the shared base hook → token default, so untouched
+  // themes are unchanged.
   outline: {
     backgroundColor: {
       default: 'transparent',
       ':hover': colors.bgSubtle,
       ':active': colors.bgMuted,
     },
-    color: colors.fgBase,
+    backgroundImage: {
+      default: 'var(--mtx-btn-outline-image, var(--mtx-btn-image, none))',
+      ':hover':
+        'var(--mtx-btn-outline-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-btn-outline-shadow, var(--mtx-btn-shadow, none))',
+      ':hover':
+        'var(--mtx-btn-outline-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+    },
+    color: `var(--mtx-btn-outline-color, ${String(colors.fgBase)})`,
     borderWidth: '1px',
     borderStyle: 'solid',
-    borderColor: colors.border,
+    borderColor: `var(--mtx-btn-outline-border, ${String(colors.border)})`,
   },
   ghost: {
     backgroundColor: {
@@ -85,7 +99,27 @@ export const styles = stylex.create({
       ':hover': colors.bgSubtle,
       ':active': colors.bgMuted,
     },
-    color: colors.fgSubtle,
+    backgroundImage: {
+      default: 'var(--mtx-btn-ghost-image, var(--mtx-btn-image, none))',
+      ':hover':
+        'var(--mtx-btn-ghost-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-btn-ghost-shadow, var(--mtx-btn-shadow, none))',
+      ':hover':
+        'var(--mtx-btn-ghost-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+    },
+    backdropFilter: {
+      default: 'var(--mtx-btn-ghost-backdrop, var(--mtx-btn-backdrop-filter, none))',
+      ':hover':
+        'var(--mtx-btn-ghost-backdrop-hover, var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none)))',
+    },
+    WebkitBackdropFilter: {
+      default: 'var(--mtx-btn-ghost-backdrop, var(--mtx-btn-backdrop-filter, none))',
+      ':hover':
+        'var(--mtx-btn-ghost-backdrop-hover, var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none)))',
+    },
+    color: `var(--mtx-btn-ghost-color, ${String(colors.fgSubtle)})`,
   },
   soft: {
     backgroundColor: {
@@ -93,7 +127,20 @@ export const styles = stylex.create({
       ':hover': colors.bgMuted,
       ':active': colors.bgSubtle,
     },
-    color: colors.fgSubtle,
+    backgroundImage: {
+      default: 'var(--mtx-btn-soft-image, var(--mtx-btn-image, none))',
+      ':hover':
+        'var(--mtx-btn-soft-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-btn-soft-shadow, var(--mtx-btn-shadow, none))',
+      ':hover':
+        'var(--mtx-btn-soft-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+    },
+    color: `var(--mtx-btn-soft-color, ${String(colors.fgSubtle)})`,
+    borderWidth: 'var(--mtx-btn-soft-border-width, 0)',
+    borderStyle: 'solid',
+    borderColor: 'var(--mtx-btn-soft-border, transparent)',
   },
 
   // ── Sizes — square aspect ratio. fontSize drives child icon size via 1em. ──

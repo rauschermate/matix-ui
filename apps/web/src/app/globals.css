@@ -81,11 +81,26 @@ html {
 
 body {
   min-height: 100vh;
+  /* Themes may set a page surface via the `--mtx-page-image` hook
+     (e.g. Liquid Glass); inert (none) otherwise. */
+  background-image: var(--mtx-page-image, none);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }
 
 a {
   color: inherit;
   text-decoration: none;
+}
+
+/* Prose headings read a theme-driven readability shadow (e.g. Liquid Glass). */
+h1,
+h2,
+h3,
+h4 {
+  text-shadow: var(--mtx-heading-text-shadow, none);
 }
 
 ::selection {
@@ -995,28 +1010,19 @@ a {
   gap: 24px;
 }
 
-/* Liquid Glass — site-wide background image (themes the entire viewport) */
-:root[data-theme='liquid-glass'] body {
-  background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
+/* ── Liquid Glass Theme ───────────────────────────────────────────────────── */
 
-:root[data-theme='liquid-glass'][data-appearance='dark'] body {
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
-    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
-  background-repeat: no-repeat;
-}
-
-/* Liquid Glass — matix Button/IconButton consume these vars via component StyleX */
+/* Themes drive components, chrome, and the page surface entirely through
+   `--mtx-*` hooks set here on :root (and the `.customize-preview-glass` mirror
+   the customize page uses). Base rules elsewhere consume these hooks with safe
+   fallbacks, so nothing in this file targets a component, element, or variant
+   per-theme — the hooks do the theming. */
 .customize-preview-glass,
 :root[data-theme='liquid-glass'] {
+  /* Page surface — consumed by `body`. */
+  --mtx-page-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
+  /* Prose readability — consumed by headings. */
+  --mtx-heading-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
   --mtx-btn-image:
     radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(
@@ -1081,47 +1087,86 @@ a {
   --mtx-slider-thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.15);
   --mtx-progress-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
   --mtx-progress-backdrop-filter: blur(10px) saturate(1.4);
+
+  /* Button / IconButton variants — outline */
+  --mtx-btn-outline-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  --mtx-btn-outline-image-hover: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  --mtx-btn-outline-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 0 0 0.5px rgba(255, 255, 255, 0.3),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+  --mtx-btn-outline-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 0 0 0.5px rgba(255, 255, 255, 0.3),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+  --mtx-btn-outline-color: #0b0d10;
+  --mtx-btn-outline-border: rgba(255, 255, 255, 0.55);
+  /* ghost */
+  --mtx-btn-ghost-image: none;
+  --mtx-btn-ghost-image-hover: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --mtx-btn-ghost-shadow: none;
+  --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --mtx-btn-ghost-backdrop: none;
+  --mtx-btn-ghost-backdrop-hover: blur(14px) saturate(1.5);
+  --mtx-btn-ghost-color: #0b0d10;
+  /* soft */
+  --mtx-btn-soft-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --mtx-btn-soft-image-hover: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --mtx-btn-soft-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --mtx-btn-soft-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --mtx-btn-soft-color: #0b0d10;
+  --mtx-btn-soft-border-width: 1px;
+  --mtx-btn-soft-border: rgba(255, 255, 255, 0.35);
+  /* link */
+  --mtx-btn-link-image: none;
+  --mtx-btn-link-shadow: none;
+  --mtx-btn-link-backdrop: none;
+  --mtx-btn-link-color: #0b0d10;
+  --mtx-btn-link-decoration: underline;
+  --mtx-btn-link-decoration-hover: underline;
+  --mtx-btn-link-decoration-color: rgba(11, 13, 16, 0.35);
+  --mtx-btn-link-decoration-color-hover: rgba(11, 13, 16, 0.85);
+  --mtx-btn-link-underline-offset: 3px;
+
+  /* Docs tables (.api-table / .kbd-table) */
+  --mtx-table-th-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.25) 100%
+  );
+  --mtx-table-th-bg: transparent;
+  --mtx-table-th-color: #0b0d10;
+  --mtx-table-th-border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+  --mtx-table-th-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+  --mtx-table-row-bg: rgba(255, 255, 255, 0.55);
+  --mtx-table-row-alt-bg: rgba(255, 255, 255, 0.42);
+  --mtx-table-td-border: rgba(255, 255, 255, 0.4);
+  --mtx-table-td-color: #1a1d22;
+  --mtx-table-code-bg: rgba(255, 255, 255, 0.55);
+  --mtx-table-code-color: #0b0d10;
+  --mtx-table-code-border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
-/* Bare <button> elements (block demos) — matix components self-style via the
-   --mtx-* hooks above; Button/IconButton are excluded via :not([data-variant]). */
-.customize-preview-glass button:not([data-variant]),
-:root[data-theme='liquid-glass'] button:not([data-variant]) {
-  backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
-  -webkit-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
-  background-image:
-    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.08) 40%,
-      rgba(255, 255, 255, 0) 60%,
-      rgba(0, 0, 0, 0.06) 100%
-    );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.4),
-    0 2px 14px rgba(0, 0, 0, 0.08),
-    0 0 24px rgba(255, 255, 255, 0.06);
-  transition:
-    box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
-    backdrop-filter 0.25s ease;
-}
-
-.customize-preview-glass button:not([data-variant]):hover,
-:root[data-theme='liquid-glass'] button:not([data-variant]):hover {
-  backdrop-filter: blur(24px) saturate(2.05) brightness(1.08);
-  -webkit-backdrop-filter: blur(24px) saturate(2.05) brightness(1.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.55),
-    0 4px 20px rgba(0, 0, 0, 0.14),
-    0 0 32px rgba(255, 255, 255, 0.1);
-}
-/* Dark mode — var overrides for matix Buttons + direct treatment for bare elements */
+/* Dark mode — var overrides for the same hooks. */
 :root[data-appearance='dark'][data-theme='liquid-glass'],
 :root[data-appearance='dark'] .customize-preview-glass {
   --mtx-btn-image:
@@ -1170,306 +1215,102 @@ a {
     inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 4px 24px rgba(0, 0, 0, 0.45),
     0 0 36px rgba(255, 255, 255, 0.06);
   --mtx-switch-backdrop-filter-hover: blur(28px) saturate(1.9) brightness(1.1);
-}
 
-:root[data-appearance='dark'] .customize-preview-glass button:not([data-variant]),
-:root[data-appearance='dark'][data-theme='liquid-glass'] button:not([data-variant]) {
-  background-image:
-    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(0, 0, 0, 0.25) 100%
-    );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12),
-    0 2px 18px rgba(0, 0, 0, 0.35),
-    0 0 28px rgba(255, 255, 255, 0.04);
-}
-
-:root[data-appearance='dark'] .customize-preview-glass button:not([data-variant]):hover,
-:root[data-appearance='dark'][data-theme='liquid-glass'] button:not([data-variant]):hover {
-  backdrop-filter: blur(28px) saturate(1.9) brightness(1.1);
-  -webkit-backdrop-filter: blur(28px) saturate(1.9) brightness(1.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18),
-    0 4px 24px rgba(0, 0, 0, 0.45),
-    0 0 36px rgba(255, 255, 255, 0.06);
-}
-
-:root[data-appearance='dark'][data-theme='liquid-glass'] .preview-code-wrapper,
-:root[data-appearance='dark'][data-theme='liquid-glass'] .block-preview-frame,
-:root[data-appearance='dark'][data-theme='liquid-glass'] .api-table-wrap,
-:root[data-appearance='dark'][data-theme='liquid-glass'] .kbd-table,
-:root[data-appearance='dark'][data-theme='liquid-glass'] .docs-import,
-:root[data-appearance='dark'][data-theme='liquid-glass'] pre {
-  background-image:
-    radial-gradient(130% 60% at 50% -10%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, rgba(28, 28, 30, 0.6) 0%, rgba(28, 28, 30, 0.4) 100%);
-  background-color: transparent;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.08),
-    0 10px 40px rgba(0, 0, 0, 0.35),
-    0 0 48px rgba(255, 255, 255, 0.04);
-}
-
-/* Glass text readability — stronger text against translucent backgrounds */
-.customize-preview-glass,
-:root[data-theme='liquid-glass'] {
-  color: #0b0d10;
-}
-
-.customize-preview-glass h1,
-.customize-preview-glass h2,
-.customize-preview-glass h3,
-.customize-preview-glass h4,
-:root[data-theme='liquid-glass'] h1,
-:root[data-theme='liquid-glass'] h2,
-:root[data-theme='liquid-glass'] h3,
-:root[data-theme='liquid-glass'] h4 {
-  color: #0b0d10;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-}
-
-.customize-preview-glass p,
-:root[data-theme='liquid-glass'] p,
-:root[data-theme='liquid-glass'] li,
-:root[data-theme='liquid-glass'] td {
-  color: #1a1d22;
-}
-
-:root[data-appearance='dark'] .customize-preview-glass,
-:root[data-appearance='dark'][data-theme='liquid-glass'] {
-  color: #f5f7fa;
-}
-
-:root[data-appearance='dark'] .customize-preview-glass h1,
-:root[data-appearance='dark'] .customize-preview-glass h2,
-:root[data-appearance='dark'] .customize-preview-glass h3,
-:root[data-appearance='dark'] .customize-preview-glass h4,
-:root[data-appearance='dark'][data-theme='liquid-glass'] h1,
-:root[data-appearance='dark'][data-theme='liquid-glass'] h2,
-:root[data-appearance='dark'][data-theme='liquid-glass'] h3,
-:root[data-appearance='dark'][data-theme='liquid-glass'] h4 {
-  color: #ffffff;
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
-}
-
-:root[data-appearance='dark'] .customize-preview-glass p,
-:root[data-appearance='dark'][data-theme='liquid-glass'] p,
-:root[data-appearance='dark'][data-theme='liquid-glass'] li,
-:root[data-appearance='dark'][data-theme='liquid-glass'] td {
-  color: #e3e7ec;
-}
-
-/* Glass — button variant overrides (match both <button> and <a> via [data-variant]) */
-.customize-preview-glass [data-variant='outline'],
-:root[data-theme='liquid-glass'] [data-variant='outline'] {
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  color: #0b0d10;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.3),
-    0 1px 4px rgba(0, 0, 0, 0.06);
-}
-
-.customize-preview-glass [data-variant='ghost'],
-:root[data-theme='liquid-glass'] [data-variant='ghost'] {
-  background-image: none;
-  background-color: transparent;
-  color: #0b0d10;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-}
-
-.customize-preview-glass [data-variant='ghost']:hover,
-:root[data-theme='liquid-glass'] [data-variant='ghost']:hover {
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  backdrop-filter: blur(14px) saturate(1.5);
-  -webkit-backdrop-filter: blur(14px) saturate(1.5);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
-.customize-preview-glass [data-variant='soft'],
-:root[data-theme='liquid-glass'] [data-variant='soft'] {
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  color: #0b0d10;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 1px 3px rgba(0, 0, 0, 0.05);
-}
-
-.customize-preview-glass [data-variant='link'],
-:root[data-theme='liquid-glass'] [data-variant='link'] {
-  background-image: none;
-  background-color: transparent;
-  box-shadow: none;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  color: #0b0d10;
-  text-decoration: underline;
-  text-decoration-color: rgba(11, 13, 16, 0.35);
-  text-underline-offset: 3px;
-}
-
-.customize-preview-glass [data-variant='link']:hover,
-:root[data-theme='liquid-glass'] [data-variant='link']:hover {
-  text-decoration-color: rgba(11, 13, 16, 0.85);
-  background-image: none;
-  box-shadow: none;
-}
-
-/* Dark-mode button variant overrides */
-:root[data-appearance='dark'] .customize-preview-glass [data-variant='outline'],
-:root[data-appearance='dark'][data-theme='liquid-glass'] [data-variant='outline'] {
-  background-image: linear-gradient(
+  /* Page + prose */
+  --mtx-page-image:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
+    url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
+  --mtx-heading-text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
+  /* Button / IconButton variants — outline */
+  --mtx-btn-outline-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.1) 0%,
     rgba(255, 255, 255, 0.02) 100%
   );
-  border-color: rgba(255, 255, 255, 0.22);
-  color: #f5f7fa;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 1px 4px rgba(0, 0, 0, 0.3);
-}
-
-:root[data-appearance='dark'] .customize-preview-glass [data-variant='ghost'],
-:root[data-appearance='dark'][data-theme='liquid-glass'] [data-variant='ghost'] {
-  color: #f5f7fa;
-}
-
-:root[data-appearance='dark'] .customize-preview-glass [data-variant='ghost']:hover,
-:root[data-appearance='dark'][data-theme='liquid-glass'] [data-variant='ghost']:hover {
-  background-image: linear-gradient(
+  --mtx-btn-outline-image-hover: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  --mtx-btn-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
+  --mtx-btn-outline-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
+  --mtx-btn-outline-color: #f5f7fa;
+  --mtx-btn-outline-border: rgba(255, 255, 255, 0.22);
+  /* ghost */
+  --mtx-btn-ghost-image-hover: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.12) 0%,
     rgba(255, 255, 255, 0.02) 100%
   );
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-:root[data-appearance='dark'] .customize-preview-glass [data-variant='soft'],
-:root[data-appearance='dark'][data-theme='liquid-glass'] [data-variant='soft'] {
-  background-image: linear-gradient(
+  --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --mtx-btn-ghost-color: #f5f7fa;
+  /* soft */
+  --mtx-btn-soft-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.14) 0%,
     rgba(255, 255, 255, 0.04) 100%
   );
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #f5f7fa;
-}
-
-:root[data-appearance='dark'] .customize-preview-glass [data-variant='link'],
-:root[data-appearance='dark'][data-theme='liquid-glass'] [data-variant='link'] {
-  color: #f5f7fa;
-  text-decoration-color: rgba(245, 247, 250, 0.35);
-}
-
-:root[data-appearance='dark'] .customize-preview-glass [data-variant='link']:hover,
-:root[data-appearance='dark'][data-theme='liquid-glass'] [data-variant='link']:hover {
-  text-decoration-color: rgba(245, 247, 250, 0.9);
-}
-
-/* Glass tables — card-like body rows and stronger headers */
-:root[data-theme='liquid-glass'] .api-table th,
-:root[data-theme='liquid-glass'] .kbd-table th {
-  background-color: transparent;
-  background-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.25) 100%
-  );
-  color: #0b0d10;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.06);
-}
-
-:root[data-theme='liquid-glass'] .api-table tbody tr,
-:root[data-theme='liquid-glass'] .kbd-table tbody tr {
-  background-color: rgba(255, 255, 255, 0.55);
-}
-
-:root[data-theme='liquid-glass'] .api-table tbody tr:nth-child(even),
-:root[data-theme='liquid-glass'] .kbd-table tbody tr:nth-child(even) {
-  background-color: rgba(255, 255, 255, 0.42);
-}
-
-:root[data-theme='liquid-glass'] .api-table td,
-:root[data-theme='liquid-glass'] .kbd-table td {
-  border-top: 1px solid rgba(255, 255, 255, 0.4);
-  color: #1a1d22;
-}
-
-:root[data-theme='liquid-glass'] .api-table code,
-:root[data-theme='liquid-glass'] .kbd-table code {
-  background-color: rgba(255, 255, 255, 0.55);
-  color: #0b0d10;
-  border: 1px solid rgba(255, 255, 255, 0.55);
-}
-
-:root[data-appearance='dark'][data-theme='liquid-glass'] .api-table th,
-:root[data-appearance='dark'][data-theme='liquid-glass'] .kbd-table th {
-  background-image: linear-gradient(
+  --mtx-btn-soft-image-hover: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.14) 0%,
     rgba(255, 255, 255, 0.04) 100%
   );
-  color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  --mtx-btn-soft-border: rgba(255, 255, 255, 0.14);
+  --mtx-btn-soft-color: #f5f7fa;
+  /* link */
+  --mtx-btn-link-color: #f5f7fa;
+  --mtx-btn-link-decoration-color: rgba(245, 247, 250, 0.35);
+  --mtx-btn-link-decoration-color-hover: rgba(245, 247, 250, 0.9);
+
+  /* Docs chrome surfaces — consumed by .preview-code-wrapper, .block-preview-frame,
+     .api-table-wrap, .kbd-table, .docs-import. */
+  --mtx-chrome-image:
+    radial-gradient(130% 60% at 50% -10%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(28, 28, 30, 0.6) 0%, rgba(28, 28, 30, 0.4) 100%);
+  --mtx-chrome-bg: transparent;
+  --mtx-chrome-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 10px 40px rgba(0, 0, 0, 0.35),
+    0 0 48px rgba(255, 255, 255, 0.04);
+  /* Docs tables */
+  --mtx-table-th-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  --mtx-table-th-bg: transparent;
+  --mtx-table-th-color: #ffffff;
+  --mtx-table-th-border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  --mtx-table-th-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  --mtx-table-row-bg: rgba(28, 28, 30, 0.55);
+  --mtx-table-row-alt-bg: rgba(28, 28, 30, 0.4);
+  --mtx-table-td-border: rgba(255, 255, 255, 0.06);
+  --mtx-table-td-color: #e3e7ec;
+  --mtx-table-code-bg: rgba(0, 0, 0, 0.28);
+  --mtx-table-code-color: #f5f7fa;
+  --mtx-table-code-border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-:root[data-appearance='dark'][data-theme='liquid-glass'] .api-table tbody tr,
-:root[data-appearance='dark'][data-theme='liquid-glass'] .kbd-table tbody tr {
-  background-color: rgba(28, 28, 30, 0.55);
+/* Bare <button> elements (e.g. block-demo nav rails that aren't matix Buttons)
+   consume the same base button hooks a theme sets, so they pick up a theme's
+   surface treatment without any per-theme selector. Inert (none) when a theme
+   sets no hooks. Themed component buttons target [data-variant] and are excluded. */
+button:not([data-variant]) {
+  background-image: var(--mtx-btn-image, none);
+  box-shadow: var(--mtx-btn-shadow, none);
+  backdrop-filter: var(--mtx-btn-backdrop-filter, none);
+  -webkit-backdrop-filter: var(--mtx-btn-backdrop-filter, none);
 }
 
-:root[data-appearance='dark'][data-theme='liquid-glass'] .api-table tbody tr:nth-child(even),
-:root[data-appearance='dark'][data-theme='liquid-glass'] .kbd-table tbody tr:nth-child(even) {
-  background-color: rgba(28, 28, 30, 0.4);
-}
-
-:root[data-appearance='dark'][data-theme='liquid-glass'] .api-table td,
-:root[data-appearance='dark'][data-theme='liquid-glass'] .kbd-table td {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  color: #e3e7ec;
-}
-
-:root[data-appearance='dark'][data-theme='liquid-glass'] .api-table code,
-:root[data-appearance='dark'][data-theme='liquid-glass'] .kbd-table code {
-  background-color: rgba(0, 0, 0, 0.28);
-  color: #f5f7fa;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .customize-preview-glass button,
-  :root[data-theme='liquid-glass'] button {
-    transition: none;
-  }
+button:not([data-variant]):hover {
+  background-image: var(--mtx-btn-image-hover, var(--mtx-btn-image, none));
+  box-shadow: var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none));
+  backdrop-filter: var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none));
+  -webkit-backdrop-filter: var(
+    --mtx-btn-backdrop-filter-hover,
+    var(--mtx-btn-backdrop-filter, none)
+  );
 }
 
 /* ── Neumorph Theme ───────────────────────────────────────────────────────── */
@@ -2116,6 +1957,9 @@ a {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   overflow: hidden;
+  background-color: var(--mtx-chrome-bg, transparent);
+  background-image: var(--mtx-chrome-image, none);
+  box-shadow: var(--mtx-chrome-shadow, none);
 }
 
 .preview-code {
@@ -2231,7 +2075,9 @@ a {
 }
 
 .docs-import {
-  background: var(--bg-muted);
+  background-color: var(--mtx-chrome-bg, var(--bg-muted));
+  background-image: var(--mtx-chrome-image, none);
+  box-shadow: var(--mtx-chrome-shadow, none);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 12px 16px;
@@ -2249,6 +2095,9 @@ a {
   margin-bottom: 24px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  background-color: var(--mtx-chrome-bg, transparent);
+  background-image: var(--mtx-chrome-image, none);
+  box-shadow: var(--mtx-chrome-shadow, none);
 }
 
 .api-table {
@@ -2262,23 +2111,37 @@ a {
   padding: 10px 14px;
   font-weight: 600;
   font-size: 12px;
-  color: var(--fg-muted);
-  background: var(--bg-muted);
+  color: var(--mtx-table-th-color, var(--fg-muted));
+  background-color: var(--mtx-table-th-bg, var(--bg-muted));
+  background-image: var(--mtx-table-th-image, none);
+  border-bottom: var(--mtx-table-th-border-bottom, none);
+  box-shadow: var(--mtx-table-th-shadow, none);
   white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
+.api-table tbody tr {
+  background-color: var(--mtx-table-row-bg, transparent);
+}
+
+.api-table tbody tr:nth-child(even) {
+  background-color: var(--mtx-table-row-alt-bg, var(--mtx-table-row-bg, transparent));
+}
+
 .api-table td {
   padding: 10px 14px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--mtx-table-td-border, var(--border));
+  color: var(--mtx-table-td-color, inherit);
   vertical-align: top;
 }
 
 .api-table code {
   font-size: 12px;
   font-family: var(--font-mono);
-  background: var(--bg-muted);
+  background-color: var(--mtx-table-code-bg, var(--bg-muted));
+  color: var(--mtx-table-code-color, inherit);
+  border: var(--mtx-table-code-border, none);
   padding: 2px 6px;
   border-radius: 4px;
 }
@@ -2689,7 +2552,9 @@ a {
   height: 640px;
   overflow: auto;
   overscroll-behavior: contain;
-  background: var(--bg-subtle);
+  background-color: var(--mtx-chrome-bg, var(--bg-subtle));
+  background-image: var(--mtx-chrome-image, none);
+  box-shadow: var(--mtx-chrome-shadow, none);
   contain: paint;
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -2809,6 +2674,9 @@ a {
   width: 100%;
   border-collapse: collapse;
   font-size: 13px;
+  background-color: var(--mtx-chrome-bg, transparent);
+  background-image: var(--mtx-chrome-image, none);
+  box-shadow: var(--mtx-chrome-shadow, none);
 }
 
 .kbd-table th {
@@ -2816,16 +2684,28 @@ a {
   padding: 10px 14px;
   font-weight: 600;
   font-size: 12px;
-  color: var(--fg-muted);
-  background: var(--bg-muted);
+  color: var(--mtx-table-th-color, var(--fg-muted));
+  background-color: var(--mtx-table-th-bg, var(--bg-muted));
+  background-image: var(--mtx-table-th-image, none);
+  border-bottom: var(--mtx-table-th-border-bottom, none);
+  box-shadow: var(--mtx-table-th-shadow, none);
   white-space: nowrap;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
+.kbd-table tbody tr {
+  background-color: var(--mtx-table-row-bg, transparent);
+}
+
+.kbd-table tbody tr:nth-child(even) {
+  background-color: var(--mtx-table-row-alt-bg, var(--mtx-table-row-bg, transparent));
+}
+
 .kbd-table td {
   padding: 10px 14px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--mtx-table-td-border, var(--border));
+  color: var(--mtx-table-td-color, inherit);
   vertical-align: top;
 }
 

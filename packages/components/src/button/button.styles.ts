@@ -73,16 +73,30 @@ export const styles = stylex.create({
         'var(--mtx-btn-solid-shadow-active, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
     },
   },
+  // Variants expose per-variant `--mtx-btn-<variant>-*` hooks. Each hook falls
+  // back through the shared base hook to the token default, so themes that only
+  // set base hooks (or none) render exactly as before — only a theme that opts a
+  // variant in (e.g. Liquid Glass) changes it.
   outline: {
     backgroundColor: {
       default: 'transparent',
       ':hover': colors.bgSubtle,
       ':active': colors.bgMuted,
     },
-    color: colors.fgBase,
+    backgroundImage: {
+      default: 'var(--mtx-btn-outline-image, var(--mtx-btn-image, none))',
+      ':hover':
+        'var(--mtx-btn-outline-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-btn-outline-shadow, var(--mtx-btn-shadow, none))',
+      ':hover':
+        'var(--mtx-btn-outline-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+    },
+    color: `var(--mtx-btn-outline-color, ${String(colors.fgBase)})`,
     borderWidth: '1px',
     borderStyle: 'solid',
-    borderColor: colors.border,
+    borderColor: `var(--mtx-btn-outline-border, ${String(colors.border)})`,
   },
   ghost: {
     backgroundColor: {
@@ -90,7 +104,27 @@ export const styles = stylex.create({
       ':hover': colors.bgSubtle,
       ':active': colors.bgMuted,
     },
-    color: colors.fgBase,
+    backgroundImage: {
+      default: 'var(--mtx-btn-ghost-image, var(--mtx-btn-image, none))',
+      ':hover':
+        'var(--mtx-btn-ghost-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-btn-ghost-shadow, var(--mtx-btn-shadow, none))',
+      ':hover':
+        'var(--mtx-btn-ghost-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+    },
+    backdropFilter: {
+      default: 'var(--mtx-btn-ghost-backdrop, var(--mtx-btn-backdrop-filter, none))',
+      ':hover':
+        'var(--mtx-btn-ghost-backdrop-hover, var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none)))',
+    },
+    WebkitBackdropFilter: {
+      default: 'var(--mtx-btn-ghost-backdrop, var(--mtx-btn-backdrop-filter, none))',
+      ':hover':
+        'var(--mtx-btn-ghost-backdrop-hover, var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none)))',
+    },
+    color: `var(--mtx-btn-ghost-color, ${String(colors.fgBase)})`,
   },
   soft: {
     backgroundColor: {
@@ -98,18 +132,40 @@ export const styles = stylex.create({
       ':hover': colors.bgMuted,
       ':active': colors.bgSubtle,
     },
-    color: colors.fgSubtle,
+    backgroundImage: {
+      default: 'var(--mtx-btn-soft-image, var(--mtx-btn-image, none))',
+      ':hover':
+        'var(--mtx-btn-soft-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+    },
+    boxShadow: {
+      default: 'var(--mtx-btn-soft-shadow, var(--mtx-btn-shadow, none))',
+      ':hover':
+        'var(--mtx-btn-soft-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+    },
+    color: `var(--mtx-btn-soft-color, ${String(colors.fgSubtle)})`,
+    borderWidth: 'var(--mtx-btn-soft-border-width, 0)',
+    borderStyle: 'solid',
+    borderColor: 'var(--mtx-btn-soft-border, transparent)',
   },
   link: {
     backgroundColor: 'transparent',
-    color: colors.accent,
+    backgroundImage: 'var(--mtx-btn-link-image, var(--mtx-btn-image, none))',
+    boxShadow: 'var(--mtx-btn-link-shadow, var(--mtx-btn-shadow, none))',
+    backdropFilter: 'var(--mtx-btn-link-backdrop, var(--mtx-btn-backdrop-filter, none))',
+    WebkitBackdropFilter: 'var(--mtx-btn-link-backdrop, var(--mtx-btn-backdrop-filter, none))',
+    color: `var(--mtx-btn-link-color, ${String(colors.accent)})`,
     paddingBlock: '0px',
     paddingInline: '0px',
     borderRadius: '0px',
     textDecoration: {
-      default: 'none',
-      ':hover': 'underline',
+      default: 'var(--mtx-btn-link-decoration, none)',
+      ':hover': 'var(--mtx-btn-link-decoration-hover, underline)',
     },
+    textDecorationColor: {
+      default: 'var(--mtx-btn-link-decoration-color, currentColor)',
+      ':hover': 'var(--mtx-btn-link-decoration-color-hover, currentColor)',
+    },
+    textUnderlineOffset: 'var(--mtx-btn-link-underline-offset, auto)',
   },
   destructive: {
     backgroundColor: {
