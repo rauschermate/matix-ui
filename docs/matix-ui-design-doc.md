@@ -82,7 +82,9 @@ These rules govern every component in the library. They exist for long-term cons
 
 **Why:** Context creates invisible coupling between components and forces re-renders on all consumers when the context value changes. It also prevents components from being used as React Server Components.
 
-**Allowed:** `useMatixConfig()` is permitted only in overlay/heavy-animation components (Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, Accordion). All other components must not access any context.
+**Allowed:** `useMatixConfig()` is permitted only in overlay/heavy-animation components (Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, Accordion, Drawer, DatePicker, DateRangePicker, NavigationMenu). All other components must not access any context.
+
+> **Amended 2026-07:** Drawer, DatePicker, DateRangePicker, and NavigationMenu were added to the overlay/heavy-animation allowed list. They are genuine overlay surfaces (Drawer is a portal-based dismissible panel; DatePicker and DateRangePicker render popup calendars; NavigationMenu renders an animated popup) and were already consuming `useMatixConfig()` and/or the sanctioned `:is([data-*])` enter/exit pattern in code — the original list simply predated their addition to the library.
 
 ### 3.2 No State Unless Required by Base UI
 
@@ -373,7 +375,7 @@ packages/core/src/
 
 The provider is **optional**. Most consumers never need it. It exists only for programmatic overrides that CSS media queries can't handle — specifically, forcing animations off in overlay-heavy applications.
 
-**Only overlay and heavy-animation components read from this provider:** Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, and Accordion. Lightweight components (Button, Checkbox, Input, Switch, etc.) never access the provider — they rely exclusively on the CSS `prefers-reduced-motion` media query for their transitions. This means the vast majority of components have zero React context overhead.
+**Only overlay and heavy-animation components read from this provider:** Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, Accordion, Drawer, DatePicker, DateRangePicker, and NavigationMenu. Lightweight components (Button, Checkbox, Input, Switch, etc.) never access the provider — they rely exclusively on the CSS `prefers-reduced-motion` media query for their transitions. This means the vast majority of components have zero React context overhead.
 
 ```typescript
 // context/matix-provider.tsx
@@ -404,7 +406,7 @@ export function MatixProvider({
 export const useMatixConfig = () => useContext(MatixContext);
 ```
 
-Components check the provider **only if they are overlay or heavy-animation components** (Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, Accordion). All other components use CSS-only animation and never call `useMatixConfig()`. Theme mode (light/dark/high-contrast) is handled entirely by CSS — never by the provider.
+Components check the provider **only if they are overlay or heavy-animation components** (Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, Accordion, Drawer, DatePicker, DateRangePicker, NavigationMenu). All other components use CSS-only animation and never call `useMatixConfig()`. Theme mode (light/dark/high-contrast) is handled entirely by CSS — never by the provider.
 
 #### StyleX ↔ Base UI Bridge
 
@@ -528,10 +530,10 @@ export const animationStyles = stylex.create({
 });
 ```
 
-**Programmatic override (overlay components only):** When `MatixProvider` is used with `animate={false}`, overlay components (Dialog, Popover, Menu, Toast, etc.) check this value and skip applying enter/exit animation styles entirely. Lightweight components never check this — they always apply `animationStyles.transition` and let the CSS `prefers-reduced-motion` media query handle the rest.
+**Programmatic override (overlay components only):** When `MatixProvider` is used with `animate={false}`, overlay components (Dialog, Popover, Menu, Toast, Drawer, DatePicker, DateRangePicker, NavigationMenu, etc.) check this value and skip applying enter/exit animation styles entirely. Lightweight components never check this — they always apply `animationStyles.transition` and let the CSS `prefers-reduced-motion` media query handle the rest.
 
 ```typescript
-// Inside an OVERLAY component (Dialog, Popover, Menu, Toast, etc.)
+// Inside an OVERLAY component (Dialog, Popover, Menu, Toast, Drawer, DatePicker, DateRangePicker, NavigationMenu, etc.)
 const { animate } = useMatixConfig();
 const shouldAnimate = animate !== false; // undefined = defer to CSS
 
@@ -1531,7 +1533,10 @@ The CLI resolves the dependency graph — if `Dialog` depends on `Button`, addin
 1. All animations are CSS-only (`transition` and `@keyframes` via StyleX).
 2. No JavaScript animation runtime (no Motion/Framer Motion in the default bundle).
 3. `prefers-reduced-motion: reduce` disables animations via CSS media query — the default mechanism, requires zero JS. This covers **all components**.
-4. `MatixProvider` `animate={false}` is a secondary, opt-in programmatic override that **only overlay components read** (Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, Accordion). Lightweight components (Button, Input, Checkbox, Switch, etc.) never access the provider.
+4. `MatixProvider` `animate={false}` is a secondary, opt-in programmatic override that **only overlay components read** (Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, Accordion, Drawer, DatePicker, DateRangePicker, NavigationMenu). Lightweight components (Button, Input, Checkbox, Switch, etc.) never access the provider.
+
+   > **Amended 2026-07:** the parenthetical list above now matches the code — Drawer, DatePicker, DateRangePicker, and NavigationMenu are overlay/heavy-animation surfaces that were already reading `useMatixConfig()` and/or using the sanctioned `:is([data-*])` enter/exit pattern (see below); they were simply missing from the original enumeration.
+
 5. All animated properties are GPU-compositable (`transform`, `opacity`) — never animate `width`, `height`, `top`, `left`, or `margin`.
 
 ### CSS-Native Motion Preference
@@ -1913,16 +1918,18 @@ bun add @matix/components@next
 
 matix/ui defers to the browser for all preference-based theming. No JavaScript is required for the default light/dark/high-contrast/motion behavior.
 
-| User Preference                  | CSS Mechanism                                   | What Happens                                                                                                                                                                  |
-| -------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Prefers light mode               | `@media (prefers-color-scheme: light)`          | Default color token values apply                                                                                                                                              |
-| Prefers dark mode                | `@media (prefers-color-scheme: dark)`           | Dark token values apply automatically                                                                                                                                         |
-| High contrast / forced colors    | `@media (forced-colors: active)`                | System color keywords apply (Canvas, CanvasText, etc.)                                                                                                                        |
-| Reduce motion                    | `@media (prefers-reduced-motion: reduce)`       | All transition/animation durations become 0s                                                                                                                                  |
-| Manual override (dark toggle)    | `stylex.createTheme()` applied to a DOM subtree | Consumer creates and applies a theme explicitly                                                                                                                               |
-| Manual override (animations off) | `<MatixProvider animate={false}>`               | Overlay components (Dialog, Popover, Menu, Toast, Collapsible, Accordion) skip enter/exit animation styles. Lightweight components are unaffected — they always defer to CSS. |
+| User Preference                  | CSS Mechanism                                   | What Happens                                                                                                                                                                                                                                             |
+| -------------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Prefers light mode               | `@media (prefers-color-scheme: light)`          | Default color token values apply                                                                                                                                                                                                                         |
+| Prefers dark mode                | `@media (prefers-color-scheme: dark)`           | Dark token values apply automatically                                                                                                                                                                                                                    |
+| High contrast / forced colors    | `@media (forced-colors: active)`                | System color keywords apply (Canvas, CanvasText, etc.)                                                                                                                                                                                                   |
+| Reduce motion                    | `@media (prefers-reduced-motion: reduce)`       | All transition/animation durations become 0s                                                                                                                                                                                                             |
+| Manual override (dark toggle)    | `stylex.createTheme()` applied to a DOM subtree | Consumer creates and applies a theme explicitly                                                                                                                                                                                                          |
+| Manual override (animations off) | `<MatixProvider animate={false}>`               | Overlay components (Dialog, AlertDialog, Popover, Tooltip, Menu, Toast, Collapsible, Accordion, Drawer, DatePicker, DateRangePicker, NavigationMenu) skip enter/exit animation styles. Lightweight components are unaffected — they always defer to CSS. |
 
 The first four rows require zero JavaScript. The last two are opt-in escape hatches for consumers who need programmatic control.
+
+> **Amended 2026-07:** added AlertDialog, Drawer, DatePicker, DateRangePicker, and NavigationMenu to the overlay list above to match the reconciled allowed list in §3.1 and §11.
 
 ## Appendix C: Project Initialization Commands
 

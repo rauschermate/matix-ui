@@ -21,7 +21,7 @@ interface ItemProps extends Omit<NavigationMenuPrimitive.Item.Props, 'className'
   sx?: StyleXStyles;
 }
 
-interface TriggerProps extends Omit<NavigationMenuPrimitive.Trigger.Props, 'className'> {
+interface TriggerProps extends Omit<NavigationMenuPrimitive.Trigger.Props, 'className' | 'render'> {
   sx?: StyleXStyles;
 }
 
@@ -70,11 +70,19 @@ function Trigger({ sx: overrideSx, children, ...props }: TriggerProps) {
           overrideSx,
         ).className
       }
+      // `render` gives us the trigger's open state so the chevron can react
+      // to it directly, instead of a `:is([data-open]) &` parent selector.
+      render={(triggerProps, state) => (
+        <button {...triggerProps}>
+          {children}
+          <ChevronDownIcon
+            size={12}
+            {...stylex.props(styles.icon, state.open && styles.iconOpen)}
+          />
+        </button>
+      )}
       {...props}
-    >
-      {children}
-      <ChevronDownIcon size={12} {...stylex.props(styles.icon)} />
-    </NavigationMenuPrimitive.Trigger>
+    />
   );
 }
 

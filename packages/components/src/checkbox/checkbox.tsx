@@ -20,17 +20,18 @@ interface CheckboxProps extends Omit<CheckboxPrimitive.Root.Props, 'className'> 
 // ── Component ──────────────────────────────────────────────────────
 
 export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
-  { label, sx: overrideSx, ...props },
+  { label, sx: overrideSx, disabled, ...props },
   ref,
 ) {
   // The root renders role="checkbox" on a non-labelable element, so the
   // <label> wrapper alone gives it no accessible name — associate explicitly.
   const labelId = useId();
   return (
-    <label {...stylex.props(styles.root)}>
+    <label {...stylex.props(styles.root, disabled && styles.rootDisabled)}>
       <CheckboxPrimitive.Root
         ref={ref}
         aria-labelledby={label != null ? labelId : undefined}
+        disabled={disabled}
         {...props}
         className={(state) =>
           stylex.props(
