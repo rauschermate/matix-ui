@@ -2705,6 +2705,12 @@ a {
 
 /* ── Markdown Content ──────────────────────────────────────────────────────── */
 
+.md-content .md-h2,
+.md-content .md-h3,
+.md-content .md-h4 {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
 .md-content .md-h2 {
   font-size: 20px;
   font-weight: 600;
@@ -2801,6 +2807,31 @@ a {
   border: none;
   border-top: 1px solid var(--border);
   margin: 32px 0;
+}
+
+.md-content .md-blockquote {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--border);
+  background: var(--bg-subtle);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--fg-subtle);
+}
+
+/* Static code block (non-interactive fences) with copy affordance. */
+.md-content .md-code-block {
+  position: relative;
+}
+
+.md-content .md-code-block .copy-btn {
+  opacity: 0;
+  transition: opacity 0.1s;
+}
+
+.md-content .md-code-block:hover .copy-btn {
+  opacity: 1;
 }
 
 /* ── Keyboard Shortcut Table ───────────────────────────────────────────────── */
