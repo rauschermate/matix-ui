@@ -5,7 +5,7 @@
   "fixed": [],
   "linked": [["@matix/tokens", "@matix/core", "@matix/components"]],
   "access": "public",
-  "baseBranch": "main",
+  "baseBranch": "master",
   "updateInternalDependencies": "patch",
   "ignore": []
 }

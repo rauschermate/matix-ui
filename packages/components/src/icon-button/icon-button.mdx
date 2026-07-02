@@ -1,0 +1,128 @@
+---
+title: Icon Button
+description: A square button that renders a single icon with no visible label.
+source: packages/components/src/icon-button
+rsc: false
+---
+
+## Import
+
+```tsx
+import { IconButton } from '@matix/components/icon-button';
+```
+
+## Usage
+
+```tsx live
+import { Plus } from 'lucide-react';
+
+<IconButton aria-label="Add item">
+  <Plus size="1em" />
+</IconButton>;
+```
+
+## Variants
+
+Icon buttons come in four visual variants.
+
+```tsx live
+import { Settings } from 'lucide-react';
+
+<div style={{ display: 'flex', gap: 8 }}>
+  <IconButton variant="solid" aria-label="Settings">
+    <Settings size="1em" />
+  </IconButton>
+  <IconButton variant="outline" aria-label="Settings">
+    <Settings size="1em" />
+  </IconButton>
+  <IconButton variant="ghost" aria-label="Settings">
+    <Settings size="1em" />
+  </IconButton>
+  <IconButton variant="soft" aria-label="Settings">
+    <Settings size="1em" />
+  </IconButton>
+</div>;
+```
+
+## Sizes
+
+```tsx live
+import { Trash2 } from 'lucide-react';
+
+<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+  <IconButton size="xs" aria-label="Delete">
+    <Trash2 size="1em" />
+  </IconButton>
+  <IconButton size="sm" aria-label="Delete">
+    <Trash2 size="1em" />
+  </IconButton>
+  <IconButton size="md" aria-label="Delete">
+    <Trash2 size="1em" />
+  </IconButton>
+  <IconButton size="lg" aria-label="Delete">
+    <Trash2 size="1em" />
+  </IconButton>
+</div>;
+```
+
+## Disabled
+
+```tsx live
+import { Star } from 'lucide-react';
+
+<div style={{ display: 'flex', gap: 8 }}>
+  <IconButton variant="solid" disabled aria-label="Favorite">
+    <Star size="1em" />
+  </IconButton>
+  <IconButton variant="outline" disabled aria-label="Favorite">
+    <Star size="1em" />
+  </IconButton>
+  <IconButton variant="ghost" disabled aria-label="Favorite">
+    <Star size="1em" />
+  </IconButton>
+</div>;
+```
+
+## Custom Styles
+
+Use the `sx` prop to override styles. Your styles always win over internal styles.
+
+```tsx live
+import * as stylex from '@stylexjs/stylex';
+import { Heart } from 'lucide-react';
+
+const custom = stylex.create({
+  round: { borderRadius: '9999px' },
+});
+
+<IconButton sx={custom.round} aria-label="Like">
+  <Heart size="1em" />
+</IconButton>;
+```
+
+## API Reference
+
+| Prop         | Type                                        | Default   | Description                                                  |
+| ------------ | ------------------------------------------- | --------- | ------------------------------------------------------------ |
+| `aria-label` | `string`                                    | —         | **Required.** Describes the icon's action for assistive tech |
+| `variant`    | `'solid' \| 'outline' \| 'ghost' \| 'soft'` | `'ghost'` | Visual style                                                 |
+| `size`       | `'xs' \| 'sm' \| 'md' \| 'lg'`              | `'md'`    | Size preset — button is square, icon scales via `1em`        |
+| `disabled`   | `boolean`                                   | —         | Disables the button                                          |
+| `sx`         | `StyleXStyles`                              | —         | StyleX style override                                        |
+
+All other props are forwarded to the underlying `<button>` element.
+
+## Accessibility
+
+- Renders a native `<button>` element by default.
+- `aria-label` is required — icon buttons carry no visible text, so screen readers rely on it to announce the action. TypeScript enforces this at compile time.
+- Disabled state applies `aria-disabled` and prevents all pointer and keyboard interaction.
+- Focus ring is visible only on keyboard navigation (`:focus-visible`) — never on mouse click.
+- Inherits all Base UI Button accessibility behaviors, including ARIA role and keyboard handling.
+
+## Keyboard
+
+| Key     | Action               |
+| ------- | -------------------- |
+| `Enter` | Activates the button |
+| `Space` | Activates the button |
