@@ -1,4 +1,7 @@
-'use client';
+// No 'use client' — this module only aggregates references to client demo
+// components (each demo file carries its own 'use client') plus code strings.
+// Keeping it server-importable lets the server-rendered docs page read demo
+// metadata and render demos inline within the MDX body.
 
 import type { ComponentType } from 'react';
 

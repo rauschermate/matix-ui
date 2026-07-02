@@ -1,11 +1,23 @@
 /**
- * Lightweight markdown → HTML renderer.
- * No external dependencies — parses the subset of markdown used in component docs
- * (headings, paragraphs, code blocks, inline code, tables, lists, bold, links).
- * Rendered as a server component with static HTML.
+ * Server-side MDX/markdown renderer for component docs.
+ *
+ * Renders the full markdown body of a component's `.mdx` file as static,
+ * near-zero-JS HTML (headings, prose, tables, lists, blockquotes, code).
+ * Code fences whose section heading matches a registered demo are replaced
+ * with an interactive demo island (ComponentPreview). Any registered demos
+ * that were not matched to a heading are appended at the end so nothing is
+ * dropped. Non-matched code fences render as static highlighted code blocks.
+ *
+ * This is a server component — the only client islands it emits are the
+ * ComponentPreview demos and the CopyButton on static code blocks.
  */
 
 import { highlight } from '@/lib/highlight';
+import { demoRegistry, type Demo } from '@/demos/registry';
+import { ComponentPreview } from './component-preview';
+import { CopyButton } from './copy-button';
+
+// ── Inline + block helpers ──────────────────────────────────────────────────
 
 function escapeHtml(str: string): string {
   return str
@@ -16,157 +28,259 @@ function escapeHtml(str: string): string {
 }
 
 function parseInline(text: string): string {
-  return (
-    text
-      // bold
-      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-      // inline code
-      .replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>')
-      // links
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
-  );
+  // Escape first so inline code like `<li>` and stray `<` render literally.
+  return escapeHtml(text)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 }
 
-function markdownToHtml(source: string): string {
-  const lines = source.split('\n');
-  const out: string[] = [];
-  let i = 0;
+function slugify(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
+/** Normalize a heading/demo title so "With Icons" ≈ "With icon", "Groups" ≈ "With Groups". */
+function normalizeTitle(text: string): string {
+  const base = text
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, '')
+    .replace(/^with(?=.)/, '');
+  return base.replace(/s$/, '');
+}
+
+/** Split a GFM table row on `|` without splitting escaped `\|` inside cells. */
+function splitTableRow(line: string): string[] {
+  const placeholder = '';
+  return line
+    .replace(/\\\|/g, placeholder)
+    .split('|')
+    .map((c) => c.trim().replaceAll(placeholder, '|'))
+    .filter((c) => c.length > 0);
+}
+
+function isTableSeparator(line: string | undefined): boolean {
+  const t = (line ?? '').trim();
+  return /^\|?[\s-:|]+\|?$/.test(t) && t.includes('-');
+}
+
+// ── Block model ─────────────────────────────────────────────────────────────
+
+type Block =
+  | { kind: 'html'; html: string }
+  | { kind: 'code'; code: string; lang: string }
+  | { kind: 'demo'; demo: Demo };
+
+function parseBlocks(source: string, slug: string): { blocks: Block[]; appended: Demo[] } {
+  const lines = source.split('\n');
+  const blocks: Block[] = [];
+
+  // Demos not yet placed inline; matched ones are spliced out as we go.
+  const remaining: Demo[] = [...(demoRegistry[slug] ?? [])];
+  const consumedHeadings = new Set<string>();
+  let currentHeading = '';
+
+  let i = 0;
   while (i < lines.length) {
     const line = lines[i];
 
-    // Blank line — skip
     if (line.trim() === '') {
       i++;
       continue;
     }
 
-    // Fenced code block
+    // Fenced code block ─ may become an interactive demo.
     if (line.trim().startsWith('```')) {
-      const lang = line.trim().slice(3).split(/\s/)[0] || '';
+      const lang = line.trim().slice(3).split(/\s/)[0] || 'tsx';
       const codeLines: string[] = [];
       i++;
       while (i < lines.length && !lines[i].trim().startsWith('```')) {
         codeLines.push(lines[i]);
         i++;
       }
-      i++; // skip closing ```
-      const highlighted = highlight(codeLines.join('\n'), lang || 'tsx');
-      out.push(
-        `<pre class="md-pre"><code${lang ? ` class="language-${lang}"` : ''}>${highlighted}</code></pre>`,
-      );
+      i++; // closing ```
+      const code = codeLines.join('\n');
+
+      // First fence under a heading that matches an unused demo → demo island.
+      let matched: Demo | undefined;
+      if (currentHeading && !consumedHeadings.has(currentHeading)) {
+        const target = normalizeTitle(currentHeading);
+        const idx = remaining.findIndex((d) => normalizeTitle(d.title) === target);
+        if (idx !== -1) {
+          matched = remaining.splice(idx, 1)[0];
+          consumedHeadings.add(currentHeading);
+        }
+      }
+
+      if (matched) {
+        blocks.push({ kind: 'demo', demo: matched });
+      } else {
+        blocks.push({ kind: 'code', code, lang });
+      }
       continue;
     }
 
-    // Headings
-    const headingMatch = line.match(/^(#{1,4})\s+(.+)$/);
-    if (headingMatch) {
-      const level = headingMatch[1].length;
-      out.push(`<h${level} class="md-h${level}">${parseInline(headingMatch[2])}</h${level}>`);
+    // Headings (h1–h4). Track h2/h3 for demo matching.
+    const heading = line.match(/^(#{1,4})\s+(.+)$/);
+    if (heading) {
+      const level = heading[1].length;
+      const text = heading[2].trim();
+      if (level === 2 || level === 3) currentHeading = text;
+      const id = slugify(text);
+      blocks.push({
+        kind: 'html',
+        html: `<h${level} id="${id}" class="md-h${level}">${parseInline(text)}</h${level}>`,
+      });
       i++;
       continue;
     }
 
-    // Horizontal rule
+    // Horizontal rule.
     if (/^---+$/.test(line.trim())) {
-      out.push('<hr class="md-hr" />');
+      blocks.push({ kind: 'html', html: '<hr class="md-hr" />' });
       i++;
       continue;
     }
 
-    // Table
-    if (
-      line.includes('|') &&
-      i + 1 < lines.length &&
-      /^\|?[\s-:|]+\|?$/.test(lines[i + 1].trim())
-    ) {
-      const headerCells = line
-        .split('|')
-        .map((c) => c.trim())
-        .filter(Boolean);
-      i += 2; // skip header + separator
+    // Blockquote.
+    if (line.trim().startsWith('>')) {
+      const quoteLines: string[] = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+        i++;
+      }
+      blocks.push({
+        kind: 'html',
+        html: `<blockquote class="md-blockquote">${parseInline(quoteLines.join(' '))}</blockquote>`,
+      });
+      continue;
+    }
+
+    // Table.
+    if (line.includes('|') && isTableSeparator(lines[i + 1])) {
+      const headerCells = splitTableRow(line);
+      i += 2; // header + separator
       const rows: string[][] = [];
       while (i < lines.length && lines[i].includes('|') && lines[i].trim() !== '') {
-        rows.push(
-          lines[i]
-            .split('|')
-            .map((c) => c.trim())
-            .filter(Boolean),
+        rows.push(splitTableRow(lines[i]));
+        i++;
+      }
+      const head = headerCells.map((c) => `<th class="md-th">${parseInline(c)}</th>`).join('');
+      const body = rows
+        .map(
+          (row) =>
+            `<tr>${row.map((c) => `<td class="md-td">${parseInline(c)}</td>`).join('')}</tr>`,
+        )
+        .join('');
+      blocks.push({
+        kind: 'html',
+        html: `<div class="md-table-wrap"><table class="md-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`,
+      });
+      continue;
+    }
+
+    // Unordered list.
+    if (/^[-*]\s/.test(line.trim())) {
+      const items: string[] = [];
+      while (i < lines.length && /^[-*]\s/.test(lines[i].trim())) {
+        items.push(`<li class="md-li">${parseInline(lines[i].trim().slice(2))}</li>`);
+        i++;
+      }
+      blocks.push({ kind: 'html', html: `<ul class="md-ul">${items.join('')}</ul>` });
+      continue;
+    }
+
+    // Ordered list.
+    if (/^\d+\.\s/.test(line.trim())) {
+      const items: string[] = [];
+      while (i < lines.length && /^\d+\.\s/.test(lines[i].trim())) {
+        items.push(
+          `<li class="md-li">${parseInline(lines[i].trim().replace(/^\d+\.\s/, ''))}</li>`,
         );
         i++;
       }
-      out.push('<div class="md-table-wrap"><table class="md-table">');
-      out.push('<thead><tr>');
-      for (const cell of headerCells) {
-        out.push(`<th class="md-th">${parseInline(cell)}</th>`);
-      }
-      out.push('</tr></thead><tbody>');
-      for (const row of rows) {
-        out.push('<tr>');
-        for (const cell of row) {
-          out.push(`<td class="md-td">${parseInline(cell)}</td>`);
-        }
-        out.push('</tr>');
-      }
-      out.push('</tbody></table></div>');
+      blocks.push({ kind: 'html', html: `<ol class="md-ol">${items.join('')}</ol>` });
       continue;
     }
 
-    // Unordered list
-    if (/^[-*]\s/.test(line.trim())) {
-      out.push('<ul class="md-ul">');
-      while (i < lines.length && /^[-*]\s/.test(lines[i].trim())) {
-        out.push(`<li class="md-li">${parseInline(lines[i].trim().slice(2))}</li>`);
-        i++;
-      }
-      out.push('</ul>');
-      continue;
-    }
-
-    // Ordered list
-    if (/^\d+\.\s/.test(line.trim())) {
-      out.push('<ol class="md-ol">');
-      while (i < lines.length && /^\d+\.\s/.test(lines[i].trim())) {
-        out.push(`<li class="md-li">${parseInline(lines[i].trim().replace(/^\d+\.\s/, ''))}</li>`);
-        i++;
-      }
-      out.push('</ol>');
-      continue;
-    }
-
-    // Paragraph — collect consecutive non-empty, non-special lines
+    // Paragraph — consume consecutive plain lines.
     const paraLines: string[] = [];
     while (
       i < lines.length &&
       lines[i].trim() !== '' &&
       !lines[i].trim().startsWith('#') &&
       !lines[i].trim().startsWith('```') &&
-      !lines[i].trim().startsWith('---') &&
+      !lines[i].trim().startsWith('>') &&
+      !/^---+$/.test(lines[i].trim()) &&
       !/^[-*]\s/.test(lines[i].trim()) &&
       !/^\d+\.\s/.test(lines[i].trim()) &&
-      !(
-        lines[i].includes('|') &&
-        i + 1 < lines.length &&
-        /^\|?[\s-:|]+\|?$/.test(lines[i + 1]?.trim() ?? '')
-      )
+      !(lines[i].includes('|') && isTableSeparator(lines[i + 1]))
     ) {
       paraLines.push(lines[i]);
       i++;
     }
     if (paraLines.length > 0) {
-      out.push(`<p class="md-p">${parseInline(paraLines.join(' '))}</p>`);
+      blocks.push({
+        kind: 'html',
+        html: `<p class="md-p">${parseInline(paraLines.join(' '))}</p>`,
+      });
     }
   }
 
-  return out.join('\n');
+  return { blocks, appended: remaining };
 }
 
-interface MdRendererProps {
+// ── Components ───────────────────────────────────────────────────────────────
+
+function DemoBlock({ demo }: { demo: Demo }) {
+  const Component = demo.component;
+  return (
+    <ComponentPreview code={demo.code}>
+      <Component />
+    </ComponentPreview>
+  );
+}
+
+function StaticCode({ code, lang }: { code: string; lang: string }) {
+  const html = highlight(code, lang);
+  return (
+    <div className="md-code-block">
+      <pre className="md-pre">
+        <code dangerouslySetInnerHTML={{ __html: html }} />
+      </pre>
+      <CopyButton text={code} />
+    </div>
+  );
+}
+
+interface MdxContentProps {
   source: string;
+  slug: string;
 }
 
-export function MdxRenderer({ source }: MdRendererProps) {
-  const html = markdownToHtml(source);
+export function MdxContent({ source, slug }: MdxContentProps) {
+  const { blocks, appended } = parseBlocks(source, slug);
 
-  return <div className="md-content" dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <div className="md-content">
+      {blocks.map((block, i) => {
+        if (block.kind === 'demo') return <DemoBlock key={i} demo={block.demo} />;
+        if (block.kind === 'code')
+          return <StaticCode key={i} code={block.code} lang={block.lang} />;
+        return <div key={i} dangerouslySetInnerHTML={{ __html: block.html }} />;
+      })}
+
+      {appended.map((demo) => (
+        <section key={demo.name} className="docs-section">
+          <h2 className="docs-section-title" id={slugify(demo.title)}>
+            {demo.title}
+          </h2>
+          {demo.description && <p className="docs-section-description">{demo.description}</p>}
+          <DemoBlock demo={demo} />
+        </section>
+      ))}
+    </div>
+  );
 }
