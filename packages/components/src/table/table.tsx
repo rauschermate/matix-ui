@@ -56,11 +56,16 @@ function TableHead({
 
 // ── Table.Body ─────────────────────────────────────────────────────
 
+// Body, Row, and Cell accept `style` (design doc §3.4): row virtualizers
+// position rows with per-frame computed values (total height on the body,
+// translateY offsets on rows) that StyleX cannot express statically.
+// `className` stays blocked — visual styling goes through `sx`.
+
 function TableBody({
   sx: overrideSx,
   children,
   ...props
-}: Omit<HTMLAttributes<HTMLTableSectionElement>, 'className' | 'style'> & SxProps) {
+}: Omit<HTMLAttributes<HTMLTableSectionElement>, 'className'> & SxProps) {
   return (
     <tbody {...stylex.props(styles.tbody, overrideSx)} {...props}>
       {children}
@@ -84,8 +89,7 @@ function TableFoot({
 
 // ── Table.Row ──────────────────────────────────────────────────────
 
-interface TableRowProps
-  extends Omit<HTMLAttributes<HTMLTableRowElement>, 'className' | 'style'>, SxProps {
+interface TableRowProps extends Omit<HTMLAttributes<HTMLTableRowElement>, 'className'>, SxProps {
   hoverable?: boolean;
   selected?: boolean;
 }
@@ -134,7 +138,7 @@ function TableCell({
   sx: overrideSx,
   children,
   ...props
-}: Omit<TdHTMLAttributes<HTMLTableCellElement>, 'className' | 'style'> & SxProps) {
+}: Omit<TdHTMLAttributes<HTMLTableCellElement>, 'className'> & SxProps) {
   return (
     <td {...stylex.props(styles.td, overrideSx)} {...props}>
       {children}

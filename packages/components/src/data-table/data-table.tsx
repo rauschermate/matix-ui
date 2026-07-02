@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import type { Table as TanstackTable, ColumnDef, RowData } from '@tanstack/react-table';
+import type { Table as TanstackTable, ColumnDef, Row, RowData } from '@tanstack/react-table';
 import { flexRender } from '@tanstack/react-table';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -21,6 +21,12 @@ interface DataTableProps<TData extends RowData> {
   toolbar?: ReactNode;
   /** Slot for pagination controls */
   pagination?: ReactNode;
+  /**
+   * Escape hatch: replaces the default `<Table.Body>` with your own body
+   * built from the row model — e.g. a virtualized subset (design doc §13).
+   * Header, toolbar, and pagination render unchanged.
+   */
+  renderBody?: (rows: Row<TData>[]) => ReactNode;
   /** StyleX style override for the root container */
   sx?: StyleXStyles;
 }
@@ -36,7 +42,7 @@ function SortIcon({ direction }: { direction: 'asc' | 'desc' | false }) {
 // ── Component ──────────────────────────────────────────────────────
 
 function DataTableInner<TData extends RowData>(
-  { table, toolbar, pagination, sx: overrideSx }: DataTableProps<TData>,
+  { table, toolbar, pagination, renderBody, sx: overrideSx }: DataTableProps<TData>,
   ref: React.ForwardedRef<HTMLDivElement>,
 ) {
   return (
@@ -78,17 +84,21 @@ function DataTableInner<TData extends RowData>(
             </Table.Row>
           ))}
         </Table.Head>
-        <Table.Body>
-          {table.getRowModel().rows.map((row) => (
-            <Table.Row key={row.id} selected={row.getIsSelected()}>
-              {row.getVisibleCells().map((cell) => (
-                <Table.Cell key={cell.id}>
-                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                </Table.Cell>
-              ))}
-            </Table.Row>
-          ))}
-        </Table.Body>
+        {renderBody ? (
+          renderBody(table.getRowModel().rows)
+        ) : (
+          <Table.Body>
+            {table.getRowModel().rows.map((row) => (
+              <Table.Row key={row.id} selected={row.getIsSelected()}>
+                {row.getVisibleCells().map((cell) => (
+                  <Table.Cell key={cell.id}>
+                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                  </Table.Cell>
+                ))}
+              </Table.Row>
+            ))}
+          </Table.Body>
+        )}
       </Table>
 
       {pagination != null && <div {...stylex.props(styles.pagination)}>{pagination}</div>}
