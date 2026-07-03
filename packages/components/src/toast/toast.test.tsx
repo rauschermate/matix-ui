@@ -1,4 +1,4 @@
-import { render, screen, act } from '../test-utils';
+import { render, screen, act, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { ToastProvider, useToast } from './toast';
@@ -29,7 +29,7 @@ describe('Toast', () => {
       </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
-    expect(screen.getByText('Hello toast')).toBeInTheDocument();
+    expect(await screen.findByText('Hello toast')).toBeInTheDocument();
   });
 
   it('passes axe audit when toast is shown', async () => {
@@ -39,6 +39,7 @@ describe('Toast', () => {
       </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
+    await screen.findByText('Accessible toast');
     const results = await axe(container);
     expect(results).toHaveNoViolations();
   });
@@ -50,9 +51,11 @@ describe('Toast', () => {
       </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
-    expect(screen.getByText('Dismissible')).toBeInTheDocument();
+    expect(await screen.findByText('Dismissible')).toBeInTheDocument();
     await user.click(screen.getByLabelText('Dismiss notification'));
-    expect(screen.queryByText('Dismissible')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByText('Dismissible')).not.toBeInTheDocument();
+    });
   });
 
   it('auto-dismisses after duration', async () => {
@@ -63,7 +66,7 @@ describe('Toast', () => {
       </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
-    expect(screen.getByText('Auto-dismiss')).toBeInTheDocument();
+    expect(await screen.findByText('Auto-dismiss')).toBeInTheDocument();
     act(() => {
       vi.advanceTimersByTime(5001);
     });
@@ -78,7 +81,7 @@ describe('Toast', () => {
       </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
-    expect(screen.getByText('Success!')).toBeInTheDocument();
+    expect(await screen.findByText('Success!')).toBeInTheDocument();
   });
 
   it('renders error variant', async () => {
@@ -88,7 +91,7 @@ describe('Toast', () => {
       </Wrapper>,
     );
     await user.click(screen.getByText('Show toast'));
-    expect(screen.getByText('Error!')).toBeInTheDocument();
+    expect(await screen.findByText('Error!')).toBeInTheDocument();
   });
 
   it('throws if useToast is used outside ToastProvider', () => {
@@ -108,7 +111,7 @@ describe('Toast', () => {
     );
     await user.click(screen.getAllByText('Show toast')[0]);
     await user.click(screen.getAllByText('Show toast')[1]);
-    expect(screen.getByText('Toast 1')).toBeInTheDocument();
-    expect(screen.getByText('Toast 2')).toBeInTheDocument();
+    expect(await screen.findByText('Toast 1')).toBeInTheDocument();
+    expect(await screen.findByText('Toast 2')).toBeInTheDocument();
   });
 });

@@ -70,6 +70,10 @@ Every component has a `.bench.tsx` file (Vitest bench, SSR render timing). CI en
 
 Sub-millisecond SSR benchmarks are noisy enough that the mean alone can swing 30%+ between two runs of identical code — the significance and median gates are what keep that from flaking CI while still catching tight, consistent regressions. The math, calibration data, and reasoning live in the comment header of `scripts/check-bench-regression.mjs`.
 
+**Suite-wide drift normalization.** The runner itself can degrade _between_ the two passes (thermal throttling, noisy neighbor) — we've seen a docs-only PR where the entire suite drifted +10–30% on the head pass. The checker estimates drift as the suite-median relative delta across all compared benchmarks (robust: more than half the ~79 benches must move to shift it) and evaluates the gates on drift-adjusted deltas (`head / (1 + drift)`). This also stops a runner _speedup_ from masking a real regression. Normalization only activates with ≥6 compared benchmarks.
+
+Because a PR that genuinely slows _everything_ (a tokens/core hot path) looks exactly like runner drift from one job's data, drift is not normalized away silently past a limit: if the suite-median drift exceeds **10%** on both the mean and median estimates, the check fails with a distinct `[GLOBAL DRIFT]` error. If it was runner noise, re-run the job (a rerun lands on a calmer runner); if the slowdown is real, fix it or justify it with the `bench-regression-ok` label. The 10% limit matches the per-bench practical threshold — a suite-wide slowdown below that is one the ratchet already tolerates per-bench — and identical-code calibration runs kept suite-median drift within a few percent.
+
 The comparison runs base and head on the _same_ CI runner, back-to-back, rather than against a committed baseline — runner speed varies too much between separate CI runs for an absolute-time baseline to be a fair comparison. CI also runs a **discarded warmup pass** before benching head, so head (benched first) isn't measured on a colder runner than base.
 
 To check locally:

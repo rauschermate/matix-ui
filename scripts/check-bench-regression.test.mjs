@@ -168,6 +168,68 @@ test('formatReport lists regressions by key and labels noise', () => {
   assert.match(noisyText, /median stable/);
 });
 
+// --- suite-wide drift normalization (v3) -------------------------------
+
+/** Suite of `count` benches; head mean = base mean * factorFor(i). */
+function suitePair(count, baseMean, factorFor) {
+  const base = report(Array.from({ length: count }, (_, i) => bench(`render ${i}`, baseMean)));
+  const head = report(
+    Array.from({ length: count }, (_, i) => bench(`render ${i}`, baseMean * factorFor(i))),
+  );
+  return { base, head };
+}
+
+test('uniform runner drift with two raw-outliers passes when drift-adjusted', () => {
+  // PR #10 pattern (scaled under the global threshold): whole suite drifts
+  // +8%, two benches spike to +18% raw — over every v2 gate, but only ~+9%
+  // once the suite drift is divided out.
+  const { base, head } = suitePair(10, 0.5, (i) => (i < 8 ? 1.08 : 1.18));
+  const { regressions, results, driftApplied, meanDriftPct, globalDrift } = compareBenchmarks(
+    base,
+    head,
+  );
+  assert.equal(driftApplied, true);
+  assert.ok(Math.abs(meanDriftPct - 8) < 1e-9);
+  assert.equal(globalDrift, false);
+  assert.equal(regressions.length, 0);
+  const outlier = results.find((r) => r.key.endsWith('render 9'));
+  assert.deepEqual(outlier.noise, ['suite drift']);
+});
+
+test('genuine global slowdown is flagged as [GLOBAL DRIFT], not normalized away', () => {
+  const { base, head } = suitePair(10, 0.5, () => 1.2); // everything +20%
+  const comparison = compareBenchmarks(base, head);
+  assert.equal(comparison.globalDrift, true);
+  assert.equal(comparison.regressions.length, 0); // adjusted deltas are ~0
+  assert.match(formatReport(comparison), /GLOBAL DRIFT/);
+  assert.match(formatReport(comparison), /Suite drift/);
+});
+
+test('real single-bench regression on top of mild drift is still flagged', () => {
+  const { base, head } = suitePair(10, 0.5, (i) => (i === 9 ? 1.3 : 1.05));
+  const { regressions, globalDrift } = compareBenchmarks(base, head);
+  assert.equal(globalDrift, false);
+  assert.equal(regressions.length, 1);
+  assert.ok(regressions[0].key.endsWith('render 9'));
+});
+
+test('negative drift (runner sped up) unmasks a regression that looks flat raw', () => {
+  // Suite got 15% faster; one bench stayed flat — relative to the suite
+  // it regressed ~+18%.
+  const { base, head } = suitePair(10, 0.5, (i) => (i === 9 ? 1.0 : 0.85));
+  const { regressions } = compareBenchmarks(base, head);
+  assert.equal(regressions.length, 1);
+  assert.ok(regressions[0].key.endsWith('render 9'));
+});
+
+test('drift normalization stays off below the minimum suite size', () => {
+  const { base, head } = suitePair(2, 0.5, () => 1.2);
+  const { regressions, driftApplied, globalDrift } = compareBenchmarks(base, head);
+  assert.equal(driftApplied, false);
+  assert.equal(globalDrift, false);
+  assert.equal(regressions.length, 2); // v2 behavior: both flagged
+});
+
 // --- CLI integration tests (exit codes + override behavior) -----------
 
 const tmpDir = mkdtempSync(join(tmpdir(), 'bench-check-'));
@@ -222,6 +284,26 @@ test('CLI exits 0 with BENCH_REGRESSION_OK=1 override (bench-regression-ok label
   const head = writeReport('head-label.json', report([bench('render', 1.5)]));
   const result = runCli(base, head, { BENCH_REGRESSION_OK: '1' });
   assert.equal(result.status, 0);
+  assert.match(result.stdout, /Override active/);
+});
+
+test('CLI exits 1 on global drift with a distinct message', () => {
+  const { base, head } = suitePair(10, 0.5, () => 1.25);
+  const baseFile = writeReport('base-global.json', base);
+  const headFile = writeReport('head-global.json', head);
+  const result = runCli(baseFile, headFile, { BENCH_SKIP: '', BENCH_REGRESSION_OK: '' });
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /GLOBAL DRIFT/);
+  assert.match(result.stderr, /suite-wide slowdown/);
+});
+
+test('CLI exits 0 on global drift with the label override, but still prints it', () => {
+  const { base, head } = suitePair(10, 0.5, () => 1.25);
+  const baseFile = writeReport('base-global-ok.json', base);
+  const headFile = writeReport('head-global-ok.json', head);
+  const result = runCli(baseFile, headFile, { BENCH_REGRESSION_OK: '1' });
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /GLOBAL DRIFT/);
   assert.match(result.stdout, /Override active/);
 });
 

@@ -1,4 +1,4 @@
-import { render, screen } from '../test-utils';
+import { render, screen, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Combobox } from './combobox';
@@ -30,13 +30,13 @@ describe('Combobox', () => {
   it('opens listbox on focus', async () => {
     const { user } = render(<Combobox options={options} aria-label="Fruit" />);
     await user.click(screen.getByRole('combobox'));
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
   });
 
   it('filters options based on input', async () => {
     const { user } = render(<Combobox options={options} aria-label="Fruit" />);
     await user.type(screen.getByRole('combobox'), 'ban');
-    const listbox = screen.getByRole('listbox');
+    const listbox = await screen.findByRole('listbox');
     expect(listbox).toBeInTheDocument();
     expect(screen.getByText('Banana')).toBeInTheDocument();
     expect(screen.queryByText('Apple')).not.toBeInTheDocument();
@@ -48,7 +48,7 @@ describe('Combobox', () => {
       <Combobox options={options} aria-label="Fruit" onValueChange={onValueChange} />,
     );
     await user.click(screen.getByRole('combobox'));
-    await user.click(screen.getByText('Cherry'));
+    await user.click(await screen.findByText('Cherry'));
     expect(onValueChange).toHaveBeenCalledWith('cherry');
   });
 
@@ -58,15 +58,17 @@ describe('Combobox', () => {
     await user.click(input);
     await user.keyboard('{ArrowDown}');
     // First option should be highlighted
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
   });
 
   it('closes on Escape', async () => {
     const { user } = render(<Combobox options={options} aria-label="Fruit" />);
     await user.click(screen.getByRole('combobox'));
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
     await user.keyboard('{Escape}');
-    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    });
   });
 
   it('shows empty message when no options match', async () => {
@@ -74,7 +76,7 @@ describe('Combobox', () => {
       <Combobox options={options} aria-label="Fruit" emptyMessage="Nothing found" />,
     );
     await user.type(screen.getByRole('combobox'), 'xyz');
-    expect(screen.getByText('Nothing found')).toBeInTheDocument();
+    expect(await screen.findByText('Nothing found')).toBeInTheDocument();
   });
 
   it('forwards ref', () => {
@@ -105,7 +107,7 @@ describe('Combobox variants', () => {
       <Combobox options={withDisabled} aria-label="Fruit" onValueChange={onValueChange} />,
     );
     await user.click(screen.getByRole('combobox'));
-    await user.click(screen.getByText('Kiwi'));
+    await user.click(await screen.findByText('Kiwi'));
     expect(onValueChange).not.toHaveBeenCalled();
   });
 
@@ -120,7 +122,7 @@ describe('Combobox variants', () => {
       />,
     );
     await user.click(screen.getByRole('combobox'));
-    expect(screen.getByText('Banana')).toBeInTheDocument();
+    expect(await screen.findByText('Banana')).toBeInTheDocument();
     expect(screen.queryByText('Apple')).not.toBeInTheDocument();
   });
 
