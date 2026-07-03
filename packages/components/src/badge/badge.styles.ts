@@ -19,6 +19,13 @@ export const styles = stylex.create({
     borderColor: 'transparent',
   },
 
+  // Leading icon wrapper — keeps the glyph optically centered against the text.
+  icon: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
   // ── Variants ──
   solid: {
     backgroundColor: colors.accent,
@@ -69,5 +76,18 @@ export const styles = stylex.create({
     paddingInline: spacing['3'],
     fontSize: fontSize.sm,
     gap: spacing['1.5'],
+  },
+
+  // ── Icon-only ──
+  // Square the horizontal padding down to match each size's vertical padding so
+  // an icon-only badge reads as a round pill rather than a stretched stadium.
+  smIconOnly: {
+    paddingInline: spacing['0.5'],
+  },
+  mdIconOnly: {
+    paddingInline: spacing['1'],
+  },
+  lgIconOnly: {
+    paddingInline: spacing['1.5'],
   },
 });

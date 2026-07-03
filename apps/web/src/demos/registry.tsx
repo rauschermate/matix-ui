@@ -49,6 +49,8 @@ import {
   BadgeVariantsCode,
   BadgeSizes,
   BadgeSizesCode,
+  BadgeWithIcon,
+  BadgeWithIconCode,
 } from './badge';
 
 // ── Card ────────────────────────────────────────────────────────────────────
@@ -305,6 +307,7 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'default', title: 'Usage', component: BadgeDefault, code: BadgeDefaultCode },
     { name: 'variants', title: 'Variants', component: BadgeVariants, code: BadgeVariantsCode },
     { name: 'sizes', title: 'Sizes', component: BadgeSizes, code: BadgeSizesCode },
+    { name: 'icon', title: 'With Icon', component: BadgeWithIcon, code: BadgeWithIconCode },
   ],
   card: [
     { name: 'default', title: 'Usage', component: CardDefault, code: CardDefaultCode },

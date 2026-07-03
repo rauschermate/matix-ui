@@ -12,16 +12,47 @@ type BadgeSize = 'sm' | 'md' | 'lg';
 interface BadgeProps {
   variant?: BadgeVariant;
   size?: BadgeSize;
-  children: React.ReactNode;
+  /**
+   * Leading icon. Pair with children for an icon + text badge, or omit children
+   * for an icon-only badge (pass `aria-label` so it stays accessible).
+   */
+  icon?: React.ReactNode;
+  children?: React.ReactNode;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
+  /** Accessible label — required when rendering an icon-only badge. */
+  'aria-label'?: string;
 }
 
 // ── Component ──────────────────────────────────────────────────────
 
-export function Badge({ variant = 'soft', size = 'md', sx: overrideSx, children }: BadgeProps) {
+export function Badge({
+  variant = 'soft',
+  size = 'md',
+  icon,
+  sx: overrideSx,
+  children,
+  ...rest
+}: BadgeProps) {
+  const iconOnly = icon != null && children == null;
+  const iconOnlyStyle = styles[`${size}IconOnly` as const];
+
   return (
-    <span {...stylex.props(styles.base, styles[variant], styles[size], overrideSx)}>
+    <span
+      {...stylex.props(
+        styles.base,
+        styles[variant],
+        styles[size],
+        iconOnly && iconOnlyStyle,
+        overrideSx,
+      )}
+      {...rest}
+    >
+      {icon != null && (
+        <span {...stylex.props(styles.icon)} aria-hidden="true">
+          {icon}
+        </span>
+      )}
       {children}
     </span>
   );

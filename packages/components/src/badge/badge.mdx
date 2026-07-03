@@ -37,6 +37,19 @@ import { Badge } from '@matix/components/badge';
 </div>
 ```
 
+## Icons
+
+Pass an `icon` for an icon + text badge, or omit children for an icon-only badge.
+Icon-only badges should include an `aria-label` so they remain accessible.
+
+```tsx live=icon
+<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+  <Badge variant="solid" icon={<Check size={12} />}>Verified</Badge>
+  <Badge variant="soft" icon={<Star size={12} />}>Featured</Badge>
+  <Badge variant="outline" icon={<Check size={12} />} aria-label="Verified" />
+</div>
+```
+
 ## Semantic Colors
 
 Use the `sx` prop to apply semantic colors for status communication.
@@ -80,6 +93,7 @@ const custom = stylex.create({
 | ---------- | -------------------------------- | -------- | --------------------- |
 | `variant`  | `'solid' \| 'outline' \| 'soft'` | `'soft'` | Visual style          |
 | `size`     | `'sm' \| 'md' \| 'lg'`           | `'md'`   | Size preset           |
+| `icon`     | `ReactNode`                      | —        | Leading icon; omit children for icon-only |
 | `sx`       | `StyleXStyles`                   | —        | StyleX style override |
 | `children` | `ReactNode`                      | —        | Badge content         |
 
