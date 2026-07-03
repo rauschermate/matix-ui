@@ -124,6 +124,11 @@ export const styles = stylex.create({
     animationFillMode: 'both',
   },
 
+  // Negative bars grow downward from the zero baseline (their top edge).
+  barEnterFromTop: {
+    transformOrigin: 'top',
+  },
+
   // Stagger for bar groups — dynamic per index, capped by the caller.
   enterDelay: (ms: number) => ({
     animationDelay: {
