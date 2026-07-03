@@ -6,7 +6,8 @@
  *
  * The SDF displacement-field math is ported from samasante/liquid-glass
  * (https://github.com/samasante/liquid-glass — MIT License, Copyright (c)
- * 2026 Sam Asante), src/displacement.ts. Encoding per pixel:
+ * 2026 Sam Asante), src/displacement.ts. Full upstream license text:
+ * THIRD_PARTY_LICENSES.md at the repo root. Encoding per pixel:
  *   R — X displacement (128 = neutral)
  *   G — Y displacement (128 = neutral)
  *   B — specular/glow mask (128 = none, 255 = full)

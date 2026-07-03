@@ -5,7 +5,7 @@ import { GLASS_REFRACT_MAP } from './glass-refract-map';
  * filter referenced from `backdrop-filter: ... url(#mtx-glass-refract)`.
  *
  * Filter chain (ported from samasante/liquid-glass, MIT, © 2026 Sam Asante —
- * src/GlassMaterial.tsx): a pre-baked SDF displacement map (R/G = X/Y
+ * src/GlassMaterial.tsx; full license text in THIRD_PARTY_LICENSES.md): a pre-baked SDF displacement map (R/G = X/Y
  * displacement, B = specular mask) is stretched over the element's bounding
  * box, the backdrop is displaced three times at slightly different scales and
  * recombined per RGB channel (chromatic aberration), then the map's B channel
