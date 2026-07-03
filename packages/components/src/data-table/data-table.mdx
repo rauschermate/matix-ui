@@ -228,6 +228,8 @@ matix/ui does not guarantee performance for large collections (>100 items) witho
 
 The integration point is the `renderBody` render prop: it replaces the default `<Table.Body>` with one you build from the row model, so you can render only the virtualizer's visible subset while the header, toolbar, and pagination keep working. `Table.Body`, `Table.Row`, and `Table.Cell` accept `style` for exactly this case — dynamic computed values (the body's total height, each row's `translateY` offset) that CSS cannot express. Keep static styling in `sx`.
 
+> **Caveat:** in the example below the table root is the scroll container, so a `toolbar` or `pagination` would scroll away with the body, and the header is not sticky. Virtualized tables typically drop pagination (the virtualizer replaces it); if you need a fixed toolbar or sticky header alongside virtualization, place the toolbar outside `<DataTable>` and own the scroll element yourself via a wrapper.
+
 ### Row virtualization with @tanstack/react-virtual
 
 ```tsx
