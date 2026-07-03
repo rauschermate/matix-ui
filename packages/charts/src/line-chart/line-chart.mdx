@@ -1,0 +1,113 @@
+---
+title: LineChart
+description: Multi-series line chart with nice ticks, time axis, and hover crosshair.
+source: packages/charts/src/line-chart
+rsc: false
+---
+
+## Import
+
+```tsx
+import { LineChart } from '@matix/charts/line-chart';
+```
+
+## Usage
+
+```tsx live
+<LineChart
+  series={[
+    {
+      id: 'signups',
+      label: 'Signups',
+      data: [
+        { x: 0, y: 12 },
+        { x: 1, y: 19 },
+        { x: 2, y: 15 },
+        { x: 3, y: 27 },
+        { x: 4, y: 24 },
+        { x: 5, y: 33 },
+      ],
+    },
+  ]}
+/>
+```
+
+## Multiple series
+
+Each series keeps its color by identity, and a legend appears automatically once there are two or more.
+
+```tsx live
+<LineChart
+  series={[
+    {
+      id: 'revenue',
+      label: 'Revenue',
+      data: [
+        { x: 0, y: 30 },
+        { x: 1, y: 45 },
+        { x: 2, y: 38 },
+        { x: 3, y: 52 },
+        { x: 4, y: 61 },
+      ],
+    },
+    {
+      id: 'cost',
+      label: 'Cost',
+      data: [
+        { x: 0, y: 20 },
+        { x: 1, y: 24 },
+        { x: 2, y: 22 },
+        { x: 3, y: 28 },
+        { x: 4, y: 31 },
+      ],
+    },
+  ]}
+/>
+```
+
+## Time axis
+
+Pass `Date` x values and the x axis switches to calendar-aware ticks.
+
+```tsx live
+<LineChart
+  curve="linear"
+  series={[
+    {
+      id: 'latency',
+      label: 'p95 latency',
+      data: [
+        { x: new Date('2026-01-01'), y: 120 },
+        { x: new Date('2026-02-01'), y: 98 },
+        { x: new Date('2026-03-01'), y: 134 },
+        { x: new Date('2026-04-01'), y: 110 },
+        { x: new Date('2026-05-01'), y: 90 },
+      ],
+    },
+  ]}
+/>
+```
+
+## API Reference
+
+| Prop          | Type                     | Default      | Description                                        |
+| ------------- | ------------------------ | ------------ | -------------------------------------------------- |
+| `series`      | `ChartSeries[]`          | —            | One or more series to plot                         |
+| `height`      | `number`                 | `280`        | Plot height in px                                  |
+| `curve`       | `'linear' \| 'monotone'` | `'monotone'` | Interpolation between points                       |
+| `showXAxis`   | `boolean`                | `true`       | Show the bottom axis                               |
+| `showYAxis`   | `boolean`                | `true`       | Show the left axis                                 |
+| `showGrid`    | `boolean`                | `true`       | Show horizontal grid lines                         |
+| `showTooltip` | `boolean`                | `true`       | Hover crosshair + tooltip                          |
+| `showLegend`  | `boolean`                | `true`       | Legend (renders only with ≥ 2 series)              |
+| `animate`     | `boolean`                | `true`       | Draw-in on mount; respects reduced-motion          |
+| `maxPoints`   | `number`                 | —            | LTTB downsampling budget override                  |
+| `yDomain`     | `[number, number]`       | —            | Force the y domain                                 |
+| `label`       | `string`                 | —            | Accessible description (defaults to series labels) |
+| `sx`          | `StyleXStyles`           | —            | StyleX style override                              |
+
+## Accessibility
+
+- The chart renders an `<svg role="img">` with an `aria-label`; set `label` for a meaningful description.
+- Series identity is carried by both color and the legend — never color alone.
+- The draw-in animation is disabled under `prefers-reduced-motion`.

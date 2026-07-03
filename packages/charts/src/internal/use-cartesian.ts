@@ -31,6 +31,12 @@ export interface CartesianOptions {
   yDomain?: readonly [number, number];
   /** Anchor the y domain at zero (areas, bars). Default false. */
   includeZero?: boolean;
+  /**
+   * Downsample every series with the primary series' kept indices instead
+   * of per-series LTTB. Required for stacked rendering, where series must
+   * stay index-aligned after sampling. Default false.
+   */
+  sharedSampling?: boolean;
 }
 
 export interface CartesianState {
@@ -58,7 +64,17 @@ export interface CartesianState {
  * endpoints and extremes, so nothing visually escapes the domain.
  */
 export function useCartesian(options: CartesianOptions): CartesianState {
-  const { series, width, height, showXAxis, showYAxis, maxPoints, yDomain, includeZero } = options;
+  const {
+    series,
+    width,
+    height,
+    showXAxis,
+    showYAxis,
+    maxPoints,
+    yDomain,
+    includeZero,
+    sharedSampling,
+  } = options;
 
   return useMemo(() => {
     const fullColumns = series.map((s) => toColumnar(s.data));
@@ -78,7 +94,17 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     const plot = plotRect({ width, height, showXAxis, showYAxis, yTickLabels });
 
     const budget = maxPoints ?? Math.max(200, Math.round(plot.width * 2));
-    const sourceIndices = fullColumns.map(({ xs, ys }) => downsampleIndices(xs, ys, budget));
+    const sourceIndices = sharedSampling
+      ? (() => {
+          const primary =
+            fullColumns.length > 0
+              ? downsampleIndices(fullColumns[0].xs, fullColumns[0].ys, budget)
+              : [];
+          return fullColumns.map(({ xs }, s) =>
+            s === 0 ? primary : primary.filter((i) => i < xs.length),
+          );
+        })()
+      : fullColumns.map(({ xs, ys }) => downsampleIndices(xs, ys, budget));
     const columns = fullColumns.map(({ xs, ys }, s) => {
       const kept = sourceIndices[s];
       if (kept.length === xs.length) return fullColumns[s];
@@ -125,5 +151,5 @@ export function useCartesian(options: CartesianOptions): CartesianState {
       timeUnit,
       snap,
     };
-  }, [series, width, height, showXAxis, showYAxis, maxPoints, yDomain, includeZero]);
+  }, [series, width, height, showXAxis, showYAxis, maxPoints, yDomain, includeZero, sharedSampling]);
 }

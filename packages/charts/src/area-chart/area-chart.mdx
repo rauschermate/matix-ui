@@ -1,0 +1,89 @@
+---
+title: AreaChart
+description: Filled area chart with zero-anchored domain and optional stacking.
+source: packages/charts/src/area-chart
+rsc: false
+---
+
+## Import
+
+```tsx
+import { AreaChart } from '@matix/charts/area-chart';
+```
+
+## Usage
+
+```tsx live
+<AreaChart
+  series={[
+    {
+      id: 'traffic',
+      label: 'Traffic',
+      data: [
+        { x: 0, y: 20 },
+        { x: 1, y: 45 },
+        { x: 2, y: 30 },
+        { x: 3, y: 55 },
+        { x: 4, y: 48 },
+      ],
+    },
+  ]}
+/>
+```
+
+## Stacked
+
+Set `stacked` to accumulate series into bands. All series must share the same x values, aligned by index.
+
+```tsx live
+<AreaChart
+  stacked
+  series={[
+    {
+      id: 'desktop',
+      label: 'Desktop',
+      data: [
+        { x: 0, y: 12 },
+        { x: 1, y: 18 },
+        { x: 2, y: 15 },
+        { x: 3, y: 22 },
+      ],
+    },
+    {
+      id: 'mobile',
+      label: 'Mobile',
+      data: [
+        { x: 0, y: 8 },
+        { x: 1, y: 14 },
+        { x: 2, y: 19 },
+        { x: 3, y: 17 },
+      ],
+    },
+  ]}
+/>
+```
+
+## API Reference
+
+| Prop          | Type                     | Default      | Description                                        |
+| ------------- | ------------------------ | ------------ | -------------------------------------------------- |
+| `series`      | `ChartSeries[]`          | —            | One or more series to plot                         |
+| `stacked`     | `boolean`                | `false`      | Stack series into bands (shared x)                 |
+| `height`      | `number`                 | `280`        | Plot height in px                                  |
+| `curve`       | `'linear' \| 'monotone'` | `'monotone'` | Interpolation between points                       |
+| `showXAxis`   | `boolean`                | `true`       | Show the bottom axis                               |
+| `showYAxis`   | `boolean`                | `true`       | Show the left axis                                 |
+| `showGrid`    | `boolean`                | `true`       | Show horizontal grid lines                         |
+| `showTooltip` | `boolean`                | `true`       | Hover crosshair + tooltip                          |
+| `showLegend`  | `boolean`                | `true`       | Legend (renders only with ≥ 2 series)              |
+| `animate`     | `boolean`                | `true`       | Draw-in on mount; respects reduced-motion          |
+| `maxPoints`   | `number`                 | —            | LTTB downsampling budget override                  |
+| `yDomain`     | `[number, number]`       | —            | Force the y domain                                 |
+| `label`       | `string`                 | —            | Accessible description (defaults to series labels) |
+| `sx`          | `StyleXStyles`           | —            | StyleX style override                              |
+
+## Accessibility
+
+- The chart renders an `<svg role="img">` with an `aria-label`; set `label` for a meaningful description.
+- Tooltip rows always report a series' own value, never the cumulative stack total.
+- The draw-in animation is disabled under `prefers-reduced-motion`.
