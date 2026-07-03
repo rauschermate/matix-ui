@@ -1,5 +1,15 @@
 // @matix/charts — zero-dependency SVG charts.
 // Architecture decision record: docs/research/charting-library-evaluation.md
+//
+// Prefer the per-chart subpath imports (`@matix/charts/line-chart`) so
+// consumers only pull the charts they use.
 
+export { LineChart } from './line-chart';
+export type { LineChartProps } from './line-chart';
+export { AreaChart } from './area-chart';
+export type { AreaChartProps } from './area-chart';
+export { BarChart } from './bar-chart';
+export type { BarSeries } from './bar-chart';
+export { Sparkline } from './sparkline';
 export type { ChartPoint, ChartSeries } from './core/types';
 export type { CurveType } from './core/path';

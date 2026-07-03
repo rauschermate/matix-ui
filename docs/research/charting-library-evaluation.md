@@ -20,15 +20,15 @@ Charts must uphold the library's core promises:
 All bundle numbers below are real measurements (esbuild/bundlejs tree-shaken
 builds, gzipped), not blog figures.
 
-| Candidate | Gzipped floor | Large data | Animations | CSS-var theming | SSR | A11y |
-|---|---|---|---|---|---|---|
-| Recharts 3 (SVG) | ~136 KB | ❌ fails at ~10k pts | OK | ✅ native | ❌ | ✅ |
-| Chart.js 4 + react-chartjs-2 (canvas) | 54–63 KB | ✅ via decimation plugin | OK | ❌ JS bridge | ❌ | ❌ |
-| Apache ECharts 6 (canvas) | 132.6 KB (zero chart types!) | ✅✅ progressive rendering, millions | ✅✅ universal transitions | ❌ JS bridge (v6 `setToken` helps) | partial (`renderToSVGString`) | ❌ |
-| uPlot 1.6 (canvas) — *incumbent per design doc* | 23.2 KB | ✅✅ 166k pts in ~25ms; 4–7× less CPU/RAM than Chart.js/ECharts | ❌ **none, by design** | ❌ JS bridge | ❌ | ❌ |
-| d3-scale + d3-shape + d3-axis (SVG) | 26.3 KB | needs downsampling | ✅ CSS/WAAPI | ✅ native | ✅ | ✅ |
-| visx (@visx/scale + @visx/shape) | 33.6 KB | needs downsampling | ✅ | ✅ native | ✅ | ✅ |
-| Observable Plot | ~50–80 KB (est.) | — | — | — | — | — |
+| Candidate                                       | Gzipped floor                | Large data                                                      | Animations                 | CSS-var theming                    | SSR                           | A11y |
+| ----------------------------------------------- | ---------------------------- | --------------------------------------------------------------- | -------------------------- | ---------------------------------- | ----------------------------- | ---- |
+| Recharts 3 (SVG)                                | ~136 KB                      | ❌ fails at ~10k pts                                            | OK                         | ✅ native                          | ❌                            | ✅   |
+| Chart.js 4 + react-chartjs-2 (canvas)           | 54–63 KB                     | ✅ via decimation plugin                                        | OK                         | ❌ JS bridge                       | ❌                            | ❌   |
+| Apache ECharts 6 (canvas)                       | 132.6 KB (zero chart types!) | ✅✅ progressive rendering, millions                            | ✅✅ universal transitions | ❌ JS bridge (v6 `setToken` helps) | partial (`renderToSVGString`) | ❌   |
+| uPlot 1.6 (canvas) — _incumbent per design doc_ | 23.2 KB                      | ✅✅ 166k pts in ~25ms; 4–7× less CPU/RAM than Chart.js/ECharts | ❌ **none, by design**     | ❌ JS bridge                       | ❌                            | ❌   |
+| d3-scale + d3-shape + d3-axis (SVG)             | 26.3 KB                      | needs downsampling                                              | ✅ CSS/WAAPI               | ✅ native                          | ✅                            | ✅   |
+| visx (@visx/scale + @visx/shape)                | 33.6 KB                      | needs downsampling                                              | ✅                         | ✅ native                          | ✅                            | ✅   |
+| Observable Plot                                 | ~50–80 KB (est.)             | —                                                               | —                          | —                                  | —                             | —    |
 
 Rejected outright: Recharts (9× over budget; maintainers concede it is not the
 performance option — documented multi-second renders at 10k points; SVG
@@ -47,7 +47,7 @@ The design doc pre-selected uPlot. It remains the fastest non-WebGL renderer
 (SciChart 2026 benchmark: 166,650 points in ~25ms), but:
 
 - **No animation support, by design.** The author considers animations "pure
-  distractions." We would hand-roll rAF interpolation *against* the library.
+  distractions." We would hand-roll rAF interpolation _against_ the library.
 - **Canvas theming bridge.** All 7 themes would need `getComputedStyle` reads
   and manual redraws on theme switch — charts would be the only place in the
   library where tokens don't cascade via CSS.
@@ -58,7 +58,7 @@ The design doc pre-selected uPlot. It remains the fastest non-WebGL renderer
 
 A screen can only display ~2× its pixel width of line-chart points; beyond
 that, every renderer does wasted work. Chart.js's LTTB decimation takes a
-10k-point render from 4–8s to ~100ms. With downsampling in *our* core, a
+10k-point render from 4–8s to ~100ms. With downsampling in _our_ core, a
 100k-point series becomes a single ~1–2k-point `<path>` — and the renderer
 choice is no longer dictated by dataset size for line/area charts. The genuine
 canvas/WebGL territory is per-point marks at scale (e.g. 100k-point scatter),
@@ -103,20 +103,20 @@ family (large scatter/bubble, dense matrix heatmaps, tick-level candlesticks,
 real-time streaming). Every classic dashboard chart is arcs, rects, and single
 paths — SVG territory, where token theming and CSS animation compound.
 
-| Chart type | Who ships it | SVG viable? | Canvas truly needed when |
-|---|---|---|---|
-| Line / Area (stacked) | everyone | ✅ one path per series + LTTB | real-time streaming only |
-| Bar (grouped/stacked/horiz.) | everyone | ✅ to ~2–3k bars | effectively never (downsample) |
-| Sparkline | Tremor, uPlot users | ✅ trivially | never |
-| Pie / Donut | everyone | ✅ arcs | never |
-| Radial bar / gauge | Recharts, shadcn, ECharts | ✅ arcs | never |
-| Radar / polar | Recharts, Chart.js, ECharts | ✅ polygon per series | never |
-| Scatter / bubble | everyone | ⚠️ to ~3–5k points | **yes at 10k+ pts — the canonical canvas chart** |
-| Heatmap (matrix / calendar) | ECharts, visx | ⚠️ calendar/small matrix OK | yes for dense matrices (100×100+) |
-| Candlestick / OHLC | ECharts, Chart.js plugin | ⚠️ ~500 sessions OK | yes for tick-level data |
-| Funnel | Recharts, Tremor, ECharts | ✅ few trapezoids | never |
-| Treemap / Sankey | Recharts, ECharts | ✅ (layout algo is the cost) | rarely |
-| Network graph, geo/map | ECharts | ❌ | yes — and out of design-system scope |
+| Chart type                   | Who ships it                | SVG viable?                   | Canvas truly needed when                         |
+| ---------------------------- | --------------------------- | ----------------------------- | ------------------------------------------------ |
+| Line / Area (stacked)        | everyone                    | ✅ one path per series + LTTB | real-time streaming only                         |
+| Bar (grouped/stacked/horiz.) | everyone                    | ✅ to ~2–3k bars              | effectively never (downsample)                   |
+| Sparkline                    | Tremor, uPlot users         | ✅ trivially                  | never                                            |
+| Pie / Donut                  | everyone                    | ✅ arcs                       | never                                            |
+| Radial bar / gauge           | Recharts, shadcn, ECharts   | ✅ arcs                       | never                                            |
+| Radar / polar                | Recharts, Chart.js, ECharts | ✅ polygon per series         | never                                            |
+| Scatter / bubble             | everyone                    | ⚠️ to ~3–5k points            | **yes at 10k+ pts — the canonical canvas chart** |
+| Heatmap (matrix / calendar)  | ECharts, visx               | ⚠️ calendar/small matrix OK   | yes for dense matrices (100×100+)                |
+| Candlestick / OHLC           | ECharts, Chart.js plugin    | ⚠️ ~500 sessions OK           | yes for tick-level data                          |
+| Funnel                       | Recharts, Tremor, ECharts   | ✅ few trapezoids             | never                                            |
+| Treemap / Sankey             | Recharts, ECharts           | ✅ (layout algo is the cost)  | rarely                                           |
+| Network graph, geo/map       | ECharts                     | ❌                            | yes — and out of design-system scope             |
 
 ## Decision (2026-07-03)
 

@@ -5,6 +5,36 @@
 
 import type { ComponentType } from 'react';
 
+// ── Charts ──────────────────────────────────────────────────────────────────
+import {
+  LineChartDefault,
+  LineChartDefaultCode,
+  LineChartMultiple,
+  LineChartMultipleCode,
+  LineChartTime,
+  LineChartTimeCode,
+} from './line-chart';
+import {
+  AreaChartDefault,
+  AreaChartDefaultCode,
+  AreaChartStacked,
+  AreaChartStackedCode,
+} from './area-chart';
+import {
+  BarChartDefault,
+  BarChartDefaultCode,
+  BarChartGrouped,
+  BarChartGroupedCode,
+  BarChartStacked,
+  BarChartStackedCode,
+} from './bar-chart';
+import {
+  SparklineDefault,
+  SparklineDefaultCode,
+  SparklineArea,
+  SparklineAreaCode,
+} from './sparkline';
+
 export interface Demo {
   name: string;
   title: string;
@@ -636,5 +666,33 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   'scroll-area': [
     { name: 'default', title: 'Usage', component: ScrollAreaDefault, code: ScrollAreaDefaultCode },
+  ],
+  'line-chart': [
+    { name: 'default', title: 'Usage', component: LineChartDefault, code: LineChartDefaultCode },
+    {
+      name: 'multiple',
+      title: 'Multiple series',
+      component: LineChartMultiple,
+      code: LineChartMultipleCode,
+    },
+    { name: 'time', title: 'Time axis', component: LineChartTime, code: LineChartTimeCode },
+  ],
+  'area-chart': [
+    { name: 'default', title: 'Usage', component: AreaChartDefault, code: AreaChartDefaultCode },
+    { name: 'stacked', title: 'Stacked', component: AreaChartStacked, code: AreaChartStackedCode },
+  ],
+  'bar-chart': [
+    { name: 'default', title: 'Usage', component: BarChartDefault, code: BarChartDefaultCode },
+    {
+      name: 'grouped',
+      title: 'Grouped series',
+      component: BarChartGrouped,
+      code: BarChartGroupedCode,
+    },
+    { name: 'stacked', title: 'Stacked', component: BarChartStacked, code: BarChartStackedCode },
+  ],
+  sparkline: [
+    { name: 'default', title: 'Usage', component: SparklineDefault, code: SparklineDefaultCode },
+    { name: 'area', title: 'Area variant', component: SparklineArea, code: SparklineAreaCode },
   ],
 };

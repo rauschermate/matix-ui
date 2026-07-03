@@ -3,7 +3,6 @@
 import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
 import { bandScale } from '../core/band-scale';
 import type { BandScale } from '../core/band-scale';
 import { linearScale } from '../core/linear-scale';
@@ -22,6 +21,7 @@ import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
 import { Legend } from '../internal/legend';
 import { styles, fillSlot } from '../internal/chart.styles';
+import { styles as localStyles } from './bar-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -82,16 +82,6 @@ interface BarChartInnerProps {
   yDomain?: readonly [number, number];
   ariaLabel: string;
 }
-
-// Local — the hover highlight sits behind the marks and reads as a soft
-// column wash, not a selection outline, so it borrows the recessive
-// bgSubtle token rather than a chart series color.
-const localStyles = stylex.create({
-  hoverColumn: {
-    fill: colors.bgSubtle,
-    opacity: 0.6,
-  },
-});
 
 // ── Component ──────────────────────────────────────────────────────
 

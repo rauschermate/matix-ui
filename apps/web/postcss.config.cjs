@@ -7,6 +7,7 @@ module.exports = {
         path.join(__dirname, '../../packages/tokens/src/**/*.stylex.ts'),
         path.join(__dirname, '../../packages/core/src/**/*.{ts,tsx}'),
         path.join(__dirname, '../../packages/components/src/**/*.{ts,tsx}'),
+        path.join(__dirname, '../../packages/charts/src/**/*.{ts,tsx}'),
         path.join(__dirname, 'src/**/*.{ts,tsx}'),
       ],
       useCSSLayers: false,
@@ -37,6 +38,9 @@ module.exports = {
                 ],
                 '@matix/tokens/z-index.stylex': [
                   path.join(__dirname, '../../packages/tokens/src/z-index.stylex.ts'),
+                ],
+                '@matix/tokens/charts.stylex': [
+                  path.join(__dirname, '../../packages/tokens/src/charts.stylex.ts'),
                 ],
                 '@matix/core/*': [path.join(__dirname, '../../packages/core/src/*')],
               },

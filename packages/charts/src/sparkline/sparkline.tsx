@@ -8,6 +8,7 @@ import { linePath, areaPath } from '../core/path';
 import { toColumnar, seriesExtent, downsampleIndices } from '../core/data';
 import { linearScale } from '../core/linear-scale';
 import { styles as chartStyles, strokeSlot, fillSlot } from '../internal/chart.styles';
+import { styles as sparklineStyles } from './sparkline.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -32,16 +33,6 @@ interface SparklineProps {
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
-
-// ── Styles ─────────────────────────────────────────────────────────
-
-const sparklineStyles = stylex.create({
-  root: {
-    display: 'inline-block',
-    verticalAlign: 'middle',
-    flexShrink: 0,
-  },
-});
 
 // ── Component ──────────────────────────────────────────────────────
 

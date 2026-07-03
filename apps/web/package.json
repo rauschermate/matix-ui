@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@base-ui-components/react": "^1.0.0-rc.0",
+    "@matix/charts": "workspace:*",
     "@matix/components": "workspace:*",
     "@matix/core": "workspace:*",
     "@matix/tokens": "workspace:*",

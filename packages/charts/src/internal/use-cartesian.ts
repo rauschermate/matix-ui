@@ -151,5 +151,15 @@ export function useCartesian(options: CartesianOptions): CartesianState {
       timeUnit,
       snap,
     };
-  }, [series, width, height, showXAxis, showYAxis, maxPoints, yDomain, includeZero, sharedSampling]);
+  }, [
+    series,
+    width,
+    height,
+    showXAxis,
+    showYAxis,
+    maxPoints,
+    yDomain,
+    includeZero,
+    sharedSampling,
+  ]);
 }

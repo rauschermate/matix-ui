@@ -610,22 +610,22 @@ These render entirely on the server. They ship no JavaScript to the browser.
 
 These use hooks, event handlers, or Base UI primitives that require hydration.
 
-| Component                    | Reason                                               |
-| ---------------------------- | ---------------------------------------------------- |
-| Button                       | Base UI `Button` primitive (keyboard/press handling) |
-| Toggle                       | State management                                     |
-| Input, Textarea              | Base UI `Input` (focus, validation)                  |
-| Checkbox, Switch, RadioGroup | Base UI primitives (checked state)                   |
-| Slider, NumberField          | Base UI primitives (value state)                     |
-| Select, Combobox             | Base UI primitives (popup, keyboard nav)             |
-| Dialog, AlertDialog          | Base UI primitives (focus trap, portal)              |
-| Popover, Tooltip             | Base UI primitives (positioning, portal)             |
-| Menu                         | Base UI primitives (keyboard nav, submenus)          |
-| Tabs, Accordion, Collapsible | Base UI primitives (open/close state)                |
-| ScrollArea                   | Base UI primitive (scroll tracking)                  |
-| Toast                        | Timer, dismiss handling                              |
-| Progress                     | Base UI primitive (value tracking)                   |
-| Field, Form                  | Validation state                                     |
+| Component                     | Reason                                               |
+| ----------------------------- | ---------------------------------------------------- |
+| Button                        | Base UI `Button` primitive (keyboard/press handling) |
+| Toggle                        | State management                                     |
+| Input, Textarea               | Base UI `Input` (focus, validation)                  |
+| Checkbox, Switch, RadioGroup  | Base UI primitives (checked state)                   |
+| Slider, NumberField           | Base UI primitives (value state)                     |
+| Select, Combobox              | Base UI primitives (popup, keyboard nav)             |
+| Dialog, AlertDialog           | Base UI primitives (focus trap, portal)              |
+| Popover, Tooltip              | Base UI primitives (positioning, portal)             |
+| Menu                          | Base UI primitives (keyboard nav, submenus)          |
+| Tabs, Accordion, Collapsible  | Base UI primitives (open/close state)                |
+| ScrollArea                    | Base UI primitive (scroll tracking)                  |
+| Toast                         | Timer, dismiss handling                              |
+| Progress                      | Base UI primitive (value tracking)                   |
+| Field, Form                   | Validation state                                     |
 | All charts (except Sparkline) | ResizeObserver measure, hover tooltip state          |
 
 #### Component Template — Client Component (Lightweight)
@@ -1148,13 +1148,13 @@ jobs:
 > `@matix/core` < 2.5 KB. The 5 KB per-component budget stands, with documented exceptions
 > for `date-picker` / `date-range-picker` in `scripts/check-bundle-size.mjs`.
 
-| Package                       | Budget (minified + gzipped)           |
-| ----------------------------- | ------------------------------------- |
-| `@matix/tokens`               | < 0 KB (compiles away)                |
-| `@matix/core`                 | < 2 KB                                |
-| Any single component          | < 5 KB (excluding peers)              |
-| `@matix/charts` (per chart)   | < 5 KB incl. shared engine (15 KB package total) |
-| Full library (all components) | < 45 KB                               |
+| Package                       | Budget (minified + gzipped)                      |
+| ----------------------------- | ------------------------------------------------ |
+| `@matix/tokens`               | < 0 KB (compiles away)                           |
+| `@matix/core`                 | < 2 KB                                           |
+| Any single component          | < 5 KB (excluding peers)                         |
+| `@matix/charts` (per chart)   | < 5 KB marginal; 15 KB package total incl. engine |
+| Full library (all components) | < 45 KB                                          |
 
 ---
 
@@ -1861,13 +1861,13 @@ bun add @matix/components@next
 
 ## 16. Open Questions
 
-| Question               | Options                                              | Decision Needed By |
-| ---------------------- | ---------------------------------------------------- | ------------------ |
-| React minimum version  | React 18 vs React 19 only                            | Week 1             |
-| StyleX minimum version | 0.10+ vs 0.14+                                       | Week 1             |
-| Toast implementation   | Build custom vs wrap Sonner                          | Week 7             |
-| DataTable integration  | TanStack Table adapter vs headless                   | Week 8             |
-| Next.js docs hosting   | Vercel vs self-hosted                                | Week 9             |
+| Question               | Options                            | Decision Needed By |
+| ---------------------- | ---------------------------------- | ------------------ |
+| React minimum version  | React 18 vs React 19 only          | Week 1             |
+| StyleX minimum version | 0.10+ vs 0.14+                     | Week 1             |
+| Toast implementation   | Build custom vs wrap Sonner        | Week 7             |
+| DataTable integration  | TanStack Table adapter vs headless | Week 8             |
+| Next.js docs hosting   | Vercel vs self-hosted              | Week 9             |
 
 ---
 
