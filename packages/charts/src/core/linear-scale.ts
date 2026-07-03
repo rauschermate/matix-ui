@@ -36,9 +36,11 @@ export function linearScale(
   const span = d1 - d0;
   const k = span === 0 ? 0 : (r1 - r0) / span;
 
-  const scale = ((value: number) => (span === 0 ? (r0 + r1) / 2 : r0 + (value - d0) * k)) as LinearScale;
+  const scale = ((value: number) =>
+    span === 0 ? (r0 + r1) / 2 : r0 + (value - d0) * k) as LinearScale;
   scale.invert = (position) => (k === 0 ? d0 : d0 + (position - r0) / k);
-  scale.ticks = (count = tickCount) => (d0 <= d1 ? ticks(d0, d1, count) : ticks(d1, d0, count).reverse());
+  scale.ticks = (count = tickCount) =>
+    d0 <= d1 ? ticks(d0, d1, count) : ticks(d1, d0, count).reverse();
   Object.defineProperty(scale, 'domain', { value: [d0, d1] as const });
   Object.defineProperty(scale, 'range', { value: [r0, r1] as const });
   return scale;

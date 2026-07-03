@@ -114,7 +114,8 @@ function advance(d: Date, unit: TimeTickUnit, step: number): void {
  * ISO Mondays…). Spans past one-year steps fall back to nice year numbers.
  */
 export function timeTicks(start: number, stop: number, count: number): TimeTicks {
-  if (!(count > 0) || !(stop > start)) return { values: stop === start ? [start] : [], unit: 'day' };
+  if (!(count > 0) || !(stop > start))
+    return { values: stop === start ? [start] : [], unit: 'day' };
   const target = (stop - start) / count;
 
   if (target > YEAR) {

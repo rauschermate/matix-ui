@@ -50,12 +50,8 @@ describe('seriesExtent', () => {
 
 describe('downsampleIndices', () => {
   const rising = (n: number) => {
-    const xs = new Array<number>(n);
-    const ys = new Array<number | null>(n);
-    for (let i = 0; i < n; i++) {
-      xs[i] = i;
-      ys[i] = Math.sin(i / 50);
-    }
+    const xs = Array.from({ length: n }, (_, i) => i);
+    const ys: (number | null)[] = Array.from({ length: n }, (_, i) => Math.sin(i / 50));
     return { xs, ys };
   };
 

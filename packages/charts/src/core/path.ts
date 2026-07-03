@@ -92,6 +92,32 @@ export function linePath(points: readonly PathPoint[], curve: CurveType = 'linea
 }
 
 /**
+ * SVG `d` for a bar with the value end rounded (dataviz spec: rounded
+ * data-ends, square baseline). `end: 'top'` for positive bars, `'bottom'`
+ * for negative. Radius clamps to fit thin or short bars.
+ */
+export function barPath(
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+  radius: number,
+  end: 'top' | 'bottom' = 'top',
+): string {
+  if (width <= 0 || height <= 0) return '';
+  const r = f(Math.min(radius, width / 2, height));
+  const x0 = f(x);
+  const x1 = f(x + width);
+  const y0 = f(y);
+  const y1 = f(y + height);
+  if (r <= 0) return `M${x0},${y1}L${x0},${y0}L${x1},${y0}L${x1},${y1}Z`;
+  if (end === 'top') {
+    return `M${x0},${y1}L${x0},${f(y + r)}Q${x0},${y0},${f(x + r)},${y0}L${f(x + width - r)},${y0}Q${x1},${y0},${x1},${f(y + r)}L${x1},${y1}Z`;
+  }
+  return `M${x0},${y0}L${x1},${y0}L${x1},${f(y + height - r)}Q${x1},${y1},${f(x + width - r)},${y1}L${f(x + r)},${y1}Q${x0},${y1},${x0},${f(y + height - r)}Z`;
+}
+
+/**
  * SVG `d` for a filled band between a top polyline and its baseline.
  * `baseline` is either a constant y (plain areas) or the mirrored lower
  * polyline (stacked areas). Gaps split the band into separate closed loops.

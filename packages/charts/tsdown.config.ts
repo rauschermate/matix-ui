@@ -8,5 +8,5 @@ export default defineConfig({
   outputOptions: { entryFileNames: '[name].js', chunkFileNames: '[name]-[hash].js' },
   dts: false,
   clean: true,
-  external: ['react', '@stylexjs/stylex', '@matix/tokens', '@matix/core', 'uplot'],
+  external: ['react', '@stylexjs/stylex', '@matix/tokens', '@matix/core'],
 });

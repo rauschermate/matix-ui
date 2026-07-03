@@ -1,0 +1,22 @@
+import * as stylex from '@stylexjs/stylex';
+import type { ChartSeries } from '../core/types';
+import { bgSlot, styles } from './chart.styles';
+
+/**
+ * Legend row. Rendered whenever a chart has ≥ 2 series — identity must
+ * never be color-alone. A single series needs no legend; the surrounding
+ * heading names it. Server-safe.
+ */
+export function Legend({ series }: { series: readonly ChartSeries[] }) {
+  if (series.length < 2) return null;
+  return (
+    <div {...stylex.props(styles.legend)}>
+      {series.map((s, i) => (
+        <span key={s.id} {...stylex.props(styles.legendItem)}>
+          <span aria-hidden="true" {...stylex.props(styles.swatch, bgSlot(i))} />
+          {s.label ?? s.id}
+        </span>
+      ))}
+    </div>
+  );
+}

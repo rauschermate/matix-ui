@@ -26,7 +26,6 @@
   },
   "peerDependencies": {
     "@stylexjs/stylex": ">=0.10.0",
-    "react": ">=18",
-    "uplot": ">=1.6.0"
+    "react": ">=18"
   }
 }

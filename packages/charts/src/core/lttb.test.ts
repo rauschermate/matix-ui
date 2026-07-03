@@ -2,13 +2,10 @@ import { describe, expect, it } from 'vitest';
 import { lttbIndices } from './lttb';
 
 function series(n: number, fn: (i: number) => number): { xs: number[]; ys: number[] } {
-  const xs = new Array<number>(n);
-  const ys = new Array<number>(n);
-  for (let i = 0; i < n; i++) {
-    xs[i] = i;
-    ys[i] = fn(i);
-  }
-  return { xs, ys };
+  return {
+    xs: Array.from({ length: n }, (_, i) => i),
+    ys: Array.from({ length: n }, (_, i) => fn(i)),
+  };
 }
 
 describe('lttbIndices', () => {

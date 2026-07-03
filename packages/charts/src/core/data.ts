@@ -1,3 +1,4 @@
+/* oxlint-disable no-new-array -- preallocation in hot paths; sizes are known */
 import { lttbIndices } from './lttb';
 import type { ChartPoint, ChartSeries } from './types';
 
@@ -33,7 +34,10 @@ export function hasDateX(series: readonly ChartSeries[]): boolean {
  * Falls back to [0, 1] when there is no finite data, and widens zero-span
  * extents so scales never divide by zero.
  */
-export function seriesExtent(columns: readonly ColumnarSeries[], axis: 'x' | 'y'): [number, number] {
+export function seriesExtent(
+  columns: readonly ColumnarSeries[],
+  axis: 'x' | 'y',
+): [number, number] {
   let min = Infinity;
   let max = -Infinity;
   for (const { xs, ys } of columns) {

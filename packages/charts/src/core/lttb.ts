@@ -1,3 +1,4 @@
+/* oxlint-disable no-new-array -- preallocation in hot paths; sizes are known */
 /**
  * Largest-Triangle-Three-Buckets downsampling (Sveinn Steinarsson, 2013).
  *

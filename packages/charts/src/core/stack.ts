@@ -10,7 +10,7 @@ export function stackSpans(values: readonly (readonly (number | null)[])[]): Sta
   const seriesCount = values.length;
   const length = seriesCount === 0 ? 0 : values[0].length;
   const spans: StackSpan[][] = [];
-  for (let s = 0; s < seriesCount; s++) spans.push(new Array<StackSpan>(length));
+  for (let s = 0; s < seriesCount; s++) spans.push([]);
 
   for (let i = 0; i < length; i++) {
     let positive = 0;

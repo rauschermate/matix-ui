@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { areaPath, linePath } from './path';
+import { areaPath, barPath, linePath } from './path';
 
 describe('linePath', () => {
   it('builds M/L segments for linear curves', () => {
@@ -73,9 +73,7 @@ describe('linePath', () => {
       ],
       'monotone',
     );
-    const ys = [...d.matchAll(/[C,](-?[\d.]+),(-?[\d.]+)/g)].flatMap((m) => [
-      parseFloat(m[2]),
-    ]);
+    const ys = [...d.matchAll(/[C,](-?[\d.]+),(-?[\d.]+)/g)].flatMap((m) => [parseFloat(m[2])]);
     for (const y of ys) {
       expect(y).toBeGreaterThanOrEqual(0);
       expect(y).toBeLessThanOrEqual(51);
@@ -92,6 +90,36 @@ describe('linePath', () => {
       'monotone',
     );
     expect(d).not.toContain('NaN');
+  });
+});
+
+describe('barPath', () => {
+  it('rounds only the top for positive bars', () => {
+    const d = barPath(10, 20, 30, 40, 4, 'top');
+    expect(d.startsWith('M10,60L10,24Q10,20,14,20')).toBe(true);
+    expect(d.endsWith('L40,60Z')).toBe(true);
+  });
+
+  it('rounds only the bottom for negative bars', () => {
+    const d = barPath(10, 20, 30, 40, 4, 'bottom');
+    expect(d.startsWith('M10,20L40,20')).toBe(true);
+    expect(d).toContain('Q40,60');
+  });
+
+  it('clamps radius to half width and to height', () => {
+    // width 6 → r 3; height 2 → r 2
+    expect(barPath(0, 0, 6, 100, 10)).toContain('Q0,0,3,0');
+    expect(barPath(0, 0, 100, 2, 10)).toContain('Q0,0,2,0');
+  });
+
+  it('zero radius produces a plain rect path', () => {
+    expect(barPath(0, 0, 10, 10, 0)).toBe('M0,10L0,0L10,0L10,10Z');
+  });
+
+  it('degenerate sizes return empty', () => {
+    expect(barPath(0, 0, 0, 10, 4)).toBe('');
+    expect(barPath(0, 0, 10, 0, 4)).toBe('');
+    expect(barPath(0, 0, -5, 10, 4)).toBe('');
   });
 });
 
