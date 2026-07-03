@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { CopyButton } from '@/components/copy-button';
+import { CopyPageButton } from '@/components/copy-page-button';
 import { CodeBlock } from '@/components/code-block';
 
 export const metadata: Metadata = {
@@ -20,12 +21,85 @@ export function MyComponent() {
   );
 }`;
 
+// Agent-oriented copy of this page: the install steps plus explicit guidance so
+// the whole thing can be pasted into Claude Code / Cursor / etc. and acted on.
+// Reuses the constants above so the copy stays in sync with what's rendered.
+const pageMarkdown = [
+  '# matix/ui — Installation',
+  '',
+  'You are an AI coding agent helping a developer add the matix/ui React component',
+  'library to their project. Follow these steps.',
+  '',
+  '## 1. Install dependencies',
+  '',
+  'matix/ui has peer dependencies on `@stylexjs/stylex` and `@base-ui-components/react`,',
+  'plus React 18+ and React DOM.',
+  '',
+  '```bash',
+  installCmd,
+  '```',
+  '',
+  'If the project uses npm, pnpm, or yarn instead of bun, use the equivalent add command.',
+  '',
+  '## 2. Import the CSS',
+  '',
+  'Import the compiled CSS once, in your root layout or entry file. It contains all the',
+  'atomic CSS classes the components need — without it, components render unstyled.',
+  '',
+  '```tsx',
+  importExample,
+  '```',
+  '',
+  '## 3. Use components',
+  '',
+  'Import components from their individual entry points for optimal tree-shaking.',
+  '',
+  '```tsx',
+  usageExample,
+  '```',
+  '',
+  '## Per-component imports',
+  '',
+  'Always prefer per-component imports for the best tree-shaking. The barrel export works',
+  'but ships more code.',
+  '',
+  "- Recommended: `import { Button } from '@matix/components/button'`",
+  "- Barrel (larger bundle): `import { Button } from '@matix/components'`",
+  '',
+  '## Requirements',
+  '',
+  '- React >=18',
+  '- React DOM >=18',
+  '- @stylexjs/stylex >=0.10.0',
+  '- @base-ui-components/react >=1.0.0',
+  '',
+  '## Notes for the agent',
+  '',
+  '- matix/ui is StyleX-based with zero runtime CSS. Do not add another CSS-in-JS runtime.',
+  '- Components are headless (built on Base UI primitives) with StyleX styling on top.',
+  '- Import `@matix/components/globals.css` exactly once in the app entry point.',
+  '- Prefer per-component imports (e.g. `@matix/components/button`) over the barrel export.',
+  '',
+].join('\n');
+
 export default function InstallationPage() {
   return (
     <article>
       <header className="docs-header">
-        <h1 className="docs-title">Installation</h1>
-        <p className="docs-description">Get started with matix/ui in your React project.</p>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'flex-start',
+            gap: 16,
+          }}
+        >
+          <div>
+            <h1 className="docs-title">Installation</h1>
+            <p className="docs-description">Get started with matix/ui in your React project.</p>
+          </div>
+          <CopyPageButton text={pageMarkdown} />
+        </div>
       </header>
 
       <section className="docs-section" style={{ marginTop: 0 }}>
