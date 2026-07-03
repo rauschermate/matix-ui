@@ -24,6 +24,7 @@ for (const name of readdirSync(srcDir)) {
 export default defineConfig({
   entry,
   format: 'esm',
+  minify: true,
   outputOptions: { entryFileNames: '[name].js', chunkFileNames: '[name]-[hash].js' },
   dts: false,
   clean: true,
