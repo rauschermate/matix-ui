@@ -28,14 +28,14 @@ describe('Drawer', () => {
   it('opens on trigger click', async () => {
     const { user } = render(<BasicDrawer />);
     await user.click(screen.getByRole('button', { name: 'Open drawer' }));
-    expect(screen.getByText('Drawer title')).toBeInTheDocument();
+    expect(await screen.findByText('Drawer title')).toBeInTheDocument();
     expect(screen.getByText('Drawer description')).toBeInTheDocument();
   });
 
   it('closes via the close button', async () => {
     const { user } = render(<BasicDrawer />);
     await user.click(screen.getByRole('button', { name: 'Open drawer' }));
-    await user.click(screen.getByRole('button', { name: 'Close' }));
+    await user.click(await screen.findByRole('button', { name: 'Close' }));
     await waitFor(() => {
       expect(screen.queryByText('Drawer title')).not.toBeInTheDocument();
     });
@@ -64,7 +64,7 @@ describe('Drawer sides', () => {
         </Drawer.Root>,
       );
       await user.click(screen.getByRole('button', { name: `Open ${side}` }));
-      expect(screen.getByText(`${side} drawer`)).toBeInTheDocument();
+      expect(await screen.findByText(`${side} drawer`)).toBeInTheDocument();
     });
   }
 });

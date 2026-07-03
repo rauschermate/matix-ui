@@ -29,12 +29,13 @@ describe('Select', () => {
   it('opens dropdown on click', async () => {
     const { user } = render(<Select options={options} aria-label="Fruit" />);
     await user.click(screen.getByRole('combobox'));
-    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    expect(await screen.findByRole('listbox')).toBeInTheDocument();
   });
 
   it('shows all options when open', async () => {
     const { user } = render(<Select options={options} aria-label="Fruit" />);
     await user.click(screen.getByRole('combobox'));
+    await screen.findByRole('listbox');
     expect(screen.getByText('Apple')).toBeInTheDocument();
     expect(screen.getByText('Banana')).toBeInTheDocument();
     expect(screen.getByText('Cherry')).toBeInTheDocument();
@@ -46,13 +47,14 @@ describe('Select', () => {
       <Select options={options} aria-label="Fruit" onValueChange={onValueChange} />,
     );
     await user.click(screen.getByRole('combobox'));
-    await user.click(screen.getByText('Banana'));
+    await user.click(await screen.findByText('Banana'));
     expect(onValueChange.mock.lastCall?.[0]).toBe('banana');
   });
 
   it('closes on Escape', async () => {
     const { user } = render(<Select options={options} aria-label="Fruit" />);
     await user.click(screen.getByRole('combobox'));
+    await screen.findByRole('listbox');
     await user.keyboard('{Escape}');
     await waitFor(() => {
       expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
@@ -67,7 +69,7 @@ describe('Select', () => {
       </Select>,
     );
     await user.click(screen.getByRole('combobox'));
-    expect(screen.getByText('Apple')).toBeInTheDocument();
+    expect(await screen.findByText('Apple')).toBeInTheDocument();
   });
 });
 
