@@ -7,7 +7,7 @@ import { styles } from './badge.styles';
 // ── Types ──────────────────────────────────────────────────────────
 
 type BadgeVariant = 'solid' | 'outline' | 'soft' | 'success' | 'info' | 'destructive';
-type BadgeSize = 'sm' | 'md';
+type BadgeSize = 'sm' | 'md' | 'lg';
 
 interface BadgeProps {
   variant?: BadgeVariant;

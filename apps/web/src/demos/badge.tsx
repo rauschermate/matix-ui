@@ -27,8 +27,10 @@ export function BadgeSizes() {
     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
       <Badge size="sm">Small</Badge>
       <Badge size="md">Medium</Badge>
+      <Badge size="lg">Large</Badge>
     </div>
   );
 }
 export const BadgeSizesCode = `<Badge size="sm">Small</Badge>
-<Badge size="md">Medium</Badge>`;
+<Badge size="md">Medium</Badge>
+<Badge size="lg">Large</Badge>`;

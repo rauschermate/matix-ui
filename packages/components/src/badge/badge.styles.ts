@@ -64,4 +64,10 @@ export const styles = stylex.create({
     fontSize: fontSize.xs,
     gap: spacing['1'],
   },
+  lg: {
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.sm,
+    gap: spacing['1.5'],
+  },
 });
