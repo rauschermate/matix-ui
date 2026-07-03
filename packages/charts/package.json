@@ -14,6 +14,26 @@
       "types": "./src/index.ts",
       "development": "./src/index.ts",
       "default": "./dist/index.js"
+    },
+    "./line-chart": {
+      "types": "./src/line-chart/index.ts",
+      "development": "./src/line-chart/index.ts",
+      "default": "./dist/line-chart/index.js"
+    },
+    "./area-chart": {
+      "types": "./src/area-chart/index.ts",
+      "development": "./src/area-chart/index.ts",
+      "default": "./dist/area-chart/index.js"
+    },
+    "./bar-chart": {
+      "types": "./src/bar-chart/index.ts",
+      "development": "./src/bar-chart/index.ts",
+      "default": "./dist/bar-chart/index.js"
+    },
+    "./sparkline": {
+      "types": "./src/sparkline/index.ts",
+      "development": "./src/sparkline/index.ts",
+      "default": "./dist/sparkline/index.js"
     }
   },
   "scripts": {

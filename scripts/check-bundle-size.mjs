@@ -18,6 +18,11 @@ const BUDGET_EXCEPTIONS = {
 };
 const COMPONENTS_DIST = 'packages/components/dist';
 const CORE_DIST = 'packages/core/dist';
+const CHARTS_DIST = 'packages/charts/dist';
+// Charts share the scale/path/axis core via chunks, so per-chart cost is the
+// wrapper + its share of the engine — same 5KB budget as components.
+const CHART_BUDGET = 5 * 1024;
+const CHARTS_TOTAL_BUDGET = 15 * 1024; // whole @matix/charts package
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 
@@ -85,6 +90,37 @@ async function main() {
     `\n${libraryOver ? '❌ OVER' : '✅'} full library: ${kb(librarySize)} gzipped (budget ${kb(LIBRARY_BUDGET)})`,
   );
   if (libraryOver) failed = true;
+
+  try {
+    const chartEntries = await readdir(CHARTS_DIST, { withFileTypes: true });
+    const chartsFiles = new Set();
+    for (const dirent of chartEntries.filter((e) => e.isDirectory()).map((e) => e.name).sort()) {
+      let files;
+      try {
+        files = await collectFiles(join(CHARTS_DIST, dirent, 'index.js'));
+      } catch {
+        continue;
+      }
+      const size = await gzipped(files);
+      for (const f of files) chartsFiles.add(f);
+      const over = size > CHART_BUDGET;
+      console.log(
+        `${over ? '❌ OVER' : '✅'} charts/${dirent}: ${kb(size)} gzipped (${files.size} files)`,
+      );
+      if (over) failed = true;
+    }
+    if (chartsFiles.size > 0) {
+      const chartsSize = await gzipped(chartsFiles);
+      const chartsOver = chartsSize > CHARTS_TOTAL_BUDGET;
+      console.log(
+        `${chartsOver ? '❌ OVER' : '✅'} @matix/charts total: ${kb(chartsSize)} gzipped (budget ${kb(CHARTS_TOTAL_BUDGET)})`,
+      );
+      if (chartsOver) failed = true;
+    }
+  } catch {
+    console.warn('⚠️  @matix/charts dist not found — run turbo build first');
+    failed = true;
+  }
 
   try {
     const coreFiles = await collectFiles(join(CORE_DIST, 'index.js'));
