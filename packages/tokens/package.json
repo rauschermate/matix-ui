@@ -52,6 +52,10 @@
       "development": "./src/surface.stylex.ts",
       "default": "./src/surface.stylex.ts"
     },
+    "./charts.stylex": {
+      "development": "./src/charts.stylex.ts",
+      "default": "./src/charts.stylex.ts"
+    },
     "./themes/density-compact": {
       "development": "./src/themes/density-compact.ts",
       "default": "./src/themes/density-compact.ts"
