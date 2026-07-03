@@ -30,8 +30,8 @@ export const modernTheme: ThemeDefinition = {
     light: {
       'colors.accent': '#18181b',
       'colors.accentFg': '#fafafa',
-      'colors.accentHover': '#27272a',
-      'colors.accentActive': '#3f3f46',
+      'colors.accentHover': '#3f3f46',
+      'colors.accentActive': '#52525b',
       'colors.bgBase': '#ffffff',
       'colors.bgSubtle': '#f4f4f5',
       'colors.fgBase': '#09090b',
@@ -129,8 +129,8 @@ export const modernTheme: ThemeDefinition = {
       light: {
         'colors.accent': '#18181b',
         'colors.accentFg': '#fafafa',
-        'colors.accentHover': '#27272a',
-        'colors.accentActive': '#3f3f46',
+        'colors.accentHover': '#3f3f46',
+        'colors.accentActive': '#52525b',
         'colors.bgBase': '#ffffff',
         'colors.bgSubtle': '#f4f4f5',
         'colors.fgBase': '#09090b',
