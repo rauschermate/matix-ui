@@ -1,0 +1,68 @@
+---
+title: Sparkline
+description: A small, inline trend chart with no axes or labels.
+source: packages/charts/src/sparkline
+rsc: true
+---
+
+## Import
+
+```tsx
+import { Sparkline } from '@matix/charts/sparkline';
+```
+
+## Usage
+
+```tsx live
+<Sparkline
+  data={[
+    { x: 0, y: 4 },
+    { x: 1, y: 7 },
+    { x: 2, y: 5 },
+    { x: 3, y: 9 },
+    { x: 4, y: 8 },
+    { x: 5, y: 12 },
+  ]}
+  label="Revenue trend, last 6 weeks"
+/>
+```
+
+## Area variant
+
+```tsx live
+<Sparkline
+  variant="area"
+  data={[
+    { x: 0, y: 2 },
+    { x: 1, y: 6 },
+    { x: 2, y: 3 },
+    { x: 3, y: 8 },
+    { x: 4, y: 5 },
+    { x: 5, y: 9 },
+  ]}
+  colorIndex={1}
+  label="Signups trend, last 6 weeks"
+/>
+```
+
+## API Reference
+
+| Prop         | Type                     | Default      | Description                                                                 |
+| ------------ | ------------------------ | ------------ | --------------------------------------------------------------------------- |
+| `data`       | `ChartPoint[]`           | —            | Single series. `y: null` renders as a gap.                                  |
+| `width`      | `number`                 | `120`        | Fixed px width — inline element, not responsive.                            |
+| `height`     | `number`                 | `32`         | Fixed px height.                                                            |
+| `variant`    | `'line' \| 'area'`       | `'line'`     | `'area'` adds a soft fill under the line.                                   |
+| `curve`      | `'linear' \| 'monotone'` | `'monotone'` | Line interpolation.                                                         |
+| `animate`    | `boolean`                | `false`      | CSS draw-in on mount. Usually left off for spark in a stat tile.            |
+| `colorIndex` | `number`                 | `0`          | Palette slot when composing multiple sparklines.                            |
+| `label`      | `string`                 | —            | Accessible description. Required for a11y — omitting renders `aria-hidden`. |
+| `sx`         | `StyleXStyles`           | —            | StyleX style override                                                       |
+
+## Accessibility
+
+- Renders an `<svg>` with `role="img"` and `aria-label={label}` when `label` is provided.
+- Without `label`, the `<svg>` renders `aria-hidden="true"` — there is no default label that could lie about what the trend shows.
+- Always pass `label` when the sparkline conveys information not otherwise available in surrounding text (e.g. a stat tile with no visible trend description).
+
+This is an RSC-safe component — it ships no JavaScript to the browser.
