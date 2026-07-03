@@ -1010,6 +1010,14 @@ h4 {
   gap: 24px;
 }
 
+/* Defs-only SVG (the Chromium refraction filter) — takes no layout space. */
+.glass-refract-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 /* ── Liquid Glass Theme ───────────────────────────────────────────────────── */
 
 /* Themes drive components, chrome, and the page surface entirely through

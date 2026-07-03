@@ -1,13 +1,24 @@
 import type { Metadata } from 'next';
 import { Agentation } from 'agentation';
 import { SiteHeader } from '@/components/site-header';
+import { GlassRefractDefs } from '@/components/glass-refract-defs';
 import './globals.css';
 
 // Inline, render-blocking theme bootstrap to avoid a flash of the wrong theme.
 // A plain <script> (server-rendered into <head>) runs before hydration; using
 // next/script with beforeInteractive renders a React <script> element that
 // triggers "scripts inside React components are never executed on the client".
-const themeInit = `(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');if(t==='modern'||t==='liquid-glass'||t==='neumorph'||t==='claymorphic')d.setAttribute('data-theme',t)})()`;
+//
+// It also sniffs for Blink and sets data-bfurl="1": only Blink renders
+// `backdrop-filter: url(#…)` (an SVG filter on the backdrop) — on Safari and
+// Firefox the url() token invalidates the WHOLE backdrop-filter value, and
+// @supports doesn't catch it (the syntax parses without rendering). So we
+// sniff the engine, biased toward a false NEGATIVE: `navigator.userAgentData`
+// exists on Chromium; the UA-regex fallback covers builds with it disabled
+// while excluding iOS shells (all WebKit). Approach from samasante/liquid-glass
+// (MIT). use-site-theme.ts appends the url() to opted-in themes' surface.blur
+// only when this flag is set.
+const themeInit = `(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');if(t==='modern'||t==='liquid-glass'||t==='neumorph'||t==='claymorphic')d.setAttribute('data-theme',t);try{var ua=navigator.userAgent;var blink=navigator.userAgentData!=null||(/\\b(?:Chrome|Chromium|Edg)\\//.test(ua)&&!/\\b(?:CriOS|EdgiOS|FxiOS|OPiOS)\\b/.test(ua)&&!/iPhone|iPad|iPod/.test(ua));if(blink)d.setAttribute('data-bfurl','1')}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: 'matix/ui — High-Performance React Components',
@@ -22,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body>
+        <GlassRefractDefs />
         <SiteHeader />
         {children}
         {process.env.NODE_ENV === 'development' && <Agentation endpoint="http://localhost:4747" />}
