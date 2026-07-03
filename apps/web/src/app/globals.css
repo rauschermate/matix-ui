@@ -2577,7 +2577,7 @@ button:not([data-variant]):active {
 
 .md-content .md-th {
   text-align: left;
-  padding: 8px 12px;
+  padding: 12px 8px;
   border-bottom: 1px solid var(--border);
   font-weight: 600;
   font-size: 12px;
@@ -2586,7 +2586,7 @@ button:not([data-variant]):active {
 }
 
 .md-content .md-td {
-  padding: 8px 12px;
+  padding: 12px 8px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
