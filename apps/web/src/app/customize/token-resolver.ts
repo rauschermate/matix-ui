@@ -42,6 +42,17 @@ export const TOKEN_MAP: Record<string, string> = {
 };
 
 /**
+ * Stable aliases for tokens the `--mtx-*` hooks in globals.css derive from.
+ * Compiled StyleX var names are hashed, so static CSS can't reference them;
+ * these bridge vars are emitted alongside them wherever tokens are applied
+ * (site root via use-site-theme, customize preview via inline style), keeping
+ * the hooks in sync with theme presets and customize controls.
+ */
+const HOOK_SOURCE_VARS: Record<string, string> = {
+  'colors.accent': '--colors-accent',
+};
+
+/**
  * Resolve a theme's semantic token map to compiled CSS variable overrides.
  */
 export function resolveTokens(semanticTokens: Record<string, string>): Record<string, string> {
@@ -50,6 +61,10 @@ export function resolveTokens(semanticTokens: Record<string, string>): Record<st
     const compiledName = TOKEN_MAP[key];
     if (compiledName) {
       resolved[compiledName] = value;
+    }
+    const hookSourceName = HOOK_SOURCE_VARS[key];
+    if (hookSourceName) {
+      resolved[hookSourceName] = value;
     }
   }
   return resolved;
