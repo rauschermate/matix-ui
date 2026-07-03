@@ -6,11 +6,24 @@ import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { neumorphTheme } from '@matix/tokens/themes/neumorph';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
-import { resolveTokens } from '@/app/customize/token-resolver';
+import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
 
 const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme, claymorphicTheme];
 const STORAGE_KEY = 'theme';
 const PREV_VARS_KEY = 'siteThemeVars';
+
+/**
+ * Chromium-only refraction (progressive enhancement): themes listed here get
+ * ` url(#<filterId>)` appended to their `surface.blur` backdrop-filter,
+ * referencing the SVG displacement filter that <GlassRefractDefs /> renders
+ * in the root layout. Gated on `data-bfurl="1"`, set by the layout's inline
+ * bootstrap after a Blink sniff — url() in backdrop-filter is Blink-only and
+ * INVALIDATES the whole property on Safari/Firefox, so it must never reach
+ * them. Any theme can opt in by adding its id here.
+ */
+const REFRACTION_FILTERS: Record<string, string> = {
+  'liquid-glass': 'mtx-glass-refract',
+};
 
 export const SITE_THEMES = themes;
 
@@ -30,6 +43,14 @@ function applyThemeVars(themeId: string) {
   const isDark = detectAppearance() === 'dark';
   const tokens = isDark ? theme.tokens.dark : theme.tokens.light;
   const resolved = resolveTokens(tokens);
+
+  const refractionId = REFRACTION_FILTERS[theme.id];
+  if (refractionId && html.dataset.bfurl === '1') {
+    const blurVar = TOKEN_MAP['surface.blur'];
+    if (blurVar && resolved[blurVar]) {
+      resolved[blurVar] += ` url(#${refractionId})`;
+    }
+  }
 
   const prev = html.dataset[PREV_VARS_KEY];
   if (prev) {

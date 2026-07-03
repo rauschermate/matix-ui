@@ -13,16 +13,17 @@ export const liquidGlassTheme: ThemeDefinition = {
   description: 'Frosted glass surfaces with backdrop blur and soft glowing borders',
   tokens: {
     light: {
-      // Surface — semi-transparent frosted glass
-      'surface.bg': 'rgba(255, 255, 255, 0.55)',
-      'surface.bgSubtle': 'rgba(255, 255, 255, 0.35)',
-      'surface.blur': 'blur(24px) saturate(1.9) brightness(1.04)',
+      // Surface — thin frosted glass. Restrained blur/saturation so the
+      // backdrop stays legible through surfaces; edge light is bright-only
+      // (a dark inset reads as a bevel, not glass).
+      'surface.bg': 'rgba(255, 255, 255, 0.45)',
+      'surface.bgSubtle': 'rgba(255, 255, 255, 0.3)',
+      'surface.blur': 'blur(10px) saturate(1.25)',
       'surface.borderColor': 'rgba(255, 255, 255, 0.5)',
       'surface.borderWidth': '1px',
-      'surface.shadow':
-        '0 10px 40px rgba(0, 0, 0, 0.08), 0 0 48px rgba(255, 255, 255, 0.08), inset 0 0 0 0.5px rgba(255, 255, 255, 0.45)',
+      'surface.shadow': '0 10px 40px rgba(0, 0, 0, 0.1)',
       'surface.innerGlow':
-        'inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.06)',
+        'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12)',
       // Colors — slightly tinted for glass feel
       'colors.accent': '#0071e3',
       'colors.accentFg': '#ffffff',
@@ -45,16 +46,15 @@ export const liquidGlassTheme: ThemeDefinition = {
       'radii.2xl': '24px',
     },
     dark: {
-      // Surface — dark frosted glass
-      'surface.bg': 'rgba(28, 28, 30, 0.6)',
-      'surface.bgSubtle': 'rgba(44, 44, 46, 0.45)',
-      'surface.blur': 'blur(28px) saturate(1.9) brightness(1.08)',
+      // Surface — dark thin glass (same bright-only edge, lower alphas)
+      'surface.bg': 'rgba(28, 28, 30, 0.52)',
+      'surface.bgSubtle': 'rgba(44, 44, 46, 0.4)',
+      'surface.blur': 'blur(14px) saturate(1.25)',
       'surface.borderColor': 'rgba(255, 255, 255, 0.12)',
       'surface.borderWidth': '1px',
-      'surface.shadow':
-        '0 10px 40px rgba(0, 0, 0, 0.35), 0 0 48px rgba(255, 255, 255, 0.04), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08)',
+      'surface.shadow': '0 10px 40px rgba(0, 0, 0, 0.35)',
       'surface.innerGlow':
-        'inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.28)',
+        'inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08)',
       // Colors — Apple dark palette
       'colors.accent': '#0a84ff',
       'colors.accentFg': '#ffffff',
@@ -82,13 +82,13 @@ export const liquidGlassTheme: ThemeDefinition = {
       type: 'slider',
       key: 'blur',
       label: 'Blur Intensity',
-      min: 8,
-      max: 40,
+      min: 4,
+      max: 24,
       step: 2,
       unit: 'px',
-      defaultValue: 20,
+      defaultValue: 10,
       tokens: {
-        'surface.blur': (v) => `blur(${v}px) saturate(1.8)`,
+        'surface.blur': (v) => `blur(${v}px) saturate(1.25)`,
       },
       format: (v) => `${v}px`,
     },
@@ -100,7 +100,7 @@ export const liquidGlassTheme: ThemeDefinition = {
       max: 0.85,
       step: 0.05,
       unit: '',
-      defaultValue: 0.55,
+      defaultValue: 0.45,
       tokens: {
         'surface.bg': (v) => `rgba(255, 255, 255, ${v})`,
       },
@@ -158,13 +158,13 @@ export const liquidGlassTheme: ThemeDefinition = {
       light: {
         'colors.accent': '#3f3f46',
         'colors.bgBase': '#f4f4f5',
-        'surface.bg': 'rgba(250, 250, 250, 0.55)',
+        'surface.bg': 'rgba(250, 250, 250, 0.45)',
         'surface.borderColor': 'rgba(63, 63, 70, 0.15)',
       },
       dark: {
         'colors.accent': '#e4e4e7',
         'colors.bgBase': '#18181b',
-        'surface.bg': 'rgba(39, 39, 42, 0.6)',
+        'surface.bg': 'rgba(39, 39, 42, 0.52)',
         'surface.borderColor': 'rgba(228, 228, 231, 0.1)',
       },
     },
@@ -174,12 +174,12 @@ export const liquidGlassTheme: ThemeDefinition = {
       light: {
         'colors.accent': '#0071e3',
         'colors.bgBase': '#f5f5f7',
-        'surface.bg': 'rgba(255, 255, 255, 0.55)',
+        'surface.bg': 'rgba(255, 255, 255, 0.45)',
       },
       dark: {
         'colors.accent': '#0a84ff',
         'colors.bgBase': '#1c1c1e',
-        'surface.bg': 'rgba(28, 28, 30, 0.65)',
+        'surface.bg': 'rgba(28, 28, 30, 0.55)',
       },
     },
     sapphire: {
@@ -188,13 +188,13 @@ export const liquidGlassTheme: ThemeDefinition = {
       light: {
         'colors.accent': '#5856d6',
         'colors.bgBase': '#f0f0ff',
-        'surface.bg': 'rgba(240, 240, 255, 0.5)',
+        'surface.bg': 'rgba(240, 240, 255, 0.42)',
         'surface.borderColor': 'rgba(88, 86, 214, 0.15)',
       },
       dark: {
         'colors.accent': '#7d7aff',
         'colors.bgBase': '#1c1c2e',
-        'surface.bg': 'rgba(28, 28, 46, 0.6)',
+        'surface.bg': 'rgba(28, 28, 46, 0.52)',
         'surface.borderColor': 'rgba(125, 122, 255, 0.12)',
       },
     },
@@ -204,13 +204,13 @@ export const liquidGlassTheme: ThemeDefinition = {
       light: {
         'colors.accent': '#ff375f',
         'colors.bgBase': '#fff5f5',
-        'surface.bg': 'rgba(255, 245, 245, 0.5)',
+        'surface.bg': 'rgba(255, 245, 245, 0.42)',
         'surface.borderColor': 'rgba(255, 55, 95, 0.12)',
       },
       dark: {
         'colors.accent': '#ff6482',
         'colors.bgBase': '#2c1c1e',
-        'surface.bg': 'rgba(44, 28, 30, 0.6)',
+        'surface.bg': 'rgba(44, 28, 30, 0.52)',
         'surface.borderColor': 'rgba(255, 100, 130, 0.1)',
       },
     },

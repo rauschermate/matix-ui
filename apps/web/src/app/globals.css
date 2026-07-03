@@ -1010,6 +1010,14 @@ h4 {
   gap: 24px;
 }
 
+/* Defs-only SVG (the Chromium refraction filter) — takes no layout space. */
+.glass-refract-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
 /* ── Liquid Glass Theme ───────────────────────────────────────────────────── */
 
 /* Themes drive components, chrome, and the page surface entirely through
@@ -1023,62 +1031,62 @@ h4 {
   --mtx-page-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
   /* Prose readability — consumed by headings. */
   --mtx-heading-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+  /* Sheen is directional — light from 45° top-left (radial pooled at 18% -20%),
+     not a symmetric top wash. Edge light is bright-only: a 1px top highlight +
+     a faint all-round hairline. No dark insets — a dark edge reads as a bevel,
+     not glass. */
   --mtx-btn-image:
-    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.08) 40%,
-      rgba(255, 255, 255, 0) 60%,
-      rgba(0, 0, 0, 0.06) 100%
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0) 100%
     );
   --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.4), 0 2px 14px rgba(0, 0, 0, 0.08),
-    0 0 24px rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2px 14px rgba(0, 0, 0, 0.08);
   --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.55), 0 4px 20px rgba(0, 0, 0, 0.14),
-    0 0 32px rgba(255, 255, 255, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 4px 20px rgba(0, 0, 0, 0.12);
   --mtx-btn-transform-active: translateY(0.5px) scale(0.985);
-  --mtx-btn-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
-  --mtx-btn-backdrop-filter-hover: blur(24px) saturate(2.05) brightness(1.08);
+  --mtx-btn-backdrop-filter: blur(8px) saturate(1.2);
+  --mtx-btn-backdrop-filter-hover: blur(10px) saturate(1.3);
   --mtx-field-image:
-    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.08) 40%,
-      rgba(255, 255, 255, 0) 60%,
-      rgba(0, 0, 0, 0.06) 100%
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0) 100%
     );
   --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.4), 0 2px 14px rgba(0, 0, 0, 0.08),
-    0 0 24px rgba(255, 255, 255, 0.06);
-  --mtx-field-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2px 14px rgba(0, 0, 0, 0.08);
+  --mtx-field-backdrop-filter: blur(8px) saturate(1.2);
   --mtx-switch-image:
-    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.42) 0%,
-      rgba(255, 255, 255, 0.08) 40%,
-      rgba(255, 255, 255, 0) 60%,
-      rgba(0, 0, 0, 0.06) 100%
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0) 100%
     );
   --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8), inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.4), 0 2px 14px rgba(0, 0, 0, 0.08),
-    0 0 24px rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2px 14px rgba(0, 0, 0, 0.08);
   --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.55), 0 4px 20px rgba(0, 0, 0, 0.14),
-    0 0 32px rgba(255, 255, 255, 0.1);
-  --mtx-switch-backdrop-filter: blur(20px) saturate(1.9) brightness(1.05);
-  --mtx-switch-backdrop-filter-hover: blur(24px) saturate(2.05) brightness(1.08);
-  --mtx-slider-track-image: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(0, 0, 0, 0.05));
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 4px 20px rgba(0, 0, 0, 0.12);
+  --mtx-switch-backdrop-filter: blur(8px) saturate(1.2);
+  --mtx-switch-backdrop-filter-hover: blur(10px) saturate(1.3);
+  --mtx-slider-track-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3),
+    rgba(255, 255, 255, 0.06)
+  );
   --mtx-slider-track-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(0, 0, 0, 0.05);
+    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
   --mtx-slider-thumb-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.6),
@@ -1086,7 +1094,7 @@ h4 {
   );
   --mtx-slider-thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.15);
   --mtx-progress-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  --mtx-progress-backdrop-filter: blur(10px) saturate(1.4);
+  --mtx-progress-backdrop-filter: blur(6px) saturate(1.2);
 
   /* Button / IconButton variants — outline */
   --mtx-btn-outline-image: linear-gradient(
@@ -1100,10 +1108,10 @@ h4 {
     rgba(255, 255, 255, 0.04) 100%
   );
   --mtx-btn-outline-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 0 0 0.5px rgba(255, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
     0 1px 4px rgba(0, 0, 0, 0.06);
   --mtx-btn-outline-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 0 0 0.5px rgba(255, 255, 255, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
     0 1px 4px rgba(0, 0, 0, 0.06);
   --mtx-btn-outline-color: #0b0d10;
   --mtx-btn-outline-border: rgba(255, 255, 255, 0.55);
@@ -1117,7 +1125,7 @@ h4 {
   --mtx-btn-ghost-shadow: none;
   --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   --mtx-btn-ghost-backdrop: none;
-  --mtx-btn-ghost-backdrop-hover: blur(14px) saturate(1.5);
+  --mtx-btn-ghost-backdrop-hover: blur(8px) saturate(1.2);
   --mtx-btn-ghost-color: #0b0d10;
   /* soft */
   --mtx-btn-soft-image: linear-gradient(
@@ -1156,7 +1164,7 @@ h4 {
   --mtx-table-th-bg: transparent;
   --mtx-table-th-color: #0b0d10;
   --mtx-table-th-border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  --mtx-table-th-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.06);
+  --mtx-table-th-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
   --mtx-table-row-bg: rgba(255, 255, 255, 0.55);
   --mtx-table-row-alt-bg: rgba(255, 255, 255, 0.42);
   --mtx-table-td-border: rgba(255, 255, 255, 0.4);
@@ -1170,51 +1178,61 @@ h4 {
 :root[data-appearance='dark'][data-theme='liquid-glass'],
 :root[data-appearance='dark'] .customize-preview-glass {
   --mtx-btn-image:
-    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(
+      140% 100% at 18% -20%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0) 55%
+    ),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.1) 0%,
       rgba(255, 255, 255, 0.02) 45%,
-      rgba(0, 0, 0, 0.25) 100%
+      rgba(255, 255, 255, 0) 100%
     );
   --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 2px 18px rgba(0, 0, 0, 0.35),
-    0 0 28px rgba(255, 255, 255, 0.04);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 2px 18px rgba(0, 0, 0, 0.35);
   --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 4px 24px rgba(0, 0, 0, 0.45),
-    0 0 36px rgba(255, 255, 255, 0.06);
-  --mtx-btn-backdrop-filter-hover: blur(28px) saturate(1.9) brightness(1.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 4px 24px rgba(0, 0, 0, 0.45);
+  --mtx-btn-backdrop-filter: blur(12px) saturate(1.2);
+  --mtx-btn-backdrop-filter-hover: blur(14px) saturate(1.3);
   --mtx-field-image:
-    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(
+      140% 100% at 18% -20%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0) 55%
+    ),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.1) 0%,
       rgba(255, 255, 255, 0.02) 45%,
-      rgba(0, 0, 0, 0.25) 100%
+      rgba(255, 255, 255, 0) 100%
     );
   --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 2px 18px rgba(0, 0, 0, 0.35),
-    0 0 28px rgba(255, 255, 255, 0.04);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 2px 18px rgba(0, 0, 0, 0.35);
+  --mtx-field-backdrop-filter: blur(12px) saturate(1.2);
   --mtx-switch-image:
-    radial-gradient(120% 80% at 50% -20%, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 55%),
+    radial-gradient(
+      140% 100% at 18% -20%,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0) 55%
+    ),
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.1) 0%,
       rgba(255, 255, 255, 0.02) 45%,
-      rgba(0, 0, 0, 0.25) 100%
+      rgba(255, 255, 255, 0) 100%
     );
   --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.3),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.12), 0 2px 18px rgba(0, 0, 0, 0.35),
-    0 0 28px rgba(255, 255, 255, 0.04);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 2px 18px rgba(0, 0, 0, 0.35);
   --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(0, 0, 0, 0.35),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.18), 0 4px 24px rgba(0, 0, 0, 0.45),
-    0 0 36px rgba(255, 255, 255, 0.06);
-  --mtx-switch-backdrop-filter-hover: blur(28px) saturate(1.9) brightness(1.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 4px 24px rgba(0, 0, 0, 0.45);
+  --mtx-switch-backdrop-filter: blur(12px) saturate(1.2);
+  --mtx-switch-backdrop-filter-hover: blur(14px) saturate(1.3);
 
   /* Page + prose */
   --mtx-page-image:
@@ -1266,13 +1284,12 @@ h4 {
   /* Docs chrome surfaces — consumed by .preview-code-wrapper, .block-preview-frame,
      .api-table-wrap, .kbd-table, .docs-import. */
   --mtx-chrome-image:
-    radial-gradient(130% 60% at 50% -10%, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(180deg, rgba(28, 28, 30, 0.6) 0%, rgba(28, 28, 30, 0.4) 100%);
+    radial-gradient(130% 60% at 18% -10%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(180deg, rgba(28, 28, 30, 0.55) 0%, rgba(28, 28, 30, 0.4) 100%);
   --mtx-chrome-bg: transparent;
   --mtx-chrome-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.28),
-    inset 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 10px 40px rgba(0, 0, 0, 0.35),
-    0 0 48px rgba(255, 255, 255, 0.04);
+    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    0 10px 40px rgba(0, 0, 0, 0.35);
   /* Docs tables */
   --mtx-table-th-image: linear-gradient(
     180deg,
@@ -1282,7 +1299,7 @@ h4 {
   --mtx-table-th-bg: transparent;
   --mtx-table-th-color: #ffffff;
   --mtx-table-th-border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  --mtx-table-th-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.3);
+  --mtx-table-th-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
   --mtx-table-row-bg: rgba(28, 28, 30, 0.55);
   --mtx-table-row-alt-bg: rgba(28, 28, 30, 0.4);
   --mtx-table-td-border: rgba(255, 255, 255, 0.06);
