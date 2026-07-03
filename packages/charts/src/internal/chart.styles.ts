@@ -138,12 +138,6 @@ export const styles = stylex.create({
   }),
 
   // ── Hover layer ────────────────────────────────────────────────────
-  hoverCapture: {
-    fill: 'none',
-    pointerEvents: 'all',
-    touchAction: 'none',
-  },
-
   crosshair: {
     stroke: colors.borderStrong,
     strokeWidth: 1,

@@ -1,0 +1,82 @@
+---
+title: Bar Chart
+description: A grouped or stacked bar chart over discrete categories.
+source: packages/charts/src/bar-chart
+rsc: false
+---
+
+## Import
+
+```tsx
+import { BarChart } from '@matix/charts/bar-chart';
+```
+
+## Usage
+
+```tsx live
+<BarChart
+  categories={['Jan', 'Feb', 'Mar', 'Apr', 'May']}
+  series={[{ id: 'revenue', label: 'Revenue', data: [12_000, 18_500, 9_400, 21_000, 16_200] }]}
+/>
+```
+
+## Grouped series
+
+Multiple series render side by side within each category by default.
+
+```tsx live
+<BarChart
+  categories={['Q1', 'Q2', 'Q3', 'Q4']}
+  series={[
+    { id: 'plan', label: 'Plan', data: [40, 45, 50, 55] },
+    { id: 'actual', label: 'Actual', data: [38, 47, 44, 60] },
+  ]}
+/>
+```
+
+## Stacked
+
+Set `stacked` to accumulate series per category instead of grouping them.
+
+```tsx live
+<BarChart
+  categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
+  series={[
+    { id: 'organic', label: 'Organic', data: [12, 15, 10, 18, 14] },
+    { id: 'paid', label: 'Paid', data: [8, 6, 9, 7, 11] },
+  ]}
+  stacked
+/>
+```
+
+## API Reference
+
+| Prop          | Type                        | Default | Description                                              |
+| ------------- | --------------------------- | ------- | -------------------------------------------------------- |
+| `categories`  | `readonly string[]`         | —       | X-axis category labels                                   |
+| `series`      | `readonly BarSeries[]`      | —       | Bar series; `data` aligns index-by-index with categories |
+| `height`      | `number`                    | `280`   | SVG height in px — width is measured from the container  |
+| `stacked`     | `boolean`                   | `false` | Stack series per category instead of grouping them       |
+| `showXAxis`   | `boolean`                   | `true`  | Show the bottom axis                                     |
+| `showYAxis`   | `boolean`                   | `true`  | Show the left axis                                       |
+| `showGrid`    | `boolean`                   | `true`  | Show horizontal gridlines                                |
+| `showTooltip` | `boolean`                   | `true`  | Show the hover tooltip                                   |
+| `showLegend`  | `boolean`                   | `true`  | Show the legend when there are 2+ series                 |
+| `animate`     | `boolean`                   | `true`  | Bars grow from the zero baseline, staggered by category  |
+| `yDomain`     | `readonly [number, number]` | —       | Override the computed y extent                           |
+| `label`       | `string`                    | —       | Accessible name; defaults to the joined series labels    |
+| `sx`          | `StyleXStyles`              | —       | StyleX style override                                    |
+
+### `BarSeries`
+
+| Field   | Type                          | Description                                             |
+| ------- | ----------------------------- | ------------------------------------------------------- |
+| `id`    | `string`                      | Stable identity — colors follow this                    |
+| `label` | `string`                      | Legend / tooltip label, falls back to `id`              |
+| `data`  | `readonly (number \| null)[]` | Values aligned with `categories`; `null` renders no bar |
+
+## Accessibility
+
+- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined series labels.
+- Axis, grid, and mark elements are `aria-hidden` — the chart's meaning is carried by the accessible name, not by reading individual bars.
+- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
