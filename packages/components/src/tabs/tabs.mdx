@@ -51,6 +51,29 @@ function ControlledTabs() {
 }
 ```
 
+## Pill Variant
+
+Set `variant="pill"` on `Tabs.List` and each `Tabs.Tab` for a segmented-control look with a raised active pill.
+
+```tsx live=pill
+<Tabs.Root defaultValue="overview">
+  <Tabs.List variant="pill">
+    <Tabs.Tab variant="pill" value="overview">
+      Overview
+    </Tabs.Tab>
+    <Tabs.Tab variant="pill" value="activity">
+      Activity
+    </Tabs.Tab>
+    <Tabs.Tab variant="pill" value="settings">
+      Settings
+    </Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="overview">A high-level view of your workspace.</Tabs.Panel>
+  <Tabs.Panel value="activity">Recent events and changes.</Tabs.Panel>
+  <Tabs.Panel value="settings">Tune preferences for your workspace.</Tabs.Panel>
+</Tabs.Root>
+```
+
 ## Disabled Tab
 
 Individual tabs can be disabled while the rest remain interactive.

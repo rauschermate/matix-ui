@@ -27,7 +27,7 @@ export default function Demo() {
 Pass `minDate` / `maxDate` to constrain the selectable range, or `isDateDisabled`
 for arbitrary rules (e.g. disable weekends).
 
-```tsx live
+```tsx live=bounded
 <Calendar
   minDate={new Date()}
   maxDate={new Date(Date.now() + 30 * 86400_000)}
@@ -39,7 +39,7 @@ for arbitrary rules (e.g. disable weekends).
 
 Defaults to Sunday (`0`). Pass `weekStartsOn={1}` to start on Monday.
 
-```tsx live
+```tsx live=monday-start
 <Calendar weekStartsOn={1} />
 ```
 

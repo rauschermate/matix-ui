@@ -77,6 +77,19 @@ import { Plus, ArrowRight } from 'lucide-react';
 
 The button auto-tightens inline padding on the icon side — icons carry their own optical padding, so equal padding looks loose.
 
+## Icon Only
+
+Use `IconButton` when there is no visible label. Always pass an `aria-label` for accessibility.
+
+```tsx live=icon-only
+import { Plus, ArrowRight, Trash2 } from 'lucide-react';
+import { IconButton } from '@matix/components/icon-button';
+
+<IconButton variant="solid" aria-label="Add item">
+  <Plus size="1em" aria-hidden="true" />
+</IconButton>;
+```
+
 ## Custom Styles
 
 Use the `sx` prop to override styles. Your styles always win over internal styles.
