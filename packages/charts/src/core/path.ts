@@ -1,0 +1,122 @@
+import type { PathPoint } from './types';
+
+export type CurveType = 'linear' | 'monotone';
+
+/** Two-decimal coordinate — keeps `d` strings ~40% smaller than full floats. */
+const f = (v: number): number => Math.round(v * 100) / 100;
+
+interface Pt {
+  x: number;
+  y: number;
+}
+
+function sign(x: number): number {
+  return x < 0 ? -1 : 1;
+}
+
+/**
+ * Fritsch–Carlson tangent for the middle of three points — the curve stays
+ * monotone, so it never overshoots data. Ported from d3-shape's monotoneX
+ * (ISC, Copyright 2010-2023 Mike Bostock) — see THIRD_PARTY_LICENSES.md.
+ */
+function slope3(p0: Pt, p1: Pt, p2: Pt): number {
+  const h0 = p1.x - p0.x;
+  const h1 = p2.x - p1.x;
+  const s0 = (p1.y - p0.y) / (h0 || (h1 < 0 ? -0 : 0));
+  const s1 = (p2.y - p1.y) / (h1 || (h0 < 0 ? -0 : 0));
+  const p = (s0 * h1 + s1 * h0) / (h0 + h1);
+  return (sign(s0) + sign(s1)) * Math.min(Math.abs(s0), Math.abs(s1), 0.5 * Math.abs(p)) || 0;
+}
+
+/** One-sided tangent at a run's endpoint. */
+function slope2(p0: Pt, p1: Pt, t: number): number {
+  const h = p1.x - p0.x;
+  return h ? ((3 * (p1.y - p0.y)) / h - t) / 2 : t;
+}
+
+function bezier(out: string[], p0: Pt, p1: Pt, t0: number, t1: number): void {
+  const dx = (p1.x - p0.x) / 3;
+  out.push(
+    `C${f(p0.x + dx)},${f(p0.y + dx * t0)},${f(p1.x - dx)},${f(p1.y - dx * t1)},${f(p1.x)},${f(p1.y)}`,
+  );
+}
+
+/** Append one gap-free run of points as a linear or monotone segment. */
+function appendRun(out: string[], run: Pt[], curve: CurveType, move: boolean): void {
+  const n = run.length;
+  if (n === 0) return;
+  if (move) out.push(`M${f(run[0].x)},${f(run[0].y)}`);
+  else out.push(`L${f(run[0].x)},${f(run[0].y)}`);
+  if (n === 1) return;
+
+  if (curve === 'linear' || n === 2) {
+    for (let i = 1; i < n; i++) out.push(`L${f(run[i].x)},${f(run[i].y)}`);
+    return;
+  }
+
+  // Monotone cubic: interior tangents via slope3, endpoint tangents via slope2.
+  let t0 = 0;
+  let t1 = 0;
+  for (let i = 1; i < n; i++) {
+    if (i < n - 1) {
+      t1 = slope3(run[i - 1], run[i], run[i + 1]);
+    } else {
+      t1 = slope2(run[n - 2], run[n - 1], t0);
+    }
+    if (i === 1) t0 = slope2(run[0], run[1], t1);
+    bezier(out, run[i - 1], run[i], t0, t1);
+    t0 = t1;
+  }
+}
+
+function splitRuns(points: readonly PathPoint[]): Pt[][] {
+  const runs: Pt[][] = [];
+  let current: Pt[] = [];
+  for (const p of points) {
+    if (p === null) {
+      if (current.length > 0) runs.push(current);
+      current = [];
+    } else {
+      current.push(p);
+    }
+  }
+  if (current.length > 0) runs.push(current);
+  return runs;
+}
+
+/** SVG `d` for a (possibly gapped) polyline. Empty string when no runs. */
+export function linePath(points: readonly PathPoint[], curve: CurveType = 'linear'): string {
+  const out: string[] = [];
+  for (const run of splitRuns(points)) appendRun(out, run, curve, true);
+  return out.join('');
+}
+
+/**
+ * SVG `d` for a filled band between a top polyline and its baseline.
+ * `baseline` is either a constant y (plain areas) or the mirrored lower
+ * polyline (stacked areas). Gaps split the band into separate closed loops.
+ */
+export function areaPath(
+  top: readonly PathPoint[],
+  baseline: number | readonly PathPoint[],
+  curve: CurveType = 'linear',
+): string {
+  const out: string[] = [];
+  const topRuns = splitRuns(top);
+  const bottomRuns =
+    typeof baseline === 'number'
+      ? topRuns.map((run) => run.map((p) => ({ x: p.x, y: baseline })))
+      : splitRuns(baseline);
+  if (typeof baseline !== 'number' && bottomRuns.length !== topRuns.length) {
+    // Top and bottom must gap together; mismatch means caller error.
+    return '';
+  }
+  for (let i = 0; i < topRuns.length; i++) {
+    const topRun = topRuns[i];
+    const bottomRun = bottomRuns[i].slice().reverse();
+    appendRun(out, topRun, curve, true);
+    appendRun(out, bottomRun, curve, false);
+    out.push('Z');
+  }
+  return out.join('');
+}

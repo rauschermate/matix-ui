@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'vitest';
+import { bisectNearest, downsampleIndices, hasDateX, seriesExtent, toColumnar } from './data';
+
+describe('toColumnar', () => {
+  it('converts points and normalizes Dates to epoch ms', () => {
+    const date = new Date('2026-01-01');
+    const { xs, ys } = toColumnar([
+      { x: 1, y: 10 },
+      { x: date, y: null },
+    ]);
+    expect(xs).toEqual([1, date.getTime()]);
+    expect(ys).toEqual([10, null]);
+  });
+});
+
+describe('hasDateX', () => {
+  it('detects Date x values', () => {
+    expect(hasDateX([{ id: 'a', data: [{ x: new Date(), y: 1 }] }])).toBe(true);
+    expect(hasDateX([{ id: 'a', data: [{ x: 1, y: 1 }] }])).toBe(false);
+    expect(hasDateX([{ id: 'a', data: [] }])).toBe(false);
+  });
+});
+
+describe('seriesExtent', () => {
+  it('spans all series, ignoring null ys', () => {
+    const columns = [
+      { xs: [0, 1, 2], ys: [5, null, -3] },
+      { xs: [3, 4], ys: [10, 2] },
+    ];
+    expect(seriesExtent(columns, 'x')).toEqual([0, 4]);
+    expect(seriesExtent(columns, 'y')).toEqual([-3, 10]);
+  });
+
+  it('falls back to [0, 1] with no finite data', () => {
+    expect(seriesExtent([], 'y')).toEqual([0, 1]);
+    expect(seriesExtent([{ xs: [1], ys: [null] }], 'y')).toEqual([0, 1]);
+  });
+
+  it('widens zero-span extents', () => {
+    expect(seriesExtent([{ xs: [5], ys: [7] }], 'x')).toEqual([4.5, 5.5]);
+    // y extents anchor at zero instead — bars/areas measure from zero.
+    expect(seriesExtent([{ xs: [5], ys: [7] }], 'y')).toEqual([0, 7]);
+    expect(seriesExtent([{ xs: [5, 6], ys: [0, 0] }], 'y')).toEqual([-0.5, 0.5]);
+  });
+
+  it('ignores non-finite values', () => {
+    expect(seriesExtent([{ xs: [0, 1], ys: [Infinity, 3] }], 'y')).toEqual([0, 3]);
+  });
+});
+
+describe('downsampleIndices', () => {
+  const rising = (n: number) => {
+    const xs = new Array<number>(n);
+    const ys = new Array<number | null>(n);
+    for (let i = 0; i < n; i++) {
+      xs[i] = i;
+      ys[i] = Math.sin(i / 50);
+    }
+    return { xs, ys };
+  };
+
+  it('is identity when under budget', () => {
+    const { xs, ys } = rising(100);
+    expect(downsampleIndices(xs, ys, 200)).toHaveLength(100);
+  });
+
+  it('downsamples to roughly the budget', () => {
+    const { xs, ys } = rising(50_000);
+    const kept = downsampleIndices(xs, ys, 1_000);
+    expect(kept.length).toBeGreaterThan(900);
+    expect(kept.length).toBeLessThan(1_100);
+  });
+
+  it('preserves null gap markers and run endpoints', () => {
+    const { xs, ys } = rising(10_000);
+    ys[5_000] = null;
+    const kept = downsampleIndices(xs, ys, 500);
+    expect(kept).toContain(5_000); // the gap survives
+    expect(kept).toContain(4_999); // run end before the gap
+    expect(kept).toContain(5_001); // run start after the gap
+    expect(kept[0]).toBe(0);
+    expect(kept[kept.length - 1]).toBe(9_999);
+  });
+
+  it('returns sorted unique indices', () => {
+    const { xs, ys } = rising(20_000);
+    ys[100] = null;
+    ys[15_000] = null;
+    const kept = downsampleIndices(xs, ys, 300);
+    for (let i = 1; i < kept.length; i++) {
+      expect(kept[i]).toBeGreaterThan(kept[i - 1]);
+    }
+  });
+});
+
+describe('bisectNearest', () => {
+  it('finds the nearest index', () => {
+    const xs = [0, 10, 20, 30];
+    expect(bisectNearest(xs, -5)).toBe(0);
+    expect(bisectNearest(xs, 4)).toBe(0);
+    expect(bisectNearest(xs, 6)).toBe(1);
+    expect(bisectNearest(xs, 15)).toBe(0 + 1); // ties round down
+    expect(bisectNearest(xs, 16)).toBe(2);
+    expect(bisectNearest(xs, 99)).toBe(3);
+  });
+
+  it('handles empty and single-element arrays', () => {
+    expect(bisectNearest([], 5)).toBe(-1);
+    expect(bisectNearest([7], 100)).toBe(0);
+  });
+});
