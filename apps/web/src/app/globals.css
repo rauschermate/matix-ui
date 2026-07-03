@@ -2578,7 +2578,7 @@ button:not([data-variant]):active {
 .md-content .md-th {
   text-align: left;
   padding: 8px 12px;
-  border-bottom: 2px solid var(--border);
+  border-bottom: 1px solid var(--border);
   font-weight: 600;
   font-size: 12px;
   color: var(--fg-muted);
