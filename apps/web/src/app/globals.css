@@ -1318,10 +1318,17 @@ button:not([data-variant]) {
   box-shadow: var(--mtx-btn-shadow, none);
   backdrop-filter: var(--mtx-btn-backdrop-filter, none);
   -webkit-backdrop-filter: var(--mtx-btn-backdrop-filter, none);
-  /* `revert` fallback: only themes that set --mtx-btn-border touch this —
-     everyone else keeps whatever border the element already had. */
-  border: var(--mtx-btn-border, revert);
   transform: var(--mtx-btn-transform, none);
+}
+
+/* Only themes that define --mtx-btn-border restyle a bare button's border;
+   Modern/Liquid Glass leave the element's own border intact. (Applying it in the
+   base rule with a `revert` fallback reverted to the UA button border instead.) */
+:root[data-theme='neumorph'] button:not([data-variant]),
+.customize-preview-neumorph button:not([data-variant]),
+:root[data-theme='claymorphic'] button:not([data-variant]),
+.customize-preview-clay button:not([data-variant]) {
+  border: var(--mtx-btn-border);
 }
 
 button:not([data-variant]):hover {
