@@ -70,7 +70,7 @@ const pageMarkdown = [
   '',
   '- React >=18',
   '- React DOM >=18',
-  '- @stylexjs/stylex >=0.10.0',
+  '- @stylexjs/stylex >=0.18.0',
   '- @base-ui-components/react >=1.0.0',
   '',
   '## Notes for the agent',
@@ -252,7 +252,7 @@ export default function InstallationPage() {
               <tr>
                 <td>@stylexjs/stylex</td>
                 <td>
-                  <code>&gt;=0.10.0</code>
+                  <code>&gt;=0.18.0</code>
                 </td>
               </tr>
               <tr>
