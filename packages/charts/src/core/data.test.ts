@@ -43,6 +43,10 @@ describe('seriesExtent', () => {
     expect(seriesExtent([{ xs: [5, 6], ys: [0, 0] }], 'y')).toEqual([-0.5, 0.5]);
   });
 
+  it('keeps constant negative y domains ascending', () => {
+    expect(seriesExtent([{ xs: [0, 1, 2], ys: [-5, -5, -5] }], 'y')).toEqual([-5, 0]);
+  });
+
   it('ignores non-finite values', () => {
     expect(seriesExtent([{ xs: [0, 1], ys: [Infinity, 3] }], 'y')).toEqual([0, 3]);
   });
@@ -86,6 +90,34 @@ describe('downsampleIndices', () => {
     for (let i = 1; i < kept.length; i++) {
       expect(kept[i]).toBeGreaterThan(kept[i - 1]);
     }
+  });
+
+  it('honors the budget on gappy series (starved runs keep endpoints, not everything)', () => {
+    // 100 runs of 99 points — each run's proportional budget clamps to 2,
+    // which previously made lttbIndices keep every point in the run.
+    const { xs, ys } = rising(9_999);
+    for (let i = 99; i < 9_999; i += 100) ys[i] = null;
+    const kept = downsampleIndices(xs, ys, 200);
+    expect(kept.length).toBeLessThanOrEqual(400); // 2/run + gap markers, not 9 999
+  });
+
+  it('caps pathological gap-heavy series at the budget', () => {
+    // Alternating value/null: more runs than the budget can afford.
+    const n = 10_000;
+    const xs = Array.from({ length: n }, (_, i) => i);
+    const ys: (number | null)[] = Array.from({ length: n }, (_, i) => (i % 2 ? null : i));
+    const kept = downsampleIndices(xs, ys, 500);
+    expect(kept.length).toBeLessThanOrEqual(500);
+    expect(kept[0]).toBe(0);
+    expect(kept[kept.length - 1]).toBe(n - 1);
+  });
+
+  it('collapses consecutive nulls to a single gap marker', () => {
+    const { xs, ys } = rising(10_000);
+    for (let i = 5_000; i < 5_050; i++) ys[i] = null;
+    const kept = downsampleIndices(xs, ys, 500);
+    const nullsKept = kept.filter((i) => ys[i] === null);
+    expect(nullsKept).toHaveLength(1); // one marker breaks the path just as well
   });
 });
 

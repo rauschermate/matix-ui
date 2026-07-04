@@ -94,4 +94,16 @@ describe('timeTicks', () => {
     expect(timeTicks(ms('2026-01-02'), ms('2026-01-01'), 5).values).toEqual([]);
     expect(timeTicks(ms('2026-01-01'), ms('2026-01-02'), 0).values).toEqual([]);
   });
+
+  it('sub-second domains still yield a tick', () => {
+    // A single-point Date series widens to ±0.5ms — no second boundary inside.
+    const t0 = ms('2026-03-15T10:23:45.123');
+    const { values } = timeTicks(t0 - 0.5, t0 + 0.5, 5);
+    expect(values).toHaveLength(1);
+    expect(values[0]).toBeGreaterThanOrEqual(t0 - 0.5);
+    expect(values[0]).toBeLessThanOrEqual(t0 + 0.5);
+
+    const window = timeTicks(t0, t0 + 300, 5); // 300ms high-frequency window
+    expect(window.values.length).toBeGreaterThanOrEqual(1);
+  });
 });

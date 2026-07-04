@@ -151,5 +151,9 @@ export function timeTicks(start: number, stop: number, count: number): TimeTicks
     values.push(d.getTime());
     advance(d, unit, step);
   }
+  // Sub-second domains (e.g. a single-point Date series widened to ±0.5ms)
+  // can straddle no boundary at all — the ladder bottoms out at 1s. One
+  // mid-domain tick beats an unlabeled axis.
+  if (values.length === 0) values.push(Math.round((start + stop) / 2));
   return { values, unit };
 }

@@ -333,9 +333,28 @@ function computeLayout(options: LayoutOptions): LayoutState {
     label: c,
   }));
 
-  const bars: BarMark[] = stacked
+  const rawBars: BarMark[] = stacked
     ? stackedBars(series, seriesYs, xBand, yScale)
     : groupedBars(series, seriesYs, xBand, yScale, zeroY);
+
+  // Bars grow toward the zero baseline, but a caller-supplied yDomain can
+  // put zero — or the value itself — outside the plot, and nothing clips
+  // the SVG. Clamp every mark to the plot rect (area charts clamp their
+  // baseline the same way); a clipped value end loses its rounded cap.
+  const plotBottom = plot.top + plot.height;
+  const bars: BarMark[] = [];
+  for (const bar of rawBars) {
+    const top = Math.max(bar.y, plot.top);
+    const bottom = Math.min(bar.y + bar.height, plotBottom);
+    if (bottom - top <= 0) continue;
+    const valueEndClipped = bar.value > 0 ? top !== bar.y : bottom !== bar.y + bar.height;
+    bars.push({
+      ...bar,
+      y: top,
+      height: bottom - top,
+      radius: valueEndClipped ? 0 : bar.radius,
+    });
+  }
 
   // xBand.invert propagates NaN (Math.min/Math.max short-circuit on NaN
   // instead of clamping); guard so an unresolvable pointer position falls

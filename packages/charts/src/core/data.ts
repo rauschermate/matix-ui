@@ -49,7 +49,12 @@ export function seriesExtent(
     }
   }
   if (min === Infinity) return [0, 1];
-  if (min === max) return axis === 'y' && min !== 0 ? [0, max] : [min - 0.5, max + 0.5];
+  // Constant series: anchor y at zero on the side the value sits, so the
+  // domain always ascends ([min, 0] for negatives — [0, max] would invert).
+  if (min === max) {
+    if (axis === 'y' && min !== 0) return min < 0 ? [min, 0] : [0, max];
+    return [min - 0.5, max + 0.5];
+  }
   return [min, max];
 }
 
@@ -70,37 +75,58 @@ export function downsampleIndices(
     return all;
   }
 
-  // Split into gap-free runs.
+  // Split into gap-free runs. One null per gap cluster is enough to break
+  // the path — keeping every consecutive null would inflate the budget.
   const runs: Array<[start: number, end: number]> = []; // end exclusive
   let runStart = -1;
-  const gaps: number[] = [];
+  const gapMarkers: number[] = [];
   for (let i = 0; i < n; i++) {
     if (ys[i] === null) {
       if (runStart >= 0) runs.push([runStart, i]);
       runStart = -1;
-      gaps.push(i);
+      if (i === 0 || ys[i - 1] !== null) gapMarkers.push(i);
     } else if (runStart < 0) {
       runStart = i;
     }
   }
   if (runStart >= 0) runs.push([runStart, n]);
 
-  const usable = Math.max(3, maxPoints - gaps.length);
+  const usable = Math.max(3, maxPoints - gapMarkers.length);
   const total = runs.reduce((sum, [s, e]) => sum + (e - s), 0);
   const kept: number[] = [];
   for (const [s, e] of runs) {
     const runLength = e - s;
     const budget = Math.max(2, Math.round((runLength / total) * usable));
-    const subXs = new Array<number>(runLength);
-    const subYs = new Array<number>(runLength);
-    for (let i = 0; i < runLength; i++) {
-      subXs[i] = xs[s + i];
-      subYs[i] = ys[s + i] as number;
+    if (budget >= runLength) {
+      for (let i = s; i < e; i++) kept.push(i);
+    } else if (budget < 3) {
+      // lttbIndices treats thresholds < 3 as "keep all" — a starved run
+      // must degrade to its endpoints instead of dodging the budget.
+      kept.push(s, e - 1);
+    } else {
+      const subXs = new Array<number>(runLength);
+      const subYs = new Array<number>(runLength);
+      for (let i = 0; i < runLength; i++) {
+        subXs[i] = xs[s + i];
+        subYs[i] = ys[s + i] as number;
+      }
+      for (const idx of lttbIndices(subXs, subYs, budget)) kept.push(s + idx);
     }
-    for (const idx of lttbIndices(subXs, subYs, budget)) kept.push(s + idx);
   }
-  for (const g of gaps) kept.push(g);
+  for (const g of gapMarkers) kept.push(g);
   kept.sort((a, b) => a - b);
+
+  // Backstop for pathological gap counts (more runs than the budget allows):
+  // thin uniformly. Some gap markers may drop, merging adjacent runs — at
+  // this density individual gaps are subpixel anyway.
+  if (kept.length > maxPoints) {
+    const last = kept.length - 1;
+    const thinned = new Array<number>(maxPoints);
+    for (let i = 0; i < maxPoints; i++) {
+      thinned[i] = kept[Math.round((i * last) / (maxPoints - 1))];
+    }
+    return thinned;
+  }
   return kept;
 }
 

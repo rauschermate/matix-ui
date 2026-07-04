@@ -47,6 +47,27 @@ describe('BarChart — grouped', () => {
     expect(markPaths(container)).toHaveLength(5);
   });
 
+  it('clamps bars to the plot when yDomain excludes zero', () => {
+    const { container } = render(
+      <BarChart
+        categories={['a', 'b']}
+        series={[{ id: 's', data: [60, 80] }]}
+        yDomain={[50, 100]}
+        animate={false}
+      />,
+    );
+    const paths = markPaths(container);
+    expect(paths.length).toBe(2);
+    for (const path of paths) {
+      for (const y of yCoords(path.getAttribute('d') ?? '')) {
+        // Zero baseline sits ~250px below the plot; every drawn coordinate
+        // must stay inside the plot rect instead of crossing the x axis.
+        expect(y).toBeLessThanOrEqual(255);
+        expect(y).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
+
   it('gradient fill renders per-series diagonal defs and url() fills', () => {
     const { container } = render(
       <BarChart categories={categories} series={seriesTwo} fill="gradient" animate={false} />,
