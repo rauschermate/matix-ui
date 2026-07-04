@@ -1843,6 +1843,79 @@ button:not([data-variant]):active {
   flex-shrink: 0;
 }
 
+/* ── Charts Playground ─────────────────────────────────────────────────────── */
+
+.charts-layout {
+  display: flex;
+  min-height: calc(100vh - var(--header-height));
+}
+
+.charts-main {
+  flex: 1;
+  min-width: 0;
+  padding: 40px 48px 120px;
+}
+
+.playground-shell {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  margin-top: 24px;
+}
+
+.playground-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.playground-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 40px 24px;
+}
+
+.playground-code-wrapper {
+  position: relative;
+}
+
+.playground-controls-panel {
+  width: 280px;
+  flex-shrink: 0;
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.playground-controls-heading {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg-base);
+  margin-bottom: 12px;
+}
+
+.playground-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@media (max-width: 1024px) {
+  .charts-main {
+    padding: 24px 20px 80px;
+  }
+  .playground-shell {
+    flex-direction: column;
+  }
+  .playground-controls-panel {
+    width: 100%;
+    position: static;
+  }
+}
+
 /* ── Component Preview ─────────────────────────────────────────────────────── */
 
 .preview-wrapper {

@@ -1,0 +1,40 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+const CHARTS = [
+  { href: '/charts/line-chart', label: 'Line Chart' },
+  { href: '/charts/area-chart', label: 'Area Chart' },
+  { href: '/charts/bar-chart', label: 'Bar Chart' },
+  { href: '/charts/sparkline', label: 'Sparkline' },
+];
+
+export function ChartNav() {
+  const pathname = usePathname();
+
+  return (
+    <nav aria-label="Chart playgrounds">
+      <section className="sidebar-section">
+        <p className="sidebar-heading">Charts</p>
+        <ul className="sidebar-list">
+          {CHARTS.map((chart) => {
+            const active = pathname === chart.href;
+            return (
+              <li key={chart.href}>
+                <Link
+                  href={chart.href}
+                  className="sidebar-link"
+                  data-active={active ? 'true' : undefined}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <span>{chart.label}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </nav>
+  );
+}
