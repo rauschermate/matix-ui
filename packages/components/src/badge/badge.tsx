@@ -46,6 +46,10 @@ export function Badge({
         iconOnly && iconOnlyStyle,
         overrideSx,
       )}
+      // A bare <span> has an implicit `generic` role, on which ARIA disallows
+      // naming — so `aria-label` on an icon-only badge is dropped. `role="img"`
+      // makes the label a valid accessible name (icon itself is aria-hidden).
+      role={iconOnly ? 'img' : undefined}
       {...rest}
     >
       {icon != null && (
