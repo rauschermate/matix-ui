@@ -23,11 +23,13 @@ import { Legend } from '../internal/legend';
 import {
   fillSlot,
   lightSlot,
+  SERIES_COUNT,
   stopLightSlot,
   stopSlot,
   strokeSlot,
   styles,
 } from '../internal/chart.styles';
+import { chartAriaLabel } from '../internal/hover';
 import { styles as localStyles } from './bar-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -48,7 +50,7 @@ export interface BarSeries {
  */
 export type BarFill = 'solid' | 'light' | 'gradient';
 
-interface BarChartProps {
+export interface BarChartProps {
   categories: readonly string[];
   series: readonly BarSeries[];
   /** Bar paint treatment. Default `'solid'`. */
@@ -101,7 +103,10 @@ interface BarChartInnerProps {
   showLegend: boolean;
   animate: boolean;
   yDomain?: readonly [number, number];
-  ariaLabel: string;
+  /** Accessible name — omitted when the svg is named by `labelledById`. */
+  ariaLabel?: string;
+  /** Id of the visible title element naming the svg (showLabel mode). */
+  labelledById?: string;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -129,11 +134,18 @@ export function BarChart({
   sx,
 }: BarChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  const ariaLabel = label ?? series.map((s) => s.label ?? s.id).join(', ');
+  // With a visible title the svg is named by reference — announcing the
+  // same string via aria-label as well would read the title twice.
+  const titleId = useId();
+  const hasTitle = Boolean(showLabel && label);
 
   return (
     <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {showLabel && label && <div {...stylex.props(styles.title)}>{label}</div>}
+      {hasTitle && (
+        <div id={titleId} {...stylex.props(styles.title)}>
+          {label}
+        </div>
+      )}
       {width > 0 && (
         <BarChartInner
           width={width}
@@ -149,7 +161,8 @@ export function BarChart({
           showLegend={showLegend}
           animate={animate}
           yDomain={yDomain}
-          ariaLabel={ariaLabel}
+          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, series)}
+          labelledById={hasTitle ? titleId : undefined}
         />
       )}
     </div>
@@ -171,6 +184,7 @@ function BarChartInner({
   animate,
   yDomain,
   ariaLabel,
+  labelledById,
 }: BarChartInnerProps) {
   const { plot, xBand, yTicks, xTicks, bars, snap } = useMemo(
     () =>
@@ -208,6 +222,7 @@ function BarChartInner({
       <svg
         role="img"
         aria-label={ariaLabel}
+        aria-labelledby={labelledById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}
@@ -228,7 +243,7 @@ function BarChartInner({
         )}
         {fill === 'gradient' && (
           <defs>
-            {Array.from({ length: Math.min(series.length, 8) }, (_, slot) => (
+            {Array.from({ length: Math.min(series.length, SERIES_COUNT) }, (_, slot) => (
               <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" {...stylex.props(stopSlot(slot))} />
                 <stop offset="1" {...stylex.props(stopLightSlot(slot))} />
@@ -248,7 +263,11 @@ function BarChartInner({
                 bar.radius,
                 bar.value >= 0 ? 'top' : 'bottom',
               )}
-              fill={fill === 'gradient' ? `url(#${gradientId}-s${bar.seriesIndex % 8})` : undefined}
+              fill={
+                fill === 'gradient'
+                  ? `url(#${gradientId}-s${bar.seriesIndex % SERIES_COUNT})`
+                  : undefined
+              }
               {...stylex.props(
                 styles.bar,
                 fill === 'solid' && fillSlot(bar.seriesIndex),

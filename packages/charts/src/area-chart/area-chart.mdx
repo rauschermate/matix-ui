@@ -110,6 +110,7 @@ Set `stacked` to accumulate series into bands. All series must share the same x 
 
 ## Accessibility
 
-- The chart renders an `<svg role="img">` with an `aria-label`; set `label` for a meaningful description.
+- The chart renders an `<svg role="img">` with an `aria-label`; set `label` for a meaningful description. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
 - Tooltip rows always report a series' own value, never the cumulative stack total.
 - The draw-in animation is disabled under `prefers-reduced-motion`.
+- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.

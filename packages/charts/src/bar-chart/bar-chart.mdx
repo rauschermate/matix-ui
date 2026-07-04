@@ -94,6 +94,6 @@ Set `stacked` to accumulate series per category instead of grouping them.
 
 ## Accessibility
 
-- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined series labels.
+- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined series labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
 - Axis, grid, and mark elements are `aria-hidden` — the chart's meaning is carried by the accessible name, not by reading individual bars.
 - The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.

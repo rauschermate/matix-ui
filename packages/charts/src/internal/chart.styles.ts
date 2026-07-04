@@ -109,16 +109,11 @@ export const styles = stylex.create({
     animationFillMode: 'both',
   },
 
+  // Bars render as <path> (rounded value ends), whose geometry lives in
+  // `d` — the SVG2 x/y/width/height presentation properties never apply,
+  // so data updates snap by design.
   bar: {
     stroke: 'none',
-    // Geometry properties are CSS in SVG2 — data updates glide where
-    // supported and snap elsewhere. Never animate anything but geometry.
-    transitionProperty: 'x, y, width, height',
-    transitionDuration: {
-      default: motion.durationModerate,
-      [NO_MOTION]: '0s',
-    },
-    transitionTimingFunction: motion.easingDefault,
   },
 
   // For light/gradient bar fills — the stroke carries the series color.

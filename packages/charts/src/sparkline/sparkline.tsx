@@ -14,7 +14,7 @@ import { styles as sparklineStyles } from './sparkline.styles';
 
 type SparklineVariant = 'line' | 'area';
 
-interface SparklineProps {
+export interface SparklineProps {
   /** Single series. `y: null` renders as a gap. */
   data: readonly ChartPoint[];
   /** Fixed px width — a sparkline is an inline element, not responsive. */

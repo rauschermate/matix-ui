@@ -109,6 +109,7 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 
 ## Accessibility
 
-- The chart renders an `<svg role="img">` with an `aria-label`; set `label` for a meaningful description.
+- The chart renders an `<svg role="img">` with an `aria-label`; set `label` for a meaningful description. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
 - Series identity is carried by both color and the legend — never color alone.
 - The draw-in animation is disabled under `prefers-reduced-motion`.
+- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.

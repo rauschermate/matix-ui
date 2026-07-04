@@ -43,8 +43,6 @@ export interface CartesianState {
   plot: PlotRect;
   /** Downsampled columnar series, index-aligned with `options.series`. */
   columns: ColumnarSeries[];
-  /** Kept original indices per series — map sampled → source datum. */
-  sourceIndices: number[][];
   xScale: LinearScale;
   yScale: LinearScale;
   xTicks: TickLabel[];
@@ -142,7 +140,6 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     return {
       plot,
       columns,
-      sourceIndices,
       xScale,
       yScale,
       xTicks,

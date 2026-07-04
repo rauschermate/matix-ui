@@ -3,17 +3,22 @@
 import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { bisectNearest, toColumnar } from '../core/data';
-import { formatTimeValue, formatValue } from '../core/format';
+import { toColumnar } from '../core/data';
 import { areaPath, linePath } from '../core/path';
 import type { CurveType } from '../core/path';
 import { stackExtent, stackSpans } from '../core/stack';
 import type { ChartSeries, PathPoint } from '../core/types';
 import { Grid, XAxis, YAxis } from '../internal/axes';
-import { fillSlot, lightSlot, stopSlot, strokeSlot, styles } from '../internal/chart.styles';
+import {
+  fillSlot,
+  lightSlot,
+  SERIES_COUNT,
+  stopSlot,
+  strokeSlot,
+  styles,
+} from '../internal/chart.styles';
+import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
 import { Legend } from '../internal/legend';
-import { Tooltip } from '../internal/tooltip';
-import type { TooltipRow } from '../internal/tooltip';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
@@ -154,38 +159,26 @@ function AreaChartInner({
     });
   }, [cart, curve, stacked]);
 
-  const hover = useMemo(() => {
-    if (hoverIndex == null || cart.columns.length === 0) return null;
-    const primary = cart.columns[0];
-    if (hoverIndex < 0 || hoverIndex >= primary.xs.length) return null;
-    const targetX = primary.xs[hoverIndex];
-    const spans = stacked ? stackSpans(cart.columns.map((col) => col.ys)) : null;
-    const dots: Array<{ x: number; y: number; index: number }> = [];
-    const rows: TooltipRow[] = [];
-    cart.columns.forEach((col, i) => {
-      const idx = bisectNearest(col.xs, targetX);
-      if (idx < 0) return;
-      const y = col.ys[idx];
-      if (y === null) return;
-      // Dot sits on the band's visible top edge; the row shows the own value.
-      const markY = spans ? cart.yScale(spans[i][idx][1]) : cart.yScale(y);
-      dots.push({ x: cart.xScale(col.xs[idx]), y: markY, index: i });
-      rows.push({ seriesIndex: i, label: series[i].label ?? series[i].id, value: formatValue(y) });
-    });
-    const title =
-      cart.isTime && cart.timeUnit ? formatTimeValue(targetX, cart.timeUnit) : formatValue(targetX);
-    return { x: cart.xScale(targetX), rows, dots, title };
-  }, [hoverIndex, cart, series, stacked]);
+  // Dot sits on the band's visible top edge; the row shows the own value.
+  const hover = useChartHover(cart, series, hoverIndex, stacked);
 
-  const chartLabel = label ?? series.map((s) => s.label ?? s.id).join(', ');
+  // With a visible title the svg is named by reference — announcing the
+  // same string via aria-label as well would read the title twice.
+  const titleId = useId();
+  const hasTitle = Boolean(showLabel && label);
   const plot = cart.plot;
 
   return (
     <>
-      {showLabel && label && <div {...stylex.props(styles.title)}>{label}</div>}
+      {hasTitle && (
+        <div id={titleId} {...stylex.props(styles.title)}>
+          {label}
+        </div>
+      )}
       <svg
         role="img"
-        aria-label={chartLabel}
+        aria-label={hasTitle ? undefined : chartAriaLabel(label, series)}
+        aria-labelledby={hasTitle ? titleId : undefined}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}
@@ -197,7 +190,7 @@ function AreaChartInner({
 
         {fill === 'gradient' && (
           <defs>
-            {Array.from({ length: Math.min(series.length, 8) }, (_, slot) => (
+            {Array.from({ length: Math.min(series.length, SERIES_COUNT) }, (_, slot) => (
               <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
                 <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
@@ -213,7 +206,7 @@ function AreaChartInner({
               {fill === 'gradient' ? (
                 <path
                   d={geom[i].fill}
-                  fill={`url(#${gradientId}-s${i % 8})`}
+                  fill={`url(#${gradientId}-s${i % SERIES_COUNT})`}
                   {...stylex.props(styles.areaNoStroke, animate && styles.fadeEnter)}
                 />
               ) : (
@@ -236,36 +229,11 @@ function AreaChartInner({
         </g>
 
         {showTooltip && hover && (
-          <g aria-hidden="true">
-            <line
-              x1={hover.x}
-              x2={hover.x}
-              y1={plot.top}
-              y2={plot.top + plot.height}
-              {...stylex.props(styles.crosshair)}
-            />
-            {hover.dots.map((dot) => (
-              <circle
-                key={dot.index}
-                cx={dot.x}
-                cy={dot.y}
-                r={4}
-                {...stylex.props(fillSlot(dot.index), styles.crosshairDot)}
-              />
-            ))}
-          </g>
+          <HoverMarks hover={hover} plot={plot} />
         )}
       </svg>
 
-      {showTooltip && hover && (
-        <Tooltip
-          x={hover.x}
-          y={plot.top + 8}
-          containerWidth={width}
-          title={hover.title}
-          rows={hover.rows}
-        />
-      )}
+      {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
       {showLegend && <Legend series={series} />}
     </>
   );

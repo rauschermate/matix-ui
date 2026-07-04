@@ -65,7 +65,11 @@ describe('LineChart', () => {
     const { rerender } = render(<LineChart series={[revenue]} label="Weekly revenue" />);
     expect(screen.queryByText('Weekly revenue')).not.toBeInTheDocument();
     rerender(<LineChart series={[revenue]} label="Weekly revenue" showLabel />);
-    expect(screen.getByText('Weekly revenue')).toBeInTheDocument();
+    const title = screen.getByText('Weekly revenue');
+    // Named by reference, not a duplicate aria-label — announced once.
+    const svg = screen.getByRole('img');
+    expect(svg).toHaveAttribute('aria-labelledby', title.id);
+    expect(svg).not.toHaveAttribute('aria-label');
   });
 
   it('splits the path at null gaps', () => {
