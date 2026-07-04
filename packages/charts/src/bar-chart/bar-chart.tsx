@@ -68,6 +68,8 @@ interface BarChartProps {
   yDomain?: readonly [number, number];
   /** Accessible name. Defaults to the joined series labels. */
   label?: string;
+  /** Render `label` as a visible title above the plot. Default false. */
+  showLabel?: boolean;
   /** StyleX style override — always wins over internal styles. */
   sx?: StyleXStyles;
 }
@@ -123,6 +125,7 @@ export function BarChart({
   animate = true,
   yDomain,
   label,
+  showLabel = false,
   sx,
 }: BarChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
@@ -130,6 +133,7 @@ export function BarChart({
 
   return (
     <div ref={ref} {...stylex.props(styles.container, sx)}>
+      {showLabel && label && <div {...stylex.props(styles.title)}>{label}</div>}
       {width > 0 && (
         <BarChartInner
           width={width}

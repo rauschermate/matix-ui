@@ -61,6 +61,13 @@ describe('LineChart', () => {
     expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Revenue, Cost');
   });
 
+  it('shows the label as a visible title only when showLabel is set', () => {
+    const { rerender } = render(<LineChart series={[revenue]} label="Weekly revenue" />);
+    expect(screen.queryByText('Weekly revenue')).not.toBeInTheDocument();
+    rerender(<LineChart series={[revenue]} label="Weekly revenue" showLabel />);
+    expect(screen.getByText('Weekly revenue')).toBeInTheDocument();
+  });
+
   it('splits the path at null gaps', () => {
     const gapped: ChartSeries = {
       id: 'g',

@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { charts } from '@matix/tokens/charts.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
@@ -207,6 +207,16 @@ export const styles = stylex.create({
   tooltipValue: {
     marginInlineStart: 'auto',
     fontVariantNumeric: 'tabular-nums',
+  },
+
+  // ── Title ──────────────────────────────────────────────────────────
+  // Visible chart title (opt-in via `showLabel`). Sits above the plot,
+  // aligned with its left edge.
+  title: {
+    color: colors.fgBase,
+    fontSize: fontSize.sm,
+    fontWeight: fontWeight.semibold,
+    marginBlockEnd: spacing['2'],
   },
 
   // ── Legend ─────────────────────────────────────────────────────────

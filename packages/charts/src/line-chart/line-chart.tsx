@@ -37,6 +37,8 @@ export interface LineChartProps {
   yDomain?: readonly [number, number];
   /** Accessible chart description. Defaults to the joined series labels. */
   label?: string;
+  /** Render `label` as a visible title above the plot. Default false. */
+  showLabel?: boolean;
   /** StyleX style override — always wins over internal styles. */
   sx?: StyleXStyles;
 }
@@ -71,6 +73,7 @@ function LineChartInner({
   maxPoints,
   yDomain,
   label,
+  showLabel = false,
 }: LineChartProps & { width: number }) {
   const cart = useCartesian({ series, width, height, showXAxis, showYAxis, maxPoints, yDomain });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
@@ -114,6 +117,7 @@ function LineChartInner({
 
   return (
     <>
+      {showLabel && label && <div {...stylex.props(styles.title)}>{label}</div>}
       <svg
         role="img"
         aria-label={chartLabel}

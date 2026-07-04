@@ -106,6 +106,17 @@ describe('BarChart — grouped', () => {
     }
   });
 
+  it('shows the label as a visible title only when showLabel is set', () => {
+    const { rerender } = render(
+      <BarChart categories={categories} series={seriesTwo} label="Visits by device" />,
+    );
+    expect(screen.queryByText('Visits by device')).not.toBeInTheDocument();
+    rerender(
+      <BarChart categories={categories} series={seriesTwo} label="Visits by device" showLabel />,
+    );
+    expect(screen.getByText('Visits by device')).toBeInTheDocument();
+  });
+
   it('hides the legend for a single series', () => {
     render(<BarChart categories={categories} series={[seriesTwo[0]]} />);
     expect(screen.queryByText('Alpha')).not.toBeInTheDocument();

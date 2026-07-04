@@ -92,6 +92,13 @@ describe('AreaChart', () => {
     expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Daily traffic');
   });
 
+  it('shows the label as a visible title only when showLabel is set', () => {
+    const { rerender } = render(<AreaChart series={[traffic]} label="Daily traffic" />);
+    expect(screen.queryByText('Daily traffic')).not.toBeInTheDocument();
+    rerender(<AreaChart series={[traffic]} label="Daily traffic" showLabel />);
+    expect(screen.getByText('Daily traffic')).toBeInTheDocument();
+  });
+
   it('splits the fill at null gaps', () => {
     const gapped: ChartSeries = {
       id: 'g',

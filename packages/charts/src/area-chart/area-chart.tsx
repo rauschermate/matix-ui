@@ -56,6 +56,8 @@ export interface AreaChartProps {
   yDomain?: readonly [number, number];
   /** Accessible chart description. Defaults to the joined series labels. */
   label?: string;
+  /** Render `label` as a visible title above the plot. Default false. */
+  showLabel?: boolean;
   /** StyleX style override — always wins over internal styles. */
   sx?: StyleXStyles;
 }
@@ -97,6 +99,7 @@ function AreaChartInner({
   maxPoints,
   yDomain,
   label,
+  showLabel = false,
 }: AreaChartProps & { width: number }) {
   // A stacked domain must cover every band before the scale exists, so it is
   // computed from the full data up front and handed to the pipeline.
@@ -179,6 +182,7 @@ function AreaChartInner({
 
   return (
     <>
+      {showLabel && label && <div {...stylex.props(styles.title)}>{label}</div>}
       <svg
         role="img"
         aria-label={chartLabel}
