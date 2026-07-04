@@ -55,6 +55,9 @@ export const styles = stylex.create({
   gridLine: {
     stroke: colors.borderSubtle,
     strokeWidth: 1,
+    // Hairlines should sit at the edge of perception — the data is the
+    // subject, the grid is only a reading aid.
+    strokeOpacity: 0.5,
   },
 
   // ── Marks ──────────────────────────────────────────────────────────
