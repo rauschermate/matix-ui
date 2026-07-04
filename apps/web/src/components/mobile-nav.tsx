@@ -4,50 +4,18 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, ChevronRight, ChevronLeft, Sun, Moon, Check } from 'lucide-react';
-import * as stylex from '@stylexjs/stylex';
 import { IconButton } from '@matix/components/icon-button';
 import { Button } from '@matix/components/button';
 import { Drawer } from '@matix/components/drawer';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 import { useSiteTheme } from '@/lib/use-site-theme';
 import { CHARTS } from './charts-playground/chart-nav';
+import { styles } from './mobile-nav.styles';
 import { TopNavSearch } from './top-nav-search';
 import type { DocCategory } from '@/lib/get-docs';
 import type { SearchEntry } from '@/lib/search-index';
 
 type Level = 'root' | 'components' | 'charts';
 type Appearance = 'light' | 'dark';
-
-// Mirrors the `.mobile-nav-row` / `.mobile-nav-back` rhythm (globals.css) so the
-// two Button-based rows sit flush with their raw-button siblings.
-const styles = stylex.create({
-  navRowButton: {
-    display: 'flex',
-    width: '100%',
-    justifyContent: 'space-between',
-    paddingBlock: spacing['2.5'],
-    paddingInlineStart: spacing['3'],
-    paddingInlineEnd: spacing['3'],
-    fontSize: fontSize.base,
-    fontWeight: fontWeight.normal,
-  },
-  backButton: {
-    justifyContent: 'flex-start',
-    gap: spacing['1.5'],
-    paddingBlock: spacing['2'],
-    paddingInlineStart: spacing['3'],
-    paddingInlineEnd: spacing['3'],
-    marginBottom: spacing['1'],
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.normal,
-    color: {
-      default: colors.fgSubtle,
-      ':hover': colors.fgBase,
-    },
-  },
-});
 
 export function MobileNav({
   categories,
