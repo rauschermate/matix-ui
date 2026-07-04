@@ -77,7 +77,10 @@ export const styles = stylex.create({
       default: motion.durationLazy,
       [NO_MOTION]: '0s',
     },
-    animationTimingFunction: motion.easingEnter,
+    // Not easingEnter: expo deceleration on a stroke draw paints ~3/4 of
+    // the path in the first frames, so only the tail reads as animated.
+    // A draw is continuous movement, not a settle — keep progress steady.
+    animationTimingFunction: motion.easingDefault,
     animationFillMode: 'both',
   },
 
