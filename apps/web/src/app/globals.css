@@ -1873,7 +1873,7 @@ button:not([data-variant]):active {
   align-items: center;
   justify-content: center;
   min-height: 320px;
-  padding: 16px 24px;
+  padding: 24px;
 }
 
 .playground-code-wrapper {
