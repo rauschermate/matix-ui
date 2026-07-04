@@ -47,6 +47,33 @@ describe('BarChart — grouped', () => {
     expect(markPaths(container)).toHaveLength(5);
   });
 
+  it('gradient fill renders per-series diagonal defs and url() fills', () => {
+    const { container } = render(
+      <BarChart categories={categories} series={seriesTwo} fill="gradient" animate={false} />,
+    );
+    const gradients = container.querySelectorAll('linearGradient');
+    expect(gradients).toHaveLength(2);
+    for (const g of gradients) {
+      expect(g.getAttribute('x2')).toBe('1');
+      expect(g.getAttribute('y2')).toBe('1');
+    }
+    const bar = container.querySelector('g[aria-hidden="true"] path[fill^="url(#"]');
+    expect(bar).not.toBeNull();
+    const id = bar!.getAttribute('fill')!.slice('url(#'.length, -1);
+    expect(container.querySelector(`linearGradient[id="${id}"]`)).not.toBeNull();
+  });
+
+  it('solid and light fills render no gradient defs', () => {
+    for (const fill of ['solid', 'light'] as const) {
+      const { container, unmount } = render(
+        <BarChart categories={categories} series={seriesTwo} fill={fill} animate={false} />,
+      );
+      expect(container.querySelector('linearGradient')).toBeNull();
+      expect(container.querySelector('path[fill^="url("]')).toBeNull();
+      unmount();
+    }
+  });
+
   it('renders no bar for a null datum', () => {
     const { container } = render(
       <BarChart categories={['Only']} series={[{ id: 'a', data: [null] }]} />,

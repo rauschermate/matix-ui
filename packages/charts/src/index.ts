@@ -9,7 +9,7 @@ export type { LineChartProps } from './line-chart';
 export { AreaChart } from './area-chart';
 export type { AreaChartProps, AreaFill } from './area-chart';
 export { BarChart } from './bar-chart';
-export type { BarSeries } from './bar-chart';
+export type { BarFill, BarSeries } from './bar-chart';
 export { Sparkline } from './sparkline';
 export type { ChartPoint, ChartSeries } from './core/types';
 export type { CurveType } from './core/path';

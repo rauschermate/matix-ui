@@ -10,7 +10,7 @@ import type { CurveType } from '../core/path';
 import { stackExtent, stackSpans } from '../core/stack';
 import type { ChartSeries, PathPoint } from '../core/types';
 import { Grid, XAxis, YAxis } from '../internal/axes';
-import { areaSolidSlot, fillSlot, stopSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { fillSlot, lightSlot, stopSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { Legend } from '../internal/legend';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
@@ -216,7 +216,7 @@ function AreaChartInner({
                 <path
                   d={geom[i].fill}
                   {...stylex.props(
-                    fill === 'solid' ? areaSolidSlot(i) : fillSlot(i),
+                    fill === 'solid' ? lightSlot(i) : fillSlot(i),
                     fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
                     animate && styles.fadeEnter,
                   )}

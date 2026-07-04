@@ -25,6 +25,8 @@ import {
 import {
   BarChartDefault,
   BarChartDefaultCode,
+  BarChartFills,
+  BarChartFillsCode,
   BarChartGrouped,
   BarChartGroupedCode,
   BarChartStacked,
@@ -686,6 +688,7 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   'bar-chart': [
     { name: 'default', title: 'Usage', component: BarChartDefault, code: BarChartDefaultCode },
+    { name: 'fills', title: 'Fills', component: BarChartFills, code: BarChartFillsCode },
     {
       name: 'grouped',
       title: 'Grouped series',

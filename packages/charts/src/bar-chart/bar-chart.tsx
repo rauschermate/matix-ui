@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { bandScale } from '../core/band-scale';
@@ -20,7 +20,14 @@ import { useHoverIndex } from '../internal/use-hover-index';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
 import { Legend } from '../internal/legend';
-import { styles, fillSlot } from '../internal/chart.styles';
+import {
+  fillSlot,
+  lightSlot,
+  stopLightSlot,
+  stopSlot,
+  strokeSlot,
+  styles,
+} from '../internal/chart.styles';
 import { styles as localStyles } from './bar-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -32,9 +39,20 @@ export interface BarSeries {
   data: readonly (number | null)[];
 }
 
+/**
+ * How each bar is painted.
+ * - `'solid'` — the series color, no border.
+ * - `'light'` — series-color border, one-shade-lighter opaque fill.
+ * - `'gradient'` — series-color border; subtle opaque diagonal gradient
+ *   from the series color toward one shade lighter.
+ */
+export type BarFill = 'solid' | 'light' | 'gradient';
+
 interface BarChartProps {
   categories: readonly string[];
   series: readonly BarSeries[];
+  /** Bar paint treatment. Default `'solid'`. */
+  fill?: BarFill;
   /** SVG height in px. Width is measured from the container. Default 280. */
   height?: number;
   /** Stack series per category instead of grouping them side by side. */
@@ -72,6 +90,7 @@ interface BarChartInnerProps {
   height: number;
   categories: readonly string[];
   series: readonly BarSeries[];
+  fill: BarFill;
   stacked: boolean;
   showXAxis: boolean;
   showYAxis: boolean;
@@ -94,6 +113,7 @@ export function BarChart({
   categories,
   series,
   height = 280,
+  fill = 'solid',
   stacked = false,
   showXAxis = true,
   showYAxis = true,
@@ -116,6 +136,7 @@ export function BarChart({
           height={height}
           categories={categories}
           series={series}
+          fill={fill}
           stacked={stacked}
           showXAxis={showXAxis}
           showYAxis={showYAxis}
@@ -136,6 +157,7 @@ function BarChartInner({
   height,
   categories,
   series,
+  fill,
   stacked,
   showXAxis,
   showYAxis,
@@ -153,6 +175,10 @@ function BarChartInner({
   );
 
   const [hoverIndex, hoverHandlers] = useHoverIndex(snap);
+
+  // Gradient defs need document-unique ids — multiple charts share a page.
+  // useId's colons are stripped: they terminate a `url(#…)` fragment early.
+  const gradientId = useId().replace(/:/g, '');
 
   // Legend only reads `id`/`label` but is typed for the continuous-x
   // ChartSeries shape shared with line/area — adapt locally rather than
@@ -196,6 +222,16 @@ function BarChartInner({
             {...stylex.props(localStyles.hoverColumn)}
           />
         )}
+        {fill === 'gradient' && (
+          <defs>
+            {Array.from({ length: Math.min(series.length, 8) }, (_, slot) => (
+              <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" {...stylex.props(stopSlot(slot))} />
+                <stop offset="1" {...stylex.props(stopLightSlot(slot))} />
+              </linearGradient>
+            ))}
+          </defs>
+        )}
         <g aria-hidden="true">
           {bars.map((bar) => (
             <path
@@ -208,9 +244,13 @@ function BarChartInner({
                 bar.radius,
                 bar.value >= 0 ? 'top' : 'bottom',
               )}
+              fill={fill === 'gradient' ? `url(#${gradientId}-s${bar.seriesIndex % 8})` : undefined}
               {...stylex.props(
                 styles.bar,
-                fillSlot(bar.seriesIndex),
+                fill === 'solid' && fillSlot(bar.seriesIndex),
+                fill === 'light' && lightSlot(bar.seriesIndex),
+                fill !== 'solid' && strokeSlot(bar.seriesIndex),
+                fill !== 'solid' && styles.barOutlined,
                 animate && styles.barEnter,
                 animate && bar.value < 0 && styles.barEnterFromTop,
                 animate && styles.enterDelay(Math.min(bar.categoryIndex * 15, 300)),

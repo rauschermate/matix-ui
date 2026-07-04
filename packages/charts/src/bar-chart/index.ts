@@ -1,2 +1,2 @@
 export { BarChart } from './bar-chart';
-export type { BarSeries } from './bar-chart';
+export type { BarFill, BarSeries } from './bar-chart';

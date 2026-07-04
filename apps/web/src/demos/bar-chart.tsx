@@ -56,3 +56,16 @@ export const BarChartStackedCode = `<BarChart
   ]}
   stacked
 />`;
+
+export function BarChartFills() {
+  return (
+    <BarChart
+      fill="light"
+      categories={['Jan', 'Feb', 'Mar', 'Apr']}
+      series={[{ id: 'sales', label: 'Sales', data: [24, 31, 19, 36] }]}
+    />
+  );
+}
+export const BarChartFillsCode = `<BarChart fill="light" categories={[/* … */]} series={[/* … */]} />
+
+// fill: 'solid' (default) | 'light' | 'gradient'`;
