@@ -8,6 +8,15 @@ export const metadata: Metadata = {
   description: 'How to install and set up matix/ui in your project.',
 };
 
+// Single source for the peer-dependency contract — rendered both in the
+// Requirements table (JSX) and the agent-copy markdown so they can't drift.
+const REQUIREMENTS: { name: string; version: string }[] = [
+  { name: 'React', version: '>=18' },
+  { name: 'React DOM', version: '>=18' },
+  { name: '@stylexjs/stylex', version: '>=0.18.0' },
+  { name: '@base-ui-components/react', version: '>=1.0.0' },
+];
+
 const installCmd = 'bun add @matix/components @stylexjs/stylex @base-ui-components/react';
 const importExample = `// app/layout.tsx
 import '@matix/components/globals.css';`;
@@ -68,10 +77,7 @@ const pageMarkdown = [
   '',
   '## Requirements',
   '',
-  '- React >=18',
-  '- React DOM >=18',
-  '- @stylexjs/stylex >=0.18.0',
-  '- @base-ui-components/react >=1.0.0',
+  ...REQUIREMENTS.map((r) => `- ${r.name} ${r.version}`),
   '',
   '## Notes for the agent',
   '',
@@ -237,30 +243,14 @@ export default function InstallationPage() {
               </tr>
             </thead>
             <tbody>
-              <tr>
-                <td>React</td>
-                <td>
-                  <code>&gt;=18</code>
-                </td>
-              </tr>
-              <tr>
-                <td>React DOM</td>
-                <td>
-                  <code>&gt;=18</code>
-                </td>
-              </tr>
-              <tr>
-                <td>@stylexjs/stylex</td>
-                <td>
-                  <code>&gt;=0.18.0</code>
-                </td>
-              </tr>
-              <tr>
-                <td>@base-ui-components/react</td>
-                <td>
-                  <code>&gt;=1.0.0</code>
-                </td>
-              </tr>
+              {REQUIREMENTS.map((r) => (
+                <tr key={r.name}>
+                  <td>{r.name}</td>
+                  <td>
+                    <code>{r.version}</code>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
