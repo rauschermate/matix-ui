@@ -1,5 +1,5 @@
-import Link from 'next/link';
 import { getDocsByCategory } from '@/lib/get-docs';
+import { SidebarLink } from './sidebar-link';
 
 export async function Sidebar() {
   const categories = getDocsByCategory();
@@ -11,19 +11,13 @@ export async function Sidebar() {
         <p className="sidebar-heading">Getting Started</p>
         <ul className="sidebar-list">
           <li>
-            <Link href="/docs/introduction" className="sidebar-link">
-              Introduction
-            </Link>
+            <SidebarLink href="/docs/introduction">Introduction</SidebarLink>
           </li>
           <li>
-            <Link href="/docs/installation" className="sidebar-link">
-              Installation
-            </Link>
+            <SidebarLink href="/docs/installation">Installation</SidebarLink>
           </li>
           <li>
-            <Link href="/guides/theming" className="sidebar-link">
-              Theming
-            </Link>
+            <SidebarLink href="/guides/theming">Theming</SidebarLink>
           </li>
         </ul>
       </section>
@@ -35,10 +29,10 @@ export async function Sidebar() {
           <ul className="sidebar-list">
             {category.components.map((doc) => (
               <li key={doc.slug}>
-                <Link href={`/docs/${doc.slug}`} className="sidebar-link">
+                <SidebarLink href={`/docs/${doc.slug}`}>
                   <span>{doc.title}</span>
                   {doc.rsc && <span className="sidebar-badge">RSC</span>}
-                </Link>
+                </SidebarLink>
               </li>
             ))}
           </ul>

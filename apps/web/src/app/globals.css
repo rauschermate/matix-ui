@@ -1835,8 +1835,6 @@ button:not([data-variant]):active {
 .sidebar-link[data-active='true'] {
   color: var(--fg-base);
   font-weight: 500;
-  border-left-color: var(--fg-base);
-  background: var(--bg-muted);
 }
 
 .sidebar-badge {
