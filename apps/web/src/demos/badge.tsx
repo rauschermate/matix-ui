@@ -45,7 +45,11 @@ export function BadgeWithIcon() {
       <Badge variant="soft" icon={<Star size={12} aria-hidden="true" />}>
         Featured
       </Badge>
-      <Badge variant="outline" icon={<Check size={12} aria-hidden="true" />} aria-label="Verified" />
+      <Badge
+        variant="outline"
+        icon={<Check size={12} aria-hidden="true" />}
+        aria-label="Verified"
+      />
     </div>
   );
 }

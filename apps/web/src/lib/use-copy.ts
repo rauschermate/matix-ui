@@ -7,7 +7,10 @@ import { useState, useCallback } from 'react';
  * false after `resetMs`. Shared by CopyButton and CopyPageButton so the
  * copy/reset behavior lives in one place.
  */
-export function useCopy(text: string, resetMs = 2000): { copied: boolean; copy: () => Promise<void> } {
+export function useCopy(
+  text: string,
+  resetMs = 2000,
+): { copied: boolean; copy: () => Promise<void> } {
   const [copied, setCopied] = useState(false);
 
   const copy = useCallback(async () => {
