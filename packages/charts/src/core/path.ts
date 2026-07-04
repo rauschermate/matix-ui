@@ -1,6 +1,6 @@
 import type { PathPoint } from './types';
 
-export type CurveType = 'linear' | 'monotone';
+export type CurveType = 'straight' | 'curved';
 
 /** Two-decimal coordinate — keeps `d` strings ~40% smaller than full floats. */
 const f = (v: number): number => Math.round(v * 100) / 100;
@@ -49,7 +49,7 @@ function appendRun(out: string[], run: Pt[], curve: CurveType, move: boolean): v
   else out.push(`L${f(run[0].x)},${f(run[0].y)}`);
   if (n === 1) return;
 
-  if (curve === 'linear' || n === 2) {
+  if (curve === 'straight' || n === 2) {
     for (let i = 1; i < n; i++) out.push(`L${f(run[i].x)},${f(run[i].y)}`);
     return;
   }
@@ -85,7 +85,7 @@ function splitRuns(points: readonly PathPoint[]): Pt[][] {
 }
 
 /** SVG `d` for a (possibly gapped) polyline. Empty string when no runs. */
-export function linePath(points: readonly PathPoint[], curve: CurveType = 'linear'): string {
+export function linePath(points: readonly PathPoint[], curve: CurveType = 'straight'): string {
   const out: string[] = [];
   for (const run of splitRuns(points)) appendRun(out, run, curve, true);
   return out.join('');
@@ -125,7 +125,7 @@ export function barPath(
 export function areaPath(
   top: readonly PathPoint[],
   baseline: number | readonly PathPoint[],
-  curve: CurveType = 'linear',
+  curve: CurveType = 'straight',
 ): string {
   const out: string[] = [];
   const topRuns = splitRuns(top);

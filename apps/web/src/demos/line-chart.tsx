@@ -73,7 +73,7 @@ export const LineChartMultipleCode = `<LineChart
 export function LineChartTime() {
   return (
     <LineChart
-      curve="linear"
+      curve="straight"
       series={[
         {
           id: 'latency',
@@ -91,7 +91,7 @@ export function LineChartTime() {
   );
 }
 export const LineChartTimeCode = `<LineChart
-  curve="linear"
+  curve="straight"
   series={[
     {
       id: 'latency',

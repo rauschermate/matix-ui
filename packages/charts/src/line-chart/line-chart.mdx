@@ -71,7 +71,7 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 
 ```tsx live
 <LineChart
-  curve="linear"
+  curve="straight"
   series={[
     {
       id: 'latency',
@@ -90,21 +90,21 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 
 ## API Reference
 
-| Prop          | Type                     | Default      | Description                                        |
-| ------------- | ------------------------ | ------------ | -------------------------------------------------- |
-| `series`      | `ChartSeries[]`          | —            | One or more series to plot                         |
-| `height`      | `number`                 | `280`        | Plot height in px                                  |
-| `curve`       | `'linear' \| 'monotone'` | `'monotone'` | Interpolation between points                       |
-| `showXAxis`   | `boolean`                | `true`       | Show the bottom axis                               |
-| `showYAxis`   | `boolean`                | `true`       | Show the left axis                                 |
-| `showGrid`    | `boolean`                | `true`       | Show horizontal grid lines                         |
-| `showTooltip` | `boolean`                | `true`       | Hover crosshair + tooltip                          |
-| `showLegend`  | `boolean`                | `true`       | Legend (renders only with ≥ 2 series)              |
-| `animate`     | `boolean`                | `true`       | Draw-in on mount; respects reduced-motion          |
-| `maxPoints`   | `number`                 | —            | LTTB downsampling budget override                  |
-| `yDomain`     | `[number, number]`       | —            | Force the y domain                                 |
-| `label`       | `string`                 | —            | Accessible description (defaults to series labels) |
-| `sx`          | `StyleXStyles`           | —            | StyleX style override                              |
+| Prop          | Type                     | Default    | Description                                        |
+| ------------- | ------------------------ | ---------- | -------------------------------------------------- |
+| `series`      | `ChartSeries[]`          | —          | One or more series to plot                         |
+| `height`      | `number`                 | `280`      | Plot height in px                                  |
+| `curve`       | `'straight' \| 'curved'` | `'curved'` | Interpolation between points                       |
+| `showXAxis`   | `boolean`                | `true`     | Show the bottom axis                               |
+| `showYAxis`   | `boolean`                | `true`     | Show the left axis                                 |
+| `showGrid`    | `boolean`                | `true`     | Show horizontal grid lines                         |
+| `showTooltip` | `boolean`                | `true`     | Hover crosshair + tooltip                          |
+| `showLegend`  | `boolean`                | `true`     | Legend (renders only with ≥ 2 series)              |
+| `animate`     | `boolean`                | `true`     | Draw-in on mount; respects reduced-motion          |
+| `maxPoints`   | `number`                 | —          | LTTB downsampling budget override                  |
+| `yDomain`     | `[number, number]`       | —          | Force the y domain                                 |
+| `label`       | `string`                 | —          | Accessible description (defaults to series labels) |
+| `sx`          | `StyleXStyles`           | —          | StyleX style override                              |
 
 ## Accessibility
 

@@ -41,7 +41,7 @@ export function Sparkline({
   width = 120,
   height = 32,
   variant = 'line',
-  curve = 'monotone',
+  curve = 'curved',
   animate = false,
   colorIndex = 0,
   label,

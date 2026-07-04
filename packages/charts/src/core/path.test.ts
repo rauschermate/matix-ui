@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { areaPath, barPath, linePath } from './path';
 
 describe('linePath', () => {
-  it('builds M/L segments for linear curves', () => {
+  it('builds M/L segments for straight curves', () => {
     expect(
       linePath([
         { x: 0, y: 10 },
@@ -35,7 +35,7 @@ describe('linePath', () => {
     expect(linePath([{ x: 5, y: 5 }])).toBe('M5,5');
   });
 
-  it('monotone curve emits cubic beziers', () => {
+  it('curved emits cubic beziers (monotone cubic)', () => {
     const d = linePath(
       [
         { x: 0, y: 0 },
@@ -43,26 +43,26 @@ describe('linePath', () => {
         { x: 20, y: 0 },
         { x: 30, y: 100 },
       ],
-      'monotone',
+      'curved',
     );
     expect(d.startsWith('M0,0C')).toBe(true);
     expect(d.match(/C/g)).toHaveLength(3);
     expect(d).not.toContain('NaN');
   });
 
-  it('monotone with two points falls back to a straight line', () => {
+  it('curved with two points falls back to a straight line', () => {
     expect(
       linePath(
         [
           { x: 0, y: 0 },
           { x: 10, y: 10 },
         ],
-        'monotone',
+        'curved',
       ),
     ).toBe('M0,0L10,10');
   });
 
-  it('monotone never overshoots monotonically increasing data', () => {
+  it('curved never overshoots monotonically increasing data', () => {
     // Control points of a monotone segment must stay within each y-interval.
     const d = linePath(
       [
@@ -71,7 +71,7 @@ describe('linePath', () => {
         { x: 20, y: 50 },
         { x: 30, y: 51 },
       ],
-      'monotone',
+      'curved',
     );
     const ys = [...d.matchAll(/[C,](-?[\d.]+),(-?[\d.]+)/g)].flatMap((m) => [parseFloat(m[2])]);
     for (const y of ys) {
@@ -80,14 +80,14 @@ describe('linePath', () => {
     }
   });
 
-  it('monotone handles duplicate x without NaN', () => {
+  it('curved handles duplicate x without NaN', () => {
     const d = linePath(
       [
         { x: 0, y: 0 },
         { x: 0, y: 10 },
         { x: 5, y: 20 },
       ],
-      'monotone',
+      'curved',
     );
     expect(d).not.toContain('NaN');
   });

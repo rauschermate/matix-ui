@@ -21,7 +21,7 @@ export interface LineChartProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
-  /** Interpolation between points. Default `'monotone'`. */
+  /** Interpolation between points. Default `'curved'`. */
   curve?: CurveType;
   showXAxis?: boolean;
   showYAxis?: boolean;
@@ -61,7 +61,7 @@ function LineChartInner({
   width,
   series,
   height = 280,
-  curve = 'monotone',
+  curve = 'curved',
   showXAxis = true,
   showYAxis = true,
   showGrid = true,

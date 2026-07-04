@@ -47,17 +47,17 @@ import { Sparkline } from '@matix/charts/sparkline';
 
 ## API Reference
 
-| Prop         | Type                     | Default      | Description                                                                 |
-| ------------ | ------------------------ | ------------ | --------------------------------------------------------------------------- |
-| `data`       | `ChartPoint[]`           | —            | Single series. `y: null` renders as a gap.                                  |
-| `width`      | `number`                 | `120`        | Fixed px width — inline element, not responsive.                            |
-| `height`     | `number`                 | `32`         | Fixed px height.                                                            |
-| `variant`    | `'line' \| 'area'`       | `'line'`     | `'area'` adds a soft fill under the line.                                   |
-| `curve`      | `'linear' \| 'monotone'` | `'monotone'` | Line interpolation.                                                         |
-| `animate`    | `boolean`                | `false`      | CSS draw-in on mount. Usually left off for spark in a stat tile.            |
-| `colorIndex` | `number`                 | `0`          | Palette slot when composing multiple sparklines.                            |
-| `label`      | `string`                 | —            | Accessible description. Required for a11y — omitting renders `aria-hidden`. |
-| `sx`         | `StyleXStyles`           | —            | StyleX style override                                                       |
+| Prop         | Type                     | Default    | Description                                                                 |
+| ------------ | ------------------------ | ---------- | --------------------------------------------------------------------------- |
+| `data`       | `ChartPoint[]`           | —          | Single series. `y: null` renders as a gap.                                  |
+| `width`      | `number`                 | `120`      | Fixed px width — inline element, not responsive.                            |
+| `height`     | `number`                 | `32`       | Fixed px height.                                                            |
+| `variant`    | `'line' \| 'area'`       | `'line'`   | `'area'` adds a soft fill under the line.                                   |
+| `curve`      | `'straight' \| 'curved'` | `'curved'` | Line interpolation.                                                         |
+| `animate`    | `boolean`                | `false`    | CSS draw-in on mount. Usually left off for spark in a stat tile.            |
+| `colorIndex` | `number`                 | `0`        | Palette slot when composing multiple sparklines.                            |
+| `label`      | `string`                 | —          | Accessible description. Required for a11y — omitting renders `aria-hidden`. |
+| `sx`         | `StyleXStyles`           | —          | StyleX style override                                                       |
 
 ## Accessibility
 
