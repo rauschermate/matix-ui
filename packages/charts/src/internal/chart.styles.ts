@@ -99,14 +99,6 @@ export const styles = stylex.create({
     stopOpacity: 0,
   },
 
-  // Stacked bands are solid; a bgBase stroke draws the 2px surface gap
-  // between segments so neighbors never touch.
-  areaFillStacked: {
-    fillOpacity: 0.9,
-    stroke: colors.bgBase,
-    strokeWidth: 1,
-  },
-
   fadeEnter: {
     animationName: fadeIn,
     animationDuration: {

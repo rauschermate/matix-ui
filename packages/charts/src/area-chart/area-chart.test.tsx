@@ -76,11 +76,15 @@ describe('AreaChart', () => {
     }
   });
 
-  it('stacked ignores the fill prop (no gradient defs)', () => {
+  it('stacked honors the fill prop (gradient defs render for stacks too)', () => {
     const { container } = render(
       <AreaChart series={[teamA, teamB]} stacked fill="gradient" animate={false} />,
     );
-    expect(container.querySelector('linearGradient')).toBeNull();
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(2);
+    const { container: solid } = render(
+      <AreaChart series={[teamA, teamB]} stacked fill="solid" animate={false} />,
+    );
+    expect(solid.querySelector('linearGradient')).toBeNull();
   });
 
   it('exposes an accessible role and label', () => {

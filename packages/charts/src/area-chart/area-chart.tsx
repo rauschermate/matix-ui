@@ -35,10 +35,7 @@ export interface AreaChartProps {
   height?: number;
   /** Interpolation between points. Default `'curved'`. */
   curve?: CurveType;
-  /**
-   * Fill treatment for the bands. Default `'gradient'`. Ignored when
-   * `stacked` — stacked bands use their own solid treatment.
-   */
+  /** Fill treatment for the bands, stacked or not. Default `'gradient'`. */
   fill?: AreaFill;
   /**
    * Stack series on top of one another instead of overlaying them. All
@@ -194,7 +191,7 @@ function AreaChartInner({
         {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
         {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
-        {!stacked && fill === 'gradient' && (
+        {fill === 'gradient' && (
           <defs>
             {Array.from({ length: Math.min(series.length, 8) }, (_, slot) => (
               <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="0" y2="1">
@@ -209,16 +206,7 @@ function AreaChartInner({
         <g aria-hidden="true">
           {series.map((s, i) => (
             <g key={s.id}>
-              {stacked ? (
-                <path
-                  d={geom[i].fill}
-                  {...stylex.props(
-                    fillSlot(i),
-                    styles.areaFillStacked,
-                    animate && styles.fadeEnter,
-                  )}
-                />
-              ) : fill === 'gradient' ? (
+              {fill === 'gradient' ? (
                 <path
                   d={geom[i].fill}
                   fill={`url(#${gradientId}-s${i % 8})`}
