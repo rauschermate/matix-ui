@@ -95,12 +95,21 @@ export const styles = stylex.create({
     insetInlineEnd: spacing['2'],
   },
 
-  // Invalid state
+  // Invalid state — red border, plus a red focus ring to match (overrides the
+  // borderFocus ring from `base`; `invalidSm` recolors the tighter `sm` ring).
   invalid: {
     borderColor: {
       default: colors.destructive,
       ':focus': colors.destructive,
       ':hover': colors.destructive,
+    },
+    boxShadow: {
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.destructive)}`,
+    },
+  },
+  invalidSm: {
+    ':focus-visible': {
+      boxShadow: `0 0 0 1px ${String(colors.bgBase)}, 0 0 0 2px ${String(colors.destructive)}`,
     },
   },
 });

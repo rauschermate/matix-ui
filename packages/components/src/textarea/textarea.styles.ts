@@ -59,5 +59,9 @@ export const styles = stylex.create({
       ':focus': colors.destructive,
       ':hover': colors.destructive,
     },
+    // Match the focus ring to the error color (overrides the borderFocus ring).
+    boxShadow: {
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.destructive)}`,
+    },
   },
 });
