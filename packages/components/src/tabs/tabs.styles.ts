@@ -39,7 +39,7 @@ export const styles = stylex.create({
     // { ':hover': X } without a `default` key would nullify the base color via
     // StyleX atomic resolution, so we express both states together here.
     color: {
-      default: colors.fgSubtle,
+      default: colors.fgMuted,
       ':hover': colors.fgBase,
     },
     cursor: 'pointer',
