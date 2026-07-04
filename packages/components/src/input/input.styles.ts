@@ -104,6 +104,9 @@ export const styles = stylex.create({
       ':hover': colors.destructive,
     },
     boxShadow: {
+      // Restate base's resting shadow — a conditions object without a `default`
+      // key nullifies the base `boxShadow.default` (var(--mtx-field-shadow)).
+      default: 'var(--mtx-field-shadow, none)',
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.destructive)}`,
     },
   },

@@ -60,7 +60,10 @@ export const styles = stylex.create({
       ':hover': colors.destructive,
     },
     // Match the focus ring to the error color (overrides the borderFocus ring).
+    // `default` restates base's resting shadow — a conditions object without a
+    // `default` key nullifies base's `boxShadow.default` (var(--mtx-field-shadow)).
     boxShadow: {
+      default: 'var(--mtx-field-shadow, none)',
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.destructive)}`,
     },
   },
