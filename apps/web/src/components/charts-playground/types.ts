@@ -12,7 +12,15 @@ export type ControlSpec =
       max: number;
       step: number;
     }
-  | { type: 'string'; prop: string; label: string; defaultValue: string; placeholder?: string };
+  | {
+      type: 'string';
+      prop: string;
+      label: string;
+      defaultValue: string;
+      placeholder?: string;
+      /** Compute the display label from the current values (e.g. reacting to another control). */
+      getLabel?: (values: ControlValues) => string;
+    };
 
 export type ControlValue = string | number | boolean;
 export type ControlValues = Record<string, ControlValue>;

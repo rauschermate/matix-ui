@@ -23,24 +23,26 @@ const controls: ControlSpec[] = [
   {
     type: 'select',
     prop: 'fill',
-    label: 'fill',
+    label: 'Fill',
     options: ['solid', 'light', 'gradient'],
     defaultValue: 'solid',
   },
-  { type: 'boolean', prop: 'stacked', label: 'stacked', defaultValue: false },
-  { type: 'number', prop: 'height', label: 'height', defaultValue: 280, min: 160, max: 480, step: 20 },
-  { type: 'boolean', prop: 'showXAxis', label: 'showXAxis', defaultValue: true },
-  { type: 'boolean', prop: 'showYAxis', label: 'showYAxis', defaultValue: true },
-  { type: 'boolean', prop: 'showGrid', label: 'showGrid', defaultValue: true },
-  { type: 'boolean', prop: 'showTooltip', label: 'showTooltip', defaultValue: true },
-  { type: 'boolean', prop: 'showLegend', label: 'showLegend', defaultValue: true },
-  { type: 'boolean', prop: 'animate', label: 'animate', defaultValue: true },
+  { type: 'boolean', prop: 'stacked', label: 'Stacked', defaultValue: false },
+  { type: 'number', prop: 'height', label: 'Height', defaultValue: 280, min: 160, max: 480, step: 20 },
+  { type: 'boolean', prop: 'showXAxis', label: 'Show X axis', defaultValue: true },
+  { type: 'boolean', prop: 'showYAxis', label: 'Show Y axis', defaultValue: true },
+  { type: 'boolean', prop: 'showGrid', label: 'Show grid', defaultValue: true },
+  { type: 'boolean', prop: 'showTooltip', label: 'Show tooltip', defaultValue: true },
+  { type: 'boolean', prop: 'showLegend', label: 'Show legend', defaultValue: true },
+  { type: 'boolean', prop: 'animate', label: 'Animate', defaultValue: true },
+  { type: 'boolean', prop: 'showLabel', label: 'Show label', defaultValue: false },
   {
     type: 'string',
     prop: 'label',
-    label: 'label',
+    label: 'Label',
+    getLabel: (values) => (values.showLabel ? 'Label' : 'Label (accessibility only)'),
     defaultValue: '',
-    placeholder: 'Accessible chart label',
+    placeholder: 'Visits by device',
   },
 ];
 
@@ -60,6 +62,7 @@ function renderChart(values: ControlValues) {
       showLegend={values.showLegend as boolean}
       animate={values.animate as boolean}
       label={label || undefined}
+      showLabel={values.showLabel as boolean}
     />
   );
 }

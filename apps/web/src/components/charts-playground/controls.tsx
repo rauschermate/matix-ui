@@ -21,6 +21,7 @@ export function Controls({ controls, values, onChange }: ControlsProps) {
           <Control
             control={control}
             value={values[control.prop]}
+            values={values}
             onChange={(value) => onChange(control.prop, value)}
           />
         </div>
@@ -32,10 +33,12 @@ export function Controls({ controls, values, onChange }: ControlsProps) {
 function Control({
   control,
   value,
+  values,
   onChange,
 }: {
   control: ControlSpec;
   value: ControlValue;
+  values: ControlValues;
   onChange: (value: ControlValue) => void;
 }) {
   switch (control.type) {
@@ -73,7 +76,7 @@ function Control({
       );
     case 'string':
       return (
-        <Field label={control.label}>
+        <Field label={control.getLabel ? control.getLabel(values) : control.label}>
           <Input
             value={value as string}
             placeholder={control.placeholder}
