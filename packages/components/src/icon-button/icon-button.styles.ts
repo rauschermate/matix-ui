@@ -119,7 +119,7 @@ export const styles = stylex.create({
       ':hover':
         'var(--mtx-btn-ghost-backdrop-hover, var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none)))',
     },
-    color: `var(--mtx-btn-ghost-color, ${String(colors.fgSubtle)})`,
+    color: `var(--mtx-btn-ghost-color, ${String(colors.fgMuted)})`,
   },
   soft: {
     backgroundColor: {
