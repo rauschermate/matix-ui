@@ -22,7 +22,7 @@ export interface AreaChartProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
-  /** Interpolation between points. Default `'linear'`. */
+  /** Interpolation between points. Default `'monotone'`. */
   curve?: CurveType;
   /**
    * Stack series on top of one another instead of overlaying them. All
@@ -72,7 +72,7 @@ function AreaChartInner({
   width,
   series,
   height = 280,
-  curve = 'linear',
+  curve = 'monotone',
   stacked = false,
   showXAxis = true,
   showYAxis = true,
