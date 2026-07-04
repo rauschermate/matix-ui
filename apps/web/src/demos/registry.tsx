@@ -283,10 +283,12 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: ButtonWithIcon,
       code: ButtonWithIconCode,
     },
+  ],
+  'icon-button': [
     {
-      name: 'icon-only',
-      title: 'Icon only',
-      description: 'Use IconButton when there is no visible label.',
+      name: 'variants',
+      title: 'Variants',
+      description: 'Icon buttons come in four visual variants.',
       component: ButtonIconOnly,
       code: ButtonIconOnlyCode,
     },
