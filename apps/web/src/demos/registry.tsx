@@ -25,9 +25,19 @@ import {
   ButtonDisabledCode,
   ButtonWithIcon,
   ButtonWithIconCode,
-  ButtonIconOnly,
-  ButtonIconOnlyCode,
 } from './button';
+
+// ── Icon Button ─────────────────────────────────────────────────────────────
+import {
+  IconButtonUsage,
+  IconButtonUsageCode,
+  IconButtonVariants,
+  IconButtonVariantsCode,
+  IconButtonSizes,
+  IconButtonSizesCode,
+  IconButtonDisabled,
+  IconButtonDisabledCode,
+} from './icon-button';
 
 // ── Input ───────────────────────────────────────────────────────────────────
 import {
@@ -285,12 +295,20 @@ export const demoRegistry: Record<string, Demo[]> = {
     },
   ],
   'icon-button': [
+    { name: 'usage', title: 'Usage', component: IconButtonUsage, code: IconButtonUsageCode },
     {
       name: 'variants',
       title: 'Variants',
       description: 'Icon buttons come in four visual variants.',
-      component: ButtonIconOnly,
-      code: ButtonIconOnlyCode,
+      component: IconButtonVariants,
+      code: IconButtonVariantsCode,
+    },
+    { name: 'sizes', title: 'Sizes', component: IconButtonSizes, code: IconButtonSizesCode },
+    {
+      name: 'disabled',
+      title: 'Disabled',
+      component: IconButtonDisabled,
+      code: IconButtonDisabledCode,
     },
   ],
   input: [

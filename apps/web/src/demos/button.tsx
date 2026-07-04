@@ -2,7 +2,6 @@
 
 import { Plus, ArrowRight, Trash2 } from 'lucide-react';
 import { Button } from '@matix/components/button';
-import { IconButton } from '@matix/components/icon-button';
 
 export function ButtonDefault() {
   return <Button variant="solid">Click me</Button>;
@@ -94,34 +93,3 @@ export const ButtonWithIconCode = `import { Plus, ArrowRight, Trash2 } from 'luc
   <Trash2 size="1em" aria-hidden="true" />
   Delete
 </Button>`;
-
-export function ButtonIconOnly() {
-  return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
-      <IconButton variant="solid" aria-label="Add item">
-        <Plus size="1em" aria-hidden="true" />
-      </IconButton>
-      <IconButton variant="outline" aria-label="Next">
-        <ArrowRight size="1em" aria-hidden="true" />
-      </IconButton>
-      <IconButton variant="soft" aria-label="Delete">
-        <Trash2 size="1em" aria-hidden="true" />
-      </IconButton>
-      <IconButton variant="ghost" aria-label="Delete">
-        <Trash2 size="1em" aria-hidden="true" />
-      </IconButton>
-    </div>
-  );
-}
-export const ButtonIconOnlyCode = `import { Plus, ArrowRight, Trash2 } from 'lucide-react';
-import { IconButton } from '@matix/components/icon-button';
-
-<IconButton variant="solid" aria-label="Add item">
-  <Plus size="1em" aria-hidden="true" />
-</IconButton>
-<IconButton variant="outline" aria-label="Next">
-  <ArrowRight size="1em" aria-hidden="true" />
-</IconButton>
-<IconButton variant="ghost" aria-label="Delete">
-  <Trash2 size="1em" aria-hidden="true" />
-</IconButton>`;
