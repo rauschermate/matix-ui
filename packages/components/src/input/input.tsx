@@ -42,7 +42,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             prefix != null && styles.withPrefix,
             suffix != null && styles.withSuffix,
             state.valid === false && styles.invalid,
-            state.valid === false && size === 'sm' && styles.invalidSm,
             animationStyles.transition,
             overrideSx,
           ).className
