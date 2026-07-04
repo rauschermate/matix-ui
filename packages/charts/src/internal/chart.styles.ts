@@ -86,6 +86,19 @@ export const styles = stylex.create({
     strokeWidth: 0,
   },
 
+  areaNoStroke: {
+    strokeWidth: 0,
+  },
+
+  // Gradient fill stops — fade to fully transparent toward the baseline.
+  gradientStopTop: {
+    stopOpacity: 0.35,
+  },
+
+  gradientStopBottom: {
+    stopOpacity: 0,
+  },
+
   // Stacked bands are solid; a bgBase stroke draws the 2px surface gap
   // between segments so neighbors never touch.
   areaFillStacked: {
@@ -248,6 +261,33 @@ export const seriesFill = stylex.create({
   s8: { fill: charts.series8 },
 });
 
+// Solid area fills — the series color nudged a step lighter than its line,
+// so the stroke still reads as the edge. Opaque: overlapping series occlude
+// rather than blend.
+export const seriesAreaSolid = stylex.create({
+  s1: { fill: `color-mix(in oklab, ${charts.series1} 80%, ${colors.bgBase})` },
+  s2: { fill: `color-mix(in oklab, ${charts.series2} 80%, ${colors.bgBase})` },
+  s3: { fill: `color-mix(in oklab, ${charts.series3} 80%, ${colors.bgBase})` },
+  s4: { fill: `color-mix(in oklab, ${charts.series4} 80%, ${colors.bgBase})` },
+  s5: { fill: `color-mix(in oklab, ${charts.series5} 80%, ${colors.bgBase})` },
+  s6: { fill: `color-mix(in oklab, ${charts.series6} 80%, ${colors.bgBase})` },
+  s7: { fill: `color-mix(in oklab, ${charts.series7} 80%, ${colors.bgBase})` },
+  s8: { fill: `color-mix(in oklab, ${charts.series8} 80%, ${colors.bgBase})` },
+});
+
+// Gradient stop colors — the series token drives the <stop>, so theme
+// switches cascade into gradients like everywhere else.
+export const seriesStop = stylex.create({
+  s1: { stopColor: charts.series1 },
+  s2: { stopColor: charts.series2 },
+  s3: { stopColor: charts.series3 },
+  s4: { stopColor: charts.series4 },
+  s5: { stopColor: charts.series5 },
+  s6: { stopColor: charts.series6 },
+  s7: { stopColor: charts.series7 },
+  s8: { stopColor: charts.series8 },
+});
+
 // For HTML swatches (legend, tooltip) — background, not SVG fill.
 export const seriesBg = stylex.create({
   s1: { backgroundColor: charts.series1 },
@@ -259,6 +299,28 @@ export const seriesBg = stylex.create({
   s7: { backgroundColor: charts.series7 },
   s8: { backgroundColor: charts.series8 },
 });
+
+const AREA_SOLID_SLOTS = [
+  seriesAreaSolid.s1,
+  seriesAreaSolid.s2,
+  seriesAreaSolid.s3,
+  seriesAreaSolid.s4,
+  seriesAreaSolid.s5,
+  seriesAreaSolid.s6,
+  seriesAreaSolid.s7,
+  seriesAreaSolid.s8,
+];
+
+const STOP_SLOTS = [
+  seriesStop.s1,
+  seriesStop.s2,
+  seriesStop.s3,
+  seriesStop.s4,
+  seriesStop.s5,
+  seriesStop.s6,
+  seriesStop.s7,
+  seriesStop.s8,
+];
 
 const STROKE_SLOTS = [
   seriesStroke.s1,
@@ -305,4 +367,12 @@ export function fillSlot(index: number): (typeof FILL_SLOTS)[number] {
 
 export function bgSlot(index: number): (typeof BG_SLOTS)[number] {
   return BG_SLOTS[index % SERIES_COUNT];
+}
+
+export function areaSolidSlot(index: number): (typeof AREA_SOLID_SLOTS)[number] {
+  return AREA_SOLID_SLOTS[index % SERIES_COUNT];
+}
+
+export function stopSlot(index: number): (typeof STOP_SLOTS)[number] {
+  return STOP_SLOTS[index % SERIES_COUNT];
 }

@@ -17,6 +17,8 @@ import {
 import {
   AreaChartDefault,
   AreaChartDefaultCode,
+  AreaChartFills,
+  AreaChartFillsCode,
   AreaChartStacked,
   AreaChartStackedCode,
 } from './area-chart';
@@ -679,6 +681,7 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   'area-chart': [
     { name: 'default', title: 'Usage', component: AreaChartDefault, code: AreaChartDefaultCode },
+    { name: 'fills', title: 'Fills', component: AreaChartFills, code: AreaChartFillsCode },
     { name: 'stacked', title: 'Stacked', component: AreaChartStacked, code: AreaChartStackedCode },
   ],
   'bar-chart': [

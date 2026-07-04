@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { bisectNearest, toColumnar } from '../core/data';
@@ -10,7 +10,7 @@ import type { CurveType } from '../core/path';
 import { stackExtent, stackSpans } from '../core/stack';
 import type { ChartSeries, PathPoint } from '../core/types';
 import { Grid, XAxis, YAxis } from '../internal/axes';
-import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { areaSolidSlot, fillSlot, stopSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { Legend } from '../internal/legend';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
@@ -18,12 +18,28 @@ import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
 
+/**
+ * How the filled band under each series looks.
+ * - `'gradient'` — the series color at the top edge, fading to fully
+ *   transparent at the baseline.
+ * - `'opaque'` — the series color at low, uniform opacity; overlapping
+ *   series blend.
+ * - `'solid'` — a step lighter than the line, no transparency; overlapping
+ *   series occlude.
+ */
+export type AreaFill = 'solid' | 'opaque' | 'gradient';
+
 export interface AreaChartProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
   /** Interpolation between points. Default `'curved'`. */
   curve?: CurveType;
+  /**
+   * Fill treatment for the bands. Default `'gradient'`. Ignored when
+   * `stacked` — stacked bands use their own solid treatment.
+   */
+  fill?: AreaFill;
   /**
    * Stack series on top of one another instead of overlaying them. All
    * series must share the same x values, aligned by index. Default false.
@@ -73,6 +89,7 @@ function AreaChartInner({
   series,
   height = 280,
   curve = 'curved',
+  fill = 'gradient',
   stacked = false,
   showXAxis = true,
   showYAxis = true,
@@ -105,6 +122,10 @@ function AreaChartInner({
     sharedSampling: stacked,
   });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
+
+  // Gradient defs need document-unique ids — multiple charts share a page.
+  // useId's colons are stripped: they terminate a `url(#…)` fragment early.
+  const gradientId = useId().replace(/:/g, '');
 
   // Fill + top-edge `d` per series. Keyed on cartesian state, curve, and
   // stacking so hover re-renders reuse the strings.
@@ -173,18 +194,46 @@ function AreaChartInner({
         {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
         {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
+        {!stacked && fill === 'gradient' && (
+          <defs>
+            {Array.from({ length: Math.min(series.length, 8) }, (_, slot) => (
+              <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
+                <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
+              </linearGradient>
+            ))}
+          </defs>
+        )}
+
         {/* Series in index order: earlier series paint below later ones. */}
         <g aria-hidden="true">
           {series.map((s, i) => (
             <g key={s.id}>
-              <path
-                d={geom[i].fill}
-                {...stylex.props(
-                  fillSlot(i),
-                  stacked ? styles.areaFillStacked : styles.areaFill,
-                  animate && styles.fadeEnter,
-                )}
-              />
+              {stacked ? (
+                <path
+                  d={geom[i].fill}
+                  {...stylex.props(
+                    fillSlot(i),
+                    styles.areaFillStacked,
+                    animate && styles.fadeEnter,
+                  )}
+                />
+              ) : fill === 'gradient' ? (
+                <path
+                  d={geom[i].fill}
+                  fill={`url(#${gradientId}-s${i % 8})`}
+                  {...stylex.props(styles.areaNoStroke, animate && styles.fadeEnter)}
+                />
+              ) : (
+                <path
+                  d={geom[i].fill}
+                  {...stylex.props(
+                    fill === 'solid' ? areaSolidSlot(i) : fillSlot(i),
+                    fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
+                    animate && styles.fadeEnter,
+                  )}
+                />
+              )}
               <path
                 d={geom[i].line}
                 pathLength={animate ? 1 : undefined}

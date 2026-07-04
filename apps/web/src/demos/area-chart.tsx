@@ -75,3 +75,17 @@ export const AreaChartStackedCode = `<AreaChart
     { id: 'mobile', label: 'Mobile', data: [/* … */] },
   ]}
 />`;
+
+export function AreaChartFills() {
+  const data = [
+    { x: 0, y: 14 },
+    { x: 1, y: 22 },
+    { x: 2, y: 18 },
+    { x: 3, y: 27 },
+    { x: 4, y: 23 },
+  ];
+  return <AreaChart fill="solid" series={[{ id: 'orders', label: 'Orders', data }]} />;
+}
+export const AreaChartFillsCode = `<AreaChart fill="solid" series={[/* … */]} />
+
+// fill: 'gradient' (default) | 'opaque' | 'solid'`;

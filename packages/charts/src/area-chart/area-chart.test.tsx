@@ -54,6 +54,35 @@ describe('AreaChart', () => {
     expect(container.querySelectorAll('path')).toHaveLength(2);
   });
 
+  it('gradient fill (default) renders per-series linearGradient defs and url() fills', () => {
+    const { container } = render(<AreaChart series={[teamA, teamB]} animate={false} />);
+    const gradients = container.querySelectorAll('linearGradient');
+    expect(gradients).toHaveLength(2);
+    const fillPath = container.querySelector('path[fill^="url(#"]');
+    expect(fillPath).not.toBeNull();
+    const url = fillPath!.getAttribute('fill')!;
+    const id = url.slice('url(#'.length, -1);
+    expect(container.querySelector(`linearGradient[id="${id}"]`)).not.toBeNull();
+  });
+
+  it('solid and opaque fills render no gradient defs', () => {
+    for (const fill of ['solid', 'opaque'] as const) {
+      const { container, unmount } = render(
+        <AreaChart series={[traffic]} fill={fill} animate={false} />,
+      );
+      expect(container.querySelector('linearGradient')).toBeNull();
+      expect(container.querySelector('path[fill^="url("]')).toBeNull();
+      unmount();
+    }
+  });
+
+  it('stacked ignores the fill prop (no gradient defs)', () => {
+    const { container } = render(
+      <AreaChart series={[teamA, teamB]} stacked fill="gradient" animate={false} />,
+    );
+    expect(container.querySelector('linearGradient')).toBeNull();
+  });
+
   it('exposes an accessible role and label', () => {
     render(<AreaChart series={[traffic]} label="Daily traffic" />);
     expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Daily traffic');

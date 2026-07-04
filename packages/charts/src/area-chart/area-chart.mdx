@@ -31,6 +31,31 @@ import { AreaChart } from '@matix/charts/area-chart';
 />
 ```
 
+## Fills
+
+`fill` controls how the band under each line looks: `gradient` (default) fades
+the series color out toward the baseline, `opaque` is a uniform low-opacity
+wash, and `solid` is a step lighter than the line with no transparency.
+
+```tsx live
+<AreaChart
+  fill="solid"
+  series={[
+    {
+      id: 'orders',
+      label: 'Orders',
+      data: [
+        { x: 0, y: 14 },
+        { x: 1, y: 22 },
+        { x: 2, y: 18 },
+        { x: 3, y: 27 },
+        { x: 4, y: 23 },
+      ],
+    },
+  ]}
+/>
+```
+
 ## Stacked
 
 Set `stacked` to accumulate series into bands. All series must share the same x values, aligned by index.
