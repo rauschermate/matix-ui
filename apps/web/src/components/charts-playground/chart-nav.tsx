@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const CHARTS = [
+export const CHARTS = [
   { href: '/charts/line-chart', label: 'Line Chart' },
   { href: '/charts/area-chart', label: 'Area Chart' },
   { href: '/charts/bar-chart', label: 'Bar Chart' },
