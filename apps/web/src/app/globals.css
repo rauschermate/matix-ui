@@ -1885,9 +1885,6 @@ button:not([data-variant]):active {
   flex-shrink: 0;
   position: sticky;
   top: calc(var(--header-height) + 24px);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
 }
 
 .playground-controls-heading {

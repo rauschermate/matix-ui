@@ -2,7 +2,9 @@
 
 import type { BarFill } from '@matix/charts/bar-chart';
 import { BarChart } from '@matix/charts/bar-chart';
-import { formatChangedProps } from '@/components/charts-playground/code-gen';
+import { cartesianControls } from '@/components/charts-playground/cartesian-controls';
+import { buildChartCode, renderSeriesJsx } from '@/components/charts-playground/code-gen';
+import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
   ControlSpec,
   ControlValues,
@@ -28,22 +30,7 @@ const controls: ControlSpec[] = [
     defaultValue: 'solid',
   },
   { type: 'boolean', prop: 'stacked', label: 'Stacked', defaultValue: false },
-  { type: 'number', prop: 'height', label: 'Height', defaultValue: 280, min: 160, max: 480, step: 20 },
-  { type: 'boolean', prop: 'showXAxis', label: 'Show X axis', defaultValue: true },
-  { type: 'boolean', prop: 'showYAxis', label: 'Show Y axis', defaultValue: true },
-  { type: 'boolean', prop: 'showGrid', label: 'Show grid', defaultValue: true },
-  { type: 'boolean', prop: 'showTooltip', label: 'Show tooltip', defaultValue: true },
-  { type: 'boolean', prop: 'showLegend', label: 'Show legend', defaultValue: true },
-  { type: 'boolean', prop: 'animate', label: 'Animate', defaultValue: true },
-  { type: 'boolean', prop: 'showLabel', label: 'Show label', defaultValue: false },
-  {
-    type: 'string',
-    prop: 'label',
-    label: 'Label',
-    getLabel: (values) => (values.showLabel ? 'Label' : 'Label (accessibility only)'),
-    defaultValue: '',
-    placeholder: 'Visits by device',
-  },
+  ...cartesianControls('Visits by device'),
 ];
 
 function renderChart(values: ControlValues) {
@@ -67,30 +54,31 @@ function renderChart(values: ControlValues) {
   );
 }
 
-const DATASET_CODE = `const categories = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
+const datasetCode = renderDataset([
+  [{ name: 'categories', data: categories }],
+  [
+    { name: 'desktop', data: desktop },
+    { name: 'mobile', data: mobile },
+  ],
+]);
 
-const desktop = [45, 52, 48, 61, 58, 67];
-const mobile = [32, 38, 41, 35, 44, 49];`;
+const jsxProps = `categories={categories}\n  ${renderSeriesJsx([
+  { id: 'desktop', label: 'Desktop', varName: 'desktop' },
+  { id: 'mobile', label: 'Mobile', varName: 'mobile' },
+])}`;
 
 function buildCode(values: ControlValues) {
-  const props = formatChangedProps(controls, values);
-  const propsBlock = props ? `\n${props}` : '';
-  return `import { BarChart } from '@matix/charts/bar-chart';
-
-${DATASET_CODE}
-
-<BarChart
-  categories={categories}
-  series={[
-    { id: 'desktop', label: 'Desktop', data: desktop },
-    { id: 'mobile', label: 'Mobile', data: mobile },
-  ]}${propsBlock}
-/>`;
+  return buildChartCode({
+    importName: 'BarChart',
+    importPath: '@matix/charts/bar-chart',
+    datasetCode,
+    jsxProps,
+    controls,
+    values,
+  });
 }
 
 export const barChartConfig: PlaygroundConfig = {
-  componentName: 'BarChart',
-  importPath: '@matix/charts/bar-chart',
   controls,
   renderChart,
   buildCode,

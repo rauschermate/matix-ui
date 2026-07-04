@@ -2,7 +2,8 @@
 
 import type { CurveType } from '@matix/charts';
 import { Sparkline } from '@matix/charts/sparkline';
-import { formatChangedProps } from '@/components/charts-playground/code-gen';
+import { buildChartCode } from '@/components/charts-playground/code-gen';
+import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
   ControlSpec,
   ControlValues,
@@ -78,38 +79,20 @@ function renderChart(values: ControlValues) {
   );
 }
 
-const DATASET_CODE = `const data = [
-  { x: 0, y: 24 },
-  { x: 1, y: 28 },
-  { x: 2, y: 26 },
-  { x: 3, y: 32 },
-  { x: 4, y: 30 },
-  { x: 5, y: 38 },
-  { x: 6, y: 44 },
-  { x: 7, y: 40 },
-  { x: 8, y: 46 },
-  { x: 9, y: 52 },
-  { x: 10, y: 49 },
-  { x: 11, y: 55 },
-  { x: 12, y: 60 },
-  { x: 13, y: 58 },
-];`;
+const datasetCode = renderDataset([[{ name: 'data', data }]]);
 
 function buildCode(values: ControlValues) {
-  const props = formatChangedProps(controls, values);
-  const propsBlock = props ? `\n${props}` : '';
-  return `import { Sparkline } from '@matix/charts/sparkline';
-
-${DATASET_CODE}
-
-<Sparkline
-  data={data}${propsBlock}
-/>`;
+  return buildChartCode({
+    importName: 'Sparkline',
+    importPath: '@matix/charts/sparkline',
+    datasetCode,
+    jsxProps: 'data={data}',
+    controls,
+    values,
+  });
 }
 
 export const sparklineConfig: PlaygroundConfig = {
-  componentName: 'Sparkline',
-  importPath: '@matix/charts/sparkline',
   controls,
   renderChart,
   buildCode,

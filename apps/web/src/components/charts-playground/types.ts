@@ -26,10 +26,6 @@ export type ControlValue = string | number | boolean;
 export type ControlValues = Record<string, ControlValue>;
 
 export interface PlaygroundConfig {
-  /** Display name shown in the page heading, e.g. `'LineChart'`. */
-  componentName: string;
-  /** Subpath import used in the generated code, e.g. `'@matix/charts/line-chart'`. */
-  importPath: string;
   controls: ControlSpec[];
   /** Renders the live chart with the current control values applied as props. */
   renderChart: (values: ControlValues) => ReactNode;
