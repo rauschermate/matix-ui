@@ -1,10 +1,10 @@
 'use client';
 
+import { Checkbox } from '@matix/components/checkbox';
 import { Field } from '@matix/components/field';
 import { Input } from '@matix/components/input';
 import { Select } from '@matix/components/select';
 import { Slider } from '@matix/components/slider';
-import { Switch } from '@matix/components/switch';
 import type { ControlSpec, ControlValue, ControlValues } from './types';
 
 interface ControlsProps {
@@ -53,9 +53,11 @@ function Control({
       );
     case 'boolean':
       return (
-        <Field label={control.label}>
-          <Switch checked={value as boolean} onCheckedChange={(checked) => onChange(checked)} />
-        </Field>
+        <Checkbox
+          label={control.label}
+          checked={value as boolean}
+          onCheckedChange={(checked) => onChange(checked)}
+        />
       );
     case 'number':
       return (
