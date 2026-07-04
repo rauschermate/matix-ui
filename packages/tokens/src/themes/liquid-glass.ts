@@ -1,4 +1,5 @@
 import type { ThemeDefinition } from './types';
+import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 
 function hexToRgb(hex: string): string {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -44,6 +45,7 @@ export const liquidGlassTheme: ThemeDefinition = {
       'radii.lg': '16px',
       'radii.xl': '20px',
       'radii.2xl': '24px',
+      ...chartPaletteLight,
     },
     dark: {
       // Surface — dark thin glass (same bright-only edge, lower alphas)
@@ -75,6 +77,7 @@ export const liquidGlassTheme: ThemeDefinition = {
       'radii.lg': '16px',
       'radii.xl': '20px',
       'radii.2xl': '24px',
+      ...chartPaletteDark,
     },
   },
   controls: [

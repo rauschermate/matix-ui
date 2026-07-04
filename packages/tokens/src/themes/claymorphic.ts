@@ -1,4 +1,5 @@
 import type { ThemeDefinition } from './types';
+import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 
 function hexToRgb(hex: string): string {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -44,6 +45,7 @@ export const claymorphicTheme: ThemeDefinition = {
       'radii.lg': '18px',
       'radii.xl': '22px',
       'radii.2xl': '26px',
+      ...chartPaletteLight,
     },
     dark: {
       'surface.bg': 'linear-gradient(180deg, #3d2a20 0%, #261810 100%)',
@@ -73,6 +75,7 @@ export const claymorphicTheme: ThemeDefinition = {
       'radii.lg': '18px',
       'radii.xl': '22px',
       'radii.2xl': '26px',
+      ...chartPaletteDark,
     },
   },
   controls: [

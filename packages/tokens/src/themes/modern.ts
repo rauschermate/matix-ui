@@ -1,4 +1,5 @@
 import type { ThemeDefinition } from './types';
+import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 
 function adjustLightness(hex: string, amount: number): string {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -44,6 +45,7 @@ export const modernTheme: ThemeDefinition = {
       'surface.borderWidth': '1px',
       'surface.shadow': 'none',
       'surface.innerGlow': 'none',
+      ...chartPaletteLight,
     },
     dark: {
       'colors.accent': '#fafafa',
@@ -62,6 +64,7 @@ export const modernTheme: ThemeDefinition = {
       'surface.borderWidth': '1px',
       'surface.shadow': 'none',
       'surface.innerGlow': 'none',
+      ...chartPaletteDark,
     },
   },
   controls: [
