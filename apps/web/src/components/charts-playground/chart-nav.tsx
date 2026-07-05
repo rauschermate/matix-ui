@@ -9,6 +9,8 @@ export const CHARTS = [
   { href: '/charts/bar-chart', label: 'Bar Chart' },
   { href: '/charts/horizontal-bar-chart', label: 'Horizontal Bar Chart' },
   { href: '/charts/sparkline', label: 'Sparkline' },
+  { href: '/charts/pie-chart', label: 'Pie Chart' },
+  { href: '/charts/donut-chart', label: 'Donut Chart' },
 ];
 
 export function ChartNav() {

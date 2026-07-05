@@ -40,6 +40,14 @@ import {
   SparklineArea,
   SparklineAreaCode,
 } from './sparkline';
+import {
+  PieChartDefault,
+  PieChartDefaultCode,
+  PieChartDonut,
+  PieChartDonutCode,
+  PieChartHalf,
+  PieChartHalfCode,
+} from './pie-chart';
 
 export interface Demo {
   name: string;
@@ -731,5 +739,10 @@ export const demoRegistry: Record<string, Demo[]> = {
   sparkline: [
     { name: 'default', title: 'Usage', component: SparklineDefault, code: SparklineDefaultCode },
     { name: 'area', title: 'Area variant', component: SparklineArea, code: SparklineAreaCode },
+  ],
+  'pie-chart': [
+    { name: 'default', title: 'Usage', component: PieChartDefault, code: PieChartDefaultCode },
+    { name: 'donut', title: 'Donut', component: PieChartDonut, code: PieChartDonutCode },
+    { name: 'half', title: 'Partial sweep', component: PieChartHalf, code: PieChartHalfCode },
   ],
 };

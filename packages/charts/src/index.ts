@@ -12,5 +12,7 @@ export { BarChart } from './bar-chart';
 export type { BarChartProps, BarFill, BarSeries } from './bar-chart';
 export { Sparkline } from './sparkline';
 export type { SparklineProps } from './sparkline';
-export type { ChartPoint, ChartSeries } from './core/types';
+export { PieChart } from './pie-chart';
+export type { PieChartProps } from './pie-chart';
+export type { ChartDatum, ChartPoint, ChartSeries } from './core/types';
 export type { CurveType } from './core/path';

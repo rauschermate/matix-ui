@@ -34,6 +34,36 @@
       "types": "./src/sparkline/index.ts",
       "development": "./src/sparkline/index.ts",
       "default": "./dist/sparkline/index.js"
+    },
+    "./pie-chart": {
+      "types": "./src/pie-chart/index.ts",
+      "development": "./src/pie-chart/index.ts",
+      "default": "./dist/pie-chart/index.js"
+    },
+    "./radial-bar-chart": {
+      "types": "./src/radial-bar-chart/index.ts",
+      "development": "./src/radial-bar-chart/index.ts",
+      "default": "./dist/radial-bar-chart/index.js"
+    },
+    "./radar-chart": {
+      "types": "./src/radar-chart/index.ts",
+      "development": "./src/radar-chart/index.ts",
+      "default": "./dist/radar-chart/index.js"
+    },
+    "./funnel-chart": {
+      "types": "./src/funnel-chart/index.ts",
+      "development": "./src/funnel-chart/index.ts",
+      "default": "./dist/funnel-chart/index.js"
+    },
+    "./treemap": {
+      "types": "./src/treemap/index.ts",
+      "development": "./src/treemap/index.ts",
+      "default": "./dist/treemap/index.js"
+    },
+    "./sankey": {
+      "types": "./src/sankey/index.ts",
+      "development": "./src/sankey/index.ts",
+      "default": "./dist/sankey/index.js"
     }
   },
   "scripts": {
