@@ -1,0 +1,72 @@
+---
+title: RadarChart
+description: Multi-axis comparison over category spokes.
+source: packages/charts/src/radar-chart
+rsc: false
+---
+
+## Import
+
+```tsx
+import { RadarChart } from '@matix/charts/radar-chart';
+```
+
+## Usage
+
+Each series becomes a polygon whose vertices sit on shared category spokes,
+so two profiles can be compared shape-against-shape at a glance.
+
+```tsx live
+<RadarChart
+  categories={['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Style']}
+  series={[
+    { id: 'apollo', label: 'Apollo', data: [80, 70, 60, 90, 75, 65] },
+    { id: 'zephyr', label: 'Zephyr', data: [65, 85, 90, 70, 60, 80] },
+  ]}
+/>
+```
+
+## Single series
+
+A lone series needs no legend — the surrounding heading names it.
+
+```tsx live=single
+<RadarChart
+  categories={['Combat', 'Stealth', 'Support', 'Mobility', 'Defense']}
+  series={[{ id: 'scout', label: 'Scout', data: [40, 90, 55, 85, 45] }]}
+/>
+```
+
+## API Reference
+
+| Prop                 | Type                     | Default | Description                                                  |
+| -------------------- | ------------------------ | ------- | ------------------------------------------------------------ |
+| `categories`         | `readonly string[]`      | —       | Spoke labels, one per axis; fewer than 3 renders nothing     |
+| `series`             | `readonly RadarSeries[]` | —       | Series to plot; `data` aligns index-by-index with categories |
+| `height`             | `number`                 | `280`   | SVG height in px — width is measured from the container      |
+| `max`                | `number`                 | —       | Outer axis value; defaults to a nice bound of the data max   |
+| `levels`             | `number`                 | `4`     | Concentric grid rings                                        |
+| `showGrid`           | `boolean`                | `true`  | Show the ring polygons and spoke lines                       |
+| `showCategoryLabels` | `boolean`                | `true`  | Show the category label at each spoke                        |
+| `showTooltip`        | `boolean`                | `true`  | Show the hover tooltip                                       |
+| `showLegend`         | `boolean`                | `true`  | Show the legend when there are 2+ series                     |
+| `animate`            | `boolean`                | `true`  | Webs bloom open from the center on mount                     |
+| `label`              | `string`                 | —       | Accessible name; defaults to the joined series labels        |
+| `showLabel`          | `boolean`                | `false` | Render `label` as a visible title above the plot             |
+| `sx`                 | `StyleXStyles`           | —       | StyleX style override                                        |
+
+### `RadarSeries`
+
+| Field   | Type                          | Description                                                         |
+| ------- | ----------------------------- | ------------------------------------------------------------------- |
+| `id`    | `string`                      | Stable identity — colors follow this                                |
+| `label` | `string`                      | Legend / tooltip label, falls back to `id`                          |
+| `data`  | `readonly (number \| null)[]` | Values aligned with `categories`; `null` or negative collapses to 0 |
+
+## Accessibility
+
+- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined series labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
+- Grid, spoke, label, and mark elements are `aria-hidden` — the chart's meaning is carried by the accessible name, not by reading individual vertices.
+- Series identity is carried by both color and the legend — never color alone.
+- A `null` or negative value is treated as `0`: its vertex collapses to the center rather than inverting the spoke.
+- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.

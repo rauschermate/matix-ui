@@ -61,6 +61,12 @@ import {
   FunnelChartBare,
   FunnelChartBareCode,
 } from './funnel-chart';
+import {
+  RadarChartDefault,
+  RadarChartDefaultCode,
+  RadarChartSingle,
+  RadarChartSingleCode,
+} from './radar-chart';
 
 export interface Demo {
   name: string;
@@ -788,6 +794,15 @@ export const demoRegistry: Record<string, Demo[]> = {
       title: 'Without labels',
       component: FunnelChartBare,
       code: FunnelChartBareCode,
+    },
+  ],
+  'radar-chart': [
+    { name: 'default', title: 'Usage', component: RadarChartDefault, code: RadarChartDefaultCode },
+    {
+      name: 'single',
+      title: 'Single series',
+      component: RadarChartSingle,
+      code: RadarChartSingleCode,
     },
   ],
 };
