@@ -169,7 +169,12 @@ export function MobileNav({
               </>
             ) : level === 'charts' ? (
               <>
-                <Button variant="ghost" size="sm" sx={styles.backButton} onClick={() => setLevel('root')}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  sx={styles.backButton}
+                  onClick={() => setLevel('root')}
+                >
                   <ChevronLeft size={16} aria-hidden="true" />
                   Back
                 </Button>

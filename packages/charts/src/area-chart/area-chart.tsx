@@ -228,9 +228,7 @@ function AreaChartInner({
           ))}
         </g>
 
-        {showTooltip && hover && (
-          <HoverMarks hover={hover} plot={plot} />
-        )}
+        {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
       </svg>
 
       {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}

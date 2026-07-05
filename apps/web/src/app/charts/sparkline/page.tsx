@@ -12,8 +12,8 @@ export default function SparklinePlaygroundPage() {
       <header className="docs-header">
         <h1 className="docs-title">Sparkline</h1>
         <p className="docs-description">
-          An inline, fixed-size trend chart for stat tiles and tables. Renders as a compact line
-          or area with curved or straight interpolation, without axes or a legend.
+          An inline, fixed-size trend chart for stat tiles and tables. Renders as a compact line or
+          area with curved or straight interpolation, without axes or a legend.
         </p>
       </header>
 

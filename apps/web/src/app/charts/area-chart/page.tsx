@@ -13,8 +13,8 @@ export default function AreaChartPlaygroundPage() {
         <h1 className="docs-title">Area Chart</h1>
         <p className="docs-description">
           Filled multi-series chart with solid, opaque, or gradient fills, and optional stacking
-          into bands. Adjust the props on the right to see the live chart and generated code
-          update together.
+          into bands. Adjust the props on the right to see the live chart and generated code update
+          together.
         </p>
       </header>
 

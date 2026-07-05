@@ -15,7 +15,9 @@ function serializeArray(data: unknown[]): string {
     return `[${data.map(serializePrimitive).join(', ')}]`;
   }
   const rows = (data as Record<string, unknown>[]).map((item) => {
-    const entries = Object.entries(item).map(([key, value]) => `${key}: ${serializePrimitive(value)}`);
+    const entries = Object.entries(item).map(
+      ([key, value]) => `${key}: ${serializePrimitive(value)}`,
+    );
     return `  { ${entries.join(', ')} },`;
   });
   return `[\n${rows.join('\n')}\n]`;
@@ -28,6 +30,8 @@ function serializeArray(data: unknown[]): string {
  */
 export function renderDataset(groups: DatasetVar[][]): string {
   return groups
-    .map((group) => group.map(({ name, data }) => `const ${name} = ${serializeArray(data)};`).join('\n'))
+    .map((group) =>
+      group.map(({ name, data }) => `const ${name} = ${serializeArray(data)};`).join('\n'),
+    )
     .join('\n\n');
 }

@@ -64,7 +64,10 @@ function renderChart(values: ControlValues) {
   );
 }
 
-const datasetCode = renderDataset([[{ name: 'revenue', data: revenue }], [{ name: 'cost', data: cost }]]);
+const datasetCode = renderDataset([
+  [{ name: 'revenue', data: revenue }],
+  [{ name: 'cost', data: cost }],
+]);
 
 const jsxProps = renderSeriesJsx([
   { id: 'revenue', label: 'Revenue', varName: 'revenue' },

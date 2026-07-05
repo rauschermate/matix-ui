@@ -1148,13 +1148,13 @@ jobs:
 > `@matix/core` < 2.5 KB. The 5 KB per-component budget stands, with documented exceptions
 > for `date-picker` / `date-range-picker` in `scripts/check-bundle-size.mjs`.
 
-| Package                       | Budget (minified + gzipped)                      |
-| ----------------------------- | ------------------------------------------------ |
-| `@matix/tokens`               | < 0 KB (compiles away)                           |
-| `@matix/core`                 | < 2 KB                                           |
-| Any single component          | < 5 KB (excluding peers)                         |
+| Package                       | Budget (minified + gzipped)                       |
+| ----------------------------- | ------------------------------------------------- |
+| `@matix/tokens`               | < 0 KB (compiles away)                            |
+| `@matix/core`                 | < 2 KB                                            |
+| Any single component          | < 5 KB (excluding peers)                          |
 | `@matix/charts` (per chart)   | < 5 KB marginal; 15 KB package total incl. engine |
-| Full library (all components) | < 45 KB                                          |
+| Full library (all components) | < 45 KB                                           |
 
 ---
 
