@@ -121,6 +121,22 @@ describe('barPath', () => {
     expect(barPath(0, 0, 10, 0, 4)).toBe('');
     expect(barPath(0, 0, -5, 10, 4)).toBe('');
   });
+
+  it('rounds only the right for positive horizontal bars', () => {
+    const d = barPath(10, 20, 30, 40, 4, 'right');
+    expect(d).toBe('M10,20L36,20Q40,20,40,24L40,56Q40,60,36,60L10,60Z');
+  });
+
+  it('rounds only the left for negative horizontal bars', () => {
+    const d = barPath(10, 20, 30, 40, 4, 'left');
+    expect(d).toBe('M14,20L40,20L40,60L14,60Q10,60,10,56L10,24Q10,20,14,20Z');
+  });
+
+  it('clamps horizontal-end radius to half height and to width', () => {
+    // height 6 → r 3; width 2 → r 2
+    expect(barPath(0, 0, 100, 6, 10, 'right')).toContain('Q100,0,100,3');
+    expect(barPath(0, 0, 2, 100, 10, 'right')).toContain('Q2,0,2,2');
+  });
 });
 
 describe('areaPath', () => {

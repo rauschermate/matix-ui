@@ -29,6 +29,8 @@ import {
   BarChartFillsCode,
   BarChartGrouped,
   BarChartGroupedCode,
+  BarChartHorizontal,
+  BarChartHorizontalCode,
   BarChartStacked,
   BarChartStackedCode,
 } from './bar-chart';
@@ -719,6 +721,12 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: BarChartGroupedCode,
     },
     { name: 'stacked', title: 'Stacked', component: BarChartStacked, code: BarChartStackedCode },
+    {
+      name: 'horizontal',
+      title: 'Horizontal orientation',
+      component: BarChartHorizontal,
+      code: BarChartHorizontalCode,
+    },
   ],
   sparkline: [
     { name: 'default', title: 'Usage', component: SparklineDefault, code: SparklineDefaultCode },

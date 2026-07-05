@@ -27,6 +27,11 @@ const growY = stylex.keyframes({
   to: { transform: 'scaleY(1)' },
 });
 
+const growX = stylex.keyframes({
+  from: { transform: 'scaleX(0)' },
+  to: { transform: 'scaleX(1)' },
+});
+
 export const styles = stylex.create({
   // ── Layout ─────────────────────────────────────────────────────────
   container: {
@@ -136,6 +141,25 @@ export const styles = stylex.create({
   // Negative bars grow downward from the zero baseline (their top edge).
   barEnterFromTop: {
     transformOrigin: 'top',
+  },
+
+  // Horizontal orientation: bars grow rightward from the zero baseline.
+  barEnterX: {
+    transformBox: 'fill-box',
+    transformOrigin: 'left',
+    animationName: growX,
+    animationDuration: {
+      default: motion.durationLazy,
+      [NO_MOTION]: '0s',
+    },
+    animationTimingFunction: motion.easingEnter,
+    animationFillMode: 'both',
+  },
+
+  // Negative horizontal bars grow leftward from the zero baseline (their
+  // right edge).
+  barEnterFromRight: {
+    transformOrigin: 'right',
   },
 
   // Stagger for bar groups — dynamic per index, capped by the caller.

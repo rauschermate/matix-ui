@@ -93,8 +93,9 @@ export function linePath(points: readonly PathPoint[], curve: CurveType = 'strai
 
 /**
  * SVG `d` for a bar with the value end rounded (dataviz spec: rounded
- * data-ends, square baseline). `end: 'top'` for positive bars, `'bottom'`
- * for negative. Radius clamps to fit thin or short bars.
+ * data-ends, square baseline). `end` names the rounded side: `'top'`/`'bottom'`
+ * for vertical bars (positive/negative), `'right'`/`'left'` for horizontal
+ * bars (positive/negative). Radius clamps to fit thin or short bars.
  */
 export function barPath(
   x: number,
@@ -102,10 +103,15 @@ export function barPath(
   width: number,
   height: number,
   radius: number,
-  end: 'top' | 'bottom' = 'top',
+  end: 'top' | 'bottom' | 'left' | 'right' = 'top',
 ): string {
   if (width <= 0 || height <= 0) return '';
-  const r = f(Math.min(radius, width / 2, height));
+  // The two rounded corners share one edge — clamp so they can't overlap
+  // along it (half that edge's length), and never exceed the other extent.
+  const r =
+    end === 'top' || end === 'bottom'
+      ? f(Math.min(radius, width / 2, height))
+      : f(Math.min(radius, height / 2, width));
   const x0 = f(x);
   const x1 = f(x + width);
   const y0 = f(y);
@@ -114,7 +120,13 @@ export function barPath(
   if (end === 'top') {
     return `M${x0},${y1}L${x0},${f(y + r)}Q${x0},${y0},${f(x + r)},${y0}L${f(x + width - r)},${y0}Q${x1},${y0},${x1},${f(y + r)}L${x1},${y1}Z`;
   }
-  return `M${x0},${y0}L${x1},${y0}L${x1},${f(y + height - r)}Q${x1},${y1},${f(x + width - r)},${y1}L${f(x + r)},${y1}Q${x0},${y1},${x0},${f(y + height - r)}Z`;
+  if (end === 'bottom') {
+    return `M${x0},${y0}L${x1},${y0}L${x1},${f(y + height - r)}Q${x1},${y1},${f(x + width - r)},${y1}L${f(x + r)},${y1}Q${x0},${y1},${x0},${f(y + height - r)}Z`;
+  }
+  if (end === 'right') {
+    return `M${x0},${y0}L${f(x + width - r)},${y0}Q${x1},${y0},${x1},${f(y + r)}L${x1},${f(y + height - r)}Q${x1},${y1},${f(x + width - r)},${y1}L${x0},${y1}Z`;
+  }
+  return `M${f(x + r)},${y0}L${x1},${y0}L${x1},${y1}L${f(x + r)},${y1}Q${x0},${y1},${x0},${f(y + height - r)}L${x0},${f(y + r)}Q${x0},${y0},${f(x + r)},${y0}Z`;
 }
 
 /**

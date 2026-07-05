@@ -69,3 +69,18 @@ export function BarChartFills() {
 export const BarChartFillsCode = `<BarChart fill="light" categories={[/* … */]} series={[/* … */]} />
 
 // fill: 'solid' (default) | 'light' | 'gradient'`;
+
+export function BarChartHorizontal() {
+  return (
+    <BarChart
+      orientation="horizontal"
+      categories={['Support', 'Sales', 'Engineering', 'Marketing']}
+      series={[{ id: 'headcount', label: 'Headcount', data: [12, 18, 34, 9] }]}
+    />
+  );
+}
+export const BarChartHorizontalCode = `<BarChart
+  orientation="horizontal"
+  categories={['Support', 'Sales', 'Engineering', 'Marketing']}
+  series={[{ id: 'headcount', label: 'Headcount', data: [12, 18, 34, 9] }]}
+/>`;

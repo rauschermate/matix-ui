@@ -7,6 +7,7 @@ export const CHARTS = [
   { href: '/charts/line-chart', label: 'Line Chart' },
   { href: '/charts/area-chart', label: 'Area Chart' },
   { href: '/charts/bar-chart', label: 'Bar Chart' },
+  { href: '/charts/horizontal-bar-chart', label: 'Horizontal Bar Chart' },
   { href: '/charts/sparkline', label: 'Sparkline' },
 ];
 
