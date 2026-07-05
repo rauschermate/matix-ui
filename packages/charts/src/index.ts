@@ -14,5 +14,7 @@ export { Sparkline } from './sparkline';
 export type { SparklineProps } from './sparkline';
 export { PieChart } from './pie-chart';
 export type { PieChartProps } from './pie-chart';
+export { RadialBarChart } from './radial-bar-chart';
+export type { RadialBarChartProps } from './radial-bar-chart';
 export type { ChartDatum, ChartPoint, ChartSeries } from './core/types';
 export type { CurveType } from './core/path';

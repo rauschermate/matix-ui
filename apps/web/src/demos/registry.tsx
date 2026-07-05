@@ -48,6 +48,12 @@ import {
   PieChartHalf,
   PieChartHalfCode,
 } from './pie-chart';
+import {
+  RadialBarChartDefault,
+  RadialBarChartDefaultCode,
+  RadialBarChartGauge,
+  RadialBarChartGaugeCode,
+} from './radial-bar-chart';
 
 export interface Demo {
   name: string;
@@ -744,5 +750,19 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'default', title: 'Usage', component: PieChartDefault, code: PieChartDefaultCode },
     { name: 'donut', title: 'Donut', component: PieChartDonut, code: PieChartDonutCode },
     { name: 'half', title: 'Partial sweep', component: PieChartHalf, code: PieChartHalfCode },
+  ],
+  'radial-bar-chart': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: RadialBarChartDefault,
+      code: RadialBarChartDefaultCode,
+    },
+    {
+      name: 'gauge',
+      title: 'Gauge',
+      component: RadialBarChartGauge,
+      code: RadialBarChartGaugeCode,
+    },
   ],
 };

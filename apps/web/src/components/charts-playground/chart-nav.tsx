@@ -11,6 +11,7 @@ export const CHARTS = [
   { href: '/charts/sparkline', label: 'Sparkline' },
   { href: '/charts/pie-chart', label: 'Pie Chart' },
   { href: '/charts/donut-chart', label: 'Donut Chart' },
+  { href: '/charts/radial-bar-chart', label: 'Radial Bar Chart' },
 ];
 
 export function ChartNav() {
