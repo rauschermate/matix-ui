@@ -55,6 +55,12 @@ import {
   RadialBarChartGaugeCode,
 } from './radial-bar-chart';
 import { TreemapDefault, TreemapDefaultCode, TreemapBare, TreemapBareCode } from './treemap';
+import {
+  FunnelChartDefault,
+  FunnelChartDefaultCode,
+  FunnelChartBare,
+  FunnelChartBareCode,
+} from './funnel-chart';
 
 export interface Demo {
   name: string;
@@ -769,5 +775,19 @@ export const demoRegistry: Record<string, Demo[]> = {
   treemap: [
     { name: 'default', title: 'Usage', component: TreemapDefault, code: TreemapDefaultCode },
     { name: 'bare', title: 'Without cell labels', component: TreemapBare, code: TreemapBareCode },
+  ],
+  'funnel-chart': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: FunnelChartDefault,
+      code: FunnelChartDefaultCode,
+    },
+    {
+      name: 'bare',
+      title: 'Without labels',
+      component: FunnelChartBare,
+      code: FunnelChartBareCode,
+    },
   ],
 };

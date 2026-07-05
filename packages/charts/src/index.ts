@@ -18,5 +18,7 @@ export { RadialBarChart } from './radial-bar-chart';
 export type { RadialBarChartProps } from './radial-bar-chart';
 export { Treemap } from './treemap';
 export type { TreemapProps } from './treemap';
+export { FunnelChart } from './funnel-chart';
+export type { FunnelChartProps } from './funnel-chart';
 export type { ChartDatum, ChartPoint, ChartSeries } from './core/types';
 export type { CurveType } from './core/path';

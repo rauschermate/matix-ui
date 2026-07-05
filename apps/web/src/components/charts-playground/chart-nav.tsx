@@ -13,6 +13,7 @@ export const CHARTS = [
   { href: '/charts/donut-chart', label: 'Donut Chart' },
   { href: '/charts/radial-bar-chart', label: 'Radial Bar Chart' },
   { href: '/charts/treemap', label: 'Treemap' },
+  { href: '/charts/funnel-chart', label: 'Funnel Chart' },
 ];
 
 export function ChartNav() {
