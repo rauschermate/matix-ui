@@ -40,3 +40,15 @@ export function useHoverIndex(
 
   return [index, { onPointerMove, onPointerLeave }];
 }
+
+/**
+ * Mark-level hover for charts whose targets are discrete shapes (pie
+ * slices, funnel segments, treemap cells, sankey nodes/links) rather than
+ * positions along an axis — each mark reports itself on pointerenter and
+ * the chart clears on pointerleave. Same useState justification as
+ * useHoverIndex above.
+ */
+export function useHoverTarget(): [number | null, (index: number | null) => void] {
+  const [index, setIndex] = useState<number | null>(null);
+  return [index, setIndex];
+}

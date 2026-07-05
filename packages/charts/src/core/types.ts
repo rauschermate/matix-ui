@@ -15,3 +15,15 @@ export interface ChartSeries {
 
 /** Screen-space polyline with `null` gaps, ready for path building. */
 export type PathPoint = { x: number; y: number } | null;
+
+/**
+ * One categorical datum for part-to-whole charts (pie, radial bar, funnel,
+ * treemap). Values are magnitudes — non-positive entries are skipped.
+ */
+export interface ChartDatum {
+  /** Stable identity — colors follow the datum, never its position. */
+  id: string;
+  /** Legend / tooltip label. Falls back to `id`. */
+  label?: string;
+  value: number;
+}

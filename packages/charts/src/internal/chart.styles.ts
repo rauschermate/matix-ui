@@ -32,6 +32,13 @@ const growX = stylex.keyframes({
   to: { transform: 'scaleX(1)' },
 });
 
+// Radial charts bloom from their center. Never from scale(0) — sub-0.85
+// starts read as popping, not settling.
+const bloomIn = stylex.keyframes({
+  from: { transform: 'scale(0.85)', opacity: 0 },
+  to: { transform: 'scale(1)', opacity: 1 },
+});
+
 export const styles = stylex.create({
   // ── Layout ─────────────────────────────────────────────────────────
   container: {
@@ -160,6 +167,20 @@ export const styles = stylex.create({
   // right edge).
   barEnterFromRight: {
     transformOrigin: 'right',
+  },
+
+  // Applied to the marks <g> of radial charts, which center their geometry
+  // in the viewBox — so view-box center and chart center coincide.
+  bloomEnter: {
+    transformBox: 'view-box',
+    transformOrigin: 'center',
+    animationName: bloomIn,
+    animationDuration: {
+      default: motion.durationSlow,
+      [NO_MOTION]: '0s',
+    },
+    animationTimingFunction: motion.easingEnter,
+    animationFillMode: 'both',
   },
 
   // Stagger for bar groups — dynamic per index, capped by the caller.
