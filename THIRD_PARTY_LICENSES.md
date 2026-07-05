@@ -1,6 +1,6 @@
 # Third-party licenses
 
-## d3 (github.com/d3/d3-array, d3-scale, d3-shape)
+## d3 (github.com/d3/d3-array, d3-scale, d3-shape, d3-hierarchy, d3-sankey)
 
 Portions of `@matix/charts` port algorithms from d3 modules:
 
@@ -8,6 +8,10 @@ Portions of `@matix/charts` port algorithms from d3 modules:
 - `packages/charts/src/core/band-scale.ts` — band step/padding math, ported from `d3-scale`
 - `packages/charts/src/core/path.ts` — Fritsch–Carlson monotone-cubic tangents, ported from `d3-shape` (monotoneX)
 - `packages/charts/src/core/time.ts` — tick-interval selection strategy modeled on `d3-time`
+- `packages/charts/src/core/treemap.ts` — squarified tiling, ported from `d3-hierarchy` (treemapSquarify / Bruls–Huizing–van Wijk)
+- `packages/charts/src/core/sankey.ts` — layer assignment, node sizing, and crossing-reduction relaxation, ported from `d3-sankey`
+
+The same ISC license (below) covers all of the above d3 modules.
 
 The upstream license is reproduced in full below:
 

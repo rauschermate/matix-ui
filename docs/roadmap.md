@@ -32,9 +32,10 @@ and registry still deferred.
 
 - `@matix/charts` — **decided 2026-07-03**: custom zero-dependency SVG engine
   (uPlot plan dropped; see `docs/research/charting-library-evaluation.md`).
-  v1 = LineChart, AreaChart, BarChart, Sparkline. v1.1 = remaining SVG-viable
-  types (donut/pie, radar, radial, funnel, treemap, sankey). v2 = canvas tier
-  for large scatter / dense heatmap / streaming.
+  v1 = LineChart, AreaChart, BarChart, Sparkline (shipped). v1.1 = remaining
+  SVG-viable types — pie/donut, radial bar/gauge, radar, funnel, treemap,
+  sankey, plus horizontal bars (**shipped on the `chart-v2` branch**). v2 =
+  canvas tier for large scatter / dense heatmap / streaming (still deferred).
 - `@matix/cli` prints "coming soon" — no `init` / `add` / `diff` commands.
 - `apps/registry` is an empty directory; there is no registry API anywhere, so
   the "Option B: copy-paste registry" distribution mode (and the "own your

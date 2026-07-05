@@ -124,9 +124,12 @@ Architecture: **custom zero-dependency SVG engine** as recommended above.
 Scope, decided:
 
 - **v1** — core SVG engine + the four Tier 1 charts: **Line, Area, Bar,
-  Sparkline**.
-- **v1.1** — all remaining SVG-viable (✅) types: Donut/Pie, RadialBar/Gauge,
-  Radar, Funnel, Treemap, Sankey, horizontal bars.
+  Sparkline**. _Shipped._
+- **v1.1** — all remaining SVG-viable (✅) types: **Pie/Donut, RadialBar/Gauge,
+  Radar, Funnel, Treemap, Sankey**, plus horizontal bars. _Shipped._ The
+  shared engine grew a polar/arc core (`core/arc.ts`, `core/polar.ts`) and two
+  layout algorithms (`core/treemap.ts` squarify, `core/sankey.ts`); the whole
+  package is ~26KB gz across eleven charts, each under the 5KB marginal budget.
 - **v2** — canvas tier for the types that genuinely require it (large
   scatter/bubble, dense heatmaps, tick-level candlestick, real-time
   streaming). Renderer choice (uPlot vs custom) decided then; the `uplot`

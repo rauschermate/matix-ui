@@ -104,7 +104,7 @@ export function computeSankey(
   });
 
   // Node throughput = max(total in, total out).
-  const value = new Array<number>(n).fill(0);
+  const value = Array.from<number>({ length: n }, () => 0);
   for (let i = 0; i < n; i++) {
     let inSum = 0;
     let outSum = 0;
@@ -115,7 +115,7 @@ export function computeSankey(
 
   // Layer = longest path from any source. Relax target = max(source + 1),
   // capped at n sweeps so a stray cycle can't loop forever.
-  const layer = new Array<number>(n).fill(0);
+  const layer = Array.from<number>({ length: n }, () => 0);
   for (let k = 0; k < n; k++) {
     let changed = false;
     for (const l of links) {
@@ -134,8 +134,8 @@ export function computeSankey(
   }
 
   const columnX = maxLayer > 0 ? (width - nodeWidth) / maxLayer : 0;
-  const x0 = new Array<number>(n);
-  const x1 = new Array<number>(n);
+  const x0 = Array.from<number>({ length: n }, () => 0);
+  const x1 = Array.from<number>({ length: n }, () => 0);
   for (let i = 0; i < n; i++) {
     x0[i] = layer[i] * columnX;
     x1[i] = x0[i] + nodeWidth;
@@ -157,8 +157,8 @@ export function computeSankey(
   if (!Number.isFinite(ky) || ky <= 0) ky = 1;
 
   const nodeHeight = value.map((v) => Math.max(v * ky, 0));
-  const y0 = new Array<number>(n).fill(0);
-  const y1 = new Array<number>(n).fill(0);
+  const y0 = Array.from<number>({ length: n }, () => 0);
+  const y1 = Array.from<number>({ length: n }, () => 0);
 
   // Seed each column top-to-bottom in input order, then center it.
   for (const col of columns) {
@@ -252,8 +252,8 @@ export function computeSankey(
   // Stack ribbons on each node edge, ordered by the opposite end's center so
   // ribbons fan out without needless crossings.
   const linkWidth = links.map((l) => l.value * ky);
-  const sourceY = new Array<number>(links.length).fill(0);
-  const targetY = new Array<number>(links.length).fill(0);
+  const sourceY = Array.from<number>({ length: links.length }, () => 0);
+  const targetY = Array.from<number>({ length: links.length }, () => 0);
   for (let i = 0; i < n; i++) {
     const outs = outLinks[i]
       .slice()
