@@ -3,17 +3,17 @@
 import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { arcCentroid, arcPath } from '../core/arc';
-import type { ArcOptions } from '../core/arc';
+import { arcLinePath } from '../core/arc';
 import { formatValue } from '../core/format';
-import { degreesToRadians } from '../core/polar';
+import { degreesToRadians, polarToCartesian } from '../core/polar';
 import type { ChartDatum, ChartSeries } from '../core/types';
-import { fillSlot, styles } from '../internal/chart.styles';
+import { strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { styles as localStyles } from './pie-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -35,7 +35,7 @@ export interface PieChartProps {
   endAngle?: number;
   showTooltip?: boolean;
   showLegend?: boolean;
-  /** Slices bloom in from the center. Default true. */
+  /** Slices sweep in clockwise, staggered around the disc. Default true. */
   animate?: boolean;
   /** Accessible name. Defaults to the joined slice labels. */
   label?: string;
@@ -49,7 +49,12 @@ interface SliceMark {
   key: string;
   /** Index into `data` — color slot and tooltip identity. */
   index: number;
+  /** Draw order among rendered slices — drives the clockwise stagger. */
+  order: number;
+  /** Stroked arc at the ring's mid-radius; stroke width carries the ring thickness. */
   d: string;
+  /** Ring thickness in px — full radius for a pie, the band for a donut. */
+  thickness: number;
   centroid: { x: number; y: number };
   value: number;
   share: number;
@@ -158,13 +163,22 @@ function PieChartInner({
         {...stylex.props(styles.svg)}
         {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
       >
-        <g aria-hidden="true" {...stylex.props(animate && styles.bloomEnter)}>
+        <g aria-hidden="true">
           {slices.map((slice) => (
             <path
               key={slice.key}
               d={slice.d}
+              pathLength={1}
               {...(showTooltip ? { onPointerEnter: () => setHover(slice.index) } : {})}
-              {...stylex.props(styles.bar, fillSlot(slice.index))}
+              {...stylex.props(
+                localStyles.slice,
+                localStyles.sliceWidth(slice.thickness),
+                strokeSlot(slice.index),
+                // Each slice draws in clockwise from its start angle; the
+                // per-slice delay makes the fill sweep around the disc.
+                animate && styles.lineEnter,
+                animate && styles.enterDelay(Math.min(slice.order * 60, 300)),
+              )}
             />
           ))}
         </g>
@@ -214,36 +228,41 @@ function computeSlices(options: SliceLayoutOptions): SliceMark[] {
   const cy = height / 2;
   const pad = degreesToRadians(Math.max(0, options.paddingAngle));
 
+  // Slices are stroked arcs at the ring's mid-radius: stroke width carries
+  // the ring thickness (the full radius for a pie, the band for a donut), so
+  // each slice can draw in clockwise like a radial bar. The butt cap is
+  // radial, giving the same crisp sector edges a filled wedge would.
+  const midRadius = (inner + outer) / 2;
+  const thickness = outer - inner;
+
   const positive = data
     .map((d, index) => ({ ...d, index }))
     .filter((d) => Number.isFinite(d.value) && d.value > 0);
   const total = positive.reduce((sum, d) => sum + d.value, 0);
-  if (total <= 0 || outer <= 0) return [];
+  if (total <= 0 || outer <= 0 || thickness <= 0) return [];
 
-  const a0 = degreesToRadians(options.startAngle);
-  const sweepTotal = degreesToRadians(options.endAngle) - a0;
+  const start = degreesToRadians(options.startAngle);
+  const sweepTotal = degreesToRadians(options.endAngle) - start;
 
   const slices: SliceMark[] = [];
-  let cursor = a0;
+  let cursor = start;
   for (const datum of positive) {
     const share = datum.value / total;
-    const arc: ArcOptions = {
-      cx,
-      cy,
-      innerRadius: inner,
-      outerRadius: outer,
-      startAngle: cursor,
-      endAngle: cursor + share * sweepTotal,
-      padAngle: pad,
-    };
-    cursor = arc.endAngle;
-    const d = arcPath(arc);
+    const segStart = cursor;
+    const segEnd = cursor + share * sweepTotal;
+    cursor = segEnd;
+    // Inset both edges by half the pad so neighbouring slices separate.
+    const a0 = segStart + pad / 2;
+    const a1 = segEnd - pad / 2;
+    const d = arcLinePath(cx, cy, midRadius, a0, a1);
     if (d === '') continue; // consumed by its own padding
     slices.push({
       key: datum.id,
       index: datum.index,
+      order: slices.length,
       d,
-      centroid: arcCentroid(arc),
+      thickness,
+      centroid: polarToCartesian(cx, cy, midRadius, (a0 + a1) / 2),
       value: datum.value,
       share,
       label: datum.label ?? datum.id,

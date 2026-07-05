@@ -48,17 +48,23 @@ describe('PieChart', () => {
     expect(slicePaths(container)).toHaveLength(0);
   });
 
-  it('a single-datum full circle closes into a disc, and a donut into a ring', () => {
+  it('renders a full-radius stroke for a pie and a thinner band for a donut', () => {
+    // Slices are stroked arcs; the ring thickness rides in the stroke width
+    // (StyleX emits it as an inline custom property jsdom can read directly).
+    const strokeWidth = (el: Element) =>
+      Number(/--x-strokeWidth:\s*([\d.]+)/.exec(el.getAttribute('style') ?? '')?.[1] ?? 'NaN');
+
     const { container, rerender } = render(
       <PieChart data={[{ id: 'all', value: 1 }]} animate={false} />,
     );
-    const disc = slicePaths(container)[0].getAttribute('d') ?? '';
-    expect(disc.match(/M/g)).toHaveLength(1);
+    const pieWidth = strokeWidth(slicePaths(container)[0]);
+    expect(pieWidth).toBeGreaterThan(0);
 
     rerender(<PieChart data={[{ id: 'all', value: 1 }]} innerRadius={0.6} animate={false} />);
-    const ring = slicePaths(container)[0].getAttribute('d') ?? '';
-    // Ring = outer subpath + counter-wound inner subpath for the hole.
-    expect(ring.match(/M/g)).toHaveLength(2);
+    const donutWidth = strokeWidth(slicePaths(container)[0]);
+    // A donut's band is thinner than a pie's full radius at the same size.
+    expect(donutWidth).toBeLessThan(pieWidth);
+    expect(donutWidth).toBeGreaterThan(0);
   });
 
   it('exposes an accessible name from label, falling back to slice labels', () => {
