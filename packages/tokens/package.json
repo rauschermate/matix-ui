@@ -60,6 +60,10 @@
       "development": "./src/themes/density-comfortable.ts",
       "default": "./src/themes/density-comfortable.ts"
     },
+    "./base-palette": {
+      "development": "./src/base-palette.ts",
+      "default": "./src/base-palette.ts"
+    },
     "./themes/types": {
       "development": "./src/themes/types.ts",
       "default": "./src/themes/types.ts"

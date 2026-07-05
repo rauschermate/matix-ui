@@ -26,7 +26,7 @@ describe('Badge', () => {
   });
 
   it('renders all sizes', () => {
-    const sizes = ['sm', 'md'] as const;
+    const sizes = ['sm', 'md', 'lg'] as const;
     for (const size of sizes) {
       const { unmount } = render(<Badge size={size}>Badge {size}</Badge>);
       expect(screen.getByText(`Badge ${size}`)).toBeDefined();

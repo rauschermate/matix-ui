@@ -82,6 +82,7 @@ export function getDocFull(slug: string): DocFull | null {
 
 const CATEGORY_MAP: Record<string, string> = {
   button: 'Foundation',
+  'icon-button': 'Foundation',
   toggle: 'Foundation',
   separator: 'Foundation',
   badge: 'Foundation',

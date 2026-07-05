@@ -13,7 +13,7 @@ import { IconButton } from '@matix/components/icon-button';
 
 ## Usage
 
-```tsx live
+```tsx live=usage
 import { Plus } from 'lucide-react';
 
 <IconButton aria-label="Add item">
@@ -25,28 +25,28 @@ import { Plus } from 'lucide-react';
 
 Icon buttons come in four visual variants.
 
-```tsx live
-import { Settings } from 'lucide-react';
+```tsx live=variants
+import { Plus, ArrowRight, Trash2 } from 'lucide-react';
 
 <div style={{ display: 'flex', gap: 8 }}>
-  <IconButton variant="solid" aria-label="Settings">
-    <Settings size="1em" />
+  <IconButton variant="solid" aria-label="Add item">
+    <Plus size="1em" aria-hidden="true" />
   </IconButton>
-  <IconButton variant="outline" aria-label="Settings">
-    <Settings size="1em" />
+  <IconButton variant="outline" aria-label="Next">
+    <ArrowRight size="1em" aria-hidden="true" />
   </IconButton>
-  <IconButton variant="ghost" aria-label="Settings">
-    <Settings size="1em" />
+  <IconButton variant="soft" aria-label="Delete">
+    <Trash2 size="1em" aria-hidden="true" />
   </IconButton>
-  <IconButton variant="soft" aria-label="Settings">
-    <Settings size="1em" />
+  <IconButton variant="ghost" aria-label="Delete">
+    <Trash2 size="1em" aria-hidden="true" />
   </IconButton>
 </div>;
 ```
 
 ## Sizes
 
-```tsx live
+```tsx live=sizes
 import { Trash2 } from 'lucide-react';
 
 <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -67,7 +67,7 @@ import { Trash2 } from 'lucide-react';
 
 ## Disabled
 
-```tsx live
+```tsx live=disabled
 import { Star } from 'lucide-react';
 
 <div style={{ display: 'flex', gap: 8 }}>
@@ -87,7 +87,7 @@ import { Star } from 'lucide-react';
 
 Use the `sx` prop to override styles. Your styles always win over internal styles.
 
-```tsx live
+```tsx
 import * as stylex from '@stylexjs/stylex';
 import { Heart } from 'lucide-react';
 

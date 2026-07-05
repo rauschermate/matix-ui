@@ -1,20 +1,14 @@
 'use client';
 
-import { useState, useCallback } from 'react';
 import { Check, Copy } from 'lucide-react';
+import { useCopy } from '@/lib/use-copy';
 
 interface CopyButtonProps {
   text: string;
 }
 
 export function CopyButton({ text }: CopyButtonProps) {
-  const [copied, setCopied] = useState(false);
-
-  const copy = useCallback(async () => {
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [text]);
+  const { copied, copy } = useCopy(text);
 
   return (
     <button className="copy-btn" onClick={copy} aria-label="Copy code">

@@ -42,9 +42,11 @@ export const styles = stylex.create({
       cursor: 'not-allowed',
       backgroundColor: colors.bgSubtle,
     },
+    // Focus ring color flows through `--mtx-field-ring` (default borderFocus);
+    // the `invalid` style recolors it to destructive without restating geometry.
     boxShadow: {
       default: 'var(--mtx-field-shadow, none)',
-      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px var(--mtx-field-ring, ${String(colors.borderFocus)})`,
     },
   },
 
@@ -54,7 +56,7 @@ export const styles = stylex.create({
     paddingInline: spacing['2.5'],
     fontSize: fontSize.sm,
     ':focus-visible': {
-      boxShadow: `0 0 0 1px ${String(colors.bgBase)}, 0 0 0 2px ${String(colors.borderFocus)}`,
+      boxShadow: `0 0 0 1px ${String(colors.bgBase)}, 0 0 0 2px var(--mtx-field-ring, ${String(colors.borderFocus)})`,
     },
   },
   md: {
@@ -95,12 +97,15 @@ export const styles = stylex.create({
     insetInlineEnd: spacing['2'],
   },
 
-  // Invalid state
+  // Invalid state — red border, and a red focus ring via the ring-color hook.
+  // Recoloring the hook (not the box-shadow) keeps the ring geometry defined
+  // once in `base`/`sm` and works for every size without a per-size override.
   invalid: {
     borderColor: {
       default: colors.destructive,
       ':focus': colors.destructive,
       ':hover': colors.destructive,
     },
+    '--mtx-field-ring': colors.destructive,
   },
 });

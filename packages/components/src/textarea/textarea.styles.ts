@@ -41,9 +41,11 @@ export const styles = stylex.create({
       cursor: 'not-allowed',
       backgroundColor: colors.bgSubtle,
     },
+    // Focus ring color flows through `--mtx-field-ring` (default borderFocus);
+    // the `invalid` style recolors it to destructive without restating geometry.
     boxShadow: {
       default: 'var(--mtx-field-shadow, none)',
-      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px var(--mtx-field-ring, ${String(colors.borderFocus)})`,
     },
   },
 
@@ -53,11 +55,14 @@ export const styles = stylex.create({
     fieldSizing: 'content' as never, // CSS field-sizing: content for auto-grow
   },
 
+  // Invalid state — red border, and a red focus ring by recoloring the ring hook
+  // (geometry stays defined once in `base`; no box-shadow override needed).
   invalid: {
     borderColor: {
       default: colors.destructive,
       ':focus': colors.destructive,
       ':hover': colors.destructive,
     },
+    '--mtx-field-ring': colors.destructive,
   },
 });

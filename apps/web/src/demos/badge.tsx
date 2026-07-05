@@ -1,5 +1,6 @@
 'use client';
 
+import { Check, Star } from 'lucide-react';
 import { Badge } from '@matix/components/badge';
 
 export function BadgeDefault() {
@@ -27,8 +28,36 @@ export function BadgeSizes() {
     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
       <Badge size="sm">Small</Badge>
       <Badge size="md">Medium</Badge>
+      <Badge size="lg">Large</Badge>
     </div>
   );
 }
 export const BadgeSizesCode = `<Badge size="sm">Small</Badge>
-<Badge size="md">Medium</Badge>`;
+<Badge size="md">Medium</Badge>
+<Badge size="lg">Large</Badge>`;
+
+export function BadgeWithIcon() {
+  return (
+    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+      <Badge variant="solid" icon={<Check size={12} aria-hidden="true" />}>
+        Verified
+      </Badge>
+      <Badge variant="soft" icon={<Star size={12} aria-hidden="true" />}>
+        Featured
+      </Badge>
+      <Badge
+        variant="outline"
+        icon={<Check size={12} aria-hidden="true" />}
+        aria-label="Verified"
+      />
+    </div>
+  );
+}
+export const BadgeWithIconCode = `import { Check, Star } from 'lucide-react';
+
+// Icon + text
+<Badge variant="solid" icon={<Check size={12} />}>Verified</Badge>
+<Badge variant="soft" icon={<Star size={12} />}>Featured</Badge>
+
+// Icon only — pass aria-label for accessibility
+<Badge variant="outline" icon={<Check size={12} />} aria-label="Verified" />`;

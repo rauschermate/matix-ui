@@ -6,6 +6,7 @@ import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { neumorphTheme } from '@matix/tokens/themes/neumorph';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
+import { baseColorPalette } from '@matix/tokens/base-palette';
 import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
 
 const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme, claymorphicTheme];
@@ -42,7 +43,16 @@ function applyThemeVars(themeId: string) {
   const theme = themes.find((t) => t.id === themeId) ?? modernTheme;
   const isDark = detectAppearance() === 'dark';
   const tokens = isDark ? theme.tokens.dark : theme.tokens.light;
-  const resolved = resolveTokens(tokens);
+
+  // Appearance floor: base tokens encode their dark value via
+  // `@media (prefers-color-scheme: dark)`, which follows the OS — not our
+  // `data-appearance` toggle. Applying the full palette for the active
+  // appearance (theme tokens layered on top) makes EVERY token follow the
+  // toggle, not just the subset a theme overrides. Skipped under forced-colors
+  // so we don't clobber the OS-provided system colors (`Canvas`/`CanvasText`).
+  const forcedColors = window.matchMedia('(forced-colors: active)').matches;
+  const floor = forcedColors ? {} : isDark ? baseColorPalette.dark : baseColorPalette.light;
+  const resolved = resolveTokens({ ...floor, ...tokens });
 
   const refractionId = REFRACTION_FILTERS[theme.id];
   if (refractionId && html.dataset.bfurl === '1') {
@@ -84,9 +94,12 @@ export function useSiteTheme() {
     });
     const mql = window.matchMedia('(prefers-color-scheme: dark)');
     mql.addEventListener('change', reapply);
+    const forcedMql = window.matchMedia('(forced-colors: active)');
+    forcedMql.addEventListener('change', reapply);
     return () => {
       observer.disconnect();
       mql.removeEventListener('change', reapply);
+      forcedMql.removeEventListener('change', reapply);
     };
   }, []);
 

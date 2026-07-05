@@ -25,9 +25,19 @@ import {
   ButtonDisabledCode,
   ButtonWithIcon,
   ButtonWithIconCode,
-  ButtonIconOnly,
-  ButtonIconOnlyCode,
 } from './button';
+
+// ── Icon Button ─────────────────────────────────────────────────────────────
+import {
+  IconButtonUsage,
+  IconButtonUsageCode,
+  IconButtonVariants,
+  IconButtonVariantsCode,
+  IconButtonSizes,
+  IconButtonSizesCode,
+  IconButtonDisabled,
+  IconButtonDisabledCode,
+} from './icon-button';
 
 // ── Input ───────────────────────────────────────────────────────────────────
 import {
@@ -49,6 +59,8 @@ import {
   BadgeVariantsCode,
   BadgeSizes,
   BadgeSizesCode,
+  BadgeWithIcon,
+  BadgeWithIconCode,
 } from './badge';
 
 // ── Card ────────────────────────────────────────────────────────────────────
@@ -281,12 +293,22 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: ButtonWithIcon,
       code: ButtonWithIconCode,
     },
+  ],
+  'icon-button': [
+    { name: 'usage', title: 'Usage', component: IconButtonUsage, code: IconButtonUsageCode },
     {
-      name: 'icon-only',
-      title: 'Icon only',
-      description: 'Use IconButton when there is no visible label.',
-      component: ButtonIconOnly,
-      code: ButtonIconOnlyCode,
+      name: 'variants',
+      title: 'Variants',
+      description: 'Icon buttons come in four visual variants.',
+      component: IconButtonVariants,
+      code: IconButtonVariantsCode,
+    },
+    { name: 'sizes', title: 'Sizes', component: IconButtonSizes, code: IconButtonSizesCode },
+    {
+      name: 'disabled',
+      title: 'Disabled',
+      component: IconButtonDisabled,
+      code: IconButtonDisabledCode,
     },
   ],
   input: [
@@ -305,6 +327,7 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'default', title: 'Usage', component: BadgeDefault, code: BadgeDefaultCode },
     { name: 'variants', title: 'Variants', component: BadgeVariants, code: BadgeVariantsCode },
     { name: 'sizes', title: 'Sizes', component: BadgeSizes, code: BadgeSizesCode },
+    { name: 'icon', title: 'With Icon', component: BadgeWithIcon, code: BadgeWithIconCode },
   ],
   card: [
     { name: 'default', title: 'Usage', component: CardDefault, code: CardDefaultCode },

@@ -1318,10 +1318,17 @@ button:not([data-variant]) {
   box-shadow: var(--mtx-btn-shadow, none);
   backdrop-filter: var(--mtx-btn-backdrop-filter, none);
   -webkit-backdrop-filter: var(--mtx-btn-backdrop-filter, none);
-  /* `revert` fallback: only themes that set --mtx-btn-border touch this —
-     everyone else keeps whatever border the element already had. */
-  border: var(--mtx-btn-border, revert);
   transform: var(--mtx-btn-transform, none);
+}
+
+/* Only themes that define --mtx-btn-border restyle a bare button's border;
+   Modern/Liquid Glass leave the element's own border intact. (Applying it in the
+   base rule with a `revert` fallback reverted to the UA button border instead.) */
+:root[data-theme='neumorph'] button:not([data-variant]),
+.customize-preview-neumorph button:not([data-variant]),
+:root[data-theme='claymorphic'] button:not([data-variant]),
+.customize-preview-clay button:not([data-variant]) {
+  border: var(--mtx-btn-border);
 }
 
 button:not([data-variant]):hover {
@@ -1828,8 +1835,6 @@ button:not([data-variant]):active {
 .sidebar-link[data-active='true'] {
   color: var(--fg-base);
   font-weight: 500;
-  border-left-color: var(--fg-base);
-  background: var(--bg-muted);
 }
 
 .sidebar-badge {
@@ -2570,8 +2575,8 @@ button:not([data-variant]):active {
 
 .md-content .md-th {
   text-align: left;
-  padding: 8px 12px;
-  border-bottom: 2px solid var(--border);
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
   font-weight: 600;
   font-size: 12px;
   color: var(--fg-muted);
@@ -2579,7 +2584,7 @@ button:not([data-variant]):active {
 }
 
 .md-content .md-td {
-  padding: 8px 12px;
+  padding: 12px 8px;
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
