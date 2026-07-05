@@ -219,7 +219,7 @@ function PieChartInner({
 
 // Total time for the whole disc to draw. The eased mapping front-loads the
 // angle, so it reads faster than this and settles into a soft stop.
-const SWEEP_MS = 650;
+const SWEEP_MS = 450;
 
 /**
  * Time fraction at which the sweep reaches a given angle fraction, under a
