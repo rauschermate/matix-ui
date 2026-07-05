@@ -22,5 +22,7 @@ export { FunnelChart } from './funnel-chart';
 export type { FunnelChartProps } from './funnel-chart';
 export { RadarChart } from './radar-chart';
 export type { RadarChartProps, RadarSeries } from './radar-chart';
+export { Sankey } from './sankey';
+export type { SankeyProps, SankeyNodeInput, SankeyLinkInput } from './sankey';
 export type { ChartDatum, ChartPoint, ChartSeries } from './core/types';
 export type { CurveType } from './core/path';

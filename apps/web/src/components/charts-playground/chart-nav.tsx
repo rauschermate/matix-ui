@@ -15,6 +15,7 @@ export const CHARTS = [
   { href: '/charts/treemap', label: 'Treemap' },
   { href: '/charts/funnel-chart', label: 'Funnel Chart' },
   { href: '/charts/radar-chart', label: 'Radar Chart' },
+  { href: '/charts/sankey', label: 'Sankey' },
 ];
 
 export function ChartNav() {

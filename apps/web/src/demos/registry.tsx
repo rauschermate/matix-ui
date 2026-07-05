@@ -67,6 +67,7 @@ import {
   RadarChartSingle,
   RadarChartSingleCode,
 } from './radar-chart';
+import { SankeyDefault, SankeyDefaultCode, SankeyStages, SankeyStagesCode } from './sankey';
 
 export interface Demo {
   name: string;
@@ -804,5 +805,9 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: RadarChartSingle,
       code: RadarChartSingleCode,
     },
+  ],
+  sankey: [
+    { name: 'default', title: 'Usage', component: SankeyDefault, code: SankeyDefaultCode },
+    { name: 'stages', title: 'Multi-stage flow', component: SankeyStages, code: SankeyStagesCode },
   ],
 };
