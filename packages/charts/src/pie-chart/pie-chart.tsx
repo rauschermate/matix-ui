@@ -49,8 +49,14 @@ interface SliceMark {
   key: string;
   /** Index into `data` — color slot and tooltip identity. */
   index: number;
-  /** Draw order among rendered slices — drives the clockwise stagger. */
-  order: number;
+  /**
+   * Where this slice sits in the one continuous clockwise sweep, as
+   * fractions of the total drawn angle: `drawStart` is when the sweeping
+   * "hand" reaches it, `drawSpan` how long it takes to fill. Scaled to ms
+   * at render so the whole disc reveals as a single smooth motion.
+   */
+  drawStart: number;
+  drawSpan: number;
   /** Stroked arc at the ring's mid-radius; stroke width carries the ring thickness. */
   d: string;
   /** Ring thickness in px — full radius for a pie, the band for a donut. */
@@ -174,10 +180,15 @@ function PieChartInner({
                 localStyles.slice,
                 localStyles.sliceWidth(slice.thickness),
                 strokeSlot(slice.index),
-                // Each slice draws in clockwise from its start angle; the
-                // per-slice delay makes the fill sweep around the disc.
+                // One continuous clockwise wipe: each slice draws during its
+                // own window of the shared sweep, back to back, at constant
+                // angular speed (linear) so there's no seam between slices.
                 animate && styles.lineEnter,
-                animate && styles.enterDelay(Math.min(slice.order * 60, 300)),
+                animate &&
+                  localStyles.sweep(
+                    Math.round(slice.drawStart * SWEEP_MS),
+                    Math.max(1, Math.round(slice.drawSpan * SWEEP_MS)),
+                  ),
               )}
             />
           ))}
@@ -203,6 +214,11 @@ function PieChartInner({
 }
 
 // ── Layout ─────────────────────────────────────────────────────────
+
+// Total time for the hand to sweep the full drawn angle. Matches the radial
+// charts' angular draw speed (~a full turn in this window); the eye follows
+// the sweep, so it sits above the motion scale's chrome ceiling on purpose.
+const SWEEP_MS = 800;
 
 function formatShare(share: number): string {
   const pct = share * 100;
@@ -243,6 +259,10 @@ function computeSlices(options: SliceLayoutOptions): SliceMark[] {
 
   const start = degreesToRadians(options.startAngle);
   const sweepTotal = degreesToRadians(options.endAngle) - start;
+  // Normalize sweep positions to [0, 1] of the total angle so the reveal is
+  // one hand moving at constant speed — including across padding gaps, where
+  // it keeps moving but draws nothing.
+  const norm = sweepTotal !== 0 ? 1 / sweepTotal : 0;
 
   const slices: SliceMark[] = [];
   let cursor = start;
@@ -259,7 +279,8 @@ function computeSlices(options: SliceLayoutOptions): SliceMark[] {
     slices.push({
       key: datum.id,
       index: datum.index,
-      order: slices.length,
+      drawStart: Math.max(0, (a0 - start) * norm),
+      drawSpan: Math.max(0, (a1 - a0) * norm),
       d,
       thickness,
       centroid: polarToCartesian(cx, cy, midRadius, (a0 + a1) / 2),
