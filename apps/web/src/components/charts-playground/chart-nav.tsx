@@ -7,7 +7,15 @@ export const CHARTS = [
   { href: '/charts/line-chart', label: 'Line Chart' },
   { href: '/charts/area-chart', label: 'Area Chart' },
   { href: '/charts/bar-chart', label: 'Bar Chart' },
+  { href: '/charts/horizontal-bar-chart', label: 'Horizontal Bar Chart' },
   { href: '/charts/sparkline', label: 'Sparkline' },
+  { href: '/charts/pie-chart', label: 'Pie Chart' },
+  { href: '/charts/donut-chart', label: 'Donut Chart' },
+  { href: '/charts/radial-bar-chart', label: 'Radial Bar Chart' },
+  { href: '/charts/treemap', label: 'Treemap' },
+  { href: '/charts/funnel-chart', label: 'Funnel Chart' },
+  { href: '/charts/radar-chart', label: 'Radar Chart' },
+  { href: '/charts/sankey', label: 'Sankey' },
 ];
 
 export function ChartNav() {

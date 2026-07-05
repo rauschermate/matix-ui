@@ -16,6 +16,11 @@ function pointerMoveAt(svg: Element, clientX: number) {
   fireEvent(svg, new MouseEvent('pointermove', { clientX, clientY: 100, bubbles: true }));
 }
 
+/** Same as pointerMoveAt, but snapping on the vertical axis (horizontal orientation). */
+function pointerMoveAtY(svg: Element, clientY: number) {
+  fireEvent(svg, new MouseEvent('pointermove', { clientX: 100, clientY, bubbles: true }));
+}
+
 const categories = ['Jan', 'Feb', 'Mar'];
 const seriesTwo: BarSeries[] = [
   { id: 'a', label: 'Alpha', data: [10, 20, null] },
@@ -38,6 +43,14 @@ function yCoords(d: string): number[] {
   const ys: number[] = [];
   for (let i = 1; i < nums.length; i += 2) ys.push(nums[i]);
   return ys;
+}
+
+/** X-coordinates parsed out of a bar's `d` attribute. */
+function xCoords(d: string): number[] {
+  const nums = (d.match(/-?\d+\.?\d*/g) ?? []).map(Number);
+  const xs: number[] = [];
+  for (let i = 0; i < nums.length; i += 2) xs.push(nums[i]);
+  return xs;
 }
 
 describe('BarChart — grouped', () => {
@@ -214,6 +227,73 @@ describe('BarChart — hover', () => {
 
     // MEASURED_WIDTH is 600; this x lands within the third ('Mar') band.
     pointerMoveAt(svg, 500);
+
+    const tooltip = screen.getByRole('presentation');
+    expect(within(tooltip).getByText('Mar')).toBeInTheDocument();
+    expect(within(tooltip).getByText('44')).toBeInTheDocument();
+  });
+});
+
+describe('BarChart — horizontal orientation', () => {
+  it('renders one bar per non-null, non-zero (category, series) pair', () => {
+    const { container } = render(
+      <BarChart categories={categories} series={seriesTwo} orientation="horizontal" />,
+    );
+    expect(markPaths(container)).toHaveLength(5);
+  });
+
+  it('places negative bars left of the zero line', () => {
+    const { container } = render(
+      <BarChart
+        categories={['X']}
+        series={[
+          { id: 'pos', data: [10] },
+          { id: 'neg', data: [-10] },
+        ]}
+        orientation="horizontal"
+      />,
+    );
+    const [positive, negative] = markPaths(container);
+    const positiveLeft = Math.min(...xCoords(positive.getAttribute('d')!));
+    const negativeLeft = Math.min(...xCoords(negative.getAttribute('d')!));
+    // The positive bar's leftmost point sits on the zero baseline; the
+    // negative bar extends further left (smaller x = further left).
+    expect(negativeLeft).toBeLessThan(positiveLeft);
+  });
+
+  it('clamps bars to the plot when yDomain excludes zero', () => {
+    const { container } = render(
+      <BarChart
+        categories={['a', 'b']}
+        series={[{ id: 's', data: [60, 80] }]}
+        yDomain={[50, 100]}
+        orientation="horizontal"
+        animate={false}
+      />,
+    );
+    const paths = markPaths(container);
+    expect(paths.length).toBe(2);
+    for (const path of paths) {
+      for (const x of xCoords(path.getAttribute('d') ?? '')) {
+        expect(x).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
+
+  it('shows category names as y tick labels', () => {
+    render(<BarChart categories={categories} series={seriesTwo} orientation="horizontal" />);
+    for (const category of categories) {
+      expect(screen.getByText(category)).toBeInTheDocument();
+    }
+  });
+
+  it('snaps to the category under a non-zero vertical pointer position', () => {
+    render(<BarChart categories={categories} series={seriesHover} orientation="horizontal" />);
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+
+    // MEASURED_HEIGHT is 280; this y lands within the third ('Mar') band.
+    pointerMoveAtY(svg, 250);
 
     const tooltip = screen.getByRole('presentation');
     expect(within(tooltip).getByText('Mar')).toBeInTheDocument();

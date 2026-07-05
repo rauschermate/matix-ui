@@ -1,0 +1,80 @@
+---
+title: Treemap
+description: Proportional area tiles via squarified layout.
+source: packages/charts/src/treemap
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Treemap } from '@matix/charts/treemap';
+```
+
+## Usage
+
+```tsx live
+<Treemap
+  data={[
+    { id: 'video', label: 'Video', value: 260 },
+    { id: 'photos', label: 'Photos', value: 120 },
+    { id: 'other', label: 'Other', value: 80 },
+    { id: 'docs', label: 'Documents', value: 40 },
+  ]}
+/>
+```
+
+## Without cell labels
+
+Turn `showLabels` off and let the tooltip (or an opt-in legend) carry
+identity — useful when cells are numerous and small.
+
+```tsx live=bare
+<Treemap
+  showLabels={false}
+  showLegend
+  data={[
+    { id: 'chrome', label: 'Chrome', value: 64 },
+    { id: 'safari', label: 'Safari', value: 19 },
+    { id: 'edge', label: 'Edge', value: 5 },
+    { id: 'firefox', label: 'Firefox', value: 3 },
+    { id: 'other', label: 'Other', value: 9 },
+  ]}
+/>
+```
+
+## API Reference
+
+| Prop          | Type                    | Default | Description                                             |
+| ------------- | ----------------------- | ------- | ------------------------------------------------------- |
+| `data`        | `readonly ChartDatum[]` | —       | Cells; non-positive values are skipped                  |
+| `height`      | `number`                | `280`   | SVG height in px — width is measured from the container |
+| `showLabels`  | `boolean`               | `true`  | Label (and value, given room) inside cells that fit     |
+| `showTooltip` | `boolean`               | `true`  | Show the hover tooltip (value and share)                |
+| `showLegend`  | `boolean`               | `false` | Opt-in legend — cell labels usually carry identity      |
+| `animate`     | `boolean`               | `true`  | Cells fade in, staggered biggest-first                  |
+| `label`       | `string`                | —       | Accessible name; defaults to the joined cell labels     |
+| `showLabel`   | `boolean`               | `false` | Render `label` as a visible title above the plot        |
+| `sx`          | `StyleXStyles`          | —       | StyleX style override                                   |
+
+### `ChartDatum`
+
+| Field   | Type     | Description                                  |
+| ------- | -------- | -------------------------------------------- |
+| `id`    | `string` | Stable identity — colors follow this         |
+| `label` | `string` | Cell / tooltip label, falls back to `id`     |
+| `value` | `number` | Cell area weight; must be positive to render |
+
+## Layout
+
+Cells are placed with the squarified algorithm (Bruls, Huizing & van Wijk),
+which keeps aspect ratios close to 1 so areas stay comparable by eye. Input
+order doesn't affect placement — bigger values always claim the better
+positions — but colors follow input order.
+
+## Accessibility
+
+- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined cell labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
+- Cell marks and inline labels are `aria-hidden` — the chart's meaning is carried by the accessible name.
+- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
+- Cell fills are soft tints with a series-colored border, keeping inline labels at body-text contrast in both color schemes.

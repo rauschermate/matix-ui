@@ -1,0 +1,72 @@
+---
+title: RadialBarChart
+description: Concentric stroked-arc rings for comparing values against a shared scale.
+source: packages/charts/src/radial-bar-chart
+rsc: false
+---
+
+## Import
+
+```tsx
+import { RadialBarChart } from '@matix/charts/radial-bar-chart';
+```
+
+## Usage
+
+Each datum draws as a ring — a low-emphasis full-sweep track behind a
+value-proportional arc. The first datum renders as the outermost ring, and
+every ring shares the same `max` scale.
+
+```tsx live
+<RadialBarChart
+  data={[
+    { id: 'sales', label: 'Sales', value: 82 },
+    { id: 'marketing', label: 'Marketing', value: 64 },
+    { id: 'support', label: 'Support', value: 45 },
+  ]}
+/>
+```
+
+## Gauge
+
+A single datum with a wide `startAngle`/`endAngle` sweep reads as a gauge.
+
+```tsx live=gauge
+<RadialBarChart
+  startAngle={-135}
+  endAngle={135}
+  data={[{ id: 'cpu', label: 'CPU usage', value: 72 }]}
+  max={100}
+/>
+```
+
+## API Reference
+
+| Prop          | Type                    | Default | Description                                                                      |
+| ------------- | ----------------------- | ------- | -------------------------------------------------------------------------------- |
+| `data`        | `readonly ChartDatum[]` | —       | Rings, first datum outermost; non-positive values render only the track          |
+| `height`      | `number`                | `280`   | SVG height in px — width is measured from the container                          |
+| `max`         | `number`                | —       | Scale ceiling shared by every ring; defaults to the max positive value in `data` |
+| `startAngle`  | `number`                | `0`     | Where every ring's sweep starts — degrees, 0 = 12 o'clock, clockwise             |
+| `endAngle`    | `number`                | `270`   | Where every ring's sweep ends, in degrees                                        |
+| `showTooltip` | `boolean`               | `true`  | Show the hover tooltip (value and % of max)                                      |
+| `showLegend`  | `boolean`               | `true`  | Show the legend when there are 2+ rings                                          |
+| `animate`     | `boolean`               | `true`  | Value arcs draw in from the start angle                                          |
+| `label`       | `string`                | —       | Accessible name; defaults to the joined ring labels                              |
+| `showLabel`   | `boolean`               | `false` | Render `label` as a visible title above the plot                                 |
+| `sx`          | `StyleXStyles`          | —       | StyleX style override                                                            |
+
+### `ChartDatum`
+
+| Field   | Type     | Description                                            |
+| ------- | -------- | ------------------------------------------------------ |
+| `id`    | `string` | Stable identity — colors follow this                   |
+| `label` | `string` | Legend / tooltip label, falls back to `id`             |
+| `value` | `number` | Ring magnitude; must be positive to render a value arc |
+
+## Accessibility
+
+- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined ring labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
+- Ring marks are `aria-hidden` — the chart's meaning is carried by the accessible name, not by reading individual rings.
+- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
+- The legend pairs every color with a text label, so identity is never color-alone.

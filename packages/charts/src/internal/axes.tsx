@@ -55,20 +55,43 @@ export function YAxis({ plot, ticks }: { plot: PlotRect; ticks: readonly TickLab
   );
 }
 
-/** Horizontal hairlines at y ticks — recessive, never a full lattice. */
-export function Grid({ plot, ticks }: { plot: PlotRect; ticks: readonly TickLabel[] }) {
+/**
+ * Hairlines at value-axis ticks — recessive, never a full lattice.
+ * `axis: 'y'` (default) draws horizontal lines for a vertical value axis;
+ * `axis: 'x'` draws vertical lines for a horizontal value axis.
+ */
+export function Grid({
+  plot,
+  ticks,
+  axis = 'y',
+}: {
+  plot: PlotRect;
+  ticks: readonly TickLabel[];
+  axis?: 'x' | 'y';
+}) {
   return (
     <g aria-hidden="true">
-      {ticks.map((tick) => (
-        <line
-          key={tick.position}
-          x1={plot.left}
-          x2={plot.left + plot.width}
-          y1={tick.position}
-          y2={tick.position}
-          {...stylex.props(styles.gridLine)}
-        />
-      ))}
+      {ticks.map((tick) =>
+        axis === 'y' ? (
+          <line
+            key={tick.position}
+            x1={plot.left}
+            x2={plot.left + plot.width}
+            y1={tick.position}
+            y2={tick.position}
+            {...stylex.props(styles.gridLine)}
+          />
+        ) : (
+          <line
+            key={tick.position}
+            x1={tick.position}
+            x2={tick.position}
+            y1={plot.top}
+            y2={plot.top + plot.height}
+            {...stylex.props(styles.gridLine)}
+          />
+        ),
+      )}
     </g>
   );
 }

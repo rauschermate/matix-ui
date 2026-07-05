@@ -27,6 +27,18 @@ const growY = stylex.keyframes({
   to: { transform: 'scaleY(1)' },
 });
 
+const growX = stylex.keyframes({
+  from: { transform: 'scaleX(0)' },
+  to: { transform: 'scaleX(1)' },
+});
+
+// Radial charts bloom from their center. Never from scale(0) — sub-0.85
+// starts read as popping, not settling.
+const bloomIn = stylex.keyframes({
+  from: { transform: 'scale(0.85)', opacity: 0 },
+  to: { transform: 'scale(1)', opacity: 1 },
+});
+
 export const styles = stylex.create({
   // ── Layout ─────────────────────────────────────────────────────────
   container: {
@@ -136,6 +148,39 @@ export const styles = stylex.create({
   // Negative bars grow downward from the zero baseline (their top edge).
   barEnterFromTop: {
     transformOrigin: 'top',
+  },
+
+  // Horizontal orientation: bars grow rightward from the zero baseline.
+  barEnterX: {
+    transformBox: 'fill-box',
+    transformOrigin: 'left',
+    animationName: growX,
+    animationDuration: {
+      default: motion.durationLazy,
+      [NO_MOTION]: '0s',
+    },
+    animationTimingFunction: motion.easingEnter,
+    animationFillMode: 'both',
+  },
+
+  // Negative horizontal bars grow leftward from the zero baseline (their
+  // right edge).
+  barEnterFromRight: {
+    transformOrigin: 'right',
+  },
+
+  // Applied to the marks <g> of radial charts, which center their geometry
+  // in the viewBox — so view-box center and chart center coincide.
+  bloomEnter: {
+    transformBox: 'view-box',
+    transformOrigin: 'center',
+    animationName: bloomIn,
+    animationDuration: {
+      default: motion.durationSlow,
+      [NO_MOTION]: '0s',
+    },
+    animationTimingFunction: motion.easingEnter,
+    animationFillMode: 'both',
   },
 
   // Stagger for bar groups — dynamic per index, capped by the caller.
@@ -277,6 +322,20 @@ export const seriesLight = stylex.create({
   s8: { fill: `color-mix(in oklab, ${charts.series8} 80%, ${colors.bgBase})` },
 });
 
+// Soft fills — mostly background with a series tint. For marks that carry
+// fgBase text on top (treemap cells): the 25% mix stays readable in both
+// schemes because it leans on bgBase, while the paired stroke keeps identity.
+export const seriesSoft = stylex.create({
+  s1: { fill: `color-mix(in oklab, ${charts.series1} 25%, ${colors.bgBase})` },
+  s2: { fill: `color-mix(in oklab, ${charts.series2} 25%, ${colors.bgBase})` },
+  s3: { fill: `color-mix(in oklab, ${charts.series3} 25%, ${colors.bgBase})` },
+  s4: { fill: `color-mix(in oklab, ${charts.series4} 25%, ${colors.bgBase})` },
+  s5: { fill: `color-mix(in oklab, ${charts.series5} 25%, ${colors.bgBase})` },
+  s6: { fill: `color-mix(in oklab, ${charts.series6} 25%, ${colors.bgBase})` },
+  s7: { fill: `color-mix(in oklab, ${charts.series7} 25%, ${colors.bgBase})` },
+  s8: { fill: `color-mix(in oklab, ${charts.series8} 25%, ${colors.bgBase})` },
+});
+
 // Gradient stop colors — the series token drives the <stop>, so theme
 // switches cascade into gradients like everywhere else.
 export const seriesStop = stylex.create({
@@ -323,6 +382,17 @@ const LIGHT_SLOTS = [
   seriesLight.s6,
   seriesLight.s7,
   seriesLight.s8,
+];
+
+const SOFT_SLOTS = [
+  seriesSoft.s1,
+  seriesSoft.s2,
+  seriesSoft.s3,
+  seriesSoft.s4,
+  seriesSoft.s5,
+  seriesSoft.s6,
+  seriesSoft.s7,
+  seriesSoft.s8,
 ];
 
 const STOP_SLOTS = [
@@ -396,6 +466,10 @@ export function bgSlot(index: number): (typeof BG_SLOTS)[number] {
 
 export function lightSlot(index: number): (typeof LIGHT_SLOTS)[number] {
   return LIGHT_SLOTS[index % SERIES_COUNT];
+}
+
+export function softSlot(index: number): (typeof SOFT_SLOTS)[number] {
+  return SOFT_SLOTS[index % SERIES_COUNT];
 }
 
 export function stopSlot(index: number): (typeof STOP_SLOTS)[number] {

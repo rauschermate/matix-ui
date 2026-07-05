@@ -29,6 +29,8 @@ import {
   BarChartFillsCode,
   BarChartGrouped,
   BarChartGroupedCode,
+  BarChartHorizontal,
+  BarChartHorizontalCode,
   BarChartStacked,
   BarChartStackedCode,
 } from './bar-chart';
@@ -38,6 +40,34 @@ import {
   SparklineArea,
   SparklineAreaCode,
 } from './sparkline';
+import {
+  PieChartDefault,
+  PieChartDefaultCode,
+  PieChartDonut,
+  PieChartDonutCode,
+  PieChartHalf,
+  PieChartHalfCode,
+} from './pie-chart';
+import {
+  RadialBarChartDefault,
+  RadialBarChartDefaultCode,
+  RadialBarChartGauge,
+  RadialBarChartGaugeCode,
+} from './radial-bar-chart';
+import { TreemapDefault, TreemapDefaultCode, TreemapBare, TreemapBareCode } from './treemap';
+import {
+  FunnelChartDefault,
+  FunnelChartDefaultCode,
+  FunnelChartBare,
+  FunnelChartBareCode,
+} from './funnel-chart';
+import {
+  RadarChartDefault,
+  RadarChartDefaultCode,
+  RadarChartSingle,
+  RadarChartSingleCode,
+} from './radar-chart';
+import { SankeyDefault, SankeyDefaultCode, SankeyStages, SankeyStagesCode } from './sankey';
 
 export interface Demo {
   name: string;
@@ -719,9 +749,65 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: BarChartGroupedCode,
     },
     { name: 'stacked', title: 'Stacked', component: BarChartStacked, code: BarChartStackedCode },
+    {
+      name: 'horizontal',
+      title: 'Horizontal orientation',
+      component: BarChartHorizontal,
+      code: BarChartHorizontalCode,
+    },
   ],
   sparkline: [
     { name: 'default', title: 'Usage', component: SparklineDefault, code: SparklineDefaultCode },
     { name: 'area', title: 'Area variant', component: SparklineArea, code: SparklineAreaCode },
+  ],
+  'pie-chart': [
+    { name: 'default', title: 'Usage', component: PieChartDefault, code: PieChartDefaultCode },
+    { name: 'donut', title: 'Donut', component: PieChartDonut, code: PieChartDonutCode },
+    { name: 'half', title: 'Partial sweep', component: PieChartHalf, code: PieChartHalfCode },
+  ],
+  'radial-bar-chart': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: RadialBarChartDefault,
+      code: RadialBarChartDefaultCode,
+    },
+    {
+      name: 'gauge',
+      title: 'Gauge',
+      component: RadialBarChartGauge,
+      code: RadialBarChartGaugeCode,
+    },
+  ],
+  treemap: [
+    { name: 'default', title: 'Usage', component: TreemapDefault, code: TreemapDefaultCode },
+    { name: 'bare', title: 'Without cell labels', component: TreemapBare, code: TreemapBareCode },
+  ],
+  'funnel-chart': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: FunnelChartDefault,
+      code: FunnelChartDefaultCode,
+    },
+    {
+      name: 'bare',
+      title: 'Without labels',
+      component: FunnelChartBare,
+      code: FunnelChartBareCode,
+    },
+  ],
+  'radar-chart': [
+    { name: 'default', title: 'Usage', component: RadarChartDefault, code: RadarChartDefaultCode },
+    {
+      name: 'single',
+      title: 'Single series',
+      component: RadarChartSingle,
+      code: RadarChartSingleCode,
+    },
+  ],
+  sankey: [
+    { name: 'default', title: 'Usage', component: SankeyDefault, code: SankeyDefaultCode },
+    { name: 'stages', title: 'Multi-stage flow', component: SankeyStages, code: SankeyStagesCode },
   ],
 };

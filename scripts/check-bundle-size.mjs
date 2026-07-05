@@ -24,7 +24,12 @@ const CHARTS_DIST = 'packages/charts/dist';
 // Per-chart budget applies to the MARGINAL cost (files reachable only from
 // that chart); the shared engine is governed by the package-total budget.
 const CHART_MARGINAL_BUDGET = 5 * 1024;
-const CHARTS_TOTAL_BUDGET = 15 * 1024; // whole @matix/charts package
+// Whole @matix/charts package. The v1 budget (15KB) covered four cartesian
+// charts; v1.1 adds pie/donut, radial bar/gauge, radar, funnel, treemap, and
+// sankey — eleven charts sharing one scale/arc/layout engine. The marginal
+// per-chart budget above is the real discipline; this ceiling just caps the
+// shared engine + all charts together. Ratchet down, never up.
+const CHARTS_TOTAL_BUDGET = 28 * 1024;
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 

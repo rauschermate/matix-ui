@@ -59,6 +59,9 @@ export interface BarChartProps {
   height?: number;
   /** Stack series per category instead of grouping them side by side. */
   stacked?: boolean;
+  /** Bars grow rightward from a left category axis instead of upward from a
+   *  bottom one. Default `'vertical'`. */
+  orientation?: 'vertical' | 'horizontal';
   showXAxis?: boolean;
   showYAxis?: boolean;
   showGrid?: boolean;
@@ -66,7 +69,8 @@ export interface BarChartProps {
   showLegend?: boolean;
   /** Bars grow from the zero baseline, staggered by category. Default true. */
   animate?: boolean;
-  /** Override the computed y extent. */
+  /** Override the computed value-axis extent (x when `orientation` is
+   *  `'horizontal'`, y otherwise). */
   yDomain?: readonly [number, number];
   /** Accessible name. Defaults to the joined series labels. */
   label?: string;
@@ -96,6 +100,7 @@ interface BarChartInnerProps {
   series: readonly BarSeries[];
   fill: BarFill;
   stacked: boolean;
+  orientation: 'vertical' | 'horizontal';
   showXAxis: boolean;
   showYAxis: boolean;
   showGrid: boolean;
@@ -122,6 +127,7 @@ export function BarChart({
   height = 280,
   fill = 'solid',
   stacked = false,
+  orientation = 'vertical',
   showXAxis = true,
   showYAxis = true,
   showGrid = true,
@@ -154,6 +160,7 @@ export function BarChart({
           series={series}
           fill={fill}
           stacked={stacked}
+          orientation={orientation}
           showXAxis={showXAxis}
           showYAxis={showYAxis}
           showGrid={showGrid}
@@ -176,6 +183,7 @@ function BarChartInner({
   series,
   fill,
   stacked,
+  orientation,
   showXAxis,
   showYAxis,
   showGrid,
@@ -186,13 +194,24 @@ function BarChartInner({
   ariaLabel,
   labelledById,
 }: BarChartInnerProps) {
-  const { plot, xBand, yTicks, xTicks, bars, snap } = useMemo(
+  const { plot, catBand, yTicks, xTicks, bars, snap } = useMemo(
     () =>
-      computeLayout({ width, height, categories, series, stacked, showXAxis, showYAxis, yDomain }),
-    [width, height, categories, series, stacked, showXAxis, showYAxis, yDomain],
+      computeLayout({
+        width,
+        height,
+        categories,
+        series,
+        stacked,
+        orientation,
+        showXAxis,
+        showYAxis,
+        yDomain,
+      }),
+    [width, height, categories, series, stacked, orientation, showXAxis, showYAxis, yDomain],
   );
+  const horizontal = orientation === 'horizontal';
 
-  const [hoverIndex, hoverHandlers] = useHoverIndex(snap);
+  const [hoverIndex, hoverHandlers] = useHoverIndex(snap, horizontal ? 'y' : 'x');
 
   // Gradient defs need document-unique ids — multiple charts share a page.
   // useId's colons are stripped: they terminate a `url(#…)` fragment early.
@@ -228,16 +247,20 @@ function BarChartInner({
         {...stylex.props(styles.svg)}
         {...(showTooltip ? hoverHandlers : {})}
       >
-        {showGrid && <Grid plot={plot} ticks={yTicks} />}
+        {showGrid && (
+          <Grid plot={plot} ticks={horizontal ? xTicks : yTicks} axis={horizontal ? 'x' : 'y'} />
+        )}
         {showXAxis && <XAxis plot={plot} ticks={xTicks} />}
         {showYAxis && <YAxis plot={plot} ticks={yTicks} />}
         {showTooltip && hoverIndex != null && (
           <rect
             aria-hidden="true"
-            x={xBand(hoverIndex) - (xBand.step - xBand.bandwidth) / 2}
-            y={plot.top}
-            width={xBand.step}
-            height={plot.height}
+            x={
+              horizontal ? plot.left : catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2
+            }
+            y={horizontal ? catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2 : plot.top}
+            width={horizontal ? plot.width : catBand.step}
+            height={horizontal ? catBand.step : plot.height}
             {...stylex.props(localStyles.hoverColumn)}
           />
         )}
@@ -261,7 +284,13 @@ function BarChartInner({
                 bar.width,
                 bar.height,
                 bar.radius,
-                bar.value >= 0 ? 'top' : 'bottom',
+                horizontal
+                  ? bar.value >= 0
+                    ? 'right'
+                    : 'left'
+                  : bar.value >= 0
+                    ? 'top'
+                    : 'bottom',
               )}
               fill={
                 fill === 'gradient'
@@ -274,8 +303,10 @@ function BarChartInner({
                 fill === 'light' && lightSlot(bar.seriesIndex),
                 fill !== 'solid' && strokeSlot(bar.seriesIndex),
                 fill !== 'solid' && styles.barOutlined,
-                animate && styles.barEnter,
-                animate && bar.value < 0 && styles.barEnterFromTop,
+                animate && (horizontal ? styles.barEnterX : styles.barEnter),
+                animate &&
+                  bar.value < 0 &&
+                  (horizontal ? styles.barEnterFromRight : styles.barEnterFromTop),
                 animate && styles.enterDelay(Math.min(bar.categoryIndex * 15, 300)),
               )}
             />
@@ -284,8 +315,8 @@ function BarChartInner({
       </svg>
       {showTooltip && hoverIndex != null && tooltipRows.length > 0 && (
         <Tooltip
-          x={xBand(hoverIndex) + xBand.bandwidth / 2}
-          y={plot.top + 8}
+          x={horizontal ? plot.left + 8 : catBand(hoverIndex) + catBand.bandwidth / 2}
+          y={horizontal ? catBand(hoverIndex) + catBand.bandwidth / 2 : plot.top + 8}
           containerWidth={width}
           title={categories[hoverIndex]}
           rows={tooltipRows}
@@ -304,6 +335,7 @@ interface LayoutOptions {
   categories: readonly string[];
   series: readonly BarSeries[];
   stacked: boolean;
+  orientation: 'vertical' | 'horizontal';
   showXAxis: boolean;
   showYAxis: boolean;
   yDomain?: readonly [number, number];
@@ -311,55 +343,106 @@ interface LayoutOptions {
 
 interface LayoutState {
   plot: PlotRect;
-  xBand: BandScale;
+  /** Category band scale — the x axis when vertical, the y axis when
+   *  horizontal. Shared by the hover column/row and tooltip anchor. */
+  catBand: BandScale;
   yTicks: TickLabel[];
   xTicks: TickLabel[];
   bars: BarMark[];
-  snap: (svgX: number) => number;
+  snap: (pixelPosition: number) => number;
 }
 
 function computeLayout(options: LayoutOptions): LayoutState {
-  const { width, height, categories, series, stacked, showXAxis, showYAxis, yDomain } = options;
+  const { width, height, categories, series, stacked, orientation, showXAxis, showYAxis, yDomain } =
+    options;
   const n = categories.length;
   const seriesYs = series.map((s) => s.data);
+  const horizontal = orientation === 'horizontal';
 
-  let y0: number;
-  let y1: number;
+  let v0: number;
+  let v1: number;
   if (yDomain) {
-    [y0, y1] = yDomain;
+    [v0, v1] = yDomain;
   } else {
-    [y0, y1] = stacked ? stackExtent(stackSpans(seriesYs)) : groupedExtent(seriesYs);
-    if (y0 > 0) y0 = 0;
-    if (y1 < 0) y1 = 0;
+    [v0, v1] = stacked ? stackExtent(stackSpans(seriesYs)) : groupedExtent(seriesYs);
+    if (v0 > 0) v0 = 0;
+    if (v1 < 0) v1 = 0;
   }
 
-  const yTickCount = Math.max(3, Math.min(8, Math.floor(height / 45)));
-  const [ny0, ny1] = nice(y0, y1, yTickCount);
-  const yTickValues = ticks(ny0, ny1, yTickCount);
-  const yTickLabels = yTickValues.map(formatTickValue);
+  // Value-axis tick count scales with that axis's own pixel length —
+  // height for a vertical value axis, width for a horizontal one.
+  const valueTickCount = Math.max(
+    3,
+    Math.min(8, Math.floor((horizontal ? width : height) / (horizontal ? 70 : 45))),
+  );
+  const [nv0, nv1] = nice(v0, v1, valueTickCount);
+  const valueTickValues = ticks(nv0, nv1, valueTickCount);
+  const valueTickLabels = valueTickValues.map(formatTickValue);
 
-  const plot = plotRect({ width, height, showXAxis, showYAxis, yTickLabels });
-  const yScale = linearScale([ny0, ny1], [plot.top + plot.height, plot.top]);
-  const xBand = bandScale(n, [plot.left, plot.left + plot.width]);
-  const zeroY = yScale(0);
+  // The left margin fits whichever labels render there — value labels for
+  // a vertical chart's YAxis, category labels for a horizontal chart's.
+  const plot = plotRect({
+    width,
+    height,
+    showXAxis,
+    showYAxis,
+    yTickLabels: horizontal ? categories : valueTickLabels,
+  });
 
-  const yTicks: TickLabel[] = yTickValues.map((v, i) => ({
-    position: yScale(v),
-    label: yTickLabels[i],
-  }));
-  const xTicks: TickLabel[] = categories.map((c, i) => ({
-    position: xBand(i) + xBand.bandwidth / 2,
-    label: c,
-  }));
+  let catBand: BandScale;
+  let yTicks: TickLabel[];
+  let xTicks: TickLabel[];
+  let rawBars: BarMark[];
+  let snap: (pixelPosition: number) => number;
 
-  const rawBars: BarMark[] = stacked
-    ? stackedBars(series, seriesYs, xBand, yScale)
-    : groupedBars(series, seriesYs, xBand, yScale, zeroY);
+  if (horizontal) {
+    const yBand = bandScale(n, [plot.top, plot.top + plot.height]);
+    const xScale = linearScale([nv0, nv1], [plot.left, plot.left + plot.width]);
+    const zeroX = xScale(0);
+    catBand = yBand;
+
+    xTicks = valueTickValues.map((v, i) => ({ position: xScale(v), label: valueTickLabels[i] }));
+    yTicks = categories.map((c, i) => ({ position: yBand(i) + yBand.bandwidth / 2, label: c }));
+
+    rawBars = stacked
+      ? stackedBarsHorizontal(series, seriesYs, yBand, xScale)
+      : groupedBarsHorizontal(series, seriesYs, yBand, xScale, zeroX);
+
+    // yBand.invert propagates NaN (Math.min/Math.max short-circuit on NaN
+    // instead of clamping); guard so an unresolvable pointer position falls
+    // back to the first category instead of breaking downstream geometry.
+    snap = (svgY) => (Number.isNaN(svgY) ? 0 : yBand.invert(svgY));
+  } else {
+    const xBand = bandScale(n, [plot.left, plot.left + plot.width]);
+    const yScale = linearScale([nv0, nv1], [plot.top + plot.height, plot.top]);
+    const zeroY = yScale(0);
+    catBand = xBand;
+
+    yTicks = valueTickValues.map((v, i) => ({ position: yScale(v), label: valueTickLabels[i] }));
+    xTicks = categories.map((c, i) => ({
+      position: xBand(i) + xBand.bandwidth / 2,
+      label: c,
+    }));
+
+    rawBars = stacked
+      ? stackedBars(series, seriesYs, xBand, yScale)
+      : groupedBars(series, seriesYs, xBand, yScale, zeroY);
+
+    snap = (svgX) => (Number.isNaN(svgX) ? 0 : xBand.invert(svgX));
+  }
 
   // Bars grow toward the zero baseline, but a caller-supplied yDomain can
   // put zero — or the value itself — outside the plot, and nothing clips
   // the SVG. Clamp every mark to the plot rect (area charts clamp their
   // baseline the same way); a clipped value end loses its rounded cap.
+  const bars: BarMark[] = horizontal
+    ? clampHorizontalBars(rawBars, plot)
+    : clampVerticalBars(rawBars, plot);
+
+  return { plot, catBand, yTicks, xTicks, bars, snap };
+}
+
+function clampVerticalBars(rawBars: readonly BarMark[], plot: PlotRect): BarMark[] {
   const plotBottom = plot.top + plot.height;
   const bars: BarMark[] = [];
   for (const bar of rawBars) {
@@ -367,23 +450,25 @@ function computeLayout(options: LayoutOptions): LayoutState {
     const bottom = Math.min(bar.y + bar.height, plotBottom);
     if (bottom - top <= 0) continue;
     const valueEndClipped = bar.value > 0 ? top !== bar.y : bottom !== bar.y + bar.height;
-    bars.push({
-      ...bar,
-      y: top,
-      height: bottom - top,
-      radius: valueEndClipped ? 0 : bar.radius,
-    });
+    bars.push({ ...bar, y: top, height: bottom - top, radius: valueEndClipped ? 0 : bar.radius });
   }
-
-  // xBand.invert propagates NaN (Math.min/Math.max short-circuit on NaN
-  // instead of clamping); guard so an unresolvable pointer position falls
-  // back to the first category instead of breaking downstream geometry.
-  const snap = (svgX: number) => (Number.isNaN(svgX) ? 0 : xBand.invert(svgX));
-
-  return { plot, xBand, yTicks, xTicks, bars, snap };
+  return bars;
 }
 
-/** Grouped-mode y extent: min/max across all series, always including 0. */
+function clampHorizontalBars(rawBars: readonly BarMark[], plot: PlotRect): BarMark[] {
+  const plotRight = plot.left + plot.width;
+  const bars: BarMark[] = [];
+  for (const bar of rawBars) {
+    const left = Math.max(bar.x, plot.left);
+    const right = Math.min(bar.x + bar.width, plotRight);
+    if (right - left <= 0) continue;
+    const valueEndClipped = bar.value > 0 ? right !== bar.x + bar.width : left !== bar.x;
+    bars.push({ ...bar, x: left, width: right - left, radius: valueEndClipped ? 0 : bar.radius });
+  }
+  return bars;
+}
+
+/** Grouped-mode value extent: min/max across all series, always including 0. */
 function groupedExtent(seriesYs: readonly (readonly (number | null)[])[]): [number, number] {
   let min = 0;
   let max = 0;
@@ -423,6 +508,42 @@ function groupedBars(
         y,
         width: slotWidth,
         height: h,
+        seriesIndex: s,
+        categoryIndex: i,
+        value: v,
+        radius: 3,
+      });
+    }
+  }
+  return bars;
+}
+
+function groupedBarsHorizontal(
+  series: readonly BarSeries[],
+  seriesYs: readonly (readonly (number | null)[])[],
+  yBand: BandScale,
+  xScale: (value: number) => number,
+  zeroX: number,
+): BarMark[] {
+  const nSeries = series.length;
+  const gap = 2;
+  const slotHeight =
+    nSeries > 0 ? Math.max(1, (yBand.bandwidth - (nSeries - 1) * gap) / nSeries) : 0;
+  const bars: BarMark[] = [];
+
+  for (let i = 0; i < yBand.count; i++) {
+    for (let s = 0; s < nSeries; s++) {
+      const v = seriesYs[s][i];
+      if (v == null || v === 0) continue;
+      const x = xScale(Math.min(v, 0));
+      const w = Math.abs(xScale(v) - zeroX);
+      if (w <= 0) continue;
+      bars.push({
+        key: `${series[s].id}-${i}`,
+        x,
+        y: yBand(i) + s * (slotHeight + gap),
+        width: w,
+        height: slotHeight,
         seriesIndex: s,
         categoryIndex: i,
         value: v,
@@ -474,6 +595,54 @@ function stackedBars(
         y,
         width: xBand.bandwidth,
         height: h,
+        seriesIndex: s,
+        categoryIndex: i,
+        value: v,
+        radius: isOutermost ? 3 : 0,
+      });
+    }
+  }
+  return bars;
+}
+
+function stackedBarsHorizontal(
+  series: readonly BarSeries[],
+  seriesYs: readonly (readonly (number | null)[])[],
+  yBand: BandScale,
+  xScale: (value: number) => number,
+): BarMark[] {
+  const nSeries = series.length;
+  const spans = stackSpans(seriesYs);
+  const bars: BarMark[] = [];
+
+  for (let i = 0; i < yBand.count; i++) {
+    // Only the segment furthest from zero on each side gets a rounded end.
+    let lastPositive = -1;
+    let lastNegative = -1;
+    for (let s = 0; s < nSeries; s++) {
+      const v = seriesYs[s][i];
+      if (v == null) continue;
+      if (v > 0) lastPositive = s;
+      else if (v < 0) lastNegative = s;
+    }
+
+    for (let s = 0; s < nSeries; s++) {
+      const v = seriesYs[s][i];
+      if (v == null || v === 0) continue;
+      const [start, end] = spans[s][i];
+      const x = xScale(Math.min(start, end));
+      let w = xScale(Math.max(start, end)) - x;
+      if (w <= 0) continue;
+      // Mirrors stackedBars' 1px surface gap, shrunk from the same
+      // zero-ward edge (see comment there).
+      if (w > 2) w -= 1;
+      const isOutermost = v > 0 ? s === lastPositive : s === lastNegative;
+      bars.push({
+        key: `${series[s].id}-${i}`,
+        x,
+        y: yBand(i),
+        width: w,
+        height: yBand.bandwidth,
         seriesIndex: s,
         categoryIndex: i,
         value: v,

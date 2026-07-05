@@ -1,0 +1,305 @@
+'use client';
+
+import { useId, useMemo } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import type { StyleXStyles } from '@stylexjs/stylex';
+import { formatValue } from '../core/format';
+import type { ChartDatum, ChartSeries } from '../core/types';
+import { fillSlot, styles } from '../internal/chart.styles';
+import { chartAriaLabel } from '../internal/hover';
+import { Legend } from '../internal/legend';
+import { Tooltip } from '../internal/tooltip';
+import { useHoverTarget } from '../internal/use-hover-index';
+import { useMeasuredWidth } from '../internal/use-measure';
+import { styles as localStyles } from './funnel-chart.styles';
+
+// ── Types ──────────────────────────────────────────────────────────
+
+export interface FunnelChartProps {
+  /**
+   * Stages, rendered top to bottom in the given order — callers order their
+   * own funnel, this component never re-sorts. Non-positive or non-finite
+   * values are skipped.
+   */
+  data: readonly ChartDatum[];
+  /** SVG height in px. Width is measured from the container. Default 280. */
+  height?: number;
+  /** Stage labels + values in a right gutter. Default true. */
+  showLabels?: boolean;
+  showTooltip?: boolean;
+  /** Labels already name the stages, so the legend is opt-in. Default false. */
+  showLegend?: boolean;
+  /** Segments grow in from the center line, staggered top to bottom. Default true. */
+  animate?: boolean;
+  /** Accessible name. Defaults to the joined stage labels. */
+  label?: string;
+  /** Render `label` as a visible title above the plot. Default false. */
+  showLabel?: boolean;
+  /** StyleX style override — always wins over internal styles. */
+  sx?: StyleXStyles;
+}
+
+interface FunnelMark {
+  key: string;
+  /** Index into `data` — color slot and tooltip identity. */
+  index: number;
+  d: string;
+  anchor: { x: number; y: number };
+  value: number;
+  /** Conversion from the first visible stage, 0–1. */
+  share: number;
+  label: string;
+  valueText: string;
+  truncatedLabel: string;
+}
+
+// ── Component ──────────────────────────────────────────────────────
+
+/**
+ * Stage-to-stage conversion funnel. Width is measured from the container;
+ * stages render as centered trapezoids, top to bottom in the given order —
+ * callers own the ordering. A right-hand gutter carries stage labels and
+ * values unless `showLabels` is off.
+ */
+export function FunnelChart({
+  data,
+  height = 280,
+  showLabels = true,
+  showTooltip = true,
+  showLegend = false,
+  animate = true,
+  label,
+  showLabel = false,
+  sx,
+}: FunnelChartProps) {
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const titleId = useId();
+  const hasTitle = Boolean(showLabel && label);
+
+  return (
+    <div ref={ref} {...stylex.props(styles.container, sx)}>
+      {hasTitle && (
+        <div id={titleId} {...stylex.props(styles.title)}>
+          {label}
+        </div>
+      )}
+      {width > 0 && (
+        <FunnelChartInner
+          width={width}
+          height={height}
+          data={data}
+          showLabels={showLabels}
+          showTooltip={showTooltip}
+          showLegend={showLegend}
+          animate={animate}
+          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, data)}
+          labelledById={hasTitle ? titleId : undefined}
+        />
+      )}
+    </div>
+  );
+}
+
+interface FunnelChartInnerProps {
+  width: number;
+  height: number;
+  data: readonly ChartDatum[];
+  showLabels: boolean;
+  showTooltip: boolean;
+  showLegend: boolean;
+  animate: boolean;
+  ariaLabel?: string;
+  labelledById?: string;
+}
+
+function FunnelChartInner({
+  width,
+  height,
+  data,
+  showLabels,
+  showTooltip,
+  showLegend,
+  animate,
+  ariaLabel,
+  labelledById,
+}: FunnelChartInnerProps) {
+  const { marks, funnelAreaWidth } = useMemo(
+    () => computeFunnel({ width, height, data, showLabels }),
+    [width, height, data, showLabels],
+  );
+
+  const [hoverIndex, setHover] = useHoverTarget();
+  const hovered = hoverIndex != null ? marks.find((m) => m.index === hoverIndex) : undefined;
+
+  const legendSeries: ChartSeries[] = data.map((d) => ({ id: d.id, label: d.label, data: [] }));
+  const labelX = funnelAreaWidth + 12;
+
+  return (
+    <>
+      <svg
+        role="img"
+        aria-label={ariaLabel}
+        aria-labelledby={labelledById}
+        viewBox={`0 0 ${width} ${height}`}
+        height={height}
+        {...stylex.props(styles.svg)}
+        {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
+      >
+        <g aria-hidden="true">
+          {marks.map((mark, i) => (
+            <path
+              key={mark.key}
+              d={mark.d}
+              {...(showTooltip ? { onPointerMove: () => setHover(mark.index) } : {})}
+              {...stylex.props(
+                styles.bar,
+                fillSlot(mark.index),
+                animate && localStyles.funnelEnter,
+                animate && styles.enterDelay(Math.min(i * 60, 300)),
+              )}
+            />
+          ))}
+        </g>
+        {showLabels && (
+          <g aria-hidden="true" {...stylex.props(animate && styles.fadeEnter)}>
+            {marks.map((mark) => (
+              <text key={mark.key} x={labelX} y={mark.anchor.y} dy="0.32em">
+                <tspan {...stylex.props(localStyles.funnelLabel)}>{mark.truncatedLabel}</tspan>
+                <tspan dx={4} {...stylex.props(localStyles.funnelValue)}>
+                  {mark.valueText}
+                </tspan>
+              </text>
+            ))}
+          </g>
+        )}
+      </svg>
+      {showTooltip && hovered && (
+        <Tooltip
+          x={hovered.anchor.x}
+          y={hovered.anchor.y}
+          containerWidth={width}
+          rows={[
+            {
+              seriesIndex: hovered.index,
+              label: hovered.label,
+              value: `${formatValue(hovered.value)} · ${formatShare(hovered.share)}`,
+            },
+          ]}
+        />
+      )}
+      {showLegend && <Legend series={legendSeries} />}
+    </>
+  );
+}
+
+// ── Layout ─────────────────────────────────────────────────────────
+
+function formatShare(share: number): string {
+  const pct = share * 100;
+  return `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`;
+}
+
+// Deterministic character-width estimate — see internal/layout.ts's
+// CHAR_WIDTH for why a DOM measure is avoided (forces pre-paint layout).
+const CHAR_WIDTH = 6.6;
+const GUTTER_PAD = 16; // breathing room baked into the gutter estimate
+const LABEL_OFFSET = 12; // gap between the funnel area and the label start
+const RIGHT_MARGIN = 8; // breathing room so labels never clip the svg edge
+const LABEL_VALUE_GAP = 4; // dx between the label and value tspans
+const TOP_PAD = 8;
+const BOTTOM_PAD = 8;
+const GAP = 4;
+
+/** Two-decimal coordinate — keeps `d` strings compact. */
+function r(v: number): number {
+  return Math.round(v * 100) / 100;
+}
+
+function truncateLabel(text: string, maxChars: number): string {
+  if (maxChars <= 0) return '';
+  if (text.length <= maxChars) return text;
+  if (maxChars === 1) return '…';
+  return `${text.slice(0, maxChars - 1)}…`;
+}
+
+interface FunnelLayoutOptions {
+  width: number;
+  height: number;
+  data: readonly ChartDatum[];
+  showLabels: boolean;
+}
+
+interface FunnelLayout {
+  marks: FunnelMark[];
+  funnelAreaWidth: number;
+}
+
+function computeFunnel(options: FunnelLayoutOptions): FunnelLayout {
+  const { width, height, data, showLabels } = options;
+
+  const visible = data
+    .map((d, index) => ({ ...d, index }))
+    .filter((d) => Number.isFinite(d.value) && d.value > 0);
+  const n = visible.length;
+  if (n === 0 || width <= 0) return { marks: [], funnelAreaWidth: width };
+
+  const maxValue = Math.max(...visible.map((d) => d.value));
+
+  let gutter = 0;
+  if (showLabels) {
+    let maxEstimate = 0;
+    for (const d of visible) {
+      const labelText = d.label ?? d.id;
+      const valueText = formatValue(d.value);
+      const estimate = (labelText.length + valueText.length + 3) * CHAR_WIDTH + GUTTER_PAD;
+      if (estimate > maxEstimate) maxEstimate = estimate;
+    }
+    gutter = Math.min(maxEstimate, width * 0.4);
+  }
+
+  const funnelAreaWidth = Math.max(0, width - gutter);
+  const centerX = funnelAreaWidth / 2;
+  const innerGutterWidth = Math.max(0, gutter - LABEL_OFFSET - RIGHT_MARGIN);
+
+  const totalGaps = (n - 1) * GAP;
+  const segHeight = Math.max(0, (height - TOP_PAD - BOTTOM_PAD - totalGaps) / n);
+
+  const firstValue = visible[0].value;
+
+  const marks: FunnelMark[] = visible.map((d, i) => {
+    const topWidth = (d.value / maxValue) * funnelAreaWidth;
+    const nextValue = i < n - 1 ? visible[i + 1].value : d.value;
+    const bottomWidth = (nextValue / maxValue) * funnelAreaWidth;
+
+    const y0 = TOP_PAD + i * (segHeight + GAP);
+    const y1 = y0 + segHeight;
+    const midY = (y0 + y1) / 2;
+
+    const topLeftX = centerX - topWidth / 2;
+    const topRightX = centerX + topWidth / 2;
+    const bottomRightX = centerX + bottomWidth / 2;
+    const bottomLeftX = centerX - bottomWidth / 2;
+
+    const dPath = `M${r(topLeftX)},${r(y0)} L${r(topRightX)},${r(y0)} L${r(bottomRightX)},${r(y1)} L${r(bottomLeftX)},${r(y1)} Z`;
+
+    const labelText = d.label ?? d.id;
+    const valueText = formatValue(d.value);
+    const valueWidth = valueText.length * CHAR_WIDTH;
+    const availableForLabel = innerGutterWidth - valueWidth - LABEL_VALUE_GAP;
+    const maxLabelChars = Math.max(0, Math.floor(availableForLabel / CHAR_WIDTH));
+
+    return {
+      key: d.id,
+      index: d.index,
+      d: dPath,
+      anchor: { x: centerX, y: midY },
+      value: d.value,
+      share: d.value / firstValue,
+      label: labelText,
+      valueText,
+      truncatedLabel: truncateLabel(labelText, maxLabelChars),
+    };
+  });
+
+  return { marks, funnelAreaWidth };
+}

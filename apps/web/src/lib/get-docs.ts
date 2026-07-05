@@ -132,6 +132,12 @@ const CATEGORY_MAP: Record<string, string> = {
   'area-chart': 'Charts',
   'bar-chart': 'Charts',
   sparkline: 'Charts',
+  'pie-chart': 'Charts',
+  'radial-bar-chart': 'Charts',
+  'radar-chart': 'Charts',
+  'funnel-chart': 'Charts',
+  treemap: 'Charts',
+  sankey: 'Charts',
 };
 
 const CATEGORY_ORDER = [
