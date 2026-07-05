@@ -1,0 +1,258 @@
+'use client';
+
+import { useId, useMemo } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import type { StyleXStyles } from '@stylexjs/stylex';
+import { formatValue } from '../core/format';
+import { treemapLayout } from '../core/treemap';
+import type { ChartDatum, ChartSeries } from '../core/types';
+import { softSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { chartAriaLabel } from '../internal/hover';
+import { Legend } from '../internal/legend';
+import { Tooltip } from '../internal/tooltip';
+import { useHoverTarget } from '../internal/use-hover-index';
+import { useMeasuredWidth } from '../internal/use-measure';
+import { styles as localStyles } from './treemap.styles';
+
+// ── Types ──────────────────────────────────────────────────────────
+
+export interface TreemapProps {
+  /** Cells. Non-positive values are skipped. */
+  data: readonly ChartDatum[];
+  /** SVG height in px. Width is measured from the container. Default 280. */
+  height?: number;
+  /** Render label (and value, given room) inside cells that fit. Default true. */
+  showLabels?: boolean;
+  showTooltip?: boolean;
+  /** Off by default — cell labels already carry identity. */
+  showLegend?: boolean;
+  /** Cells fade in, staggered by size rank. Default true. */
+  animate?: boolean;
+  /** Accessible name. Defaults to the joined cell labels. */
+  label?: string;
+  /** Render `label` as a visible title above the plot. Default false. */
+  showLabel?: boolean;
+  /** StyleX style override — always wins over internal styles. */
+  sx?: StyleXStyles;
+}
+
+interface CellMark {
+  key: string;
+  index: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  value: number;
+  share: number;
+  label: string;
+  /** Truncated to fit, or null when the cell is too small for text. */
+  labelText: string | null;
+  /** Rendered under the label only when the cell is tall enough. */
+  valueText: string | null;
+}
+
+// ── Component ──────────────────────────────────────────────────────
+
+/**
+ * Squarified treemap over a flat list of values. Area is proportional to
+ * value; big cells label themselves, small cells speak through the tooltip.
+ */
+export function Treemap({
+  data,
+  height = 280,
+  showLabels = true,
+  showTooltip = true,
+  showLegend = false,
+  animate = true,
+  label,
+  showLabel = false,
+  sx,
+}: TreemapProps) {
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const titleId = useId();
+  const hasTitle = Boolean(showLabel && label);
+
+  return (
+    <div ref={ref} {...stylex.props(styles.container, sx)}>
+      {hasTitle && (
+        <div id={titleId} {...stylex.props(styles.title)}>
+          {label}
+        </div>
+      )}
+      {width > 0 && (
+        <TreemapInner
+          width={width}
+          height={height}
+          data={data}
+          showLabels={showLabels}
+          showTooltip={showTooltip}
+          showLegend={showLegend}
+          animate={animate}
+          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, data)}
+          labelledById={hasTitle ? titleId : undefined}
+        />
+      )}
+    </div>
+  );
+}
+
+interface TreemapInnerProps {
+  width: number;
+  height: number;
+  data: readonly ChartDatum[];
+  showLabels: boolean;
+  showTooltip: boolean;
+  showLegend: boolean;
+  animate: boolean;
+  ariaLabel?: string;
+  labelledById?: string;
+}
+
+function TreemapInner({
+  width,
+  height,
+  data,
+  showLabels,
+  showTooltip,
+  showLegend,
+  animate,
+  ariaLabel,
+  labelledById,
+}: TreemapInnerProps) {
+  const cells = useMemo(() => computeCells(data, width, height), [data, width, height]);
+
+  const [hoverIndex, setHover] = useHoverTarget();
+  const hovered = hoverIndex != null ? cells.find((c) => c.index === hoverIndex) : undefined;
+
+  const legendSeries: ChartSeries[] = data.map((d) => ({ id: d.id, label: d.label, data: [] }));
+
+  return (
+    <>
+      <svg
+        role="img"
+        aria-label={ariaLabel}
+        aria-labelledby={labelledById}
+        viewBox={`0 0 ${width} ${height}`}
+        height={height}
+        {...stylex.props(styles.svg)}
+        {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
+      >
+        <g aria-hidden="true">
+          {cells.map((cell, rank) => (
+            <g
+              key={cell.key}
+              {...stylex.props(
+                animate && styles.fadeEnter,
+                animate && styles.enterDelay(Math.min(rank * 30, 300)),
+              )}
+            >
+              <rect
+                x={cell.x}
+                y={cell.y}
+                width={cell.width}
+                height={cell.height}
+                rx={3}
+                {...(showTooltip ? { onPointerEnter: () => setHover(cell.index) } : {})}
+                {...stylex.props(localStyles.cell, softSlot(cell.index), strokeSlot(cell.index))}
+              />
+              {showLabels && cell.labelText != null && (
+                <text
+                  x={cell.x + 8}
+                  y={cell.y + 18}
+                  pointerEvents="none"
+                  {...stylex.props(localStyles.cellLabel)}
+                >
+                  {cell.labelText}
+                </text>
+              )}
+              {showLabels && cell.valueText != null && (
+                <text
+                  x={cell.x + 8}
+                  y={cell.y + 34}
+                  pointerEvents="none"
+                  {...stylex.props(localStyles.cellValue)}
+                >
+                  {cell.valueText}
+                </text>
+              )}
+            </g>
+          ))}
+        </g>
+      </svg>
+      {showTooltip && hovered && (
+        <Tooltip
+          x={hovered.x + hovered.width / 2}
+          y={hovered.y + hovered.height / 2}
+          containerWidth={width}
+          rows={[
+            {
+              seriesIndex: hovered.index,
+              label: hovered.label,
+              value: `${formatValue(hovered.value)} · ${formatShare(hovered.share)}`,
+            },
+          ]}
+        />
+      )}
+      {showLegend && <Legend series={legendSeries} />}
+    </>
+  );
+}
+
+// ── Layout ─────────────────────────────────────────────────────────
+
+/** ~0.55em at 12px — same deterministic estimate as internal/layout.ts. */
+const CHAR_WIDTH = 6.6;
+const CELL_PAD = 8;
+
+function formatShare(share: number): string {
+  const pct = share * 100;
+  return `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`;
+}
+
+/** Truncate to what fits the cell, or null when even a stub won't. */
+function fitText(text: string, cellWidth: number): string | null {
+  const room = Math.floor((cellWidth - CELL_PAD * 2) / CHAR_WIDTH);
+  if (text.length <= room) return text;
+  if (room < 4) return null;
+  return `${text.slice(0, room - 1)}…`;
+}
+
+function computeCells(data: readonly ChartDatum[], width: number, height: number): CellMark[] {
+  const rects = treemapLayout(
+    data.map((d) => d.value),
+    { x: 0, y: 0, width, height },
+  );
+  const total = data.reduce(
+    (sum, d) => sum + (Number.isFinite(d.value) && d.value > 0 ? d.value : 0),
+    0,
+  );
+
+  const cells: CellMark[] = [];
+  for (let i = 0; i < data.length; i++) {
+    const rect = rects[i];
+    // 2px gutters: inset every cell by 1px per side.
+    const w = rect.width - 2;
+    const h = rect.height - 2;
+    if (w <= 0 || h <= 0) continue;
+    const cellLabel = data[i].label ?? data[i].id;
+    const labelText = h >= 26 ? fitText(cellLabel, w) : null;
+    const valueText = labelText != null && h >= 44 ? fitText(formatValue(data[i].value), w) : null;
+    cells.push({
+      key: data[i].id,
+      index: i,
+      x: rect.x + 1,
+      y: rect.y + 1,
+      width: w,
+      height: h,
+      value: data[i].value,
+      share: total > 0 ? data[i].value / total : 0,
+      label: cellLabel,
+      labelText,
+      valueText,
+    });
+  }
+  // Stagger the enter animation by size, biggest first — matches how the
+  // eye scans a treemap.
+  return cells.sort((a, b) => b.width * b.height - a.width * a.height);
+}

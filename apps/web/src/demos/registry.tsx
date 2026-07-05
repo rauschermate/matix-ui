@@ -54,6 +54,7 @@ import {
   RadialBarChartGauge,
   RadialBarChartGaugeCode,
 } from './radial-bar-chart';
+import { TreemapDefault, TreemapDefaultCode, TreemapBare, TreemapBareCode } from './treemap';
 
 export interface Demo {
   name: string;
@@ -764,5 +765,9 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: RadialBarChartGauge,
       code: RadialBarChartGaugeCode,
     },
+  ],
+  treemap: [
+    { name: 'default', title: 'Usage', component: TreemapDefault, code: TreemapDefaultCode },
+    { name: 'bare', title: 'Without cell labels', component: TreemapBare, code: TreemapBareCode },
   ],
 };

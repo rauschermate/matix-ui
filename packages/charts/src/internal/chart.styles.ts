@@ -322,6 +322,20 @@ export const seriesLight = stylex.create({
   s8: { fill: `color-mix(in oklab, ${charts.series8} 80%, ${colors.bgBase})` },
 });
 
+// Soft fills — mostly background with a series tint. For marks that carry
+// fgBase text on top (treemap cells): the 25% mix stays readable in both
+// schemes because it leans on bgBase, while the paired stroke keeps identity.
+export const seriesSoft = stylex.create({
+  s1: { fill: `color-mix(in oklab, ${charts.series1} 25%, ${colors.bgBase})` },
+  s2: { fill: `color-mix(in oklab, ${charts.series2} 25%, ${colors.bgBase})` },
+  s3: { fill: `color-mix(in oklab, ${charts.series3} 25%, ${colors.bgBase})` },
+  s4: { fill: `color-mix(in oklab, ${charts.series4} 25%, ${colors.bgBase})` },
+  s5: { fill: `color-mix(in oklab, ${charts.series5} 25%, ${colors.bgBase})` },
+  s6: { fill: `color-mix(in oklab, ${charts.series6} 25%, ${colors.bgBase})` },
+  s7: { fill: `color-mix(in oklab, ${charts.series7} 25%, ${colors.bgBase})` },
+  s8: { fill: `color-mix(in oklab, ${charts.series8} 25%, ${colors.bgBase})` },
+});
+
 // Gradient stop colors — the series token drives the <stop>, so theme
 // switches cascade into gradients like everywhere else.
 export const seriesStop = stylex.create({
@@ -368,6 +382,17 @@ const LIGHT_SLOTS = [
   seriesLight.s6,
   seriesLight.s7,
   seriesLight.s8,
+];
+
+const SOFT_SLOTS = [
+  seriesSoft.s1,
+  seriesSoft.s2,
+  seriesSoft.s3,
+  seriesSoft.s4,
+  seriesSoft.s5,
+  seriesSoft.s6,
+  seriesSoft.s7,
+  seriesSoft.s8,
 ];
 
 const STOP_SLOTS = [
@@ -441,6 +466,10 @@ export function bgSlot(index: number): (typeof BG_SLOTS)[number] {
 
 export function lightSlot(index: number): (typeof LIGHT_SLOTS)[number] {
   return LIGHT_SLOTS[index % SERIES_COUNT];
+}
+
+export function softSlot(index: number): (typeof SOFT_SLOTS)[number] {
+  return SOFT_SLOTS[index % SERIES_COUNT];
 }
 
 export function stopSlot(index: number): (typeof STOP_SLOTS)[number] {
