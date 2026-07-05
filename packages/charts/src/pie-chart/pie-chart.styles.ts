@@ -20,9 +20,10 @@ export const styles = stylex.create({
 
   // This slice's window within the one continuous sweep. Overrides the
   // delay/duration/timing of the shared `lineEnter` draw-in (which still
-  // supplies the keyframe, dash array, and fill mode). Linear timing keeps a
-  // constant angular speed so consecutive slices join seamlessly; reduced
-  // motion collapses both timings to 0s (the slice snaps in fully drawn).
+  // supplies the keyframe, dash array, and fill mode). The ease lives in how
+  // the windows are sized (see easeEnterTime), so each slice fills linearly
+  // and the inter-slice speed only ever decreases — one smooth decelerating
+  // motion. Reduced motion collapses both timings to 0s (snaps in drawn).
   sweep: (delayMs: number, durationMs: number) => ({
     animationDelay: {
       default: `${delayMs}ms`,

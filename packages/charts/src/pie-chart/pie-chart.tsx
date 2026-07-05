@@ -50,13 +50,14 @@ interface SliceMark {
   /** Index into `data` — color slot and tooltip identity. */
   index: number;
   /**
-   * Where this slice sits in the one continuous clockwise sweep, as
-   * fractions of the total drawn angle: `drawStart` is when the sweeping
-   * "hand" reaches it, `drawSpan` how long it takes to fill. Scaled to ms
-   * at render so the whole disc reveals as a single smooth motion.
+   * This slice's window in the one continuous clockwise sweep, as fractions
+   * of the total sweep time (already mapped through the `easingEnter` curve,
+   * so the hand decelerates into the finish like every other chart's
+   * draw-in): `enterDelay` is when it starts filling, `enterDuration` how
+   * long it takes. Scaled to ms at render.
    */
-  drawStart: number;
-  drawSpan: number;
+  enterDelay: number;
+  enterDuration: number;
   /** Stroked arc at the ring's mid-radius; stroke width carries the ring thickness. */
   d: string;
   /** Ring thickness in px — full radius for a pie, the band for a donut. */
@@ -180,14 +181,15 @@ function PieChartInner({
                 localStyles.slice,
                 localStyles.sliceWidth(slice.thickness),
                 strokeSlot(slice.index),
-                // One continuous clockwise wipe: each slice draws during its
-                // own window of the shared sweep, back to back, at constant
-                // angular speed (linear) so there's no seam between slices.
+                // One continuous clockwise wipe: each slice fills during its
+                // own back-to-back window of the shared sweep. The windows are
+                // sized from the eased timeline, so the hand slows into the
+                // finish as one motion — no seam or restart between slices.
                 animate && styles.lineEnter,
                 animate &&
                   localStyles.sweep(
-                    Math.round(slice.drawStart * SWEEP_MS),
-                    Math.max(1, Math.round(slice.drawSpan * SWEEP_MS)),
+                    Math.round(slice.enterDelay * SWEEP_MS),
+                    Math.max(1, Math.round(slice.enterDuration * SWEEP_MS)),
                   ),
               )}
             />
@@ -215,10 +217,23 @@ function PieChartInner({
 
 // ── Layout ─────────────────────────────────────────────────────────
 
-// Total time for the hand to sweep the full drawn angle. Matches the radial
-// charts' angular draw speed (~a full turn in this window); the eye follows
-// the sweep, so it sits above the motion scale's chrome ceiling on purpose.
-const SWEEP_MS = 800;
+// Total time for the whole disc to draw. The eased mapping front-loads the
+// angle, so it reads faster than this and settles into a soft stop.
+const SWEEP_MS = 650;
+
+/**
+ * Time fraction at which the sweep reaches a given angle fraction, under a
+ * cubic ease-out (`value = 1-(1-t)³`). That's the deceleration shape of the
+ * shared `easingEnter` token — same ease-out family as every other chart's
+ * draw-in — without the bezier's early time-warp, which over a full circle
+ * would pop most of the disc in at once instead of sweeping it. Mapping each
+ * slice's angular bounds through this makes the whole multi-slice reveal
+ * decelerate as one continuous motion into a soft finish.
+ */
+function easeEnterTime(angleFraction: number): number {
+  const f = Math.min(1, Math.max(0, angleFraction));
+  return 1 - Math.cbrt(1 - f);
+}
 
 function formatShare(share: number): string {
   const pct = share * 100;
@@ -259,9 +274,9 @@ function computeSlices(options: SliceLayoutOptions): SliceMark[] {
 
   const start = degreesToRadians(options.startAngle);
   const sweepTotal = degreesToRadians(options.endAngle) - start;
-  // Normalize sweep positions to [0, 1] of the total angle so the reveal is
-  // one hand moving at constant speed — including across padding gaps, where
-  // it keeps moving but draws nothing.
+  // Angle position → [0, 1] of the total sweep. The hand tracks angle
+  // (including across padding gaps, where it keeps moving but draws nothing),
+  // then the easing maps that angle position to a time.
   const norm = sweepTotal !== 0 ? 1 / sweepTotal : 0;
 
   const slices: SliceMark[] = [];
@@ -276,11 +291,13 @@ function computeSlices(options: SliceLayoutOptions): SliceMark[] {
     const a1 = segEnd - pad / 2;
     const d = arcLinePath(cx, cy, midRadius, a0, a1);
     if (d === '') continue; // consumed by its own padding
+    const tStart = easeEnterTime((a0 - start) * norm);
+    const tEnd = easeEnterTime((a1 - start) * norm);
     slices.push({
       key: datum.id,
       index: datum.index,
-      drawStart: Math.max(0, (a0 - start) * norm),
-      drawSpan: Math.max(0, (a1 - a0) * norm),
+      enterDelay: tStart,
+      enterDuration: Math.max(0, tEnd - tStart),
       d,
       thickness,
       centroid: polarToCartesian(cx, cy, midRadius, (a0 + a1) / 2),
