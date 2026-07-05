@@ -5,13 +5,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, ChevronRight, ChevronLeft, Sun, Moon, Check } from 'lucide-react';
 import { IconButton } from '@matix/components/icon-button';
+import { Button } from '@matix/components/button';
 import { Drawer } from '@matix/components/drawer';
 import { useSiteTheme } from '@/lib/use-site-theme';
+import { CHARTS } from './charts-playground/chart-nav';
+import { styles } from './mobile-nav.styles';
 import { TopNavSearch } from './top-nav-search';
 import type { DocCategory } from '@/lib/get-docs';
 import type { SearchEntry } from '@/lib/search-index';
 
-type Level = 'root' | 'components';
+type Level = 'root' | 'components' | 'charts';
 type Appearance = 'light' | 'dark';
 
 export function MobileNav({
@@ -85,6 +88,17 @@ export function MobileNav({
                     </Link>
                   </li>
                   <li>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      sx={styles.navRowButton}
+                      onClick={() => setLevel('charts')}
+                    >
+                      <span>Charts</span>
+                      <ChevronRight size={16} aria-hidden="true" />
+                    </Button>
+                  </li>
+                  <li>
                     <Link href="/examples" className="mobile-nav-row">
                       Examples
                     </Link>
@@ -152,6 +166,30 @@ export function MobileNav({
                     </button>
                   </li>
                 </ul>
+              </>
+            ) : level === 'charts' ? (
+              <>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  sx={styles.backButton}
+                  onClick={() => setLevel('root')}
+                >
+                  <ChevronLeft size={16} aria-hidden="true" />
+                  Back
+                </Button>
+                <section className="mobile-nav-category">
+                  <p className="mobile-nav-category-label">Charts</p>
+                  <ul className="mobile-nav-list">
+                    {CHARTS.map((chart) => (
+                      <li key={chart.href}>
+                        <Link href={chart.href} className="mobile-nav-row">
+                          <span>{chart.label}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
               </>
             ) : (
               <>

@@ -27,13 +27,14 @@ currently measured on uncompiled-StyleX dist and will shift when this lands.
 
 ## 2. Charts, CLI, and registry scope decision
 
-**Status:** deferred — scope decision required before any implementation.
+**Status:** charts decided and in progress (v1 on the `charts` branch); CLI
+and registry still deferred.
 
-Three pieces of the design doc exist only as stubs:
-
-- `@matix/charts` is `export {}` — none of the planned uPlot wrappers
-  (LineChart, AreaChart, BarChart, SparkLine, `useUPlot`) exist. The separate
-  charts design doc is unimplemented.
+- `@matix/charts` — **decided 2026-07-03**: custom zero-dependency SVG engine
+  (uPlot plan dropped; see `docs/research/charting-library-evaluation.md`).
+  v1 = LineChart, AreaChart, BarChart, Sparkline. v1.1 = remaining SVG-viable
+  types (donut/pie, radar, radial, funnel, treemap, sankey). v2 = canvas tier
+  for large scatter / dense heatmap / streaming.
 - `@matix/cli` prints "coming soon" — no `init` / `add` / `diff` commands.
 - `apps/registry` is an empty directory; there is no registry API anywhere, so
   the "Option B: copy-paste registry" distribution mode (and the "own your

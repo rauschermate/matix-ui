@@ -12,6 +12,7 @@ import { radii } from '@matix/tokens/radii.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
 import { fontSize, fontFamily } from '@matix/tokens/typography.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
+import { charts } from '@matix/tokens/charts.stylex';
 
 /** Extract CSS custom property name from a StyleX var reference */
 function varName(token: string): string {
@@ -39,6 +40,7 @@ export const TOKEN_MAP: Record<string, string> = {
   ...buildMap('fontSize', fontSize as unknown as TokenRef),
   ...buildMap('fontFamily', fontFamily as unknown as TokenRef),
   ...buildMap('surface', surface as unknown as TokenRef),
+  ...buildMap('charts', charts as unknown as TokenRef),
 };
 
 /**

@@ -37,6 +37,8 @@ function parseFrontmatter(content: string): Record<string, string> {
 }
 
 const COMPONENTS_ROOT = path.resolve(process.cwd(), '../../packages/components/src');
+const CHARTS_ROOT = path.resolve(process.cwd(), '../../packages/charts/src');
+const DOC_ROOTS = [COMPONENTS_ROOT, CHARTS_ROOT];
 
 function readComponentDoc(componentDir: string): DocMeta | null {
   const dirName = path.basename(componentDir);
@@ -58,26 +60,27 @@ function readComponentDoc(componentDir: string): DocMeta | null {
 }
 
 export function getAllDocs(): DocMeta[] {
-  if (!fs.existsSync(COMPONENTS_ROOT)) return [];
-
-  const entries = fs.readdirSync(COMPONENTS_ROOT, { withFileTypes: true });
-
-  return entries
-    .filter((e) => e.isDirectory())
-    .map((e) => readComponentDoc(path.join(COMPONENTS_ROOT, e.name)))
-    .filter((doc): doc is DocMeta => doc !== null)
-    .sort((a, b) => a.title.localeCompare(b.title));
+  const docs: DocMeta[] = [];
+  for (const root of DOC_ROOTS) {
+    if (!fs.existsSync(root)) continue;
+    for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const doc = readComponentDoc(path.join(root, entry.name));
+      if (doc) docs.push(doc);
+    }
+  }
+  return docs.sort((a, b) => a.title.localeCompare(b.title));
 }
 
 export function getDocFull(slug: string): DocFull | null {
-  const componentDir = path.join(COMPONENTS_ROOT, slug);
-  const doc = readComponentDoc(componentDir);
-  if (!doc) return null;
-
-  const raw = fs.readFileSync(doc.mdxPath, 'utf-8');
-  const body = raw.replace(/^---\n[\s\S]*?\n---\n*/, '');
-
-  return { ...doc, body };
+  for (const root of DOC_ROOTS) {
+    const doc = readComponentDoc(path.join(root, slug));
+    if (!doc) continue;
+    const raw = fs.readFileSync(doc.mdxPath, 'utf-8');
+    const body = raw.replace(/^---\n[\s\S]*?\n---\n*/, '');
+    return { ...doc, body };
+  }
+  return null;
 }
 
 const CATEGORY_MAP: Record<string, string> = {
@@ -125,9 +128,21 @@ const CATEGORY_MAP: Record<string, string> = {
   'data-table': 'Display',
   kbd: 'Display',
   code: 'Display',
+  'line-chart': 'Charts',
+  'area-chart': 'Charts',
+  'bar-chart': 'Charts',
+  sparkline: 'Charts',
 };
 
-const CATEGORY_ORDER = ['Foundation', 'Forms', 'Overlays', 'Navigation', 'Feedback', 'Display'];
+const CATEGORY_ORDER = [
+  'Foundation',
+  'Forms',
+  'Overlays',
+  'Navigation',
+  'Feedback',
+  'Display',
+  'Charts',
+];
 
 export function getDocsByCategory(): DocCategory[] {
   const docs = getAllDocs();

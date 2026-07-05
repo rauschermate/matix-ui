@@ -1,0 +1,238 @@
+'use client';
+
+import { useId, useMemo } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import type { StyleXStyles } from '@stylexjs/stylex';
+import { toColumnar } from '../core/data';
+import { areaPath, linePath } from '../core/path';
+import type { CurveType } from '../core/path';
+import { stackExtent, stackSpans } from '../core/stack';
+import type { ChartSeries, PathPoint } from '../core/types';
+import { Grid, XAxis, YAxis } from '../internal/axes';
+import {
+  fillSlot,
+  lightSlot,
+  SERIES_COUNT,
+  stopSlot,
+  strokeSlot,
+  styles,
+} from '../internal/chart.styles';
+import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
+import { Legend } from '../internal/legend';
+import { useCartesian } from '../internal/use-cartesian';
+import { useHoverIndex } from '../internal/use-hover-index';
+import { useMeasuredWidth } from '../internal/use-measure';
+
+/**
+ * How the filled band under each series looks.
+ * - `'gradient'` — the series color at the top edge, fading to fully
+ *   transparent at the baseline.
+ * - `'opaque'` — the series color at low, uniform opacity; overlapping
+ *   series blend.
+ * - `'solid'` — a step lighter than the line, no transparency; overlapping
+ *   series occlude.
+ */
+export type AreaFill = 'solid' | 'opaque' | 'gradient';
+
+export interface AreaChartProps {
+  series: readonly ChartSeries[];
+  /** Plot height in px. Default 280. */
+  height?: number;
+  /** Interpolation between points. Default `'curved'`. */
+  curve?: CurveType;
+  /** Fill treatment for the bands, stacked or not. Default `'gradient'`. */
+  fill?: AreaFill;
+  /**
+   * Stack series on top of one another instead of overlaying them. All
+   * series must share the same x values, aligned by index. Default false.
+   */
+  stacked?: boolean;
+  showXAxis?: boolean;
+  showYAxis?: boolean;
+  showGrid?: boolean;
+  showTooltip?: boolean;
+  /** Legend renders only when there are ≥ 2 series. Default true. */
+  showLegend?: boolean;
+  /** Draw-in animation on mount. Default true; respects reduced-motion. */
+  animate?: boolean;
+  /** LTTB downsampling budget override — see {@link useCartesian}. */
+  maxPoints?: number;
+  /** Force the y domain instead of deriving it from the data. */
+  yDomain?: readonly [number, number];
+  /** Accessible chart description. Defaults to the joined series labels. */
+  label?: string;
+  /** Render `label` as a visible title above the plot. Default false. */
+  showLabel?: boolean;
+  /** StyleX style override — always wins over internal styles. */
+  sx?: StyleXStyles;
+}
+
+/**
+ * Filled area chart. Same pipeline as {@link LineChart} but the y domain is
+ * anchored at zero and each series paints a fill under its top edge. Set
+ * `stacked` to accumulate series into bands (shared, index-aligned x only).
+ *
+ * Tooltip rows always report a series' own value, never the cumulative
+ * stack total.
+ */
+export function AreaChart(props: AreaChartProps) {
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  return (
+    <div ref={ref} {...stylex.props(styles.container, props.sx)}>
+      {width > 0 && <AreaChartInner width={width} {...props} />}
+    </div>
+  );
+}
+
+function clamp(value: number, lo: number, hi: number): number {
+  return value < lo ? lo : value > hi ? hi : value;
+}
+
+function AreaChartInner({
+  width,
+  series,
+  height = 280,
+  curve = 'curved',
+  fill = 'gradient',
+  stacked = false,
+  showXAxis = true,
+  showYAxis = true,
+  showGrid = true,
+  showTooltip = true,
+  showLegend = true,
+  animate = true,
+  maxPoints,
+  yDomain,
+  label,
+  showLabel = false,
+}: AreaChartProps & { width: number }) {
+  // A stacked domain must cover every band before the scale exists, so it is
+  // computed from the full data up front and handed to the pipeline.
+  const stackedDomain = useMemo(() => {
+    if (!stacked) return undefined;
+    const spans = stackSpans(series.map((s) => toColumnar(s.data).ys));
+    return stackExtent(spans);
+  }, [stacked, series]);
+
+  const cart = useCartesian({
+    series,
+    width,
+    height,
+    showXAxis,
+    showYAxis,
+    maxPoints,
+    yDomain: stacked ? (yDomain ?? stackedDomain) : yDomain,
+    includeZero: true,
+    // Stacked bands must stay index-aligned across series after LTTB.
+    sharedSampling: stacked,
+  });
+  const [hoverIndex, handlers] = useHoverIndex(cart.snap);
+
+  // Gradient defs need document-unique ids — multiple charts share a page.
+  // useId's colons are stripped: they terminate a `url(#…)` fragment early.
+  const gradientId = useId().replace(/:/g, '');
+
+  // Fill + top-edge `d` per series. Keyed on cartesian state, curve, and
+  // stacking so hover re-renders reuse the strings.
+  const geom = useMemo(() => {
+    const plot = cart.plot;
+    if (stacked) {
+      const spans = stackSpans(cart.columns.map((col) => col.ys));
+      return cart.columns.map((col, s) => {
+        const top: PathPoint[] = col.xs.map((x, i) => ({
+          x: cart.xScale(x),
+          y: cart.yScale(spans[s][i][1]),
+        }));
+        const base: PathPoint[] = col.xs.map((x, i) => ({
+          x: cart.xScale(x),
+          y: cart.yScale(spans[s][i][0]),
+        }));
+        return { fill: areaPath(top, base, curve), line: linePath(top, curve) };
+      });
+    }
+    const zeroY = clamp(cart.yScale(0), plot.top, plot.top + plot.height);
+    return cart.columns.map((col) => {
+      const top: PathPoint[] = col.ys.map((y, i) =>
+        y === null ? null : { x: cart.xScale(col.xs[i]), y: cart.yScale(y) },
+      );
+      return { fill: areaPath(top, zeroY, curve), line: linePath(top, curve) };
+    });
+  }, [cart, curve, stacked]);
+
+  // Dot sits on the band's visible top edge; the row shows the own value.
+  const hover = useChartHover(cart, series, hoverIndex, stacked);
+
+  // With a visible title the svg is named by reference — announcing the
+  // same string via aria-label as well would read the title twice.
+  const titleId = useId();
+  const hasTitle = Boolean(showLabel && label);
+  const plot = cart.plot;
+
+  return (
+    <>
+      {hasTitle && (
+        <div id={titleId} {...stylex.props(styles.title)}>
+          {label}
+        </div>
+      )}
+      <svg
+        role="img"
+        aria-label={hasTitle ? undefined : chartAriaLabel(label, series)}
+        aria-labelledby={hasTitle ? titleId : undefined}
+        viewBox={`0 0 ${width} ${height}`}
+        height={height}
+        {...stylex.props(styles.svg)}
+        {...(showTooltip ? handlers : {})}
+      >
+        {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
+        {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
+        {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
+
+        {fill === 'gradient' && (
+          <defs>
+            {Array.from({ length: Math.min(series.length, SERIES_COUNT) }, (_, slot) => (
+              <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
+                <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
+              </linearGradient>
+            ))}
+          </defs>
+        )}
+
+        {/* Series in index order: earlier series paint below later ones. */}
+        <g aria-hidden="true">
+          {series.map((s, i) => (
+            <g key={s.id}>
+              {fill === 'gradient' ? (
+                <path
+                  d={geom[i].fill}
+                  fill={`url(#${gradientId}-s${i % SERIES_COUNT})`}
+                  {...stylex.props(styles.areaNoStroke, animate && styles.fadeEnter)}
+                />
+              ) : (
+                <path
+                  d={geom[i].fill}
+                  {...stylex.props(
+                    fill === 'solid' ? lightSlot(i) : fillSlot(i),
+                    fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
+                    animate && styles.fadeEnter,
+                  )}
+                />
+              )}
+              <path
+                d={geom[i].line}
+                pathLength={animate ? 1 : undefined}
+                {...stylex.props(styles.line, strokeSlot(i), animate && styles.lineEnter)}
+              />
+            </g>
+          ))}
+        </g>
+
+        {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
+      </svg>
+
+      {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
+      {showLegend && <Legend series={series} />}
+    </>
+  );
+}

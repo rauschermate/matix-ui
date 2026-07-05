@@ -1,0 +1,150 @@
+import { fireEvent, render, runAxe, screen } from '../test-utils';
+import { describe, expect, it } from 'vitest';
+import type { ChartSeries } from '../core/types';
+import { LineChart } from './line-chart';
+
+const revenue: ChartSeries = {
+  id: 'revenue',
+  label: 'Revenue',
+  data: [
+    { x: 0, y: 10 },
+    { x: 1, y: 25 },
+    { x: 2, y: 18 },
+    { x: 3, y: 32 },
+    { x: 4, y: 27 },
+  ],
+};
+
+const cost: ChartSeries = {
+  id: 'cost',
+  label: 'Cost',
+  data: [
+    { x: 0, y: 5 },
+    { x: 1, y: 12 },
+    { x: 2, y: 9 },
+    { x: 3, y: 15 },
+    { x: 4, y: 11 },
+  ],
+};
+
+/** jsdom reports 0×0 boxes — give the svg the mocked measured geometry. */
+function mockSvgRect(svg: Element) {
+  svg.getBoundingClientRect = () =>
+    ({ left: 0, top: 0, right: 600, bottom: 280, width: 600, height: 280, x: 0, y: 0 }) as DOMRect;
+}
+
+// jsdom's PointerEvent drops clientX/clientY; a MouseEvent typed `pointermove`
+// carries them through to React's onPointerMove.
+function pointerMoveAt(svg: Element, clientX: number) {
+  fireEvent(svg, new MouseEvent('pointermove', { clientX, clientY: 100, bubbles: true }));
+}
+
+describe('LineChart', () => {
+  it('renders one path per series', () => {
+    const { container } = render(<LineChart series={[revenue, cost]} animate={false} />);
+    const paths = container.querySelectorAll('path');
+    expect(paths).toHaveLength(2);
+    for (const path of paths) {
+      const d = path.getAttribute('d') ?? '';
+      expect(d.startsWith('M')).toBe(true);
+    }
+  });
+
+  it('exposes an accessible role and label', () => {
+    render(<LineChart series={[revenue]} label="Weekly revenue" />);
+    const svg = screen.getByRole('img');
+    expect(svg).toHaveAttribute('aria-label', 'Weekly revenue');
+  });
+
+  it('defaults the label to the joined series labels', () => {
+    render(<LineChart series={[revenue, cost]} />);
+    expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Revenue, Cost');
+  });
+
+  it('shows the label as a visible title only when showLabel is set', () => {
+    const { rerender } = render(<LineChart series={[revenue]} label="Weekly revenue" />);
+    expect(screen.queryByText('Weekly revenue')).not.toBeInTheDocument();
+    rerender(<LineChart series={[revenue]} label="Weekly revenue" showLabel />);
+    const title = screen.getByText('Weekly revenue');
+    // Named by reference, not a duplicate aria-label — announced once.
+    const svg = screen.getByRole('img');
+    expect(svg).toHaveAttribute('aria-labelledby', title.id);
+    expect(svg).not.toHaveAttribute('aria-label');
+  });
+
+  it('splits the path at null gaps', () => {
+    const gapped: ChartSeries = {
+      id: 'g',
+      data: [
+        { x: 0, y: 1 },
+        { x: 1, y: 2 },
+        { x: 2, y: null },
+        { x: 3, y: 4 },
+        { x: 4, y: 5 },
+      ],
+    };
+    const { container } = render(<LineChart series={[gapped]} animate={false} />);
+    const d = container.querySelector('path')?.getAttribute('d') ?? '';
+    expect(d.match(/M/g)).toHaveLength(2);
+  });
+
+  it('removes all tick text when axes and grid are hidden', () => {
+    const { container } = render(
+      <LineChart
+        series={[revenue]}
+        showXAxis={false}
+        showYAxis={false}
+        showGrid={false}
+        showLegend={false}
+      />,
+    );
+    expect(container.querySelectorAll('text')).toHaveLength(0);
+  });
+
+  it('renders no legend for a single series', () => {
+    render(<LineChart series={[revenue]} />);
+    expect(screen.queryByText('Revenue')).toBeNull();
+  });
+
+  it('renders legend labels for multiple series', () => {
+    render(<LineChart series={[revenue, cost]} showTooltip={false} />);
+    expect(screen.getByText('Revenue')).toBeInTheDocument();
+    expect(screen.getByText('Cost')).toBeInTheDocument();
+  });
+
+  it('downsamples a huge series without blowing up the path', () => {
+    const dense: ChartSeries = {
+      id: 'dense',
+      data: Array.from({ length: 10_000 }, (_, i) => ({ x: i, y: Math.sin(i / 50) * 100 })),
+    };
+    const { container } = render(<LineChart series={[dense]} animate={false} />);
+    const paths = container.querySelectorAll('path');
+    expect(paths).toHaveLength(1);
+    const d = paths[0].getAttribute('d') ?? '';
+    expect(d.length).toBeGreaterThan(0);
+    // Raw 10k points would be > 150k chars; LTTB keeps it far smaller.
+    expect(d.length).toBeLessThan(100_000);
+  });
+
+  it('honors a yDomain override in the tick labels', () => {
+    render(<LineChart series={[revenue]} yDomain={[0, 1_000_000]} />);
+    expect(screen.getByText('1M')).toBeInTheDocument();
+  });
+
+  it('shows a tooltip on hover and hides it on leave', () => {
+    render(<LineChart series={[revenue]} />);
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+
+    pointerMoveAt(svg, 300);
+    expect(screen.getByText('Revenue')).toBeInTheDocument();
+
+    fireEvent.pointerLeave(svg);
+    expect(screen.queryByText('Revenue')).toBeNull();
+  });
+
+  it('has no accessibility violations', async () => {
+    const { container } = render(<LineChart series={[revenue, cost]} label="Revenue vs cost" />);
+    expect(await runAxe(container)).toHaveNoViolations();
+  });
+});

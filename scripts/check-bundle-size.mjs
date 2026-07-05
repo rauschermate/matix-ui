@@ -18,6 +18,13 @@ const BUDGET_EXCEPTIONS = {
 };
 const COMPONENTS_DIST = 'packages/components/dist';
 const CORE_DIST = 'packages/core/dist';
+const CHARTS_DIST = 'packages/charts/dist';
+// Charts share one scale/path/axis engine via chunks, so attributing the
+// full reachable graph to each entry would count the engine four times.
+// Per-chart budget applies to the MARGINAL cost (files reachable only from
+// that chart); the shared engine is governed by the package-total budget.
+const CHART_MARGINAL_BUDGET = 5 * 1024;
+const CHARTS_TOTAL_BUDGET = 15 * 1024; // whole @matix/charts package
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 
@@ -85,6 +92,51 @@ async function main() {
     `\n${libraryOver ? '❌ OVER' : '✅'} full library: ${kb(librarySize)} gzipped (budget ${kb(LIBRARY_BUDGET)})`,
   );
   if (libraryOver) failed = true;
+
+  try {
+    const chartEntries = await readdir(CHARTS_DIST, { withFileTypes: true });
+    const chartNames = chartEntries
+      .filter((e) => e.isDirectory())
+      .map((e) => e.name)
+      .sort();
+
+    // First pass: reachable file sets per chart, plus reference counts.
+    const reachable = new Map();
+    const refCount = new Map();
+    for (const name of chartNames) {
+      let files;
+      try {
+        files = await collectFiles(join(CHARTS_DIST, name, 'index.js'));
+      } catch {
+        continue;
+      }
+      reachable.set(name, files);
+      for (const f of files) refCount.set(f, (refCount.get(f) ?? 0) + 1);
+    }
+
+    const chartsFiles = new Set();
+    for (const [name, files] of reachable) {
+      for (const f of files) chartsFiles.add(f);
+      const marginal = [...files].filter((f) => refCount.get(f) === 1);
+      const size = await gzipped(marginal);
+      const over = size > CHART_MARGINAL_BUDGET;
+      console.log(
+        `${over ? '❌ OVER' : '✅'} charts/${name}: ${kb(size)} gzipped marginal (${marginal.length}/${files.size} files exclusive)`,
+      );
+      if (over) failed = true;
+    }
+    if (chartsFiles.size > 0) {
+      const chartsSize = await gzipped(chartsFiles);
+      const chartsOver = chartsSize > CHARTS_TOTAL_BUDGET;
+      console.log(
+        `${chartsOver ? '❌ OVER' : '✅'} @matix/charts total (engine + all charts): ${kb(chartsSize)} gzipped (budget ${kb(CHARTS_TOTAL_BUDGET)})`,
+      );
+      if (chartsOver) failed = true;
+    }
+  } catch {
+    console.warn('⚠️  @matix/charts dist not found — run turbo build first');
+    failed = true;
+  }
 
   try {
     const coreFiles = await collectFiles(join(CORE_DIST, 'index.js'));

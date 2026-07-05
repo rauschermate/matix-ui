@@ -1,0 +1,138 @@
+'use client';
+
+import { useId, useMemo } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import type { StyleXStyles } from '@stylexjs/stylex';
+import { linePath } from '../core/path';
+import type { CurveType } from '../core/path';
+import type { ChartSeries, PathPoint } from '../core/types';
+import { Grid, XAxis, YAxis } from '../internal/axes';
+import { strokeSlot, styles } from '../internal/chart.styles';
+import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
+import { Legend } from '../internal/legend';
+import { useCartesian } from '../internal/use-cartesian';
+import { useHoverIndex } from '../internal/use-hover-index';
+import { useMeasuredWidth } from '../internal/use-measure';
+
+export interface LineChartProps {
+  series: readonly ChartSeries[];
+  /** Plot height in px. Default 280. */
+  height?: number;
+  /** Interpolation between points. Default `'curved'`. */
+  curve?: CurveType;
+  showXAxis?: boolean;
+  showYAxis?: boolean;
+  showGrid?: boolean;
+  showTooltip?: boolean;
+  /** Legend renders only when there are ≥ 2 series. Default true. */
+  showLegend?: boolean;
+  /** Draw-in animation on mount. Default true; respects reduced-motion. */
+  animate?: boolean;
+  /** LTTB downsampling budget override — see {@link useCartesian}. */
+  maxPoints?: number;
+  /** Force the y domain instead of deriving it from the data. */
+  yDomain?: readonly [number, number];
+  /** Accessible chart description. Defaults to the joined series labels. */
+  label?: string;
+  /** Render `label` as a visible title above the plot. Default false. */
+  showLabel?: boolean;
+  /** StyleX style override — always wins over internal styles. */
+  sx?: StyleXStyles;
+}
+
+/**
+ * Multi-series line chart. Zero-dependency SVG: responsive width, fixed
+ * height, nice y ticks, optional time x axis, hover crosshair + tooltip.
+ *
+ * Colors follow series identity (their `id`/order), never their rank in the
+ * data, so a legend and the marks always agree.
+ */
+export function LineChart(props: LineChartProps) {
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  return (
+    <div ref={ref} {...stylex.props(styles.container, props.sx)}>
+      {width > 0 && <LineChartInner width={width} {...props} />}
+    </div>
+  );
+}
+
+function LineChartInner({
+  width,
+  series,
+  height = 280,
+  curve = 'curved',
+  showXAxis = true,
+  showYAxis = true,
+  showGrid = true,
+  showTooltip = true,
+  showLegend = true,
+  animate = true,
+  maxPoints,
+  yDomain,
+  label,
+  showLabel = false,
+}: LineChartProps & { width: number }) {
+  const cart = useCartesian({ series, width, height, showXAxis, showYAxis, maxPoints, yDomain });
+  const [hoverIndex, handlers] = useHoverIndex(cart.snap);
+
+  // One `d` per series from the downsampled columns. Keyed on cartesian
+  // state + curve so hover re-renders reuse the strings (and never restart
+  // the enter animation).
+  const linePaths = useMemo(
+    () =>
+      cart.columns.map((col) => {
+        const points: PathPoint[] = col.ys.map((y, i) =>
+          y === null ? null : { x: cart.xScale(col.xs[i]), y: cart.yScale(y) },
+        );
+        return linePath(points, curve);
+      }),
+    [cart.columns, cart.xScale, cart.yScale, curve],
+  );
+
+  const hover = useChartHover(cart, series, hoverIndex);
+
+  // With a visible title the svg is named by reference — announcing the
+  // same string via aria-label as well would read the title twice.
+  const titleId = useId();
+  const hasTitle = Boolean(showLabel && label);
+  const plot = cart.plot;
+
+  return (
+    <>
+      {hasTitle && (
+        <div id={titleId} {...stylex.props(styles.title)}>
+          {label}
+        </div>
+      )}
+      <svg
+        role="img"
+        aria-label={hasTitle ? undefined : chartAriaLabel(label, series)}
+        aria-labelledby={hasTitle ? titleId : undefined}
+        viewBox={`0 0 ${width} ${height}`}
+        height={height}
+        {...stylex.props(styles.svg)}
+        {...(showTooltip ? handlers : {})}
+      >
+        {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
+        {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
+        {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
+
+        <g aria-hidden="true">
+          {series.map((s, i) => (
+            <path
+              key={s.id}
+              d={linePaths[i]}
+              pathLength={animate ? 1 : undefined}
+              {...stylex.props(styles.line, strokeSlot(i), animate && styles.lineEnter)}
+            />
+          ))}
+        </g>
+
+        {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
+      </svg>
+
+      {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
+      {showLegend && <Legend series={series} />}
+    </>
+  );
+}

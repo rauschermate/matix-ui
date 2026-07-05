@@ -1,0 +1,240 @@
+import '../test-utils';
+import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, within, runAxe } from '../test-utils';
+import { BarChart } from './bar-chart';
+import type { BarSeries } from './bar-chart';
+
+/** jsdom reports 0x0 boxes — give the svg the mocked measured geometry. */
+function mockSvgRect(svg: Element) {
+  svg.getBoundingClientRect = () =>
+    ({ left: 0, top: 0, right: 600, bottom: 280, width: 600, height: 280, x: 0, y: 0 }) as DOMRect;
+}
+
+// jsdom's PointerEvent drops clientX/clientY; a MouseEvent typed `pointermove`
+// carries them through to React's onPointerMove.
+function pointerMoveAt(svg: Element, clientX: number) {
+  fireEvent(svg, new MouseEvent('pointermove', { clientX, clientY: 100, bubbles: true }));
+}
+
+const categories = ['Jan', 'Feb', 'Mar'];
+const seriesTwo: BarSeries[] = [
+  { id: 'a', label: 'Alpha', data: [10, 20, null] },
+  { id: 'b', label: 'Beta', data: [5, -8, 12] },
+];
+// Distinctive, non-"nice" values so they can never collide with a rounded
+// y-axis tick label while a tooltip is open.
+const seriesHover: BarSeries[] = [
+  { id: 'a', label: 'Alpha', data: [17, 33, null] },
+  { id: 'b', label: 'Beta', data: [9, -21, 44] },
+];
+
+function markPaths(container: Element): NodeListOf<SVGPathElement> {
+  return container.querySelectorAll('svg g[aria-hidden="true"] path');
+}
+
+/** Sorted y-coordinates parsed out of a bar's `d` attribute. */
+function yCoords(d: string): number[] {
+  const nums = (d.match(/-?\d+\.?\d*/g) ?? []).map(Number);
+  const ys: number[] = [];
+  for (let i = 1; i < nums.length; i += 2) ys.push(nums[i]);
+  return ys;
+}
+
+describe('BarChart — grouped', () => {
+  it('renders one bar per non-null, non-zero (category, series) pair', () => {
+    const { container } = render(<BarChart categories={categories} series={seriesTwo} />);
+    // 3 categories x 2 series, minus the one null datum = 5.
+    expect(markPaths(container)).toHaveLength(5);
+  });
+
+  it('clamps bars to the plot when yDomain excludes zero', () => {
+    const { container } = render(
+      <BarChart
+        categories={['a', 'b']}
+        series={[{ id: 's', data: [60, 80] }]}
+        yDomain={[50, 100]}
+        animate={false}
+      />,
+    );
+    const paths = markPaths(container);
+    expect(paths.length).toBe(2);
+    for (const path of paths) {
+      for (const y of yCoords(path.getAttribute('d') ?? '')) {
+        // Zero baseline sits ~250px below the plot; every drawn coordinate
+        // must stay inside the plot rect instead of crossing the x axis.
+        expect(y).toBeLessThanOrEqual(255);
+        expect(y).toBeGreaterThanOrEqual(0);
+      }
+    }
+  });
+
+  it('gradient fill renders per-series diagonal defs and url() fills', () => {
+    const { container } = render(
+      <BarChart categories={categories} series={seriesTwo} fill="gradient" animate={false} />,
+    );
+    const gradients = container.querySelectorAll('linearGradient');
+    expect(gradients).toHaveLength(2);
+    for (const g of gradients) {
+      expect(g.getAttribute('x2')).toBe('1');
+      expect(g.getAttribute('y2')).toBe('1');
+    }
+    const bar = container.querySelector('g[aria-hidden="true"] path[fill^="url(#"]');
+    expect(bar).not.toBeNull();
+    const id = bar!.getAttribute('fill')!.slice('url(#'.length, -1);
+    expect(container.querySelector(`linearGradient[id="${id}"]`)).not.toBeNull();
+  });
+
+  it('solid and light fills render no gradient defs', () => {
+    for (const fill of ['solid', 'light'] as const) {
+      const { container, unmount } = render(
+        <BarChart categories={categories} series={seriesTwo} fill={fill} animate={false} />,
+      );
+      expect(container.querySelector('linearGradient')).toBeNull();
+      expect(container.querySelector('path[fill^="url("]')).toBeNull();
+      unmount();
+    }
+  });
+
+  it('renders no bar for a null datum', () => {
+    const { container } = render(
+      <BarChart categories={['Only']} series={[{ id: 'a', data: [null] }]} />,
+    );
+    expect(markPaths(container)).toHaveLength(0);
+  });
+
+  it('places negative bars below the zero line', () => {
+    const { container } = render(
+      <BarChart
+        categories={['X']}
+        series={[
+          { id: 'pos', data: [10] },
+          { id: 'neg', data: [-10] },
+        ]}
+      />,
+    );
+    const [positive, negative] = markPaths(container);
+    const positiveBottom = Math.max(...yCoords(positive.getAttribute('d')!));
+    const negativeBottom = Math.max(...yCoords(negative.getAttribute('d')!));
+    // The positive bar's lowest point sits on the zero baseline; the
+    // negative bar extends further down (larger y = lower on screen).
+    expect(negativeBottom).toBeGreaterThan(positiveBottom);
+  });
+
+  it('shows category names as x tick labels', () => {
+    render(<BarChart categories={categories} series={seriesTwo} />);
+    for (const category of categories) {
+      expect(screen.getByText(category)).toBeInTheDocument();
+    }
+  });
+
+  it('shows the label as a visible title only when showLabel is set', () => {
+    const { rerender } = render(
+      <BarChart categories={categories} series={seriesTwo} label="Visits by device" />,
+    );
+    expect(screen.queryByText('Visits by device')).not.toBeInTheDocument();
+    rerender(
+      <BarChart categories={categories} series={seriesTwo} label="Visits by device" showLabel />,
+    );
+    expect(screen.getByText('Visits by device')).toBeInTheDocument();
+  });
+
+  it('hides the legend for a single series', () => {
+    render(<BarChart categories={categories} series={[seriesTwo[0]]} />);
+    expect(screen.queryByText('Alpha')).not.toBeInTheDocument();
+  });
+
+  it('shows the legend for two or more series', () => {
+    render(<BarChart categories={categories} series={seriesTwo} />);
+    expect(screen.getByText('Alpha')).toBeInTheDocument();
+    expect(screen.getByText('Beta')).toBeInTheDocument();
+  });
+
+  it('changes y tick labels when yDomain is overridden', () => {
+    const { unmount } = render(<BarChart categories={categories} series={seriesTwo} />);
+    const defaultLabels = Array.from(document.querySelectorAll('svg text')).map(
+      (n) => n.textContent,
+    );
+    unmount();
+
+    render(<BarChart categories={categories} series={seriesTwo} yDomain={[0, 100_000]} />);
+    const overriddenLabels = Array.from(document.querySelectorAll('svg text')).map(
+      (n) => n.textContent,
+    );
+    expect(overriddenLabels).not.toEqual(defaultLabels);
+    expect(overriddenLabels.some((label) => /100\s?[Kk]/.test(label ?? ''))).toBe(true);
+  });
+});
+
+describe('BarChart — stacked', () => {
+  it('renders one segment per non-null, non-zero (category, series) pair', () => {
+    const { container } = render(
+      <BarChart
+        categories={['A', 'B']}
+        series={[
+          { id: 'a', data: [10, 20] },
+          { id: 'b', data: [5, -8] },
+        ]}
+        stacked
+      />,
+    );
+    expect(markPaths(container)).toHaveLength(4);
+  });
+});
+
+describe('BarChart — hover', () => {
+  it('shows a tooltip with the category title and series rows on pointer move', () => {
+    render(<BarChart categories={categories} series={seriesHover} />);
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+
+    pointerMoveAt(svg, 0);
+
+    const tooltip = screen.getByRole('presentation');
+    expect(within(tooltip).getByText('Jan')).toBeInTheDocument();
+    expect(within(tooltip).getByText('17')).toBeInTheDocument();
+    expect(within(tooltip).getByText('9')).toBeInTheDocument();
+  });
+
+  it('hides the tooltip on pointer leave', () => {
+    render(<BarChart categories={categories} series={seriesHover} />);
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+
+    pointerMoveAt(svg, 0);
+    expect(screen.getByRole('presentation')).toBeInTheDocument();
+
+    fireEvent.pointerLeave(svg);
+    expect(screen.queryByRole('presentation')).not.toBeInTheDocument();
+  });
+
+  it('snaps to the category under a non-zero pointer position', () => {
+    render(<BarChart categories={categories} series={seriesHover} />);
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+
+    // MEASURED_WIDTH is 600; this x lands within the third ('Mar') band.
+    pointerMoveAt(svg, 500);
+
+    const tooltip = screen.getByRole('presentation');
+    expect(within(tooltip).getByText('Mar')).toBeInTheDocument();
+    expect(within(tooltip).getByText('44')).toBeInTheDocument();
+  });
+});
+
+describe('BarChart — accessibility', () => {
+  it('exposes an img role with an accessible name', () => {
+    render(<BarChart categories={categories} series={seriesTwo} label="Monthly totals" />);
+    expect(screen.getByRole('img', { name: 'Monthly totals' })).toBeInTheDocument();
+  });
+
+  it('defaults the accessible name to the joined series labels', () => {
+    render(<BarChart categories={categories} series={seriesTwo} />);
+    expect(screen.getByRole('img', { name: 'Alpha, Beta' })).toBeInTheDocument();
+  });
+
+  it('passes an axe accessibility audit', async () => {
+    const { container } = render(<BarChart categories={categories} series={seriesTwo} />);
+    const results = await runAxe(container);
+    expect(results).toHaveNoViolations();
+  });
+});
