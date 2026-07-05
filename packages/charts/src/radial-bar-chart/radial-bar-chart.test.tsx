@@ -111,7 +111,7 @@ describe('RadialBarChart', () => {
     const svg = screen.getByRole('img');
     const [, salesValue] = ringPaths(container);
 
-    fireEvent.pointerEnter(salesValue);
+    fireEvent.pointerMove(salesValue);
     const tooltip = screen.getByRole('presentation');
     expect(tooltip).toHaveTextContent('Sales');
     expect(tooltip).toHaveTextContent('82%');

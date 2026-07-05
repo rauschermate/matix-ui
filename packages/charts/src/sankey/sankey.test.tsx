@@ -76,7 +76,7 @@ describe('Sankey', () => {
     const svg = screen.getByRole('img');
     const visits = nodeRects(container)[0];
 
-    fireEvent.pointerEnter(visits);
+    fireEvent.pointerMove(visits);
     const tooltip = screen.getByRole('presentation');
     // Visits throughput = 60 + 40 = 100.
     expect(tooltip).toHaveTextContent('Visits');
@@ -89,7 +89,7 @@ describe('Sankey', () => {
   it('shows a source → target tooltip on ribbon hover', () => {
     const { container } = render(<Sankey nodes={nodes} links={links} showLabels={false} />);
     const firstRibbon = ribbons(container)[0];
-    fireEvent.pointerEnter(firstRibbon);
+    fireEvent.pointerMove(firstRibbon);
     const tooltip = screen.getByRole('presentation');
     expect(tooltip).toHaveTextContent('→');
   });

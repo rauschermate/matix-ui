@@ -161,7 +161,7 @@ function RadialBarChartInner({
               {ring.trackD !== '' && (
                 <path
                   d={ring.trackD}
-                  {...(showTooltip ? { onPointerEnter: () => setHover(ring.index) } : {})}
+                  {...(showTooltip ? { onPointerMove: () => setHover(ring.index) } : {})}
                   {...stylex.props(radialStyles.track, radialStyles.ringWidth(ring.thickness))}
                 />
               )}
@@ -169,7 +169,7 @@ function RadialBarChartInner({
                 <path
                   d={ring.valueD}
                   pathLength={1}
-                  {...(showTooltip ? { onPointerEnter: () => setHover(ring.index) } : {})}
+                  {...(showTooltip ? { onPointerMove: () => setHover(ring.index) } : {})}
                   {...stylex.props(
                     radialStyles.value,
                     radialStyles.ringWidth(ring.thickness),

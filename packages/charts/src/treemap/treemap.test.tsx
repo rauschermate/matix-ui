@@ -66,7 +66,7 @@ describe('Treemap', () => {
     const svg = screen.getByRole('img');
     const [first] = cellRects(container);
 
-    fireEvent.pointerEnter(first);
+    fireEvent.pointerMove(first);
     const tooltip = screen.getByRole('presentation');
     // Biggest cell renders first (size-ranked stagger) — that's Video, 260 of 500.
     expect(tooltip).toHaveTextContent('Video');

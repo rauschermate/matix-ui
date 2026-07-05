@@ -89,7 +89,7 @@ describe('PieChart', () => {
     const svg = screen.getByRole('img');
     const [organic] = slicePaths(container);
 
-    fireEvent.pointerEnter(organic);
+    fireEvent.pointerMove(organic);
     const tooltip = screen.getByRole('presentation');
     expect(tooltip).toHaveTextContent('Organic');
     expect(tooltip).toHaveTextContent('60%');

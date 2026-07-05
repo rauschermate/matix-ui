@@ -176,7 +176,7 @@ function PieChartInner({
               key={slice.key}
               d={slice.d}
               pathLength={1}
-              {...(showTooltip ? { onPointerEnter: () => setHover(slice.index) } : {})}
+              {...(showTooltip ? { onPointerMove: () => setHover(slice.index) } : {})}
               {...stylex.props(
                 localStyles.slice,
                 localStyles.sliceWidth(slice.thickness),

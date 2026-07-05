@@ -150,7 +150,7 @@ function FunnelChartInner({
             <path
               key={mark.key}
               d={mark.d}
-              {...(showTooltip ? { onPointerEnter: () => setHover(mark.index) } : {})}
+              {...(showTooltip ? { onPointerMove: () => setHover(mark.index) } : {})}
               {...stylex.props(
                 styles.bar,
                 fillSlot(mark.index),

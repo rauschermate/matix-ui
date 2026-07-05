@@ -103,7 +103,7 @@ describe('FunnelChart', () => {
     const svg = screen.getByRole('img');
     const [, , , paid] = funnelPaths(container);
 
-    fireEvent.pointerEnter(paid);
+    fireEvent.pointerMove(paid);
     const tooltip = screen.getByRole('presentation');
     expect(tooltip).toHaveTextContent('Paid');
     expect(tooltip).toHaveTextContent(formatValue(940));

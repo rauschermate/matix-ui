@@ -153,7 +153,7 @@ function TreemapInner({
                 width={cell.width}
                 height={cell.height}
                 rx={3}
-                {...(showTooltip ? { onPointerEnter: () => setHover(cell.index) } : {})}
+                {...(showTooltip ? { onPointerMove: () => setHover(cell.index) } : {})}
                 {...stylex.props(localStyles.cell, softSlot(cell.index), strokeSlot(cell.index))}
               />
               {showLabels && cell.labelText != null && (

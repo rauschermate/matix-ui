@@ -173,7 +173,7 @@ function SankeyInner({
                   key={link.index}
                   d={ribbonPath(source.x1, link.sourceY, target.x0, link.targetY)}
                   {...(showTooltip
-                    ? { onPointerEnter: () => setHover(NODE_BIAS + link.index) }
+                    ? { onPointerMove: () => setHover(NODE_BIAS + link.index) }
                     : {})}
                   {...stylex.props(
                     localStyles.link,
@@ -194,7 +194,7 @@ function SankeyInner({
                 width={node.x1 - node.x0}
                 height={Math.max(0, node.y1 - node.y0)}
                 rx={2}
-                {...(showTooltip ? { onPointerEnter: () => setHover(node.index) } : {})}
+                {...(showTooltip ? { onPointerMove: () => setHover(node.index) } : {})}
                 {...stylex.props(localStyles.node, fillSlot(node.index))}
               />
             ))}
