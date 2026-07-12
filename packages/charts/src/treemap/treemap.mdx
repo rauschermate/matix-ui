@@ -48,6 +48,8 @@ identity — useful when cells are numerous and small.
 | Prop          | Type                    | Default | Description                                             |
 | ------------- | ----------------------- | ------- | ------------------------------------------------------- |
 | `data`        | `readonly ChartDatum[]` | —       | Cells; non-positive values are skipped                  |
+| `width`       | `number`                | —       | Controlled layout width; enables deterministic SSR      |
+| `initialWidth` | `number`               | —       | SSR width hint replaced by client measurement           |
 | `height`      | `number`                | `280`   | SVG height in px — width is measured from the container |
 | `showLabels`  | `boolean`               | `true`  | Label (and value, given room) inside cells that fit     |
 | `showTooltip` | `boolean`               | `true`  | Show the hover tooltip (value and share)                |
@@ -79,3 +81,7 @@ positions — but colors follow input order.
 - Cell marks and inline labels remain `aria-hidden`; the chart is one image target and the table carries cell values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
 - Cell fills are soft tints with a series-colored border, keeping inline labels at body-text contrast in both color schemes.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

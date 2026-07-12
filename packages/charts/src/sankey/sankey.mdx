@@ -62,6 +62,8 @@ acyclic flow — budgets, energy, conversion — lays out automatically.
 | ------------- | ----------------------- | ------- | ------------------------------------------------------- |
 | `nodes`       | `readonly SankeyNode[]` | —       | Graph nodes; colors follow node order                   |
 | `links`       | `readonly SankeyLink[]` | —       | Directed weighted flows                                 |
+| `width`       | `number`                | —       | Controlled layout width; enables deterministic SSR      |
+| `initialWidth` | `number`               | —       | SSR width hint replaced by client measurement           |
 | `height`      | `number`                | `320`   | SVG height in px — width is measured from the container |
 | `nodeWidth`   | `number`                | `12`    | Node rectangle thickness in px                          |
 | `nodePadding` | `number`                | `12`    | Vertical gap between nodes in a column, px              |
@@ -96,3 +98,7 @@ non-positive value are dropped. The graph is assumed acyclic.
 - Up to 20 valid links receive a visually hidden native source/target/value table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
 - Node, ribbon, and label marks remain `aria-hidden`; the chart is one image target and the table carries flow values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

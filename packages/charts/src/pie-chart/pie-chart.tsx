@@ -6,7 +6,12 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { arcLinePath } from '../core/arc';
 import { formatValue } from '../core/format';
 import { degreesToRadians, polarToCartesian } from '../core/polar';
-import type { ChartAccessibilityProps, ChartDatum, ChartSeries } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartDatum,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
@@ -18,7 +23,7 @@ import { styles as localStyles } from './pie-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface PieChartProps extends ChartAccessibilityProps {
+export interface PieChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   /** Slices. Non-positive values are skipped. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -78,6 +83,8 @@ interface SliceMark {
  */
 export function PieChart({
   data,
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   innerRadius = 0,
   paddingAngle = 0,
@@ -93,7 +100,7 @@ export function PieChart({
   accessibleData,
   sx,
 }: PieChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, data);
   const accessibility = useChartAccessibility({
     label,
@@ -106,7 +113,7 @@ export function PieChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

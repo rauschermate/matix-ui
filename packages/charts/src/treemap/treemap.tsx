@@ -5,7 +5,12 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { formatValue } from '../core/format';
 import { treemapLayout } from '../core/treemap';
-import type { ChartAccessibilityProps, ChartDatum, ChartSeries } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartDatum,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { softSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
@@ -17,7 +22,7 @@ import { styles as localStyles } from './treemap.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface TreemapProps extends ChartAccessibilityProps {
+export interface TreemapProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   /** Cells. Non-positive values are skipped. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -61,6 +66,8 @@ interface CellMark {
  */
 export function Treemap({
   data,
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   showLabels = true,
   showTooltip = true,
@@ -73,7 +80,7 @@ export function Treemap({
   accessibleData,
   sx,
 }: TreemapProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, data);
   const accessibility = useChartAccessibility({
     label,
@@ -86,7 +93,7 @@ export function Treemap({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

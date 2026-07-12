@@ -43,6 +43,8 @@ A lone series needs no legend — the surrounding heading names it.
 | -------------------- | ------------------------ | ------- | ------------------------------------------------------------ |
 | `categories`         | `readonly string[]`      | —       | Spoke labels, one per axis; fewer than 3 renders nothing     |
 | `series`             | `readonly RadarSeries[]` | —       | Series to plot; `data` aligns index-by-index with categories |
+| `width`              | `number`                 | —       | Controlled layout width; enables deterministic SSR           |
+| `initialWidth`       | `number`                 | —       | SSR width hint replaced by client measurement                |
 | `height`             | `number`                 | `280`   | SVG height in px — width is measured from the container      |
 | `max`                | `number`                 | —       | Outer axis value; defaults to a nice bound of the data max   |
 | `levels`             | `number`                 | `4`     | Concentric grid rings                                        |
@@ -71,3 +73,7 @@ A lone series needs no legend — the surrounding heading names it.
 - The legend pairs every palette swatch with a text label; it does not claim a second visual encoding beyond color.
 - A `null` or negative value is treated as `0`: its vertex collapses to the center rather than inverting the spoke.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

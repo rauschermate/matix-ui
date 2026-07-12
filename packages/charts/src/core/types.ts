@@ -13,6 +13,14 @@ export interface ChartAccessibilityProps {
   accessibleData?: ReactNode;
 }
 
+/** Shared sizing contract for container-responsive chart components. */
+export interface ResponsiveChartSizeProps {
+  /** Controlled SVG layout width. Enables deterministic server rendering. */
+  width?: number;
+  /** Server-rendered width hint, replaced by the measured width after mount. */
+  initialWidth?: number;
+}
+
 /** A single datum. `y: null` renders as a gap in line/area charts. */
 export interface ChartPoint {
   x: number | Date;

@@ -46,6 +46,12 @@ export const styles = stylex.create({
     width: '100%',
   },
 
+  // Reserve the SVG's fixed height before client measurement completes.
+  // Titles and legends may add to this minimum once the chart renders.
+  containerHeight: (height: number) => ({
+    minHeight: height,
+  }),
+
   visuallyHidden: {
     position: 'absolute',
     width: 1,

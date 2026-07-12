@@ -6,7 +6,12 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { arcLinePath } from '../core/arc';
 import { formatValue } from '../core/format';
 import { degreesToRadians, polarToCartesian } from '../core/polar';
-import type { ChartAccessibilityProps, ChartDatum, ChartSeries } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartDatum,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
@@ -18,7 +23,7 @@ import { styles as radialStyles } from './radial-bar-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface RadialBarChartProps extends ChartAccessibilityProps {
+export interface RadialBarChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   /** Rings, first datum outermost. Non-positive values render only the track. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -67,6 +72,8 @@ interface RingMark {
  */
 export function RadialBarChart({
   data,
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   max = maxPositiveValue(data),
   startAngle = 0,
@@ -81,7 +88,7 @@ export function RadialBarChart({
   accessibleData,
   sx,
 }: RadialBarChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, data);
   const accessibility = useChartAccessibility({
     label,
@@ -94,7 +101,7 @@ export function RadialBarChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

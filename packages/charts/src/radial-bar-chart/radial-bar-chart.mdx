@@ -45,6 +45,8 @@ A single datum with a wide `startAngle`/`endAngle` sweep reads as a gauge.
 | Prop          | Type                    | Default | Description                                                                      |
 | ------------- | ----------------------- | ------- | -------------------------------------------------------------------------------- |
 | `data`        | `readonly ChartDatum[]` | —       | Rings, first datum outermost; non-positive values render only the track          |
+| `width`       | `number`                | —       | Controlled layout width; enables deterministic SSR                               |
+| `initialWidth` | `number`               | —       | SSR width hint replaced by client measurement                                    |
 | `height`      | `number`                | `280`   | SVG height in px — width is measured from the container                          |
 | `max`         | `number`                | —       | Scale ceiling shared by every ring; defaults to the max positive value in `data` |
 | `startAngle`  | `number`                | `0`     | Where every ring's sweep starts — degrees, 0 = 12 o'clock, clockwise             |
@@ -71,3 +73,7 @@ A single datum with a wide `startAngle`/`endAngle` sweep reads as a gauge.
 - Ring marks remain `aria-hidden`; the chart is one image target and the table carries ring values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
 - The legend pairs every palette swatch with a text label; it does not claim a second visual encoding beyond color.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

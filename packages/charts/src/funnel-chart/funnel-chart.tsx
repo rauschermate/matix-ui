@@ -4,7 +4,12 @@ import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { formatValue } from '../core/format';
-import type { ChartAccessibilityProps, ChartDatum, ChartSeries } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartDatum,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { fillSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
@@ -16,7 +21,7 @@ import { styles as localStyles } from './funnel-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface FunnelChartProps extends ChartAccessibilityProps {
+export interface FunnelChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   /**
    * Stages, rendered top to bottom in the given order — callers order their
    * own funnel, this component never re-sorts. Non-positive or non-finite
@@ -64,6 +69,8 @@ interface FunnelMark {
  */
 export function FunnelChart({
   data,
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   showLabels = true,
   showTooltip = true,
@@ -76,7 +83,7 @@ export function FunnelChart({
   accessibleData,
   sx,
 }: FunnelChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, data);
   const accessibility = useChartAccessibility({
     label,
@@ -89,7 +96,7 @@ export function FunnelChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

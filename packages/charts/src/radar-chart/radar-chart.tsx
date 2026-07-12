@@ -6,7 +6,11 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { nice } from '../core/ticks';
 import { formatValue } from '../core/format';
 import { polarToCartesian, TAU } from '../core/polar';
-import type { ChartAccessibilityProps, ChartSeries } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { useMeasuredWidth } from '../internal/use-measure';
 import { Tooltip } from '../internal/tooltip';
@@ -29,7 +33,7 @@ export interface RadarSeries {
   data: readonly (number | null)[];
 }
 
-export interface RadarChartProps extends ChartAccessibilityProps {
+export interface RadarChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   /** Spoke labels, one per axis. Fewer than 3 renders nothing. */
   categories: readonly string[];
   /** Series to plot; each `data` aligns index-by-index with `categories`. */
@@ -94,6 +98,8 @@ function baselineValue(value: number | null): number {
 export function RadarChart({
   categories,
   series,
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   max,
   levels = 4,
@@ -109,7 +115,7 @@ export function RadarChart({
   accessibleData,
   sx,
 }: RadarChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, series);
   const accessibility = useChartAccessibility({
     label,
@@ -127,7 +133,7 @@ export function RadarChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

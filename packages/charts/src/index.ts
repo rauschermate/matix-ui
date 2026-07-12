@@ -29,5 +29,6 @@ export type {
   ChartDatum,
   ChartPoint,
   ChartSeries,
+  ResponsiveChartSizeProps,
 } from './core/types';
 export type { CurveType } from './core/path';

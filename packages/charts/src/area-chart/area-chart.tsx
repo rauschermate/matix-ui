@@ -7,7 +7,12 @@ import { toColumnar } from '../core/data';
 import { areaPath, linePath } from '../core/path';
 import type { CurveType } from '../core/path';
 import { stackExtent, stackSpans } from '../core/stack';
-import type { ChartAccessibilityProps, ChartSeries, PathPoint } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartSeries,
+  PathPoint,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import {
   seriesAccessibleData,
   useChartAccessibility,
@@ -38,7 +43,7 @@ import { useMeasuredWidth } from '../internal/use-measure';
  */
 export type AreaFill = 'solid' | 'opaque' | 'gradient';
 
-export interface AreaChartProps extends ChartAccessibilityProps {
+export interface AreaChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -81,7 +86,11 @@ export interface AreaChartProps extends ChartAccessibilityProps {
  * stack total.
  */
 export function AreaChart(props: AreaChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const height = props.height ?? 280;
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({
+    width: props.width,
+    initialWidth: props.initialWidth,
+  });
   const fallbackLabel = chartAriaLabel(undefined, props.series);
   const accessibility = useChartAccessibility({
     label: props.label,
@@ -93,7 +102,7 @@ export function AreaChart(props: AreaChartProps) {
     generatedData: seriesAccessibleData(props.series, props.label ?? fallbackLabel),
   });
   return (
-    <div ref={ref} {...stylex.props(styles.container, props.sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), props.sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {props.label}

@@ -11,7 +11,7 @@ import type {
   SankeyLinkInput,
   SankeyNodeInput,
 } from '../core/sankey';
-import type { ChartAccessibilityProps } from '../core/types';
+import type { ChartAccessibilityProps, ResponsiveChartSizeProps } from '../core/types';
 import { rowsAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { Tooltip } from '../internal/tooltip';
@@ -21,7 +21,7 @@ import { styles as localStyles } from './sankey.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface SankeyProps extends ChartAccessibilityProps {
+export interface SankeyProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   /** Graph nodes. Colors follow node order. */
   nodes: readonly SankeyNodeInput[];
   /** Directed, weighted flows. Links to unknown nodes / self-loops / non-positive values are dropped. */
@@ -56,6 +56,8 @@ export interface SankeyProps extends ChartAccessibilityProps {
 export function Sankey({
   nodes,
   links,
+  width: controlledWidth,
+  initialWidth,
   height = 320,
   nodeWidth = 12,
   nodePadding = 12,
@@ -69,7 +71,7 @@ export function Sankey({
   accessibleData,
   sx,
 }: SankeyProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = sankeyAriaLabel(undefined, nodes);
   const nodeLabels = new Map(nodes.map((node) => [node.id, node.label ?? node.id]));
   const validNodeIds = new Set(nodeLabels.keys());
@@ -101,7 +103,7 @@ export function Sankey({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

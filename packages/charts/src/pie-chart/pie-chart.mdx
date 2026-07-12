@@ -64,6 +64,8 @@ disc into a partial ring — a half-donut summary, for example.
 | Prop           | Type                    | Default | Description                                                       |
 | -------------- | ----------------------- | ------- | ----------------------------------------------------------------- |
 | `data`         | `readonly ChartDatum[]` | —       | Slices; non-positive values are skipped                           |
+| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                |
+| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                     |
 | `height`       | `number`                | `280`   | SVG height in px — width is measured from the container           |
 | `innerRadius`  | `number`                | `0`     | Hole radius as a fraction of the outer radius (0–0.9); 0 is a pie |
 | `paddingAngle` | `number`                | `0`     | Angular gap between slices, in degrees                            |
@@ -91,3 +93,7 @@ disc into a partial ring — a half-donut summary, for example.
 - Slice marks remain `aria-hidden`; the chart is one image target and the table carries slice values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
 - The legend pairs every palette swatch with a text label; it does not claim a second visual encoding beyond color.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

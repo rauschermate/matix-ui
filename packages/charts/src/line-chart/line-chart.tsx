@@ -5,7 +5,12 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { linePath } from '../core/path';
 import type { CurveType } from '../core/path';
-import type { ChartAccessibilityProps, ChartSeries, PathPoint } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartSeries,
+  PathPoint,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import {
   seriesAccessibleData,
   useChartAccessibility,
@@ -18,7 +23,7 @@ import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
 
-export interface LineChartProps extends ChartAccessibilityProps {
+export interface LineChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -52,7 +57,11 @@ export interface LineChartProps extends ChartAccessibilityProps {
  * data, so a legend and the marks always agree.
  */
 export function LineChart(props: LineChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const height = props.height ?? 280;
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({
+    width: props.width,
+    initialWidth: props.initialWidth,
+  });
   const fallbackLabel = chartAriaLabel(undefined, props.series);
   const accessibility = useChartAccessibility({
     label: props.label,
@@ -64,7 +73,7 @@ export function LineChart(props: LineChartProps) {
     generatedData: seriesAccessibleData(props.series, props.label ?? fallbackLabel),
   });
   return (
-    <div ref={ref} {...stylex.props(styles.container, props.sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), props.sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {props.label}

@@ -51,6 +51,8 @@ the labels are no longer naming each stage.
 | Prop          | Type                    | Default | Description                                                                        |
 | ------------- | ----------------------- | ------- | ---------------------------------------------------------------------------------- |
 | `data`        | `readonly ChartDatum[]` | —       | Stages, rendered top to bottom in the given order; non-positive values are skipped |
+| `width`       | `number`                | —       | Controlled layout width; enables deterministic SSR                                |
+| `initialWidth` | `number`               | —       | SSR width hint replaced by client measurement                                     |
 | `height`      | `number`                | `280`   | SVG height in px — width is measured from the container                            |
 | `showLabels`  | `boolean`               | `true`  | Stage labels + values in a right gutter                                            |
 | `showTooltip` | `boolean`               | `true`  | Show the hover tooltip (value and conversion share)                                |
@@ -75,3 +77,7 @@ the labels are no longer naming each stage.
 - Segment marks remain `aria-hidden`; the chart is one image target and the table carries stage values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
 - The opt-in legend pairs every palette swatch with a text label; it does not claim a second visual encoding beyond color.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

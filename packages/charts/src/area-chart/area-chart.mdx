@@ -94,6 +94,8 @@ Set `stacked` to accumulate series into bands. All series must share the same x 
 | ------------- | ------------------------ | ---------- | -------------------------------------------------- |
 | `series`      | `ChartSeries[]`          | —          | One or more series to plot                         |
 | `stacked`     | `boolean`                | `false`    | Stack series into bands (shared x)                 |
+| `width`       | `number`                 | —          | Controlled layout width; enables deterministic SSR |
+| `initialWidth` | `number`                | —          | SSR width hint replaced by client measurement     |
 | `height`      | `number`                 | `280`      | Plot height in px                                  |
 | `curve`       | `'straight' \| 'curved'` | `'curved'` | Interpolation between points                       |
 | `showXAxis`   | `boolean`                | `true`     | Show the bottom axis                               |
@@ -116,3 +118,7 @@ Set `stacked` to accumulate series into bands. All series must share the same x 
 - Tooltip rows always report a series' own value, never the cumulative stack total.
 - The draw-in animation is disabled under `prefers-reduced-motion`.
 - The pointer tooltip is supplemental; the hidden or consumer-provided data representation carries its values for assistive technology.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` when the server has a layout estimate but the chart should become container-responsive after hydration. Without either prop, the wrapper still reserves `height`, then renders the SVG after `ResizeObserver` reports a width.

@@ -10,7 +10,11 @@ import { nice, ticks } from '../core/ticks';
 import { stackSpans, stackExtent } from '../core/stack';
 import { barPath } from '../core/path';
 import { formatTickValue, formatValue } from '../core/format';
-import type { ChartAccessibilityProps, ChartSeries } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { plotRect } from '../internal/layout';
 import type { PlotRect } from '../internal/layout';
@@ -51,7 +55,7 @@ export interface BarSeries {
  */
 export type BarFill = 'solid' | 'light' | 'gradient';
 
-export interface BarChartProps extends ChartAccessibilityProps {
+export interface BarChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
   categories: readonly string[];
   series: readonly BarSeries[];
   /** Bar paint treatment. Default `'solid'`. */
@@ -126,6 +130,8 @@ interface BarChartInnerProps {
 export function BarChart({
   categories,
   series,
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   fill = 'solid',
   stacked = false,
@@ -144,7 +150,7 @@ export function BarChart({
   accessibleData,
   sx,
 }: BarChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, series);
   const accessibility = useChartAccessibility({
     label,
@@ -162,7 +168,7 @@ export function BarChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

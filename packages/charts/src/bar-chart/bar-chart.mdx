@@ -87,6 +87,8 @@ orientation.
 | ------------- | ---------------------------------- | ------------ | --------------------------------------------------------------------------------- |
 | `categories`  | `readonly string[]`                | —            | X-axis category labels                                                            |
 | `series`      | `readonly BarSeries[]`             | —            | Bar series; `data` aligns index-by-index with categories                          |
+| `width`       | `number`                           | —            | Controlled layout width; enables deterministic SSR                                |
+| `initialWidth` | `number`                          | —            | SSR width hint replaced by client measurement                                     |
 | `height`      | `number`                           | `280`        | SVG height in px — width is measured from the container                           |
 | `stacked`     | `boolean`                          | `false`      | Stack series per category instead of grouping them                                |
 | `orientation` | `'vertical' \| 'horizontal'`       | `'vertical'` | Grow bars rightward from a left category axis instead of upward from a bottom one |
@@ -116,3 +118,7 @@ orientation.
 - Categorical datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
 - Axis, grid, and mark elements remain `aria-hidden`; the chart is one image target and the table carries category and series values.
 - The pointer tooltip is supplemental; the hidden or consumer-provided data representation carries its values for assistive technology.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

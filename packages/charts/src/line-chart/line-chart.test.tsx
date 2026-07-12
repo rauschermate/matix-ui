@@ -1,4 +1,5 @@
 import { fireEvent, render, runAxe, screen } from '../test-utils';
+import { renderToString } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { ChartSeries } from '../core/types';
 import { LineChart } from './line-chart';
@@ -40,6 +41,30 @@ function pointerMoveAt(svg: Element, clientX: number) {
 }
 
 describe('LineChart', () => {
+  it('server-renders meaningful SVG when a width is provided', () => {
+    const html = renderToString(
+      <LineChart series={[revenue]} width={640} height={240} animate={false} />,
+    );
+    expect(html).toContain('role="img"');
+    expect(html).toContain('viewBox="0 0 640 240"');
+    expect(html).toContain('<path');
+  });
+
+  it('server-renders from initialWidth and reserves height without a width', () => {
+    const hinted = renderToString(
+      <LineChart series={[revenue]} initialWidth={480} animate={false} />,
+    );
+    expect(hinted).toContain('viewBox="0 0 480 280"');
+
+    const { container } = render(<LineChart series={[revenue]} height={360} />);
+    expect(container.firstElementChild?.getAttribute('style')).toContain('360');
+  });
+
+  it('uses a controlled width instead of the observed container width', () => {
+    render(<LineChart series={[revenue]} width={420} />);
+    expect(screen.getByRole('img')).toHaveAttribute('viewBox', '0 0 420 280');
+  });
+
   it('renders one path per series', () => {
     const { container } = render(<LineChart series={[revenue, cost]} animate={false} />);
     const paths = container.querySelectorAll('path');
