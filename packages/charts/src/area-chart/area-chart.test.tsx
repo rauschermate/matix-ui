@@ -136,6 +136,23 @@ describe('AreaChart', () => {
     expect(container.querySelectorAll('path')).toHaveLength(4);
   });
 
+  it.each([0, 1])('creates a shared stacked gap when series %i contains null', (gapSeries) => {
+    const gapped = [teamA, teamB].map((item, seriesIndex) => ({
+      ...item,
+      data: item.data.map((point, pointIndex) =>
+        seriesIndex === gapSeries && pointIndex === 1 ? { ...point, y: null } : point,
+      ),
+    }));
+
+    const { container } = render(
+      <AreaChart series={gapped} stacked curve="straight" animate={false} />,
+    );
+
+    for (const path of container.querySelectorAll('path')) {
+      expect(path.getAttribute('d')?.match(/M/g)).toHaveLength(2);
+    }
+  });
+
   it('shows each series own value (not the cumulative total) in a stacked tooltip', () => {
     render(<AreaChart series={[teamA, teamB]} stacked />);
     const svg = screen.getByRole('img');

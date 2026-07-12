@@ -44,7 +44,8 @@ export interface AreaChartProps {
   fill?: AreaFill;
   /**
    * Stack series on top of one another instead of overlaying them. All
-   * series must share the same x values, aligned by index. Default false.
+   * series must share the same x values, aligned by index. A null value in
+   * any series creates a gap across the whole stack. Default false.
    */
   stacked?: boolean;
   showXAxis?: boolean;
@@ -139,14 +140,16 @@ function AreaChartInner({
     if (stacked) {
       const spans = stackSpans(cart.columns.map((col) => col.ys));
       return cart.columns.map((col, s) => {
-        const top: PathPoint[] = col.xs.map((x, i) => ({
-          x: cart.xScale(x),
-          y: cart.yScale(spans[s][i][1]),
-        }));
-        const base: PathPoint[] = col.xs.map((x, i) => ({
-          x: cart.xScale(x),
-          y: cart.yScale(spans[s][i][0]),
-        }));
+        const top: PathPoint[] = col.xs.map((x, i) =>
+          col.ys[i] === null
+            ? null
+            : { x: cart.xScale(x), y: cart.yScale(spans[s][i][1]) },
+        );
+        const base: PathPoint[] = col.xs.map((x, i) =>
+          col.ys[i] === null
+            ? null
+            : { x: cart.xScale(x), y: cart.yScale(spans[s][i][0]) },
+        );
         return { fill: areaPath(top, base, curve), line: linePath(top, curve) };
       });
     }
