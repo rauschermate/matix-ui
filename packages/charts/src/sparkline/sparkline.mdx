@@ -63,6 +63,8 @@ import { Sparkline } from '@matix/charts/sparkline';
 
 - Renders an `<svg>` with `role="img"` and `aria-label={label}` when `label` is provided.
 - Without `label`, the `<svg>` renders `aria-hidden="true"` — there is no default label that could lie about what the trend shows.
+- `description` adds a richer hidden summary. `aria-describedby` links consumer-owned text, and `accessibleData` supplies custom hidden React content when the surrounding UI does not already expose the values.
+- Sparklines do not generate a data table automatically because they are normally supplemental to a visible metric.
 - Always pass `label` when the sparkline conveys information not otherwise available in surrounding text (e.g. a stat tile with no visible trend description).
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

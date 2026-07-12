@@ -92,6 +92,7 @@ non-positive value are dropped. The graph is assumed acyclic.
 
 ## Accessibility
 
-- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined node labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
-- Node, ribbon, and label marks are `aria-hidden` — the chart's meaning is carried by the accessible name.
-- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
+- `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
+- Up to 20 valid links receive a visually hidden native source/target/value table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Node, ribbon, and label marks remain `aria-hidden`; the chart is one image target and the table carries flow values.
+- The pointer tooltip is supplemental; the table carries values for assistive technology.

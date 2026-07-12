@@ -74,7 +74,8 @@ positions — but colors follow input order.
 
 ## Accessibility
 
-- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined cell labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
-- Cell marks and inline labels are `aria-hidden` — the chart's meaning is carried by the accessible name.
-- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
+- `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
+- Up to 20 rendered cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Cell marks and inline labels remain `aria-hidden`; the chart is one image target and the table carries cell values.
+- The pointer tooltip is supplemental; the table carries values for assistive technology.
 - Cell fills are soft tints with a series-colored border, keeping inline labels at body-text contrast in both color schemes.

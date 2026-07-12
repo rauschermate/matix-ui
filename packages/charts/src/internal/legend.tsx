@@ -10,13 +10,13 @@ import { bgSlot, styles } from './chart.styles';
 export function Legend({ series }: { series: readonly ChartSeries[] }) {
   if (series.length < 2) return null;
   return (
-    <div {...stylex.props(styles.legend)}>
+    <ul aria-label="Chart legend" {...stylex.props(styles.legend)}>
       {series.map((s, i) => (
-        <span key={s.id} {...stylex.props(styles.legendItem)}>
+        <li key={s.id} {...stylex.props(styles.legendItem)}>
           <span aria-hidden="true" {...stylex.props(styles.swatch, bgSlot(i))} />
           {s.label ?? s.id}
-        </span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

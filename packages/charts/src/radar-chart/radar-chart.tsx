@@ -1,12 +1,13 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { nice } from '../core/ticks';
 import { formatValue } from '../core/format';
 import { polarToCartesian, TAU } from '../core/polar';
-import type { ChartSeries } from '../core/types';
+import type { ChartAccessibilityProps, ChartSeries } from '../core/types';
+import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { useMeasuredWidth } from '../internal/use-measure';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
@@ -28,7 +29,7 @@ export interface RadarSeries {
   data: readonly (number | null)[];
 }
 
-export interface RadarChartProps {
+export interface RadarChartProps extends ChartAccessibilityProps {
   /** Spoke labels, one per axis. Fewer than 3 renders nothing. */
   categories: readonly string[];
   /** Series to plot; each `data` aligns index-by-index with `categories`. */
@@ -69,6 +70,7 @@ interface RadarChartInnerProps {
   ariaLabel?: string;
   /** Id of the visible title element naming the svg (showLabel mode). */
   labelledById?: string;
+  describedById?: string;
 }
 
 // ── Geometry ───────────────────────────────────────────────────────
@@ -102,18 +104,32 @@ export function RadarChart({
   animate = true,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
   sx,
 }: RadarChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  // With a visible title the svg is named by reference — announcing the
-  // same string via aria-label as well would read the title twice.
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  const fallbackLabel = chartAriaLabel(undefined, series);
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: matrixAccessibleData({
+      caption: label ?? fallbackLabel,
+      rowHeader: 'Metric',
+      rowLabels: categories,
+      series,
+    }),
+  });
 
   return (
     <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -130,10 +146,12 @@ export function RadarChart({
           showTooltip={showTooltip}
           showLegend={showLegend}
           animate={animate}
-          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, series)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -152,6 +170,7 @@ function RadarChartInner({
   animate,
   ariaLabel,
   labelledById,
+  describedById,
 }: RadarChartInnerProps) {
   const layout = useMemo(
     () => computeLayout({ width, height, categories, series, max, levels, showCategoryLabels }),
@@ -207,6 +226,7 @@ function RadarChartInner({
         role="img"
         aria-label={ariaLabel}
         aria-labelledby={labelledById}
+        aria-describedby={describedById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}

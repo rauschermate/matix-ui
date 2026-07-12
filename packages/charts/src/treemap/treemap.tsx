@@ -1,11 +1,12 @@
 'use client';
 
-import { useId, useMemo } from 'react';
+import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { formatValue } from '../core/format';
 import { treemapLayout } from '../core/treemap';
-import type { ChartDatum, ChartSeries } from '../core/types';
+import type { ChartAccessibilityProps, ChartDatum, ChartSeries } from '../core/types';
+import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { softSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
@@ -16,7 +17,7 @@ import { styles as localStyles } from './treemap.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface TreemapProps {
+export interface TreemapProps extends ChartAccessibilityProps {
   /** Cells. Non-positive values are skipped. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -67,16 +68,27 @@ export function Treemap({
   animate = true,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
   sx,
 }: TreemapProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  const fallbackLabel = chartAriaLabel(undefined, data);
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel),
+  });
 
   return (
     <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -89,10 +101,12 @@ export function Treemap({
           showTooltip={showTooltip}
           showLegend={showLegend}
           animate={animate}
-          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, data)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -107,6 +121,7 @@ interface TreemapInnerProps {
   animate: boolean;
   ariaLabel?: string;
   labelledById?: string;
+  describedById?: string;
 }
 
 function TreemapInner({
@@ -119,6 +134,7 @@ function TreemapInner({
   animate,
   ariaLabel,
   labelledById,
+  describedById,
 }: TreemapInnerProps) {
   const cells = useMemo(() => computeCells(data, width, height), [data, width, height]);
 
@@ -133,6 +149,7 @@ function TreemapInner({
         role="img"
         aria-label={ariaLabel}
         aria-labelledby={labelledById}
+        aria-describedby={describedById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}

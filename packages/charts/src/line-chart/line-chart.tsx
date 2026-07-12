@@ -1,11 +1,15 @@
 'use client';
 
-import { useId, useMemo } from 'react';
+import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { linePath } from '../core/path';
 import type { CurveType } from '../core/path';
-import type { ChartSeries, PathPoint } from '../core/types';
+import type { ChartAccessibilityProps, ChartSeries, PathPoint } from '../core/types';
+import {
+  seriesAccessibleData,
+  useChartAccessibility,
+} from '../internal/accessibility';
 import { Grid, XAxis, YAxis } from '../internal/axes';
 import { strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
@@ -14,7 +18,7 @@ import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
 
-export interface LineChartProps {
+export interface LineChartProps extends ChartAccessibilityProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -49,9 +53,33 @@ export interface LineChartProps {
  */
 export function LineChart(props: LineChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const fallbackLabel = chartAriaLabel(undefined, props.series);
+  const accessibility = useChartAccessibility({
+    label: props.label,
+    fallbackLabel,
+    showLabel: props.showLabel,
+    description: props.description,
+    describedBy: props['aria-describedby'],
+    accessibleData: props.accessibleData,
+    generatedData: seriesAccessibleData(props.series, props.label ?? fallbackLabel),
+  });
   return (
     <div ref={ref} {...stylex.props(styles.container, props.sx)}>
-      {width > 0 && <LineChartInner width={width} {...props} />}
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
+          {props.label}
+        </div>
+      )}
+      {width > 0 && (
+        <LineChartInner
+          width={width}
+          {...props}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
+        />
+      )}
+      {accessibility.content}
     </div>
   );
 }
@@ -69,9 +97,15 @@ function LineChartInner({
   animate = true,
   maxPoints,
   yDomain,
-  label,
-  showLabel = false,
-}: LineChartProps & { width: number }) {
+  ariaLabel,
+  labelledById,
+  describedById,
+}: LineChartProps & {
+  width: number;
+  ariaLabel?: string;
+  labelledById?: string;
+  describedById?: string;
+}) {
   const cart = useCartesian({ series, width, height, showXAxis, showYAxis, maxPoints, yDomain });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
 
@@ -91,23 +125,15 @@ function LineChartInner({
 
   const hover = useChartHover(cart, series, hoverIndex);
 
-  // With a visible title the svg is named by reference — announcing the
-  // same string via aria-label as well would read the title twice.
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
   const plot = cart.plot;
 
   return (
     <>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
-          {label}
-        </div>
-      )}
       <svg
         role="img"
-        aria-label={hasTitle ? undefined : chartAriaLabel(label, series)}
-        aria-labelledby={hasTitle ? titleId : undefined}
+        aria-label={ariaLabel}
+        aria-labelledby={labelledById}
+        aria-describedby={describedById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}

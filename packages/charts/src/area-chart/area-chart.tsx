@@ -7,7 +7,11 @@ import { toColumnar } from '../core/data';
 import { areaPath, linePath } from '../core/path';
 import type { CurveType } from '../core/path';
 import { stackExtent, stackSpans } from '../core/stack';
-import type { ChartSeries, PathPoint } from '../core/types';
+import type { ChartAccessibilityProps, ChartSeries, PathPoint } from '../core/types';
+import {
+  seriesAccessibleData,
+  useChartAccessibility,
+} from '../internal/accessibility';
 import { Grid, XAxis, YAxis } from '../internal/axes';
 import {
   fillSlot,
@@ -34,7 +38,7 @@ import { useMeasuredWidth } from '../internal/use-measure';
  */
 export type AreaFill = 'solid' | 'opaque' | 'gradient';
 
-export interface AreaChartProps {
+export interface AreaChartProps extends ChartAccessibilityProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -78,9 +82,33 @@ export interface AreaChartProps {
  */
 export function AreaChart(props: AreaChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const fallbackLabel = chartAriaLabel(undefined, props.series);
+  const accessibility = useChartAccessibility({
+    label: props.label,
+    fallbackLabel,
+    showLabel: props.showLabel,
+    description: props.description,
+    describedBy: props['aria-describedby'],
+    accessibleData: props.accessibleData,
+    generatedData: seriesAccessibleData(props.series, props.label ?? fallbackLabel),
+  });
   return (
     <div ref={ref} {...stylex.props(styles.container, props.sx)}>
-      {width > 0 && <AreaChartInner width={width} {...props} />}
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
+          {props.label}
+        </div>
+      )}
+      {width > 0 && (
+        <AreaChartInner
+          width={width}
+          {...props}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
+        />
+      )}
+      {accessibility.content}
     </div>
   );
 }
@@ -104,9 +132,15 @@ function AreaChartInner({
   animate = true,
   maxPoints,
   yDomain,
-  label,
-  showLabel = false,
-}: AreaChartProps & { width: number }) {
+  ariaLabel,
+  labelledById,
+  describedById,
+}: AreaChartProps & {
+  width: number;
+  ariaLabel?: string;
+  labelledById?: string;
+  describedById?: string;
+}) {
   // A stacked domain must cover every band before the scale exists, so it is
   // computed from the full data up front and handed to the pipeline.
   const stackedDomain = useMemo(() => {
@@ -167,21 +201,15 @@ function AreaChartInner({
 
   // With a visible title the svg is named by reference — announcing the
   // same string via aria-label as well would read the title twice.
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
   const plot = cart.plot;
 
   return (
     <>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
-          {label}
-        </div>
-      )}
       <svg
         role="img"
-        aria-label={hasTitle ? undefined : chartAriaLabel(label, series)}
-        aria-labelledby={hasTitle ? titleId : undefined}
+        aria-label={ariaLabel}
+        aria-labelledby={labelledById}
+        aria-describedby={describedById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}

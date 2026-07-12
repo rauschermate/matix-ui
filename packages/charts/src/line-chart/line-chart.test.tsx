@@ -61,6 +61,51 @@ describe('LineChart', () => {
     expect(screen.getByRole('img')).toHaveAttribute('aria-label', 'Revenue, Cost');
   });
 
+  it('links a richer description and a generated low-cardinality data table', () => {
+    render(
+      <LineChart
+        series={[revenue]}
+        label="Weekly revenue"
+        description="Revenue rose overall, with a dip in the middle of the week."
+      />,
+    );
+
+    const svg = screen.getByRole('img', { name: 'Weekly revenue' });
+    expect(svg).toHaveAttribute('aria-describedby');
+    expect(
+      screen.getByText('Revenue rose overall, with a dip in the middle of the week.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: 'Data for Weekly revenue' })).toBeInTheDocument();
+  });
+
+  it('supports consumer-owned descriptions and accessible data overrides', () => {
+    render(
+      <>
+        <p id="chart-summary">Revenue is ahead of plan.</p>
+        <LineChart
+          series={[revenue]}
+          label="Weekly revenue"
+          aria-describedby="chart-summary"
+          accessibleData={<p>Minimum 10. Maximum 32.</p>}
+        />
+      </>,
+    );
+
+    const svg = screen.getByRole('img', { name: 'Weekly revenue' });
+    expect(svg.getAttribute('aria-describedby')).toContain('chart-summary');
+    expect(screen.getByText('Minimum 10. Maximum 32.')).toBeInTheDocument();
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+  });
+
+  it('does not generate a hidden table for large continuous series', () => {
+    const dense: ChartSeries = {
+      id: 'dense',
+      data: Array.from({ length: 100 }, (_, i) => ({ x: i, y: i * 2 })),
+    };
+    render(<LineChart series={[dense]} label="Dense series" />);
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+  });
+
   it('shows the label as a visible title only when showLabel is set', () => {
     const { rerender } = render(<LineChart series={[revenue]} label="Weekly revenue" />);
     expect(screen.queryByText('Weekly revenue')).not.toBeInTheDocument();

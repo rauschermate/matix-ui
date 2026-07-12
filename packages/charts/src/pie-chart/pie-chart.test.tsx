@@ -70,8 +70,17 @@ describe('PieChart', () => {
   it('exposes an accessible name from label, falling back to slice labels', () => {
     const { rerender } = render(<PieChart data={traffic} label="Traffic sources" />);
     expect(screen.getByRole('img', { name: 'Traffic sources' })).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: 'Data for Traffic sources' })).toHaveTextContent(
+      'Organic:',
+    );
     rerender(<PieChart data={traffic} />);
     expect(screen.getByRole('img', { name: 'Organic, Paid, Referral' })).toBeInTheDocument();
+  });
+
+  it('allows automatic accessible data to be suppressed', () => {
+    render(<PieChart data={traffic} label="Traffic sources" accessibleData={null} />);
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(screen.getByRole('img')).not.toHaveAttribute('aria-describedby');
   });
 
   it('shows the label as a visible title only when showLabel is set', () => {

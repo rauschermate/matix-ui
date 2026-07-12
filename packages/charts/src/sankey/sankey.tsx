@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useMemo } from 'react';
+import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { formatValue } from '../core/format';
@@ -11,6 +11,8 @@ import type {
   SankeyLinkInput,
   SankeyNodeInput,
 } from '../core/sankey';
+import type { ChartAccessibilityProps } from '../core/types';
+import { rowsAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
@@ -19,7 +21,7 @@ import { styles as localStyles } from './sankey.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface SankeyProps {
+export interface SankeyProps extends ChartAccessibilityProps {
   /** Graph nodes. Colors follow node order. */
   nodes: readonly SankeyNodeInput[];
   /** Directed, weighted flows. Links to unknown nodes / self-loops / non-positive values are dropped. */
@@ -62,16 +64,46 @@ export function Sankey({
   animate = true,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
   sx,
 }: SankeyProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  const fallbackLabel = sankeyAriaLabel(undefined, nodes);
+  const nodeLabels = new Map(nodes.map((node) => [node.id, node.label ?? node.id]));
+  const validNodeIds = new Set(nodeLabels.keys());
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: rowsAccessibleData({
+      caption: label ?? fallbackLabel,
+      columns: ['Source', 'Target', 'Value'],
+      rows: links
+        .filter(
+          (link) =>
+            validNodeIds.has(link.source) &&
+            validNodeIds.has(link.target) &&
+            link.source !== link.target &&
+            Number.isFinite(link.value) &&
+            link.value > 0,
+        )
+        .map((link) => [
+          `${nodeLabels.get(link.source) ?? link.source}:`,
+          `${nodeLabels.get(link.target) ?? link.target}.`,
+          `${formatValue(link.value)}.`,
+        ]),
+    }),
+  });
 
   return (
     <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -86,10 +118,12 @@ export function Sankey({
           showLabels={showLabels}
           showTooltip={showTooltip}
           animate={animate}
-          ariaLabel={hasTitle ? undefined : sankeyAriaLabel(label, nodes)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -110,6 +144,7 @@ interface SankeyInnerProps {
   animate: boolean;
   ariaLabel?: string;
   labelledById?: string;
+  describedById?: string;
 }
 
 /** Horizontal-S cubic ribbon between two node edges. */
@@ -134,6 +169,7 @@ function SankeyInner({
   animate,
   ariaLabel,
   labelledById,
+  describedById,
 }: SankeyInnerProps) {
   const layout = useMemo(
     () => computeSankey(nodes, links, { width, height, nodeWidth, nodePadding }),
@@ -158,6 +194,7 @@ function SankeyInner({
         role="img"
         aria-label={ariaLabel}
         aria-labelledby={labelledById}
+        aria-describedby={describedById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}

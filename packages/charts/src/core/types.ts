@@ -1,3 +1,18 @@
+import type { ReactNode } from 'react';
+
+/** Shared non-visual accessibility contract for chart components. */
+export interface ChartAccessibilityProps {
+  /** Richer screen-reader summary. The chart's concise name remains `label`. */
+  description?: string;
+  /** IDs of consumer-owned text or a visible data table describing the chart. */
+  'aria-describedby'?: string;
+  /**
+   * Custom visually hidden summary or table. Replaces an automatically
+   * generated low-cardinality table. Pass `null` to suppress that table.
+   */
+  accessibleData?: ReactNode;
+}
+
 /** A single datum. `y: null` renders as a gap in line/area charts. */
 export interface ChartPoint {
   x: number | Date;

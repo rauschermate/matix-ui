@@ -10,7 +10,8 @@ import { nice, ticks } from '../core/ticks';
 import { stackSpans, stackExtent } from '../core/stack';
 import { barPath } from '../core/path';
 import { formatTickValue, formatValue } from '../core/format';
-import type { ChartSeries } from '../core/types';
+import type { ChartAccessibilityProps, ChartSeries } from '../core/types';
+import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { plotRect } from '../internal/layout';
 import type { PlotRect } from '../internal/layout';
 import { XAxis, YAxis, Grid } from '../internal/axes';
@@ -50,7 +51,7 @@ export interface BarSeries {
  */
 export type BarFill = 'solid' | 'light' | 'gradient';
 
-export interface BarChartProps {
+export interface BarChartProps extends ChartAccessibilityProps {
   categories: readonly string[];
   series: readonly BarSeries[];
   /** Bar paint treatment. Default `'solid'`. */
@@ -112,6 +113,7 @@ interface BarChartInnerProps {
   ariaLabel?: string;
   /** Id of the visible title element naming the svg (showLabel mode). */
   labelledById?: string;
+  describedById?: string;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -137,18 +139,32 @@ export function BarChart({
   yDomain,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
   sx,
 }: BarChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  // With a visible title the svg is named by reference — announcing the
-  // same string via aria-label as well would read the title twice.
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  const fallbackLabel = chartAriaLabel(undefined, series);
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: matrixAccessibleData({
+      caption: label ?? fallbackLabel,
+      rowHeader: 'Category',
+      rowLabels: categories,
+      series,
+    }),
+  });
 
   return (
     <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -168,10 +184,12 @@ export function BarChart({
           showLegend={showLegend}
           animate={animate}
           yDomain={yDomain}
-          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, series)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -193,6 +211,7 @@ function BarChartInner({
   yDomain,
   ariaLabel,
   labelledById,
+  describedById,
 }: BarChartInnerProps) {
   const { plot, catBand, yTicks, xTicks, bars, snap } = useMemo(
     () =>
@@ -242,6 +261,7 @@ function BarChartInner({
         role="img"
         aria-label={ariaLabel}
         aria-labelledby={labelledById}
+        aria-describedby={describedById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}

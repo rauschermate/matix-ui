@@ -1,12 +1,13 @@
 'use client';
 
-import { useId, useMemo } from 'react';
+import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { arcLinePath } from '../core/arc';
 import { formatValue } from '../core/format';
 import { degreesToRadians, polarToCartesian } from '../core/polar';
-import type { ChartDatum, ChartSeries } from '../core/types';
+import type { ChartAccessibilityProps, ChartDatum, ChartSeries } from '../core/types';
+import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
@@ -17,7 +18,7 @@ import { styles as localStyles } from './pie-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface PieChartProps {
+export interface PieChartProps extends ChartAccessibilityProps {
   /** Slices. Non-positive values are skipped. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -87,16 +88,27 @@ export function PieChart({
   animate = true,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
   sx,
 }: PieChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  const fallbackLabel = chartAriaLabel(undefined, data);
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel),
+  });
 
   return (
     <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -112,10 +124,12 @@ export function PieChart({
           showTooltip={showTooltip}
           showLegend={showLegend}
           animate={animate}
-          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, data)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -133,6 +147,7 @@ interface PieChartInnerProps {
   animate: boolean;
   ariaLabel?: string;
   labelledById?: string;
+  describedById?: string;
 }
 
 function PieChartInner({
@@ -148,6 +163,7 @@ function PieChartInner({
   animate,
   ariaLabel,
   labelledById,
+  describedById,
 }: PieChartInnerProps) {
   const slices = useMemo(
     () => computeSlices({ width, height, data, innerRadius, paddingAngle, startAngle, endAngle }),
@@ -165,6 +181,7 @@ function PieChartInner({
         role="img"
         aria-label={ariaLabel}
         aria-labelledby={labelledById}
+        aria-describedby={describedById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}

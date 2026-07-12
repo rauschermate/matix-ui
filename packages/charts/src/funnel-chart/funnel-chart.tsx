@@ -1,10 +1,11 @@
 'use client';
 
-import { useId, useMemo } from 'react';
+import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { formatValue } from '../core/format';
-import type { ChartDatum, ChartSeries } from '../core/types';
+import type { ChartAccessibilityProps, ChartDatum, ChartSeries } from '../core/types';
+import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { fillSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
@@ -15,7 +16,7 @@ import { styles as localStyles } from './funnel-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface FunnelChartProps {
+export interface FunnelChartProps extends ChartAccessibilityProps {
   /**
    * Stages, rendered top to bottom in the given order — callers order their
    * own funnel, this component never re-sorts. Non-positive or non-finite
@@ -70,16 +71,27 @@ export function FunnelChart({
   animate = true,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
   sx,
 }: FunnelChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  const fallbackLabel = chartAriaLabel(undefined, data);
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel),
+  });
 
   return (
     <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -92,10 +104,12 @@ export function FunnelChart({
           showTooltip={showTooltip}
           showLegend={showLegend}
           animate={animate}
-          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, data)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -110,6 +124,7 @@ interface FunnelChartInnerProps {
   animate: boolean;
   ariaLabel?: string;
   labelledById?: string;
+  describedById?: string;
 }
 
 function FunnelChartInner({
@@ -122,6 +137,7 @@ function FunnelChartInner({
   animate,
   ariaLabel,
   labelledById,
+  describedById,
 }: FunnelChartInnerProps) {
   const { marks, funnelAreaWidth } = useMemo(
     () => computeFunnel({ width, height, data, showLabels }),
@@ -140,6 +156,7 @@ function FunnelChartInner({
         role="img"
         aria-label={ariaLabel}
         aria-labelledby={labelledById}
+        aria-describedby={describedById}
         viewBox={`0 0 ${width} ${height}`}
         height={height}
         {...stylex.props(styles.svg)}

@@ -112,6 +112,7 @@ orientation.
 
 ## Accessibility
 
-- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined series labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
-- Axis, grid, and mark elements are `aria-hidden` — the chart's meaning is carried by the accessible name, not by reading individual bars.
-- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
+- `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
+- Categorical datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Axis, grid, and mark elements remain `aria-hidden`; the chart is one image target and the table carries category and series values.
+- The pointer tooltip is supplemental; the hidden or consumer-provided data representation carries its values for assistive technology.

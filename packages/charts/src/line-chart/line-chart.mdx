@@ -109,7 +109,9 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 
 ## Accessibility
 
-- The chart renders an `<svg role="img">` with an `aria-label`; set `label` for a meaningful description. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
-- Series identity is carried by both color and the legend — never color alone.
+- `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
+- Datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. Large series require a consumer-provided summary or table.
+- The chart remains one image target rather than making every point focusable.
+- The legend pairs each palette swatch with a text label. Consumers that require non-color visual differentiation should add that context in `description` or adjacent content.
 - The draw-in animation is disabled under `prefers-reduced-motion`.
-- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
+- The pointer tooltip is supplemental; the hidden or consumer-provided data representation carries its values for assistive technology.

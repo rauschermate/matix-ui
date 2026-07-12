@@ -46,6 +46,19 @@ export const styles = stylex.create({
     width: '100%',
   },
 
+  visuallyHidden: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    padding: 0,
+    margin: -1,
+    overflow: 'hidden',
+    clip: 'rect(0, 0, 0, 0)',
+    clipPath: 'inset(50%)',
+    whiteSpace: 'nowrap',
+    borderWidth: 0,
+  },
+
   svg: {
     display: 'block',
     width: '100%',
@@ -263,6 +276,10 @@ export const styles = stylex.create({
   legend: {
     display: 'flex',
     flexWrap: 'wrap',
+    listStyle: 'none',
+    padding: 0,
+    marginInline: 0,
+    marginBlockEnd: 0,
     columnGap: spacing['3'],
     rowGap: spacing['1'],
     marginBlockStart: spacing['2'],
