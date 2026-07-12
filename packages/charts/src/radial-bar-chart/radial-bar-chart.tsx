@@ -15,7 +15,7 @@ import type {
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { strokeSlot, styles } from '../internal/chart.styles';
+import { resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
@@ -177,6 +177,7 @@ function RadialBarChartInner({
 
   const legendSeries: ChartSeries[] = data.map((d, index) => ({
     id: d.id,
+    colorIndex: d.colorIndex,
     label: formatChartCategory(d.label ?? d.id, formatters, {
       location: 'legend',
       seriesId: d.id,
@@ -216,7 +217,7 @@ function RadialBarChartInner({
                   {...stylex.props(
                     radialStyles.value,
                     radialStyles.ringWidth(ring.thickness),
-                    strokeSlot(ring.index),
+                    strokeSlot(resolveColorSlot(data[ring.index], ring.index)),
                     animate && styles.lineEnter,
                     animate && styles.enterDelay(Math.min(ring.index * 60, 300)),
                   )}
@@ -234,6 +235,7 @@ function RadialBarChartInner({
           rows={[
             {
               seriesIndex: hovered.index,
+              colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
               label: formatChartCategory(hovered.label, formatters, {
                 location: 'tooltip',
                 seriesId: hovered.key,

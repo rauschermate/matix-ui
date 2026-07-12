@@ -480,30 +480,39 @@ const BG_SLOTS = [
 
 export const SERIES_COUNT = STROKE_SLOTS.length;
 
+function normalizeSlot(index: number): number {
+  const integer = Number.isFinite(index) ? Math.trunc(index) : 0;
+  return ((integer % SERIES_COUNT) + SERIES_COUNT) % SERIES_COUNT;
+}
+
+export function resolveColorSlot(item: { colorIndex?: number }, fallbackIndex: number): number {
+  return normalizeSlot(item.colorIndex ?? fallbackIndex);
+}
+
 export function strokeSlot(index: number): (typeof STROKE_SLOTS)[number] {
-  return STROKE_SLOTS[index % SERIES_COUNT];
+  return STROKE_SLOTS[normalizeSlot(index)];
 }
 
 export function fillSlot(index: number): (typeof FILL_SLOTS)[number] {
-  return FILL_SLOTS[index % SERIES_COUNT];
+  return FILL_SLOTS[normalizeSlot(index)];
 }
 
 export function bgSlot(index: number): (typeof BG_SLOTS)[number] {
-  return BG_SLOTS[index % SERIES_COUNT];
+  return BG_SLOTS[normalizeSlot(index)];
 }
 
 export function lightSlot(index: number): (typeof LIGHT_SLOTS)[number] {
-  return LIGHT_SLOTS[index % SERIES_COUNT];
+  return LIGHT_SLOTS[normalizeSlot(index)];
 }
 
 export function softSlot(index: number): (typeof SOFT_SLOTS)[number] {
-  return SOFT_SLOTS[index % SERIES_COUNT];
+  return SOFT_SLOTS[normalizeSlot(index)];
 }
 
 export function stopSlot(index: number): (typeof STOP_SLOTS)[number] {
-  return STOP_SLOTS[index % SERIES_COUNT];
+  return STOP_SLOTS[normalizeSlot(index)];
 }
 
 export function stopLightSlot(index: number): (typeof STOP_LIGHT_SLOTS)[number] {
-  return STOP_LIGHT_SLOTS[index % SERIES_COUNT];
+  return STOP_LIGHT_SLOTS[normalizeSlot(index)];
 }

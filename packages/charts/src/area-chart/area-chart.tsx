@@ -23,7 +23,7 @@ import { Grid, XAxis, YAxis } from '../internal/axes';
 import {
   fillSlot,
   lightSlot,
-  SERIES_COUNT,
+  resolveColorSlot,
   stopSlot,
   strokeSlot,
   styles,
@@ -236,6 +236,8 @@ function AreaChartInner({
   // With a visible title the svg is named by reference — announcing the
   // same string via aria-label as well would read the title twice.
   const plot = cart.plot;
+  const colorSlots = series.map((item, index) => resolveColorSlot(item, index));
+  const gradientSlots = Array.from(new Set(colorSlots));
 
   return (
     <>
@@ -258,7 +260,7 @@ function AreaChartInner({
           <PlotClip id={clipId} plot={plot} />
           {fill === 'gradient' && (
             <>
-            {Array.from({ length: Math.min(series.length, SERIES_COUNT) }, (_, slot) => (
+            {gradientSlots.map((slot) => (
               <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
                 <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
@@ -275,14 +277,14 @@ function AreaChartInner({
               {fill === 'gradient' ? (
                 <path
                   d={geom[i].fill}
-                  fill={`url(#${gradientId}-s${i % SERIES_COUNT})`}
+                  fill={`url(#${gradientId}-s${colorSlots[i]})`}
                   {...stylex.props(styles.areaNoStroke, animate && styles.fadeEnter)}
                 />
               ) : (
                 <path
                   d={geom[i].fill}
                   {...stylex.props(
-                    fill === 'solid' ? lightSlot(i) : fillSlot(i),
+                    fill === 'solid' ? lightSlot(colorSlots[i]) : fillSlot(colorSlots[i]),
                     fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
                     animate && styles.fadeEnter,
                   )}
@@ -291,7 +293,11 @@ function AreaChartInner({
               <path
                 d={geom[i].line}
                 pathLength={animate ? 1 : undefined}
-                {...stylex.props(styles.line, strokeSlot(i), animate && styles.lineEnter)}
+                {...stylex.props(
+                  styles.line,
+                  strokeSlot(colorSlots[i]),
+                  animate && styles.lineEnter,
+                )}
               />
             </g>
           ))}

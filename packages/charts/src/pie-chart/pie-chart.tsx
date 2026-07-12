@@ -15,7 +15,7 @@ import type {
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { strokeSlot, styles } from '../internal/chart.styles';
+import { resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
@@ -192,6 +192,7 @@ function PieChartInner({
 
   const legendSeries: ChartSeries[] = data.map((d, index) => ({
     id: d.id,
+    colorIndex: d.colorIndex,
     label: formatChartCategory(d.label ?? d.id, formatters, {
       location: 'legend',
       seriesId: d.id,
@@ -223,7 +224,7 @@ function PieChartInner({
               {...stylex.props(
                 localStyles.slice,
                 localStyles.sliceWidth(slice.thickness),
-                strokeSlot(slice.index),
+                strokeSlot(resolveColorSlot(data[slice.index], slice.index)),
                 // One continuous clockwise wipe: each slice fills during its
                 // own back-to-back window of the shared sweep. The windows are
                 // sized from the eased timeline, so the hand slows into the
@@ -247,6 +248,7 @@ function PieChartInner({
           rows={[
             {
               seriesIndex: hovered.index,
+              colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
               label: formatChartCategory(hovered.label, formatters, {
                 location: 'tooltip',
                 seriesId: hovered.key,

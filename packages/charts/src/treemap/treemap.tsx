@@ -14,7 +14,7 @@ import type {
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { softSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { resolveColorSlot, softSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
@@ -163,6 +163,7 @@ function TreemapInner({
 
   const legendSeries: ChartSeries[] = data.map((d, index) => ({
     id: d.id,
+    colorIndex: d.colorIndex,
     label: formatChartCategory(d.label ?? d.id, formatters, {
       location: 'legend',
       seriesId: d.id,
@@ -200,7 +201,11 @@ function TreemapInner({
                 height={cell.height}
                 rx={3}
                 {...(showTooltip ? { onPointerMove: () => setHover(cell.index) } : {})}
-                {...stylex.props(localStyles.cell, softSlot(cell.index), strokeSlot(cell.index))}
+                {...stylex.props(
+                  localStyles.cell,
+                  softSlot(resolveColorSlot(data[cell.index], cell.index)),
+                  strokeSlot(resolveColorSlot(data[cell.index], cell.index)),
+                )}
               />
               {showLabels && cell.labelText != null && (
                 <text
@@ -234,6 +239,7 @@ function TreemapInner({
           rows={[
             {
               seriesIndex: hovered.index,
+              colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
               label: formatChartCategory(hovered.label, formatters, {
                 location: 'tooltip',
                 seriesId: hovered.key,

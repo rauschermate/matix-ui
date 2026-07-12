@@ -63,8 +63,9 @@ A single datum with a wide `startAngle`/`endAngle` sweep reads as a gauge.
 
 | Field   | Type     | Description                                            |
 | ------- | -------- | ------------------------------------------------------ |
-| `id`    | `string` | Stable identity — colors follow this                   |
+| `id`    | `string` | Stable data identity                                   |
 | `label` | `string` | Legend / tooltip label, falls back to `id`             |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order           |
 | `value` | `number` | Ring magnitude; must be positive to render a value arc |
 
 ## Accessibility

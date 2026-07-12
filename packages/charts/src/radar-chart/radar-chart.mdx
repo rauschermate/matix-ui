@@ -62,8 +62,9 @@ A lone series needs no legend — the surrounding heading names it.
 
 | Field   | Type                          | Description                                                         |
 | ------- | ----------------------------- | ------------------------------------------------------------------- |
-| `id`    | `string`                      | Stable identity — colors follow this                                |
+| `id`    | `string`                      | Stable data identity                                                |
 | `label` | `string`                      | Legend / tooltip label, falls back to `id`                          |
+| `colorIndex` | `number`                 | Palette slot 0–7; defaults to input order                           |
 | `data`  | `readonly (number \| null)[]` | Values aligned with `categories`; `null` or negative collapses to 0 |
 
 ## Accessibility

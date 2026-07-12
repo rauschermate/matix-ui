@@ -20,7 +20,7 @@ import type { TooltipRow } from '../internal/tooltip';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
 import { estimateTextWidth } from '../internal/layout';
-import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { fillSlot, resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { styles as localStyles } from './radar-chart.styles';
 
@@ -34,6 +34,8 @@ import { styles as localStyles } from './radar-chart.styles';
 export interface RadarSeries {
   id: string;
   label?: string;
+  /** Palette slot (0-7). Defaults to input order. */
+  colorIndex?: number;
   data: readonly (number | null)[];
 }
 
@@ -239,6 +241,7 @@ function RadarChartInner({
   // widen the shared component's type for a field it never uses.
   const legendSeries: ChartSeries[] = series.map((s, index) => ({
     id: s.id,
+    colorIndex: s.colorIndex,
     label: formatChartCategory(s.label ?? s.id, formatters, {
       location: 'legend',
       seriesId: s.id,
@@ -254,6 +257,7 @@ function RadarChartInner({
     for (let s = 0; s < series.length; s++) {
       tooltipRows.push({
         seriesIndex: s,
+        colorIndex: resolveColorSlot(series[s], s),
         label: formatChartCategory(series[s].label ?? series[s].id, formatters, {
           location: 'tooltip',
           seriesId: series[s].id,
@@ -328,7 +332,11 @@ function RadarChartInner({
                 <polygon
                   key={series[s].id}
                   points={points}
-                  {...stylex.props(localStyles.polygon, fillSlot(s), strokeSlot(s))}
+                  {...stylex.props(
+                    localStyles.polygon,
+                    fillSlot(resolveColorSlot(series[s], s)),
+                    strokeSlot(resolveColorSlot(series[s], s)),
+                  )}
                 />
               ))}
               {hovered != null &&
@@ -338,7 +346,10 @@ function RadarChartInner({
                     cx={v.x}
                     cy={v.y}
                     r={3.5}
-                    {...stylex.props(styles.crosshairDot, fillSlot(s))}
+                    {...stylex.props(
+                      styles.crosshairDot,
+                      fillSlot(resolveColorSlot(series[s], s)),
+                    )}
                   />
                 ))}
             </g>

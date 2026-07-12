@@ -97,6 +97,24 @@ describe('BarChart — grouped', () => {
     expect(container.querySelector(`linearGradient[id="${id}"]`)).not.toBeNull();
   });
 
+  it('creates gradient definitions for explicit non-sequential color slots', () => {
+    const colored = seriesTwo.map((item, index) => ({
+      ...item,
+      colorIndex: index === 0 ? 7 : 3,
+    }));
+    const { container } = render(
+      <BarChart categories={categories} series={colored} fill="gradient" animate={false} />,
+    );
+    const ids = Array.from(container.querySelectorAll('linearGradient')).map((gradient) =>
+      gradient.id.split('-').at(-1),
+    );
+    expect(ids).toEqual(expect.arrayContaining(['s7', 's3']));
+    for (const bar of markPaths(container)) {
+      const id = bar.getAttribute('fill')?.slice('url(#'.length, -1);
+      expect(container.querySelector(`linearGradient[id="${id}"]`)).not.toBeNull();
+    }
+  });
+
   it('solid and light fills render no gradient defs', () => {
     for (const fill of ['solid', 'light'] as const) {
       const { container, unmount } = render(

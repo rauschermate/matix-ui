@@ -54,10 +54,12 @@ export interface ChartPoint {
 
 /** One series of a cartesian chart. */
 export interface ChartSeries {
-  /** Stable identity — colors follow the series, never its position. */
+  /** Stable data identity. */
   id: string;
   /** Legend / tooltip label. Falls back to `id`. */
   label?: string;
+  /** Palette slot (0-7). Defaults to input order; set it to preserve color across reordering. */
+  colorIndex?: number;
   data: readonly ChartPoint[];
 }
 
@@ -69,9 +71,11 @@ export type PathPoint = { x: number; y: number } | null;
  * treemap). Values are magnitudes — non-positive entries are skipped.
  */
 export interface ChartDatum {
-  /** Stable identity — colors follow the datum, never its position. */
+  /** Stable data identity. */
   id: string;
   /** Legend / tooltip label. Falls back to `id`. */
   label?: string;
+  /** Palette slot (0-7). Defaults to input order; set it to preserve color across reordering. */
+  colorIndex?: number;
   value: number;
 }

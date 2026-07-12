@@ -12,7 +12,7 @@ import {
 } from '../core/format';
 import { stackSpans } from '../core/stack';
 import type { ChartFormatters, ChartSeries } from '../core/types';
-import { fillSlot, styles } from './chart.styles';
+import { fillSlot, resolveColorSlot, styles } from './chart.styles';
 import type { PlotRect } from './layout';
 import { Tooltip } from './tooltip';
 import type { TooltipRow } from './tooltip';
@@ -22,7 +22,7 @@ export interface ChartHover {
   /** Crosshair x in SVG space. */
   x: number;
   rows: TooltipRow[];
-  dots: Array<{ x: number; y: number; index: number }>;
+  dots: Array<{ x: number; y: number; index: number; colorIndex: number }>;
   title: string;
 }
 
@@ -44,7 +44,7 @@ export function useChartHover(
     if (hoverIndex < 0 || hoverIndex >= primary.xs.length) return null;
     const targetX = primary.xs[hoverIndex];
     const spans = stacked ? stackSpans(cart.columns.map((col) => col.ys)) : null;
-    const dots: Array<{ x: number; y: number; index: number }> = [];
+    const dots: Array<{ x: number; y: number; index: number; colorIndex: number }> = [];
     const rows: TooltipRow[] = [];
     cart.columns.forEach((col, i) => {
       const idx = bisectNearest(col.xs, targetX);
@@ -52,9 +52,11 @@ export function useChartHover(
       const y = col.ys[idx];
       if (y === null) return;
       const markY = spans ? cart.yScale(spans[i][idx][1]) : cart.yScale(y);
-      dots.push({ x: cart.xScale(col.xs[idx]), y: markY, index: i });
+      const colorIndex = resolveColorSlot(series[i], i);
+      dots.push({ x: cart.xScale(col.xs[idx]), y: markY, index: i, colorIndex });
       rows.push({
         seriesIndex: i,
+        colorIndex,
         label: formatChartCategory(series[i].label ?? series[i].id, formatters, {
           location: 'tooltip',
           seriesId: series[i].id,
@@ -97,7 +99,7 @@ export function HoverMarks({ hover, plot }: { hover: ChartHover; plot: PlotRect 
           cx={dot.x}
           cy={dot.y}
           r={4}
-          {...stylex.props(fillSlot(dot.index), styles.crosshairDot)}
+          {...stylex.props(fillSlot(dot.colorIndex), styles.crosshairDot)}
         />
       ))}
     </g>

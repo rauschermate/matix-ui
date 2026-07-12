@@ -64,8 +64,9 @@ identity — useful when cells are numerous and small.
 
 | Field   | Type     | Description                                  |
 | ------- | -------- | -------------------------------------------- |
-| `id`    | `string` | Stable identity — colors follow this         |
+| `id`    | `string` | Stable data identity                         |
 | `label` | `string` | Cell / tooltip label, falls back to `id`     |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order |
 | `value` | `number` | Cell area weight; must be positive to render |
 
 ## Layout
@@ -73,7 +74,7 @@ identity — useful when cells are numerous and small.
 Cells are placed with the squarified algorithm (Bruls, Huizing & van Wijk),
 which keeps aspect ratios close to 1 so areas stay comparable by eye. Input
 order doesn't affect placement — bigger values always claim the better
-positions — but colors follow input order.
+positions. Colors follow input order unless a datum pins a `colorIndex`.
 
 ## Accessibility
 

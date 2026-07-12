@@ -18,7 +18,7 @@ import type {
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { rowsAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { fillSlot, resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
@@ -31,7 +31,7 @@ export interface SankeyProps
   extends ChartAccessibilityProps,
     ChartFormattingProps,
     ResponsiveChartSizeProps {
-  /** Graph nodes. Colors follow node order. */
+  /** Graph nodes. Colors follow node order unless a node sets `colorIndex`. */
   nodes: readonly SankeyNodeInput[];
   /** Directed, weighted flows. Links to unknown nodes / self-loops / non-positive values are dropped. */
   links: readonly SankeyLinkInput[];
@@ -241,7 +241,7 @@ function SankeyInner({
                     : {})}
                   {...stylex.props(
                     localStyles.link,
-                    strokeSlot(link.sourceIndex),
+                    strokeSlot(resolveColorSlot(source, source.index)),
                     localStyles.linkWidth(link.width),
                     hoveredLink?.index === link.index && localStyles.linkActive,
                   )}
@@ -259,7 +259,10 @@ function SankeyInner({
                 height={Math.max(0, node.y1 - node.y0)}
                 rx={2}
                 {...(showTooltip ? { onPointerMove: () => setHover(node.index) } : {})}
-                {...stylex.props(localStyles.node, fillSlot(node.index))}
+                {...stylex.props(
+                  localStyles.node,
+                  fillSlot(resolveColorSlot(node, node.index)),
+                )}
               />
             ))}
           </g>
@@ -296,6 +299,7 @@ function SankeyInner({
           rows={[
             {
               seriesIndex: hoveredNode.index,
+              colorIndex: resolveColorSlot(hoveredNode, hoveredNode.index),
               label: formatChartCategory(hoveredNode.label, formatters, {
                 location: 'tooltip',
                 seriesId: hoveredNode.id,
@@ -338,6 +342,7 @@ function LinkTooltip({
       rows={[
         {
           seriesIndex: link.sourceIndex,
+          colorIndex: resolveColorSlot(source, source.index),
           label: `${formatChartCategory(source.label, formatters, {
             location: 'tooltip',
             seriesId: source.id,

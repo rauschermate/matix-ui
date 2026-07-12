@@ -67,8 +67,9 @@ the labels are no longer naming each stage.
 
 | Field   | Type     | Description                                 |
 | ------- | -------- | ------------------------------------------- |
-| `id`    | `string` | Stable identity — colors follow this        |
+| `id`    | `string` | Stable data identity                        |
 | `label` | `string` | Stage label, falls back to `id`             |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order |
 | `value` | `number` | Stage magnitude; must be positive to render |
 
 ## Accessibility

@@ -123,6 +123,8 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 
 `formatters.value`, `formatters.x`, and `formatters.category` receive the raw value plus a context containing `location` (`axis`, `tooltip`, `label`, `legend`, or `accessibility`), and where relevant `axis`, `seriesId`, and `index`. Use the context when axes should stay compact while tooltips show currency, units, or greater precision. The same callbacks feed margin calculation and accessible data.
 
+Series palette slots follow input order by default. Set `colorIndex` (0–7) on a `ChartSeries` when a series must keep the same token color after insertion or reordering.
+
 ## Server rendering
 
 Pass `width` for deterministic server-rendered SVG. Use `initialWidth` when the server has a layout estimate but the chart should become container-responsive after hydration. Without either prop, the wrapper still reserves `height`, then renders the SVG after `ResizeObserver` reports a width.

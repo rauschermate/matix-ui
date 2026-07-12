@@ -18,7 +18,7 @@ import {
   useChartAccessibility,
 } from '../internal/accessibility';
 import { Grid, XAxis, YAxis } from '../internal/axes';
-import { strokeSlot, styles } from '../internal/chart.styles';
+import { resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotClip, PlotFrame } from '../internal/plot-frame';
@@ -59,8 +59,8 @@ export interface LineChartProps
  * Multi-series line chart. Zero-dependency SVG: responsive width, fixed
  * height, nice y ticks, optional time x axis, hover crosshair + tooltip.
  *
- * Colors follow series identity (their `id`/order), never their rank in the
- * data, so a legend and the marks always agree.
+ * Colors follow input order by default. Set a series `colorIndex` to preserve
+ * its palette slot across reordering; legends, marks, and tooltips stay aligned.
  */
 export function LineChart(props: LineChartProps) {
   const height = props.height ?? 280;
@@ -195,7 +195,11 @@ function LineChartInner({
                 key={s.id}
                 d={linePaths[i]}
                 pathLength={animate ? 1 : undefined}
-                {...stylex.props(styles.line, strokeSlot(i), animate && styles.lineEnter)}
+                {...stylex.props(
+                  styles.line,
+                  strokeSlot(resolveColorSlot(s, i)),
+                  animate && styles.lineEnter,
+                )}
               />
             ))}
           </g>

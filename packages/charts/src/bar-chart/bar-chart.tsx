@@ -31,7 +31,7 @@ import { PlotFrame } from '../internal/plot-frame';
 import {
   fillSlot,
   lightSlot,
-  SERIES_COUNT,
+  resolveColorSlot,
   stopLightSlot,
   stopSlot,
   strokeSlot,
@@ -46,6 +46,8 @@ import { styles as localStyles } from './bar-chart.styles';
 export interface BarSeries {
   id: string;
   label?: string;
+  /** Palette slot (0-7). Defaults to input order. */
+  colorIndex?: number;
   data: readonly (number | null)[];
 }
 
@@ -270,6 +272,7 @@ function BarChartInner({
   // widen the shared component's type for a field it never uses.
   const legendSeries: ChartSeries[] = series.map((s, index) => ({
     id: s.id,
+    colorIndex: s.colorIndex,
     label: formatChartCategory(s.label ?? s.id, formatters, {
       location: 'legend',
       seriesId: s.id,
@@ -285,6 +288,7 @@ function BarChartInner({
       if (v != null) {
         tooltipRows.push({
           seriesIndex: s,
+          colorIndex: resolveColorSlot(series[s], s),
           label: formatChartCategory(series[s].label ?? series[s].id, formatters, {
             location: 'tooltip',
             seriesId: series[s].id,
@@ -299,6 +303,8 @@ function BarChartInner({
       }
     }
   }
+  const colorSlots = series.map((item, index) => resolveColorSlot(item, index));
+  const gradientSlots = Array.from(new Set(colorSlots));
 
   return (
     <>
@@ -332,7 +338,7 @@ function BarChartInner({
         )}
         {fill === 'gradient' && (
           <defs>
-            {Array.from({ length: Math.min(series.length, SERIES_COUNT) }, (_, slot) => (
+            {gradientSlots.map((slot) => (
               <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0" {...stylex.props(stopSlot(slot))} />
                 <stop offset="1" {...stylex.props(stopLightSlot(slot))} />
@@ -360,14 +366,14 @@ function BarChartInner({
               )}
               fill={
                 fill === 'gradient'
-                  ? `url(#${gradientId}-s${bar.seriesIndex % SERIES_COUNT})`
+                  ? `url(#${gradientId}-s${colorSlots[bar.seriesIndex]})`
                   : undefined
               }
               {...stylex.props(
                 styles.bar,
-                fill === 'solid' && fillSlot(bar.seriesIndex),
-                fill === 'light' && lightSlot(bar.seriesIndex),
-                fill !== 'solid' && strokeSlot(bar.seriesIndex),
+                fill === 'solid' && fillSlot(colorSlots[bar.seriesIndex]),
+                fill === 'light' && lightSlot(colorSlots[bar.seriesIndex]),
+                fill !== 'solid' && strokeSlot(colorSlots[bar.seriesIndex]),
                 fill !== 'solid' && styles.barOutlined,
                 animate && (horizontal ? styles.barEnterX : styles.barEnter),
                 animate &&

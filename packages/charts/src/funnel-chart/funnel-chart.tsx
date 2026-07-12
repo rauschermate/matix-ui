@@ -13,7 +13,7 @@ import type {
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { fillSlot, styles } from '../internal/chart.styles';
+import { fillSlot, resolveColorSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
@@ -166,6 +166,7 @@ function FunnelChartInner({
 
   const legendSeries: ChartSeries[] = data.map((d, index) => ({
     id: d.id,
+    colorIndex: d.colorIndex,
     label: formatChartCategory(d.label ?? d.id, formatters, {
       location: 'legend',
       seriesId: d.id,
@@ -196,7 +197,7 @@ function FunnelChartInner({
               {...(showTooltip ? { onPointerMove: () => setHover(mark.index) } : {})}
               {...stylex.props(
                 styles.bar,
-                fillSlot(mark.index),
+                fillSlot(resolveColorSlot(data[mark.index], mark.index)),
                 animate && localStyles.funnelEnter,
                 animate && styles.enterDelay(Math.min(i * 60, 300)),
               )}
@@ -224,6 +225,7 @@ function FunnelChartInner({
           rows={[
             {
               seriesIndex: hovered.index,
+              colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
               label: formatChartCategory(hovered.label, formatters, {
                 location: 'tooltip',
                 seriesId: hovered.key,

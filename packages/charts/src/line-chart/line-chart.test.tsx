@@ -182,6 +182,30 @@ describe('LineChart', () => {
     expect(screen.getByText('Cost')).toBeInTheDocument();
   });
 
+  it('preserves explicit color slots when series reorder', () => {
+    const stableRevenue = { ...revenue, colorIndex: 4 };
+    const stableCost = { ...cost, colorIndex: 1 };
+    const { container, rerender } = render(
+      <LineChart series={[stableRevenue, stableCost]} animate={false} />,
+    );
+
+    const beforePaths = Array.from(container.querySelectorAll('svg g[clip-path] path')).map(
+      (path) => path.getAttribute('class'),
+    );
+    const revenueSwatch = screen.getByText('Revenue').closest('li')?.querySelector('span')?.className;
+    const costSwatch = screen.getByText('Cost').closest('li')?.querySelector('span')?.className;
+
+    rerender(<LineChart series={[stableCost, stableRevenue]} animate={false} />);
+    const afterPaths = Array.from(container.querySelectorAll('svg g[clip-path] path')).map((path) =>
+      path.getAttribute('class'),
+    );
+    expect(afterPaths).toEqual([beforePaths[1], beforePaths[0]]);
+    expect(screen.getByText('Revenue').closest('li')?.querySelector('span')?.className).toBe(
+      revenueSwatch,
+    );
+    expect(screen.getByText('Cost').closest('li')?.querySelector('span')?.className).toBe(costSwatch);
+  });
+
   it('downsamples a huge series without blowing up the path', () => {
     const dense: ChartSeries = {
       id: 'dense',
