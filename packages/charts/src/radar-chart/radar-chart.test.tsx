@@ -1,5 +1,5 @@
 import '../test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within, runAxe } from '../test-utils';
 import { RadarChart } from './radar-chart';
 import type { RadarSeries } from './radar-chart';
@@ -67,9 +67,12 @@ describe('RadarChart — marks', () => {
   });
 
   it('returns empty marks for fewer than 3 categories', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(<RadarChart categories={['One', 'Two']} series={seriesTwo} />);
     expect(container.querySelectorAll('polygon')).toHaveLength(0);
     expect(container.querySelectorAll('svg line')).toHaveLength(0);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('values for 2 categories'));
+    warning.mockRestore();
   });
 
   it('collapses null and negative values to the center', () => {

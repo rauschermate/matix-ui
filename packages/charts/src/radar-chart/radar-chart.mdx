@@ -65,7 +65,9 @@ A lone series needs no legend — the surrounding heading names it.
 | `id`    | `string`                      | Stable data identity                                                |
 | `label` | `string`                      | Legend / tooltip label, falls back to `id`                          |
 | `colorIndex` | `number`                 | Palette slot 0–7; defaults to input order                           |
-| `data`  | `readonly (number \| null)[]` | Values aligned with `categories`; `null` or negative collapses to 0 |
+| `data`  | `readonly (number \| null)[]` | Finite values aligned with `categories`; invalid/negative collapses to 0 |
+
+Series arrays must match `categories.length`. Development builds warn with the series id and first invalid index.
 
 ## Accessibility
 

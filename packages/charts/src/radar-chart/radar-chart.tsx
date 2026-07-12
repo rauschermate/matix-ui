@@ -15,6 +15,7 @@ import type {
 } from '../core/types';
 import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { validateMatrixData } from '../internal/validation';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
 import { Legend } from '../internal/legend';
@@ -95,7 +96,7 @@ function clamp(value: number, min: number, max: number): number {
 
 /** Null or negative collapses to the baseline (0). */
 function baselineValue(value: number | null): number {
-  return value == null || value < 0 ? 0 : value;
+  return value == null || !Number.isFinite(value) || value < 0 ? 0 : value;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -126,6 +127,7 @@ export function RadarChart({
   formatters,
   sx,
 }: RadarChartProps) {
+  validateMatrixData('RadarChart', categories, series);
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, series);
   const accessibility = useChartAccessibility({

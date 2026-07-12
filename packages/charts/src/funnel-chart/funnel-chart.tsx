@@ -20,6 +20,7 @@ import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { validateCategoricalData } from '../internal/validation';
 import { styles as localStyles } from './funnel-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -90,6 +91,7 @@ export function FunnelChart({
   formatters,
   sx,
 }: FunnelChartProps) {
+  validateCategoricalData('FunnelChart', data);
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, data);
   const accessibility = useChartAccessibility({

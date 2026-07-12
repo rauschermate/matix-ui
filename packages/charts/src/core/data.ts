@@ -16,7 +16,7 @@ export function toColumnar(data: readonly ChartPoint[]): ColumnarSeries {
   for (let i = 0; i < n; i++) {
     const p = data[i];
     xs[i] = typeof p.x === 'number' ? p.x : p.x.getTime();
-    ys[i] = p.y;
+    ys[i] = p.y != null && Number.isFinite(p.y) ? p.y : null;
   }
   return { xs, ys };
 }

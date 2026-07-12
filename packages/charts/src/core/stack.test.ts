@@ -46,6 +46,16 @@ describe('stackSpans', () => {
     expect(spans[1][1]).toEqual([0, 3]);
   });
 
+  it('treats non-finite values as zero-height spans', () => {
+    const spans = stackSpans([
+      [Number.NaN, 2],
+      [3, Number.POSITIVE_INFINITY],
+    ]);
+    expect(spans[0][0]).toEqual([0, 0]);
+    expect(spans[1][0]).toEqual([0, 3]);
+    expect(spans[1][1]).toEqual([2, 2]);
+  });
+
   it('empty input', () => {
     expect(stackSpans([])).toEqual([]);
   });

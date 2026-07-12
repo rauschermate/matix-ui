@@ -46,7 +46,7 @@ export interface ChartFormattingProps {
   formatters?: ChartFormatters;
 }
 
-/** A single datum. `y: null` renders as a gap in line/area charts. */
+/** A finite datum. X values must be homogeneous and ascending; `y: null` renders a gap. */
 export interface ChartPoint {
   x: number | Date;
   y: number | null;
@@ -60,6 +60,7 @@ export interface ChartSeries {
   label?: string;
   /** Palette slot (0-7). Defaults to input order; set it to preserve color across reordering. */
   colorIndex?: number;
+  /** Points sorted by ascending x. Stacked series must align by index and x value. */
   data: readonly ChartPoint[];
 }
 
@@ -77,5 +78,6 @@ export interface ChartDatum {
   label?: string;
   /** Palette slot (0-7). Defaults to input order; set it to preserve color across reordering. */
   colorIndex?: number;
+  /** Finite magnitude. Non-positive values are skipped by part-to-whole charts. */
   value: number;
 }

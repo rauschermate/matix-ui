@@ -23,6 +23,7 @@ import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { validateSankeyData } from '../internal/validation';
 import { styles as localStyles } from './sankey.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -81,6 +82,7 @@ export function Sankey({
   formatters,
   sx,
 }: SankeyProps) {
+  validateSankeyData(nodes, links);
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = sankeyAriaLabel(undefined, nodes);
   const nodeLabels = new Map(nodes.map((node) => [node.id, node.label ?? node.id]));

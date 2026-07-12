@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, runAxe, screen } from '../test-utils';
 import type { ChartDatum } from '../core/types';
 import { PieChart } from './pie-chart';
@@ -20,6 +20,7 @@ describe('PieChart', () => {
   });
 
   it('skips non-positive and non-finite values', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(
       <PieChart
         data={[
@@ -33,6 +34,8 @@ describe('PieChart', () => {
     );
     // Only 'a' survives — a lone full-circle slice.
     expect(slicePaths(container)).toHaveLength(1);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('non-finite value'));
+    warning.mockRestore();
   });
 
   it('renders nothing when every value is non-positive', () => {

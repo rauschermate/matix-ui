@@ -9,6 +9,7 @@ import { linePath, areaPath } from '../core/path';
 import { toColumnar, seriesExtent, downsampleIndices } from '../core/data';
 import { linearScale } from '../core/linear-scale';
 import { styles as chartStyles, strokeSlot, fillSlot } from '../internal/chart.styles';
+import { validateCartesianData } from '../internal/validation';
 import { styles as sparklineStyles } from './sparkline.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -51,6 +52,9 @@ export function Sparkline({
   accessibleData,
   sx: overrideSx,
 }: SparklineProps) {
+  if (process.env.NODE_ENV !== 'production') {
+    validateCartesianData('Sparkline', [{ id: 'sparkline', data }], false, data);
+  }
   const descriptionId = useId();
   const dataId = useId();
   const columnar = toColumnar(data);

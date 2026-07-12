@@ -181,6 +181,7 @@ function AreaChartInner({
     // Stacked bands must stay index-aligned across series after LTTB.
     sharedSampling: stacked,
     formatters,
+    chartName: 'AreaChart',
   });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
 

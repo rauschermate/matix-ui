@@ -122,6 +122,10 @@ Set `stacked` to accumulate series into bands. All series must share the same x 
 
 Series palette slots follow input order by default. Set `colorIndex` (0–7) on a `ChartSeries` when a series must keep the same token color after insertion or reordering.
 
+## Data contract
+
+Each series must use one x-value type (`number` or `Date`), sorted in ascending order, with finite x and non-null y values. Stacked series must have equal lengths and matching x values at every index. Development builds warn on violations; non-finite y values normalize to gaps.
+
 ## Server rendering
 
 Pass `width` for deterministic server-rendered SVG. Use `initialWidth` when the server has a layout estimate but the chart should become container-responsive after hydration. Without either prop, the wrapper still reserves `height`, then renders the SVG after `ResizeObserver` reports a width.

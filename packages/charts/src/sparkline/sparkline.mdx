@@ -68,3 +68,5 @@ import { Sparkline } from '@matix/charts/sparkline';
 - Always pass `label` when the sparkline conveys information not otherwise available in surrounding text (e.g. a stat tile with no visible trend description).
 
 This is an RSC-safe component — it ships no JavaScript to the browser.
+
+`data` follows the Cartesian contract: homogeneous ascending x values, finite x/y values, and `null` for gaps. Development builds warn on invalid input; non-finite y values normalize to gaps.

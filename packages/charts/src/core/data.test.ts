@@ -18,6 +18,15 @@ describe('toColumnar', () => {
     expect(xs).toEqual([1, date.getTime()]);
     expect(ys).toEqual([10, null]);
   });
+
+  it('normalizes non-finite y values to gaps', () => {
+    expect(
+      toColumnar([
+        { x: 0, y: Number.NaN },
+        { x: 1, y: Number.POSITIVE_INFINITY },
+      ]).ys,
+    ).toEqual([null, null]);
+  });
 });
 
 describe('hasDateX', () => {

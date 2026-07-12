@@ -89,7 +89,7 @@ acyclic flow — budgets, energy, conversion — lays out automatically.
 | -------- | -------- | --------------------------------------- |
 | `source` | `string` | Source node `id`                        |
 | `target` | `string` | Target node `id`                        |
-| `value`  | `number` | Flow magnitude; drives ribbon thickness |
+| `value`  | `number` | Finite positive flow magnitude; invalid links are skipped |
 
 Links referencing an unknown node, forming a self-loop, or carrying a
 non-positive value are dropped. The graph is assumed acyclic.

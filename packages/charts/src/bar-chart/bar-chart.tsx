@@ -23,6 +23,7 @@ import type { PlotRect } from '../internal/layout';
 import { XAxis, YAxis, Grid } from '../internal/axes';
 import type { TickLabel } from '../internal/axes';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { validateMatrixData } from '../internal/validation';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
@@ -160,6 +161,7 @@ export function BarChart({
   formatters,
   sx,
 }: BarChartProps) {
+  validateMatrixData('BarChart', categories, series);
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, series);
   const accessibility = useChartAccessibility({
@@ -285,7 +287,7 @@ function BarChartInner({
   if (hoverIndex != null) {
     for (let s = 0; s < series.length; s++) {
       const v = series[s].data[hoverIndex];
-      if (v != null) {
+      if (v != null && Number.isFinite(v)) {
         tooltipRows.push({
           seriesIndex: s,
           colorIndex: resolveColorSlot(series[s], s),
@@ -602,7 +604,7 @@ function groupedExtent(seriesYs: readonly (readonly (number | null)[])[]): [numb
   let max = 0;
   for (const ys of seriesYs) {
     for (const v of ys) {
-      if (v == null) continue;
+      if (v == null || !Number.isFinite(v)) continue;
       if (v < min) min = v;
       if (v > max) max = v;
     }
@@ -626,7 +628,7 @@ function groupedBars(
   for (let i = 0; i < xBand.count; i++) {
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null || v === 0) continue;
+      if (v == null || !Number.isFinite(v) || v === 0) continue;
       const y = yScale(Math.max(v, 0));
       const h = Math.abs(yScale(v) - zeroY);
       if (h <= 0) continue;
@@ -662,7 +664,7 @@ function groupedBarsHorizontal(
   for (let i = 0; i < yBand.count; i++) {
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null || v === 0) continue;
+      if (v == null || !Number.isFinite(v) || v === 0) continue;
       const x = xScale(Math.min(v, 0));
       const w = Math.abs(xScale(v) - zeroX);
       if (w <= 0) continue;
@@ -698,14 +700,14 @@ function stackedBars(
     let lastNegative = -1;
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null) continue;
+      if (v == null || !Number.isFinite(v)) continue;
       if (v > 0) lastPositive = s;
       else if (v < 0) lastNegative = s;
     }
 
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null || v === 0) continue;
+      if (v == null || !Number.isFinite(v) || v === 0) continue;
       const [start, end] = spans[s][i];
       const y = yScale(Math.max(start, end));
       let h = yScale(Math.min(start, end)) - y;
@@ -749,14 +751,14 @@ function stackedBarsHorizontal(
     let lastNegative = -1;
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null) continue;
+      if (v == null || !Number.isFinite(v)) continue;
       if (v > 0) lastPositive = s;
       else if (v < 0) lastNegative = s;
     }
 
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null || v === 0) continue;
+      if (v == null || !Number.isFinite(v) || v === 0) continue;
       const [start, end] = spans[s][i];
       const x = xScale(Math.min(start, end));
       let w = xScale(Math.max(start, end)) - x;

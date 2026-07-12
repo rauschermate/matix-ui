@@ -135,6 +135,7 @@ function LineChartInner({
     maxPoints,
     yDomain,
     formatters,
+    chartName: 'LineChart',
   });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
 

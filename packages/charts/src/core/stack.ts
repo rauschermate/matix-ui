@@ -16,7 +16,8 @@ export function stackSpans(values: readonly (readonly (number | null)[])[]): Sta
     let positive = 0;
     let negative = 0;
     for (let s = 0; s < seriesCount; s++) {
-      const v = values[s][i] ?? 0;
+      const raw = values[s][i] ?? 0;
+      const v = Number.isFinite(raw) ? raw : 0;
       if (v >= 0) {
         spans[s][i] = [positive, positive + v];
         positive += v;

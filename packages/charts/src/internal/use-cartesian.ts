@@ -20,6 +20,7 @@ import type { ChartFormatters, ChartSeries } from '../core/types';
 import { plotRect } from './layout';
 import type { PlotRect } from './layout';
 import type { TickLabel } from './axes';
+import { validateCartesianData } from './validation';
 
 export interface CartesianOptions {
   series: readonly ChartSeries[];
@@ -45,6 +46,7 @@ export interface CartesianOptions {
    */
   sharedSampling?: boolean;
   formatters?: ChartFormatters;
+  chartName?: string;
 }
 
 export interface CartesianState {
@@ -81,9 +83,11 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     includeZero,
     sharedSampling,
     formatters,
+    chartName = 'CartesianChart',
   } = options;
 
   return useMemo(() => {
+    validateCartesianData(chartName, series, Boolean(sharedSampling));
     const fullColumns = series.map((s) => toColumnar(s.data));
     const isTime = hasDateX(series);
 
@@ -184,5 +188,6 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     includeZero,
     sharedSampling,
     formatters,
+    chartName,
   ]);
 }

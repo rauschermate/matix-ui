@@ -125,6 +125,10 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 
 Series palette slots follow input order by default. Set `colorIndex` (0–7) on a `ChartSeries` when a series must keep the same token color after insertion or reordering.
 
+## Data contract
+
+Each series must use one x-value type (`number` or `Date`), sorted in ascending order. X and non-null y values must be finite. Use `null` for a gap. Development builds warn with the series id and first invalid index; production does not sort or allocate validation copies.
+
 ## Server rendering
 
 Pass `width` for deterministic server-rendered SVG. Use `initialWidth` when the server has a layout estimate but the chart should become container-responsive after hydration. Without either prop, the wrapper still reserves `height`, then renders the SVG after `ResizeObserver` reports a width.

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, MEASURED_WIDTH, render, runAxe, screen } from '../test-utils';
 import { formatValue } from '../core/format';
 import type { ChartDatum } from '../core/types';
@@ -26,6 +26,7 @@ describe('FunnelChart', () => {
   });
 
   it('skips non-positive and non-finite values', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(
       <FunnelChart
         data={[
@@ -38,6 +39,8 @@ describe('FunnelChart', () => {
       />,
     );
     expect(funnelPaths(container)).toHaveLength(1);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('non-finite value'));
+    warning.mockRestore();
   });
 
   it('sizes stage widths proportionally, with the max stage spanning the funnel area', () => {

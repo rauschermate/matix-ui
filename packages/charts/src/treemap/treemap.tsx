@@ -21,6 +21,7 @@ import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { validateCategoricalData } from '../internal/validation';
 import { styles as localStyles } from './treemap.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -87,6 +88,7 @@ export function Treemap({
   formatters,
   sx,
 }: TreemapProps) {
+  validateCategoricalData('Treemap', data);
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = chartAriaLabel(undefined, data);
   const accessibility = useChartAccessibility({

@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, runAxe, screen } from '../test-utils';
 import type { SankeyLinkInput, SankeyNodeInput } from '../core/sankey';
 import { Sankey } from './sankey';
@@ -34,6 +34,7 @@ describe('Sankey', () => {
   });
 
   it('drops links to unknown nodes, self-loops, and non-positive values', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(
       <Sankey
         nodes={[{ id: 'a' }, { id: 'b' }]}
@@ -47,6 +48,9 @@ describe('Sankey', () => {
       />,
     );
     expect(ribbons(container)).toHaveLength(1);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('unknown node'));
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('self-loop'));
+    warning.mockRestore();
   });
 
   it('ribbon stroke width scales with flow value', () => {
