@@ -201,6 +201,16 @@ describe('LineChart', () => {
     expect(screen.getByText('1M')).toBeInTheDocument();
   });
 
+  it('clips data marks to the plot when a forced domain excludes values', () => {
+    const { container } = render(
+      <LineChart series={[revenue]} yDomain={[0, 15]} animate={false} />,
+    );
+    const clip = container.querySelector('clipPath rect');
+    const marks = container.querySelector('g[clip-path]');
+    expect(clip).not.toBeNull();
+    expect(marks?.getAttribute('clip-path')).toMatch(/^url\(#.+\)$/);
+  });
+
   it('uses shared formatters across axes, tooltips, legends, and accessible data', () => {
     render(
       <LineChart
@@ -235,6 +245,17 @@ describe('LineChart', () => {
 
     fireEvent.pointerLeave(svg);
     expect(screen.queryByText('Revenue')).toBeNull();
+  });
+
+  it('positions a titled chart tooltip in the SVG plot frame', () => {
+    render(<LineChart series={[revenue]} label="Weekly revenue" showLabel />);
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+    pointerMoveAt(svg, 300);
+
+    const tooltip = screen.getByRole('presentation');
+    expect(tooltip.parentElement?.querySelector('svg')).toBe(svg);
+    expect(tooltip.parentElement).not.toBe(screen.getByText('Weekly revenue').parentElement);
   });
 
   it('has no accessibility violations', async () => {

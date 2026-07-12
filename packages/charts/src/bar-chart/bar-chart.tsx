@@ -18,7 +18,7 @@ import type {
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { plotRect } from '../internal/layout';
+import { estimateTextWidth, plotRect } from '../internal/layout';
 import type { PlotRect } from '../internal/layout';
 import { XAxis, YAxis, Grid } from '../internal/axes';
 import type { TickLabel } from '../internal/axes';
@@ -27,6 +27,7 @@ import { useHoverIndex } from '../internal/use-hover-index';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
 import { Legend } from '../internal/legend';
+import { PlotFrame } from '../internal/plot-frame';
 import {
   fillSlot,
   lightSlot,
@@ -301,6 +302,7 @@ function BarChartInner({
 
   return (
     <>
+      <PlotFrame>
       <svg
         role="img"
         aria-label={ariaLabel}
@@ -389,6 +391,7 @@ function BarChartInner({
           rows={tooltipRows}
         />
       )}
+      </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
   );
@@ -494,10 +497,7 @@ function computeLayout(options: LayoutOptions): LayoutState {
     catBand = yBand;
 
     xTicks = valueTickValues.map((v, i) => ({ position: xScale(v), label: valueTickLabels[i] }));
-    yTicks = categoryTickLabels.map((label, i) => ({
-      position: yBand(i) + yBand.bandwidth / 2,
-      label,
-    }));
+    yTicks = categoryBandTicks(categoryTickLabels, yBand, 'vertical');
 
     rawBars = stacked
       ? stackedBarsHorizontal(series, seriesYs, yBand, xScale)
@@ -514,10 +514,7 @@ function computeLayout(options: LayoutOptions): LayoutState {
     catBand = xBand;
 
     yTicks = valueTickValues.map((v, i) => ({ position: yScale(v), label: valueTickLabels[i] }));
-    xTicks = categoryTickLabels.map((label, i) => ({
-      position: xBand(i) + xBand.bandwidth / 2,
-      label,
-    }));
+    xTicks = categoryBandTicks(categoryTickLabels, xBand, 'horizontal');
 
     rawBars = stacked
       ? stackedBars(series, seriesYs, xBand, yScale)
@@ -535,6 +532,36 @@ function computeLayout(options: LayoutOptions): LayoutState {
     : clampVerticalBars(rawBars, plot);
 
   return { plot, catBand, yTicks, xTicks, bars, snap };
+}
+
+function categoryBandTicks(
+  labels: readonly string[],
+  band: BandScale,
+  axis: 'horizontal' | 'vertical',
+): TickLabel[] {
+  let requiredSpace = axis === 'vertical' ? 18 : 24;
+  if (axis === 'horizontal') {
+    for (const label of labels) {
+      requiredSpace = Math.max(requiredSpace, estimateTextWidth(label) + 8);
+    }
+  }
+  const stride = Math.max(1, Math.ceil(requiredSpace / Math.max(1, band.step)));
+  const labelWidth = Math.max(0, band.step * stride - 8);
+  const result: TickLabel[] = [];
+  for (let index = 0; index < labels.length; index += stride) {
+    result.push({
+      position: band(index) + band.bandwidth / 2,
+      label: axis === 'horizontal' ? fitTickLabel(labels[index], labelWidth) : labels[index],
+    });
+  }
+  return result;
+}
+
+function fitTickLabel(label: string, maxWidth: number): string {
+  if (estimateTextWidth(label) <= maxWidth) return label;
+  const charWidth = estimateTextWidth('0');
+  const chars = Math.floor(maxWidth / charWidth) - 1;
+  return chars <= 0 ? '…' : `${label.slice(0, chars)}…`;
 }
 
 function clampVerticalBars(rawBars: readonly BarMark[], plot: PlotRect): BarMark[] {

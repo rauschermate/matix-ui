@@ -70,6 +70,11 @@ export const styles = stylex.create({
     width: '100%',
   },
 
+  plotFrame: {
+    position: 'relative',
+    width: '100%',
+  },
+
   // ── Chart chrome — recessive by design ─────────────────────────────
   axisTick: {
     fill: colors.fgMuted,

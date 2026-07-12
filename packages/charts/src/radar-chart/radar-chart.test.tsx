@@ -135,6 +135,33 @@ describe('RadarChart — grid & labels', () => {
     rerender(<RadarChart categories={categories} series={seriesTwo} showCategoryLabels={false} />);
     expect(screen.queryByText('Speed')).not.toBeInTheDocument();
   });
+
+  it.each([240, 300, 320])('keeps estimated category label boxes inside %ipx', (width) => {
+    const mobileCategories = ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Style'];
+    const mobileSeries: RadarSeries[] = [
+      { id: 'mobile', data: [80, 70, 60, 90, 75, 65] },
+    ];
+    const { container } = render(
+      <RadarChart
+        categories={mobileCategories}
+        series={mobileSeries}
+        width={width}
+        animate={false}
+      />,
+    );
+
+    const labels = container.querySelectorAll('svg text');
+    expect(labels).toHaveLength(mobileCategories.length);
+    labels.forEach((label, index) => {
+      const x = Number(label.getAttribute('x'));
+      const estimatedWidth = mobileCategories[index].length * 6.6;
+      const anchor = label.getAttribute('text-anchor');
+      const left = anchor === 'end' ? x - estimatedWidth : anchor === 'middle' ? x - estimatedWidth / 2 : x;
+      const right = anchor === 'start' ? x + estimatedWidth : anchor === 'middle' ? x + estimatedWidth / 2 : x;
+      expect(left).toBeGreaterThanOrEqual(1);
+      expect(right).toBeLessThanOrEqual(width - 1);
+    });
+  });
 });
 
 describe('RadarChart — hover', () => {

@@ -18,6 +18,7 @@ import { categoricalAccessibleData, useChartAccessibility } from '../internal/ac
 import { strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
+import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
@@ -201,6 +202,7 @@ function PieChartInner({
 
   return (
     <>
+      <PlotFrame>
       <svg
         role="img"
         aria-label={ariaLabel}
@@ -259,6 +261,7 @@ function PieChartInner({
           ]}
         />
       )}
+      </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
   );

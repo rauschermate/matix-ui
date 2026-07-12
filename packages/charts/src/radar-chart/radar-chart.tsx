@@ -18,6 +18,8 @@ import { useMeasuredWidth } from '../internal/use-measure';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
 import { Legend } from '../internal/legend';
+import { PlotFrame } from '../internal/plot-frame';
+import { estimateTextWidth } from '../internal/layout';
 import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { styles as localStyles } from './radar-chart.styles';
@@ -270,6 +272,7 @@ function RadarChartInner({
 
   return (
     <>
+      <PlotFrame>
       <svg
         role="img"
         aria-label={ariaLabel}
@@ -354,6 +357,7 @@ function RadarChartInner({
           rows={tooltipRows}
         />
       )}
+      </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
   );
@@ -398,10 +402,10 @@ function computeLayout(options: LayoutOptions): LayoutState {
   const n = categories.length;
   const cx = width / 2;
   const cy = height / 2;
-  // Leave room outside the web for category labels; without them the web can
-  // fill nearly the whole box.
-  const labelRoom = showCategoryLabels ? 24 : 8;
-  const radius = Math.max(0, Math.min(width, height) / 2 - labelRoom);
+  const angles = Array.from({ length: n }, (_, i) => i * (TAU / n));
+  const radius = showCategoryLabels
+    ? labelAwareRadius(width, height, categories, angles)
+    : Math.max(0, Math.min(width, height) / 2 - 8);
 
   if (n < 3) {
     return { cx, cy, radius, n, vertices: [], rings: [], labels: [], polygons: [], marks: [] };
@@ -418,7 +422,6 @@ function computeLayout(options: LayoutOptions): LayoutState {
   // every vertex land at the center.
   const max = options.max ?? Math.max(nice(0, dataMax, 4)[1], 1);
 
-  const angles = Array.from({ length: n }, (_, i) => i * (TAU / n));
   const vertices = angles.map((a) => polarToCartesian(cx, cy, radius, a));
 
   const rings: string[] = [];
@@ -452,6 +455,52 @@ function computeLayout(options: LayoutOptions): LayoutState {
   });
 
   return { cx, cy, radius, n, vertices, rings, labels, polygons, marks };
+}
+
+const LABEL_GAP = 12;
+const LABEL_PADDING = 2;
+const LABEL_HALF_HEIGHT = 6;
+
+/** Largest web radius whose estimated label boxes remain inside the SVG. */
+function labelAwareRadius(
+  width: number,
+  height: number,
+  categories: readonly string[],
+  angles: readonly number[],
+): number {
+  const cx = width / 2;
+  const cy = height / 2;
+  let radius = Math.max(0, Math.min(width, height) / 2 - 8);
+
+  for (let index = 0; index < angles.length; index++) {
+    const angle = angles[index];
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    const labelWidth = estimateTextWidth(categories[index]);
+
+    if (sin > 0.1) {
+      radius = Math.min(
+        radius,
+        (width - LABEL_PADDING - labelWidth - cx) / sin - LABEL_GAP,
+      );
+    } else if (sin < -0.1) {
+      radius = Math.min(radius, (cx - LABEL_PADDING - labelWidth) / -sin - LABEL_GAP);
+    }
+
+    if (cos > 0.1) {
+      radius = Math.min(
+        radius,
+        (cy - LABEL_PADDING - LABEL_HALF_HEIGHT - 4) / cos - LABEL_GAP,
+      );
+    } else if (cos < -0.1) {
+      radius = Math.min(
+        radius,
+        (height - LABEL_PADDING - LABEL_HALF_HEIGHT - 4 - cy) / -cos - LABEL_GAP,
+      );
+    }
+  }
+
+  return Math.max(0, radius);
 }
 
 function pointString(p: { x: number; y: number }): string {

@@ -19,6 +19,7 @@ import type {
 } from '../core/types';
 import { rowsAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
@@ -215,7 +216,7 @@ function SankeyInner({
     hover != null && hover >= NODE_BIAS ? layout.links[hover - NODE_BIAS] : undefined;
 
   return (
-    <>
+    <PlotFrame>
       <svg
         role="img"
         aria-label={ariaLabel}
@@ -312,7 +313,7 @@ function SankeyInner({
       {showTooltip && hoveredLink && (
         <LinkTooltip link={hoveredLink} nodes={nodeByIndex} width={width} formatters={formatters} />
       )}
-    </>
+    </PlotFrame>
   );
 }
 

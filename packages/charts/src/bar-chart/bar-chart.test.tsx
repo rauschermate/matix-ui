@@ -140,6 +140,46 @@ describe('BarChart — grouped', () => {
     }
   });
 
+  it('thins and truncates dense categorical ticks without estimated overlap', () => {
+    const denseCategories = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    const { container } = render(
+      <BarChart
+        categories={denseCategories}
+        series={[{ id: 'sales', data: denseCategories.map((_, index) => index + 1) }]}
+        width={240}
+        animate={false}
+      />,
+    );
+
+    const ticks = Array.from(
+      container.querySelectorAll<SVGTextElement>('svg text[text-anchor="middle"]'),
+    );
+    expect(ticks.length).toBeGreaterThan(1);
+    expect(ticks.length).toBeLessThan(denseCategories.length);
+    for (let index = 1; index < ticks.length; index++) {
+      const previous = ticks[index - 1];
+      const current = ticks[index];
+      const previousRight =
+        Number(previous.getAttribute('x')) + (previous.textContent?.length ?? 0) * 3.3;
+      const currentLeft =
+        Number(current.getAttribute('x')) - (current.textContent?.length ?? 0) * 3.3;
+      expect(previousRight).toBeLessThanOrEqual(currentLeft);
+    }
+  });
+
   it('formats categorical axes, legends, tooltips, and values consistently', () => {
     render(
       <BarChart

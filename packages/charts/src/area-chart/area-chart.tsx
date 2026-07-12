@@ -30,6 +30,7 @@ import {
 } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
 import { Legend } from '../internal/legend';
+import { PlotClip, PlotFrame } from '../internal/plot-frame';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
@@ -186,6 +187,7 @@ function AreaChartInner({
   // Gradient defs need document-unique ids — multiple charts share a page.
   // useId's colons are stripped: they terminate a `url(#…)` fragment early.
   const gradientId = useId().replace(/:/g, '');
+  const clipId = useId().replace(/:/g, '');
 
   // Fill + top-edge `d` per series. Keyed on cartesian state, curve, and
   // stacking so hover re-renders reuse the strings.
@@ -237,6 +239,7 @@ function AreaChartInner({
 
   return (
     <>
+      <PlotFrame>
       <svg
         role="img"
         aria-label={ariaLabel}
@@ -251,19 +254,22 @@ function AreaChartInner({
         {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
         {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
-        {fill === 'gradient' && (
-          <defs>
+        <defs>
+          <PlotClip id={clipId} plot={plot} />
+          {fill === 'gradient' && (
+            <>
             {Array.from({ length: Math.min(series.length, SERIES_COUNT) }, (_, slot) => (
               <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
                 <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
               </linearGradient>
             ))}
-          </defs>
-        )}
+            </>
+          )}
+        </defs>
 
         {/* Series in index order: earlier series paint below later ones. */}
-        <g aria-hidden="true">
+        <g aria-hidden="true" clipPath={`url(#${clipId})`}>
           {series.map((s, i) => (
             <g key={s.id}>
               {fill === 'gradient' ? (
@@ -295,6 +301,7 @@ function AreaChartInner({
       </svg>
 
       {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
+      </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
   );

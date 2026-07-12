@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { linePath } from '../core/path';
@@ -21,6 +21,7 @@ import { Grid, XAxis, YAxis } from '../internal/axes';
 import { strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
 import { Legend } from '../internal/legend';
+import { PlotClip, PlotFrame } from '../internal/plot-frame';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
@@ -166,38 +167,44 @@ function LineChartInner({
   );
 
   const plot = cart.plot;
+  const clipId = useId().replace(/:/g, '');
 
   return (
     <>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        aria-describedby={describedById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? handlers : {})}
-      >
-        {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
-        {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
-        {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
+      <PlotFrame>
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? handlers : {})}
+        >
+          <defs>
+            <PlotClip id={clipId} plot={plot} />
+          </defs>
+          {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
+          {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
+          {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
-        <g aria-hidden="true">
-          {series.map((s, i) => (
-            <path
-              key={s.id}
-              d={linePaths[i]}
-              pathLength={animate ? 1 : undefined}
-              {...stylex.props(styles.line, strokeSlot(i), animate && styles.lineEnter)}
-            />
-          ))}
-        </g>
+          <g aria-hidden="true" clipPath={`url(#${clipId})`}>
+            {series.map((s, i) => (
+              <path
+                key={s.id}
+                d={linePaths[i]}
+                pathLength={animate ? 1 : undefined}
+                {...stylex.props(styles.line, strokeSlot(i), animate && styles.lineEnter)}
+              />
+            ))}
+          </g>
 
-        {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
-      </svg>
+          {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
+        </svg>
 
-      {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
+        {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
+      </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
   );

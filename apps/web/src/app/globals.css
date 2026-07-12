@@ -1911,6 +1911,10 @@ button:not([data-variant]):active {
   }
   .playground-shell {
     flex-direction: column;
+    align-items: stretch;
+  }
+  .playground-main {
+    width: 100%;
   }
   .playground-controls-panel {
     width: 100%;
