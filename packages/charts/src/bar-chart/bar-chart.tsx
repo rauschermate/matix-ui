@@ -9,9 +9,11 @@ import { linearScale } from '../core/linear-scale';
 import { nice, ticks } from '../core/ticks';
 import { stackSpans, stackExtent } from '../core/stack';
 import { barPath } from '../core/path';
-import { formatTickValue, formatValue } from '../core/format';
+import { formatChartCategory, formatChartValue, formatTickValue } from '../core/format';
 import type {
   ChartAccessibilityProps,
+  ChartFormatters,
+  ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
@@ -55,7 +57,10 @@ export interface BarSeries {
  */
 export type BarFill = 'solid' | 'light' | 'gradient';
 
-export interface BarChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
+export interface BarChartProps
+  extends ChartAccessibilityProps,
+    ChartFormattingProps,
+    ResponsiveChartSizeProps {
   categories: readonly string[];
   series: readonly BarSeries[];
   /** Bar paint treatment. Default `'solid'`. */
@@ -118,6 +123,7 @@ interface BarChartInnerProps {
   /** Id of the visible title element naming the svg (showLabel mode). */
   labelledById?: string;
   describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -148,6 +154,7 @@ export function BarChart({
   description,
   'aria-describedby': describedBy,
   accessibleData,
+  formatters,
   sx,
 }: BarChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
@@ -164,6 +171,7 @@ export function BarChart({
       rowHeader: 'Category',
       rowLabels: categories,
       series,
+      formatters,
     }),
   });
 
@@ -193,6 +201,7 @@ export function BarChart({
           ariaLabel={accessibility.ariaLabel}
           labelledById={accessibility.labelledById}
           describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
       {accessibility.content}
@@ -218,6 +227,7 @@ function BarChartInner({
   ariaLabel,
   labelledById,
   describedById,
+  formatters,
 }: BarChartInnerProps) {
   const { plot, catBand, yTicks, xTicks, bars, snap } = useMemo(
     () =>
@@ -231,8 +241,20 @@ function BarChartInner({
         showXAxis,
         showYAxis,
         yDomain,
+        formatters,
       }),
-    [width, height, categories, series, stacked, orientation, showXAxis, showYAxis, yDomain],
+    [
+      width,
+      height,
+      categories,
+      series,
+      stacked,
+      orientation,
+      showXAxis,
+      showYAxis,
+      yDomain,
+      formatters,
+    ],
   );
   const horizontal = orientation === 'horizontal';
 
@@ -245,7 +267,15 @@ function BarChartInner({
   // Legend only reads `id`/`label` but is typed for the continuous-x
   // ChartSeries shape shared with line/area — adapt locally rather than
   // widen the shared component's type for a field it never uses.
-  const legendSeries: ChartSeries[] = series.map((s) => ({ id: s.id, label: s.label, data: [] }));
+  const legendSeries: ChartSeries[] = series.map((s, index) => ({
+    id: s.id,
+    label: formatChartCategory(s.label ?? s.id, formatters, {
+      location: 'legend',
+      seriesId: s.id,
+      index,
+    }),
+    data: [],
+  }));
 
   const tooltipRows: TooltipRow[] = [];
   if (hoverIndex != null) {
@@ -254,8 +284,16 @@ function BarChartInner({
       if (v != null) {
         tooltipRows.push({
           seriesIndex: s,
-          label: series[s].label ?? series[s].id,
-          value: formatValue(v),
+          label: formatChartCategory(series[s].label ?? series[s].id, formatters, {
+            location: 'tooltip',
+            seriesId: series[s].id,
+            index: s,
+          }),
+          value: formatChartValue(v, formatters, {
+            location: 'tooltip',
+            seriesId: series[s].id,
+            index: hoverIndex,
+          }),
         });
       }
     }
@@ -344,7 +382,10 @@ function BarChartInner({
           x={horizontal ? plot.left + 8 : catBand(hoverIndex) + catBand.bandwidth / 2}
           y={horizontal ? catBand(hoverIndex) + catBand.bandwidth / 2 : plot.top + 8}
           containerWidth={width}
-          title={categories[hoverIndex]}
+          title={formatChartCategory(categories[hoverIndex], formatters, {
+            location: 'tooltip',
+            index: hoverIndex,
+          })}
           rows={tooltipRows}
         />
       )}
@@ -365,6 +406,7 @@ interface LayoutOptions {
   showXAxis: boolean;
   showYAxis: boolean;
   yDomain?: readonly [number, number];
+  formatters?: ChartFormatters;
 }
 
 interface LayoutState {
@@ -379,8 +421,18 @@ interface LayoutState {
 }
 
 function computeLayout(options: LayoutOptions): LayoutState {
-  const { width, height, categories, series, stacked, orientation, showXAxis, showYAxis, yDomain } =
-    options;
+  const {
+    width,
+    height,
+    categories,
+    series,
+    stacked,
+    orientation,
+    showXAxis,
+    showYAxis,
+    yDomain,
+    formatters,
+  } = options;
   const n = categories.length;
   const seriesYs = series.map((s) => s.data);
   const horizontal = orientation === 'horizontal';
@@ -403,7 +455,21 @@ function computeLayout(options: LayoutOptions): LayoutState {
   );
   const [nv0, nv1] = nice(v0, v1, valueTickCount);
   const valueTickValues = ticks(nv0, nv1, valueTickCount);
-  const valueTickLabels = valueTickValues.map(formatTickValue);
+  const valueTickLabels = valueTickValues.map((value) =>
+    formatChartValue(
+      value,
+      formatters,
+      { location: 'axis', axis: horizontal ? 'x' : 'y' },
+      formatTickValue,
+    ),
+  );
+  const categoryTickLabels = categories.map((category, index) =>
+    formatChartCategory(category, formatters, {
+      location: 'axis',
+      axis: horizontal ? 'y' : 'x',
+      index,
+    }),
+  );
 
   // The left margin fits whichever labels render there — value labels for
   // a vertical chart's YAxis, category labels for a horizontal chart's.
@@ -412,7 +478,7 @@ function computeLayout(options: LayoutOptions): LayoutState {
     height,
     showXAxis,
     showYAxis,
-    yTickLabels: horizontal ? categories : valueTickLabels,
+    yTickLabels: horizontal ? categoryTickLabels : valueTickLabels,
   });
 
   let catBand: BandScale;
@@ -428,7 +494,10 @@ function computeLayout(options: LayoutOptions): LayoutState {
     catBand = yBand;
 
     xTicks = valueTickValues.map((v, i) => ({ position: xScale(v), label: valueTickLabels[i] }));
-    yTicks = categories.map((c, i) => ({ position: yBand(i) + yBand.bandwidth / 2, label: c }));
+    yTicks = categoryTickLabels.map((label, i) => ({
+      position: yBand(i) + yBand.bandwidth / 2,
+      label,
+    }));
 
     rawBars = stacked
       ? stackedBarsHorizontal(series, seriesYs, yBand, xScale)
@@ -445,9 +514,9 @@ function computeLayout(options: LayoutOptions): LayoutState {
     catBand = xBand;
 
     yTicks = valueTickValues.map((v, i) => ({ position: yScale(v), label: valueTickLabels[i] }));
-    xTicks = categories.map((c, i) => ({
+    xTicks = categoryTickLabels.map((label, i) => ({
       position: xBand(i) + xBand.bandwidth / 2,
-      label: c,
+      label,
     }));
 
     rawBars = stacked

@@ -21,6 +21,31 @@ export interface ResponsiveChartSizeProps {
   initialWidth?: number;
 }
 
+export type ChartFormatLocation =
+  | 'axis'
+  | 'tooltip'
+  | 'label'
+  | 'legend'
+  | 'accessibility';
+
+export interface ChartFormatterContext {
+  location: ChartFormatLocation;
+  axis?: 'x' | 'y';
+  seriesId?: string;
+  index?: number;
+}
+
+export interface ChartFormatters {
+  value?: (value: number, context: ChartFormatterContext) => string;
+  x?: (value: number | Date, context: ChartFormatterContext) => string;
+  category?: (value: string, context: ChartFormatterContext) => string;
+}
+
+export interface ChartFormattingProps {
+  /** Shared formatting callbacks for axes, labels, tooltips, and accessible data. */
+  formatters?: ChartFormatters;
+}
+
 /** A single datum. `y: null` renders as a gap in line/area charts. */
 export interface ChartPoint {
   x: number | Date;

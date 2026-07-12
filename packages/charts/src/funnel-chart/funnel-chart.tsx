@@ -3,10 +3,12 @@
 import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { formatValue } from '../core/format';
+import { formatChartCategory, formatChartValue } from '../core/format';
 import type {
   ChartAccessibilityProps,
   ChartDatum,
+  ChartFormatters,
+  ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
@@ -21,7 +23,10 @@ import { styles as localStyles } from './funnel-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface FunnelChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
+export interface FunnelChartProps
+  extends ChartAccessibilityProps,
+    ChartFormattingProps,
+    ResponsiveChartSizeProps {
   /**
    * Stages, rendered top to bottom in the given order — callers order their
    * own funnel, this component never re-sorts. Non-positive or non-finite
@@ -81,6 +86,7 @@ export function FunnelChart({
   description,
   'aria-describedby': describedBy,
   accessibleData,
+  formatters,
   sx,
 }: FunnelChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
@@ -92,7 +98,7 @@ export function FunnelChart({
     description,
     describedBy,
     accessibleData,
-    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel),
+    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel, formatters),
   });
 
   return (
@@ -114,6 +120,7 @@ export function FunnelChart({
           ariaLabel={accessibility.ariaLabel}
           labelledById={accessibility.labelledById}
           describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
       {accessibility.content}
@@ -132,6 +139,7 @@ interface FunnelChartInnerProps {
   ariaLabel?: string;
   labelledById?: string;
   describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 function FunnelChartInner({
@@ -145,16 +153,25 @@ function FunnelChartInner({
   ariaLabel,
   labelledById,
   describedById,
+  formatters,
 }: FunnelChartInnerProps) {
   const { marks, funnelAreaWidth } = useMemo(
-    () => computeFunnel({ width, height, data, showLabels }),
-    [width, height, data, showLabels],
+    () => computeFunnel({ width, height, data, showLabels, formatters }),
+    [width, height, data, showLabels, formatters],
   );
 
   const [hoverIndex, setHover] = useHoverTarget();
   const hovered = hoverIndex != null ? marks.find((m) => m.index === hoverIndex) : undefined;
 
-  const legendSeries: ChartSeries[] = data.map((d) => ({ id: d.id, label: d.label, data: [] }));
+  const legendSeries: ChartSeries[] = data.map((d, index) => ({
+    id: d.id,
+    label: formatChartCategory(d.label ?? d.id, formatters, {
+      location: 'legend',
+      seriesId: d.id,
+      index,
+    }),
+    data: [],
+  }));
   const labelX = funnelAreaWidth + 12;
 
   return (
@@ -205,8 +222,16 @@ function FunnelChartInner({
           rows={[
             {
               seriesIndex: hovered.index,
-              label: hovered.label,
-              value: `${formatValue(hovered.value)} · ${formatShare(hovered.share)}`,
+              label: formatChartCategory(hovered.label, formatters, {
+                location: 'tooltip',
+                seriesId: hovered.key,
+                index: hovered.index,
+              }),
+              value: `${formatChartValue(hovered.value, formatters, {
+                location: 'tooltip',
+                seriesId: hovered.key,
+                index: hovered.index,
+              })} · ${formatShare(hovered.share)}`,
             },
           ]}
         />
@@ -251,6 +276,7 @@ interface FunnelLayoutOptions {
   height: number;
   data: readonly ChartDatum[];
   showLabels: boolean;
+  formatters?: ChartFormatters;
 }
 
 interface FunnelLayout {
@@ -259,7 +285,7 @@ interface FunnelLayout {
 }
 
 function computeFunnel(options: FunnelLayoutOptions): FunnelLayout {
-  const { width, height, data, showLabels } = options;
+  const { width, height, data, showLabels, formatters } = options;
 
   const visible = data
     .map((d, index) => ({ ...d, index }))
@@ -273,8 +299,16 @@ function computeFunnel(options: FunnelLayoutOptions): FunnelLayout {
   if (showLabels) {
     let maxEstimate = 0;
     for (const d of visible) {
-      const labelText = d.label ?? d.id;
-      const valueText = formatValue(d.value);
+      const labelText = formatChartCategory(d.label ?? d.id, formatters, {
+        location: 'label',
+        seriesId: d.id,
+        index: d.index,
+      });
+      const valueText = formatChartValue(d.value, formatters, {
+        location: 'label',
+        seriesId: d.id,
+        index: d.index,
+      });
       const estimate = (labelText.length + valueText.length + 3) * CHAR_WIDTH + GUTTER_PAD;
       if (estimate > maxEstimate) maxEstimate = estimate;
     }
@@ -306,8 +340,17 @@ function computeFunnel(options: FunnelLayoutOptions): FunnelLayout {
 
     const dPath = `M${r(topLeftX)},${r(y0)} L${r(topRightX)},${r(y0)} L${r(bottomRightX)},${r(y1)} L${r(bottomLeftX)},${r(y1)} Z`;
 
-    const labelText = d.label ?? d.id;
-    const valueText = formatValue(d.value);
+    const rawLabel = d.label ?? d.id;
+    const labelText = formatChartCategory(rawLabel, formatters, {
+      location: 'label',
+      seriesId: d.id,
+      index: d.index,
+    });
+    const valueText = formatChartValue(d.value, formatters, {
+      location: 'label',
+      seriesId: d.id,
+      index: d.index,
+    });
     const valueWidth = valueText.length * CHAR_WIDTH;
     const availableForLabel = innerGutterWidth - valueWidth - LABEL_VALUE_GAP;
     const maxLabelChars = Math.max(0, Math.floor(availableForLabel / CHAR_WIDTH));
@@ -319,7 +362,7 @@ function computeFunnel(options: FunnelLayoutOptions): FunnelLayout {
       anchor: { x: centerX, y: midY },
       value: d.value,
       share: d.value / firstValue,
-      label: labelText,
+      label: rawLabel,
       valueText,
       truncatedLabel: truncateLabel(labelText, maxLabelChars),
     };

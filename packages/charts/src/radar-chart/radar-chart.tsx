@@ -4,10 +4,12 @@ import { useMemo, useState } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { nice } from '../core/ticks';
-import { formatValue } from '../core/format';
+import { formatChartCategory, formatChartValue } from '../core/format';
 import { polarToCartesian, TAU } from '../core/polar';
 import type {
   ChartAccessibilityProps,
+  ChartFormatters,
+  ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
@@ -33,7 +35,10 @@ export interface RadarSeries {
   data: readonly (number | null)[];
 }
 
-export interface RadarChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
+export interface RadarChartProps
+  extends ChartAccessibilityProps,
+    ChartFormattingProps,
+    ResponsiveChartSizeProps {
   /** Spoke labels, one per axis. Fewer than 3 renders nothing. */
   categories: readonly string[];
   /** Series to plot; each `data` aligns index-by-index with `categories`. */
@@ -75,6 +80,7 @@ interface RadarChartInnerProps {
   /** Id of the visible title element naming the svg (showLabel mode). */
   labelledById?: string;
   describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 // ── Geometry ───────────────────────────────────────────────────────
@@ -113,6 +119,7 @@ export function RadarChart({
   description,
   'aria-describedby': describedBy,
   accessibleData,
+  formatters,
   sx,
 }: RadarChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
@@ -129,6 +136,7 @@ export function RadarChart({
       rowHeader: 'Metric',
       rowLabels: categories,
       series,
+      formatters,
     }),
   });
 
@@ -155,6 +163,7 @@ export function RadarChart({
           ariaLabel={accessibility.ariaLabel}
           labelledById={accessibility.labelledById}
           describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
       {accessibility.content}
@@ -177,10 +186,27 @@ function RadarChartInner({
   ariaLabel,
   labelledById,
   describedById,
+  formatters,
 }: RadarChartInnerProps) {
+  const categoryLabels = useMemo(
+    () =>
+      categories.map((category, index) =>
+        formatChartCategory(category, formatters, { location: 'label', index }),
+      ),
+    [categories, formatters],
+  );
   const layout = useMemo(
-    () => computeLayout({ width, height, categories, series, max, levels, showCategoryLabels }),
-    [width, height, categories, series, max, levels, showCategoryLabels],
+    () =>
+      computeLayout({
+        width,
+        height,
+        categories: categoryLabels,
+        series,
+        max,
+        levels,
+        showCategoryLabels,
+      }),
+    [width, height, categoryLabels, series, max, levels, showCategoryLabels],
   );
 
   // useState is required (no Base UI primitive exists for charts). Moving the
@@ -209,7 +235,15 @@ function RadarChartInner({
   // Legend only reads `id`/`label` but is typed for the continuous-x
   // ChartSeries shape shared with line/area — adapt locally rather than
   // widen the shared component's type for a field it never uses.
-  const legendSeries: ChartSeries[] = series.map((s) => ({ id: s.id, label: s.label, data: [] }));
+  const legendSeries: ChartSeries[] = series.map((s, index) => ({
+    id: s.id,
+    label: formatChartCategory(s.label ?? s.id, formatters, {
+      location: 'legend',
+      seriesId: s.id,
+      index,
+    }),
+    data: [],
+  }));
 
   const hovered = showTooltip && hover != null && n >= 3 ? hover : null;
 
@@ -218,8 +252,16 @@ function RadarChartInner({
     for (let s = 0; s < series.length; s++) {
       tooltipRows.push({
         seriesIndex: s,
-        label: series[s].label ?? series[s].id,
-        value: formatValue(series[s].data[hovered] ?? 0),
+        label: formatChartCategory(series[s].label ?? series[s].id, formatters, {
+          location: 'tooltip',
+          seriesId: series[s].id,
+          index: s,
+        }),
+        value: formatChartValue(series[s].data[hovered] ?? 0, formatters, {
+          location: 'tooltip',
+          seriesId: series[s].id,
+          index: hovered,
+        }),
       });
     }
   }
@@ -273,7 +315,7 @@ function RadarChartInner({
                     textAnchor={l.anchor}
                     {...stylex.props(styles.axisTick)}
                   >
-                    {categories[i]}
+                    {categoryLabels[i]}
                   </text>
                 ))}
               </g>
@@ -305,7 +347,10 @@ function RadarChartInner({
           x={anchor.x}
           y={anchor.y}
           containerWidth={width}
-          title={categories[hovered]}
+          title={formatChartCategory(categories[hovered], formatters, {
+            location: 'tooltip',
+            index: hovered,
+          })}
           rows={tooltipRows}
         />
       )}

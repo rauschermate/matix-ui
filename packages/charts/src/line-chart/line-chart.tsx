@@ -5,8 +5,10 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { linePath } from '../core/path';
 import type { CurveType } from '../core/path';
+import { formatChartCategory } from '../core/format';
 import type {
   ChartAccessibilityProps,
+  ChartFormattingProps,
   ChartSeries,
   PathPoint,
   ResponsiveChartSizeProps,
@@ -23,7 +25,10 @@ import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
 
-export interface LineChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
+export interface LineChartProps
+  extends ChartAccessibilityProps,
+    ChartFormattingProps,
+    ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -70,7 +75,11 @@ export function LineChart(props: LineChartProps) {
     description: props.description,
     describedBy: props['aria-describedby'],
     accessibleData: props.accessibleData,
-    generatedData: seriesAccessibleData(props.series, props.label ?? fallbackLabel),
+    generatedData: seriesAccessibleData(
+      props.series,
+      props.label ?? fallbackLabel,
+      props.formatters,
+    ),
   });
   return (
     <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), props.sx)}>
@@ -109,13 +118,23 @@ function LineChartInner({
   ariaLabel,
   labelledById,
   describedById,
+  formatters,
 }: LineChartProps & {
   width: number;
   ariaLabel?: string;
   labelledById?: string;
   describedById?: string;
 }) {
-  const cart = useCartesian({ series, width, height, showXAxis, showYAxis, maxPoints, yDomain });
+  const cart = useCartesian({
+    series,
+    width,
+    height,
+    showXAxis,
+    showYAxis,
+    maxPoints,
+    yDomain,
+    formatters,
+  });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
 
   // One `d` per series from the downsampled columns. Keyed on cartesian
@@ -132,7 +151,19 @@ function LineChartInner({
     [cart.columns, cart.xScale, cart.yScale, curve],
   );
 
-  const hover = useChartHover(cart, series, hoverIndex);
+  const hover = useChartHover(cart, series, hoverIndex, false, formatters);
+  const legendSeries = useMemo(
+    () =>
+      series.map((item, index) => ({
+        ...item,
+        label: formatChartCategory(item.label ?? item.id, formatters, {
+          location: 'legend',
+          seriesId: item.id,
+          index,
+        }),
+      })),
+    [series, formatters],
+  );
 
   const plot = cart.plot;
 
@@ -167,7 +198,7 @@ function LineChartInner({
       </svg>
 
       {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
-      {showLegend && <Legend series={series} />}
+      {showLegend && <Legend series={legendSeries} />}
     </>
   );
 }

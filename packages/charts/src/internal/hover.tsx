@@ -3,9 +3,15 @@
 import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { bisectNearest } from '../core/data';
-import { formatTimeValue, formatValue } from '../core/format';
+import {
+  formatChartCategory,
+  formatChartValue,
+  formatChartX,
+  formatTimeValue,
+  formatValue,
+} from '../core/format';
 import { stackSpans } from '../core/stack';
-import type { ChartSeries } from '../core/types';
+import type { ChartFormatters, ChartSeries } from '../core/types';
 import { fillSlot, styles } from './chart.styles';
 import type { PlotRect } from './layout';
 import { Tooltip } from './tooltip';
@@ -30,6 +36,7 @@ export function useChartHover(
   series: readonly ChartSeries[],
   hoverIndex: number | null,
   stacked = false,
+  formatters?: ChartFormatters,
 ): ChartHover | null {
   return useMemo(() => {
     if (hoverIndex == null || cart.columns.length === 0) return null;
@@ -46,12 +53,31 @@ export function useChartHover(
       if (y === null) return;
       const markY = spans ? cart.yScale(spans[i][idx][1]) : cart.yScale(y);
       dots.push({ x: cart.xScale(col.xs[idx]), y: markY, index: i });
-      rows.push({ seriesIndex: i, label: series[i].label ?? series[i].id, value: formatValue(y) });
+      rows.push({
+        seriesIndex: i,
+        label: formatChartCategory(series[i].label ?? series[i].id, formatters, {
+          location: 'tooltip',
+          seriesId: series[i].id,
+          index: i,
+        }),
+        value: formatChartValue(y, formatters, {
+          location: 'tooltip',
+          seriesId: series[i].id,
+          index: idx,
+        }),
+      });
     });
-    const title =
-      cart.isTime && cart.timeUnit ? formatTimeValue(targetX, cart.timeUnit) : formatValue(targetX);
+    const title = formatChartX(
+      cart.isTime ? new Date(targetX) : targetX,
+      formatters,
+      { location: 'tooltip', axis: 'x', index: hoverIndex },
+      (value) =>
+        cart.isTime && cart.timeUnit
+          ? formatTimeValue(value instanceof Date ? value.getTime() : value, cart.timeUnit)
+          : formatValue(Number(value)),
+    );
     return { x: cart.xScale(targetX), rows, dots, title };
-  }, [hoverIndex, cart, series, stacked]);
+  }, [hoverIndex, cart, series, stacked, formatters]);
 }
 
 /** Crosshair line + per-series dots. Render inside the chart `<svg>`. */

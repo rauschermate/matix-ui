@@ -105,6 +105,7 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 | `animate`     | `boolean`                | `true`     | Draw-in on mount; respects reduced-motion          |
 | `maxPoints`   | `number`                 | —          | LTTB downsampling budget override                  |
 | `yDomain`     | `[number, number]`       | —          | Force the y domain                                 |
+| `formatters`  | `ChartFormatters`        | —          | Format values, x values, and series/category labels |
 | `label`       | `string`                 | —          | Accessible description (defaults to series labels) |
 | `showLabel`   | `boolean`                | `false`    | Render `label` as a visible title above the plot   |
 | `sx`          | `StyleXStyles`           | —          | StyleX style override                              |
@@ -117,6 +118,10 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 - The legend pairs each palette swatch with a text label. Consumers that require non-color visual differentiation should add that context in `description` or adjacent content.
 - The draw-in animation is disabled under `prefers-reduced-motion`.
 - The pointer tooltip is supplemental; the hidden or consumer-provided data representation carries its values for assistive technology.
+
+## Formatting
+
+`formatters.value`, `formatters.x`, and `formatters.category` receive the raw value plus a context containing `location` (`axis`, `tooltip`, `label`, `legend`, or `accessibility`), and where relevant `axis`, `seriesId`, and `index`. Use the context when axes should stay compact while tooltips show currency, units, or greater precision. The same callbacks feed margin calculation and accessible data.
 
 ## Server rendering
 

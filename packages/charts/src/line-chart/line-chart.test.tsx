@@ -201,6 +201,30 @@ describe('LineChart', () => {
     expect(screen.getByText('1M')).toBeInTheDocument();
   });
 
+  it('uses shared formatters across axes, tooltips, legends, and accessible data', () => {
+    render(
+      <LineChart
+        series={[revenue, cost]}
+        animate={false}
+        formatters={{
+          value: (value, context) => `${context.location}:$${value}`,
+          x: (value, context) => `${context.location}:x${Number(value)}`,
+          category: (value, context) => `${context.location}:${value}`,
+        }}
+      />,
+    );
+
+    expect(screen.getAllByText(/^axis:\$/).length).toBeGreaterThan(0);
+    expect(screen.getByText('legend:Revenue')).toBeInTheDocument();
+    expect(screen.getByRole('table')).toHaveTextContent('accessibility:$10');
+
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+    pointerMoveAt(svg, 300);
+    expect(screen.getByRole('presentation')).toHaveTextContent('tooltip:$');
+    expect(screen.getByRole('presentation')).toHaveTextContent('tooltip:x');
+  });
+
   it('shows a tooltip on hover and hides it on leave', () => {
     render(<LineChart series={[revenue]} />);
     const svg = screen.getByRole('img');

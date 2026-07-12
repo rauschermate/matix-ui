@@ -3,8 +3,8 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
-import { formatValue } from '../core/format';
-import type { ChartDatum, ChartSeries } from '../core/types';
+import { formatChartCategory, formatChartValue, formatChartX, formatValue } from '../core/format';
+import type { ChartDatum, ChartFormatters, ChartSeries } from '../core/types';
 import { styles } from './chart.styles';
 
 const AUTO_TABLE_MAX_ROWS = 20;
@@ -117,6 +117,7 @@ export function AccessibleDataTable({ caption, columns, rows }: AccessibleDataTa
 export function categoricalAccessibleData(
   data: readonly ChartDatum[],
   caption: string,
+  formatters?: ChartFormatters,
 ): ReactNode {
   const visible = data.filter((datum) => Number.isFinite(datum.value) && datum.value > 0);
   if (!shouldGenerateTable(visible.length, 2)) return undefined;
@@ -125,9 +126,13 @@ export function categoricalAccessibleData(
     <AccessibleDataTable
       caption={caption}
       columns={['Category', 'Value']}
-      rows={visible.map((datum) => [
-        `${datum.label ?? datum.id}:`,
-        `${formatValue(datum.value)}.`,
+      rows={visible.map((datum, index) => [
+        `${formatChartCategory(datum.label ?? datum.id, formatters, { location: 'accessibility', index })}:`,
+        `${formatChartValue(datum.value, formatters, {
+          location: 'accessibility',
+          seriesId: datum.id,
+          index,
+        })}.`,
       ])}
     />
   );
@@ -136,6 +141,7 @@ export function categoricalAccessibleData(
 export function seriesAccessibleData(
   series: readonly ChartSeries[],
   caption: string,
+  formatters?: ChartFormatters,
 ): ReactNode {
   const rowCount = series.reduce((count, item) => count + item.data.length, 0);
   if (!shouldGenerateTable(rowCount, 3)) return undefined;
@@ -145,10 +151,26 @@ export function seriesAccessibleData(
       caption={caption}
       columns={['Series', 'X', 'Value']}
       rows={series.flatMap((item) =>
-        item.data.map((point) => [
-          `${item.label ?? item.id}:`,
-          point.x instanceof Date ? point.x.toLocaleString() : formatValue(point.x),
-          point.y == null ? 'No value' : `${formatValue(point.y)}.`,
+        item.data.map((point, index) => [
+          `${formatChartCategory(item.label ?? item.id, formatters, {
+            location: 'accessibility',
+            seriesId: item.id,
+            index,
+          })}:`,
+          formatChartX(
+            point.x,
+            formatters,
+            { location: 'accessibility', axis: 'x', seriesId: item.id, index },
+            (value) =>
+              value instanceof Date ? value.toLocaleString() : formatValue(value),
+          ),
+          point.y == null
+            ? 'No value'
+            : `${formatChartValue(point.y, formatters, {
+                location: 'accessibility',
+                seriesId: item.id,
+                index,
+              })}.`,
         ]),
       )}
     />
@@ -160,23 +182,44 @@ export function matrixAccessibleData({
   rowHeader,
   rowLabels,
   series,
+  formatters,
 }: {
   caption: string;
   rowHeader: string;
   rowLabels: readonly string[];
   series: readonly { id: string; label?: string; data: readonly (number | null)[] }[];
+  formatters?: ChartFormatters;
 }): ReactNode {
   if (!shouldGenerateTable(rowLabels.length, series.length + 1)) return undefined;
 
   return (
     <AccessibleDataTable
       caption={caption}
-      columns={[rowHeader, ...series.map((item) => `${item.label ?? item.id} values`)]}
+      columns={[
+        rowHeader,
+        ...series.map(
+          (item, index) =>
+            `${formatChartCategory(item.label ?? item.id, formatters, {
+              location: 'accessibility',
+              seriesId: item.id,
+              index,
+            })} values`,
+        ),
+      ]}
       rows={rowLabels.map((rowLabel, rowIndex) => [
-        `${rowLabel}:`,
+        `${formatChartCategory(rowLabel, formatters, {
+          location: 'accessibility',
+          index: rowIndex,
+        })}:`,
         ...series.map((item) => {
           const value = item.data[rowIndex];
-          return value == null ? 'No value' : `${formatValue(value)}.`;
+          return value == null
+            ? 'No value'
+            : `${formatChartValue(value, formatters, {
+                location: 'accessibility',
+                seriesId: item.id,
+                index: rowIndex,
+              })}.`;
         }),
       ])}
     />

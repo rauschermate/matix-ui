@@ -10,13 +10,13 @@ import {
   toColumnar,
 } from '../core/data';
 import type { ColumnarSeries } from '../core/data';
-import { formatTickValue, formatTimeTick } from '../core/format';
+import { formatChartValue, formatChartX, formatTickValue, formatTimeTick } from '../core/format';
 import { linearScale } from '../core/linear-scale';
 import type { LinearScale } from '../core/linear-scale';
 import { nice, ticks } from '../core/ticks';
 import { timeTicks } from '../core/time';
 import type { TimeTickUnit } from '../core/time';
-import type { ChartSeries } from '../core/types';
+import type { ChartFormatters, ChartSeries } from '../core/types';
 import { plotRect } from './layout';
 import type { PlotRect } from './layout';
 import type { TickLabel } from './axes';
@@ -44,6 +44,7 @@ export interface CartesianOptions {
    * index-aligned without discarding secondary-series features. Default false.
    */
   sharedSampling?: boolean;
+  formatters?: ChartFormatters;
 }
 
 export interface CartesianState {
@@ -79,6 +80,7 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     yDomain,
     includeZero,
     sharedSampling,
+    formatters,
   } = options;
 
   return useMemo(() => {
@@ -94,7 +96,9 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     const yTickCount = Math.max(3, Math.min(8, Math.floor(height / 45)));
     [y0, y1] = nice(y0, y1, yTickCount);
     const yTickValues = ticks(y0, y1, yTickCount);
-    const yTickLabels = yTickValues.map(formatTickValue);
+    const yTickLabels = yTickValues.map((value) =>
+      formatChartValue(value, formatters, { location: 'axis', axis: 'y' }, formatTickValue),
+    );
 
     const plot = plotRect({ width, height, showXAxis, showYAxis, yTickLabels });
 
@@ -130,11 +134,25 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     if (isTime) {
       const t = timeTicks(xExtent[0], xExtent[1], xTickCount);
       timeUnit = t.unit;
-      xTicks = t.values.map((v) => ({ position: xScale(v), label: formatTimeTick(v, t.unit) }));
+      xTicks = t.values.map((v) => ({
+        position: xScale(v),
+        label: formatChartX(
+          new Date(v),
+          formatters,
+          { location: 'axis', axis: 'x' },
+          (value) => formatTimeTick(value instanceof Date ? value.getTime() : value, t.unit),
+        ),
+      }));
     } else {
-      xTicks = xScale
-        .ticks(xTickCount)
-        .map((v) => ({ position: xScale(v), label: formatTickValue(v) }));
+      xTicks = xScale.ticks(xTickCount).map((v) => ({
+        position: xScale(v),
+        label: formatChartX(
+          v,
+          formatters,
+          { location: 'axis', axis: 'x' },
+          (value) => formatTickValue(Number(value)),
+        ),
+      }));
     }
     const yTicks: TickLabel[] = yTickValues.map((v, i) => ({
       position: yScale(v),
@@ -165,5 +183,6 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     yDomain,
     includeZero,
     sharedSampling,
+    formatters,
   ]);
 }

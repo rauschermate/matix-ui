@@ -3,11 +3,13 @@
 import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { formatValue } from '../core/format';
+import { formatChartCategory, formatChartValue } from '../core/format';
 import { treemapLayout } from '../core/treemap';
 import type {
   ChartAccessibilityProps,
   ChartDatum,
+  ChartFormatters,
+  ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
@@ -22,7 +24,10 @@ import { styles as localStyles } from './treemap.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface TreemapProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
+export interface TreemapProps
+  extends ChartAccessibilityProps,
+    ChartFormattingProps,
+    ResponsiveChartSizeProps {
   /** Cells. Non-positive values are skipped. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -78,6 +83,7 @@ export function Treemap({
   description,
   'aria-describedby': describedBy,
   accessibleData,
+  formatters,
   sx,
 }: TreemapProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
@@ -89,7 +95,7 @@ export function Treemap({
     description,
     describedBy,
     accessibleData,
-    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel),
+    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel, formatters),
   });
 
   return (
@@ -111,6 +117,7 @@ export function Treemap({
           ariaLabel={accessibility.ariaLabel}
           labelledById={accessibility.labelledById}
           describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
       {accessibility.content}
@@ -129,6 +136,7 @@ interface TreemapInnerProps {
   ariaLabel?: string;
   labelledById?: string;
   describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 function TreemapInner({
@@ -142,13 +150,25 @@ function TreemapInner({
   ariaLabel,
   labelledById,
   describedById,
+  formatters,
 }: TreemapInnerProps) {
-  const cells = useMemo(() => computeCells(data, width, height), [data, width, height]);
+  const cells = useMemo(
+    () => computeCells(data, width, height, formatters),
+    [data, width, height, formatters],
+  );
 
   const [hoverIndex, setHover] = useHoverTarget();
   const hovered = hoverIndex != null ? cells.find((c) => c.index === hoverIndex) : undefined;
 
-  const legendSeries: ChartSeries[] = data.map((d) => ({ id: d.id, label: d.label, data: [] }));
+  const legendSeries: ChartSeries[] = data.map((d, index) => ({
+    id: d.id,
+    label: formatChartCategory(d.label ?? d.id, formatters, {
+      location: 'legend',
+      seriesId: d.id,
+      index,
+    }),
+    data: [],
+  }));
 
   return (
     <>
@@ -212,8 +232,16 @@ function TreemapInner({
           rows={[
             {
               seriesIndex: hovered.index,
-              label: hovered.label,
-              value: `${formatValue(hovered.value)} · ${formatShare(hovered.share)}`,
+              label: formatChartCategory(hovered.label, formatters, {
+                location: 'tooltip',
+                seriesId: hovered.key,
+                index: hovered.index,
+              }),
+              value: `${formatChartValue(hovered.value, formatters, {
+                location: 'tooltip',
+                seriesId: hovered.key,
+                index: hovered.index,
+              })} · ${formatShare(hovered.share)}`,
             },
           ]}
         />
@@ -242,7 +270,12 @@ function fitText(text: string, cellWidth: number): string | null {
   return `${text.slice(0, room - 1)}…`;
 }
 
-function computeCells(data: readonly ChartDatum[], width: number, height: number): CellMark[] {
+function computeCells(
+  data: readonly ChartDatum[],
+  width: number,
+  height: number,
+  formatters?: ChartFormatters,
+): CellMark[] {
   const rects = treemapLayout(
     data.map((d) => d.value),
     { x: 0, y: 0, width, height },
@@ -259,9 +292,24 @@ function computeCells(data: readonly ChartDatum[], width: number, height: number
     const w = rect.width - 2;
     const h = rect.height - 2;
     if (w <= 0 || h <= 0) continue;
-    const cellLabel = data[i].label ?? data[i].id;
+    const rawLabel = data[i].label ?? data[i].id;
+    const cellLabel = formatChartCategory(rawLabel, formatters, {
+      location: 'label',
+      seriesId: data[i].id,
+      index: i,
+    });
     const labelText = h >= 26 ? fitText(cellLabel, w) : null;
-    const valueText = labelText != null && h >= 44 ? fitText(formatValue(data[i].value), w) : null;
+    const valueText =
+      labelText != null && h >= 44
+        ? fitText(
+            formatChartValue(data[i].value, formatters, {
+              location: 'label',
+              seriesId: data[i].id,
+              index: i,
+            }),
+            w,
+          )
+        : null;
     cells.push({
       key: data[i].id,
       index: i,
@@ -271,7 +319,7 @@ function computeCells(data: readonly ChartDatum[], width: number, height: number
       height: h,
       value: data[i].value,
       share: total > 0 ? data[i].value / total : 0,
-      label: cellLabel,
+      label: rawLabel,
       labelText,
       valueText,
     });

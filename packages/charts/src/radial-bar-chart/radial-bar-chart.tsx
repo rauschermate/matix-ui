@@ -4,11 +4,13 @@ import { Fragment, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { arcLinePath } from '../core/arc';
-import { formatValue } from '../core/format';
+import { formatChartCategory, formatChartValue } from '../core/format';
 import { degreesToRadians, polarToCartesian } from '../core/polar';
 import type {
   ChartAccessibilityProps,
   ChartDatum,
+  ChartFormatters,
+  ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
@@ -23,7 +25,10 @@ import { styles as radialStyles } from './radial-bar-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface RadialBarChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
+export interface RadialBarChartProps
+  extends ChartAccessibilityProps,
+    ChartFormattingProps,
+    ResponsiveChartSizeProps {
   /** Rings, first datum outermost. Non-positive values render only the track. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -86,6 +91,7 @@ export function RadialBarChart({
   description,
   'aria-describedby': describedBy,
   accessibleData,
+  formatters,
   sx,
 }: RadialBarChartProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
@@ -97,7 +103,7 @@ export function RadialBarChart({
     description,
     describedBy,
     accessibleData,
-    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel),
+    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel, formatters),
   });
 
   return (
@@ -121,6 +127,7 @@ export function RadialBarChart({
           ariaLabel={accessibility.ariaLabel}
           labelledById={accessibility.labelledById}
           describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
       {accessibility.content}
@@ -141,6 +148,7 @@ interface RadialBarChartInnerProps {
   ariaLabel?: string;
   labelledById?: string;
   describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 function RadialBarChartInner({
@@ -156,6 +164,7 @@ function RadialBarChartInner({
   ariaLabel,
   labelledById,
   describedById,
+  formatters,
 }: RadialBarChartInnerProps) {
   const rings = useMemo(
     () => computeRings({ width, height, data, max, startAngle, endAngle }),
@@ -165,7 +174,15 @@ function RadialBarChartInner({
   const [hoverIndex, setHover] = useHoverTarget();
   const hovered = hoverIndex != null ? rings.find((r) => r.index === hoverIndex) : undefined;
 
-  const legendSeries: ChartSeries[] = data.map((d) => ({ id: d.id, label: d.label, data: [] }));
+  const legendSeries: ChartSeries[] = data.map((d, index) => ({
+    id: d.id,
+    label: formatChartCategory(d.label ?? d.id, formatters, {
+      location: 'legend',
+      seriesId: d.id,
+      index,
+    }),
+    data: [],
+  }));
 
   return (
     <>
@@ -215,8 +232,16 @@ function RadialBarChartInner({
           rows={[
             {
               seriesIndex: hovered.index,
-              label: hovered.label,
-              value: `${formatValue(hovered.value)} · ${formatShare(hovered.share)}`,
+              label: formatChartCategory(hovered.label, formatters, {
+                location: 'tooltip',
+                seriesId: hovered.key,
+                index: hovered.index,
+              }),
+              value: `${formatChartValue(hovered.value, formatters, {
+                location: 'tooltip',
+                seriesId: hovered.key,
+                index: hovered.index,
+              })} · ${formatShare(hovered.share)}`,
             },
           ]}
         />

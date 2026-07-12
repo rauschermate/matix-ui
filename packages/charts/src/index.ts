@@ -27,6 +27,9 @@ export type { SankeyProps, SankeyNodeInput, SankeyLinkInput } from './sankey';
 export type {
   ChartAccessibilityProps,
   ChartDatum,
+  ChartFormatterContext,
+  ChartFormatters,
+  ChartFormattingProps,
   ChartPoint,
   ChartSeries,
   ResponsiveChartSizeProps,

@@ -140,6 +140,29 @@ describe('BarChart — grouped', () => {
     }
   });
 
+  it('formats categorical axes, legends, tooltips, and values consistently', () => {
+    render(
+      <BarChart
+        categories={categories}
+        series={seriesHover}
+        formatters={{
+          category: (value, context) => `${context.location}:${value}`,
+          value: (value, context) => `${context.location}:${value} units`,
+        }}
+      />,
+    );
+
+    expect(screen.getByText('axis:Jan')).toBeInTheDocument();
+    expect(screen.getByText('legend:Alpha')).toBeInTheDocument();
+
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+    pointerMoveAt(svg, 100);
+    const tooltip = screen.getByRole('presentation');
+    expect(tooltip).toHaveTextContent('tooltip:Jan');
+    expect(tooltip).toHaveTextContent('tooltip:17 units');
+  });
+
   it('shows the label as a visible title only when showLabel is set', () => {
     const { rerender } = render(
       <BarChart categories={categories} series={seriesTwo} label="Visits by device" />,

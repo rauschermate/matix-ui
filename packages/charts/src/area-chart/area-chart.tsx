@@ -4,11 +4,13 @@ import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { toColumnar } from '../core/data';
+import { formatChartCategory } from '../core/format';
 import { areaPath, linePath } from '../core/path';
 import type { CurveType } from '../core/path';
 import { stackExtent, stackSpans } from '../core/stack';
 import type {
   ChartAccessibilityProps,
+  ChartFormattingProps,
   ChartSeries,
   PathPoint,
   ResponsiveChartSizeProps,
@@ -43,7 +45,10 @@ import { useMeasuredWidth } from '../internal/use-measure';
  */
 export type AreaFill = 'solid' | 'opaque' | 'gradient';
 
-export interface AreaChartProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
+export interface AreaChartProps
+  extends ChartAccessibilityProps,
+    ChartFormattingProps,
+    ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -99,7 +104,11 @@ export function AreaChart(props: AreaChartProps) {
     description: props.description,
     describedBy: props['aria-describedby'],
     accessibleData: props.accessibleData,
-    generatedData: seriesAccessibleData(props.series, props.label ?? fallbackLabel),
+    generatedData: seriesAccessibleData(
+      props.series,
+      props.label ?? fallbackLabel,
+      props.formatters,
+    ),
   });
   return (
     <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), props.sx)}>
@@ -144,6 +153,7 @@ function AreaChartInner({
   ariaLabel,
   labelledById,
   describedById,
+  formatters,
 }: AreaChartProps & {
   width: number;
   ariaLabel?: string;
@@ -169,6 +179,7 @@ function AreaChartInner({
     includeZero: true,
     // Stacked bands must stay index-aligned across series after LTTB.
     sharedSampling: stacked,
+    formatters,
   });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
 
@@ -206,7 +217,19 @@ function AreaChartInner({
   }, [cart, curve, stacked]);
 
   // Dot sits on the band's visible top edge; the row shows the own value.
-  const hover = useChartHover(cart, series, hoverIndex, stacked);
+  const hover = useChartHover(cart, series, hoverIndex, stacked, formatters);
+  const legendSeries = useMemo(
+    () =>
+      series.map((item, index) => ({
+        ...item,
+        label: formatChartCategory(item.label ?? item.id, formatters, {
+          location: 'legend',
+          seriesId: item.id,
+          index,
+        }),
+      })),
+    [series, formatters],
+  );
 
   // With a visible title the svg is named by reference — announcing the
   // same string via aria-label as well would read the title twice.
@@ -272,7 +295,7 @@ function AreaChartInner({
       </svg>
 
       {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
-      {showLegend && <Legend series={series} />}
+      {showLegend && <Legend series={legendSeries} />}
     </>
   );
 }

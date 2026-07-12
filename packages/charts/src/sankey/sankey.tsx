@@ -3,7 +3,7 @@
 import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { formatValue } from '../core/format';
+import { formatChartCategory, formatChartValue } from '../core/format';
 import { computeSankey } from '../core/sankey';
 import type {
   SankeyLayoutLink,
@@ -11,7 +11,12 @@ import type {
   SankeyLinkInput,
   SankeyNodeInput,
 } from '../core/sankey';
-import type { ChartAccessibilityProps, ResponsiveChartSizeProps } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartFormatters,
+  ChartFormattingProps,
+  ResponsiveChartSizeProps,
+} from '../core/types';
 import { rowsAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { Tooltip } from '../internal/tooltip';
@@ -21,7 +26,10 @@ import { styles as localStyles } from './sankey.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface SankeyProps extends ChartAccessibilityProps, ResponsiveChartSizeProps {
+export interface SankeyProps
+  extends ChartAccessibilityProps,
+    ChartFormattingProps,
+    ResponsiveChartSizeProps {
   /** Graph nodes. Colors follow node order. */
   nodes: readonly SankeyNodeInput[];
   /** Directed, weighted flows. Links to unknown nodes / self-loops / non-positive values are dropped. */
@@ -69,6 +77,7 @@ export function Sankey({
   description,
   'aria-describedby': describedBy,
   accessibleData,
+  formatters,
   sx,
 }: SankeyProps) {
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
@@ -94,10 +103,22 @@ export function Sankey({
             Number.isFinite(link.value) &&
             link.value > 0,
         )
-        .map((link) => [
-          `${nodeLabels.get(link.source) ?? link.source}:`,
-          `${nodeLabels.get(link.target) ?? link.target}.`,
-          `${formatValue(link.value)}.`,
+        .map((link, index) => [
+          `${formatChartCategory(nodeLabels.get(link.source) ?? link.source, formatters, {
+            location: 'accessibility',
+            seriesId: link.source,
+            index,
+          })}:`,
+          `${formatChartCategory(nodeLabels.get(link.target) ?? link.target, formatters, {
+            location: 'accessibility',
+            seriesId: link.target,
+            index,
+          })}.`,
+          `${formatChartValue(link.value, formatters, {
+            location: 'accessibility',
+            seriesId: link.source,
+            index,
+          })}.`,
         ]),
     }),
   });
@@ -123,6 +144,7 @@ export function Sankey({
           ariaLabel={accessibility.ariaLabel}
           labelledById={accessibility.labelledById}
           describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
       {accessibility.content}
@@ -147,6 +169,7 @@ interface SankeyInnerProps {
   ariaLabel?: string;
   labelledById?: string;
   describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 /** Horizontal-S cubic ribbon between two node edges. */
@@ -172,6 +195,7 @@ function SankeyInner({
   ariaLabel,
   labelledById,
   describedById,
+  formatters,
 }: SankeyInnerProps) {
   const layout = useMemo(
     () => computeSankey(nodes, links, { width, height, nodeWidth, nodePadding }),
@@ -251,7 +275,11 @@ function SankeyInner({
                     textAnchor={rightHalf ? 'end' : 'start'}
                     {...stylex.props(localStyles.nodeLabel)}
                   >
-                    {node.label}
+                    {formatChartCategory(node.label, formatters, {
+                      location: 'label',
+                      seriesId: node.id,
+                      index: node.index,
+                    })}
                   </text>
                 );
               })}
@@ -267,14 +295,22 @@ function SankeyInner({
           rows={[
             {
               seriesIndex: hoveredNode.index,
-              label: hoveredNode.label,
-              value: formatValue(hoveredNode.value),
+              label: formatChartCategory(hoveredNode.label, formatters, {
+                location: 'tooltip',
+                seriesId: hoveredNode.id,
+                index: hoveredNode.index,
+              }),
+              value: formatChartValue(hoveredNode.value, formatters, {
+                location: 'tooltip',
+                seriesId: hoveredNode.id,
+                index: hoveredNode.index,
+              }),
             },
           ]}
         />
       )}
       {showTooltip && hoveredLink && (
-        <LinkTooltip link={hoveredLink} nodes={nodeByIndex} width={width} />
+        <LinkTooltip link={hoveredLink} nodes={nodeByIndex} width={width} formatters={formatters} />
       )}
     </>
   );
@@ -284,10 +320,12 @@ function LinkTooltip({
   link,
   nodes,
   width,
+  formatters,
 }: {
   link: SankeyLayoutLink;
   nodes: readonly SankeyLayoutNode[];
   width: number;
+  formatters?: ChartFormatters;
 }) {
   const source = nodes[link.sourceIndex];
   const target = nodes[link.targetIndex];
@@ -299,8 +337,20 @@ function LinkTooltip({
       rows={[
         {
           seriesIndex: link.sourceIndex,
-          label: `${source.label} → ${target.label}`,
-          value: formatValue(link.value),
+          label: `${formatChartCategory(source.label, formatters, {
+            location: 'tooltip',
+            seriesId: source.id,
+            index: source.index,
+          })} → ${formatChartCategory(target.label, formatters, {
+            location: 'tooltip',
+            seriesId: target.id,
+            index: target.index,
+          })}`,
+          value: formatChartValue(link.value, formatters, {
+            location: 'tooltip',
+            seriesId: source.id,
+            index: link.index,
+          }),
         },
       ]}
     />
