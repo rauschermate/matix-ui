@@ -1143,24 +1143,33 @@ jobs:
 
 ### Bundle Size Budgets
 
-> **Amended 2026-06:** budgets recalibrated for 44 components (the original table predates
+> **Amended 2026-07:** budgets recalibrated for 44 components and eleven charts (the original table predates
 > the date pickers, drawer, navigation and pagination components): full library < 60 KB,
-> `@matix/core` < 2.5 KB. The 5 KB per-component budget stands, with documented exceptions
-> for `date-picker` / `date-range-picker` in `scripts/check-bundle-size.mjs`.
+> `@matix/core` < 2.5 KB, and `@matix/charts` < 32 KB total. The chart budget includes
+> accessible data, deterministic SSR sizing, contextual formatting, stable color
+> slots, and development validation across all eleven charts. The 5 KB per-component
+> and per-chart marginal budgets stand, with documented exceptions in
+> `scripts/check-bundle-size.mjs`. The size checker also reports each chart's cold import cost.
 
 | Package                       | Budget (minified + gzipped)                       |
 | ----------------------------- | ------------------------------------------------- |
 | `@matix/tokens`               | < 0 KB (compiles away)                            |
-| `@matix/core`                 | < 2 KB                                            |
+| `@matix/core`                 | < 2.5 KB                                          |
 | Any single component          | < 5 KB (excluding peers)                          |
-| `@matix/charts` (per chart)   | < 5 KB marginal; 15 KB package total incl. engine |
-| Full library (all components) | < 45 KB                                           |
+| `@matix/charts` (per chart)   | < 5 KB marginal; 32 KB package total incl. engine |
+| Full library (all components) | < 60 KB                                           |
 
 ---
 
 ## 8. Performance Benchmarks
 
 Every component has a `.bench.tsx` file that runs in CI.
+
+Charts add focused pure-pipeline benchmarks rather than one nearly identical
+React mount benchmark per chart. They cover 100k-point line/area processing,
+multi-series shared stack sampling, resize/re-layout, maximum-sample hover,
+2,000 bars, and documented-size Sankey/Treemap layouts. CI runs these through
+the same base-vs-head ratchet as component benchmarks.
 
 ### Philosophy
 
