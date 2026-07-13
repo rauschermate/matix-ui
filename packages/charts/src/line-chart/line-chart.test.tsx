@@ -192,7 +192,10 @@ describe('LineChart', () => {
     const beforePaths = Array.from(container.querySelectorAll('svg g[clip-path] path')).map(
       (path) => path.getAttribute('class'),
     );
-    const revenueSwatch = screen.getByText('Revenue').closest('li')?.querySelector('span')?.className;
+    const revenueSwatch = screen
+      .getByText('Revenue')
+      .closest('li')
+      ?.querySelector('span')?.className;
     const costSwatch = screen.getByText('Cost').closest('li')?.querySelector('span')?.className;
 
     rerender(<LineChart series={[stableCost, stableRevenue]} animate={false} />);
@@ -203,7 +206,9 @@ describe('LineChart', () => {
     expect(screen.getByText('Revenue').closest('li')?.querySelector('span')?.className).toBe(
       revenueSwatch,
     );
-    expect(screen.getByText('Cost').closest('li')?.querySelector('span')?.className).toBe(costSwatch);
+    expect(screen.getByText('Cost').closest('li')?.querySelector('span')?.className).toBe(
+      costSwatch,
+    );
   });
 
   it('downsamples a huge series without blowing up the path', () => {

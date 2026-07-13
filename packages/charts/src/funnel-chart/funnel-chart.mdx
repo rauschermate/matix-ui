@@ -48,29 +48,29 @@ the labels are no longer naming each stage.
 
 ## API Reference
 
-| Prop          | Type                    | Default | Description                                                                        |
-| ------------- | ----------------------- | ------- | ---------------------------------------------------------------------------------- |
-| `data`        | `readonly ChartDatum[]` | —       | Stages, rendered top to bottom in the given order; non-positive values are skipped |
-| `width`       | `number`                | —       | Controlled layout width; enables deterministic SSR                                |
-| `initialWidth` | `number`               | —       | SSR width hint replaced by client measurement                                     |
-| `height`      | `number`                | `280`   | SVG height in px — width is measured from the container                            |
-| `showLabels`  | `boolean`               | `true`  | Stage labels + values in a right gutter                                            |
-| `showTooltip` | `boolean`               | `true`  | Show the hover tooltip (value and conversion share)                                |
-| `showLegend`  | `boolean`               | `false` | Show the legend — opt-in, since labels already name the stages                     |
-| `animate`     | `boolean`               | `true`  | Segments grow in from the center line, staggered top to bottom                     |
-| `formatters`  | `ChartFormatters`        | —       | Format stage labels and values across labels, tooltips, legends, and data           |
-| `label`       | `string`                | —       | Accessible name; defaults to the joined stage labels                               |
-| `showLabel`   | `boolean`               | `false` | Render `label` as a visible title above the plot                                   |
-| `sx`          | `StyleXStyles`          | —       | StyleX style override                                                              |
+| Prop           | Type                    | Default | Description                                                                        |
+| -------------- | ----------------------- | ------- | ---------------------------------------------------------------------------------- |
+| `data`         | `readonly ChartDatum[]` | —       | Stages, rendered top to bottom in the given order; non-positive values are skipped |
+| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                                 |
+| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                                      |
+| `height`       | `number`                | `280`   | SVG height in px — width is measured from the container                            |
+| `showLabels`   | `boolean`               | `true`  | Stage labels + values in a right gutter                                            |
+| `showTooltip`  | `boolean`               | `true`  | Show the hover tooltip (value and conversion share)                                |
+| `showLegend`   | `boolean`               | `false` | Show the legend — opt-in, since labels already name the stages                     |
+| `animate`      | `boolean`               | `true`  | Segments grow in from the center line, staggered top to bottom                     |
+| `formatters`   | `ChartFormatters`       | —       | Format stage labels and values across labels, tooltips, legends, and data          |
+| `label`        | `string`                | —       | Accessible name; defaults to the joined stage labels                               |
+| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                                   |
+| `sx`           | `StyleXStyles`          | —       | StyleX style override                                                              |
 
 ### `ChartDatum`
 
-| Field   | Type     | Description                                 |
-| ------- | -------- | ------------------------------------------- |
-| `id`    | `string` | Stable data identity                        |
-| `label` | `string` | Stage label, falls back to `id`             |
-| `colorIndex` | `number` | Palette slot 0–7; defaults to input order |
-| `value` | `number` | Stage magnitude; must be finite and positive to render |
+| Field        | Type     | Description                                            |
+| ------------ | -------- | ------------------------------------------------------ |
+| `id`         | `string` | Stable data identity                                   |
+| `label`      | `string` | Stage label, falls back to `id`                        |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order              |
+| `value`      | `number` | Stage magnitude; must be finite and positive to render |
 
 ## Accessibility
 

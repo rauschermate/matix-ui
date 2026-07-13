@@ -32,32 +32,32 @@ I also reviewed the complete `@matix/charts` source, tests, MDX documentation, d
 
 Verification performed:
 
-| Check | Result |
-| --- | --- |
-| Chart tests | 246 passed across 22 files |
-| Chart package typecheck | Passed |
-| Chart package build | Passed |
-| Full monorepo build | Passed |
-| Bundle budgets | Passed |
-| Desktop visual review | All chart playgrounds reviewed |
-| Mobile visual review | Representative Cartesian, radial, and flow charts reviewed |
-| Informal 100k-point pipeline measurement | Median 3.13 ms, p95 4.14 ms after warmup |
+| Check                                    | Result                                                     |
+| ---------------------------------------- | ---------------------------------------------------------- |
+| Chart tests                              | 246 passed across 22 files                                 |
+| Chart package typecheck                  | Passed                                                     |
+| Chart package build                      | Passed                                                     |
+| Full monorepo build                      | Passed                                                     |
+| Bundle budgets                           | Passed                                                     |
+| Desktop visual review                    | All chart playgrounds reviewed                             |
+| Mobile visual review                     | Representative Cartesian, radial, and flow charts reviewed |
+| Informal 100k-point pipeline measurement | Median 3.13 ms, p95 4.14 ms after warmup                   |
 
 The local timing is directional, not a portable benchmark. It is useful evidence that the core line pipeline is already fast, but it should not be treated as a CI performance guarantee.
 
 ## Findings overview
 
-| Priority | Finding | Why it matters |
-| --- | --- | --- |
-| High | Accessible data representation is missing | Screen-reader users receive series names, not the values or relationships conveyed by the chart |
-| High | Responsive charts are client-only and initially heightless | This conflicts with the SSR and zero-layout-shift claims |
-| High | Formatter API is missing | Common dashboard data such as currency, percentages, units, and small values cannot be represented correctly |
-| High | Stacked area downsampling and null semantics are incorrect in edge cases | Important signals can disappear or be drawn as zero instead of a gap |
-| Medium | Plot coordinate and label boundaries are inconsistent | Custom domains, visible titles, dense labels, and mobile radial labels can render incorrectly |
-| Medium | Stable color-by-id contract is not implemented | Reordering or inserting series changes their visual identity |
-| Medium | Important input assumptions are implicit | Unsorted, non-finite, mixed, or misaligned data can fail silently or produce invalid output |
-| Medium | Performance has good foundations but no regression harness | Current performance is promising, but the project's explicit performance promise is not protected in CI |
-| Decision | Update animation requirement conflicts with the implementation | The ADR requires update motion while the package intentionally supports mount animation only |
+| Priority | Finding                                                                  | Why it matters                                                                                               |
+| -------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| High     | Accessible data representation is missing                                | Screen-reader users receive series names, not the values or relationships conveyed by the chart              |
+| High     | Responsive charts are client-only and initially heightless               | This conflicts with the SSR and zero-layout-shift claims                                                     |
+| High     | Formatter API is missing                                                 | Common dashboard data such as currency, percentages, units, and small values cannot be represented correctly |
+| High     | Stacked area downsampling and null semantics are incorrect in edge cases | Important signals can disappear or be drawn as zero instead of a gap                                         |
+| Medium   | Plot coordinate and label boundaries are inconsistent                    | Custom domains, visible titles, dense labels, and mobile radial labels can render incorrectly                |
+| Medium   | Stable color-by-id contract is not implemented                           | Reordering or inserting series changes their visual identity                                                 |
+| Medium   | Important input assumptions are implicit                                 | Unsorted, non-finite, mixed, or misaligned data can fail silently or produce invalid output                  |
+| Medium   | Performance has good foundations but no regression harness               | Current performance is promising, but the project's explicit performance promise is not protected in CI      |
+| Decision | Update animation requirement conflicts with the implementation           | The ADR requires update motion while the package intentionally supports mount animation only                 |
 
 ## 1. Accessible names do not communicate the data
 
@@ -116,11 +116,11 @@ An `initialWidth` is necessarily an estimate and can differ from the client cont
 
 This is not just a customization gap. The default formatting can change meaning:
 
-| Input | Current formatted output |
-| --- | --- |
-| `0.0001` | `0` |
-| `0.001` | `0` |
-| `0.009` | `0.01` |
+| Input    | Current formatted output |
+| -------- | ------------------------ |
+| `0.0001` | `0`                      |
+| `0.001`  | `0`                      |
+| `0.009`  | `0.01`                   |
 
 Typical component-library consumers need locale-aware currency, percentages, durations, byte units, scientific values, domain-specific precision, and controlled time zones. They also need axis and tooltip formatting to agree.
 

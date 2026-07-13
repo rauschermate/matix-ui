@@ -45,29 +45,29 @@ identity — useful when cells are numerous and small.
 
 ## API Reference
 
-| Prop          | Type                    | Default | Description                                             |
-| ------------- | ----------------------- | ------- | ------------------------------------------------------- |
-| `data`        | `readonly ChartDatum[]` | —       | Cells; non-positive values are skipped                  |
-| `width`       | `number`                | —       | Controlled layout width; enables deterministic SSR      |
-| `initialWidth` | `number`               | —       | SSR width hint replaced by client measurement           |
-| `height`      | `number`                | `280`   | SVG height in px — width is measured from the container |
-| `showLabels`  | `boolean`               | `true`  | Label (and value, given room) inside cells that fit     |
-| `showTooltip` | `boolean`               | `true`  | Show the hover tooltip (value and share)                |
-| `showLegend`  | `boolean`               | `false` | Opt-in legend — cell labels usually carry identity      |
-| `animate`     | `boolean`               | `true`  | Cells fade in, staggered biggest-first                  |
-| `formatters`  | `ChartFormatters`        | —       | Format values and cell labels across labels, tooltips, and data |
-| `label`       | `string`                | —       | Accessible name; defaults to the joined cell labels     |
-| `showLabel`   | `boolean`               | `false` | Render `label` as a visible title above the plot        |
-| `sx`          | `StyleXStyles`          | —       | StyleX style override                                   |
+| Prop           | Type                    | Default | Description                                                     |
+| -------------- | ----------------------- | ------- | --------------------------------------------------------------- |
+| `data`         | `readonly ChartDatum[]` | —       | Cells; non-positive values are skipped                          |
+| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR              |
+| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                   |
+| `height`       | `number`                | `280`   | SVG height in px — width is measured from the container         |
+| `showLabels`   | `boolean`               | `true`  | Label (and value, given room) inside cells that fit             |
+| `showTooltip`  | `boolean`               | `true`  | Show the hover tooltip (value and share)                        |
+| `showLegend`   | `boolean`               | `false` | Opt-in legend — cell labels usually carry identity              |
+| `animate`      | `boolean`               | `true`  | Cells fade in, staggered biggest-first                          |
+| `formatters`   | `ChartFormatters`       | —       | Format values and cell labels across labels, tooltips, and data |
+| `label`        | `string`                | —       | Accessible name; defaults to the joined cell labels             |
+| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                |
+| `sx`           | `StyleXStyles`          | —       | StyleX style override                                           |
 
 ### `ChartDatum`
 
-| Field   | Type     | Description                                  |
-| ------- | -------- | -------------------------------------------- |
-| `id`    | `string` | Stable data identity                         |
-| `label` | `string` | Cell / tooltip label, falls back to `id`     |
-| `colorIndex` | `number` | Palette slot 0–7; defaults to input order |
-| `value` | `number` | Cell area weight; must be finite and positive to render |
+| Field        | Type     | Description                                             |
+| ------------ | -------- | ------------------------------------------------------- |
+| `id`         | `string` | Stable data identity                                    |
+| `label`      | `string` | Cell / tooltip label, falls back to `id`                |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order               |
+| `value`      | `number` | Cell area weight; must be finite and positive to render |
 
 ## Layout
 

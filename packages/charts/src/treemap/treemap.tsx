@@ -27,9 +27,7 @@ import { styles as localStyles } from './treemap.styles';
 // ── Types ──────────────────────────────────────────────────────────
 
 export interface TreemapProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Cells. Non-positive values are skipped. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -177,85 +175,85 @@ function TreemapInner({
   return (
     <>
       <PlotFrame>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        aria-describedby={describedById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
-      >
-        <g aria-hidden="true">
-          {cells.map((cell, rank) => (
-            <g
-              key={cell.key}
-              {...stylex.props(
-                animate && styles.fadeEnter,
-                animate && styles.enterDelay(Math.min(rank * 30, 300)),
-              )}
-            >
-              <rect
-                x={cell.x}
-                y={cell.y}
-                width={cell.width}
-                height={cell.height}
-                rx={3}
-                {...(showTooltip ? { onPointerMove: () => setHover(cell.index) } : {})}
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
+        >
+          <g aria-hidden="true">
+            {cells.map((cell, rank) => (
+              <g
+                key={cell.key}
                 {...stylex.props(
-                  localStyles.cell,
-                  softSlot(resolveColorSlot(data[cell.index], cell.index)),
-                  strokeSlot(resolveColorSlot(data[cell.index], cell.index)),
+                  animate && styles.fadeEnter,
+                  animate && styles.enterDelay(Math.min(rank * 30, 300)),
                 )}
-              />
-              {showLabels && cell.labelText != null && (
-                <text
-                  x={cell.x + 8}
-                  y={cell.y + 18}
-                  pointerEvents="none"
-                  {...stylex.props(localStyles.cellLabel)}
-                >
-                  {cell.labelText}
-                </text>
-              )}
-              {showLabels && cell.valueText != null && (
-                <text
-                  x={cell.x + 8}
-                  y={cell.y + 34}
-                  pointerEvents="none"
-                  {...stylex.props(localStyles.cellValue)}
-                >
-                  {cell.valueText}
-                </text>
-              )}
-            </g>
-          ))}
-        </g>
-      </svg>
-      {showTooltip && hovered && (
-        <Tooltip
-          x={hovered.x + hovered.width / 2}
-          y={hovered.y + hovered.height / 2}
-          containerWidth={width}
-          rows={[
-            {
-              seriesIndex: hovered.index,
-              colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
-              label: formatChartCategory(hovered.label, formatters, {
-                location: 'tooltip',
-                seriesId: hovered.key,
-                index: hovered.index,
-              }),
-              value: `${formatChartValue(hovered.value, formatters, {
-                location: 'tooltip',
-                seriesId: hovered.key,
-                index: hovered.index,
-              })} · ${formatShare(hovered.share)}`,
-            },
-          ]}
-        />
-      )}
+              >
+                <rect
+                  x={cell.x}
+                  y={cell.y}
+                  width={cell.width}
+                  height={cell.height}
+                  rx={3}
+                  {...(showTooltip ? { onPointerMove: () => setHover(cell.index) } : {})}
+                  {...stylex.props(
+                    localStyles.cell,
+                    softSlot(resolveColorSlot(data[cell.index], cell.index)),
+                    strokeSlot(resolveColorSlot(data[cell.index], cell.index)),
+                  )}
+                />
+                {showLabels && cell.labelText != null && (
+                  <text
+                    x={cell.x + 8}
+                    y={cell.y + 18}
+                    pointerEvents="none"
+                    {...stylex.props(localStyles.cellLabel)}
+                  >
+                    {cell.labelText}
+                  </text>
+                )}
+                {showLabels && cell.valueText != null && (
+                  <text
+                    x={cell.x + 8}
+                    y={cell.y + 34}
+                    pointerEvents="none"
+                    {...stylex.props(localStyles.cellValue)}
+                  >
+                    {cell.valueText}
+                  </text>
+                )}
+              </g>
+            ))}
+          </g>
+        </svg>
+        {showTooltip && hovered && (
+          <Tooltip
+            x={hovered.x + hovered.width / 2}
+            y={hovered.y + hovered.height / 2}
+            containerWidth={width}
+            rows={[
+              {
+                seriesIndex: hovered.index,
+                colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
+                label: formatChartCategory(hovered.label, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                }),
+                value: `${formatChartValue(hovered.value, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                })} · ${formatShare(hovered.share)}`,
+              },
+            ]}
+          />
+        )}
       </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>

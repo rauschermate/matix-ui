@@ -28,9 +28,7 @@ import { styles as localStyles } from './pie-chart.styles';
 // ── Types ──────────────────────────────────────────────────────────
 
 export interface PieChartProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Slices. Non-positive values are skipped. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -206,65 +204,65 @@ function PieChartInner({
   return (
     <>
       <PlotFrame>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        aria-describedby={describedById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
-      >
-        <g aria-hidden="true">
-          {slices.map((slice) => (
-            <path
-              key={slice.key}
-              d={slice.d}
-              pathLength={1}
-              {...(showTooltip ? { onPointerMove: () => setHover(slice.index) } : {})}
-              {...stylex.props(
-                localStyles.slice,
-                localStyles.sliceWidth(slice.thickness),
-                strokeSlot(resolveColorSlot(data[slice.index], slice.index)),
-                // One continuous clockwise wipe: each slice fills during its
-                // own back-to-back window of the shared sweep. The windows are
-                // sized from the eased timeline, so the hand slows into the
-                // finish as one motion — no seam or restart between slices.
-                animate && styles.lineEnter,
-                animate &&
-                  localStyles.sweep(
-                    Math.round(slice.enterDelay * SWEEP_MS),
-                    Math.max(1, Math.round(slice.enterDuration * SWEEP_MS)),
-                  ),
-              )}
-            />
-          ))}
-        </g>
-      </svg>
-      {showTooltip && hovered && (
-        <Tooltip
-          x={hovered.centroid.x}
-          y={hovered.centroid.y}
-          containerWidth={width}
-          rows={[
-            {
-              seriesIndex: hovered.index,
-              colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
-              label: formatChartCategory(hovered.label, formatters, {
-                location: 'tooltip',
-                seriesId: hovered.key,
-                index: hovered.index,
-              }),
-              value: `${formatChartValue(hovered.value, formatters, {
-                location: 'tooltip',
-                seriesId: hovered.key,
-                index: hovered.index,
-              })} · ${formatShare(hovered.share)}`,
-            },
-          ]}
-        />
-      )}
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
+        >
+          <g aria-hidden="true">
+            {slices.map((slice) => (
+              <path
+                key={slice.key}
+                d={slice.d}
+                pathLength={1}
+                {...(showTooltip ? { onPointerMove: () => setHover(slice.index) } : {})}
+                {...stylex.props(
+                  localStyles.slice,
+                  localStyles.sliceWidth(slice.thickness),
+                  strokeSlot(resolveColorSlot(data[slice.index], slice.index)),
+                  // One continuous clockwise wipe: each slice fills during its
+                  // own back-to-back window of the shared sweep. The windows are
+                  // sized from the eased timeline, so the hand slows into the
+                  // finish as one motion — no seam or restart between slices.
+                  animate && styles.lineEnter,
+                  animate &&
+                    localStyles.sweep(
+                      Math.round(slice.enterDelay * SWEEP_MS),
+                      Math.max(1, Math.round(slice.enterDuration * SWEEP_MS)),
+                    ),
+                )}
+              />
+            ))}
+          </g>
+        </svg>
+        {showTooltip && hovered && (
+          <Tooltip
+            x={hovered.centroid.x}
+            y={hovered.centroid.y}
+            containerWidth={width}
+            rows={[
+              {
+                seriesIndex: hovered.index,
+                colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
+                label: formatChartCategory(hovered.label, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                }),
+                value: `${formatChartValue(hovered.value, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                })} · ${formatShare(hovered.share)}`,
+              },
+            ]}
+          />
+        )}
       </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>

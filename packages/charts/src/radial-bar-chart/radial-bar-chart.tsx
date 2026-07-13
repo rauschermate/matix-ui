@@ -28,9 +28,7 @@ import { styles as radialStyles } from './radial-bar-chart.styles';
 // ── Types ──────────────────────────────────────────────────────────
 
 export interface RadialBarChartProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Rings, first datum outermost. Non-positive values render only the track. */
   data: readonly ChartDatum[];
   /** SVG height in px. Width is measured from the container. Default 280. */
@@ -191,67 +189,67 @@ function RadialBarChartInner({
   return (
     <>
       <PlotFrame>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        aria-describedby={describedById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
-      >
-        <g aria-hidden="true">
-          {rings.map((ring) => (
-            <Fragment key={ring.key}>
-              {ring.trackD !== '' && (
-                <path
-                  d={ring.trackD}
-                  {...(showTooltip ? { onPointerMove: () => setHover(ring.index) } : {})}
-                  {...stylex.props(radialStyles.track, radialStyles.ringWidth(ring.thickness))}
-                />
-              )}
-              {ring.valueD !== '' && (
-                <path
-                  d={ring.valueD}
-                  pathLength={1}
-                  {...(showTooltip ? { onPointerMove: () => setHover(ring.index) } : {})}
-                  {...stylex.props(
-                    radialStyles.value,
-                    radialStyles.ringWidth(ring.thickness),
-                    strokeSlot(resolveColorSlot(data[ring.index], ring.index)),
-                    animate && styles.lineEnter,
-                    animate && styles.enterDelay(Math.min(ring.index * 60, 300)),
-                  )}
-                />
-              )}
-            </Fragment>
-          ))}
-        </g>
-      </svg>
-      {showTooltip && hovered && (
-        <Tooltip
-          x={hovered.point.x}
-          y={hovered.point.y}
-          containerWidth={width}
-          rows={[
-            {
-              seriesIndex: hovered.index,
-              colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
-              label: formatChartCategory(hovered.label, formatters, {
-                location: 'tooltip',
-                seriesId: hovered.key,
-                index: hovered.index,
-              }),
-              value: `${formatChartValue(hovered.value, formatters, {
-                location: 'tooltip',
-                seriesId: hovered.key,
-                index: hovered.index,
-              })} · ${formatShare(hovered.share)}`,
-            },
-          ]}
-        />
-      )}
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
+        >
+          <g aria-hidden="true">
+            {rings.map((ring) => (
+              <Fragment key={ring.key}>
+                {ring.trackD !== '' && (
+                  <path
+                    d={ring.trackD}
+                    {...(showTooltip ? { onPointerMove: () => setHover(ring.index) } : {})}
+                    {...stylex.props(radialStyles.track, radialStyles.ringWidth(ring.thickness))}
+                  />
+                )}
+                {ring.valueD !== '' && (
+                  <path
+                    d={ring.valueD}
+                    pathLength={1}
+                    {...(showTooltip ? { onPointerMove: () => setHover(ring.index) } : {})}
+                    {...stylex.props(
+                      radialStyles.value,
+                      radialStyles.ringWidth(ring.thickness),
+                      strokeSlot(resolveColorSlot(data[ring.index], ring.index)),
+                      animate && styles.lineEnter,
+                      animate && styles.enterDelay(Math.min(ring.index * 60, 300)),
+                    )}
+                  />
+                )}
+              </Fragment>
+            ))}
+          </g>
+        </svg>
+        {showTooltip && hovered && (
+          <Tooltip
+            x={hovered.point.x}
+            y={hovered.point.y}
+            containerWidth={width}
+            rows={[
+              {
+                seriesIndex: hovered.index,
+                colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
+                label: formatChartCategory(hovered.label, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                }),
+                value: `${formatChartValue(hovered.value, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                })} · ${formatShare(hovered.share)}`,
+              },
+            ]}
+          />
+        )}
       </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>

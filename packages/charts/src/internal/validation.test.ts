@@ -37,9 +37,11 @@ describe('chart data validation', () => {
 
   it('reports matrix length/value errors and duplicate categorical ids', () => {
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    validateMatrixData('BarChart', ['A', 'B'], [
-      { id: 'values', data: [1, Number.POSITIVE_INFINITY, 3] },
-    ]);
+    validateMatrixData(
+      'BarChart',
+      ['A', 'B'],
+      [{ id: 'values', data: [1, Number.POSITIVE_INFINITY, 3] }],
+    );
     validateCategoricalData('PieChart', [
       { id: 'same', value: 1 },
       { id: 'same', value: Number.NaN },

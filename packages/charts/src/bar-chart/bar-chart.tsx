@@ -62,9 +62,7 @@ export interface BarSeries {
 export type BarFill = 'solid' | 'light' | 'gradient';
 
 export interface BarChartProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   categories: readonly string[];
   series: readonly BarSeries[];
   /** Bar paint treatment. Default `'solid'`. */
@@ -311,94 +309,105 @@ function BarChartInner({
   return (
     <>
       <PlotFrame>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        aria-describedby={describedById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? hoverHandlers : {})}
-      >
-        {showGrid && (
-          <Grid plot={plot} ticks={horizontal ? xTicks : yTicks} axis={horizontal ? 'x' : 'y'} />
-        )}
-        {showXAxis && <XAxis plot={plot} ticks={xTicks} />}
-        {showYAxis && <YAxis plot={plot} ticks={yTicks} />}
-        {showTooltip && hoverIndex != null && (
-          <rect
-            aria-hidden="true"
-            x={
-              horizontal ? plot.left : catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2
-            }
-            y={horizontal ? catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2 : plot.top}
-            width={horizontal ? plot.width : catBand.step}
-            height={horizontal ? catBand.step : plot.height}
-            {...stylex.props(localStyles.hoverColumn)}
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? hoverHandlers : {})}
+        >
+          {showGrid && (
+            <Grid plot={plot} ticks={horizontal ? xTicks : yTicks} axis={horizontal ? 'x' : 'y'} />
+          )}
+          {showXAxis && <XAxis plot={plot} ticks={xTicks} />}
+          {showYAxis && <YAxis plot={plot} ticks={yTicks} />}
+          {showTooltip && hoverIndex != null && (
+            <rect
+              aria-hidden="true"
+              x={
+                horizontal
+                  ? plot.left
+                  : catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2
+              }
+              y={
+                horizontal ? catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2 : plot.top
+              }
+              width={horizontal ? plot.width : catBand.step}
+              height={horizontal ? catBand.step : plot.height}
+              {...stylex.props(localStyles.hoverColumn)}
+            />
+          )}
+          {fill === 'gradient' && (
+            <defs>
+              {gradientSlots.map((slot) => (
+                <linearGradient
+                  key={slot}
+                  id={`${gradientId}-s${slot}`}
+                  x1="0"
+                  y1="0"
+                  x2="1"
+                  y2="1"
+                >
+                  <stop offset="0" {...stylex.props(stopSlot(slot))} />
+                  <stop offset="1" {...stylex.props(stopLightSlot(slot))} />
+                </linearGradient>
+              ))}
+            </defs>
+          )}
+          <g aria-hidden="true">
+            {bars.map((bar) => (
+              <path
+                key={bar.key}
+                d={barPath(
+                  bar.x,
+                  bar.y,
+                  bar.width,
+                  bar.height,
+                  bar.radius,
+                  horizontal
+                    ? bar.value >= 0
+                      ? 'right'
+                      : 'left'
+                    : bar.value >= 0
+                      ? 'top'
+                      : 'bottom',
+                )}
+                fill={
+                  fill === 'gradient'
+                    ? `url(#${gradientId}-s${colorSlots[bar.seriesIndex]})`
+                    : undefined
+                }
+                {...stylex.props(
+                  styles.bar,
+                  fill === 'solid' && fillSlot(colorSlots[bar.seriesIndex]),
+                  fill === 'light' && lightSlot(colorSlots[bar.seriesIndex]),
+                  fill !== 'solid' && strokeSlot(colorSlots[bar.seriesIndex]),
+                  fill !== 'solid' && styles.barOutlined,
+                  animate && (horizontal ? styles.barEnterX : styles.barEnter),
+                  animate &&
+                    bar.value < 0 &&
+                    (horizontal ? styles.barEnterFromRight : styles.barEnterFromTop),
+                  animate && styles.enterDelay(Math.min(bar.categoryIndex * 15, 300)),
+                )}
+              />
+            ))}
+          </g>
+        </svg>
+        {showTooltip && hoverIndex != null && tooltipRows.length > 0 && (
+          <Tooltip
+            x={horizontal ? plot.left + 8 : catBand(hoverIndex) + catBand.bandwidth / 2}
+            y={horizontal ? catBand(hoverIndex) + catBand.bandwidth / 2 : plot.top + 8}
+            containerWidth={width}
+            title={formatChartCategory(categories[hoverIndex], formatters, {
+              location: 'tooltip',
+              index: hoverIndex,
+            })}
+            rows={tooltipRows}
           />
         )}
-        {fill === 'gradient' && (
-          <defs>
-            {gradientSlots.map((slot) => (
-              <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" {...stylex.props(stopSlot(slot))} />
-                <stop offset="1" {...stylex.props(stopLightSlot(slot))} />
-              </linearGradient>
-            ))}
-          </defs>
-        )}
-        <g aria-hidden="true">
-          {bars.map((bar) => (
-            <path
-              key={bar.key}
-              d={barPath(
-                bar.x,
-                bar.y,
-                bar.width,
-                bar.height,
-                bar.radius,
-                horizontal
-                  ? bar.value >= 0
-                    ? 'right'
-                    : 'left'
-                  : bar.value >= 0
-                    ? 'top'
-                    : 'bottom',
-              )}
-              fill={
-                fill === 'gradient'
-                  ? `url(#${gradientId}-s${colorSlots[bar.seriesIndex]})`
-                  : undefined
-              }
-              {...stylex.props(
-                styles.bar,
-                fill === 'solid' && fillSlot(colorSlots[bar.seriesIndex]),
-                fill === 'light' && lightSlot(colorSlots[bar.seriesIndex]),
-                fill !== 'solid' && strokeSlot(colorSlots[bar.seriesIndex]),
-                fill !== 'solid' && styles.barOutlined,
-                animate && (horizontal ? styles.barEnterX : styles.barEnter),
-                animate &&
-                  bar.value < 0 &&
-                  (horizontal ? styles.barEnterFromRight : styles.barEnterFromTop),
-                animate && styles.enterDelay(Math.min(bar.categoryIndex * 15, 300)),
-              )}
-            />
-          ))}
-        </g>
-      </svg>
-      {showTooltip && hoverIndex != null && tooltipRows.length > 0 && (
-        <Tooltip
-          x={horizontal ? plot.left + 8 : catBand(hoverIndex) + catBand.bandwidth / 2}
-          y={horizontal ? catBand(hoverIndex) + catBand.bandwidth / 2 : plot.top + 8}
-          containerWidth={width}
-          title={formatChartCategory(categories[hoverIndex], formatters, {
-            location: 'tooltip',
-            index: hoverIndex,
-          })}
-          rows={tooltipRows}
-        />
-      )}
       </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>

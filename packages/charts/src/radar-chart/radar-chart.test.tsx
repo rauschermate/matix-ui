@@ -141,9 +141,7 @@ describe('RadarChart — grid & labels', () => {
 
   it.each([240, 300, 320])('keeps estimated category label boxes inside %ipx', (width) => {
     const mobileCategories = ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Style'];
-    const mobileSeries: RadarSeries[] = [
-      { id: 'mobile', data: [80, 70, 60, 90, 75, 65] },
-    ];
+    const mobileSeries: RadarSeries[] = [{ id: 'mobile', data: [80, 70, 60, 90, 75, 65] }];
     const { container } = render(
       <RadarChart
         categories={mobileCategories}
@@ -159,8 +157,10 @@ describe('RadarChart — grid & labels', () => {
       const x = Number(label.getAttribute('x'));
       const estimatedWidth = mobileCategories[index].length * 6.6;
       const anchor = label.getAttribute('text-anchor');
-      const left = anchor === 'end' ? x - estimatedWidth : anchor === 'middle' ? x - estimatedWidth / 2 : x;
-      const right = anchor === 'start' ? x + estimatedWidth : anchor === 'middle' ? x + estimatedWidth / 2 : x;
+      const left =
+        anchor === 'end' ? x - estimatedWidth : anchor === 'middle' ? x - estimatedWidth / 2 : x;
+      const right =
+        anchor === 'start' ? x + estimatedWidth : anchor === 'middle' ? x + estimatedWidth / 2 : x;
       expect(left).toBeGreaterThanOrEqual(1);
       expect(right).toBeLessThanOrEqual(width - 1);
     });

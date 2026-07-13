@@ -42,31 +42,31 @@ A single datum with a wide `startAngle`/`endAngle` sweep reads as a gauge.
 
 ## API Reference
 
-| Prop          | Type                    | Default | Description                                                                      |
-| ------------- | ----------------------- | ------- | -------------------------------------------------------------------------------- |
-| `data`        | `readonly ChartDatum[]` | —       | Rings, first datum outermost; non-positive values render only the track          |
-| `width`       | `number`                | —       | Controlled layout width; enables deterministic SSR                               |
-| `initialWidth` | `number`               | —       | SSR width hint replaced by client measurement                                    |
-| `height`      | `number`                | `280`   | SVG height in px — width is measured from the container                          |
-| `max`         | `number`                | —       | Scale ceiling shared by every ring; defaults to the max positive value in `data` |
-| `startAngle`  | `number`                | `0`     | Where every ring's sweep starts — degrees, 0 = 12 o'clock, clockwise             |
-| `endAngle`    | `number`                | `270`   | Where every ring's sweep ends, in degrees                                        |
-| `showTooltip` | `boolean`               | `true`  | Show the hover tooltip (value and % of max)                                      |
-| `showLegend`  | `boolean`               | `true`  | Show the legend when there are 2+ rings                                          |
-| `animate`     | `boolean`               | `true`  | Value arcs draw in from the start angle                                          |
-| `formatters`  | `ChartFormatters`        | —       | Format values and ring labels across tooltips, legends, and data                  |
-| `label`       | `string`                | —       | Accessible name; defaults to the joined ring labels                              |
-| `showLabel`   | `boolean`               | `false` | Render `label` as a visible title above the plot                                 |
-| `sx`          | `StyleXStyles`          | —       | StyleX style override                                                            |
+| Prop           | Type                    | Default | Description                                                                      |
+| -------------- | ----------------------- | ------- | -------------------------------------------------------------------------------- |
+| `data`         | `readonly ChartDatum[]` | —       | Rings, first datum outermost; non-positive values render only the track          |
+| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                               |
+| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                                    |
+| `height`       | `number`                | `280`   | SVG height in px — width is measured from the container                          |
+| `max`          | `number`                | —       | Scale ceiling shared by every ring; defaults to the max positive value in `data` |
+| `startAngle`   | `number`                | `0`     | Where every ring's sweep starts — degrees, 0 = 12 o'clock, clockwise             |
+| `endAngle`     | `number`                | `270`   | Where every ring's sweep ends, in degrees                                        |
+| `showTooltip`  | `boolean`               | `true`  | Show the hover tooltip (value and % of max)                                      |
+| `showLegend`   | `boolean`               | `true`  | Show the legend when there are 2+ rings                                          |
+| `animate`      | `boolean`               | `true`  | Value arcs draw in from the start angle                                          |
+| `formatters`   | `ChartFormatters`       | —       | Format values and ring labels across tooltips, legends, and data                 |
+| `label`        | `string`                | —       | Accessible name; defaults to the joined ring labels                              |
+| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                                 |
+| `sx`           | `StyleXStyles`          | —       | StyleX style override                                                            |
 
 ### `ChartDatum`
 
-| Field   | Type     | Description                                            |
-| ------- | -------- | ------------------------------------------------------ |
-| `id`    | `string` | Stable data identity                                   |
-| `label` | `string` | Legend / tooltip label, falls back to `id`             |
-| `colorIndex` | `number` | Palette slot 0–7; defaults to input order           |
-| `value` | `number` | Ring magnitude; must be finite and positive to render a value arc |
+| Field        | Type     | Description                                                       |
+| ------------ | -------- | ----------------------------------------------------------------- |
+| `id`         | `string` | Stable data identity                                              |
+| `label`      | `string` | Legend / tooltip label, falls back to `id`                        |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order                         |
+| `value`      | `number` | Ring magnitude; must be finite and positive to render a value arc |
 
 ## Accessibility
 

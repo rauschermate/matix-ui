@@ -37,10 +37,14 @@ describe('formatValue', () => {
 describe('chart formatter callbacks', () => {
   it('passes location context and falls back when callbacks are absent', () => {
     expect(
-      formatChartValue(0.25, { value: (value, context) => `${context.location}:${value * 100}%` }, {
-        location: 'tooltip',
-        seriesId: 'conversion',
-      }),
+      formatChartValue(
+        0.25,
+        { value: (value, context) => `${context.location}:${value * 100}%` },
+        {
+          location: 'tooltip',
+          seriesId: 'conversion',
+        },
+      ),
     ).toBe('tooltip:25%');
     expect(
       formatChartX(new Date(0), undefined, { location: 'axis', axis: 'x' }, () => 'epoch'),

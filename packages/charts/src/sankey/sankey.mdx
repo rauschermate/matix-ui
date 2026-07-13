@@ -58,37 +58,37 @@ acyclic flow — budgets, energy, conversion — lays out automatically.
 
 ## API Reference
 
-| Prop          | Type                    | Default | Description                                             |
-| ------------- | ----------------------- | ------- | ------------------------------------------------------- |
-| `nodes`       | `readonly SankeyNode[]` | —       | Graph nodes; colors follow order unless `colorIndex` is set |
-| `links`       | `readonly SankeyLink[]` | —       | Directed weighted flows                                 |
-| `width`       | `number`                | —       | Controlled layout width; enables deterministic SSR      |
-| `initialWidth` | `number`               | —       | SSR width hint replaced by client measurement           |
-| `height`      | `number`                | `320`   | SVG height in px — width is measured from the container |
-| `nodeWidth`   | `number`                | `12`    | Node rectangle thickness in px                          |
-| `nodePadding` | `number`                | `12`    | Vertical gap between nodes in a column, px              |
-| `showLabels`  | `boolean`               | `true`  | Node labels beside each rect                            |
-| `showTooltip` | `boolean`               | `true`  | Hover tooltip for nodes (throughput) and links (flow)   |
-| `animate`     | `boolean`               | `true`  | Diagram fades in on mount                               |
-| `formatters`  | `ChartFormatters`        | —       | Format node labels and flow values across every surface |
-| `label`       | `string`                | —       | Accessible name; defaults to the joined node labels     |
-| `showLabel`   | `boolean`               | `false` | Render `label` as a visible title above the plot        |
-| `sx`          | `StyleXStyles`          | —       | StyleX style override                                   |
+| Prop           | Type                    | Default | Description                                                 |
+| -------------- | ----------------------- | ------- | ----------------------------------------------------------- |
+| `nodes`        | `readonly SankeyNode[]` | —       | Graph nodes; colors follow order unless `colorIndex` is set |
+| `links`        | `readonly SankeyLink[]` | —       | Directed weighted flows                                     |
+| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR          |
+| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement               |
+| `height`       | `number`                | `320`   | SVG height in px — width is measured from the container     |
+| `nodeWidth`    | `number`                | `12`    | Node rectangle thickness in px                              |
+| `nodePadding`  | `number`                | `12`    | Vertical gap between nodes in a column, px                  |
+| `showLabels`   | `boolean`               | `true`  | Node labels beside each rect                                |
+| `showTooltip`  | `boolean`               | `true`  | Hover tooltip for nodes (throughput) and links (flow)       |
+| `animate`      | `boolean`               | `true`  | Diagram fades in on mount                                   |
+| `formatters`   | `ChartFormatters`       | —       | Format node labels and flow values across every surface     |
+| `label`        | `string`                | —       | Accessible name; defaults to the joined node labels         |
+| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot            |
+| `sx`           | `StyleXStyles`          | —       | StyleX style override                                       |
 
 ### `SankeyNode`
 
-| Field   | Type     | Description                              |
-| ------- | -------- | ---------------------------------------- |
-| `id`    | `string` | Stable identity — links reference this   |
-| `label` | `string` | Node / tooltip label, falls back to `id` |
+| Field        | Type     | Description                               |
+| ------------ | -------- | ----------------------------------------- |
+| `id`         | `string` | Stable identity — links reference this    |
+| `label`      | `string` | Node / tooltip label, falls back to `id`  |
 | `colorIndex` | `number` | Palette slot 0–7; defaults to input order |
 
 ### `SankeyLink`
 
-| Field    | Type     | Description                             |
-| -------- | -------- | --------------------------------------- |
-| `source` | `string` | Source node `id`                        |
-| `target` | `string` | Target node `id`                        |
+| Field    | Type     | Description                                               |
+| -------- | -------- | --------------------------------------------------------- |
+| `source` | `string` | Source node `id`                                          |
+| `target` | `string` | Target node `id`                                          |
 | `value`  | `number` | Finite positive flow magnitude; invalid links are skipped |
 
 Links referencing an unknown node, forming a self-loop, or carrying a

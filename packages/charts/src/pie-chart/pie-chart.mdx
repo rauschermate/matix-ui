@@ -74,19 +74,19 @@ disc into a partial ring — a half-donut summary, for example.
 | `showTooltip`  | `boolean`               | `true`  | Show the hover tooltip (value and share)                          |
 | `showLegend`   | `boolean`               | `true`  | Show the legend when there are 2+ slices                          |
 | `animate`      | `boolean`               | `true`  | Slices sweep in clockwise, staggered around the disc              |
-| `formatters`   | `ChartFormatters`        | —       | Format values and slice labels across tooltips, legends, and data |
+| `formatters`   | `ChartFormatters`       | —       | Format values and slice labels across tooltips, legends, and data |
 | `label`        | `string`                | —       | Accessible name; defaults to the joined slice labels              |
 | `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                  |
 | `sx`           | `StyleXStyles`          | —       | StyleX style override                                             |
 
 ### `ChartDatum`
 
-| Field   | Type     | Description                                 |
-| ------- | -------- | ------------------------------------------- |
-| `id`    | `string` | Stable data identity                        |
-| `label` | `string` | Legend / tooltip label, falls back to `id`  |
-| `colorIndex` | `number` | Palette slot 0–7; defaults to input order |
-| `value` | `number` | Slice magnitude; must be finite and positive to render |
+| Field        | Type     | Description                                            |
+| ------------ | -------- | ------------------------------------------------------ |
+| `id`         | `string` | Stable data identity                                   |
+| `label`      | `string` | Legend / tooltip label, falls back to `id`             |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order              |
+| `value`      | `number` | Slice magnitude; must be finite and positive to render |
 
 ## Accessibility
 

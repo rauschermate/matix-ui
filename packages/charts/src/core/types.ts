@@ -21,12 +21,7 @@ export interface ResponsiveChartSizeProps {
   initialWidth?: number;
 }
 
-export type ChartFormatLocation =
-  | 'axis'
-  | 'tooltip'
-  | 'label'
-  | 'legend'
-  | 'accessibility';
+export type ChartFormatLocation = 'axis' | 'tooltip' | 'label' | 'legend' | 'accessibility';
 
 export interface ChartFormatterContext {
   location: ChartFormatLocation;

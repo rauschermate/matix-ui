@@ -161,8 +161,7 @@ export function seriesAccessibleData(
             point.x,
             formatters,
             { location: 'accessibility', axis: 'x', seriesId: item.id, index },
-            (value) =>
-              value instanceof Date ? value.toLocaleString() : formatValue(value),
+            (value) => (value instanceof Date ? value.toLocaleString() : formatValue(value)),
           ),
           point.y == null
             ? 'No value'

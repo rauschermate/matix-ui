@@ -41,9 +41,7 @@ export interface RadarSeries {
 }
 
 export interface RadarChartProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Spoke labels, one per axis. Fewer than 3 renders nothing. */
   categories: readonly string[];
   /** Series to plot; each `data` aligns index-by-index with `categories`. */
@@ -279,97 +277,97 @@ function RadarChartInner({
   return (
     <>
       <PlotFrame>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        aria-describedby={describedById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? { onPointerMove, onPointerLeave } : {})}
-      >
-        {n >= 3 && (
-          <>
-            {showGrid && (
-              <g aria-hidden="true">
-                {layout.rings.map((points, level) => (
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? { onPointerMove, onPointerLeave } : {})}
+        >
+          {n >= 3 && (
+            <>
+              {showGrid && (
+                <g aria-hidden="true">
+                  {layout.rings.map((points, level) => (
+                    <polygon
+                      key={level}
+                      points={points}
+                      fill="none"
+                      {...stylex.props(styles.gridLine)}
+                    />
+                  ))}
+                  {layout.vertices.map((v, i) => (
+                    <line
+                      key={i}
+                      x1={cx}
+                      y1={cy}
+                      x2={v.x}
+                      y2={v.y}
+                      {...stylex.props(styles.gridLine)}
+                    />
+                  ))}
+                </g>
+              )}
+              {showCategoryLabels && (
+                <g aria-hidden="true">
+                  {layout.labels.map((l, i) => (
+                    <text
+                      key={i}
+                      x={l.x}
+                      y={l.y}
+                      dy="0.32em"
+                      textAnchor={l.anchor}
+                      {...stylex.props(styles.axisTick)}
+                    >
+                      {categoryLabels[i]}
+                    </text>
+                  ))}
+                </g>
+              )}
+              <g aria-hidden="true" {...stylex.props(animate && styles.bloomEnter)}>
+                {layout.polygons.map((points, s) => (
                   <polygon
-                    key={level}
-                    points={points}
-                    fill="none"
-                    {...stylex.props(styles.gridLine)}
-                  />
-                ))}
-                {layout.vertices.map((v, i) => (
-                  <line
-                    key={i}
-                    x1={cx}
-                    y1={cy}
-                    x2={v.x}
-                    y2={v.y}
-                    {...stylex.props(styles.gridLine)}
-                  />
-                ))}
-              </g>
-            )}
-            {showCategoryLabels && (
-              <g aria-hidden="true">
-                {layout.labels.map((l, i) => (
-                  <text
-                    key={i}
-                    x={l.x}
-                    y={l.y}
-                    dy="0.32em"
-                    textAnchor={l.anchor}
-                    {...stylex.props(styles.axisTick)}
-                  >
-                    {categoryLabels[i]}
-                  </text>
-                ))}
-              </g>
-            )}
-            <g aria-hidden="true" {...stylex.props(animate && styles.bloomEnter)}>
-              {layout.polygons.map((points, s) => (
-                <polygon
-                  key={series[s].id}
-                  points={points}
-                  {...stylex.props(
-                    localStyles.polygon,
-                    fillSlot(resolveColorSlot(series[s], s)),
-                    strokeSlot(resolveColorSlot(series[s], s)),
-                  )}
-                />
-              ))}
-              {hovered != null &&
-                layout.marks[hovered].map((v, s) => (
-                  <circle
                     key={series[s].id}
-                    cx={v.x}
-                    cy={v.y}
-                    r={3.5}
+                    points={points}
                     {...stylex.props(
-                      styles.crosshairDot,
+                      localStyles.polygon,
                       fillSlot(resolveColorSlot(series[s], s)),
+                      strokeSlot(resolveColorSlot(series[s], s)),
                     )}
                   />
                 ))}
-            </g>
-          </>
+                {hovered != null &&
+                  layout.marks[hovered].map((v, s) => (
+                    <circle
+                      key={series[s].id}
+                      cx={v.x}
+                      cy={v.y}
+                      r={3.5}
+                      {...stylex.props(
+                        styles.crosshairDot,
+                        fillSlot(resolveColorSlot(series[s], s)),
+                      )}
+                    />
+                  ))}
+              </g>
+            </>
+          )}
+        </svg>
+        {hovered != null && anchor != null && tooltipRows.length > 0 && (
+          <Tooltip
+            x={anchor.x}
+            y={anchor.y}
+            containerWidth={width}
+            title={formatChartCategory(categories[hovered], formatters, {
+              location: 'tooltip',
+              index: hovered,
+            })}
+            rows={tooltipRows}
+          />
         )}
-      </svg>
-      {hovered != null && anchor != null && tooltipRows.length > 0 && (
-        <Tooltip
-          x={anchor.x}
-          y={anchor.y}
-          containerWidth={width}
-          title={formatChartCategory(categories[hovered], formatters, {
-            location: 'tooltip',
-            index: hovered,
-          })}
-          rows={tooltipRows}
-        />
-      )}
       </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
@@ -492,19 +490,13 @@ function labelAwareRadius(
     const labelWidth = estimateTextWidth(categories[index]);
 
     if (sin > 0.1) {
-      radius = Math.min(
-        radius,
-        (width - LABEL_PADDING - labelWidth - cx) / sin - LABEL_GAP,
-      );
+      radius = Math.min(radius, (width - LABEL_PADDING - labelWidth - cx) / sin - LABEL_GAP);
     } else if (sin < -0.1) {
       radius = Math.min(radius, (cx - LABEL_PADDING - labelWidth) / -sin - LABEL_GAP);
     }
 
     if (cos > 0.1) {
-      radius = Math.min(
-        radius,
-        (cy - LABEL_PADDING - LABEL_HALF_HEIGHT - 4) / cos - LABEL_GAP,
-      );
+      radius = Math.min(radius, (cy - LABEL_PADDING - LABEL_HALF_HEIGHT - 4) / cos - LABEL_GAP);
     } else if (cos < -0.1) {
       radius = Math.min(
         radius,

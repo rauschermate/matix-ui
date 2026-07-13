@@ -29,9 +29,7 @@ import { styles as localStyles } from './sankey.styles';
 // ── Types ──────────────────────────────────────────────────────────
 
 export interface SankeyProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Graph nodes. Colors follow node order unless a node sets `colorIndex`. */
   nodes: readonly SankeyNodeInput[];
   /** Directed, weighted flows. Links to unknown nodes / self-loops / non-positive values are dropped. */
@@ -261,10 +259,7 @@ function SankeyInner({
                 height={Math.max(0, node.y1 - node.y0)}
                 rx={2}
                 {...(showTooltip ? { onPointerMove: () => setHover(node.index) } : {})}
-                {...stylex.props(
-                  localStyles.node,
-                  fillSlot(resolveColorSlot(node, node.index)),
-                )}
+                {...stylex.props(localStyles.node, fillSlot(resolveColorSlot(node, node.index)))}
               />
             ))}
           </g>

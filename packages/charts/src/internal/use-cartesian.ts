@@ -107,16 +107,12 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     const plot = plotRect({ width, height, showXAxis, showYAxis, yTickLabels });
 
     const budget = maxPoints ?? Math.max(200, Math.round(plot.width * 2));
-    const sharedIndices = sharedSampling
-      ? downsampleSharedIndices(fullColumns, budget)
-      : null;
+    const sharedIndices = sharedSampling ? downsampleSharedIndices(fullColumns, budget) : null;
     const sourceIndices = sharedIndices
       ? fullColumns.map(({ xs }) => sharedIndices.filter((i) => i < xs.length))
       : fullColumns.map(({ xs, ys }) => downsampleIndices(xs, ys, budget));
     const sharedGaps = sharedIndices
-      ? new Set(
-          sharedIndices.filter((index) => fullColumns.some(({ ys }) => ys[index] == null)),
-        )
+      ? new Set(sharedIndices.filter((index) => fullColumns.some(({ ys }) => ys[index] == null)))
       : null;
     const columns = fullColumns.map(({ xs, ys }, s) => {
       const kept = sourceIndices[s];
@@ -140,21 +136,15 @@ export function useCartesian(options: CartesianOptions): CartesianState {
       timeUnit = t.unit;
       xTicks = t.values.map((v) => ({
         position: xScale(v),
-        label: formatChartX(
-          new Date(v),
-          formatters,
-          { location: 'axis', axis: 'x' },
-          (value) => formatTimeTick(value instanceof Date ? value.getTime() : value, t.unit),
+        label: formatChartX(new Date(v), formatters, { location: 'axis', axis: 'x' }, (value) =>
+          formatTimeTick(value instanceof Date ? value.getTime() : value, t.unit),
         ),
       }));
     } else {
       xTicks = xScale.ticks(xTickCount).map((v) => ({
         position: xScale(v),
-        label: formatChartX(
-          v,
-          formatters,
-          { location: 'axis', axis: 'x' },
-          (value) => formatTickValue(Number(value)),
+        label: formatChartX(v, formatters, { location: 'axis', axis: 'x' }, (value) =>
+          formatTickValue(Number(value)),
         ),
       }));
     }

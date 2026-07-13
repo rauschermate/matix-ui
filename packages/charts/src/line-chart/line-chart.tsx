@@ -13,10 +13,7 @@ import type {
   PathPoint,
   ResponsiveChartSizeProps,
 } from '../core/types';
-import {
-  seriesAccessibleData,
-  useChartAccessibility,
-} from '../internal/accessibility';
+import { seriesAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { Grid, XAxis, YAxis } from '../internal/axes';
 import { resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
@@ -27,9 +24,7 @@ import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
 
 export interface LineChartProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;

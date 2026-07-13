@@ -26,9 +26,7 @@ import { styles as localStyles } from './funnel-chart.styles';
 // ── Types ──────────────────────────────────────────────────────────
 
 export interface FunnelChartProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /**
    * Stages, rendered top to bottom in the given order — callers order their
    * own funnel, this component never re-sorts. Non-positive or non-finite
@@ -181,67 +179,67 @@ function FunnelChartInner({
   return (
     <>
       <PlotFrame>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        aria-describedby={describedById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
-      >
-        <g aria-hidden="true">
-          {marks.map((mark, i) => (
-            <path
-              key={mark.key}
-              d={mark.d}
-              {...(showTooltip ? { onPointerMove: () => setHover(mark.index) } : {})}
-              {...stylex.props(
-                styles.bar,
-                fillSlot(resolveColorSlot(data[mark.index], mark.index)),
-                animate && localStyles.funnelEnter,
-                animate && styles.enterDelay(Math.min(i * 60, 300)),
-              )}
-            />
-          ))}
-        </g>
-        {showLabels && (
-          <g aria-hidden="true" {...stylex.props(animate && styles.fadeEnter)}>
-            {marks.map((mark) => (
-              <text key={mark.key} x={labelX} y={mark.anchor.y} dy="0.32em">
-                <tspan {...stylex.props(localStyles.funnelLabel)}>{mark.truncatedLabel}</tspan>
-                <tspan dx={4} {...stylex.props(localStyles.funnelValue)}>
-                  {mark.valueText}
-                </tspan>
-              </text>
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
+        >
+          <g aria-hidden="true">
+            {marks.map((mark, i) => (
+              <path
+                key={mark.key}
+                d={mark.d}
+                {...(showTooltip ? { onPointerMove: () => setHover(mark.index) } : {})}
+                {...stylex.props(
+                  styles.bar,
+                  fillSlot(resolveColorSlot(data[mark.index], mark.index)),
+                  animate && localStyles.funnelEnter,
+                  animate && styles.enterDelay(Math.min(i * 60, 300)),
+                )}
+              />
             ))}
           </g>
+          {showLabels && (
+            <g aria-hidden="true" {...stylex.props(animate && styles.fadeEnter)}>
+              {marks.map((mark) => (
+                <text key={mark.key} x={labelX} y={mark.anchor.y} dy="0.32em">
+                  <tspan {...stylex.props(localStyles.funnelLabel)}>{mark.truncatedLabel}</tspan>
+                  <tspan dx={4} {...stylex.props(localStyles.funnelValue)}>
+                    {mark.valueText}
+                  </tspan>
+                </text>
+              ))}
+            </g>
+          )}
+        </svg>
+        {showTooltip && hovered && (
+          <Tooltip
+            x={hovered.anchor.x}
+            y={hovered.anchor.y}
+            containerWidth={width}
+            rows={[
+              {
+                seriesIndex: hovered.index,
+                colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
+                label: formatChartCategory(hovered.label, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                }),
+                value: `${formatChartValue(hovered.value, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                })} · ${formatShare(hovered.share)}`,
+              },
+            ]}
+          />
         )}
-      </svg>
-      {showTooltip && hovered && (
-        <Tooltip
-          x={hovered.anchor.x}
-          y={hovered.anchor.y}
-          containerWidth={width}
-          rows={[
-            {
-              seriesIndex: hovered.index,
-              colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
-              label: formatChartCategory(hovered.label, formatters, {
-                location: 'tooltip',
-                seriesId: hovered.key,
-                index: hovered.index,
-              }),
-              value: `${formatChartValue(hovered.value, formatters, {
-                location: 'tooltip',
-                seriesId: hovered.key,
-                index: hovered.index,
-              })} · ${formatShare(hovered.share)}`,
-            },
-          ]}
-        />
-      )}
       </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>

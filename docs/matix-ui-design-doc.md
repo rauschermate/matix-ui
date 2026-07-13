@@ -1888,10 +1888,11 @@ bun add @matix/components@next
 
 ## 17. Success Metrics
 
-| Metric                           | Target          | Measurement              |
+| Metric | Target | Measurement |
 | -------------------------------- | --------------- | ------------------------ | ----------------- |
+
 | Metric                           | Target          | Type                     | Measurement       |
-| ---                              | ---             | ---                      | ---               |
+| -------------------------------- | --------------- | ------------------------ | ----------------- |
 | Bundle size (full library)       | < 45 KB gzipped | Hard — blocks CI         | CI size check     |
 | Bundle size (per component)      | < 5 KB gzipped  | Hard — blocks CI         | CI size check     |
 | Time to Interactive (docs site)  | < 1.5s on 3G    | Aspirational             | Lighthouse CI     |

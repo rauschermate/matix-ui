@@ -15,10 +15,7 @@ import type {
   PathPoint,
   ResponsiveChartSizeProps,
 } from '../core/types';
-import {
-  seriesAccessibleData,
-  useChartAccessibility,
-} from '../internal/accessibility';
+import { seriesAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { Grid, XAxis, YAxis } from '../internal/axes';
 import {
   fillSlot,
@@ -47,9 +44,7 @@ import { useMeasuredWidth } from '../internal/use-measure';
 export type AreaFill = 'solid' | 'opaque' | 'gradient';
 
 export interface AreaChartProps
-  extends ChartAccessibilityProps,
-    ChartFormattingProps,
-    ResponsiveChartSizeProps {
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -198,14 +193,10 @@ function AreaChartInner({
       const spans = stackSpans(cart.columns.map((col) => col.ys));
       return cart.columns.map((col, s) => {
         const top: PathPoint[] = col.xs.map((x, i) =>
-          col.ys[i] === null
-            ? null
-            : { x: cart.xScale(x), y: cart.yScale(spans[s][i][1]) },
+          col.ys[i] === null ? null : { x: cart.xScale(x), y: cart.yScale(spans[s][i][1]) },
         );
         const base: PathPoint[] = col.xs.map((x, i) =>
-          col.ys[i] === null
-            ? null
-            : { x: cart.xScale(x), y: cart.yScale(spans[s][i][0]) },
+          col.ys[i] === null ? null : { x: cart.xScale(x), y: cart.yScale(spans[s][i][0]) },
         );
         return { fill: areaPath(top, base, curve), line: linePath(top, curve) };
       });
@@ -243,71 +234,78 @@ function AreaChartInner({
   return (
     <>
       <PlotFrame>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        aria-describedby={describedById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? handlers : {})}
-      >
-        {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
-        {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
-        {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? handlers : {})}
+        >
+          {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
+          {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
+          {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
-        <defs>
-          <PlotClip id={clipId} plot={plot} />
-          {fill === 'gradient' && (
-            <>
-            {gradientSlots.map((slot) => (
-              <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
-                <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
-              </linearGradient>
-            ))}
-            </>
-          )}
-        </defs>
+          <defs>
+            <PlotClip id={clipId} plot={plot} />
+            {fill === 'gradient' && (
+              <>
+                {gradientSlots.map((slot) => (
+                  <linearGradient
+                    key={slot}
+                    id={`${gradientId}-s${slot}`}
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
+                    <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
+                  </linearGradient>
+                ))}
+              </>
+            )}
+          </defs>
 
-        {/* Series in index order: earlier series paint below later ones. */}
-        <g aria-hidden="true" clipPath={`url(#${clipId})`}>
-          {series.map((s, i) => (
-            <g key={s.id}>
-              {fill === 'gradient' ? (
+          {/* Series in index order: earlier series paint below later ones. */}
+          <g aria-hidden="true" clipPath={`url(#${clipId})`}>
+            {series.map((s, i) => (
+              <g key={s.id}>
+                {fill === 'gradient' ? (
+                  <path
+                    d={geom[i].fill}
+                    fill={`url(#${gradientId}-s${colorSlots[i]})`}
+                    {...stylex.props(styles.areaNoStroke, animate && styles.fadeEnter)}
+                  />
+                ) : (
+                  <path
+                    d={geom[i].fill}
+                    {...stylex.props(
+                      fill === 'solid' ? lightSlot(colorSlots[i]) : fillSlot(colorSlots[i]),
+                      fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
+                      animate && styles.fadeEnter,
+                    )}
+                  />
+                )}
                 <path
-                  d={geom[i].fill}
-                  fill={`url(#${gradientId}-s${colorSlots[i]})`}
-                  {...stylex.props(styles.areaNoStroke, animate && styles.fadeEnter)}
-                />
-              ) : (
-                <path
-                  d={geom[i].fill}
+                  d={geom[i].line}
+                  pathLength={animate ? 1 : undefined}
                   {...stylex.props(
-                    fill === 'solid' ? lightSlot(colorSlots[i]) : fillSlot(colorSlots[i]),
-                    fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
-                    animate && styles.fadeEnter,
+                    styles.line,
+                    strokeSlot(colorSlots[i]),
+                    animate && styles.lineEnter,
                   )}
                 />
-              )}
-              <path
-                d={geom[i].line}
-                pathLength={animate ? 1 : undefined}
-                {...stylex.props(
-                  styles.line,
-                  strokeSlot(colorSlots[i]),
-                  animate && styles.lineEnter,
-                )}
-              />
-            </g>
-          ))}
-        </g>
+              </g>
+            ))}
+          </g>
 
-        {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
-      </svg>
+          {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
+        </svg>
 
-      {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
+        {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
       </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
