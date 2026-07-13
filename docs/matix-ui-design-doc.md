@@ -872,6 +872,12 @@ export const styles = stylex.create({
 >
 > Charts are a custom zero-dependency SVG engine: vendored d3 tick/scale/curve algorithms (see THIRD_PARTY_LICENSES.md), built-in LTTB downsampling (a 100k-point series renders as one pixel-resolution `<path>`), StyleX-token theming (`stroke: var(--token)` cascades through every theme with zero JS), CSS/`prefers-reduced-motion` animations, and real ARIA semantics. Tier 1 ships LineChart, AreaChart, BarChart, Sparkline (Sparkline is a server component). The original uPlot plan was dropped: uPlot excludes animations by design and needs a JS theming bridge — see the evaluation doc for measurements. A canvas tier for the genuinely canvas-bound types (10k+ scatter, dense heatmaps, streaming) is deferred to v2.
 
+> **Motion contract (amended 2026-07):** chart `animate` props apply polished
+> CSS entry motion on first render. Data and size updates snap immediately by
+> design; charts do not ship a JavaScript path-interpolation runtime. A future
+> update-animation API must be opt-in and define interruption, reduced-motion,
+> bundle-size, and frame-time behavior before it enters the core package.
+
 The `@matix/charts` package depends on `@matix/tokens` and `@matix/core` but is fully independent of `@matix/components`. It is published as a separate npm package and a separate registry entry.
 
 ### 4.5 @matix/cli
