@@ -19,6 +19,20 @@ describe('PieChart', () => {
     expect(slicePaths(container)).toHaveLength(3);
   });
 
+  it('supports solid, light, and gradient slice treatments', () => {
+    const { container, rerender } = render(<PieChart data={traffic} animate={false} />);
+    const solidClass = slicePaths(container)[0].getAttribute('class');
+    expect(container.querySelector('linearGradient')).toBeNull();
+
+    rerender(<PieChart data={traffic} fill="light" animate={false} />);
+    expect(slicePaths(container)[0].getAttribute('class')).not.toBe(solidClass);
+    expect(container.querySelector('linearGradient')).toBeNull();
+
+    rerender(<PieChart data={traffic} fill="gradient" animate={false} />);
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(3);
+    expect(slicePaths(container)[0].getAttribute('stroke')).toMatch(/^url\(#.+\)$/);
+  });
+
   it('skips non-positive and non-finite values', () => {
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(

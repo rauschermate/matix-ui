@@ -12,6 +12,7 @@ import { barPath } from '../core/path';
 import { formatChartCategory, formatChartValue, formatTickValue } from '../core/format';
 import type {
   ChartAccessibilityProps,
+  ChartFill,
   ChartFormatters,
   ChartFormattingProps,
   ChartSeries,
@@ -59,7 +60,7 @@ export interface BarSeries {
  * - `'gradient'` — series-color border; subtle opaque diagonal gradient
  *   from the series color toward one shade lighter.
  */
-export type BarFill = 'solid' | 'light' | 'gradient';
+export type BarFill = ChartFill;
 
 export interface BarChartProps
   extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {

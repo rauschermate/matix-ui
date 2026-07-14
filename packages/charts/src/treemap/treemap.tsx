@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { formatChartCategory, formatChartValue } from '../core/format';
@@ -8,13 +8,15 @@ import { treemapLayout } from '../core/treemap';
 import type {
   ChartAccessibilityProps,
   ChartDatum,
+  ChartFill,
   ChartFormatters,
   ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { resolveColorSlot, softSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { fillSlot, resolveColorSlot, softSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { SeriesGradientDefs, seriesGradientUrl } from '../internal/fill';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
@@ -26,10 +28,14 @@ import { styles as localStyles } from './treemap.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
+export type TreemapFill = ChartFill;
+
 export interface TreemapProps
   extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Cells. Non-positive values are skipped. */
   data: readonly ChartDatum[];
+  /** Cell paint treatment. Default `'light'`. */
+  fill?: TreemapFill;
   /** SVG height in px. Width is measured from the container. Default 280. */
   height?: number;
   /** Render label (and value, given room) inside cells that fit. Default true. */
@@ -71,6 +77,7 @@ interface CellMark {
  */
 export function Treemap({
   data,
+  fill = 'light',
   width: controlledWidth,
   initialWidth,
   height = 280,
@@ -111,6 +118,7 @@ export function Treemap({
           width={width}
           height={height}
           data={data}
+          fill={fill}
           showLabels={showLabels}
           showTooltip={showTooltip}
           showLegend={showLegend}
@@ -130,6 +138,7 @@ interface TreemapInnerProps {
   width: number;
   height: number;
   data: readonly ChartDatum[];
+  fill: TreemapFill;
   showLabels: boolean;
   showTooltip: boolean;
   showLegend: boolean;
@@ -144,6 +153,7 @@ function TreemapInner({
   width,
   height,
   data,
+  fill,
   showLabels,
   showTooltip,
   showLegend,
@@ -160,6 +170,8 @@ function TreemapInner({
 
   const [hoverIndex, setHover] = useHoverTarget();
   const hovered = hoverIndex != null ? cells.find((c) => c.index === hoverIndex) : undefined;
+  const gradientId = useId().replace(/:/g, '');
+  const colorSlots = data.map((datum, index) => resolveColorSlot(datum, index));
 
   const legendSeries: ChartSeries[] = data.map((d, index) => ({
     id: d.id,
@@ -185,6 +197,11 @@ function TreemapInner({
           {...stylex.props(styles.svg)}
           {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
         >
+          {fill === 'gradient' && (
+            <defs>
+              <SeriesGradientDefs id={gradientId} colorSlots={colorSlots} />
+            </defs>
+          )}
           <g aria-hidden="true">
             {cells.map((cell, rank) => (
               <g
@@ -200,11 +217,17 @@ function TreemapInner({
                   width={cell.width}
                   height={cell.height}
                   rx={3}
+                  fill={
+                    fill === 'gradient'
+                      ? seriesGradientUrl(gradientId, colorSlots[cell.index])
+                      : undefined
+                  }
                   {...(showTooltip ? { onPointerMove: () => setHover(cell.index) } : {})}
                   {...stylex.props(
                     localStyles.cell,
-                    softSlot(resolveColorSlot(data[cell.index], cell.index)),
-                    strokeSlot(resolveColorSlot(data[cell.index], cell.index)),
+                    fill === 'solid' && fillSlot(colorSlots[cell.index]),
+                    fill === 'light' && softSlot(colorSlots[cell.index]),
+                    strokeSlot(colorSlots[cell.index]),
                   )}
                 />
                 {showLabels && cell.labelText != null && (

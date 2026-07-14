@@ -1,12 +1,25 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { motion } from '@matix/tokens/motion.stylex';
 import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+
+const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 export const styles = stylex.create({
   // Soft series fill comes from softSlot; the stroke keeps cell identity
   // and doubles as the 1px separation against neighbouring cells.
   cell: {
     strokeWidth: 1,
+    filter: {
+      default: 'none',
+      ':hover': 'brightness(0.94)',
+    },
+    transitionProperty: 'filter',
+    transitionDuration: {
+      default: motion.durationFast,
+      [NO_MOTION]: '0s',
+    },
+    transitionTimingFunction: motion.easingDefault,
   },
 
   cellLabel: {

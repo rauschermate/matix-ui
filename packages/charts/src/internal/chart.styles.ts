@@ -346,6 +346,17 @@ export const seriesStroke = stylex.create({
   s8: { stroke: charts.series8 },
 });
 
+export const seriesStrokeLight = stylex.create({
+  s1: { stroke: `color-mix(in oklab, ${charts.series1} 80%, ${colors.bgBase})` },
+  s2: { stroke: `color-mix(in oklab, ${charts.series2} 80%, ${colors.bgBase})` },
+  s3: { stroke: `color-mix(in oklab, ${charts.series3} 80%, ${colors.bgBase})` },
+  s4: { stroke: `color-mix(in oklab, ${charts.series4} 80%, ${colors.bgBase})` },
+  s5: { stroke: `color-mix(in oklab, ${charts.series5} 80%, ${colors.bgBase})` },
+  s6: { stroke: `color-mix(in oklab, ${charts.series6} 80%, ${colors.bgBase})` },
+  s7: { stroke: `color-mix(in oklab, ${charts.series7} 80%, ${colors.bgBase})` },
+  s8: { stroke: `color-mix(in oklab, ${charts.series8} 80%, ${colors.bgBase})` },
+});
+
 export const seriesFill = stylex.create({
   s1: { fill: charts.series1 },
   s2: { fill: charts.series2 },
@@ -477,6 +488,17 @@ const STROKE_SLOTS = [
   seriesStroke.s8,
 ];
 
+const STROKE_LIGHT_SLOTS = [
+  seriesStrokeLight.s1,
+  seriesStrokeLight.s2,
+  seriesStrokeLight.s3,
+  seriesStrokeLight.s4,
+  seriesStrokeLight.s5,
+  seriesStrokeLight.s6,
+  seriesStrokeLight.s7,
+  seriesStrokeLight.s8,
+];
+
 const FILL_SLOTS = [
   seriesFill.s1,
   seriesFill.s2,
@@ -512,6 +534,10 @@ export function resolveColorSlot(item: { colorIndex?: number }, fallbackIndex: n
 
 export function strokeSlot(index: number): (typeof STROKE_SLOTS)[number] {
   return STROKE_SLOTS[normalizeSlot(index)];
+}
+
+export function lightStrokeSlot(index: number): (typeof STROKE_LIGHT_SLOTS)[number] {
+  return STROKE_LIGHT_SLOTS[normalizeSlot(index)];
 }
 
 export function fillSlot(index: number): (typeof FILL_SLOTS)[number] {

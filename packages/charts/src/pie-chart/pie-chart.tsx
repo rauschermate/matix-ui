@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { arcLinePath } from '../core/arc';
@@ -9,13 +9,15 @@ import { degreesToRadians, polarToCartesian } from '../core/polar';
 import type {
   ChartAccessibilityProps,
   ChartDatum,
+  ChartFill,
   ChartFormatters,
   ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { lightStrokeSlot, resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { SeriesGradientDefs, seriesGradientUrl } from '../internal/fill';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
@@ -27,10 +29,14 @@ import { styles as localStyles } from './pie-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
+export type PieFill = ChartFill;
+
 export interface PieChartProps
   extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Slices. Non-positive values are skipped. */
   data: readonly ChartDatum[];
+  /** Slice paint treatment. Default `'solid'`. */
+  fill?: PieFill;
   /** SVG height in px. Width is measured from the container. Default 280. */
   height?: number;
   /**
@@ -88,6 +94,7 @@ interface SliceMark {
  */
 export function PieChart({
   data,
+  fill = 'solid',
   width: controlledWidth,
   initialWidth,
   height = 280,
@@ -131,6 +138,7 @@ export function PieChart({
           width={width}
           height={height}
           data={data}
+          fill={fill}
           innerRadius={innerRadius}
           paddingAngle={paddingAngle}
           startAngle={startAngle}
@@ -153,6 +161,7 @@ interface PieChartInnerProps {
   width: number;
   height: number;
   data: readonly ChartDatum[];
+  fill: PieFill;
   innerRadius: number;
   paddingAngle: number;
   startAngle: number;
@@ -170,6 +179,7 @@ function PieChartInner({
   width,
   height,
   data,
+  fill,
   innerRadius,
   paddingAngle,
   startAngle,
@@ -189,6 +199,8 @@ function PieChartInner({
 
   const [hoverIndex, setHover] = useHoverTarget();
   const hovered = hoverIndex != null ? slices.find((s) => s.index === hoverIndex) : undefined;
+  const gradientId = useId().replace(/:/g, '');
+  const colorSlots = data.map((datum, index) => resolveColorSlot(datum, index));
 
   const legendSeries: ChartSeries[] = data.map((d, index) => ({
     id: d.id,
@@ -214,17 +226,28 @@ function PieChartInner({
           {...stylex.props(styles.svg)}
           {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
         >
+          {fill === 'gradient' && (
+            <defs>
+              <SeriesGradientDefs id={gradientId} colorSlots={colorSlots} />
+            </defs>
+          )}
           <g aria-hidden="true">
             {slices.map((slice) => (
               <path
                 key={slice.key}
                 d={slice.d}
                 pathLength={1}
+                stroke={
+                  fill === 'gradient'
+                    ? seriesGradientUrl(gradientId, colorSlots[slice.index])
+                    : undefined
+                }
                 {...(showTooltip ? { onPointerMove: () => setHover(slice.index) } : {})}
                 {...stylex.props(
                   localStyles.slice,
                   localStyles.sliceWidth(slice.thickness),
-                  strokeSlot(resolveColorSlot(data[slice.index], slice.index)),
+                  fill === 'solid' && strokeSlot(colorSlots[slice.index]),
+                  fill === 'light' && lightStrokeSlot(colorSlots[slice.index]),
                   // One continuous clockwise wipe: each slice fills during its
                   // own back-to-back window of the shared sweep. The windows are
                   // sized from the eased timeline, so the hand slows into the

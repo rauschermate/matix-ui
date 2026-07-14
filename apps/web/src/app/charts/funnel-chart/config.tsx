@@ -1,6 +1,7 @@
 'use client';
 
 import { FunnelChart } from '@matix/charts/funnel-chart';
+import type { FunnelFill } from '@matix/charts/funnel-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -17,6 +18,13 @@ const data = [
 ];
 
 const controls: ControlSpec[] = [
+  {
+    type: 'select',
+    prop: 'fill',
+    label: 'Fill',
+    options: ['solid', 'light', 'gradient'],
+    defaultValue: 'solid',
+  },
   { type: 'boolean', prop: 'showLabels', label: 'Show labels', defaultValue: true },
   { type: 'boolean', prop: 'showLegend', label: 'Show legend', defaultValue: false },
   {
@@ -47,6 +55,7 @@ function renderFunnel(values: ControlValues, dataset: typeof data) {
   return (
     <FunnelChart
       data={dataset}
+      fill={values.fill as FunnelFill}
       showLabels={values.showLabels as boolean}
       showLegend={values.showLegend as boolean}
       height={values.height as number}

@@ -20,6 +20,18 @@ describe('Treemap', () => {
     expect(cellRects(container)).toHaveLength(4);
   });
 
+  it('defaults to light cells and supports solid and gradient treatments', () => {
+    const { container, rerender } = render(<Treemap data={storage} animate={false} />);
+    const lightClass = cellRects(container)[0].getAttribute('class');
+
+    rerender(<Treemap data={storage} fill="solid" animate={false} />);
+    expect(cellRects(container)[0].getAttribute('class')).not.toBe(lightClass);
+
+    rerender(<Treemap data={storage} fill="gradient" animate={false} />);
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(4);
+    expect(cellRects(container)[0].getAttribute('fill')).toMatch(/^url\(#.+\)$/);
+  });
+
   it('skips non-positive values', () => {
     const { container } = render(
       <Treemap

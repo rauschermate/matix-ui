@@ -17,6 +17,9 @@ Stages render top to bottom in the order you pass them — the funnel never
 re-sorts, so a classic signup funnel reads Visits → Signups → Activated →
 Paid.
 
+Segments default to `solid`; choose `light` or `gradient` when the funnel
+needs a lower-emphasis or dimensional treatment.
+
 ```tsx live
 <FunnelChart
   data={[
@@ -51,6 +54,7 @@ the labels are no longer naming each stage.
 | Prop           | Type                    | Default | Description                                                                        |
 | -------------- | ----------------------- | ------- | ---------------------------------------------------------------------------------- |
 | `data`         | `readonly ChartDatum[]` | —       | Stages, rendered top to bottom in the given order; non-positive values are skipped |
+| `fill`         | `ChartFill`             | `solid` | Segment treatment: `solid`, `light`, or `gradient`                                 |
 | `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                                 |
 | `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                                      |
 | `height`       | `number`                | `280`   | SVG height in px — width is measured from the container                            |

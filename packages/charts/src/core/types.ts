@@ -41,6 +41,9 @@ export interface ChartFormattingProps {
   formatters?: ChartFormatters;
 }
 
+/** Shared paint treatment for categorical chart marks. */
+export type ChartFill = 'solid' | 'light' | 'gradient';
+
 /** A finite datum. X values must be homogeneous and ascending; `y: null` renders a gap. */
 export interface ChartPoint {
   x: number | Date;

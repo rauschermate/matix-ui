@@ -17,6 +17,9 @@ Each datum draws as a ring — a low-emphasis full-sweep track behind a
 value-proportional arc. The first datum renders as the outermost ring, and
 every ring shares the same `max` scale.
 
+Value arcs default to `solid`; `light` and `gradient` use the same categorical
+paint treatments as bar, pie, and donut charts.
+
 ```tsx live
 <RadialBarChart
   data={[
@@ -45,6 +48,7 @@ A single datum with a wide `startAngle`/`endAngle` sweep reads as a gauge.
 | Prop           | Type                    | Default | Description                                                                      |
 | -------------- | ----------------------- | ------- | -------------------------------------------------------------------------------- |
 | `data`         | `readonly ChartDatum[]` | —       | Rings, first datum outermost; non-positive values render only the track          |
+| `fill`         | `ChartFill`             | `solid` | Value-arc treatment: `solid`, `light`, or `gradient`                             |
 | `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                               |
 | `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                                    |
 | `height`       | `number`                | `280`   | SVG height in px — width is measured from the container                          |

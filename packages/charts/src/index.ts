@@ -13,13 +13,13 @@ export type { BarChartProps, BarFill, BarSeries } from './bar-chart';
 export { Sparkline } from './sparkline';
 export type { SparklineProps } from './sparkline';
 export { PieChart } from './pie-chart';
-export type { PieChartProps } from './pie-chart';
+export type { PieChartProps, PieFill } from './pie-chart';
 export { RadialBarChart } from './radial-bar-chart';
-export type { RadialBarChartProps } from './radial-bar-chart';
+export type { RadialBarChartProps, RadialBarFill } from './radial-bar-chart';
 export { Treemap } from './treemap';
-export type { TreemapProps } from './treemap';
+export type { TreemapFill, TreemapProps } from './treemap';
 export { FunnelChart } from './funnel-chart';
-export type { FunnelChartProps } from './funnel-chart';
+export type { FunnelChartProps, FunnelFill } from './funnel-chart';
 export { RadarChart } from './radar-chart';
 export type { RadarChartProps, RadarSeries } from './radar-chart';
 export { Sankey } from './sankey';
@@ -29,6 +29,7 @@ export type {
   ChartDatum,
   ChartFormatterContext,
   ChartFormatters,
+  ChartFill,
   ChartFormattingProps,
   ChartPoint,
   ChartSeries,

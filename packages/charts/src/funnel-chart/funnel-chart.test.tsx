@@ -25,6 +25,18 @@ describe('FunnelChart', () => {
     expect(funnelPaths(container)).toHaveLength(4);
   });
 
+  it('supports solid, light, and gradient segment treatments', () => {
+    const { container, rerender } = render(<FunnelChart data={signups} animate={false} />);
+    const solidClass = funnelPaths(container)[0].getAttribute('class');
+
+    rerender(<FunnelChart data={signups} fill="light" animate={false} />);
+    expect(funnelPaths(container)[0].getAttribute('class')).not.toBe(solidClass);
+
+    rerender(<FunnelChart data={signups} fill="gradient" animate={false} />);
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(4);
+    expect(funnelPaths(container)[0].getAttribute('fill')).toMatch(/^url\(#.+\)$/);
+  });
+
   it('skips non-positive and non-finite values', () => {
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(

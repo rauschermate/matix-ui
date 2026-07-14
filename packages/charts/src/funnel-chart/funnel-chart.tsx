@@ -1,19 +1,27 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { formatChartCategory, formatChartValue } from '../core/format';
 import type {
   ChartAccessibilityProps,
   ChartDatum,
+  ChartFill,
   ChartFormatters,
   ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
-import { fillSlot, resolveColorSlot, styles } from '../internal/chart.styles';
+import {
+  fillSlot,
+  lightSlot,
+  resolveColorSlot,
+  strokeSlot,
+  styles,
+} from '../internal/chart.styles';
+import { SeriesGradientDefs, seriesGradientUrl } from '../internal/fill';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
@@ -25,6 +33,8 @@ import { styles as localStyles } from './funnel-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
+export type FunnelFill = ChartFill;
+
 export interface FunnelChartProps
   extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /**
@@ -33,6 +43,8 @@ export interface FunnelChartProps
    * values are skipped.
    */
   data: readonly ChartDatum[];
+  /** Segment paint treatment. Default `'solid'`. */
+  fill?: FunnelFill;
   /** SVG height in px. Width is measured from the container. Default 280. */
   height?: number;
   /** Stage labels + values in a right gutter. Default true. */
@@ -74,6 +86,7 @@ interface FunnelMark {
  */
 export function FunnelChart({
   data,
+  fill = 'solid',
   width: controlledWidth,
   initialWidth,
   height = 280,
@@ -114,6 +127,7 @@ export function FunnelChart({
           width={width}
           height={height}
           data={data}
+          fill={fill}
           showLabels={showLabels}
           showTooltip={showTooltip}
           showLegend={showLegend}
@@ -133,6 +147,7 @@ interface FunnelChartInnerProps {
   width: number;
   height: number;
   data: readonly ChartDatum[];
+  fill: FunnelFill;
   showLabels: boolean;
   showTooltip: boolean;
   showLegend: boolean;
@@ -147,6 +162,7 @@ function FunnelChartInner({
   width,
   height,
   data,
+  fill,
   showLabels,
   showTooltip,
   showLegend,
@@ -163,6 +179,8 @@ function FunnelChartInner({
 
   const [hoverIndex, setHover] = useHoverTarget();
   const hovered = hoverIndex != null ? marks.find((m) => m.index === hoverIndex) : undefined;
+  const gradientId = useId().replace(/:/g, '');
+  const colorSlots = data.map((datum, index) => resolveColorSlot(datum, index));
 
   const legendSeries: ChartSeries[] = data.map((d, index) => ({
     id: d.id,
@@ -189,15 +207,28 @@ function FunnelChartInner({
           {...stylex.props(styles.svg)}
           {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
         >
+          {fill === 'gradient' && (
+            <defs>
+              <SeriesGradientDefs id={gradientId} colorSlots={colorSlots} />
+            </defs>
+          )}
           <g aria-hidden="true">
             {marks.map((mark, i) => (
               <path
                 key={mark.key}
                 d={mark.d}
+                fill={
+                  fill === 'gradient'
+                    ? seriesGradientUrl(gradientId, colorSlots[mark.index])
+                    : undefined
+                }
                 {...(showTooltip ? { onPointerMove: () => setHover(mark.index) } : {})}
                 {...stylex.props(
                   styles.bar,
-                  fillSlot(resolveColorSlot(data[mark.index], mark.index)),
+                  fill === 'solid' && fillSlot(colorSlots[mark.index]),
+                  fill === 'light' && lightSlot(colorSlots[mark.index]),
+                  fill !== 'solid' && strokeSlot(colorSlots[mark.index]),
+                  fill !== 'solid' && styles.barOutlined,
                   animate && localStyles.funnelEnter,
                   animate && styles.enterDelay(Math.min(i * 60, 300)),
                 )}

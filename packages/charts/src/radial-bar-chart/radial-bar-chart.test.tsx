@@ -25,6 +25,18 @@ describe('RadialBarChart', () => {
     expect(ringPaths(container)).toHaveLength(6);
   });
 
+  it('supports solid, light, and gradient value-arc treatments', () => {
+    const { container, rerender } = render(<RadialBarChart data={metrics} animate={false} />);
+    const solidClass = ringPaths(container)[1].getAttribute('class');
+
+    rerender(<RadialBarChart data={metrics} fill="light" animate={false} />);
+    expect(ringPaths(container)[1].getAttribute('class')).not.toBe(solidClass);
+
+    rerender(<RadialBarChart data={metrics} fill="gradient" animate={false} />);
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(3);
+    expect(ringPaths(container)[1].getAttribute('stroke')).toMatch(/^url\(#.+\)$/);
+  });
+
   it('renders only a track for non-positive or non-finite values', () => {
     const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(

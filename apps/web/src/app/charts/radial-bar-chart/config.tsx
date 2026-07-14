@@ -1,6 +1,7 @@
 'use client';
 
 import { RadialBarChart } from '@matix/charts/radial-bar-chart';
+import type { RadialBarFill } from '@matix/charts/radial-bar-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -17,6 +18,13 @@ const data = [
 ];
 
 const controls: ControlSpec[] = [
+  {
+    type: 'select',
+    prop: 'fill',
+    label: 'Fill',
+    options: ['solid', 'light', 'gradient'],
+    defaultValue: 'solid',
+  },
   {
     type: 'number',
     prop: 'startAngle',
@@ -73,6 +81,7 @@ function renderRadialBarChart(values: ControlValues) {
   return (
     <RadialBarChart
       data={data}
+      fill={values.fill as RadialBarFill}
       startAngle={values.startAngle as number}
       endAngle={values.endAngle as number}
       max={values.max as number}

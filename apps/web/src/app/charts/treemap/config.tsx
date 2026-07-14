@@ -1,6 +1,7 @@
 'use client';
 
 import { Treemap } from '@matix/charts/treemap';
+import type { TreemapFill } from '@matix/charts/treemap';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -19,6 +20,13 @@ const data = [
 ];
 
 const controls: ControlSpec[] = [
+  {
+    type: 'select',
+    prop: 'fill',
+    label: 'Fill',
+    options: ['solid', 'light', 'gradient'],
+    defaultValue: 'light',
+  },
   {
     type: 'number',
     prop: 'height',
@@ -49,6 +57,7 @@ function renderChart(values: ControlValues) {
   return (
     <Treemap
       data={data}
+      fill={values.fill as TreemapFill}
       height={values.height as number}
       showLabels={values.showLabels as boolean}
       showTooltip={values.showTooltip as boolean}

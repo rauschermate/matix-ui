@@ -13,6 +13,10 @@ import { Treemap } from '@matix/charts/treemap';
 
 ## Usage
 
+Treemap cells default to `light` so labels remain dominant. `solid` and
+`gradient` are available for denser visual emphasis, and every treatment has a
+subtle CSS-only hover response.
+
 ```tsx live
 <Treemap
   data={[
@@ -48,6 +52,7 @@ identity — useful when cells are numerous and small.
 | Prop           | Type                    | Default | Description                                                     |
 | -------------- | ----------------------- | ------- | --------------------------------------------------------------- |
 | `data`         | `readonly ChartDatum[]` | —       | Cells; non-positive values are skipped                          |
+| `fill`         | `ChartFill`             | `light` | Cell treatment: `solid`, `light`, or `gradient`                 |
 | `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR              |
 | `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                   |
 | `height`       | `number`                | `280`   | SVG height in px — width is measured from the container         |
@@ -82,7 +87,7 @@ positions. Colors follow input order unless a datum pins a `colorIndex`.
 - Up to 20 rendered cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
 - Cell marks and inline labels remain `aria-hidden`; the chart is one image target and the table carries cell values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
-- Cell fills are soft tints with a series-colored border, keeping inline labels at body-text contrast in both color schemes.
+- The `light` treatment uses a lower tint than bar marks because treemap cells carry text. A series-colored border keeps identity, and all fill modes retain the hover cue.
 
 ## Server rendering
 

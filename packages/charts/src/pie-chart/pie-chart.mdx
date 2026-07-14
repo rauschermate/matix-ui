@@ -13,6 +13,9 @@ import { PieChart } from '@matix/charts/pie-chart';
 
 ## Usage
 
+Pie and donut charts default to `solid`. Use `fill="light"` for a quieter
+palette or `fill="gradient"` for subtle depth.
+
 ```tsx live
 <PieChart
   data={[
@@ -64,6 +67,7 @@ disc into a partial ring — a half-donut summary, for example.
 | Prop           | Type                    | Default | Description                                                       |
 | -------------- | ----------------------- | ------- | ----------------------------------------------------------------- |
 | `data`         | `readonly ChartDatum[]` | —       | Slices; non-positive values are skipped                           |
+| `fill`         | `ChartFill`             | `solid` | Slice treatment: `solid`, `light`, or `gradient`                  |
 | `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                |
 | `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                     |
 | `height`       | `number`                | `280`   | SVG height in px — width is measured from the container           |
