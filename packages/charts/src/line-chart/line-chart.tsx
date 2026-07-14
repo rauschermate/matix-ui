@@ -18,7 +18,7 @@ import { Grid, XAxis, YAxis } from '../internal/axes';
 import { resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
 import { Legend } from '../internal/legend';
-import { PlotClip, PlotFrame } from '../internal/plot-frame';
+import { PlotFrame } from '../internal/plot-frame';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
@@ -179,24 +179,33 @@ function LineChartInner({
           {...(showTooltip ? handlers : {})}
         >
           <defs>
-            <PlotClip id={clipId} plot={plot} />
+            {series.map((s, i) => (
+              <clipPath key={s.id} id={`${clipId}-s${i}`}>
+                <rect
+                  x={plot.left}
+                  y={plot.top}
+                  width={plot.width}
+                  height={plot.height}
+                  {...stylex.props(
+                    animate && styles.cartesianRevealEnter,
+                    animate && styles.enterDelay(Math.min(i * 45, 180)),
+                  )}
+                />
+              </clipPath>
+            ))}
           </defs>
           {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
           {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
           {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
-          <g aria-hidden="true" clipPath={`url(#${clipId})`}>
+          <g aria-hidden="true">
             {series.map((s, i) => (
-              <path
-                key={s.id}
-                d={linePaths[i]}
-                pathLength={animate ? 1 : undefined}
-                {...stylex.props(
-                  styles.line,
-                  strokeSlot(resolveColorSlot(s, i)),
-                  animate && styles.lineEnter,
-                )}
-              />
+              <g key={s.id} clipPath={`url(#${clipId}-s${i})`}>
+                <path
+                  d={linePaths[i]}
+                  {...stylex.props(styles.line, strokeSlot(resolveColorSlot(s, i)))}
+                />
+              </g>
             ))}
           </g>
 

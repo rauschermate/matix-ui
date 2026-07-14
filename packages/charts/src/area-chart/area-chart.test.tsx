@@ -54,6 +54,15 @@ describe('AreaChart', () => {
     expect(container.querySelectorAll('path')).toHaveLength(2);
   });
 
+  it('reveals each series fill and edge through one shared clip', () => {
+    const { container } = render(<AreaChart series={[teamA, teamB]} />);
+    const seriesGroups = container.querySelectorAll('svg g[clip-path]');
+
+    expect(container.querySelectorAll('clipPath rect')).toHaveLength(2);
+    expect(seriesGroups).toHaveLength(2);
+    for (const group of seriesGroups) expect(group.querySelectorAll('path')).toHaveLength(2);
+  });
+
   it('gradient fill (default) renders per-series linearGradient defs and url() fills', () => {
     const { container } = render(<AreaChart series={[teamA, teamB]} animate={false} />);
     const gradients = container.querySelectorAll('linearGradient');

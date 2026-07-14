@@ -27,7 +27,7 @@ import {
 } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
 import { Legend } from '../internal/legend';
-import { PlotClip, PlotFrame } from '../internal/plot-frame';
+import { PlotFrame } from '../internal/plot-frame';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
@@ -249,7 +249,20 @@ function AreaChartInner({
           {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
           <defs>
-            <PlotClip id={clipId} plot={plot} />
+            {series.map((s, i) => (
+              <clipPath key={s.id} id={`${clipId}-s${i}`}>
+                <rect
+                  x={plot.left}
+                  y={plot.top}
+                  width={plot.width}
+                  height={plot.height}
+                  {...stylex.props(
+                    animate && styles.cartesianRevealEnter,
+                    animate && styles.enterDelay(Math.min(i * 45, 180)),
+                  )}
+                />
+              </clipPath>
+            ))}
             {fill === 'gradient' && (
               <>
                 {gradientSlots.map((slot) => (
@@ -270,14 +283,14 @@ function AreaChartInner({
           </defs>
 
           {/* Series in index order: earlier series paint below later ones. */}
-          <g aria-hidden="true" clipPath={`url(#${clipId})`}>
+          <g aria-hidden="true">
             {series.map((s, i) => (
-              <g key={s.id}>
+              <g key={s.id} clipPath={`url(#${clipId}-s${i})`}>
                 {fill === 'gradient' ? (
                   <path
                     d={geom[i].fill}
                     fill={`url(#${gradientId}-s${colorSlots[i]})`}
-                    {...stylex.props(styles.areaNoStroke, animate && styles.fadeEnter)}
+                    {...stylex.props(styles.areaNoStroke)}
                   />
                 ) : (
                   <path
@@ -285,19 +298,10 @@ function AreaChartInner({
                     {...stylex.props(
                       fill === 'solid' ? lightSlot(colorSlots[i]) : fillSlot(colorSlots[i]),
                       fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
-                      animate && styles.fadeEnter,
                     )}
                   />
                 )}
-                <path
-                  d={geom[i].line}
-                  pathLength={animate ? 1 : undefined}
-                  {...stylex.props(
-                    styles.line,
-                    strokeSlot(colorSlots[i]),
-                    animate && styles.lineEnter,
-                  )}
-                />
+                <path d={geom[i].line} {...stylex.props(styles.line, strokeSlot(colorSlots[i]))} />
               </g>
             ))}
           </g>

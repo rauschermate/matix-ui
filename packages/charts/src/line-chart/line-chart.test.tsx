@@ -75,6 +75,16 @@ describe('LineChart', () => {
     }
   });
 
+  it('reveals each animated series through its own plot-sized clip', () => {
+    const { container } = render(<LineChart series={[revenue, cost]} />);
+    const clips = container.querySelectorAll('clipPath rect');
+    const seriesGroups = container.querySelectorAll('svg g[clip-path]');
+
+    expect(clips).toHaveLength(2);
+    expect(seriesGroups).toHaveLength(2);
+    expect(seriesGroups[0].querySelector('path')).not.toHaveAttribute('pathLength');
+  });
+
   it('exposes an accessible role and label', () => {
     render(<LineChart series={[revenue]} label="Weekly revenue" />);
     const svg = screen.getByRole('img');

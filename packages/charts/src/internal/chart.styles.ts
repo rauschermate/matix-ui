@@ -9,12 +9,17 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
-// Enter animations. Charts are content, not chrome — draw-in runs at
+// Enter animations. Charts are content, not chrome — entry motion runs at
 // durationLazy (500ms), the ceiling of the motion scale, because the eye
-// follows the line; anything faster reads as a flicker.
+// follows the data; anything faster reads as a flicker.
 const drawIn = stylex.keyframes({
   from: { strokeDashoffset: 1 },
   to: { strokeDashoffset: 0 },
+});
+
+const revealX = stylex.keyframes({
+  from: { transform: 'scaleX(0)' },
+  to: { transform: 'scaleX(1)' },
 });
 
 const fadeIn = stylex.keyframes({
@@ -114,6 +119,22 @@ export const styles = stylex.create({
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
+    animationFillMode: 'both',
+  },
+
+  // Applied to a plot-sized rect inside a clipPath. Revealing through a clip
+  // keeps line width stable and lets an area's fill + top edge move as one.
+  cartesianRevealEnter: {
+    transformBox: 'fill-box',
+    transformOrigin: 'left',
+    animationName: revealX,
+    animationDuration: {
+      default: motion.durationLazy,
+      [NO_MOTION]: '0s',
+    },
+    // Less front-loaded than easingEnter: the reveal remains legible across
+    // the full x range instead of drawing most of the chart in its first beat.
+    animationTimingFunction: motion.easingDefault,
     animationFillMode: 'both',
   },
 
