@@ -15,7 +15,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { compareBenchmarks, formatReport } from './check-bench-regression.mjs';
+import {
+  compareBenchmarks,
+  detectAffectedBenchmarkPackages,
+  formatReport,
+  scopeBenchmarkComparison,
+} from './check-bench-regression.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./check-bench-regression.mjs', import.meta.url));
 
@@ -166,6 +171,47 @@ test('formatReport lists regressions by key and labels noise', () => {
   const noisyText = formatReport(compareBenchmarks(base, noisyHead));
   assert.match(noisyText, /\[noise\]/);
   assert.match(noisyText, /median stable/);
+});
+
+// --- changed-package scope (v4) ---------------------------------------
+
+test('charts-only changes scope regressions to chart benchmarks', () => {
+  const affected = detectAffectedBenchmarkPackages([
+    'packages/charts/src/core/cartesian.bench.ts',
+    'docs/charts-implementation-review.md',
+  ]);
+  assert.deepEqual([...affected], ['charts']);
+
+  const base = report([bench('render', 1.0)]);
+  const head = report([bench('render', 1.5)]);
+  const comparison = scopeBenchmarkComparison(compareBenchmarks(base, head), affected);
+  assert.equal(comparison.regressions.length, 0);
+  assert.deepEqual(comparison.results[0].noise, ['outside changed package scope']);
+  assert.match(formatReport(comparison), /Changed-package scope: charts/);
+});
+
+test('component changes keep component regressions in scope', () => {
+  const affected = detectAffectedBenchmarkPackages(['packages/components/src/button/button.tsx']);
+  const base = report([bench('render', 1.0)]);
+  const head = report([bench('render', 1.5)]);
+  const comparison = scopeBenchmarkComparison(compareBenchmarks(base, head), affected);
+  assert.equal(comparison.regressions.length, 1);
+});
+
+test('shared runtime changes keep every benchmark package in scope', () => {
+  assert.equal(detectAffectedBenchmarkPackages(['packages/core/src/index.ts']), null);
+  assert.equal(detectAffectedBenchmarkPackages(['packages/tokens/src/colors.stylex.ts']), null);
+  assert.equal(detectAffectedBenchmarkPackages(['bun.lock']), null);
+});
+
+test('docs-only changes cannot fail benchmark noise', () => {
+  const affected = detectAffectedBenchmarkPackages(['docs/matix-ui-design-doc.md']);
+  assert.equal(affected.size, 0);
+
+  const { base, head } = suitePair(10, 0.5, () => 1.2);
+  const comparison = scopeBenchmarkComparison(compareBenchmarks(base, head), affected);
+  assert.equal(comparison.globalDrift, false);
+  assert.equal(comparison.regressions.length, 0);
 });
 
 // --- suite-wide drift normalization (v3) -------------------------------
