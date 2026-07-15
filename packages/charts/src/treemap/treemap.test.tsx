@@ -99,6 +99,28 @@ describe('Treemap', () => {
     );
   });
 
+  it('reuses a bounded set of gradient definitions for dense secondary data', () => {
+    const data = Array.from({ length: 101 }, (_, index) => ({
+      id: `cell-${index}`,
+      value: 1,
+      secondaryValue: index - 50,
+    }));
+    const { container } = render(
+      <Treemap
+        data={data}
+        width={800}
+        height={400}
+        colorBy="secondaryValue"
+        fill="gradient"
+        showLabels={false}
+        animate={false}
+      />,
+    );
+
+    expect(cellRects(container)).toHaveLength(101);
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(11);
+  });
+
   it('skips non-positive values', () => {
     const { container } = render(
       <Treemap

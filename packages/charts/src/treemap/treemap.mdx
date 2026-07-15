@@ -108,6 +108,9 @@ which keeps aspect ratios close to 1 so areas stay comparable by eye. Input
 order doesn't affect placement — bigger values always claim the better
 positions. Color allocation is explicit through `colorBy`; the secondary scale
 normalizes magnitude against the largest absolute secondary value in the data.
+Solid and light fills remain continuous. Gradient fills reuse eleven perceptual
+steps (five per direction plus neutral), bounding SVG definition count even for
+large datasets.
 
 ## Accessibility
 

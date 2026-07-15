@@ -208,19 +208,34 @@ function TreemapInner({
   const [hoverIndex, setHover] = useHoverTarget();
   const hovered = hoverIndex != null ? cells.find((c) => c.index === hoverIndex) : undefined;
   const gradientId = useId().replace(/:/g, '');
-  const colorSlots = data.map((datum, index) => resolveTreemapColorSlot(datum, index, colorBy));
-  const maxSecondaryMagnitude = maxAbsoluteSecondaryValue(data);
+  const colorSlots = useMemo(
+    () => data.map((datum, index) => resolveTreemapColorSlot(datum, index, colorBy)),
+    [data, colorBy],
+  );
+  const maxSecondaryMagnitude = useMemo(() => maxAbsoluteSecondaryValue(data), [data]);
+  const secondaryGradientBuckets = useMemo(
+    () => data.map((datum) => secondaryGradientBucket(datum.secondaryValue, maxSecondaryMagnitude)),
+    [data, maxSecondaryMagnitude],
+  );
+  const usedSecondaryGradientBuckets = useMemo(
+    () => Array.from(new Set(cells.map((cell) => secondaryGradientBuckets[cell.index]))),
+    [cells, secondaryGradientBuckets],
+  );
 
-  const legendSeries: ChartSeries[] = data.map((d, index) => ({
-    id: d.id,
-    colorIndex: colorSlots[index],
-    label: formatChartCategory(d.label ?? d.id, formatters, {
-      location: 'legend',
-      seriesId: d.id,
-      index,
-    }),
-    data: [],
-  }));
+  const legendSeries: ChartSeries[] = useMemo(
+    () =>
+      data.map((d, index) => ({
+        id: d.id,
+        colorIndex: colorSlots[index],
+        label: formatChartCategory(d.label ?? d.id, formatters, {
+          location: 'legend',
+          seriesId: d.id,
+          index,
+        }),
+        data: [],
+      })),
+    [data, colorSlots, formatters],
+  );
 
   const tooltipRows: TooltipRow[] = [];
   if (hovered) {
@@ -271,10 +286,10 @@ function TreemapInner({
           {fill === 'gradient' && (
             <defs>
               {colorBy === 'secondaryValue' ? (
-                cells.map((cell) => (
+                usedSecondaryGradientBuckets.map((bucket) => (
                   <linearGradient
-                    key={cell.key}
-                    id={`${gradientId}-v${cell.index}`}
+                    key={bucket}
+                    id={secondaryGradientId(gradientId, bucket)}
                     x1="0"
                     y1="0"
                     x2="1"
@@ -282,20 +297,9 @@ function TreemapInner({
                   >
                     <stop
                       offset="0"
-                      stopColor={secondaryFillColor(
-                        cell.secondaryValue,
-                        maxSecondaryMagnitude,
-                        'gradientStart',
-                      )}
+                      stopColor={secondaryBucketFillColor(bucket, 'gradientStart')}
                     />
-                    <stop
-                      offset="1"
-                      stopColor={secondaryFillColor(
-                        cell.secondaryValue,
-                        maxSecondaryMagnitude,
-                        'gradientEnd',
-                      )}
-                    />
+                    <stop offset="1" stopColor={secondaryBucketFillColor(bucket, 'gradientEnd')} />
                   </linearGradient>
                 ))
               ) : (
@@ -322,7 +326,10 @@ function TreemapInner({
                   fill={
                     colorBy === 'secondaryValue'
                       ? fill === 'gradient'
-                        ? `url(#${gradientId}-v${cell.index})`
+                        ? `url(#${secondaryGradientId(
+                            gradientId,
+                            secondaryGradientBuckets[cell.index],
+                          )})`
                         : secondaryFillColor(cell.secondaryValue, maxSecondaryMagnitude, fill)
                       : fill === 'gradient'
                         ? seriesGradientUrl(gradientId, colorSlots[cell.index])
@@ -407,6 +414,7 @@ function TreemapInner({
 /** ~0.55em at 12px — same deterministic estimate as internal/layout.ts. */
 const CHAR_WIDTH = 6.6;
 const CELL_PAD = 8;
+const SECONDARY_GRADIENT_STEPS = 5;
 
 function formatShare(share: number): string {
   const pct = share * 100;
@@ -453,11 +461,19 @@ function secondaryFillColor(
   treatment: SecondaryFillTreatment,
 ): string {
   const tone = secondaryColorTone(value);
+  const ratio = maxMagnitude > 0 ? Math.min(1, Math.abs(value ?? 0) / maxMagnitude) : 0;
+  return secondaryToneFillColor(tone, ratio, treatment);
+}
+
+function secondaryToneFillColor(
+  tone: TooltipColorTone,
+  ratio: number,
+  treatment: SecondaryFillTreatment,
+): string {
   if (tone === 'neutral') {
     return `color-mix(in oklab, ${String(colors.bgMuted)} 65%, ${String(colors.bgBase)})`;
   }
 
-  const ratio = maxMagnitude > 0 ? Math.min(1, Math.abs(value ?? 0) / maxMagnitude) : 0;
   const [low, high] = {
     light: [14, 36],
     solid: [48, 78],
@@ -467,6 +483,26 @@ function secondaryFillColor(
   const strength = Math.round(low + (high - low) * ratio);
   const color = tone === 'positive' ? colors.success : colors.destructive;
   return `color-mix(in oklab, ${String(color)} ${strength}%, ${String(colors.bgBase)})`;
+}
+
+function secondaryGradientBucket(value: number | undefined, maxMagnitude: number): number {
+  const tone = secondaryColorTone(value);
+  if (tone === 'neutral') return 0;
+  const ratio = maxMagnitude > 0 ? Math.min(1, Math.abs(value ?? 0) / maxMagnitude) : 0;
+  const magnitude = Math.max(1, Math.ceil(ratio * SECONDARY_GRADIENT_STEPS));
+  return tone === 'negative' ? -magnitude : magnitude;
+}
+
+function secondaryGradientId(id: string, bucket: number): string {
+  return `${id}-v${bucket + SECONDARY_GRADIENT_STEPS}`;
+}
+
+function secondaryBucketFillColor(
+  bucket: number,
+  treatment: Extract<SecondaryFillTreatment, 'gradientStart' | 'gradientEnd'>,
+): string {
+  const tone = bucket === 0 ? 'neutral' : bucket < 0 ? 'negative' : 'positive';
+  return secondaryToneFillColor(tone, Math.abs(bucket) / SECONDARY_GRADIENT_STEPS, treatment);
 }
 
 function secondaryStrokeColor(value: number | undefined): string {
