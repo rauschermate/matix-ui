@@ -36,6 +36,18 @@ export const styles = stylex.create({
     userSelect: 'none',
   },
 
+  // Solid and gradient cells can cross light and dark palette values. The
+  // opposing accent pair forms a subtle halo around the glyphs in either
+  // color scheme without encoding another data dimension.
+  strongFillText: {
+    fill: colors.accentFg,
+    stroke: colors.accent,
+    strokeWidth: 1.5,
+    strokeLinecap: 'round',
+    strokeLinejoin: 'round',
+    paintOrder: 'stroke fill',
+  },
+
   secondaryNegative: {
     fill: colors.destructive,
   },

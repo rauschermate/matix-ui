@@ -36,6 +36,33 @@ describe('Treemap', () => {
     rerender(<Treemap data={storage} fill="gradient" animate={false} />);
     expect(container.querySelectorAll('linearGradient')).toHaveLength(1);
     expect(cellRects(container)[0].getAttribute('fill')).toMatch(/^url\(#.+\)$/);
+    expect(container.querySelector('linearGradient')).toHaveAttribute(
+      'gradientUnits',
+      'objectBoundingBox',
+    );
+    expect(container.querySelector('linearGradient')).toHaveAttribute('x1', '0%');
+    expect(container.querySelector('linearGradient')).toHaveAttribute('y1', '0%');
+    expect(container.querySelector('linearGradient')).toHaveAttribute('x2', '100%');
+    expect(container.querySelector('linearGradient')).toHaveAttribute('y2', '100%');
+  });
+
+  it('adds a consistent contrast treatment to text on strong fills', () => {
+    const props = {
+      data: performance,
+      formatters: { secondaryValue: (value: number) => `${value}%` },
+      animate: false,
+    } as const;
+    const { container, rerender } = render(<Treemap {...props} />);
+    const textClasses = () =>
+      Array.from(container.querySelectorAll('svg text'), (node) => node.getAttribute('class'));
+    const lightClasses = textClasses();
+
+    rerender(<Treemap {...props} fill="solid" />);
+    const solidClasses = textClasses();
+    expect(solidClasses).not.toEqual(lightClasses);
+
+    rerender(<Treemap {...props} fill="gradient" />);
+    expect(textClasses()).toEqual(solidClasses);
   });
 
   it('uses one color by default and stable ID colors when requested', () => {

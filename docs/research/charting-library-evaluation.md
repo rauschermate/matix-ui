@@ -130,7 +130,7 @@ Scope, decided:
   Radar, Funnel, Treemap, Sankey**, plus horizontal bars. _Shipped._ The
   shared engine grew a polar/arc core (`core/arc.ts`, `core/polar.ts`) and two
   layout algorithms (`core/treemap.ts` squarify, `core/sankey.ts`); the whole
-  package is 33.58KB gz across eleven charts after the July 2026 accessibility,
+  package is 33.68KB gz across eleven charts after the July 2026 accessibility,
   SSR, formatting, color-stability, validation, categorical fill-treatment,
   and Treemap secondary-value additions. Each chart remains under the 5KB
   marginal budget.

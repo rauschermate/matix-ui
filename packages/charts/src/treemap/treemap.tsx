@@ -25,7 +25,7 @@ import {
   styles,
   toneBg,
 } from '../internal/chart.styles';
-import { SeriesGradientDefs, seriesGradientUrl } from '../internal/fill';
+import { diagonalGradientProps, SeriesGradientDefs, seriesGradientUrl } from '../internal/fill';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
 import { PlotFrame } from '../internal/plot-frame';
@@ -290,16 +290,16 @@ function TreemapInner({
                   <linearGradient
                     key={bucket}
                     id={secondaryGradientId(gradientId, bucket)}
-                    x1="0"
-                    y1="0"
-                    x2="1"
-                    y2="1"
+                    {...diagonalGradientProps}
                   >
                     <stop
-                      offset="0"
+                      offset="0%"
                       stopColor={secondaryBucketFillColor(bucket, 'gradientStart')}
                     />
-                    <stop offset="1" stopColor={secondaryBucketFillColor(bucket, 'gradientEnd')} />
+                    <stop
+                      offset="100%"
+                      stopColor={secondaryBucketFillColor(bucket, 'gradientEnd')}
+                    />
                   </linearGradient>
                 ))
               ) : (
@@ -357,7 +357,10 @@ function TreemapInner({
                     x={cell.x + 8}
                     y={cell.y + 18}
                     pointerEvents="none"
-                    {...stylex.props(localStyles.cellLabel)}
+                    {...stylex.props(
+                      localStyles.cellLabel,
+                      fill !== 'light' && localStyles.strongFillText,
+                    )}
                   >
                     {cell.labelText}
                   </text>
@@ -367,7 +370,10 @@ function TreemapInner({
                     x={cell.x + 8}
                     y={cell.y + 34}
                     pointerEvents="none"
-                    {...stylex.props(localStyles.cellValue)}
+                    {...stylex.props(
+                      localStyles.cellValue,
+                      fill !== 'light' && localStyles.strongFillText,
+                    )}
                   >
                     {cell.valueText}
                   </text>
@@ -379,8 +385,9 @@ function TreemapInner({
                     pointerEvents="none"
                     {...stylex.props(
                       localStyles.cellValue,
-                      fill === 'light' &&
-                        secondaryTextStyle(secondaryColorTone(cell.secondaryValue)),
+                      fill === 'light'
+                        ? secondaryTextStyle(secondaryColorTone(cell.secondaryValue))
+                        : localStyles.strongFillText,
                     )}
                   >
                     {cell.secondaryValueText}
