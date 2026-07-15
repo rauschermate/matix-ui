@@ -1151,10 +1151,11 @@ jobs:
 
 > **Amended 2026-07:** budgets recalibrated for 44 components and eleven charts (the original table predates
 > the date pickers, drawer, navigation and pagination components): full library < 60 KB,
-> `@matix/core` < 2.5 KB, and `@matix/charts` < 32 KB total. The chart budget includes
+> `@matix/core` < 2.5 KB, and `@matix/charts` < 34 KB total. The chart budget includes
 > accessible data, deterministic SSR sizing, contextual formatting, stable color
-> slots, and development validation across all eleven charts. The 5 KB per-component
-> and per-chart marginal budgets stand, with documented exceptions in
+> slots, development validation, categorical fill treatments, and Treemap's
+> secondary-value channel across all eleven charts. The 5 KB per-component and
+> per-chart marginal budgets stand, with documented exceptions in
 > `scripts/check-bundle-size.mjs`. The size checker also reports each chart's cold import cost.
 
 | Package                       | Budget (minified + gzipped)                       |
@@ -1162,7 +1163,7 @@ jobs:
 | `@matix/tokens`               | < 0 KB (compiles away)                            |
 | `@matix/core`                 | < 2.5 KB                                          |
 | Any single component          | < 5 KB (excluding peers)                          |
-| `@matix/charts` (per chart)   | < 5 KB marginal; 32 KB package total incl. engine |
+| `@matix/charts` (per chart)   | < 5 KB marginal; 34 KB package total incl. engine |
 | Full library (all components) | < 60 KB                                           |
 
 ---

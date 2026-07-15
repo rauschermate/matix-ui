@@ -28,10 +28,11 @@ const CHART_MARGINAL_BUDGET = 5 * 1024;
 // charts; v1.1 adds pie/donut, radial bar/gauge, radar, funnel, treemap, and
 // sankey — eleven charts sharing one scale/arc/layout engine. The July 2026
 // contract adds accessible data, SSR sizing, contextual formatting, stable
-// color slots, and development validation. The marginal and cold-import
-// numbers are the primary consumer costs; this ceiling caps importing every
-// chart and its shared engine together.
-const CHARTS_TOTAL_BUDGET = 32 * 1024;
+// color slots, development validation, categorical fill treatments, and the
+// Treemap secondary-value channel. The marginal and cold-import numbers are
+// the primary consumer costs; this tight ceiling caps importing every chart
+// and its shared engine together.
+const CHARTS_TOTAL_BUDGET = 34 * 1024;
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 

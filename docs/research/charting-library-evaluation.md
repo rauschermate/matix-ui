@@ -130,9 +130,10 @@ Scope, decided:
   Radar, Funnel, Treemap, Sankey**, plus horizontal bars. _Shipped._ The
   shared engine grew a polar/arc core (`core/arc.ts`, `core/polar.ts`) and two
   layout algorithms (`core/treemap.ts` squarify, `core/sankey.ts`); the whole
-  package is 31.21KB gz across eleven charts after the July 2026 accessibility,
-  SSR, formatting, color-stability, and validation contract additions. Each
-  chart remains under the 5KB marginal budget.
+  package is 33.44KB gz across eleven charts after the July 2026 accessibility,
+  SSR, formatting, color-stability, validation, categorical fill-treatment,
+  and Treemap secondary-value additions. Each chart remains under the 5KB
+  marginal budget.
 - **v2** — canvas tier for the types that genuinely require it (large
   scatter/bubble, dense heatmaps, tick-level candlestick, real-time
   streaming). Renderer choice (uPlot vs custom) decided then; the `uplot`
