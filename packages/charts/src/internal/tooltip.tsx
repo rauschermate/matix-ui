@@ -1,10 +1,14 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
-import { bgSlot, styles } from './chart.styles';
+import { bgSlot, styles, toneBg } from './chart.styles';
+
+export type TooltipColorTone = 'negative' | 'neutral' | 'positive';
 
 export interface TooltipRow {
   seriesIndex: number;
+  colorIndex?: number;
+  colorTone?: TooltipColorTone;
   label: string;
   value: string;
 }
@@ -41,7 +45,12 @@ export function Tooltip({ x, y, containerWidth, title, rows }: TooltipProps) {
       {title != null && <div {...stylex.props(styles.tooltipTitle)}>{title}</div>}
       {rows.map((row) => (
         <div key={row.seriesIndex} {...stylex.props(styles.tooltipRow)}>
-          <span {...stylex.props(styles.swatch, bgSlot(row.seriesIndex))} />
+          <span
+            {...stylex.props(
+              styles.swatch,
+              row.colorTone ? toneBg[row.colorTone] : bgSlot(row.colorIndex ?? row.seriesIndex),
+            )}
+          />
           <span>{row.label}</span>
           <span {...stylex.props(styles.tooltipValue)}>{row.value}</span>
         </div>

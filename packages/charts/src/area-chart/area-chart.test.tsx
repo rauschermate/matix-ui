@@ -54,6 +54,15 @@ describe('AreaChart', () => {
     expect(container.querySelectorAll('path')).toHaveLength(2);
   });
 
+  it('reveals each series fill and edge through one shared clip', () => {
+    const { container } = render(<AreaChart series={[teamA, teamB]} />);
+    const seriesGroups = container.querySelectorAll('svg g[clip-path]');
+
+    expect(container.querySelectorAll('clipPath rect')).toHaveLength(2);
+    expect(seriesGroups).toHaveLength(2);
+    for (const group of seriesGroups) expect(group.querySelectorAll('path')).toHaveLength(2);
+  });
+
   it('gradient fill (default) renders per-series linearGradient defs and url() fills', () => {
     const { container } = render(<AreaChart series={[teamA, teamB]} animate={false} />);
     const gradients = container.querySelectorAll('linearGradient');
@@ -134,6 +143,23 @@ describe('AreaChart', () => {
     const { container } = render(<AreaChart series={[teamA, teamB]} stacked animate={false} />);
     // 2 series × (fill + line).
     expect(container.querySelectorAll('path')).toHaveLength(4);
+  });
+
+  it.each([0, 1])('creates a shared stacked gap when series %i contains null', (gapSeries) => {
+    const gapped = [teamA, teamB].map((item, seriesIndex) => ({
+      ...item,
+      data: item.data.map((point, pointIndex) =>
+        seriesIndex === gapSeries && pointIndex === 1 ? { ...point, y: null } : point,
+      ),
+    }));
+
+    const { container } = render(
+      <AreaChart series={gapped} stacked curve="straight" animate={false} />,
+    );
+
+    for (const path of container.querySelectorAll('path')) {
+      expect(path.getAttribute('d')?.match(/M/g)).toHaveLength(2);
+    }
   });
 
   it('shows each series own value (not the cumulative total) in a stacked tooltip', () => {

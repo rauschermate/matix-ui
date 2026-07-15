@@ -1,4 +1,5 @@
 import type { TimeTickUnit } from './time';
+import type { ChartFormatterContext, ChartFormatters } from './types';
 
 // Formatter construction is expensive; cache per configuration.
 const numberFormats = new Map<string, Intl.NumberFormat>();
@@ -10,7 +11,7 @@ function numberFormat(compact: boolean): Intl.NumberFormat {
   if (!fmt) {
     fmt = new Intl.NumberFormat(undefined, {
       notation: compact ? 'compact' : 'standard',
-      maximumFractionDigits: compact ? 1 : 2,
+      ...(compact ? { maximumFractionDigits: 1 } : { maximumSignificantDigits: 15 }),
     });
     numberFormats.set(key, fmt);
   }
@@ -22,9 +23,45 @@ export function formatTickValue(value: number): string {
   return numberFormat(Math.abs(value) >= 10_000).format(value);
 }
 
-/** Tooltip number: full precision with grouping. */
+/** Tooltip number: up to 15 significant digits with grouping. */
 export function formatValue(value: number): string {
   return numberFormat(false).format(value);
+}
+
+export function formatChartValue(
+  value: number,
+  formatters: ChartFormatters | undefined,
+  context: ChartFormatterContext,
+  fallback: (value: number) => string = formatValue,
+): string {
+  return formatters?.value?.(value, context) ?? fallback(value);
+}
+
+export function formatChartSecondaryValue(
+  value: number,
+  formatters: ChartFormatters | undefined,
+  context: ChartFormatterContext,
+): string {
+  return (
+    formatters?.secondaryValue?.(value, context) ?? formatChartValue(value, formatters, context)
+  );
+}
+
+export function formatChartX(
+  value: number | Date,
+  formatters: ChartFormatters | undefined,
+  context: ChartFormatterContext,
+  fallback: (value: number | Date) => string,
+): string {
+  return formatters?.x?.(value, context) ?? fallback(value);
+}
+
+export function formatChartCategory(
+  value: string,
+  formatters: ChartFormatters | undefined,
+  context: ChartFormatterContext,
+): string {
+  return formatters?.category?.(value, context) ?? value;
 }
 
 const TIME_OPTIONS: Record<TimeTickUnit, Intl.DateTimeFormatOptions> = {

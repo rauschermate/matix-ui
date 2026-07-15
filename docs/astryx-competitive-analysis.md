@@ -28,29 +28,29 @@ on two of them (charts, performance discipline).
 
 ## Side-by-side
 
-| Dimension | matix-ui | Astryx | Edge |
-|---|---|---|---|
-| Components | 43 + 10 charts = 53 | 150+ (99 in `src`) | **Astryx** (3×) |
-| Maturity | ~months, pre-publish | 8 yrs, 13k apps | **Astryx** |
-| Authoring | StyleX, zero-runtime | StyleX | Tie (validates the bet) |
-| Consumer styling | **StyleX-only, `sx` prop, no escape hatch** | className override w/ Tailwind / CSS / CSS-modules | **Astryx** |
-| Themes | 4 *distinctive aesthetics* (Liquid Glass, Neumorph, Claymorphic, Modern) + high-contrast + density | 7 *brand-neutral canvases* (neutral, butter, chocolate, matcha, stone, gothic, y2k) | **Different products** |
-| Charts | 10 types, custom uPlot engine, animated, budget-enforced, production | "canary only," wrapper over a peer engine | **matix** |
-| Bundle discipline | <5KB/component, benchmark ratchet every PR, <60KB total | No public evidence of hard budgets | **matix** |
-| Agent tooling | none (CLI is a `console.log` stub) | CLI (`manifest`, `--dense`, `--json`, `doctor`, `swizzle`, codemods) + **MCP server** | **Astryx** |
-| npm publish | **broken** (no globals.css in dist) | published, ships build plugins | **Astryx** |
-| Headless base | Base UI (`1.0.0-rc.0`) + TanStack — a11y outsourced to MUI team, but RC-version risk | **zero runtime deps** (peerDeps only), 8 yrs in-house a11y | **Philosophical split** (see second pass) |
-| Accessibility | Inherited from Base UI | In-house, heavy investment (APG patterns, live regions, SR announcements, intl keyboard nav) | **Astryx** invests more; matix's answer is credible but inherited |
-| Adoption (2026-07-15) | pre-publish | 9,059 stars, ~59.6k weekly npm downloads, 2.5 wks post-launch | **Astryx** |
+| Dimension             | matix-ui                                                                                           | Astryx                                                                                       | Edge                                                              |
+| --------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Components            | 43 + 10 charts = 53                                                                                | 150+ (99 in `src`)                                                                           | **Astryx** (3×)                                                   |
+| Maturity              | ~months, pre-publish                                                                               | 8 yrs, 13k apps                                                                              | **Astryx**                                                        |
+| Authoring             | StyleX, zero-runtime                                                                               | StyleX                                                                                       | Tie (validates the bet)                                           |
+| Consumer styling      | **StyleX-only, `sx` prop, no escape hatch**                                                        | className override w/ Tailwind / CSS / CSS-modules                                           | **Astryx**                                                        |
+| Themes                | 4 _distinctive aesthetics_ (Liquid Glass, Neumorph, Claymorphic, Modern) + high-contrast + density | 7 _brand-neutral canvases_ (neutral, butter, chocolate, matcha, stone, gothic, y2k)          | **Different products**                                            |
+| Charts                | 10 types, custom uPlot engine, animated, budget-enforced, production                               | "canary only," wrapper over a peer engine                                                    | **matix**                                                         |
+| Bundle discipline     | <5KB/component, benchmark ratchet every PR, <60KB total                                            | No public evidence of hard budgets                                                           | **matix**                                                         |
+| Agent tooling         | none (CLI is a `console.log` stub)                                                                 | CLI (`manifest`, `--dense`, `--json`, `doctor`, `swizzle`, codemods) + **MCP server**        | **Astryx**                                                        |
+| npm publish           | **broken** (no globals.css in dist)                                                                | published, ships build plugins                                                               | **Astryx**                                                        |
+| Headless base         | Base UI (`1.0.0-rc.0`) + TanStack — a11y outsourced to MUI team, but RC-version risk               | **zero runtime deps** (peerDeps only), 8 yrs in-house a11y                                   | **Philosophical split** (see second pass)                         |
+| Accessibility         | Inherited from Base UI                                                                             | In-house, heavy investment (APG patterns, live regions, SR announcements, intl keyboard nav) | **Astryx** invests more; matix's answer is credible but inherited |
+| Adoption (2026-07-15) | pre-publish                                                                                        | 9,059 stars, ~59.6k weekly npm downloads, 2.5 wks post-launch                                | **Astryx**                                                        |
 
 ---
 
 ## Where matix stands out (real, defensible)
 
-1. **Distinctive aesthetics as a product.** Astryx explicitly sells a *neutral canvas
-   so you apply your own brand*. matix themes are the opposite — Liquid Glass /
+1. **Distinctive aesthetics as a product.** Astryx explicitly sells a _neutral canvas
+   so you apply your own brand_. matix themes are the opposite — Liquid Glass /
    Neumorph / Claymorphic are **opinionated looks with taste baked in**. That's a
-   genuinely different offer: Astryx is infrastructure; matix can be *curated style*.
+   genuinely different offer: Astryx is infrastructure; matix can be _curated style_.
    Nobody reaches for Astryx to get a beautiful frosted-glass UI out of the box.
 2. **Charts.** Ahead of Meta today. Their charts are canary wrappers; matix has a real
    animated engine with 10 types and per-chart budgets (chart-v2 animations just
@@ -59,11 +59,11 @@ on two of them (charts, performance discipline).
    benchmark regression gates. Astryx is an enterprise system that almost certainly
    doesn't hold this line. "Tiny and fast" is a marketable niche.
 4. **Not being Meta — for a specific segment.** The trust deficit is real and
-   evidenced (top HN comment: *"Looks good but it's hard to trust Meta at this
-   point"*; the launch thread got just 12 points / 2 comments), but it is **not
+   evidenced (top HN comment: _"Looks good but it's hard to trust Meta at this
+   point"_; the launch thread got just 12 points / 2 comments), but it is **not
    slowing installs** (~60k weekly downloads at week 2.5). So this is not a moat —
    it's a wedge into the indie/craft-dev segment (shadcn's audience), which Astryx
-   has demonstrably *not* captured and which is matix's natural audience anyway.
+   has demonstrably _not_ captured and which is matix's natural audience anyway.
 
 ## Where Astryx is a lot better
 
@@ -71,7 +71,7 @@ on two of them (charts, performance discipline).
    that emits a self-describing `manifest`, `--dense` token-efficient docs, typed
    `--json` envelopes, `doctor`, and codemods. This is their headline and it's
    genuinely excellent. matix's CLI prints "coming soon."
-   **Second-pass nuance:** the MCP surface itself is *small* — a hosted remote server
+   **Second-pass nuance:** the MCP surface itself is _small_ — a hosted remote server
    (`astryx.atmeta.com/mcp`) exposing just two tools, `search(query)` and `get(name)`;
    the rest is generated context files. Parity on the MCP piece is a small,
    well-specified project once a component registry exists — not a moonshot.
@@ -81,7 +81,7 @@ on two of them (charts, performance discipline).
    consumers compile StyleX in their own app. matix's dist ships uncompiled StyleX with
    no globals.css → **matix is currently un-installable.**
 4. **No styling lock-in.** Their bet: StyleX is an implementation detail, override with
-   whatever you use. matix's "StyleX-only, no className" reads as a lock-in *against*
+   whatever you use. matix's "StyleX-only, no className" reads as a lock-in _against_
    where the market leader landed.
 5. **Swizzle.** Eject full component source to own it (shadcn-style), backed by a real
    CLI.
@@ -104,7 +104,7 @@ on two of them (charts, performance discipline).
   Cheap to replicate and high-leverage for agent workflows.
 - **Template-first agent workflow.** Their generated agent docs teach a 3-step loop:
   `template --list` → `template <name> --skeleton` → `component <Name>`. Agents
-  assemble *pages from templates*, then drill into components. matix's existing
+  assemble _pages from templates_, then drill into components. matix's existing
   `blocks/` (nav shells, layouts) are the seed of this — they belong in the library +
   CLI story, not just the docs site.
 - **The Tailwind bridge is an artifact, not an architecture.** Core exports
@@ -119,7 +119,7 @@ Don't be "a smaller Astryx." Pick the wedge Meta structurally can't occupy:
 > distinctive built-in aesthetics.** Astryx is the beige enterprise canvas; matix is the
 > one that already looks good and stays under budget.
 
-Charts + motion + aesthetic themes is a lane where matix leads *today*. Lean all the
+Charts + motion + aesthetic themes is a lane where matix leads _today_. Lean all the
 way in.
 
 ---
@@ -139,7 +139,7 @@ way in.
 ### P1 — press the live advantages
 
 3. **Double down on charts + motion.** More chart types, richer animation, interaction
-   polish. This is where matix is ahead of Meta *right now* — extend the lead while it
+   polish. This is where matix is ahead of Meta _right now_ — extend the lead while it
    exists. _Second-pass update: window confirmed holding — five Astryx releases with
    zero movement on the canary charts/vega packages; their energy is going to
    a11y/forms/templates. The only row with no Astryx velocity — weight it accordingly._
@@ -179,7 +179,7 @@ way in.
 ## The strategic fork worth deciding
 
 **Do you want matix to stay a standalone library, or reposition as a distinctive
-*aesthetic + charts layer* that could even sit alongside / on top of systems like
+_aesthetic + charts layer_ that could even sit alongside / on top of systems like
 Astryx?** Both are viable; they lead to different roadmaps.
 
 - **Standalone:** full P0→P2 path, own the "beautiful + tiny" niche end to end.
@@ -199,24 +199,24 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Scoreboard by family
 
-| Family | matix | Astryx | Verdict |
-|---|:--:|:--:|---|
-| Layout & structure | 2 | 13 | Astryx dominant — matix has almost no layout primitives |
-| Typography & content | 2 | 11 | Astryx dominant |
-| Foundation / primitives | 7 | 15 | Astryx broader; matix covers the essentials |
-| Buttons & actions | 2 | 5 | Astryx broader |
-| Form inputs | 9 | 18 | Astryx much broader (many input variants) |
-| Form structure | 2 | 3 | Parity |
-| Overlays & menus | 7 | 14 | Astryx broader (command palette, hover/context) |
-| Navigation & disclosure | 5 | 11 | Astryx broader (nav shells, pagination) |
-| Data display & feedback | 4 | 7 | Astryx broader; matix's DataTable is richer |
-| Date & time | 3 | 5 | **Different approach** — matix ships pickers, Astryx ships inputs |
-| Charts / data viz | **10** | canary | **matix leads decisively** |
+| Family                  | matix  | Astryx | Verdict                                                           |
+| ----------------------- | :----: | :----: | ----------------------------------------------------------------- |
+| Layout & structure      |   2    |   13   | Astryx dominant — matix has almost no layout primitives           |
+| Typography & content    |   2    |   11   | Astryx dominant                                                   |
+| Foundation / primitives |   7    |   15   | Astryx broader; matix covers the essentials                       |
+| Buttons & actions       |   2    |   5    | Astryx broader                                                    |
+| Form inputs             |   9    |   18   | Astryx much broader (many input variants)                         |
+| Form structure          |   2    |   3    | Parity                                                            |
+| Overlays & menus        |   7    |   14   | Astryx broader (command palette, hover/context)                   |
+| Navigation & disclosure |   5    |   11   | Astryx broader (nav shells, pagination)                           |
+| Data display & feedback |   4    |   7    | Astryx broader; matix's DataTable is richer                       |
+| Date & time             |   3    |   5    | **Different approach** — matix ships pickers, Astryx ships inputs |
+| Charts / data viz       | **10** | canary | **matix leads decisively**                                        |
 
 ### Layout & structure
 
-| matix | Astryx |
-|---|---|
+| matix                 | Astryx                                                                                                                 |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | Separator, ScrollArea | AppShell, Layout, Section, Grid, Stack, HStack, VStack, Center, AspectRatio, Divider, Resizable, OverflowList, Outline |
 
 > **Biggest coverage gap.** matix has no stack/grid/app-shell primitives — it assumes
@@ -225,17 +225,17 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Typography & content
 
-| matix | Astryx |
-|---|---|
+| matix      | Astryx                                                                                              |
+| ---------- | --------------------------------------------------------------------------------------------------- |
 | Code, Kbd* | Heading, Text, Blockquote, Code, CodeBlock, Markdown, Citation, Timestamp, Link, List, MetadataList |
 
 > matix leans on native elements + app typography; Astryx ships a typographic system.
-> `Markdown`/`CodeBlock` matter for AI-output-heavy UIs. _(*Kbd also counts as a primitive.)_
+> `Markdown`/`CodeBlock` matter for AI-output-heavy UIs. _(\*Kbd also counts as a primitive.)_
 
 ### Foundation / primitives
 
-| matix | Astryx |
-|---|---|
+| matix                                                       | Astryx                                                                                                                                           |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Avatar, Badge, Skeleton, Spinner, Kbd, Card, VisuallyHidden | Avatar, AvatarGroup, Badge, Icon, Kbd, Skeleton, Spinner, StatusDot, Thumbnail, Token, VisuallyHidden, Card, ClickableCard, SelectableCard, Item |
 
 > Close on essentials. Astryx adds AvatarGroup, StatusDot, Thumbnail, and card variants
@@ -243,8 +243,8 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Buttons & actions
 
-| matix | Astryx |
-|---|---|
+| matix          | Astryx                                                          |
+| -------------- | --------------------------------------------------------------- |
 | Button, Toggle | Button, ButtonGroup, IconButton, ToggleButton, SegmentedControl |
 
 > matix collapses IconButton into `Button` props. `ButtonGroup` + `SegmentedControl` are
@@ -252,24 +252,24 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Form inputs
 
-| matix | Astryx |
-|---|---|
+| matix                                                                                | Astryx                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Input, Textarea, NumberField, Checkbox, RadioGroup, Switch, Slider, Select, Combobox | TextInput, TextArea, NumberInput, CheckboxInput, CheckboxList, RadioList, Switch, Slider, Selector, MultiSelector, Typeahead, Tokenizer, FileInput, DateInput, DateTimeInput, DateRangeInput, TimeInput, InputGroup |
 
 > Core inputs at parity (naming aside: matix `Combobox` ≈ Astryx `Typeahead`, `Select`
 > ≈ `Selector`). Astryx adds MultiSelector, Tokenizer, FileInput, InputGroup, and a full
-> date/time *input* family.
+> date/time _input_ family.
 
 ### Form structure
 
-| matix | Astryx |
-|---|---|
+| matix       | Astryx                         |
+| ----------- | ------------------------------ |
 | Field, Form | Field, FieldStatus, FormLayout |
 
 ### Overlays & menus
 
-| matix | Astryx |
-|---|---|
+| matix                                                      | Astryx                                                                                                                                              |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Dialog, AlertDialog, Drawer, Popover, Tooltip, Menu, Toast | Dialog, AlertDialog, Popover, HoverCard, Tooltip, Overlay, Layer, Lightbox, Toast, DropdownMenu, ContextMenu, MoreMenu, CommandPalette, PowerSearch |
 
 > matix `Menu` ≈ Astryx `DropdownMenu`. matix uniquely ships `Drawer`. Gaps worth noting:
@@ -277,18 +277,18 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Navigation & disclosure
 
-| matix | Astryx |
-|---|---|
+| matix                                                    | Astryx                                                                                                        |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | NavigationMenu, Breadcrumb, Tabs, Accordion, Collapsible | Breadcrumbs, Pagination, TabList, TopNav, SideNav, MobileNav, NavMenu, NavItem, NavIcon, Toolbar, Collapsible |
 
-> matix uniquely ships `Accordion`. Astryx ships full nav *shells* (Top/Side/Mobile) —
+> matix uniquely ships `Accordion`. Astryx ships full nav _shells_ (Top/Side/Mobile) —
 > matix keeps those as docs-site blocks, not library components. `Pagination` + `Toolbar`
 > are gaps.
 
 ### Data display & feedback
 
-| matix | Astryx |
-|---|---|
+| matix                                              | Astryx                                                           |
+| -------------------------------------------------- | ---------------------------------------------------------------- |
 | Table, DataTable (TanStack), Progress, AlertBanner | Table, TreeList, ProgressBar, EmptyState, Banner, Chat, Carousel |
 
 > matix's `DataTable` (TanStack) is more capable than Astryx's `Table`. Gaps: `TreeList`,
@@ -296,8 +296,8 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Date & time
 
-| matix | Astryx |
-|---|---|
+| matix                                 | Astryx                                                        |
+| ------------------------------------- | ------------------------------------------------------------- |
 | Calendar, DatePicker, DateRangePicker | Calendar, DateInput, DateTimeInput, DateRangeInput, TimeInput |
 
 > **Philosophical split.** matix ships complete popover **pickers**; Astryx ships text
@@ -305,8 +305,8 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Charts / data viz
 
-| matix | Astryx |
-|---|---|
+| matix                                                                                                         | Astryx                                                          |
+| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
 | LineChart, AreaChart, BarChart, Sparkline, PieChart, RadialBarChart, Treemap, FunnelChart, RadarChart, Sankey | `charts` + `vega` — **canary only**, wrapper over a peer engine |
 
 > **matix's clearest lead.** 10 production, animated, budget-enforced chart types vs an
@@ -327,8 +327,8 @@ the deltas.
   (v0.1.1→v0.1.5) at a ~4-day cadence. → P0 urgency up; the pre-default window is
   months, not years.
 - **Organic buzz is strikingly muted:** the HN launch thread got **12 points and
-  2 comments**; top comment: *"Looks good but it's hard to trust Meta at this
-  point."* The indie/craft-dev segment — shadcn's audience, and matix's natural
+  2 comments**; top comment: _"Looks good but it's hard to trust Meta at this
+  point."_ The indie/craft-dev segment — shadcn's audience, and matix's natural
   one — has not been captured. "Not being Meta" is a segment wedge, not a moat.
 
 ### 2. Their agent stack is smaller than it looks — and matchable
@@ -363,7 +363,7 @@ trade, but the RC-version dependency is a fragility to track until Base UI hits 
 ### 5. The Tailwind bridge is a shipped artifact
 
 Core exports `tailwind-theme.css` — their tokens as Tailwind utilities. The matix
-escape hatch (P2.6) can be a *generated file*, not an architecture change.
+escape hatch (P2.6) can be a _generated file_, not an architecture change.
 
 ### 6. The charts window is confirmed holding
 
@@ -375,7 +375,7 @@ matix's clearest lead is stable. P1.3 gets more weight.
 
 Breaking changes in nearly every release (`xdsTokenDefaults`→`tokenDefaults`,
 `active`→`accent` color migration, prop removals). Their own docs flag three risks:
-*APIs may change before 1.0, CLI surface is early, adoption outside Meta unproven.*
+_APIs may change before 1.0, CLI surface is early, adoption outside Meta unproven._
 "Astryx churns, matix is stable" isn't credible while matix is also pre-1.0 — but
 "budgeted, benchmarked, disciplined" is, and this evidence strengthens it.
 

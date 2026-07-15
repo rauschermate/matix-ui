@@ -83,35 +83,46 @@ orientation.
 
 ## API Reference
 
-| Prop          | Type                               | Default      | Description                                                                       |
-| ------------- | ---------------------------------- | ------------ | --------------------------------------------------------------------------------- |
-| `categories`  | `readonly string[]`                | —            | X-axis category labels                                                            |
-| `series`      | `readonly BarSeries[]`             | —            | Bar series; `data` aligns index-by-index with categories                          |
-| `height`      | `number`                           | `280`        | SVG height in px — width is measured from the container                           |
-| `stacked`     | `boolean`                          | `false`      | Stack series per category instead of grouping them                                |
-| `orientation` | `'vertical' \| 'horizontal'`       | `'vertical'` | Grow bars rightward from a left category axis instead of upward from a bottom one |
-| `fill`        | `'solid' \| 'light' \| 'gradient'` | `'solid'`    | Bar paint: plain color, outlined light fill, or subtle diagonal gradient          |
-| `showXAxis`   | `boolean`                          | `true`       | Show the bottom axis                                                              |
-| `showYAxis`   | `boolean`                          | `true`       | Show the left axis                                                                |
-| `showGrid`    | `boolean`                          | `true`       | Show gridlines along the value axis                                               |
-| `showTooltip` | `boolean`                          | `true`       | Show the hover tooltip                                                            |
-| `showLegend`  | `boolean`                          | `true`       | Show the legend when there are 2+ series                                          |
-| `animate`     | `boolean`                          | `true`       | Bars grow from the zero baseline, staggered by category                           |
-| `yDomain`     | `readonly [number, number]`        | —            | Override the computed value-axis extent (x when `orientation` is `'horizontal'`)  |
-| `label`       | `string`                           | —            | Accessible name; defaults to the joined series labels                             |
-| `showLabel`   | `boolean`                          | `false`      | Render `label` as a visible title above the plot                                  |
-| `sx`          | `StyleXStyles`                     | —            | StyleX style override                                                             |
+| Prop           | Type                               | Default      | Description                                                                       |
+| -------------- | ---------------------------------- | ------------ | --------------------------------------------------------------------------------- |
+| `categories`   | `readonly string[]`                | —            | Category labels; dense axes thin and truncate ticks deterministically             |
+| `series`       | `readonly BarSeries[]`             | —            | Bar series; `data` aligns index-by-index with categories                          |
+| `width`        | `number`                           | —            | Controlled layout width; enables deterministic SSR                                |
+| `initialWidth` | `number`                           | —            | SSR width hint replaced by client measurement                                     |
+| `height`       | `number`                           | `280`        | SVG height in px — width is measured from the container                           |
+| `stacked`      | `boolean`                          | `false`      | Stack series per category instead of grouping them                                |
+| `orientation`  | `'vertical' \| 'horizontal'`       | `'vertical'` | Grow bars rightward from a left category axis instead of upward from a bottom one |
+| `fill`         | `'solid' \| 'light' \| 'gradient'` | `'solid'`    | Bar paint: plain color, outlined light fill, or subtle diagonal gradient          |
+| `showXAxis`    | `boolean`                          | `true`       | Show the bottom axis                                                              |
+| `showYAxis`    | `boolean`                          | `true`       | Show the left axis                                                                |
+| `showGrid`     | `boolean`                          | `true`       | Show gridlines along the value axis                                               |
+| `showTooltip`  | `boolean`                          | `true`       | Show the hover tooltip                                                            |
+| `showLegend`   | `boolean`                          | `true`       | Show the legend when there are 2+ series                                          |
+| `animate`      | `boolean`                          | `true`       | Bars grow from the zero baseline, staggered by category                           |
+| `yDomain`      | `readonly [number, number]`        | —            | Override the computed value-axis extent (x when `orientation` is `'horizontal'`)  |
+| `formatters`   | `ChartFormatters`                  | —            | Format values, category ticks, legends, tooltips, and accessible data             |
+| `label`        | `string`                           | —            | Accessible name; defaults to the joined series labels                             |
+| `showLabel`    | `boolean`                          | `false`      | Render `label` as a visible title above the plot                                  |
+| `sx`           | `StyleXStyles`                     | —            | StyleX style override                                                             |
 
 ### `BarSeries`
 
-| Field   | Type                          | Description                                             |
-| ------- | ----------------------------- | ------------------------------------------------------- |
-| `id`    | `string`                      | Stable identity — colors follow this                    |
-| `label` | `string`                      | Legend / tooltip label, falls back to `id`              |
-| `data`  | `readonly (number \| null)[]` | Values aligned with `categories`; `null` renders no bar |
+| Field        | Type                          | Description                                                    |
+| ------------ | ----------------------------- | -------------------------------------------------------------- |
+| `id`         | `string`                      | Stable data identity                                           |
+| `label`      | `string`                      | Legend / tooltip label, falls back to `id`                     |
+| `colorIndex` | `number`                      | Palette slot 0–7; defaults to input order                      |
+| `data`       | `readonly (number \| null)[]` | Finite values aligned with `categories`; `null` renders no bar |
+
+Series arrays must match `categories.length`. Development builds warn with the series id and first invalid index; non-finite values do not render.
 
 ## Accessibility
 
-- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined series labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
-- Axis, grid, and mark elements are `aria-hidden` — the chart's meaning is carried by the accessible name, not by reading individual bars.
-- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
+- `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
+- Categorical datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Axis, grid, and mark elements remain `aria-hidden`; the chart is one image target and the table carries category and series values.
+- The pointer tooltip is supplemental; the hidden or consumer-provided data representation carries its values for assistive technology.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

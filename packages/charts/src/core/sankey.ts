@@ -12,6 +12,8 @@
 export interface SankeyNodeInput {
   id: string;
   label?: string;
+  /** Palette slot (0-7). Defaults to input order. */
+  colorIndex?: number;
 }
 
 export interface SankeyLinkInput {
@@ -26,6 +28,7 @@ export interface SankeyLayoutNode {
   index: number;
   id: string;
   label: string;
+  colorIndex?: number;
   /** Column, 0 = left-most. */
   layer: number;
   x0: number;
@@ -277,6 +280,7 @@ export function computeSankey(
     index: i,
     id: node.id,
     label: node.label ?? node.id,
+    colorIndex: node.colorIndex,
     layer: layer[i],
     x0: x0[i],
     x1: x1[i],

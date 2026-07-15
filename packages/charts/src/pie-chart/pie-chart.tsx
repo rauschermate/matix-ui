@@ -4,22 +4,39 @@ import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { arcLinePath } from '../core/arc';
-import { formatValue } from '../core/format';
+import { formatChartCategory, formatChartValue } from '../core/format';
 import { degreesToRadians, polarToCartesian } from '../core/polar';
-import type { ChartDatum, ChartSeries } from '../core/types';
-import { strokeSlot, styles } from '../internal/chart.styles';
+import type {
+  ChartAccessibilityProps,
+  ChartDatum,
+  ChartFill,
+  ChartFormatters,
+  ChartFormattingProps,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
+import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
+import { lightStrokeSlot, resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { SeriesGradientDefs, seriesGradientUrl } from '../internal/fill';
 import { chartAriaLabel } from '../internal/hover';
 import { Legend } from '../internal/legend';
+import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { validateCategoricalData } from '../internal/validation';
 import { styles as localStyles } from './pie-chart.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface PieChartProps {
+export type PieFill = ChartFill;
+
+export interface PieChartProps
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Slices. Non-positive values are skipped. */
   data: readonly ChartDatum[];
+  /** Slice paint treatment. Default `'solid'`. */
+  fill?: PieFill;
   /** SVG height in px. Width is measured from the container. Default 280. */
   height?: number;
   /**
@@ -77,6 +94,9 @@ interface SliceMark {
  */
 export function PieChart({
   data,
+  fill = 'solid',
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   innerRadius = 0,
   paddingAngle = 0,
@@ -87,16 +107,29 @@ export function PieChart({
   animate = true,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
+  formatters,
   sx,
 }: PieChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  validateCategoricalData('PieChart', data);
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
+  const fallbackLabel = chartAriaLabel(undefined, data);
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel, formatters),
+  });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -105,6 +138,7 @@ export function PieChart({
           width={width}
           height={height}
           data={data}
+          fill={fill}
           innerRadius={innerRadius}
           paddingAngle={paddingAngle}
           startAngle={startAngle}
@@ -112,10 +146,13 @@ export function PieChart({
           showTooltip={showTooltip}
           showLegend={showLegend}
           animate={animate}
-          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, data)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -124,6 +161,7 @@ interface PieChartInnerProps {
   width: number;
   height: number;
   data: readonly ChartDatum[];
+  fill: PieFill;
   innerRadius: number;
   paddingAngle: number;
   startAngle: number;
@@ -133,12 +171,15 @@ interface PieChartInnerProps {
   animate: boolean;
   ariaLabel?: string;
   labelledById?: string;
+  describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 function PieChartInner({
   width,
   height,
   data,
+  fill,
   innerRadius,
   paddingAngle,
   startAngle,
@@ -148,6 +189,8 @@ function PieChartInner({
   animate,
   ariaLabel,
   labelledById,
+  describedById,
+  formatters,
 }: PieChartInnerProps) {
   const slices = useMemo(
     () => computeSlices({ width, height, data, innerRadius, paddingAngle, startAngle, endAngle }),
@@ -156,60 +199,94 @@ function PieChartInner({
 
   const [hoverIndex, setHover] = useHoverTarget();
   const hovered = hoverIndex != null ? slices.find((s) => s.index === hoverIndex) : undefined;
+  const gradientId = useId().replace(/:/g, '');
+  const colorSlots = data.map((datum, index) => resolveColorSlot(datum, index));
 
-  const legendSeries: ChartSeries[] = data.map((d) => ({ id: d.id, label: d.label, data: [] }));
+  const legendSeries: ChartSeries[] = data.map((d, index) => ({
+    id: d.id,
+    colorIndex: d.colorIndex,
+    label: formatChartCategory(d.label ?? d.id, formatters, {
+      location: 'legend',
+      seriesId: d.id,
+      index,
+    }),
+    data: [],
+  }));
 
   return (
     <>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
-      >
-        <g aria-hidden="true">
-          {slices.map((slice) => (
-            <path
-              key={slice.key}
-              d={slice.d}
-              pathLength={1}
-              {...(showTooltip ? { onPointerMove: () => setHover(slice.index) } : {})}
-              {...stylex.props(
-                localStyles.slice,
-                localStyles.sliceWidth(slice.thickness),
-                strokeSlot(slice.index),
-                // One continuous clockwise wipe: each slice fills during its
-                // own back-to-back window of the shared sweep. The windows are
-                // sized from the eased timeline, so the hand slows into the
-                // finish as one motion — no seam or restart between slices.
-                animate && styles.lineEnter,
-                animate &&
-                  localStyles.sweep(
-                    Math.round(slice.enterDelay * SWEEP_MS),
-                    Math.max(1, Math.round(slice.enterDuration * SWEEP_MS)),
-                  ),
-              )}
-            />
-          ))}
-        </g>
-      </svg>
-      {showTooltip && hovered && (
-        <Tooltip
-          x={hovered.centroid.x}
-          y={hovered.centroid.y}
-          containerWidth={width}
-          rows={[
-            {
-              seriesIndex: hovered.index,
-              label: hovered.label,
-              value: `${formatValue(hovered.value)} · ${formatShare(hovered.share)}`,
-            },
-          ]}
-        />
-      )}
+      <PlotFrame>
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? { onPointerLeave: () => setHover(null) } : {})}
+        >
+          {fill === 'gradient' && (
+            <defs>
+              <SeriesGradientDefs id={gradientId} colorSlots={colorSlots} />
+            </defs>
+          )}
+          <g aria-hidden="true">
+            {slices.map((slice) => (
+              <path
+                key={slice.key}
+                d={slice.d}
+                pathLength={1}
+                stroke={
+                  fill === 'gradient'
+                    ? seriesGradientUrl(gradientId, colorSlots[slice.index])
+                    : undefined
+                }
+                {...(showTooltip ? { onPointerMove: () => setHover(slice.index) } : {})}
+                {...stylex.props(
+                  localStyles.slice,
+                  localStyles.sliceWidth(slice.thickness),
+                  fill === 'solid' && strokeSlot(colorSlots[slice.index]),
+                  fill === 'light' && lightStrokeSlot(colorSlots[slice.index]),
+                  // One continuous clockwise wipe: each slice fills during its
+                  // own back-to-back window of the shared sweep. The windows are
+                  // sized from the eased timeline, so the hand slows into the
+                  // finish as one motion — no seam or restart between slices.
+                  animate && styles.lineEnter,
+                  animate &&
+                    localStyles.sweep(
+                      Math.round(slice.enterDelay * SWEEP_MS),
+                      Math.max(1, Math.round(slice.enterDuration * SWEEP_MS)),
+                    ),
+                )}
+              />
+            ))}
+          </g>
+        </svg>
+        {showTooltip && hovered && (
+          <Tooltip
+            x={hovered.centroid.x}
+            y={hovered.centroid.y}
+            containerWidth={width}
+            rows={[
+              {
+                seriesIndex: hovered.index,
+                colorIndex: resolveColorSlot(data[hovered.index], hovered.index),
+                label: formatChartCategory(hovered.label, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                }),
+                value: `${formatChartValue(hovered.value, formatters, {
+                  location: 'tooltip',
+                  seriesId: hovered.key,
+                  index: hovered.index,
+                })} · ${formatShare(hovered.share)}`,
+              },
+            ]}
+          />
+        )}
+      </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
   );

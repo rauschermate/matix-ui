@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, runAxe, screen } from '../test-utils';
 import type { ChartDatum } from '../core/types';
 import { PieChart } from './pie-chart';
@@ -19,7 +19,22 @@ describe('PieChart', () => {
     expect(slicePaths(container)).toHaveLength(3);
   });
 
+  it('supports solid, light, and gradient slice treatments', () => {
+    const { container, rerender } = render(<PieChart data={traffic} animate={false} />);
+    const solidClass = slicePaths(container)[0].getAttribute('class');
+    expect(container.querySelector('linearGradient')).toBeNull();
+
+    rerender(<PieChart data={traffic} fill="light" animate={false} />);
+    expect(slicePaths(container)[0].getAttribute('class')).not.toBe(solidClass);
+    expect(container.querySelector('linearGradient')).toBeNull();
+
+    rerender(<PieChart data={traffic} fill="gradient" animate={false} />);
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(3);
+    expect(slicePaths(container)[0].getAttribute('stroke')).toMatch(/^url\(#.+\)$/);
+  });
+
   it('skips non-positive and non-finite values', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(
       <PieChart
         data={[
@@ -33,6 +48,8 @@ describe('PieChart', () => {
     );
     // Only 'a' survives — a lone full-circle slice.
     expect(slicePaths(container)).toHaveLength(1);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('non-finite value'));
+    warning.mockRestore();
   });
 
   it('renders nothing when every value is non-positive', () => {
@@ -70,8 +87,17 @@ describe('PieChart', () => {
   it('exposes an accessible name from label, falling back to slice labels', () => {
     const { rerender } = render(<PieChart data={traffic} label="Traffic sources" />);
     expect(screen.getByRole('img', { name: 'Traffic sources' })).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: 'Data for Traffic sources' })).toHaveTextContent(
+      'Organic:',
+    );
     rerender(<PieChart data={traffic} />);
     expect(screen.getByRole('img', { name: 'Organic, Paid, Referral' })).toBeInTheDocument();
+  });
+
+  it('allows automatic accessible data to be suppressed', () => {
+    render(<PieChart data={traffic} label="Traffic sources" accessibleData={null} />);
+    expect(screen.queryByRole('table')).not.toBeInTheDocument();
+    expect(screen.getByRole('img')).not.toHaveAttribute('aria-describedby');
   });
 
   it('shows the label as a visible title only when showLabel is set', () => {

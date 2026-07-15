@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { formatTickValue, formatTimeTick, formatTimeValue, formatValue } from './format';
+import {
+  formatChartCategory,
+  formatChartSecondaryValue,
+  formatChartValue,
+  formatChartX,
+  formatTickValue,
+  formatTimeTick,
+  formatTimeValue,
+  formatValue,
+} from './format';
 
 describe('formatTickValue', () => {
   it('uses standard notation below 10k', () => {
@@ -16,7 +25,58 @@ describe('formatTickValue', () => {
 
 describe('formatValue', () => {
   it('keeps full precision with grouping', () => {
-    expect(formatValue(1_234_567.891).replace(/[^0-9]/g, '')).toBe('123456789');
+    expect(formatValue(1_234_567.891).replace(/[^0-9]/g, '')).toBe('1234567891');
+  });
+
+  it('does not round small non-zero values to zero', () => {
+    expect(formatValue(0.0001)).toContain('1');
+    expect(formatValue(0.001)).toContain('1');
+    expect(formatValue(0.009)).not.toBe('0');
+  });
+});
+
+describe('chart formatter callbacks', () => {
+  it('passes location context and falls back when callbacks are absent', () => {
+    expect(
+      formatChartValue(
+        0.25,
+        { value: (value, context) => `${context.location}:${value * 100}%` },
+        {
+          location: 'tooltip',
+          seriesId: 'conversion',
+        },
+      ),
+    ).toBe('tooltip:25%');
+    expect(
+      formatChartX(new Date(0), undefined, { location: 'axis', axis: 'x' }, () => 'epoch'),
+    ).toBe('epoch');
+    expect(
+      formatChartCategory(
+        'enterprise',
+        { category: (value) => value.toUpperCase() },
+        { location: 'legend' },
+      ),
+    ).toBe('ENTERPRISE');
+  });
+
+  it('formats secondary values independently and falls back to the value formatter', () => {
+    expect(
+      formatChartSecondaryValue(
+        -4,
+        {
+          value: (value) => `${value} units`,
+          secondaryValue: (value) => `${value}%`,
+        },
+        { location: 'tooltip' },
+      ),
+    ).toBe('-4%');
+    expect(
+      formatChartSecondaryValue(
+        -4,
+        { value: (value) => `${value} units` },
+        { location: 'tooltip' },
+      ),
+    ).toBe('-4 units');
   });
 });
 

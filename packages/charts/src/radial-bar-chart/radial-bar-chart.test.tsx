@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, runAxe, screen } from '../test-utils';
 import type { ChartDatum } from '../core/types';
 import { RadialBarChart } from './radial-bar-chart';
@@ -25,7 +25,20 @@ describe('RadialBarChart', () => {
     expect(ringPaths(container)).toHaveLength(6);
   });
 
+  it('supports solid, light, and gradient value-arc treatments', () => {
+    const { container, rerender } = render(<RadialBarChart data={metrics} animate={false} />);
+    const solidClass = ringPaths(container)[1].getAttribute('class');
+
+    rerender(<RadialBarChart data={metrics} fill="light" animate={false} />);
+    expect(ringPaths(container)[1].getAttribute('class')).not.toBe(solidClass);
+
+    rerender(<RadialBarChart data={metrics} fill="gradient" animate={false} />);
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(3);
+    expect(ringPaths(container)[1].getAttribute('stroke')).toMatch(/^url\(#.+\)$/);
+  });
+
   it('renders only a track for non-positive or non-finite values', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(
       <RadialBarChart
         data={[
@@ -40,6 +53,8 @@ describe('RadialBarChart', () => {
     );
     // 4 tracks (one per ring) + 1 value arc (only 'a' is positive).
     expect(ringPaths(container)).toHaveLength(5);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('non-finite value'));
+    warning.mockRestore();
   });
 
   it('draws a value arc sweep proportional to value / max', () => {

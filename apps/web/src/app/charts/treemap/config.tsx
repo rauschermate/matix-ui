@@ -1,6 +1,8 @@
 'use client';
 
 import { Treemap } from '@matix/charts/treemap';
+import type { TreemapColorBy, TreemapFill } from '@matix/charts/treemap';
+import type { ChartFormatters } from '@matix/charts';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -10,15 +12,33 @@ import type {
 } from '@/components/charts-playground/types';
 
 const data = [
-  { id: 'video', label: 'Video', value: 260 },
-  { id: 'photos', label: 'Photos', value: 120 },
-  { id: 'other', label: 'Other', value: 80 },
-  { id: 'docs', label: 'Documents', value: 40 },
-  { id: 'audio', label: 'Audio', value: 25 },
-  { id: 'apps', label: 'Apps', value: 55 },
+  { id: 'video', label: 'Video', value: 260, secondaryValue: 6.4 },
+  { id: 'photos', label: 'Photos', value: 120, secondaryValue: -2.1 },
+  { id: 'other', label: 'Other', value: 80, secondaryValue: 0.8 },
+  { id: 'docs', label: 'Documents', value: 40, secondaryValue: -4 },
+  { id: 'audio', label: 'Audio', value: 25, secondaryValue: 1.6 },
+  { id: 'apps', label: 'Apps', value: 55, secondaryValue: -0.6 },
 ];
 
+const formatters: ChartFormatters = {
+  secondaryValue: (value) => `${value > 0 ? '+' : ''}${value}%`,
+};
+
 const controls: ControlSpec[] = [
+  {
+    type: 'select',
+    prop: 'fill',
+    label: 'Fill',
+    options: ['solid', 'light', 'gradient'],
+    defaultValue: 'light',
+  },
+  {
+    type: 'select',
+    prop: 'colorBy',
+    label: 'Color by',
+    options: ['single', 'id', 'secondaryValue'],
+    defaultValue: 'single',
+  },
   {
     type: 'number',
     prop: 'height',
@@ -49,6 +69,10 @@ function renderChart(values: ControlValues) {
   return (
     <Treemap
       data={data}
+      fill={values.fill as TreemapFill}
+      colorBy={values.colorBy as TreemapColorBy}
+      secondaryValueLabel="Change"
+      formatters={formatters}
       height={values.height as number}
       showLabels={values.showLabels as boolean}
       showTooltip={values.showTooltip as boolean}
@@ -61,13 +85,18 @@ function renderChart(values: ControlValues) {
 }
 
 const datasetCode = renderDataset([[{ name: 'data', data }]]);
+const jsxProps = `data={data}
+  secondaryValueLabel="Change"
+  formatters={{
+    secondaryValue: (value) => \`\${value > 0 ? '+' : ''}\${value}%\`,
+  }}`;
 
 function buildCode(values: ControlValues) {
   return buildChartCode({
     importName: 'Treemap',
     importPath: '@matix/charts/treemap',
     datasetCode,
-    jsxProps: 'data={data}',
+    jsxProps,
     controls,
     values,
   });

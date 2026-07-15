@@ -1,6 +1,7 @@
 'use client';
 
 import { PieChart } from '@matix/charts/pie-chart';
+import type { PieFill } from '@matix/charts/pie-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -25,6 +26,13 @@ export function pieControls(defaults: {
   paddingAngle: number;
 }): ControlSpec[] {
   return [
+    {
+      type: 'select',
+      prop: 'fill',
+      label: 'Fill',
+      options: ['solid', 'light', 'gradient'],
+      defaultValue: 'solid',
+    },
     {
       type: 'number',
       prop: 'innerRadius',
@@ -91,6 +99,7 @@ export function renderPie(values: ControlValues, dataset: typeof data) {
   return (
     <PieChart
       data={dataset}
+      fill={values.fill as PieFill}
       innerRadius={values.innerRadius as number}
       paddingAngle={values.paddingAngle as number}
       startAngle={values.startAngle as number}

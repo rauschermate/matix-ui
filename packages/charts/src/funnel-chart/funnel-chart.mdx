@@ -17,6 +17,9 @@ Stages render top to bottom in the order you pass them — the funnel never
 re-sorts, so a classic signup funnel reads Visits → Signups → Activated →
 Paid.
 
+Segments default to `solid`; choose `light` or `gradient` when the funnel
+needs a lower-emphasis or dimensional treatment.
+
 ```tsx live
 <FunnelChart
   data={[
@@ -48,29 +51,39 @@ the labels are no longer naming each stage.
 
 ## API Reference
 
-| Prop          | Type                    | Default | Description                                                                        |
-| ------------- | ----------------------- | ------- | ---------------------------------------------------------------------------------- |
-| `data`        | `readonly ChartDatum[]` | —       | Stages, rendered top to bottom in the given order; non-positive values are skipped |
-| `height`      | `number`                | `280`   | SVG height in px — width is measured from the container                            |
-| `showLabels`  | `boolean`               | `true`  | Stage labels + values in a right gutter                                            |
-| `showTooltip` | `boolean`               | `true`  | Show the hover tooltip (value and conversion share)                                |
-| `showLegend`  | `boolean`               | `false` | Show the legend — opt-in, since labels already name the stages                     |
-| `animate`     | `boolean`               | `true`  | Segments grow in from the center line, staggered top to bottom                     |
-| `label`       | `string`                | —       | Accessible name; defaults to the joined stage labels                               |
-| `showLabel`   | `boolean`               | `false` | Render `label` as a visible title above the plot                                   |
-| `sx`          | `StyleXStyles`          | —       | StyleX style override                                                              |
+| Prop           | Type                    | Default | Description                                                                        |
+| -------------- | ----------------------- | ------- | ---------------------------------------------------------------------------------- |
+| `data`         | `readonly ChartDatum[]` | —       | Stages, rendered top to bottom in the given order; non-positive values are skipped |
+| `fill`         | `ChartFill`             | `solid` | Segment treatment: `solid`, `light`, or `gradient`                                 |
+| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                                 |
+| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                                      |
+| `height`       | `number`                | `280`   | SVG height in px — width is measured from the container                            |
+| `showLabels`   | `boolean`               | `true`  | Stage labels + values in a right gutter                                            |
+| `showTooltip`  | `boolean`               | `true`  | Show the hover tooltip (value and conversion share)                                |
+| `showLegend`   | `boolean`               | `false` | Show the legend — opt-in, since labels already name the stages                     |
+| `animate`      | `boolean`               | `true`  | Segments grow in from the center line, staggered top to bottom                     |
+| `formatters`   | `ChartFormatters`       | —       | Format stage labels and values across labels, tooltips, legends, and data          |
+| `label`        | `string`                | —       | Accessible name; defaults to the joined stage labels                               |
+| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                                   |
+| `sx`           | `StyleXStyles`          | —       | StyleX style override                                                              |
 
 ### `ChartDatum`
 
-| Field   | Type     | Description                                 |
-| ------- | -------- | ------------------------------------------- |
-| `id`    | `string` | Stable identity — colors follow this        |
-| `label` | `string` | Stage label, falls back to `id`             |
-| `value` | `number` | Stage magnitude; must be positive to render |
+| Field        | Type     | Description                                            |
+| ------------ | -------- | ------------------------------------------------------ |
+| `id`         | `string` | Stable data identity                                   |
+| `label`      | `string` | Stage label, falls back to `id`                        |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order              |
+| `value`      | `number` | Stage magnitude; must be finite and positive to render |
 
 ## Accessibility
 
-- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined stage labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
-- Segment marks are `aria-hidden` — the chart's meaning is carried by the accessible name and, when `showLabels` is on, by the visible label/value text in the gutter.
-- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
-- The legend (opt-in via `showLegend`) pairs every color with a text label, so identity is never color-alone.
+- `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
+- Up to 20 rendered stages receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Segment marks remain `aria-hidden`; the chart is one image target and the table carries stage values.
+- The pointer tooltip is supplemental; the table carries values for assistive technology.
+- The opt-in legend pairs every palette swatch with a text label; it does not claim a second visual encoding beyond color.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.

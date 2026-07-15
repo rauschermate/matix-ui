@@ -90,26 +90,45 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 
 ## API Reference
 
-| Prop          | Type                     | Default    | Description                                        |
-| ------------- | ------------------------ | ---------- | -------------------------------------------------- |
-| `series`      | `ChartSeries[]`          | —          | One or more series to plot                         |
-| `height`      | `number`                 | `280`      | Plot height in px                                  |
-| `curve`       | `'straight' \| 'curved'` | `'curved'` | Interpolation between points                       |
-| `showXAxis`   | `boolean`                | `true`     | Show the bottom axis                               |
-| `showYAxis`   | `boolean`                | `true`     | Show the left axis                                 |
-| `showGrid`    | `boolean`                | `true`     | Show horizontal grid lines                         |
-| `showTooltip` | `boolean`                | `true`     | Hover crosshair + tooltip                          |
-| `showLegend`  | `boolean`                | `true`     | Legend (renders only with ≥ 2 series)              |
-| `animate`     | `boolean`                | `true`     | Draw-in on mount; respects reduced-motion          |
-| `maxPoints`   | `number`                 | —          | LTTB downsampling budget override                  |
-| `yDomain`     | `[number, number]`       | —          | Force the y domain                                 |
-| `label`       | `string`                 | —          | Accessible description (defaults to series labels) |
-| `showLabel`   | `boolean`                | `false`    | Render `label` as a visible title above the plot   |
-| `sx`          | `StyleXStyles`           | —          | StyleX style override                              |
+| Prop           | Type                     | Default    | Description                                            |
+| -------------- | ------------------------ | ---------- | ------------------------------------------------------ |
+| `series`       | `ChartSeries[]`          | —          | One or more series to plot                             |
+| `width`        | `number`                 | —          | Controlled layout width; enables deterministic SSR     |
+| `initialWidth` | `number`                 | —          | SSR width hint replaced by client measurement          |
+| `height`       | `number`                 | `280`      | Plot height in px                                      |
+| `curve`        | `'straight' \| 'curved'` | `'curved'` | Interpolation between points                           |
+| `showXAxis`    | `boolean`                | `true`     | Show the bottom axis                                   |
+| `showYAxis`    | `boolean`                | `true`     | Show the left axis                                     |
+| `showGrid`     | `boolean`                | `true`     | Show horizontal grid lines                             |
+| `showTooltip`  | `boolean`                | `true`     | Hover crosshair + tooltip                              |
+| `showLegend`   | `boolean`                | `true`     | Legend (renders only with ≥ 2 series)                  |
+| `animate`      | `boolean`                | `true`     | Left-to-right reveal on mount; respects reduced-motion |
+| `maxPoints`    | `number`                 | —          | LTTB downsampling budget override                      |
+| `yDomain`      | `[number, number]`       | —          | Force the y domain; out-of-range marks are clipped     |
+| `formatters`   | `ChartFormatters`        | —          | Format values, x values, and series/category labels    |
+| `label`        | `string`                 | —          | Accessible description (defaults to series labels)     |
+| `showLabel`    | `boolean`                | `false`    | Render `label` as a visible title above the plot       |
+| `sx`           | `StyleXStyles`           | —          | StyleX style override                                  |
 
 ## Accessibility
 
-- The chart renders an `<svg role="img">` with an `aria-label`; set `label` for a meaningful description. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
-- Series identity is carried by both color and the legend — never color alone.
-- The draw-in animation is disabled under `prefers-reduced-motion`.
-- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
+- `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
+- Datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. Large series require a consumer-provided summary or table.
+- The chart remains one image target rather than making every point focusable.
+- The legend pairs each palette swatch with a text label. Consumers that require non-color visual differentiation should add that context in `description` or adjacent content.
+- The series reveal is disabled under `prefers-reduced-motion`.
+- The pointer tooltip is supplemental; the hidden or consumer-provided data representation carries its values for assistive technology.
+
+## Formatting
+
+`formatters.value`, `formatters.x`, and `formatters.category` receive the raw value plus a context containing `location` (`axis`, `tooltip`, `label`, `legend`, or `accessibility`), and where relevant `axis`, `seriesId`, and `index`. Use the context when axes should stay compact while tooltips show currency, units, or greater precision. The same callbacks feed margin calculation and accessible data.
+
+Series palette slots follow input order by default. Set `colorIndex` (0–7) on a `ChartSeries` when a series must keep the same token color after insertion or reordering.
+
+## Data contract
+
+Each series must use one x-value type (`number` or `Date`), sorted in ascending order. X and non-null y values must be finite. Use `null` for a gap. Development builds warn with the series id and first invalid index; production does not sort or allocate validation copies.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` when the server has a layout estimate but the chart should become container-responsive after hydration. Without either prop, the wrapper still reserves `height`, then renders the SVG after `ResizeObserver` reports a width.

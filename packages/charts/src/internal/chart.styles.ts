@@ -9,12 +9,17 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
-// Enter animations. Charts are content, not chrome — draw-in runs at
+// Enter animations. Charts are content, not chrome — entry motion runs at
 // durationLazy (500ms), the ceiling of the motion scale, because the eye
-// follows the line; anything faster reads as a flicker.
+// follows the data; anything faster reads as a flicker.
 const drawIn = stylex.keyframes({
   from: { strokeDashoffset: 1 },
   to: { strokeDashoffset: 0 },
+});
+
+const revealX = stylex.keyframes({
+  from: { transform: 'scaleX(0)' },
+  to: { transform: 'scaleX(1)' },
 });
 
 const fadeIn = stylex.keyframes({
@@ -46,8 +51,32 @@ export const styles = stylex.create({
     width: '100%',
   },
 
+  // Reserve the SVG's fixed height before client measurement completes.
+  // Titles and legends may add to this minimum once the chart renders.
+  containerHeight: (height: number) => ({
+    minHeight: height,
+  }),
+
+  visuallyHidden: {
+    position: 'absolute',
+    width: 1,
+    height: 1,
+    padding: 0,
+    margin: -1,
+    overflow: 'hidden',
+    clip: 'rect(0, 0, 0, 0)',
+    clipPath: 'inset(50%)',
+    whiteSpace: 'nowrap',
+    borderWidth: 0,
+  },
+
   svg: {
     display: 'block',
+    width: '100%',
+  },
+
+  plotFrame: {
+    position: 'relative',
     width: '100%',
   },
 
@@ -90,6 +119,22 @@ export const styles = stylex.create({
       [NO_MOTION]: '0s',
     },
     animationTimingFunction: motion.easingEnter,
+    animationFillMode: 'both',
+  },
+
+  // Applied to a plot-sized rect inside a clipPath. Revealing through a clip
+  // keeps line width stable and lets an area's fill + top edge move as one.
+  cartesianRevealEnter: {
+    transformBox: 'fill-box',
+    transformOrigin: 'left',
+    animationName: revealX,
+    animationDuration: {
+      default: motion.durationLazy,
+      [NO_MOTION]: '0s',
+    },
+    // Less front-loaded than easingEnter: the reveal remains legible across
+    // the full x range instead of drawing most of the chart in its first beat.
+    animationTimingFunction: motion.easingDefault,
     animationFillMode: 'both',
   },
 
@@ -263,6 +308,10 @@ export const styles = stylex.create({
   legend: {
     display: 'flex',
     flexWrap: 'wrap',
+    listStyle: 'none',
+    padding: 0,
+    marginInline: 0,
+    marginBlockEnd: 0,
     columnGap: spacing['3'],
     rowGap: spacing['1'],
     marginBlockStart: spacing['2'],
@@ -295,6 +344,17 @@ export const seriesStroke = stylex.create({
   s6: { stroke: charts.series6 },
   s7: { stroke: charts.series7 },
   s8: { stroke: charts.series8 },
+});
+
+export const seriesStrokeLight = stylex.create({
+  s1: { stroke: `color-mix(in oklab, ${charts.series1} 80%, ${colors.bgBase})` },
+  s2: { stroke: `color-mix(in oklab, ${charts.series2} 80%, ${colors.bgBase})` },
+  s3: { stroke: `color-mix(in oklab, ${charts.series3} 80%, ${colors.bgBase})` },
+  s4: { stroke: `color-mix(in oklab, ${charts.series4} 80%, ${colors.bgBase})` },
+  s5: { stroke: `color-mix(in oklab, ${charts.series5} 80%, ${colors.bgBase})` },
+  s6: { stroke: `color-mix(in oklab, ${charts.series6} 80%, ${colors.bgBase})` },
+  s7: { stroke: `color-mix(in oklab, ${charts.series7} 80%, ${colors.bgBase})` },
+  s8: { stroke: `color-mix(in oklab, ${charts.series8} 80%, ${colors.bgBase})` },
 });
 
 export const seriesFill = stylex.create({
@@ -373,6 +433,12 @@ export const seriesBg = stylex.create({
   s8: { backgroundColor: charts.series8 },
 });
 
+export const toneBg = stylex.create({
+  negative: { backgroundColor: colors.destructive },
+  neutral: { backgroundColor: colors.bgMuted },
+  positive: { backgroundColor: colors.success },
+});
+
 const LIGHT_SLOTS = [
   seriesLight.s1,
   seriesLight.s2,
@@ -428,6 +494,17 @@ const STROKE_SLOTS = [
   seriesStroke.s8,
 ];
 
+const STROKE_LIGHT_SLOTS = [
+  seriesStrokeLight.s1,
+  seriesStrokeLight.s2,
+  seriesStrokeLight.s3,
+  seriesStrokeLight.s4,
+  seriesStrokeLight.s5,
+  seriesStrokeLight.s6,
+  seriesStrokeLight.s7,
+  seriesStrokeLight.s8,
+];
+
 const FILL_SLOTS = [
   seriesFill.s1,
   seriesFill.s2,
@@ -452,30 +529,43 @@ const BG_SLOTS = [
 
 export const SERIES_COUNT = STROKE_SLOTS.length;
 
+function normalizeSlot(index: number): number {
+  const integer = Number.isFinite(index) ? Math.trunc(index) : 0;
+  return ((integer % SERIES_COUNT) + SERIES_COUNT) % SERIES_COUNT;
+}
+
+export function resolveColorSlot(item: { colorIndex?: number }, fallbackIndex: number): number {
+  return normalizeSlot(item.colorIndex ?? fallbackIndex);
+}
+
 export function strokeSlot(index: number): (typeof STROKE_SLOTS)[number] {
-  return STROKE_SLOTS[index % SERIES_COUNT];
+  return STROKE_SLOTS[normalizeSlot(index)];
+}
+
+export function lightStrokeSlot(index: number): (typeof STROKE_LIGHT_SLOTS)[number] {
+  return STROKE_LIGHT_SLOTS[normalizeSlot(index)];
 }
 
 export function fillSlot(index: number): (typeof FILL_SLOTS)[number] {
-  return FILL_SLOTS[index % SERIES_COUNT];
+  return FILL_SLOTS[normalizeSlot(index)];
 }
 
 export function bgSlot(index: number): (typeof BG_SLOTS)[number] {
-  return BG_SLOTS[index % SERIES_COUNT];
+  return BG_SLOTS[normalizeSlot(index)];
 }
 
 export function lightSlot(index: number): (typeof LIGHT_SLOTS)[number] {
-  return LIGHT_SLOTS[index % SERIES_COUNT];
+  return LIGHT_SLOTS[normalizeSlot(index)];
 }
 
 export function softSlot(index: number): (typeof SOFT_SLOTS)[number] {
-  return SOFT_SLOTS[index % SERIES_COUNT];
+  return SOFT_SLOTS[normalizeSlot(index)];
 }
 
 export function stopSlot(index: number): (typeof STOP_SLOTS)[number] {
-  return STOP_SLOTS[index % SERIES_COUNT];
+  return STOP_SLOTS[normalizeSlot(index)];
 }
 
 export function stopLightSlot(index: number): (typeof STOP_LIGHT_SLOTS)[number] {
-  return STOP_LIGHT_SLOTS[index % SERIES_COUNT];
+  return STOP_LIGHT_SLOTS[normalizeSlot(index)];
 }

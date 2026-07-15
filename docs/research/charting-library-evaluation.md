@@ -9,7 +9,8 @@
 Charts must uphold the library's core promises:
 
 1. **Performance at scale** — large datasets (10k–100k+ points) without jank.
-2. **Smooth animations** — enter/update motion, `prefers-reduced-motion` respected.
+2. **Purposeful motion** — polished enter motion, immediate data updates, and
+   `prefers-reduced-motion` respected.
 3. **Scalable design system** — theming flows from `@matix/tokens` CSS custom
    properties across all 7 themes with zero per-theme chart code.
 4. **Bundle discipline** — the library-wide norm is <5KB gzipped per component;
@@ -129,11 +130,26 @@ Scope, decided:
   Radar, Funnel, Treemap, Sankey**, plus horizontal bars. _Shipped._ The
   shared engine grew a polar/arc core (`core/arc.ts`, `core/polar.ts`) and two
   layout algorithms (`core/treemap.ts` squarify, `core/sankey.ts`); the whole
-  package is ~26KB gz across eleven charts, each under the 5KB marginal budget.
+  package is 33.68KB gz across eleven charts after the July 2026 accessibility,
+  SSR, formatting, color-stability, validation, categorical fill-treatment,
+  and Treemap secondary-value additions. Each chart remains under the 5KB
+  marginal budget.
 - **v2** — canvas tier for the types that genuinely require it (large
   scatter/bubble, dense heatmaps, tick-level candlestick, real-time
   streaming). Renderer choice (uPlot vs custom) decided then; the `uplot`
   peer dependency is dropped until this tier is scoped.
+
+### Motion contract amendment (2026-07-13)
+
+For v1 and v1.1, `animate` controls a chart's first-render entry motion only.
+Subsequent data and size updates render their new geometry immediately. This
+keeps updates deterministic, interruptible by default, and free of a JavaScript
+interpolation runtime while CSS continues to honor `prefers-reduced-motion`.
+
+Animated data transitions are not a v1 requirement. If product research shows
+that interpolating updates materially improves comprehension, it must be added
+as an opt-in capability with defined interruption semantics, tests for rapid
+updates, reduced-motion behavior, and explicit bundle and frame-time budgets.
 
 ## Alternatives considered and kept alive
 

@@ -5,16 +5,26 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { linePath } from '../core/path';
 import type { CurveType } from '../core/path';
-import type { ChartSeries, PathPoint } from '../core/types';
+import { formatChartCategory } from '../core/format';
+import type {
+  ChartAccessibilityProps,
+  ChartFormattingProps,
+  ChartSeries,
+  PathPoint,
+  ResponsiveChartSizeProps,
+} from '../core/types';
+import { seriesAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { Grid, XAxis, YAxis } from '../internal/axes';
-import { strokeSlot, styles } from '../internal/chart.styles';
+import { resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
 import { Legend } from '../internal/legend';
+import { PlotFrame } from '../internal/plot-frame';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
 
-export interface LineChartProps {
+export interface LineChartProps
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -44,14 +54,46 @@ export interface LineChartProps {
  * Multi-series line chart. Zero-dependency SVG: responsive width, fixed
  * height, nice y ticks, optional time x axis, hover crosshair + tooltip.
  *
- * Colors follow series identity (their `id`/order), never their rank in the
- * data, so a legend and the marks always agree.
+ * Colors follow input order by default. Set a series `colorIndex` to preserve
+ * its palette slot across reordering; legends, marks, and tooltips stay aligned.
  */
 export function LineChart(props: LineChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const height = props.height ?? 280;
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({
+    width: props.width,
+    initialWidth: props.initialWidth,
+  });
+  const fallbackLabel = chartAriaLabel(undefined, props.series);
+  const accessibility = useChartAccessibility({
+    label: props.label,
+    fallbackLabel,
+    showLabel: props.showLabel,
+    description: props.description,
+    describedBy: props['aria-describedby'],
+    accessibleData: props.accessibleData,
+    generatedData: seriesAccessibleData(
+      props.series,
+      props.label ?? fallbackLabel,
+      props.formatters,
+    ),
+  });
   return (
-    <div ref={ref} {...stylex.props(styles.container, props.sx)}>
-      {width > 0 && <LineChartInner width={width} {...props} />}
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), props.sx)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
+          {props.label}
+        </div>
+      )}
+      {width > 0 && (
+        <LineChartInner
+          width={width}
+          {...props}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
+        />
+      )}
+      {accessibility.content}
     </div>
   );
 }
@@ -69,10 +111,27 @@ function LineChartInner({
   animate = true,
   maxPoints,
   yDomain,
-  label,
-  showLabel = false,
-}: LineChartProps & { width: number }) {
-  const cart = useCartesian({ series, width, height, showXAxis, showYAxis, maxPoints, yDomain });
+  ariaLabel,
+  labelledById,
+  describedById,
+  formatters,
+}: LineChartProps & {
+  width: number;
+  ariaLabel?: string;
+  labelledById?: string;
+  describedById?: string;
+}) {
+  const cart = useCartesian({
+    series,
+    width,
+    height,
+    showXAxis,
+    showYAxis,
+    maxPoints,
+    yDomain,
+    formatters,
+    chartName: 'LineChart',
+  });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
 
   // One `d` per series from the downsampled columns. Keyed on cartesian
@@ -89,50 +148,73 @@ function LineChartInner({
     [cart.columns, cart.xScale, cart.yScale, curve],
   );
 
-  const hover = useChartHover(cart, series, hoverIndex);
+  const hover = useChartHover(cart, series, hoverIndex, false, formatters);
+  const legendSeries = useMemo(
+    () =>
+      series.map((item, index) => ({
+        ...item,
+        label: formatChartCategory(item.label ?? item.id, formatters, {
+          location: 'legend',
+          seriesId: item.id,
+          index,
+        }),
+      })),
+    [series, formatters],
+  );
 
-  // With a visible title the svg is named by reference — announcing the
-  // same string via aria-label as well would read the title twice.
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
   const plot = cart.plot;
+  const clipId = useId().replace(/:/g, '');
 
   return (
     <>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
-          {label}
-        </div>
-      )}
-      <svg
-        role="img"
-        aria-label={hasTitle ? undefined : chartAriaLabel(label, series)}
-        aria-labelledby={hasTitle ? titleId : undefined}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? handlers : {})}
-      >
-        {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
-        {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
-        {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
+      <PlotFrame>
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? handlers : {})}
+        >
+          <defs>
+            {series.map((s, i) => (
+              <clipPath key={s.id} id={`${clipId}-s${i}`}>
+                <rect
+                  x={plot.left}
+                  y={plot.top}
+                  width={plot.width}
+                  height={plot.height}
+                  {...stylex.props(
+                    animate && styles.cartesianRevealEnter,
+                    animate && styles.enterDelay(Math.min(i * 45, 180)),
+                  )}
+                />
+              </clipPath>
+            ))}
+          </defs>
+          {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
+          {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
+          {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
-        <g aria-hidden="true">
-          {series.map((s, i) => (
-            <path
-              key={s.id}
-              d={linePaths[i]}
-              pathLength={animate ? 1 : undefined}
-              {...stylex.props(styles.line, strokeSlot(i), animate && styles.lineEnter)}
-            />
-          ))}
-        </g>
+          <g aria-hidden="true">
+            {series.map((s, i) => (
+              <g key={s.id} clipPath={`url(#${clipId}-s${i})`}>
+                <path
+                  d={linePaths[i]}
+                  {...stylex.props(styles.line, strokeSlot(resolveColorSlot(s, i)))}
+                />
+              </g>
+            ))}
+          </g>
 
-        {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
-      </svg>
+          {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
+        </svg>
 
-      {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
-      {showLegend && <Legend series={series} />}
+        {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
+      </PlotFrame>
+      {showLegend && <Legend series={legendSeries} />}
     </>
   );
 }

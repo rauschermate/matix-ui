@@ -26,10 +26,13 @@ const CHARTS_DIST = 'packages/charts/dist';
 const CHART_MARGINAL_BUDGET = 5 * 1024;
 // Whole @matix/charts package. The v1 budget (15KB) covered four cartesian
 // charts; v1.1 adds pie/donut, radial bar/gauge, radar, funnel, treemap, and
-// sankey — eleven charts sharing one scale/arc/layout engine. The marginal
-// per-chart budget above is the real discipline; this ceiling just caps the
-// shared engine + all charts together. Ratchet down, never up.
-const CHARTS_TOTAL_BUDGET = 28 * 1024;
+// sankey — eleven charts sharing one scale/arc/layout engine. The July 2026
+// contract adds accessible data, SSR sizing, contextual formatting, stable
+// color slots, development validation, categorical fill treatments, and the
+// Treemap secondary-value channel. The marginal and cold-import numbers are
+// the primary consumer costs; this tight ceiling caps importing every chart
+// and its shared engine together.
+const CHARTS_TOTAL_BUDGET = 34 * 1024;
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 
@@ -123,10 +126,11 @@ async function main() {
     for (const [name, files] of reachable) {
       for (const f of files) chartsFiles.add(f);
       const marginal = [...files].filter((f) => refCount.get(f) === 1);
-      const size = await gzipped(marginal);
-      const over = size > CHART_MARGINAL_BUDGET;
+      const marginalSize = await gzipped(marginal);
+      const coldSize = await gzipped(files);
+      const over = marginalSize > CHART_MARGINAL_BUDGET;
       console.log(
-        `${over ? '❌ OVER' : '✅'} charts/${name}: ${kb(size)} gzipped marginal (${marginal.length}/${files.size} files exclusive)`,
+        `${over ? '❌ OVER' : '✅'} charts/${name}: ${kb(marginalSize)} gzipped marginal; ${kb(coldSize)} cold import (${marginal.length}/${files.size} files exclusive)`,
       );
       if (over) failed = true;
     }

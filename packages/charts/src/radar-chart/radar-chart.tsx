@@ -1,17 +1,27 @@
 'use client';
 
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { nice } from '../core/ticks';
-import { formatValue } from '../core/format';
+import { formatChartCategory, formatChartValue } from '../core/format';
 import { polarToCartesian, TAU } from '../core/polar';
-import type { ChartSeries } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartFormatters,
+  ChartFormattingProps,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
+import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { validateMatrixData } from '../internal/validation';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
 import { Legend } from '../internal/legend';
-import { fillSlot, strokeSlot, styles } from '../internal/chart.styles';
+import { PlotFrame } from '../internal/plot-frame';
+import { estimateTextWidth } from '../internal/layout';
+import { fillSlot, resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { chartAriaLabel } from '../internal/hover';
 import { styles as localStyles } from './radar-chart.styles';
 
@@ -25,10 +35,13 @@ import { styles as localStyles } from './radar-chart.styles';
 export interface RadarSeries {
   id: string;
   label?: string;
+  /** Palette slot (0-7). Defaults to input order. */
+  colorIndex?: number;
   data: readonly (number | null)[];
 }
 
-export interface RadarChartProps {
+export interface RadarChartProps
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   /** Spoke labels, one per axis. Fewer than 3 renders nothing. */
   categories: readonly string[];
   /** Series to plot; each `data` aligns index-by-index with `categories`. */
@@ -69,6 +82,8 @@ interface RadarChartInnerProps {
   ariaLabel?: string;
   /** Id of the visible title element naming the svg (showLabel mode). */
   labelledById?: string;
+  describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 // ── Geometry ───────────────────────────────────────────────────────
@@ -79,7 +94,7 @@ function clamp(value: number, min: number, max: number): number {
 
 /** Null or negative collapses to the baseline (0). */
 function baselineValue(value: number | null): number {
-  return value == null || value < 0 ? 0 : value;
+  return value == null || !Number.isFinite(value) || value < 0 ? 0 : value;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -92,6 +107,8 @@ function baselineValue(value: number | null): number {
 export function RadarChart({
   categories,
   series,
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   max,
   levels = 4,
@@ -102,18 +119,35 @@ export function RadarChart({
   animate = true,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
+  formatters,
   sx,
 }: RadarChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  // With a visible title the svg is named by reference — announcing the
-  // same string via aria-label as well would read the title twice.
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  validateMatrixData('RadarChart', categories, series);
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
+  const fallbackLabel = chartAriaLabel(undefined, series);
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: matrixAccessibleData({
+      caption: label ?? fallbackLabel,
+      rowHeader: 'Metric',
+      rowLabels: categories,
+      series,
+      formatters,
+    }),
+  });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -130,10 +164,13 @@ export function RadarChart({
           showTooltip={showTooltip}
           showLegend={showLegend}
           animate={animate}
-          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, series)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -152,10 +189,28 @@ function RadarChartInner({
   animate,
   ariaLabel,
   labelledById,
+  describedById,
+  formatters,
 }: RadarChartInnerProps) {
+  const categoryLabels = useMemo(
+    () =>
+      categories.map((category, index) =>
+        formatChartCategory(category, formatters, { location: 'label', index }),
+      ),
+    [categories, formatters],
+  );
   const layout = useMemo(
-    () => computeLayout({ width, height, categories, series, max, levels, showCategoryLabels }),
-    [width, height, categories, series, max, levels, showCategoryLabels],
+    () =>
+      computeLayout({
+        width,
+        height,
+        categories: categoryLabels,
+        series,
+        max,
+        levels,
+        showCategoryLabels,
+      }),
+    [width, height, categoryLabels, series, max, levels, showCategoryLabels],
   );
 
   // useState is required (no Base UI primitive exists for charts). Moving the
@@ -184,7 +239,16 @@ function RadarChartInner({
   // Legend only reads `id`/`label` but is typed for the continuous-x
   // ChartSeries shape shared with line/area — adapt locally rather than
   // widen the shared component's type for a field it never uses.
-  const legendSeries: ChartSeries[] = series.map((s) => ({ id: s.id, label: s.label, data: [] }));
+  const legendSeries: ChartSeries[] = series.map((s, index) => ({
+    id: s.id,
+    colorIndex: s.colorIndex,
+    label: formatChartCategory(s.label ?? s.id, formatters, {
+      location: 'legend',
+      seriesId: s.id,
+      index,
+    }),
+    data: [],
+  }));
 
   const hovered = showTooltip && hover != null && n >= 3 ? hover : null;
 
@@ -193,8 +257,17 @@ function RadarChartInner({
     for (let s = 0; s < series.length; s++) {
       tooltipRows.push({
         seriesIndex: s,
-        label: series[s].label ?? series[s].id,
-        value: formatValue(series[s].data[hovered] ?? 0),
+        colorIndex: resolveColorSlot(series[s], s),
+        label: formatChartCategory(series[s].label ?? series[s].id, formatters, {
+          location: 'tooltip',
+          seriesId: series[s].id,
+          index: s,
+        }),
+        value: formatChartValue(series[s].data[hovered] ?? 0, formatters, {
+          location: 'tooltip',
+          seriesId: series[s].id,
+          index: hovered,
+        }),
       });
     }
   }
@@ -203,86 +276,99 @@ function RadarChartInner({
 
   return (
     <>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? { onPointerMove, onPointerLeave } : {})}
-      >
-        {n >= 3 && (
-          <>
-            {showGrid && (
-              <g aria-hidden="true">
-                {layout.rings.map((points, level) => (
+      <PlotFrame>
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? { onPointerMove, onPointerLeave } : {})}
+        >
+          {n >= 3 && (
+            <>
+              {showGrid && (
+                <g aria-hidden="true">
+                  {layout.rings.map((points, level) => (
+                    <polygon
+                      key={level}
+                      points={points}
+                      fill="none"
+                      {...stylex.props(styles.gridLine)}
+                    />
+                  ))}
+                  {layout.vertices.map((v, i) => (
+                    <line
+                      key={i}
+                      x1={cx}
+                      y1={cy}
+                      x2={v.x}
+                      y2={v.y}
+                      {...stylex.props(styles.gridLine)}
+                    />
+                  ))}
+                </g>
+              )}
+              {showCategoryLabels && (
+                <g aria-hidden="true">
+                  {layout.labels.map((l, i) => (
+                    <text
+                      key={i}
+                      x={l.x}
+                      y={l.y}
+                      dy="0.32em"
+                      textAnchor={l.anchor}
+                      {...stylex.props(styles.axisTick)}
+                    >
+                      {categoryLabels[i]}
+                    </text>
+                  ))}
+                </g>
+              )}
+              <g aria-hidden="true" {...stylex.props(animate && styles.bloomEnter)}>
+                {layout.polygons.map((points, s) => (
                   <polygon
-                    key={level}
-                    points={points}
-                    fill="none"
-                    {...stylex.props(styles.gridLine)}
-                  />
-                ))}
-                {layout.vertices.map((v, i) => (
-                  <line
-                    key={i}
-                    x1={cx}
-                    y1={cy}
-                    x2={v.x}
-                    y2={v.y}
-                    {...stylex.props(styles.gridLine)}
-                  />
-                ))}
-              </g>
-            )}
-            {showCategoryLabels && (
-              <g aria-hidden="true">
-                {layout.labels.map((l, i) => (
-                  <text
-                    key={i}
-                    x={l.x}
-                    y={l.y}
-                    dy="0.32em"
-                    textAnchor={l.anchor}
-                    {...stylex.props(styles.axisTick)}
-                  >
-                    {categories[i]}
-                  </text>
-                ))}
-              </g>
-            )}
-            <g aria-hidden="true" {...stylex.props(animate && styles.bloomEnter)}>
-              {layout.polygons.map((points, s) => (
-                <polygon
-                  key={series[s].id}
-                  points={points}
-                  {...stylex.props(localStyles.polygon, fillSlot(s), strokeSlot(s))}
-                />
-              ))}
-              {hovered != null &&
-                layout.marks[hovered].map((v, s) => (
-                  <circle
                     key={series[s].id}
-                    cx={v.x}
-                    cy={v.y}
-                    r={3.5}
-                    {...stylex.props(styles.crosshairDot, fillSlot(s))}
+                    points={points}
+                    {...stylex.props(
+                      localStyles.polygon,
+                      fillSlot(resolveColorSlot(series[s], s)),
+                      strokeSlot(resolveColorSlot(series[s], s)),
+                    )}
                   />
                 ))}
-            </g>
-          </>
+                {hovered != null &&
+                  layout.marks[hovered].map((v, s) => (
+                    <circle
+                      key={series[s].id}
+                      cx={v.x}
+                      cy={v.y}
+                      r={3.5}
+                      {...stylex.props(
+                        styles.crosshairDot,
+                        fillSlot(resolveColorSlot(series[s], s)),
+                      )}
+                    />
+                  ))}
+              </g>
+            </>
+          )}
+        </svg>
+        {hovered != null && anchor != null && tooltipRows.length > 0 && (
+          <Tooltip
+            x={anchor.x}
+            y={anchor.y}
+            containerWidth={width}
+            title={formatChartCategory(categories[hovered], formatters, {
+              location: 'tooltip',
+              index: hovered,
+            })}
+            rows={tooltipRows}
+          />
         )}
-      </svg>
-      {hovered != null && anchor != null && tooltipRows.length > 0 && (
-        <Tooltip
-          x={anchor.x}
-          y={anchor.y}
-          containerWidth={width}
-          title={categories[hovered]}
-          rows={tooltipRows}
-        />
-      )}
+      </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
   );
@@ -327,10 +413,10 @@ function computeLayout(options: LayoutOptions): LayoutState {
   const n = categories.length;
   const cx = width / 2;
   const cy = height / 2;
-  // Leave room outside the web for category labels; without them the web can
-  // fill nearly the whole box.
-  const labelRoom = showCategoryLabels ? 24 : 8;
-  const radius = Math.max(0, Math.min(width, height) / 2 - labelRoom);
+  const angles = Array.from({ length: n }, (_, i) => i * (TAU / n));
+  const radius = showCategoryLabels
+    ? labelAwareRadius(width, height, categories, angles)
+    : Math.max(0, Math.min(width, height) / 2 - 8);
 
   if (n < 3) {
     return { cx, cy, radius, n, vertices: [], rings: [], labels: [], polygons: [], marks: [] };
@@ -347,7 +433,6 @@ function computeLayout(options: LayoutOptions): LayoutState {
   // every vertex land at the center.
   const max = options.max ?? Math.max(nice(0, dataMax, 4)[1], 1);
 
-  const angles = Array.from({ length: n }, (_, i) => i * (TAU / n));
   const vertices = angles.map((a) => polarToCartesian(cx, cy, radius, a));
 
   const rings: string[] = [];
@@ -381,6 +466,46 @@ function computeLayout(options: LayoutOptions): LayoutState {
   });
 
   return { cx, cy, radius, n, vertices, rings, labels, polygons, marks };
+}
+
+const LABEL_GAP = 12;
+const LABEL_PADDING = 2;
+const LABEL_HALF_HEIGHT = 6;
+
+/** Largest web radius whose estimated label boxes remain inside the SVG. */
+function labelAwareRadius(
+  width: number,
+  height: number,
+  categories: readonly string[],
+  angles: readonly number[],
+): number {
+  const cx = width / 2;
+  const cy = height / 2;
+  let radius = Math.max(0, Math.min(width, height) / 2 - 8);
+
+  for (let index = 0; index < angles.length; index++) {
+    const angle = angles[index];
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    const labelWidth = estimateTextWidth(categories[index]);
+
+    if (sin > 0.1) {
+      radius = Math.min(radius, (width - LABEL_PADDING - labelWidth - cx) / sin - LABEL_GAP);
+    } else if (sin < -0.1) {
+      radius = Math.min(radius, (cx - LABEL_PADDING - labelWidth) / -sin - LABEL_GAP);
+    }
+
+    if (cos > 0.1) {
+      radius = Math.min(radius, (cy - LABEL_PADDING - LABEL_HALF_HEIGHT - 4) / cos - LABEL_GAP);
+    } else if (cos < -0.1) {
+      radius = Math.min(
+        radius,
+        (height - LABEL_PADDING - LABEL_HALF_HEIGHT - 4 - cy) / -cos - LABEL_GAP,
+      );
+    }
+  }
+
+  return Math.max(0, radius);
 }
 
 function pointString(p: { x: number; y: number }): string {

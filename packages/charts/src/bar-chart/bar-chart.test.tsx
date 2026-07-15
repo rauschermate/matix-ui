@@ -97,6 +97,24 @@ describe('BarChart — grouped', () => {
     expect(container.querySelector(`linearGradient[id="${id}"]`)).not.toBeNull();
   });
 
+  it('creates gradient definitions for explicit non-sequential color slots', () => {
+    const colored = seriesTwo.map((item, index) => ({
+      ...item,
+      colorIndex: index === 0 ? 7 : 3,
+    }));
+    const { container } = render(
+      <BarChart categories={categories} series={colored} fill="gradient" animate={false} />,
+    );
+    const ids = Array.from(container.querySelectorAll('linearGradient')).map((gradient) =>
+      gradient.id.split('-').at(-1),
+    );
+    expect(ids).toEqual(expect.arrayContaining(['s7', 's3']));
+    for (const bar of markPaths(container)) {
+      const id = bar.getAttribute('fill')?.slice('url(#'.length, -1);
+      expect(container.querySelector(`linearGradient[id="${id}"]`)).not.toBeNull();
+    }
+  });
+
   it('solid and light fills render no gradient defs', () => {
     for (const fill of ['solid', 'light'] as const) {
       const { container, unmount } = render(
@@ -138,6 +156,69 @@ describe('BarChart — grouped', () => {
     for (const category of categories) {
       expect(screen.getByText(category)).toBeInTheDocument();
     }
+  });
+
+  it('thins and truncates dense categorical ticks without estimated overlap', () => {
+    const denseCategories = [
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    const { container } = render(
+      <BarChart
+        categories={denseCategories}
+        series={[{ id: 'sales', data: denseCategories.map((_, index) => index + 1) }]}
+        width={240}
+        animate={false}
+      />,
+    );
+
+    const ticks = Array.from(
+      container.querySelectorAll<SVGTextElement>('svg text[text-anchor="middle"]'),
+    );
+    expect(ticks.length).toBeGreaterThan(1);
+    expect(ticks.length).toBeLessThan(denseCategories.length);
+    for (let index = 1; index < ticks.length; index++) {
+      const previous = ticks[index - 1];
+      const current = ticks[index];
+      const previousRight =
+        Number(previous.getAttribute('x')) + (previous.textContent?.length ?? 0) * 3.3;
+      const currentLeft =
+        Number(current.getAttribute('x')) - (current.textContent?.length ?? 0) * 3.3;
+      expect(previousRight).toBeLessThanOrEqual(currentLeft);
+    }
+  });
+
+  it('formats categorical axes, legends, tooltips, and values consistently', () => {
+    render(
+      <BarChart
+        categories={categories}
+        series={seriesHover}
+        formatters={{
+          category: (value, context) => `${context.location}:${value}`,
+          value: (value, context) => `${context.location}:${value} units`,
+        }}
+      />,
+    );
+
+    expect(screen.getByText('axis:Jan')).toBeInTheDocument();
+    expect(screen.getByText('legend:Alpha')).toBeInTheDocument();
+
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+    pointerMoveAt(svg, 100);
+    const tooltip = screen.getByRole('presentation');
+    expect(tooltip).toHaveTextContent('tooltip:Jan');
+    expect(tooltip).toHaveTextContent('tooltip:17 units');
   });
 
   it('shows the label as a visible title only when showLabel is set', () => {

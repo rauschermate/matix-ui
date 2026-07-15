@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, MEASURED_WIDTH, render, runAxe, screen } from '../test-utils';
 import { formatValue } from '../core/format';
 import type { ChartDatum } from '../core/types';
@@ -25,7 +25,20 @@ describe('FunnelChart', () => {
     expect(funnelPaths(container)).toHaveLength(4);
   });
 
+  it('supports solid, light, and gradient segment treatments', () => {
+    const { container, rerender } = render(<FunnelChart data={signups} animate={false} />);
+    const solidClass = funnelPaths(container)[0].getAttribute('class');
+
+    rerender(<FunnelChart data={signups} fill="light" animate={false} />);
+    expect(funnelPaths(container)[0].getAttribute('class')).not.toBe(solidClass);
+
+    rerender(<FunnelChart data={signups} fill="gradient" animate={false} />);
+    expect(container.querySelectorAll('linearGradient')).toHaveLength(4);
+    expect(funnelPaths(container)[0].getAttribute('fill')).toMatch(/^url\(#.+\)$/);
+  });
+
   it('skips non-positive and non-finite values', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(
       <FunnelChart
         data={[
@@ -38,6 +51,8 @@ describe('FunnelChart', () => {
       />,
     );
     expect(funnelPaths(container)).toHaveLength(1);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('non-finite value'));
+    warning.mockRestore();
   });
 
   it('sizes stage widths proportionally, with the max stage spanning the funnel area', () => {

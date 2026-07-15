@@ -16,7 +16,7 @@ export function toColumnar(data: readonly ChartPoint[]): ColumnarSeries {
   for (let i = 0; i < n; i++) {
     const p = data[i];
     xs[i] = typeof p.x === 'number' ? p.x : p.x.getTime();
-    ys[i] = p.y;
+    ys[i] = p.y != null && Number.isFinite(p.y) ? p.y : null;
   }
   return { xs, ys };
 }
@@ -128,6 +128,47 @@ export function downsampleIndices(
     return thinned;
   }
   return kept;
+}
+
+/**
+ * One bounded index set for aligned series. Each series receives an equal
+ * share of the point budget, then its LTTB candidates are merged. This keeps
+ * secondary-series features eligible for selection while preserving the
+ * shared indices required by stacked geometry and cross-series hover.
+ */
+export function downsampleSharedIndices(
+  columns: readonly ColumnarSeries[],
+  maxPoints: number,
+): number[] {
+  if (columns.length === 0) return [];
+
+  const length = columns[0].xs.length;
+  if (length <= maxPoints) {
+    const all = new Array<number>(length);
+    for (let i = 0; i < length; i++) all[i] = i;
+    return all;
+  }
+
+  const budget = Math.max(3, Math.floor(maxPoints));
+  const perSeriesBudget = Math.max(3, Math.floor(budget / columns.length));
+  const candidates = new Set<number>();
+  for (const { xs, ys } of columns) {
+    for (const index of downsampleIndices(xs, ys, perSeriesBudget)) {
+      if (index < length) candidates.add(index);
+    }
+  }
+
+  const kept = Array.from(candidates).sort((a, b) => a - b);
+  if (kept.length <= budget) return kept;
+
+  // This only applies when the series count is too large to give every layer
+  // three LTTB points. Keep the shared endpoints and thin the middle evenly.
+  const thinned = new Array<number>(budget);
+  const last = kept.length - 1;
+  for (let i = 0; i < budget; i++) {
+    thinned[i] = kept[Math.round((i * last) / (budget - 1))];
+  }
+  return thinned;
 }
 
 /** Index of the sorted value nearest to `target` (binary search). */

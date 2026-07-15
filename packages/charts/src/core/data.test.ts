@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { bisectNearest, downsampleIndices, hasDateX, seriesExtent, toColumnar } from './data';
+import {
+  bisectNearest,
+  downsampleIndices,
+  downsampleSharedIndices,
+  hasDateX,
+  seriesExtent,
+  toColumnar,
+} from './data';
 
 describe('toColumnar', () => {
   it('converts points and normalizes Dates to epoch ms', () => {
@@ -10,6 +17,15 @@ describe('toColumnar', () => {
     ]);
     expect(xs).toEqual([1, date.getTime()]);
     expect(ys).toEqual([10, null]);
+  });
+
+  it('normalizes non-finite y values to gaps', () => {
+    expect(
+      toColumnar([
+        { x: 0, y: Number.NaN },
+        { x: 1, y: Number.POSITIVE_INFINITY },
+      ]).ys,
+    ).toEqual([null, null]);
   });
 });
 
@@ -118,6 +134,32 @@ describe('downsampleIndices', () => {
     const kept = downsampleIndices(xs, ys, 500);
     const nullsKept = kept.filter((i) => ys[i] === null);
     expect(nullsKept).toHaveLength(1); // one marker breaks the path just as well
+  });
+});
+
+describe('downsampleSharedIndices', () => {
+  it('keeps extrema that exist only in a secondary series', () => {
+    const length = 10_000;
+    const xs = Array.from({ length }, (_, i) => i);
+    const primary = Array.from({ length }, (_, i) => Math.sin(i / 100));
+    const secondary = Array.from({ length }, () => 0);
+    secondary[3_333] = 1_000;
+    secondary[6_666] = -1_000;
+
+    const kept = downsampleSharedIndices(
+      [
+        { xs, ys: primary },
+        { xs, ys: secondary },
+      ],
+      100,
+    );
+
+    expect(kept.length).toBeLessThanOrEqual(100);
+    expect(kept).toContain(3_333);
+    expect(kept).toContain(6_666);
+    for (let i = 1; i < kept.length; i++) {
+      expect(kept[i]).toBeGreaterThan(kept[i - 1]);
+    }
   });
 });
 

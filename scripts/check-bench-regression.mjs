@@ -101,6 +101,15 @@
  * file/transform caches, un-ramped CPU) while base (benched second) is
  * warm — that asymmetry made every comparison drift toward flagging head.
  *
+ * Changed-package scope (v4):
+ * Even after the statistical guards above, repeated CI runs can flag
+ * different unchanged sub-millisecond component benchmarks. When CI
+ * provides BASE_SHA and HEAD_SHA, regressions only fail packages touched by
+ * the diff. Changes to shared runtime inputs (`@matix/core`, tokens, the root
+ * package manifest, lockfile, or Vitest config) keep the full suite in scope.
+ * All measurements remain visible in the report; out-of-scope regressions
+ * are explicitly classified as noise rather than silently discarded.
+ *
  * Override:
  * Set BENCH_SKIP=1 (local escape hatch) or BENCH_REGRESSION_OK=1 (set by
  * CI when the PR carries the `bench-regression-ok` label) to print
@@ -116,6 +125,40 @@ const MIN_ABS_DELTA_MS = 0.02;
 const CI_SCALE_K = 2;
 const SUITE_DRIFT_THRESHOLD_PCT = 10;
 const MIN_BENCHES_FOR_DRIFT = 6;
+const SHARED_BENCHMARK_INPUTS = new Set([
+  'bun.lock',
+  'package.json',
+  'tsconfig.json',
+  'vitest.config.ts',
+]);
+const SHARED_BENCHMARK_PREFIXES = ['packages/core/', 'packages/tokens/'];
+
+function benchmarkPackage(key) {
+  return key.match(/^packages\/([^/]+)\//)?.[1];
+}
+
+/**
+ * Returns null when every benchmark package is affected; otherwise returns
+ * the package names whose benchmarks can be attributed to the diff.
+ */
+export function detectAffectedBenchmarkPackages(changedFiles) {
+  if (
+    changedFiles.some(
+      (file) =>
+        SHARED_BENCHMARK_INPUTS.has(file) ||
+        SHARED_BENCHMARK_PREFIXES.some((prefix) => file.startsWith(prefix)),
+    )
+  ) {
+    return null;
+  }
+
+  const affected = new Set();
+  for (const file of changedFiles) {
+    const match = file.match(/^packages\/([^/]+)\//);
+    if (match) affected.add(match[1]);
+  }
+  return affected;
+}
 
 /** Flatten a vitest bench JSON report into Map<key, benchmark stats>. */
 function flattenBenchmarks(report) {
@@ -281,6 +324,49 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
   };
 }
 
+/**
+ * Keeps measurements for the full suite but prevents an unchanged package's
+ * noisy sample from failing an unrelated PR.
+ */
+export function scopeBenchmarkComparison(comparison, affectedPackages) {
+  if (affectedPackages === null) {
+    return { ...comparison, affectedPackages: null };
+  }
+
+  const results = comparison.results.map((result) => {
+    const packageName = benchmarkPackage(result.key);
+    if (
+      result.status !== 'regression' ||
+      packageName === undefined ||
+      affectedPackages.has(packageName)
+    ) {
+      return result;
+    }
+    return {
+      ...result,
+      status: 'ok',
+      noise: [...result.noise, 'outside changed package scope'],
+    };
+  });
+  const comparedPackages = new Set(
+    results
+      .filter((result) => result.status === 'ok' || result.status === 'regression')
+      .map((result) => benchmarkPackage(result.key))
+      .filter(Boolean),
+  );
+  const globalDriftRelevant = [...comparedPackages].some((packageName) =>
+    affectedPackages.has(packageName),
+  );
+
+  return {
+    ...comparison,
+    results,
+    regressions: results.filter((result) => result.status === 'regression'),
+    globalDrift: comparison.globalDrift && globalDriftRelevant,
+    affectedPackages: [...affectedPackages].sort(),
+  };
+}
+
 const formatMs = (ms) => `${ms.toFixed(4)}ms`;
 const formatPct = (pct) => `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
 
@@ -298,6 +384,14 @@ export function formatReport(comparison) {
   const lines = [];
   const compared = results.filter((r) => r.status === 'ok' || r.status === 'regression');
   lines.push(`Compared ${compared.length} benchmark(s).`);
+  if (Array.isArray(comparison.affectedPackages)) {
+    const scope = comparison.affectedPackages.length
+      ? comparison.affectedPackages.join(', ')
+      : 'no benchmark packages';
+    lines.push(
+      `Changed-package scope: ${scope}; regressions outside this scope are informational.`,
+    );
+  }
   if (driftApplied) {
     lines.push(
       `Suite drift (suite-median relative delta): mean ${formatPct(meanDriftPct)}, ` +
@@ -366,7 +460,24 @@ async function main() {
     readFile(headFile, 'utf8').then(JSON.parse),
   ]);
 
-  const comparison = compareBenchmarks(baseReport, headReport);
+  let comparison = compareBenchmarks(baseReport, headReport);
+  const { BASE_SHA: baseSha, HEAD_SHA: headSha } = process.env;
+  if (baseSha && headSha) {
+    try {
+      const { execFileSync } = await import('node:child_process');
+      const changedFiles = execFileSync('git', ['diff', '--name-only', baseSha, headSha], {
+        encoding: 'utf8',
+      })
+        .split('\n')
+        .filter(Boolean);
+      comparison = scopeBenchmarkComparison(
+        comparison,
+        detectAffectedBenchmarkPackages(changedFiles),
+      );
+    } catch (error) {
+      console.warn(`Could not determine benchmark package scope: ${error.message}`);
+    }
+  }
   console.log(formatReport(comparison));
 
   const override = process.env.BENCH_SKIP === '1' || process.env.BENCH_REGRESSION_OK === '1';

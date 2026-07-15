@@ -3,10 +3,16 @@
 import { useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { bisectNearest } from '../core/data';
-import { formatTimeValue, formatValue } from '../core/format';
+import {
+  formatChartCategory,
+  formatChartValue,
+  formatChartX,
+  formatTimeValue,
+  formatValue,
+} from '../core/format';
 import { stackSpans } from '../core/stack';
-import type { ChartSeries } from '../core/types';
-import { fillSlot, styles } from './chart.styles';
+import type { ChartFormatters, ChartSeries } from '../core/types';
+import { fillSlot, resolveColorSlot, styles } from './chart.styles';
 import type { PlotRect } from './layout';
 import { Tooltip } from './tooltip';
 import type { TooltipRow } from './tooltip';
@@ -16,7 +22,7 @@ export interface ChartHover {
   /** Crosshair x in SVG space. */
   x: number;
   rows: TooltipRow[];
-  dots: Array<{ x: number; y: number; index: number }>;
+  dots: Array<{ x: number; y: number; index: number; colorIndex: number }>;
   title: string;
 }
 
@@ -30,6 +36,7 @@ export function useChartHover(
   series: readonly ChartSeries[],
   hoverIndex: number | null,
   stacked = false,
+  formatters?: ChartFormatters,
 ): ChartHover | null {
   return useMemo(() => {
     if (hoverIndex == null || cart.columns.length === 0) return null;
@@ -37,7 +44,7 @@ export function useChartHover(
     if (hoverIndex < 0 || hoverIndex >= primary.xs.length) return null;
     const targetX = primary.xs[hoverIndex];
     const spans = stacked ? stackSpans(cart.columns.map((col) => col.ys)) : null;
-    const dots: Array<{ x: number; y: number; index: number }> = [];
+    const dots: Array<{ x: number; y: number; index: number; colorIndex: number }> = [];
     const rows: TooltipRow[] = [];
     cart.columns.forEach((col, i) => {
       const idx = bisectNearest(col.xs, targetX);
@@ -45,13 +52,34 @@ export function useChartHover(
       const y = col.ys[idx];
       if (y === null) return;
       const markY = spans ? cart.yScale(spans[i][idx][1]) : cart.yScale(y);
-      dots.push({ x: cart.xScale(col.xs[idx]), y: markY, index: i });
-      rows.push({ seriesIndex: i, label: series[i].label ?? series[i].id, value: formatValue(y) });
+      const colorIndex = resolveColorSlot(series[i], i);
+      dots.push({ x: cart.xScale(col.xs[idx]), y: markY, index: i, colorIndex });
+      rows.push({
+        seriesIndex: i,
+        colorIndex,
+        label: formatChartCategory(series[i].label ?? series[i].id, formatters, {
+          location: 'tooltip',
+          seriesId: series[i].id,
+          index: i,
+        }),
+        value: formatChartValue(y, formatters, {
+          location: 'tooltip',
+          seriesId: series[i].id,
+          index: idx,
+        }),
+      });
     });
-    const title =
-      cart.isTime && cart.timeUnit ? formatTimeValue(targetX, cart.timeUnit) : formatValue(targetX);
+    const title = formatChartX(
+      cart.isTime ? new Date(targetX) : targetX,
+      formatters,
+      { location: 'tooltip', axis: 'x', index: hoverIndex },
+      (value) =>
+        cart.isTime && cart.timeUnit
+          ? formatTimeValue(value instanceof Date ? value.getTime() : value, cart.timeUnit)
+          : formatValue(Number(value)),
+    );
     return { x: cart.xScale(targetX), rows, dots, title };
-  }, [hoverIndex, cart, series, stacked]);
+  }, [hoverIndex, cart, series, stacked, formatters]);
 }
 
 /** Crosshair line + per-series dots. Render inside the chart `<svg>`. */
@@ -71,7 +99,7 @@ export function HoverMarks({ hover, plot }: { hover: ChartHover; plot: PlotRect 
           cx={dot.x}
           cy={dot.y}
           r={4}
-          {...stylex.props(fillSlot(dot.index), styles.crosshairDot)}
+          {...stylex.props(fillSlot(dot.colorIndex), styles.crosshairDot)}
         />
       ))}
     </g>

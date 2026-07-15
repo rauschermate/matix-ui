@@ -4,21 +4,30 @@ import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { toColumnar } from '../core/data';
+import { formatChartCategory } from '../core/format';
 import { areaPath, linePath } from '../core/path';
 import type { CurveType } from '../core/path';
 import { stackExtent, stackSpans } from '../core/stack';
-import type { ChartSeries, PathPoint } from '../core/types';
+import type {
+  ChartAccessibilityProps,
+  ChartFormattingProps,
+  ChartSeries,
+  PathPoint,
+  ResponsiveChartSizeProps,
+} from '../core/types';
+import { seriesAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { Grid, XAxis, YAxis } from '../internal/axes';
 import {
   fillSlot,
   lightSlot,
-  SERIES_COUNT,
+  resolveColorSlot,
   stopSlot,
   strokeSlot,
   styles,
 } from '../internal/chart.styles';
 import { chartAriaLabel, HoverMarks, HoverTooltip, useChartHover } from '../internal/hover';
 import { Legend } from '../internal/legend';
+import { PlotFrame } from '../internal/plot-frame';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
@@ -34,7 +43,8 @@ import { useMeasuredWidth } from '../internal/use-measure';
  */
 export type AreaFill = 'solid' | 'opaque' | 'gradient';
 
-export interface AreaChartProps {
+export interface AreaChartProps
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -44,7 +54,8 @@ export interface AreaChartProps {
   fill?: AreaFill;
   /**
    * Stack series on top of one another instead of overlaying them. All
-   * series must share the same x values, aligned by index. Default false.
+   * series must share the same x values, aligned by index. A null value in
+   * any series creates a gap across the whole stack. Default false.
    */
   stacked?: boolean;
   showXAxis?: boolean;
@@ -76,10 +87,42 @@ export interface AreaChartProps {
  * stack total.
  */
 export function AreaChart(props: AreaChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
+  const height = props.height ?? 280;
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({
+    width: props.width,
+    initialWidth: props.initialWidth,
+  });
+  const fallbackLabel = chartAriaLabel(undefined, props.series);
+  const accessibility = useChartAccessibility({
+    label: props.label,
+    fallbackLabel,
+    showLabel: props.showLabel,
+    description: props.description,
+    describedBy: props['aria-describedby'],
+    accessibleData: props.accessibleData,
+    generatedData: seriesAccessibleData(
+      props.series,
+      props.label ?? fallbackLabel,
+      props.formatters,
+    ),
+  });
   return (
-    <div ref={ref} {...stylex.props(styles.container, props.sx)}>
-      {width > 0 && <AreaChartInner width={width} {...props} />}
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), props.sx)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
+          {props.label}
+        </div>
+      )}
+      {width > 0 && (
+        <AreaChartInner
+          width={width}
+          {...props}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
+        />
+      )}
+      {accessibility.content}
     </div>
   );
 }
@@ -103,9 +146,16 @@ function AreaChartInner({
   animate = true,
   maxPoints,
   yDomain,
-  label,
-  showLabel = false,
-}: AreaChartProps & { width: number }) {
+  ariaLabel,
+  labelledById,
+  describedById,
+  formatters,
+}: AreaChartProps & {
+  width: number;
+  ariaLabel?: string;
+  labelledById?: string;
+  describedById?: string;
+}) {
   // A stacked domain must cover every band before the scale exists, so it is
   // computed from the full data up front and handed to the pipeline.
   const stackedDomain = useMemo(() => {
@@ -125,12 +175,15 @@ function AreaChartInner({
     includeZero: true,
     // Stacked bands must stay index-aligned across series after LTTB.
     sharedSampling: stacked,
+    formatters,
+    chartName: 'AreaChart',
   });
   const [hoverIndex, handlers] = useHoverIndex(cart.snap);
 
   // Gradient defs need document-unique ids — multiple charts share a page.
   // useId's colons are stripped: they terminate a `url(#…)` fragment early.
   const gradientId = useId().replace(/:/g, '');
+  const clipId = useId().replace(/:/g, '');
 
   // Fill + top-edge `d` per series. Keyed on cartesian state, curve, and
   // stacking so hover re-renders reuse the strings.
@@ -139,14 +192,12 @@ function AreaChartInner({
     if (stacked) {
       const spans = stackSpans(cart.columns.map((col) => col.ys));
       return cart.columns.map((col, s) => {
-        const top: PathPoint[] = col.xs.map((x, i) => ({
-          x: cart.xScale(x),
-          y: cart.yScale(spans[s][i][1]),
-        }));
-        const base: PathPoint[] = col.xs.map((x, i) => ({
-          x: cart.xScale(x),
-          y: cart.yScale(spans[s][i][0]),
-        }));
+        const top: PathPoint[] = col.xs.map((x, i) =>
+          col.ys[i] === null ? null : { x: cart.xScale(x), y: cart.yScale(spans[s][i][1]) },
+        );
+        const base: PathPoint[] = col.xs.map((x, i) =>
+          col.ys[i] === null ? null : { x: cart.xScale(x), y: cart.yScale(spans[s][i][0]) },
+        );
         return { fill: areaPath(top, base, curve), line: linePath(top, curve) };
       });
     }
@@ -160,79 +211,107 @@ function AreaChartInner({
   }, [cart, curve, stacked]);
 
   // Dot sits on the band's visible top edge; the row shows the own value.
-  const hover = useChartHover(cart, series, hoverIndex, stacked);
+  const hover = useChartHover(cart, series, hoverIndex, stacked, formatters);
+  const legendSeries = useMemo(
+    () =>
+      series.map((item, index) => ({
+        ...item,
+        label: formatChartCategory(item.label ?? item.id, formatters, {
+          location: 'legend',
+          seriesId: item.id,
+          index,
+        }),
+      })),
+    [series, formatters],
+  );
 
   // With a visible title the svg is named by reference — announcing the
   // same string via aria-label as well would read the title twice.
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
   const plot = cart.plot;
+  const colorSlots = series.map((item, index) => resolveColorSlot(item, index));
+  const gradientSlots = Array.from(new Set(colorSlots));
 
   return (
     <>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
-          {label}
-        </div>
-      )}
-      <svg
-        role="img"
-        aria-label={hasTitle ? undefined : chartAriaLabel(label, series)}
-        aria-labelledby={hasTitle ? titleId : undefined}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? handlers : {})}
-      >
-        {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
-        {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
-        {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
+      <PlotFrame>
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? handlers : {})}
+        >
+          {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
+          {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
+          {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
-        {fill === 'gradient' && (
           <defs>
-            {Array.from({ length: Math.min(series.length, SERIES_COUNT) }, (_, slot) => (
-              <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
-                <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
-              </linearGradient>
-            ))}
-          </defs>
-        )}
-
-        {/* Series in index order: earlier series paint below later ones. */}
-        <g aria-hidden="true">
-          {series.map((s, i) => (
-            <g key={s.id}>
-              {fill === 'gradient' ? (
-                <path
-                  d={geom[i].fill}
-                  fill={`url(#${gradientId}-s${i % SERIES_COUNT})`}
-                  {...stylex.props(styles.areaNoStroke, animate && styles.fadeEnter)}
-                />
-              ) : (
-                <path
-                  d={geom[i].fill}
+            {series.map((s, i) => (
+              <clipPath key={s.id} id={`${clipId}-s${i}`}>
+                <rect
+                  x={plot.left}
+                  y={plot.top}
+                  width={plot.width}
+                  height={plot.height}
                   {...stylex.props(
-                    fill === 'solid' ? lightSlot(i) : fillSlot(i),
-                    fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
-                    animate && styles.fadeEnter,
+                    animate && styles.cartesianRevealEnter,
+                    animate && styles.enterDelay(Math.min(i * 45, 180)),
                   )}
                 />
-              )}
-              <path
-                d={geom[i].line}
-                pathLength={animate ? 1 : undefined}
-                {...stylex.props(styles.line, strokeSlot(i), animate && styles.lineEnter)}
-              />
-            </g>
-          ))}
-        </g>
+              </clipPath>
+            ))}
+            {fill === 'gradient' && (
+              <>
+                {gradientSlots.map((slot) => (
+                  <linearGradient
+                    key={slot}
+                    id={`${gradientId}-s${slot}`}
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="1"
+                  >
+                    <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
+                    <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
+                  </linearGradient>
+                ))}
+              </>
+            )}
+          </defs>
 
-        {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
-      </svg>
+          {/* Series in index order: earlier series paint below later ones. */}
+          <g aria-hidden="true">
+            {series.map((s, i) => (
+              <g key={s.id} clipPath={`url(#${clipId}-s${i})`}>
+                {fill === 'gradient' ? (
+                  <path
+                    d={geom[i].fill}
+                    fill={`url(#${gradientId}-s${colorSlots[i]})`}
+                    {...stylex.props(styles.areaNoStroke)}
+                  />
+                ) : (
+                  <path
+                    d={geom[i].fill}
+                    {...stylex.props(
+                      fill === 'solid' ? lightSlot(colorSlots[i]) : fillSlot(colorSlots[i]),
+                      fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
+                    )}
+                  />
+                )}
+                <path d={geom[i].line} {...stylex.props(styles.line, strokeSlot(colorSlots[i]))} />
+              </g>
+            ))}
+          </g>
 
-      {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
-      {showLegend && <Legend series={series} />}
+          {showTooltip && hover && <HoverMarks hover={hover} plot={plot} />}
+        </svg>
+
+        {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
+      </PlotFrame>
+      {showLegend && <Legend series={legendSeries} />}
     </>
   );
 }

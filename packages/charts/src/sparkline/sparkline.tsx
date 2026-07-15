@@ -1,20 +1,22 @@
 // No "use client" directive — this is a server component
 
+import { useId } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import type { ChartPoint, PathPoint } from '../core/types';
+import type { ChartAccessibilityProps, ChartPoint, PathPoint } from '../core/types';
 import type { CurveType } from '../core/path';
 import { linePath, areaPath } from '../core/path';
 import { toColumnar, seriesExtent, downsampleIndices } from '../core/data';
 import { linearScale } from '../core/linear-scale';
 import { styles as chartStyles, strokeSlot, fillSlot } from '../internal/chart.styles';
+import { validateCartesianData } from '../internal/validation';
 import { styles as sparklineStyles } from './sparkline.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
 type SparklineVariant = 'line' | 'area';
 
-export interface SparklineProps {
+export interface SparklineProps extends ChartAccessibilityProps {
   /** Single series. `y: null` renders as a gap. */
   data: readonly ChartPoint[];
   /** Fixed px width — a sparkline is an inline element, not responsive. */
@@ -45,8 +47,16 @@ export function Sparkline({
   animate = false,
   colorIndex = 0,
   label,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
   sx: overrideSx,
 }: SparklineProps) {
+  if (process.env.NODE_ENV !== 'production') {
+    validateCartesianData('Sparkline', [{ id: 'sparkline', data }], false, data);
+  }
+  const descriptionId = useId();
+  const dataId = useId();
   const columnar = toColumnar(data);
   const [xMin, xMax] = seriesExtent([columnar], 'x');
   const [yMin, yMax] = seriesExtent([columnar], 'y');
@@ -64,39 +74,53 @@ export function Sparkline({
   const lineD = linePath(points, curve);
   const areaD = variant === 'area' ? areaPath(points, height - 1, curve) : '';
 
+  const hasAccessibleData = accessibleData != null && accessibleData !== false;
+  const describedByIds = label
+    ? [description ? descriptionId : undefined, hasAccessibleData ? dataId : undefined, describedBy]
+        .filter(Boolean)
+        .join(' ') || undefined
+    : undefined;
   const a11yProps = label
-    ? { role: 'img' as const, 'aria-label': label }
+    ? { role: 'img' as const, 'aria-label': label, 'aria-describedby': describedByIds }
     : { 'aria-hidden': 'true' as const };
 
   return (
-    <svg
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
-      {...a11yProps}
-      {...stylex.props(sparklineStyles.root, overrideSx)}
-    >
-      {areaD && (
-        <path
-          d={areaD}
-          {...stylex.props(
-            fillSlot(colorIndex),
-            chartStyles.areaFill,
-            animate && chartStyles.fadeEnter,
-          )}
-        />
+    <>
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        {...a11yProps}
+        {...stylex.props(sparklineStyles.root, overrideSx)}
+      >
+        {areaD && (
+          <path
+            d={areaD}
+            {...stylex.props(
+              fillSlot(colorIndex),
+              chartStyles.areaFill,
+              animate && chartStyles.fadeEnter,
+            )}
+          />
+        )}
+        {lineD && (
+          <path
+            d={lineD}
+            pathLength={animate ? 1 : undefined}
+            {...stylex.props(
+              chartStyles.line,
+              strokeSlot(colorIndex),
+              animate && chartStyles.lineEnter,
+            )}
+          />
+        )}
+      </svg>
+      {label && (description || hasAccessibleData) && (
+        <span {...stylex.props(chartStyles.visuallyHidden)}>
+          {description && <span id={descriptionId}>{description}</span>}
+          {hasAccessibleData && <span id={dataId}>{accessibleData}</span>}
+        </span>
       )}
-      {lineD && (
-        <path
-          d={lineD}
-          pathLength={animate ? 1 : undefined}
-          {...stylex.props(
-            chartStyles.line,
-            strokeSlot(colorIndex),
-            animate && chartStyles.lineEnter,
-          )}
-        />
-      )}
-    </svg>
+    </>
   );
 }

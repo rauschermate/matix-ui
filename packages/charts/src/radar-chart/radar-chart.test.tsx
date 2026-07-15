@@ -1,5 +1,5 @@
 import '../test-utils';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within, runAxe } from '../test-utils';
 import { RadarChart } from './radar-chart';
 import type { RadarSeries } from './radar-chart';
@@ -67,9 +67,12 @@ describe('RadarChart — marks', () => {
   });
 
   it('returns empty marks for fewer than 3 categories', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
     const { container } = render(<RadarChart categories={['One', 'Two']} series={seriesTwo} />);
     expect(container.querySelectorAll('polygon')).toHaveLength(0);
     expect(container.querySelectorAll('svg line')).toHaveLength(0);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('values for 2 categories'));
+    warning.mockRestore();
   });
 
   it('collapses null and negative values to the center', () => {
@@ -134,6 +137,33 @@ describe('RadarChart — grid & labels', () => {
     }
     rerender(<RadarChart categories={categories} series={seriesTwo} showCategoryLabels={false} />);
     expect(screen.queryByText('Speed')).not.toBeInTheDocument();
+  });
+
+  it.each([240, 300, 320])('keeps estimated category label boxes inside %ipx', (width) => {
+    const mobileCategories = ['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Style'];
+    const mobileSeries: RadarSeries[] = [{ id: 'mobile', data: [80, 70, 60, 90, 75, 65] }];
+    const { container } = render(
+      <RadarChart
+        categories={mobileCategories}
+        series={mobileSeries}
+        width={width}
+        animate={false}
+      />,
+    );
+
+    const labels = container.querySelectorAll('svg text');
+    expect(labels).toHaveLength(mobileCategories.length);
+    labels.forEach((label, index) => {
+      const x = Number(label.getAttribute('x'));
+      const estimatedWidth = mobileCategories[index].length * 6.6;
+      const anchor = label.getAttribute('text-anchor');
+      const left =
+        anchor === 'end' ? x - estimatedWidth : anchor === 'middle' ? x - estimatedWidth / 2 : x;
+      const right =
+        anchor === 'start' ? x + estimatedWidth : anchor === 'middle' ? x + estimatedWidth / 2 : x;
+      expect(left).toBeGreaterThanOrEqual(1);
+      expect(right).toBeLessThanOrEqual(width - 1);
+    });
   });
 });
 

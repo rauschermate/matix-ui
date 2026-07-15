@@ -9,21 +9,31 @@ import { linearScale } from '../core/linear-scale';
 import { nice, ticks } from '../core/ticks';
 import { stackSpans, stackExtent } from '../core/stack';
 import { barPath } from '../core/path';
-import { formatTickValue, formatValue } from '../core/format';
-import type { ChartSeries } from '../core/types';
-import { plotRect } from '../internal/layout';
+import { formatChartCategory, formatChartValue, formatTickValue } from '../core/format';
+import type {
+  ChartAccessibilityProps,
+  ChartFill,
+  ChartFormatters,
+  ChartFormattingProps,
+  ChartSeries,
+  ResponsiveChartSizeProps,
+} from '../core/types';
+import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
+import { estimateTextWidth, plotRect } from '../internal/layout';
 import type { PlotRect } from '../internal/layout';
 import { XAxis, YAxis, Grid } from '../internal/axes';
 import type { TickLabel } from '../internal/axes';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { validateMatrixData } from '../internal/validation';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
 import { Legend } from '../internal/legend';
+import { PlotFrame } from '../internal/plot-frame';
 import {
   fillSlot,
   lightSlot,
-  SERIES_COUNT,
+  resolveColorSlot,
   stopLightSlot,
   stopSlot,
   strokeSlot,
@@ -38,6 +48,8 @@ import { styles as localStyles } from './bar-chart.styles';
 export interface BarSeries {
   id: string;
   label?: string;
+  /** Palette slot (0-7). Defaults to input order. */
+  colorIndex?: number;
   data: readonly (number | null)[];
 }
 
@@ -48,9 +60,10 @@ export interface BarSeries {
  * - `'gradient'` — series-color border; subtle opaque diagonal gradient
  *   from the series color toward one shade lighter.
  */
-export type BarFill = 'solid' | 'light' | 'gradient';
+export type BarFill = ChartFill;
 
-export interface BarChartProps {
+export interface BarChartProps
+  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
   categories: readonly string[];
   series: readonly BarSeries[];
   /** Bar paint treatment. Default `'solid'`. */
@@ -112,6 +125,8 @@ interface BarChartInnerProps {
   ariaLabel?: string;
   /** Id of the visible title element naming the svg (showLabel mode). */
   labelledById?: string;
+  describedById?: string;
+  formatters?: ChartFormatters;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -124,6 +139,8 @@ interface BarChartInnerProps {
 export function BarChart({
   categories,
   series,
+  width: controlledWidth,
+  initialWidth,
   height = 280,
   fill = 'solid',
   stacked = false,
@@ -137,18 +154,35 @@ export function BarChart({
   yDomain,
   label,
   showLabel = false,
+  description,
+  'aria-describedby': describedBy,
+  accessibleData,
+  formatters,
   sx,
 }: BarChartProps) {
-  const [ref, width] = useMeasuredWidth<HTMLDivElement>();
-  // With a visible title the svg is named by reference — announcing the
-  // same string via aria-label as well would read the title twice.
-  const titleId = useId();
-  const hasTitle = Boolean(showLabel && label);
+  validateMatrixData('BarChart', categories, series);
+  const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
+  const fallbackLabel = chartAriaLabel(undefined, series);
+  const accessibility = useChartAccessibility({
+    label,
+    fallbackLabel,
+    showLabel,
+    description,
+    describedBy,
+    accessibleData,
+    generatedData: matrixAccessibleData({
+      caption: label ?? fallbackLabel,
+      rowHeader: 'Category',
+      rowLabels: categories,
+      series,
+      formatters,
+    }),
+  });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, sx)}>
-      {hasTitle && (
-        <div id={titleId} {...stylex.props(styles.title)}>
+    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+      {accessibility.hasVisibleTitle && (
+        <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
         </div>
       )}
@@ -168,10 +202,13 @@ export function BarChart({
           showLegend={showLegend}
           animate={animate}
           yDomain={yDomain}
-          ariaLabel={hasTitle ? undefined : chartAriaLabel(label, series)}
-          labelledById={hasTitle ? titleId : undefined}
+          ariaLabel={accessibility.ariaLabel}
+          labelledById={accessibility.labelledById}
+          describedById={accessibility.describedById}
+          formatters={formatters}
         />
       )}
+      {accessibility.content}
     </div>
   );
 }
@@ -193,6 +230,8 @@ function BarChartInner({
   yDomain,
   ariaLabel,
   labelledById,
+  describedById,
+  formatters,
 }: BarChartInnerProps) {
   const { plot, catBand, yTicks, xTicks, bars, snap } = useMemo(
     () =>
@@ -206,8 +245,20 @@ function BarChartInner({
         showXAxis,
         showYAxis,
         yDomain,
+        formatters,
       }),
-    [width, height, categories, series, stacked, orientation, showXAxis, showYAxis, yDomain],
+    [
+      width,
+      height,
+      categories,
+      series,
+      stacked,
+      orientation,
+      showXAxis,
+      showYAxis,
+      yDomain,
+      formatters,
+    ],
   );
   const horizontal = orientation === 'horizontal';
 
@@ -220,108 +271,145 @@ function BarChartInner({
   // Legend only reads `id`/`label` but is typed for the continuous-x
   // ChartSeries shape shared with line/area — adapt locally rather than
   // widen the shared component's type for a field it never uses.
-  const legendSeries: ChartSeries[] = series.map((s) => ({ id: s.id, label: s.label, data: [] }));
+  const legendSeries: ChartSeries[] = series.map((s, index) => ({
+    id: s.id,
+    colorIndex: s.colorIndex,
+    label: formatChartCategory(s.label ?? s.id, formatters, {
+      location: 'legend',
+      seriesId: s.id,
+      index,
+    }),
+    data: [],
+  }));
 
   const tooltipRows: TooltipRow[] = [];
   if (hoverIndex != null) {
     for (let s = 0; s < series.length; s++) {
       const v = series[s].data[hoverIndex];
-      if (v != null) {
+      if (v != null && Number.isFinite(v)) {
         tooltipRows.push({
           seriesIndex: s,
-          label: series[s].label ?? series[s].id,
-          value: formatValue(v),
+          colorIndex: resolveColorSlot(series[s], s),
+          label: formatChartCategory(series[s].label ?? series[s].id, formatters, {
+            location: 'tooltip',
+            seriesId: series[s].id,
+            index: s,
+          }),
+          value: formatChartValue(v, formatters, {
+            location: 'tooltip',
+            seriesId: series[s].id,
+            index: hoverIndex,
+          }),
         });
       }
     }
   }
+  const colorSlots = series.map((item, index) => resolveColorSlot(item, index));
+  const gradientSlots = Array.from(new Set(colorSlots));
 
   return (
     <>
-      <svg
-        role="img"
-        aria-label={ariaLabel}
-        aria-labelledby={labelledById}
-        viewBox={`0 0 ${width} ${height}`}
-        height={height}
-        {...stylex.props(styles.svg)}
-        {...(showTooltip ? hoverHandlers : {})}
-      >
-        {showGrid && (
-          <Grid plot={plot} ticks={horizontal ? xTicks : yTicks} axis={horizontal ? 'x' : 'y'} />
-        )}
-        {showXAxis && <XAxis plot={plot} ticks={xTicks} />}
-        {showYAxis && <YAxis plot={plot} ticks={yTicks} />}
-        {showTooltip && hoverIndex != null && (
-          <rect
-            aria-hidden="true"
-            x={
-              horizontal ? plot.left : catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2
-            }
-            y={horizontal ? catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2 : plot.top}
-            width={horizontal ? plot.width : catBand.step}
-            height={horizontal ? catBand.step : plot.height}
-            {...stylex.props(localStyles.hoverColumn)}
+      <PlotFrame>
+        <svg
+          role="img"
+          aria-label={ariaLabel}
+          aria-labelledby={labelledById}
+          aria-describedby={describedById}
+          viewBox={`0 0 ${width} ${height}`}
+          height={height}
+          {...stylex.props(styles.svg)}
+          {...(showTooltip ? hoverHandlers : {})}
+        >
+          {showGrid && (
+            <Grid plot={plot} ticks={horizontal ? xTicks : yTicks} axis={horizontal ? 'x' : 'y'} />
+          )}
+          {showXAxis && <XAxis plot={plot} ticks={xTicks} />}
+          {showYAxis && <YAxis plot={plot} ticks={yTicks} />}
+          {showTooltip && hoverIndex != null && (
+            <rect
+              aria-hidden="true"
+              x={
+                horizontal
+                  ? plot.left
+                  : catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2
+              }
+              y={
+                horizontal ? catBand(hoverIndex) - (catBand.step - catBand.bandwidth) / 2 : plot.top
+              }
+              width={horizontal ? plot.width : catBand.step}
+              height={horizontal ? catBand.step : plot.height}
+              {...stylex.props(localStyles.hoverColumn)}
+            />
+          )}
+          {fill === 'gradient' && (
+            <defs>
+              {gradientSlots.map((slot) => (
+                <linearGradient
+                  key={slot}
+                  id={`${gradientId}-s${slot}`}
+                  x1="0"
+                  y1="0"
+                  x2="1"
+                  y2="1"
+                >
+                  <stop offset="0" {...stylex.props(stopSlot(slot))} />
+                  <stop offset="1" {...stylex.props(stopLightSlot(slot))} />
+                </linearGradient>
+              ))}
+            </defs>
+          )}
+          <g aria-hidden="true">
+            {bars.map((bar) => (
+              <path
+                key={bar.key}
+                d={barPath(
+                  bar.x,
+                  bar.y,
+                  bar.width,
+                  bar.height,
+                  bar.radius,
+                  horizontal
+                    ? bar.value >= 0
+                      ? 'right'
+                      : 'left'
+                    : bar.value >= 0
+                      ? 'top'
+                      : 'bottom',
+                )}
+                fill={
+                  fill === 'gradient'
+                    ? `url(#${gradientId}-s${colorSlots[bar.seriesIndex]})`
+                    : undefined
+                }
+                {...stylex.props(
+                  styles.bar,
+                  fill === 'solid' && fillSlot(colorSlots[bar.seriesIndex]),
+                  fill === 'light' && lightSlot(colorSlots[bar.seriesIndex]),
+                  fill !== 'solid' && strokeSlot(colorSlots[bar.seriesIndex]),
+                  fill !== 'solid' && styles.barOutlined,
+                  animate && (horizontal ? styles.barEnterX : styles.barEnter),
+                  animate &&
+                    bar.value < 0 &&
+                    (horizontal ? styles.barEnterFromRight : styles.barEnterFromTop),
+                  animate && styles.enterDelay(Math.min(bar.categoryIndex * 15, 300)),
+                )}
+              />
+            ))}
+          </g>
+        </svg>
+        {showTooltip && hoverIndex != null && tooltipRows.length > 0 && (
+          <Tooltip
+            x={horizontal ? plot.left + 8 : catBand(hoverIndex) + catBand.bandwidth / 2}
+            y={horizontal ? catBand(hoverIndex) + catBand.bandwidth / 2 : plot.top + 8}
+            containerWidth={width}
+            title={formatChartCategory(categories[hoverIndex], formatters, {
+              location: 'tooltip',
+              index: hoverIndex,
+            })}
+            rows={tooltipRows}
           />
         )}
-        {fill === 'gradient' && (
-          <defs>
-            {Array.from({ length: Math.min(series.length, SERIES_COUNT) }, (_, slot) => (
-              <linearGradient key={slot} id={`${gradientId}-s${slot}`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" {...stylex.props(stopSlot(slot))} />
-                <stop offset="1" {...stylex.props(stopLightSlot(slot))} />
-              </linearGradient>
-            ))}
-          </defs>
-        )}
-        <g aria-hidden="true">
-          {bars.map((bar) => (
-            <path
-              key={bar.key}
-              d={barPath(
-                bar.x,
-                bar.y,
-                bar.width,
-                bar.height,
-                bar.radius,
-                horizontal
-                  ? bar.value >= 0
-                    ? 'right'
-                    : 'left'
-                  : bar.value >= 0
-                    ? 'top'
-                    : 'bottom',
-              )}
-              fill={
-                fill === 'gradient'
-                  ? `url(#${gradientId}-s${bar.seriesIndex % SERIES_COUNT})`
-                  : undefined
-              }
-              {...stylex.props(
-                styles.bar,
-                fill === 'solid' && fillSlot(bar.seriesIndex),
-                fill === 'light' && lightSlot(bar.seriesIndex),
-                fill !== 'solid' && strokeSlot(bar.seriesIndex),
-                fill !== 'solid' && styles.barOutlined,
-                animate && (horizontal ? styles.barEnterX : styles.barEnter),
-                animate &&
-                  bar.value < 0 &&
-                  (horizontal ? styles.barEnterFromRight : styles.barEnterFromTop),
-                animate && styles.enterDelay(Math.min(bar.categoryIndex * 15, 300)),
-              )}
-            />
-          ))}
-        </g>
-      </svg>
-      {showTooltip && hoverIndex != null && tooltipRows.length > 0 && (
-        <Tooltip
-          x={horizontal ? plot.left + 8 : catBand(hoverIndex) + catBand.bandwidth / 2}
-          y={horizontal ? catBand(hoverIndex) + catBand.bandwidth / 2 : plot.top + 8}
-          containerWidth={width}
-          title={categories[hoverIndex]}
-          rows={tooltipRows}
-        />
-      )}
+      </PlotFrame>
       {showLegend && <Legend series={legendSeries} />}
     </>
   );
@@ -339,6 +427,7 @@ interface LayoutOptions {
   showXAxis: boolean;
   showYAxis: boolean;
   yDomain?: readonly [number, number];
+  formatters?: ChartFormatters;
 }
 
 interface LayoutState {
@@ -353,8 +442,18 @@ interface LayoutState {
 }
 
 function computeLayout(options: LayoutOptions): LayoutState {
-  const { width, height, categories, series, stacked, orientation, showXAxis, showYAxis, yDomain } =
-    options;
+  const {
+    width,
+    height,
+    categories,
+    series,
+    stacked,
+    orientation,
+    showXAxis,
+    showYAxis,
+    yDomain,
+    formatters,
+  } = options;
   const n = categories.length;
   const seriesYs = series.map((s) => s.data);
   const horizontal = orientation === 'horizontal';
@@ -377,7 +476,21 @@ function computeLayout(options: LayoutOptions): LayoutState {
   );
   const [nv0, nv1] = nice(v0, v1, valueTickCount);
   const valueTickValues = ticks(nv0, nv1, valueTickCount);
-  const valueTickLabels = valueTickValues.map(formatTickValue);
+  const valueTickLabels = valueTickValues.map((value) =>
+    formatChartValue(
+      value,
+      formatters,
+      { location: 'axis', axis: horizontal ? 'x' : 'y' },
+      formatTickValue,
+    ),
+  );
+  const categoryTickLabels = categories.map((category, index) =>
+    formatChartCategory(category, formatters, {
+      location: 'axis',
+      axis: horizontal ? 'y' : 'x',
+      index,
+    }),
+  );
 
   // The left margin fits whichever labels render there — value labels for
   // a vertical chart's YAxis, category labels for a horizontal chart's.
@@ -386,7 +499,7 @@ function computeLayout(options: LayoutOptions): LayoutState {
     height,
     showXAxis,
     showYAxis,
-    yTickLabels: horizontal ? categories : valueTickLabels,
+    yTickLabels: horizontal ? categoryTickLabels : valueTickLabels,
   });
 
   let catBand: BandScale;
@@ -402,7 +515,7 @@ function computeLayout(options: LayoutOptions): LayoutState {
     catBand = yBand;
 
     xTicks = valueTickValues.map((v, i) => ({ position: xScale(v), label: valueTickLabels[i] }));
-    yTicks = categories.map((c, i) => ({ position: yBand(i) + yBand.bandwidth / 2, label: c }));
+    yTicks = categoryBandTicks(categoryTickLabels, yBand, 'vertical');
 
     rawBars = stacked
       ? stackedBarsHorizontal(series, seriesYs, yBand, xScale)
@@ -419,10 +532,7 @@ function computeLayout(options: LayoutOptions): LayoutState {
     catBand = xBand;
 
     yTicks = valueTickValues.map((v, i) => ({ position: yScale(v), label: valueTickLabels[i] }));
-    xTicks = categories.map((c, i) => ({
-      position: xBand(i) + xBand.bandwidth / 2,
-      label: c,
-    }));
+    xTicks = categoryBandTicks(categoryTickLabels, xBand, 'horizontal');
 
     rawBars = stacked
       ? stackedBars(series, seriesYs, xBand, yScale)
@@ -440,6 +550,36 @@ function computeLayout(options: LayoutOptions): LayoutState {
     : clampVerticalBars(rawBars, plot);
 
   return { plot, catBand, yTicks, xTicks, bars, snap };
+}
+
+function categoryBandTicks(
+  labels: readonly string[],
+  band: BandScale,
+  axis: 'horizontal' | 'vertical',
+): TickLabel[] {
+  let requiredSpace = axis === 'vertical' ? 18 : 24;
+  if (axis === 'horizontal') {
+    for (const label of labels) {
+      requiredSpace = Math.max(requiredSpace, estimateTextWidth(label) + 8);
+    }
+  }
+  const stride = Math.max(1, Math.ceil(requiredSpace / Math.max(1, band.step)));
+  const labelWidth = Math.max(0, band.step * stride - 8);
+  const result: TickLabel[] = [];
+  for (let index = 0; index < labels.length; index += stride) {
+    result.push({
+      position: band(index) + band.bandwidth / 2,
+      label: axis === 'horizontal' ? fitTickLabel(labels[index], labelWidth) : labels[index],
+    });
+  }
+  return result;
+}
+
+function fitTickLabel(label: string, maxWidth: number): string {
+  if (estimateTextWidth(label) <= maxWidth) return label;
+  const charWidth = estimateTextWidth('0');
+  const chars = Math.floor(maxWidth / charWidth) - 1;
+  return chars <= 0 ? '…' : `${label.slice(0, chars)}…`;
 }
 
 function clampVerticalBars(rawBars: readonly BarMark[], plot: PlotRect): BarMark[] {
@@ -474,7 +614,7 @@ function groupedExtent(seriesYs: readonly (readonly (number | null)[])[]): [numb
   let max = 0;
   for (const ys of seriesYs) {
     for (const v of ys) {
-      if (v == null) continue;
+      if (v == null || !Number.isFinite(v)) continue;
       if (v < min) min = v;
       if (v > max) max = v;
     }
@@ -498,7 +638,7 @@ function groupedBars(
   for (let i = 0; i < xBand.count; i++) {
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null || v === 0) continue;
+      if (v == null || !Number.isFinite(v) || v === 0) continue;
       const y = yScale(Math.max(v, 0));
       const h = Math.abs(yScale(v) - zeroY);
       if (h <= 0) continue;
@@ -534,7 +674,7 @@ function groupedBarsHorizontal(
   for (let i = 0; i < yBand.count; i++) {
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null || v === 0) continue;
+      if (v == null || !Number.isFinite(v) || v === 0) continue;
       const x = xScale(Math.min(v, 0));
       const w = Math.abs(xScale(v) - zeroX);
       if (w <= 0) continue;
@@ -570,14 +710,14 @@ function stackedBars(
     let lastNegative = -1;
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null) continue;
+      if (v == null || !Number.isFinite(v)) continue;
       if (v > 0) lastPositive = s;
       else if (v < 0) lastNegative = s;
     }
 
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null || v === 0) continue;
+      if (v == null || !Number.isFinite(v) || v === 0) continue;
       const [start, end] = spans[s][i];
       const y = yScale(Math.max(start, end));
       let h = yScale(Math.min(start, end)) - y;
@@ -621,14 +761,14 @@ function stackedBarsHorizontal(
     let lastNegative = -1;
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null) continue;
+      if (v == null || !Number.isFinite(v)) continue;
       if (v > 0) lastPositive = s;
       else if (v < 0) lastNegative = s;
     }
 
     for (let s = 0; s < nSeries; s++) {
       const v = seriesYs[s][i];
-      if (v == null || v === 0) continue;
+      if (v == null || !Number.isFinite(v) || v === 0) continue;
       const [start, end] = spans[s][i];
       const x = xScale(Math.min(start, end));
       let w = xScale(Math.max(start, end)) - x;

@@ -13,6 +13,9 @@ import { PieChart } from '@matix/charts/pie-chart';
 
 ## Usage
 
+Pie and donut charts default to `solid`. Use `fill="light"` for a quieter
+palette or `fill="gradient"` for subtle depth.
+
 ```tsx live
 <PieChart
   data={[
@@ -64,6 +67,9 @@ disc into a partial ring — a half-donut summary, for example.
 | Prop           | Type                    | Default | Description                                                       |
 | -------------- | ----------------------- | ------- | ----------------------------------------------------------------- |
 | `data`         | `readonly ChartDatum[]` | —       | Slices; non-positive values are skipped                           |
+| `fill`         | `ChartFill`             | `solid` | Slice treatment: `solid`, `light`, or `gradient`                  |
+| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                |
+| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                     |
 | `height`       | `number`                | `280`   | SVG height in px — width is measured from the container           |
 | `innerRadius`  | `number`                | `0`     | Hole radius as a fraction of the outer radius (0–0.9); 0 is a pie |
 | `paddingAngle` | `number`                | `0`     | Angular gap between slices, in degrees                            |
@@ -72,21 +78,28 @@ disc into a partial ring — a half-donut summary, for example.
 | `showTooltip`  | `boolean`               | `true`  | Show the hover tooltip (value and share)                          |
 | `showLegend`   | `boolean`               | `true`  | Show the legend when there are 2+ slices                          |
 | `animate`      | `boolean`               | `true`  | Slices sweep in clockwise, staggered around the disc              |
+| `formatters`   | `ChartFormatters`       | —       | Format values and slice labels across tooltips, legends, and data |
 | `label`        | `string`                | —       | Accessible name; defaults to the joined slice labels              |
 | `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                  |
 | `sx`           | `StyleXStyles`          | —       | StyleX style override                                             |
 
 ### `ChartDatum`
 
-| Field   | Type     | Description                                 |
-| ------- | -------- | ------------------------------------------- |
-| `id`    | `string` | Stable identity — colors follow this        |
-| `label` | `string` | Legend / tooltip label, falls back to `id`  |
-| `value` | `number` | Slice magnitude; must be positive to render |
+| Field        | Type     | Description                                            |
+| ------------ | -------- | ------------------------------------------------------ |
+| `id`         | `string` | Stable data identity                                   |
+| `label`      | `string` | Legend / tooltip label, falls back to `id`             |
+| `colorIndex` | `number` | Palette slot 0–7; defaults to input order              |
+| `value`      | `number` | Slice magnitude; must be finite and positive to render |
 
 ## Accessibility
 
-- Renders as an `<svg role="img">` with an accessible name from `label`, falling back to the joined slice labels. With `showLabel` the svg is named by the visible title via `aria-labelledby` instead, so the label is announced once.
-- Slice marks are `aria-hidden` — the chart's meaning is carried by the accessible name, not by reading individual slices.
-- The hover tooltip is pointer-only; it does not currently expose a keyboard-accessible equivalent.
-- The legend pairs every color with a text label, so identity is never color-alone.
+- `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
+- Up to 20 rendered slices receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Slice marks remain `aria-hidden`; the chart is one image target and the table carries slice values.
+- The pointer tooltip is supplemental; the table carries values for assistive technology.
+- The legend pairs every palette swatch with a text label; it does not claim a second visual encoding beyond color.
+
+## Server rendering
+
+Pass `width` for deterministic server-rendered SVG. Use `initialWidth` for responsive hydration from a server estimate. Without either prop, the wrapper reserves `height` before client measurement.
