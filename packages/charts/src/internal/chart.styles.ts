@@ -433,6 +433,12 @@ export const seriesBg = stylex.create({
   s8: { backgroundColor: charts.series8 },
 });
 
+export const toneBg = stylex.create({
+  negative: { backgroundColor: colors.destructive },
+  neutral: { backgroundColor: colors.bgMuted },
+  positive: { backgroundColor: colors.success },
+});
+
 const LIGHT_SLOTS = [
   seriesLight.s1,
   seriesLight.s2,

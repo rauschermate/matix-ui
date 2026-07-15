@@ -47,44 +47,72 @@ identity — useful when cells are numerous and small.
 />
 ```
 
+## Secondary values
+
+Keep area and color as separate quantitative channels: `value` always controls
+cell area, while `secondaryValue` can drive a diverging negative-to-positive
+scale. This is the conventional model for market maps, portfolio changes, and
+variance views because a negative change never creates a negative area.
+
+```tsx
+<Treemap
+  colorBy="secondaryValue"
+  secondaryValueLabel="Change"
+  formatters={{
+    secondaryValue: (value) => `${value > 0 ? '+' : ''}${value}%`,
+  }}
+  data={[
+    { id: 'alpha', label: 'Alpha', value: 55, secondaryValue: 6.2 },
+    { id: 'beta', label: 'Beta', value: 45, secondaryValue: -4 },
+  ]}
+/>
+```
+
+`colorBy="single"` is the quiet default. `id` hashes stable IDs into the
+categorical palette and still honors an explicit `colorIndex`.
+
 ## API Reference
 
-| Prop           | Type                    | Default | Description                                                     |
-| -------------- | ----------------------- | ------- | --------------------------------------------------------------- |
-| `data`         | `readonly ChartDatum[]` | —       | Cells; non-positive values are skipped                          |
-| `fill`         | `ChartFill`             | `light` | Cell treatment: `solid`, `light`, or `gradient`                 |
-| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR              |
-| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                   |
-| `height`       | `number`                | `280`   | SVG height in px — width is measured from the container         |
-| `showLabels`   | `boolean`               | `true`  | Label (and value, given room) inside cells that fit             |
-| `showTooltip`  | `boolean`               | `true`  | Show the hover tooltip (value and share)                        |
-| `showLegend`   | `boolean`               | `false` | Opt-in legend — cell labels usually carry identity              |
-| `animate`      | `boolean`               | `true`  | Cells fade in, staggered biggest-first                          |
-| `formatters`   | `ChartFormatters`       | —       | Format values and cell labels across labels, tooltips, and data |
-| `label`        | `string`                | —       | Accessible name; defaults to the joined cell labels             |
-| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                |
-| `sx`           | `StyleXStyles`          | —       | StyleX style override                                           |
+| Prop                  | Type                                   | Default           | Description                                                                   |
+| --------------------- | -------------------------------------- | ----------------- | ----------------------------------------------------------------------------- |
+| `data`                | `readonly TreemapDatum[]`              | —                 | Cells; non-positive primary values are skipped                                |
+| `fill`                | `ChartFill`                            | `light`           | Cell treatment: `solid`, `light`, or `gradient`                               |
+| `colorBy`             | `'single' \| 'id' \| 'secondaryValue'` | `single`          | Shared color, stable categorical identity, or a diverging quantitative scale  |
+| `secondaryValueLabel` | `string`                               | `Secondary value` | Label used by the tooltip and accessible data table                           |
+| `width`               | `number`                               | —                 | Controlled layout width; enables deterministic SSR                            |
+| `initialWidth`        | `number`                               | —                 | SSR width hint replaced by client measurement                                 |
+| `height`              | `number`                               | `280`             | SVG height in px — width is measured from the container                       |
+| `showLabels`          | `boolean`                              | `true`            | Label, value, and optional secondary value inside cells that have enough room |
+| `showTooltip`         | `boolean`                              | `true`            | Show value, share, and optional secondary value on hover                      |
+| `showLegend`          | `boolean`                              | `false`           | Categorical legend or negative/zero/positive scale key                        |
+| `animate`             | `boolean`                              | `true`            | Cells fade in, staggered biggest-first                                        |
+| `formatters`          | `ChartFormatters`                      | —                 | Format labels, values, and secondary values across every surface              |
+| `label`               | `string`                               | —                 | Accessible name; defaults to the joined cell labels                           |
+| `showLabel`           | `boolean`                              | `false`           | Render `label` as a visible title above the plot                              |
+| `sx`                  | `StyleXStyles`                         | —                 | StyleX style override                                                         |
 
-### `ChartDatum`
+### `TreemapDatum`
 
-| Field        | Type     | Description                                             |
-| ------------ | -------- | ------------------------------------------------------- |
-| `id`         | `string` | Stable data identity                                    |
-| `label`      | `string` | Cell / tooltip label, falls back to `id`                |
-| `colorIndex` | `number` | Palette slot 0–7; defaults to input order               |
-| `value`      | `number` | Cell area weight; must be finite and positive to render |
+| Field            | Type     | Description                                                        |
+| ---------------- | -------- | ------------------------------------------------------------------ |
+| `id`             | `string` | Stable data identity                                               |
+| `label`          | `string` | Cell / tooltip label, falls back to `id`                           |
+| `colorIndex`     | `number` | Palette slot 0–7; overrides the hash in `colorBy="id"` mode        |
+| `value`          | `number` | Cell area weight; must be finite and positive to render            |
+| `secondaryValue` | `number` | Optional second measure for labels, tooltips, tables, and coloring |
 
 ## Layout
 
 Cells are placed with the squarified algorithm (Bruls, Huizing & van Wijk),
 which keeps aspect ratios close to 1 so areas stay comparable by eye. Input
 order doesn't affect placement — bigger values always claim the better
-positions. Colors follow input order unless a datum pins a `colorIndex`.
+positions. Color allocation is explicit through `colorBy`; the secondary scale
+normalizes magnitude against the largest absolute secondary value in the data.
 
 ## Accessibility
 
 - `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
-- Up to 20 rendered cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Up to 20 rendered cells receive a visually hidden native data table, including the secondary-value column when present. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
 - Cell marks and inline labels remain `aria-hidden`; the chart is one image target and the table carries cell values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
 - The `light` treatment uses a lower tint than bar marks because treemap cells carry text. A series-colored border keeps identity, and all fill modes retain the hover cue.

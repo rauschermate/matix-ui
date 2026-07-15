@@ -4,6 +4,7 @@ import {
   validateCategoricalData,
   validateMatrixData,
   validateSankeyData,
+  validateSecondaryValues,
 } from './validation';
 
 afterEach(() => {
@@ -65,5 +66,11 @@ describe('chart data validation', () => {
     const messages = warning.mock.calls.flat().join(' ');
     expect(messages).toContain('unknown node');
     expect(messages).toContain('self-loop');
+  });
+
+  it('reports non-finite secondary values', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    validateSecondaryValues('Treemap', [{ id: 'invalid', secondaryValue: Number.NaN }]);
+    expect(warning).toHaveBeenCalledWith(expect.stringContaining('non-finite secondary value'));
   });
 });

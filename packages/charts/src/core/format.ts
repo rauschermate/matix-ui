@@ -37,6 +37,16 @@ export function formatChartValue(
   return formatters?.value?.(value, context) ?? fallback(value);
 }
 
+export function formatChartSecondaryValue(
+  value: number,
+  formatters: ChartFormatters | undefined,
+  context: ChartFormatterContext,
+): string {
+  return (
+    formatters?.secondaryValue?.(value, context) ?? formatChartValue(value, formatters, context)
+  );
+}
+
 export function formatChartX(
   value: number | Date,
   formatters: ChartFormatters | undefined,

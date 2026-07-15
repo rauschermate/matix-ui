@@ -35,4 +35,16 @@ export const styles = stylex.create({
     fontVariantNumeric: 'tabular-nums',
     userSelect: 'none',
   },
+
+  secondaryNegative: {
+    fill: colors.destructive,
+  },
+
+  secondaryNeutral: {
+    fill: colors.fgMuted,
+  },
+
+  secondaryPositive: {
+    fill: colors.success,
+  },
 });

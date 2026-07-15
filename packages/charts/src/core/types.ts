@@ -32,6 +32,8 @@ export interface ChartFormatterContext {
 
 export interface ChartFormatters {
   value?: (value: number, context: ChartFormatterContext) => string;
+  /** Optional formatter for a second quantitative channel, such as change. */
+  secondaryValue?: (value: number, context: ChartFormatterContext) => string;
   x?: (value: number | Date, context: ChartFormatterContext) => string;
   category?: (value: string, context: ChartFormatterContext) => string;
 }

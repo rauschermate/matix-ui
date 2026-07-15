@@ -17,7 +17,7 @@ export type { PieChartProps, PieFill } from './pie-chart';
 export { RadialBarChart } from './radial-bar-chart';
 export type { RadialBarChartProps, RadialBarFill } from './radial-bar-chart';
 export { Treemap } from './treemap';
-export type { TreemapFill, TreemapProps } from './treemap';
+export type { TreemapColorBy, TreemapDatum, TreemapFill, TreemapProps } from './treemap';
 export { FunnelChart } from './funnel-chart';
 export type { FunnelChartProps, FunnelFill } from './funnel-chart';
 export { RadarChart } from './radar-chart';

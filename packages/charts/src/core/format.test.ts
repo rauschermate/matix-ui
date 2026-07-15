@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   formatChartCategory,
+  formatChartSecondaryValue,
   formatChartValue,
   formatChartX,
   formatTickValue,
@@ -56,6 +57,26 @@ describe('chart formatter callbacks', () => {
         { location: 'legend' },
       ),
     ).toBe('ENTERPRISE');
+  });
+
+  it('formats secondary values independently and falls back to the value formatter', () => {
+    expect(
+      formatChartSecondaryValue(
+        -4,
+        {
+          value: (value) => `${value} units`,
+          secondaryValue: (value) => `${value}%`,
+        },
+        { location: 'tooltip' },
+      ),
+    ).toBe('-4%');
+    expect(
+      formatChartSecondaryValue(
+        -4,
+        { value: (value) => `${value} units` },
+        { location: 'tooltip' },
+      ),
+    ).toBe('-4 units');
   });
 });
 

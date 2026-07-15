@@ -6,6 +6,7 @@ type MatrixSeries = { id: string; data: readonly (number | null)[] };
 const cartesianValidation = new WeakMap<object, number>();
 const matrixValidation = new WeakMap<object, WeakSet<object>>();
 const categoricalValidation = new WeakSet<object>();
+const secondaryValueValidation = new WeakSet<object>();
 const sankeyValidation = new WeakMap<object, WeakSet<object>>();
 
 function warn(chart: string, message: string): void {
@@ -129,6 +130,22 @@ export function validateCategoricalData(chart: string, data: readonly ChartDatum
     ids.add(datum.id);
     if (!Number.isFinite(datum.value)) {
       warn(chart, `datum "${datum.id}" has a non-finite value at index ${index}.`);
+    }
+  }
+}
+
+export function validateSecondaryValues(
+  chart: string,
+  data: readonly { id: string; secondaryValue?: number }[],
+): void {
+  if (process.env.NODE_ENV === 'production') return;
+  if (secondaryValueValidation.has(data)) return;
+  secondaryValueValidation.add(data);
+
+  for (let index = 0; index < data.length; index++) {
+    const datum = data[index];
+    if (datum.secondaryValue != null && !Number.isFinite(datum.secondaryValue)) {
+      warn(chart, `datum "${datum.id}" has a non-finite secondary value at index ${index}.`);
     }
   }
 }

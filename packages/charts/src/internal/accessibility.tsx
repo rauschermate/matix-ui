@@ -3,7 +3,13 @@
 import { useId } from 'react';
 import type { ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
-import { formatChartCategory, formatChartValue, formatChartX, formatValue } from '../core/format';
+import {
+  formatChartCategory,
+  formatChartSecondaryValue,
+  formatChartValue,
+  formatChartX,
+  formatValue,
+} from '../core/format';
 import type { ChartDatum, ChartFormatters, ChartSeries } from '../core/types';
 import { styles } from './chart.styles';
 
@@ -115,25 +121,43 @@ export function AccessibleDataTable({ caption, columns, rows }: AccessibleDataTa
 }
 
 export function categoricalAccessibleData(
-  data: readonly ChartDatum[],
+  data: readonly (ChartDatum & { secondaryValue?: number })[],
   caption: string,
   formatters?: ChartFormatters,
+  secondaryValueLabel?: string,
 ): ReactNode {
   const visible = data.filter((datum) => Number.isFinite(datum.value) && datum.value > 0);
-  if (!shouldGenerateTable(visible.length, 2)) return undefined;
+  const hasSecondaryValue = secondaryValueLabel != null;
+  if (!shouldGenerateTable(visible.length, hasSecondaryValue ? 3 : 2)) return undefined;
 
   return (
     <AccessibleDataTable
       caption={caption}
-      columns={['Category', 'Value']}
-      rows={visible.map((datum, index) => [
-        `${formatChartCategory(datum.label ?? datum.id, formatters, { location: 'accessibility', index })}:`,
-        `${formatChartValue(datum.value, formatters, {
-          location: 'accessibility',
-          seriesId: datum.id,
-          index,
-        })}.`,
-      ])}
+      columns={
+        hasSecondaryValue ? ['Category', 'Value', secondaryValueLabel] : ['Category', 'Value']
+      }
+      rows={visible.map((datum, index) => {
+        const row = [
+          `${formatChartCategory(datum.label ?? datum.id, formatters, { location: 'accessibility', index })}:`,
+          `${formatChartValue(datum.value, formatters, {
+            location: 'accessibility',
+            seriesId: datum.id,
+            index,
+          })}.`,
+        ];
+        if (hasSecondaryValue) {
+          row.push(
+            datum.secondaryValue != null && Number.isFinite(datum.secondaryValue)
+              ? `${formatChartSecondaryValue(datum.secondaryValue, formatters, {
+                  location: 'accessibility',
+                  seriesId: datum.id,
+                  index,
+                })}.`
+              : 'No value.',
+          );
+        }
+        return row;
+      })}
     />
   );
 }
