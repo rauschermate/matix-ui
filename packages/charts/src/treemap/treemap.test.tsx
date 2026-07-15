@@ -46,7 +46,7 @@ describe('Treemap', () => {
     expect(container.querySelector('linearGradient')).toHaveAttribute('y2', '100%');
   });
 
-  it('adds a consistent contrast treatment to text on strong fills', () => {
+  it('adds a consistent light text treatment to strong fills', () => {
     const props = {
       data: performance,
       formatters: { secondaryValue: (value: number) => `${value}%` },

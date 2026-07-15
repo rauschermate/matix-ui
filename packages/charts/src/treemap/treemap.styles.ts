@@ -36,16 +36,12 @@ export const styles = stylex.create({
     userSelect: 'none',
   },
 
-  // Solid and gradient cells can cross light and dark palette values. The
-  // opposing accent pair forms a subtle halo around the glyphs in either
-  // color scheme without encoding another data dimension.
+  // Strong fills use one quiet light-on-color treatment. A soft shadow keeps
+  // small labels legible without giving the glyphs an outlined appearance.
   strongFillText: {
-    fill: colors.accentFg,
-    stroke: colors.accent,
-    strokeWidth: 1.5,
-    strokeLinecap: 'round',
-    strokeLinejoin: 'round',
-    paintOrder: 'stroke fill',
+    fill: '#fff',
+    stroke: 'none',
+    textShadow: '0 1px 2px rgba(0, 0, 0, 0.45)',
   },
 
   secondaryNegative: {
