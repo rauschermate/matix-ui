@@ -9,8 +9,8 @@ A modern React component library built on [Base UI](https://base-ui.com) and [St
 | `@matix/tokens`     | Design tokens via StyleX `defineVars` — colors, spacing, radii, typography, motion, shadows, z-index |
 | `@matix/core`       | Shared utilities — `sx()` style helper, animation keyframes, `MatixProvider`, hooks                  |
 | `@matix/components` | 35+ styled components built on Base UI headless primitives                                           |
-| `@matix/charts`     | Chart components powered by uPlot with StyleX theming                                                |
-| `@matix/cli`        | CLI for scaffolding and adding components                                                            |
+| `@matix/charts`     | Accessible, zero-dependency SVG charts with StyleX theming                                           |
+| `@matix/cli`        | Planned scaffolding CLI; currently a private stub                                                    |
 
 ## Components
 
@@ -107,7 +107,13 @@ turbo typecheck
 Install the packages you need:
 
 ```bash
-bun add @matix/components @matix/tokens @stylexjs/stylex
+bun add @matix/components @base-ui/react @stylexjs/stylex
+```
+
+Import the precompiled styles once from your application entry point:
+
+```tsx
+import '@matix/components/globals.css';
 ```
 
 Import components individually (tree-shakeable):
@@ -130,6 +136,17 @@ export function LoginCard() {
     </Card>
   );
 }
+```
+
+Charts are distributed separately and have their own compiled stylesheet:
+
+```bash
+bun add @matix/charts @stylexjs/stylex
+```
+
+```tsx
+import '@matix/charts/globals.css';
+import { LineChart } from '@matix/charts/line-chart';
 ```
 
 ## Migrate to matix
@@ -222,7 +239,7 @@ only. `@matix/tokens` still exports every theme.
 ```
 
 - **StyleX only** — no runtime CSS-in-JS, no Tailwind, no CSS modules
-- **Base UI headless** — accessibility and behavior from `@base-ui-components/react`, styling from StyleX
+- **Base UI headless** — accessibility and behavior from `@base-ui/react`, styling from StyleX
 - **Per-component entry points** — `@matix/components/button`, not barrel imports
 - **Server components** where possible — Badge, Card, Separator, Skeleton, Kbd, Code require no client JS
 - **< 5KB gzipped** per component budget

@@ -16,15 +16,17 @@ export const metadata: Metadata = {
 // Single source for the peer-dependency contract — rendered both in the
 // Requirements table (JSX) and the agent-copy markdown so they can't drift.
 const REQUIREMENTS: { name: string; version: string }[] = [
-  { name: 'React', version: '>=18' },
-  { name: 'React DOM', version: '>=18' },
-  { name: '@stylexjs/stylex', version: '>=0.18.0' },
-  { name: '@base-ui-components/react', version: '>=1.0.0' },
+  { name: 'React', version: '>=18.2.0 <20.0.0' },
+  { name: 'React DOM', version: '>=18.2.0 <20.0.0' },
+  { name: '@stylexjs/stylex', version: '>=0.18.0 <0.19.0' },
+  { name: '@base-ui/react', version: '>=1.0.0 <2.0.0' },
 ];
 
-const installCmd = 'bun add @matix/components @stylexjs/stylex @base-ui-components/react';
+const installCmd = 'bun add @matix/components @stylexjs/stylex @base-ui/react';
 const importExample = `// app/layout.tsx
 import '@matix/components/globals.css';`;
+const chartImportExample = `// Add this too when using @matix/charts
+import '@matix/charts/globals.css';`;
 const usageExample = `import { Button } from '@matix/components/button';
 
 export function MyComponent() {
@@ -46,7 +48,7 @@ const pageMarkdown = [
   '',
   '## 1. Install dependencies',
   '',
-  'matix/ui has peer dependencies on `@stylexjs/stylex` and `@base-ui-components/react`,',
+  'matix/ui has peer dependencies on `@stylexjs/stylex` and `@base-ui/react`,',
   'plus React 18+ and React DOM.',
   '',
   '```bash',
@@ -62,6 +64,12 @@ const pageMarkdown = [
   '',
   '```tsx',
   importExample,
+  '```',
+  '',
+  'When using `@matix/charts`, import its compiled stylesheet too:',
+  '',
+  '```tsx',
+  chartImportExample,
   '```',
   '',
   '## 3. Use components',
@@ -89,6 +97,7 @@ const pageMarkdown = [
   '- matix/ui is StyleX-based with zero runtime CSS. Do not add another CSS-in-JS runtime.',
   '- Components are headless (built on Base UI primitives) with StyleX styling on top.',
   '- Import `@matix/components/globals.css` exactly once in the app entry point.',
+  '- Also import `@matix/charts/globals.css` when the application uses charts.',
   '- Prefer per-component imports (e.g. `@matix/components/button`) over the barrel export.',
   '',
 ].join('\n');
@@ -121,8 +130,8 @@ export default function InstallationPage() {
         </div>
         <p className="docs-section-description md-content">
           matix/ui has peer dependencies on <code className="md-inline-code">@stylexjs/stylex</code>{' '}
-          and <code className="md-inline-code">@base-ui-components/react</code>. You also need React
-          18+ and React DOM.
+          and <code className="md-inline-code">@base-ui/react</code>. You also need React 18+ and
+          React DOM.
         </p>
       </section>
 
@@ -135,6 +144,14 @@ export default function InstallationPage() {
         <div style={{ position: 'relative' }}>
           <CodeBlock>{importExample}</CodeBlock>
           <CopyButton text={importExample} />
+        </div>
+        <p className="docs-section-description md-content">
+          When using <code className="md-inline-code">@matix/charts</code>, import its compiled
+          stylesheet too.
+        </p>
+        <div style={{ position: 'relative' }}>
+          <CodeBlock>{chartImportExample}</CodeBlock>
+          <CopyButton text={chartImportExample} />
         </div>
       </section>
 
