@@ -162,12 +162,23 @@ jobs:
         if: github.event_name == 'pull_request'
         run: git checkout --force "$HEAD_SHA"
 
-      - name: Compare benchmarks (base vs. head)
+      # Read labels at execution time so a failed benchmark job can be labeled
+      # and rerun without requiring another source commit. The pull_request
+      # event payload itself remains frozen when GitHub reruns a job.
+      - name: Resolve benchmark override
         if: github.event_name == 'pull_request'
         env:
-          # Set by the `bench-regression-ok` PR label — an explicit,
-          # reviewable way to justify and merge an intentional regression.
-          BENCH_REGRESSION_OK: ${{ contains(github.event.pull_request.labels.*.name, 'bench-regression-ok') && '1' || '0' }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh api "repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}" \
+            --jq '.labels[].name' | grep -Fxq 'bench-regression-ok'; then
+            echo 'BENCH_REGRESSION_OK=1' >> "$GITHUB_ENV"
+          else
+            echo 'BENCH_REGRESSION_OK=0' >> "$GITHUB_ENV"
+          fi
+
+      - name: Compare benchmarks (base vs. head)
+        if: github.event_name == 'pull_request'
         run: |
           node scripts/check-bench-regression.mjs \
             bench-base-1.json bench-head-1.json \
