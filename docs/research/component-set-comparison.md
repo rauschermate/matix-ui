@@ -76,7 +76,10 @@ These violate principles or are outside our scope.
 
 3. **`combobox` is our `autocomplete`**: matix's `combobox` subsumes MUI's `autocomplete`. No gap.
 
-4. **Charts**: `@matix/charts` (uPlot) exists as a separate package — outside the scope of this comparison, but worth noting that shadcn's "chart" component is not a peer of our other primitives; it's an application-layer shim over recharts.
+4. **Charts**: `@matix/charts` is a separate custom React/SVG package (the evaluated
+   uPlot plan was dropped) — outside the scope of this comparison, but worth noting
+   that shadcn's "chart" component is not a peer of our other primitives; it is an
+   application-layer shim over Recharts.
 
 ---
 
