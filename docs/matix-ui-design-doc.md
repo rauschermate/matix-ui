@@ -3,23 +3,27 @@
 **Authors:** Engineering Team
 **Status:** Draft v4
 **Created:** 2026-03-22
-**Updated:** 2026-03-22
+**Updated:** 2026-07-15
 **Target:** v0.1.0 alpha
 
 ---
 
 ## 1. Vision & Goals
 
-matix/ui is a high-performance, accessible React component library built on Base UI and StyleX. It aims to be the fastest component library available — zero runtime styling cost, minimal JavaScript, sub-millisecond render times, and buttery smooth 60fps interactions.
+matix/ui is a performance-governed, accessible React component library built on Base
+UI and StyleX. It aims to deliver compact JavaScript and CSS, polished defaults, and
+responsive interactions. Performance leadership is a hypothesis to prove with packed
+consumer artifacts and runtime benchmarks, not a claim derived from architecture
+alone.
 
 ### Design Principles
 
 1. **Performance is a feature, not an afterthought.** Every architectural decision is evaluated against its impact on bundle size, render time, and runtime overhead. We measure, we benchmark, we regress-test.
-2. **Compile-time over runtime.** Styles are extracted at build time (StyleX). Animations use CSS, not JS. Tokens are inlined where possible (`defineConsts`). The browser does the work — not our code.
-3. **Browser-native first.** Color scheme, motion preferences, and forced-colors are handled via CSS media queries — not JavaScript context. Zero hydration mismatch. Zero layout shift. The browser resolves the correct theme before first paint.
-4. **Accessibility is non-negotiable.** We inherit Base UI's WAI-ARIA compliance and extend it with proper focus management, keyboard navigation, and screen reader support across every component.
+2. **Compile-time over runtime.** The target npm build extracts StyleX rules ahead of time. Animations use CSS where practical, and tokens are inlined where possible (`defineConsts`). Runtime work must be justified and measured.
+3. **Browser-native first.** Color scheme, motion preferences, and forced-colors are handled via CSS media queries rather than JavaScript context. This reduces hydration and first-paint risk; tests must verify the result.
+4. **Accessibility is non-negotiable.** Base UI provides the primitive foundation. matix owns composed workflows, chart semantics, focus behavior, theme contrast, keyboard navigation, and screen-reader verification.
 5. **Themeable by design.** A single set of design tokens powers light, dark, and high-contrast modes via native CSS media queries. Consumers create custom themes with full type safety via `stylex.createTheme()`.
-6. **Own your code.** Available as both an npm package and a copy-paste registry (like shadcn). Consumers choose their level of coupling.
+6. **Own your code.** The target distribution supports both an npm package and a copy-paste registry (like shadcn). Neither path is considered shipped until its packed-consumer or registry acceptance tests pass.
 
 ### Non-Goals
 
@@ -42,11 +46,11 @@ matix/ui is a high-performance, accessible React component library built on Base
 │  ├── @matix/core          Hooks, utilities, animation primitives    │
 │  ├── @matix/components    Styled Base UI components                 │
 │  ├── @matix/charts        Zero-dependency SVG charts               │
-│  └── @matix/cli           Registry CLI (matix add button)           │
+│  └── @matix/cli           Planned registry CLI (currently a stub)   │
 │                                                                     │
 │  apps/                                                              │
 │  ├── web                  Documentation site (Next.js + App Router) │
-│  └── registry             Component registry API (edge function)    │
+│  └── registry             Planned component registry API            │
 │                                                                     │
 │  tooling/                                                           │
 │  ├── tsdown.config.ts     Library build configuration               │
@@ -63,7 +67,7 @@ matix/ui is a high-performance, accessible React component library built on Base
      ↓
 @matix/core            (depends on: tokens, react)
      ↓
-@matix/components      (depends on: core, tokens, @base-ui/react)
+@matix/components      (depends on: core, tokens, @base-ui-components/react)
      ↓
 @matix/charts          (depends on: core, tokens)
 ```
@@ -123,11 +127,20 @@ function Button({ size }) {
 
 ### 3.4 No Runtime Styling Systems
 
-**Rule:** All visual styling must go through StyleX. No inline `style` objects for visual properties. No CSS-in-JS runtime libraries. No className string manipulation.
+**Rule:** All library-owned visual styling must go through StyleX. No inline `style`
+objects for visual properties, no CSS-in-JS runtime libraries, and no ad hoc
+`className` string manipulation inside component implementations.
 
 **Why:** StyleX extracts styles at compile time. Anything that bypasses it adds runtime cost and breaks the atomic CSS model.
 
 **Allowed:** The `style` prop for genuinely dynamic computed values that CSS cannot express (e.g., `transform: translateX(${offset}px)` where `offset` is a JavaScript variable driven by pointer position). These must be documented with a comment explaining why StyleX can't handle the case.
+
+> **Consumer-styling amendment (2026-07):** this rule governs matix's implementation,
+> not the consumer's styling system. StyleX remains the typed authoring layer and `sx`
+> remains the highest-fidelity override. P0 distribution work will add a root
+> `className` escape hatch only after defining reset/base/theme/consumer layer order,
+> stable override targets, semantic CSS variables, and precedence. Appending a class
+> prop without that cascade contract is not considered an implementation.
 
 ### 3.5 Prefer CSS Over JS for All Visual Behavior
 
@@ -171,7 +184,7 @@ const [value, setValue] = useState('apple');
 
 **Rule:** Do not add a prop unless there is a demonstrated use case. Every prop is a maintenance commitment and a decision the consumer must understand.
 
-**Why:** Props accumulate. A component with 30 props is harder to learn, harder to document, harder to test, and harder to optimize than one with 8. StyleX's `sx` prop already provides an escape hatch for visual customization — most "style variant" props are unnecessary.
+**Why:** Props accumulate. A component with 30 props is harder to learn, harder to document, harder to test, and harder to optimize than one with 8. StyleX's `sx` prop provides the typed visual override, and the planned root `className` provides ecosystem interoperability; neither justifies adding one-off visual variant props.
 
 ### Summary
 
@@ -632,12 +645,19 @@ These use hooks, event handlers, or Base UI primitives that require hydration.
 
 Lightweight interactive components use CSS-only animation via `prefers-reduced-motion`. They never access `MatixProvider`.
 
+> **Current/target boundary:** the template below documents the current `sx`-only
+> implementation and therefore omits Base UI's `className`. When the P0 cascade
+> contract is implemented, templates must accept a root consumer `className`, merge it
+> without ad hoc string logic, and preserve `sx` as the typed StyleX override. Do not
+> change component signatures before the extracted-CSS layer order is specified and
+> tested.
+
 ```typescript
 // button/button.tsx
 'use client';
 
 import { forwardRef } from 'react';
-import { Button as BaseButton } from '@base-ui/react/button';
+import { Button as BaseButton } from '@base-ui-components/react/button';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
@@ -695,7 +715,7 @@ Overlay components are the **only** components that read from `MatixProvider`. T
 // dialog/dialog.tsx (simplified)
 'use client';
 
-import { Dialog as BaseDialog } from '@base-ui/react/dialog';
+import { Dialog as BaseDialog } from '@base-ui-components/react/dialog';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
@@ -1023,7 +1043,7 @@ export default defineConfig({
     'react',
     'react-dom',
     '@stylexjs/stylex',
-    '@base-ui/react',
+    '@base-ui-components/react',
     '@matix/tokens',
     '@matix/core',
   ],
@@ -1036,10 +1056,29 @@ StyleX requires a Babel transform to extract CSS. For the npm distribution, the 
 
 1. tsdown compiles TypeScript to JavaScript, running the StyleX Babel plugin.
 2. The plugin extracts all atomic CSS into a single `globals.css` file.
-3. The JavaScript output contains only className string references — zero runtime style computation.
+3. Static declarations are represented by extracted class references. The small
+   StyleX runtime may still compose conditional atoms; it does not generate CSS rules
+   in the browser.
 4. Consumers import the CSS once: `import '@matix/components/globals.css'`.
 
 For the registry distribution, consumers have StyleX configured in their own build, so no pre-extraction is needed — the consumer's build extracts the CSS.
+
+> **Status and acceptance amendment (2026-07):** this is still the target pipeline,
+> not the current package behavior. The current tsdown build leaves StyleX calls in
+> `dist`, emits no `globals.css`, and emits no declarations. P0 must validate the
+> packed artifact in Next.js and Vite before this consumer contract is considered
+> shipped.
+
+CSS extraction must also establish the consumer cascade contract:
+
+1. Declare the ordering of reset, matix base styles, matix theme overrides, and
+   consumer styles.
+2. Document how consumer `className`, `sx`, semantic CSS variables, and dynamic inline
+   styles resolve when they target the same property.
+3. Publish stable root/slot selectors only where matix is willing to version them.
+4. Verify plain CSS, CSS Modules, and Tailwind against the packed package.
+5. Measure the complete extracted stylesheet and enforce a hard CSS ceiling before
+   the first npm release.
 
 ### Package Exports
 
@@ -1070,10 +1109,16 @@ For the registry distribution, consumers have StyleX configured in their own bui
     "react": ">=18",
     "react-dom": ">=18",
     "@stylexjs/stylex": ">=0.10.0",
-    "@base-ui/react": ">=1.0.0",
+    "@base-ui-components/react": ">=1.0.0",
   },
 }
 ```
+
+> **Compatibility amendment (2026-07):** the peer ranges above describe intent, not a
+> verified matrix. The workspace currently installs Base UI `1.0.0-rc.0` while the
+> package declares `>=1.0.0`, advertises React >=18 while CI runs React 19, and accepts
+> StyleX `>=0.10.0` while developing against `0.18.x`. P0 must test and constrain these
+> ranges, or narrow the advertised compatibility before publication.
 
 ### Monorepo Orchestration (Turborepo)
 
@@ -1149,22 +1194,29 @@ jobs:
 
 ### Bundle Size Budgets
 
-> **Amended 2026-07:** budgets recalibrated for 44 components and eleven charts (the original table predates
-> the date pickers, drawer, navigation and pagination components): full library < 60 KB,
-> `@matix/core` < 2.5 KB, and `@matix/charts` < 34 KB total. The chart budget includes
+> **Amended 2026-07:** budgets recalibrated for 44 component exports and ten chart entry points
+> (the original table predates the date pickers, drawer, navigation and pagination components):
+> full library < 60 KB, `@matix/core` < 2.5 KB, and `@matix/charts` < 34 KB total. The chart budget includes
 > accessible data, deterministic SSR sizing, contextual formatting, stable color
 > slots, development validation, categorical fill treatments, and Treemap's
-> secondary-value channel across all eleven charts. The 5 KB per-component and
+> secondary-value channel across the chart package. The 5 KB per-component and
 > per-chart marginal budgets stand, with documented exceptions in
 > `scripts/check-bundle-size.mjs`. The size checker also reports each chart's cold import cost.
 
-| Package                       | Budget (minified + gzipped)                       |
-| ----------------------------- | ------------------------------------------------- |
-| `@matix/tokens`               | < 0 KB (compiles away)                            |
-| `@matix/core`                 | < 2.5 KB                                          |
-| Any single component          | < 5 KB (excluding peers)                          |
-| `@matix/charts` (per chart)   | < 5 KB marginal; 34 KB package total incl. engine |
-| Full library (all components) | < 60 KB                                           |
+These budgets cover Matix-owned JavaScript produced by the package build. They are
+valuable regression controls, but they exclude peer dependencies and, until the
+production StyleX pipeline exists, compiled CSS. They therefore must not be presented
+as the complete bundle cost a consumer receives.
+
+| Artifact or scenario                    | Budget (minified + gzipped)                                |
+| --------------------------------------- | ---------------------------------------------------------- |
+| `@matix/tokens`                         | < 0 KB (compiles away)                                     |
+| `@matix/core`                           | < 2.5 KB                                                   |
+| Any single component                    | < 5 KB Matix-owned JS (excluding peers and CSS)            |
+| `@matix/charts` (per chart)             | < 5 KB marginal; 34 KB package total including engine      |
+| Full library (all components)           | < 60 KB Matix-owned JS                                     |
+| Compiled CSS for the full component set | Set a hard ceiling before the first publish                |
+| Packed consumer scenarios               | Record peers, CSS, and JS; ratchet after a stable baseline |
 
 ---
 
@@ -1180,23 +1232,37 @@ the same base-vs-head ratchet as component benchmarks.
 
 ### Philosophy
 
-We do not set hard thresholds that block CI on day one. Instead, we establish a **ratchet**: once a benchmark baseline is recorded at v0.1.0, no PR may regress it by more than 10% without explicit justification. Targets below are aspirational — they represent where we want to be, not where we must be before shipping.
+Static artifact size and runtime performance use different policies. Existing
+Matix-owned JavaScript ceilings are hard CI gates because they are deterministic and
+already measured. Compiled CSS becomes another hard gate once the production
+extraction pipeline establishes its ceiling. Runtime benchmarks use a **ratchet**:
+once a baseline is recorded, no PR may materially regress it without explicit
+justification. Packed-consumer bundle scenarios remain reported measurements until
+their build and dependency baselines are stable enough to ratchet.
 
 ### What We Measure
 
-| Metric                                 | Tool                          | Aspirational Target             | Regression Policy                             |
-| -------------------------------------- | ----------------------------- | ------------------------------- | --------------------------------------------- |
-| Time to first render (single instance) | Vitest + `performance.now()`  | < 1ms                           | Must not regress > 10% from baseline          |
-| Time to render 1000 instances          | Vitest + `performance.now()`  | < 50ms                          | Must not regress > 10% from baseline          |
-| Re-render on prop change               | React DevTools Profiler       | < 0.5ms                         | Must not regress > 10% from baseline          |
-| CSS extraction size (per component)    | StyleX output analysis        | Plateaus, doesn't grow linearly | Must not increase > 5% per component addition |
-| Bundle size (per component)            | tsdown output                 | < 5 KB gzipped                  | Hard budget — blocks CI                       |
-| Interaction to Next Paint (INP)        | Playwright + Web Vitals       | < 50ms                          | Must not regress > 20% from baseline          |
-| Memory allocation per instance         | Chrome DevTools heap snapshot | < 1 KB                          | Must not regress > 25% from baseline          |
+| Metric                                 | Tool                          | Target                                              | Regression Policy                             |
+| -------------------------------------- | ----------------------------- | --------------------------------------------------- | --------------------------------------------- |
+| Time to first render (single instance) | Vitest + `performance.now()`  | < 1ms                                               | Must not regress > 10% from baseline          |
+| Time to render 1000 instances          | Vitest + `performance.now()`  | < 50ms                                              | Must not regress > 10% from baseline          |
+| Re-render on prop change               | React DevTools Profiler       | < 0.5ms                                             | Must not regress > 10% from baseline          |
+| Compiled CSS (full component import)   | StyleX output analysis        | Hard ceiling set before the first package release   | Blocks CI once the extraction pipeline exists |
+| Matix-owned JS (per component)         | tsdown output                 | < 5 KB gzipped                                      | Hard budget; blocks CI                        |
+| Packed consumer cold-bundle scenarios  | Next.js/Vite fixture analysis | Report JS, compiled CSS, and library-specific peers | Ratchet after a stable baseline               |
+| Interaction to Next Paint (INP)        | Playwright + Web Vitals       | < 50ms                                              | Must not regress > 20% from baseline          |
+| Memory allocation per instance         | Chrome DevTools heap snapshot | < 1 KB                                              | Must not regress > 25% from baseline          |
 
-**Bundle size is the one hard budget.** If a component exceeds 5 KB gzipped (excluding peer dependencies), the CI build fails. This is non-negotiable because bundle size directly impacts every consumer and is easy to measure precisely.
+The current Matix-owned JavaScript limits are hard budgets. P0 adds compiled CSS as a
+second hard artifact budget. Representative packed-consumer scenarios begin as
+reported measurements and become ratcheted gates after the build and dependency
+baselines are stable. Runtime metrics continue to use the ratchet model: establish a
+baseline, prevent material regression, and tighten it as the implementation improves.
 
-All other metrics use the ratchet model: we record a baseline at v0.1.0 and prevent regression from there. As we optimize, the baseline tightens automatically.
+Own-code size, compiled CSS, and consumer scenarios answer different questions; none
+is a substitute for the others. Performance leadership claims require the packed
+scenarios because those include the CSS and library-specific dependencies delivered
+to a real application.
 
 ### Benchmark Harness
 
@@ -1421,12 +1487,19 @@ This means a docs page like `/docs/button` ships essentially zero JavaScript exc
 
 ## 10. Distribution
 
+> **Status amendment (2026-07):** both options below describe target distribution
+> architecture, not currently shipped installation paths. The npm build still emits
+> raw StyleX calls, does not produce the exported `globals.css`, and does not emit
+> declarations. The CLI and registry are also stubs. P0.1 in the
+> [roadmap](./roadmap.md) defines the packed Next.js/Vite acceptance tests for Option A;
+> P2 defines the canonical metadata and implementation sequence for Option B.
+
 ### Option A: npm Package
 
 Standard installation:
 
 ```bash
-bun add @matix/components @matix/tokens @stylexjs/stylex @base-ui/react
+bun add @matix/components @matix/tokens @stylexjs/stylex @base-ui-components/react
 ```
 
 Consumer setup:
@@ -1534,7 +1607,7 @@ GET /api/registry/components/button
       { path: "button.styles.ts", content: "..." },
       { path: "index.ts", content: "..." }
     ],
-    dependencies: { npm: ["@base-ui/react"], internal: [] }
+    dependencies: { npm: ["@base-ui-components/react"], internal: [] }
   }
 ```
 
@@ -1618,10 +1691,12 @@ This is the only sanctioned use of `:is([data-*])` selectors. It is documented, 
 
 ### Baseline
 
-All interactive components inherit Base UI's WAI-ARIA compliance. We extend with:
+Base UI supplies accessible behavior for its individual primitives; that does not
+automatically validate matix wrappers, composed workflows, or custom charts. The
+following are matix acceptance requirements:
 
 - **Focus management:** Visible focus ring on keyboard navigation only (`:focus-visible`), never on mouse click. Consistent ring style via the `focusVisible` style.
-- **Color contrast:** All default token combinations meet WCAG 2.1 AA (4.5:1 for text, 3:1 for UI). High-contrast theme meets AAA.
+- **Color contrast:** All default token combinations must meet WCAG 2.1 AA (4.5:1 for text, 3:1 for UI). The high-contrast theme targets AAA where the standard defines an enhanced criterion.
 - **High-contrast mode:** `forced-colors: active` media query maps all colors to system colors (Canvas, CanvasText, Highlight, HighlightText, etc.) natively in the token definitions. Works automatically in Windows High Contrast Mode.
 - **Motion:** `prefers-reduced-motion: reduce` disables all transitions and keyframe animations via CSS media query. Zero JS involvement.
 - **Screen reader:** All components render semantic HTML. Interactive elements have appropriate ARIA labels. Status messages use `aria-live` regions.
@@ -1632,6 +1707,11 @@ All interactive components inherit Base UI's WAI-ARIA compliance. We extend with
 - Unit tests with `vitest` + `@testing-library/react` for ARIA attribute correctness.
 - `axe-core` integration tests via `vitest-axe` for automated accessibility audits.
 - Manual testing with VoiceOver (macOS), NVDA (Windows), and TalkBack (Android) for each component before release.
+
+> **Coverage amendment (2026-07):** every component test file currently includes axe,
+> and charts provide first-party accessible tables, labels, and formatting. Browser
+> axe, keyboard, and visual-regression coverage across all themes remains a release
+> requirement; unit axe results alone do not prove workflow or theme accessibility.
 
 ---
 
@@ -1973,7 +2053,7 @@ cd ../cli && bun init -y
 cd ../../
 bun add -D @stylexjs/stylex @stylexjs/babel-plugin @stylexjs/postcss-plugin
 bun add -D tsdown vitest @testing-library/react vitest-axe
-bun add @base-ui/react
+bun add @base-ui-components/react
 
 # Initialize Next.js docs site
 cd apps/web

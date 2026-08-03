@@ -6,196 +6,205 @@
 > the two, identifies where matix leads and where it trails, and sets a prioritized
 > action plan.
 >
-> _Authored: 2026-07-09. Second research pass folded in: 2026-07-15 (see
-> "Second pass — what two more weeks of signal changed")._
+> _Authored: 2026-07-09. Updated 2026-07-15 after a direct source audit of
+> Astryx `v0.1.6`, its published npm artifact, current chart work, and matix's
+> distribution, performance, and accessibility contracts._
 
 ---
 
 ## The honest strategic reality
 
-Astryx is **the same product thesis as matix-ui**, built by Meta, with ~8 years of
-maturity, ~3× the component count, a published npm pipeline, and an agent-native
-CLI + MCP server. It's MIT-licensed with Meta's distribution behind it. The category
-"themeable StyleX React component library, agent-ready" now has a well-funded default
-occupant.
+Astryx substantially overlaps matix-ui's product thesis: a React + StyleX component
+system with themeable tokens, charts, and agent-facing tooling. It also brings eight
+years of component and interaction heritage inside Meta, 150+ marketed components, a
+working npm pipeline, and a large CLI/documentation system.
 
-That is not a death sentence — but it means **matix cannot win on breadth, maturity,
-or by racing Meta on agent-tooling as table stakes.** It has to win on the axes Astryx
-deliberately left open. The good news: there are real ones, and matix is already ahead
-on two of them (charts, performance discipline).
+That does **not** make Astryx the automatic market default, and it does not make the
+products identical. Astryx's public packaging, themes, CLI, and APIs are still beta.
+The correct strategic conclusion is narrower: **matix should not race Astryx on raw
+component breadth or enterprise workflow coverage.** It should ship a dependable
+standalone library and be measurably better at compact consumer cost, chart quality,
+effect-driven themes, motion, and out-of-the-box polish.
 
 ---
 
 ## Side-by-side
 
-| Dimension             | matix-ui                                                                                           | Astryx                                                                                       | Edge                                                              |
-| --------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Components            | 43 + 10 charts = 53                                                                                | 150+ (99 in `src`)                                                                           | **Astryx** (3×)                                                   |
-| Maturity              | ~months, pre-publish                                                                               | 8 yrs, 13k apps                                                                              | **Astryx**                                                        |
-| Authoring             | StyleX, zero-runtime                                                                               | StyleX                                                                                       | Tie (validates the bet)                                           |
-| Consumer styling      | **StyleX-only, `sx` prop, no escape hatch**                                                        | className override w/ Tailwind / CSS / CSS-modules                                           | **Astryx**                                                        |
-| Themes                | 4 _distinctive aesthetics_ (Liquid Glass, Neumorph, Claymorphic, Modern) + high-contrast + density | 7 _brand-neutral canvases_ (neutral, butter, chocolate, matcha, stone, gothic, y2k)          | **Different products**                                            |
-| Charts                | 10 types, custom uPlot engine, animated, budget-enforced, production                               | "canary only," wrapper over a peer engine                                                    | **matix**                                                         |
-| Bundle discipline     | <5KB/component, benchmark ratchet every PR, <60KB total                                            | No public evidence of hard budgets                                                           | **matix**                                                         |
-| Agent tooling         | none (CLI is a `console.log` stub)                                                                 | CLI (`manifest`, `--dense`, `--json`, `doctor`, `swizzle`, codemods) + **MCP server**        | **Astryx**                                                        |
-| npm publish           | **broken** (no globals.css in dist)                                                                | published, ships build plugins                                                               | **Astryx**                                                        |
-| Headless base         | Base UI (`1.0.0-rc.0`) + TanStack — a11y outsourced to MUI team, but RC-version risk               | **zero runtime deps** (peerDeps only), 8 yrs in-house a11y                                   | **Philosophical split** (see second pass)                         |
-| Accessibility         | Inherited from Base UI                                                                             | In-house, heavy investment (APG patterns, live regions, SR announcements, intl keyboard nav) | **Astryx** invests more; matix's answer is credible but inherited |
-| Adoption (2026-07-15) | pre-publish                                                                                        | 9,059 stars, ~59.6k weekly npm downloads, 2.5 wks post-launch                                | **Astryx**                                                        |
+| Dimension                      | matix-ui                                                                                          | Astryx                                                                                   | Current assessment                                                      |
+| ------------------------------ | ------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| Components                     | 44 component export paths + 10 chart entry points                                                 | 150+ marketed; 105 capitalized core component exports                                    | **Astryx breadth**                                                      |
+| Maturity                       | Months; pre-publish                                                                               | 8 years/13k internal apps, but public packages and APIs are beta                         | **Astryx interaction heritage; OSS maturity is less settled**           |
+| Authoring                      | StyleX; intended compile-time extraction                                                          | StyleX; published precompiled JS/CSS                                                     | Same authoring bet; Astryx distribution works today                     |
+| Consumer styling               | `sx` only; root `className` intentionally omitted                                                 | `className`, `style`, CSS variables, stable selectors, optional `xstyle`                 | **Astryx**                                                              |
+| Themes                         | Liquid Glass, Neumorph, Claymorphic, Modern + contrast/density modes                              | Neutral, butter, chocolate, matcha, stone, gothic, y2k; several are strongly styled      | Different aesthetic approaches; neither is neutral-only                 |
+| Charts                         | Custom zero-dependency React/SVG engine; 10 entry points; animated and budget-gated               | Active D3 config-model package with 12 marks and WebGL variants; canary-only             | **matix ready-made/non-Cartesian lead, actively contested**             |
+| Performance governance         | Hard own-code size budgets and statistical regression gates                                       | Bundle measurement and PR reporting; no hard rejection threshold found                   | **matix**                                                               |
+| Delivered consumer performance | Not yet measurable from a valid npm artifact; current gates omit CSS and external peers           | Published artifact; all-component CSS is ~124 KB raw/~20.6 KB gzip                       | **Unproven until measured in one consumer harness**                     |
+| Agent tooling                  | CLI stub; no canonical registry                                                                   | CLI, templates, manifest, in-package docs, codemods, swizzle, hosted two-tool MCP        | **Astryx**                                                              |
+| npm distribution               | Broken: uncompiled StyleX, missing exported CSS/declarations, no publish workflow                 | Prebuilt CSS/JS; normal consumers need no Babel/PostCSS plugin                           | **Astryx**                                                              |
+| Runtime dependency model       | Base UI + optional TanStack; StyleX/React peers                                                   | No direct dependencies; React, ReactDOM, and StyleX runtime peers                        | Real architectural trade-off, not “zero dependencies”                   |
+| Accessibility                  | Base UI foundation plus axe coverage for all component test files and first-party chart semantics | In-house APG behavior, shared focus/announcement hooks, unit tests, changed-story axe CI | **Astryx breadth; matix has meaningful first-party ownership**          |
+| React compatibility            | Advertises React >=18, currently tested only in a React 19 workspace                              | Requires React >=19                                                                      | Potential **matix** reach advantage after a compatibility matrix exists |
+| Public traction (2026-07-15)   | Pre-publish                                                                                       | 9,088 stars; npm reports 59,605 weekly core downloads                                    | Strong Astryx attention/distribution activity, not verified adoption    |
 
 ---
 
 ## Where matix stands out (real, defensible)
 
-1. **Distinctive aesthetics as a product.** Astryx explicitly sells a _neutral canvas
-   so you apply your own brand_. matix themes are the opposite — Liquid Glass /
-   Neumorph / Claymorphic are **opinionated looks with taste baked in**. That's a
-   genuinely different offer: Astryx is infrastructure; matix can be _curated style_.
-   Nobody reaches for Astryx to get a beautiful frosted-glass UI out of the box.
-2. **Charts.** Ahead of Meta today. Their charts are canary wrappers; matix has a real
-   animated engine with 10 types and per-chart budgets (chart-v2 animations just
-   shipped).
-3. **Performance rigor.** Zero-runtime discipline, hard <5KB budgets, statistical
-   benchmark regression gates. Astryx is an enterprise system that almost certainly
-   doesn't hold this line. "Tiny and fast" is a marketable niche.
-4. **Not being Meta — for a specific segment.** The trust deficit is real and
-   evidenced (top HN comment: _"Looks good but it's hard to trust Meta at this
-   point"_; the launch thread got just 12 points / 2 comments), but it is **not
-   slowing installs** (~60k weekly downloads at week 2.5). So this is not a moat —
-   it's a wedge into the indie/craft-dev segment (shadcn's audience), which Astryx
-   has demonstrably _not_ captured and which is matix's natural audience anyway.
+1. **A stronger ready-made chart product today.** Matix has polished chart-specific
+   APIs, broad non-Cartesian coverage, animation, accessible data, and hard marginal
+   and package budgets. Astryx's chart work is moving quickly, but remains canary-only
+   and has explicit interaction, documentation, test, and accessibility gaps.
+2. **Performance governance.** Matix enforces own-code bundle ceilings and compares
+   benchmark baselines on every PR. That is a credible engineering advantage.
+   However, “faster than Astryx” is not yet a defensible product claim because the
+   published artifact, CSS, and library-specific peer cost have not been measured in
+   the same consumer harness.
+3. **Material and effect-driven themes.** Astryx now has distinctive token,
+   typography, and component-skin themes, so “beautiful versus neutral” is false.
+   Matix's narrower distinction is its coherent material/effect systems — especially
+   Liquid Glass, Neumorph, and Claymorphic — paired with motion and data visualization.
+4. **Potential React 18 reach.** Astryx requires React 19. Matix advertises React 18,
+   which could matter for adoption, but only after CI proves the advertised range.
 
 ## Where Astryx is a lot better
 
-1. **Agent-readiness is now table stakes, and matix's is a stub.** MCP server + a CLI
-   that emits a self-describing `manifest`, `--dense` token-efficient docs, typed
-   `--json` envelopes, `doctor`, and codemods. This is their headline and it's
-   genuinely excellent. matix's CLI prints "coming soon."
-   **Second-pass nuance:** the MCP surface itself is _small_ — a hosted remote server
-   (`astryx.atmeta.com/mcp`) exposing just two tools, `search(query)` and `get(name)`;
-   the rest is generated context files. Parity on the MCP piece is a small,
-   well-specified project once a component registry exists — not a moonshot.
-2. **Coverage.** 150 vs 53. Command palette, data table, tree, resizable, chat,
-   markdown, carousel, tokenizer, power search — whole categories matix lacks.
-3. **They can actually be installed.** Published, with `@astryxdesign/build` plugins so
-   consumers compile StyleX in their own app. matix's dist ships uncompiled StyleX with
-   no globals.css → **matix is currently un-installable.**
-4. **No styling lock-in.** Their bet: StyleX is an implementation detail, override with
-   whatever you use. matix's "StyleX-only, no className" reads as a lock-in _against_
-   where the market leader landed.
-5. **Swizzle.** Eject full component source to own it (shadcn-style), backed by a real
-   CLI.
+1. **Installability.** Consumers import prebuilt reset, component, and theme CSS. The
+   build plugins are for source/swizzled StyleX builds, not the ordinary stable setup.
+2. **Coverage.** Astryx includes layout, typography, navigation shells, AI/chat,
+   markdown, complex search, and dense enterprise input families that matix does not
+   intend to match.
+3. **Agent and ownership tooling.** The hosted MCP exposes only `search` and `get`,
+   but those tools sit on a substantial registry, generated documentation, template,
+   CLI, source-packaging, and test system. The endpoint is small; the backing system
+   is not.
+4. **Styling interoperability.** Astryx combines `className`, stable selectors,
+   semantic variables, and an explicit CSS layer order. This is a complete override
+   contract rather than a single escape-hatch prop.
+5. **Public operational maturity.** Releases, provenance, packaging, source exports,
+   Storybook previews, and browser-level accessibility checks are already working.
 
 ---
 
 ## What to learn
 
-- **StyleX as authoring layer is validated — StyleX as the consumer contract is not.**
-  Meta itself refuses to force StyleX on consumers. matix's "no className escape hatch"
-  is the single most questionable inherited decision now. Reconsider it.
-- **Docs should be machine-first, not just human-first.** `--dense` / `--json` /
-  manifest / `llms.txt`. Agents are a first-class consumer.
-- **Ejectability lowers adoption risk.** Swizzle removes the "what if I outgrow it"
-  objection cheaply.
-- **"Guidance over enforcement."** Their softer, composable API vs matix's stricter
-  conventions — worth auditing which matix rules are principled vs merely restrictive.
-- **Ship docs inside the npm package.** `@astryxdesign/core` exports a `docs.mjs` —
-  agents read component docs offline from `node_modules`, no scraping, no network.
-  Cheap to replicate and high-leverage for agent workflows.
-- **Template-first agent workflow.** Their generated agent docs teach a 3-step loop:
-  `template --list` → `template <name> --skeleton` → `component <Name>`. Agents
-  assemble _pages from templates_, then drill into components. matix's existing
-  `blocks/` (nav shells, layouts) are the seed of this — they belong in the library +
-  CLI story, not just the docs site.
-- **The Tailwind bridge is an artifact, not an architecture.** Core exports
-  `tailwind-theme.css` — tokens exposed as Tailwind utilities. matix's escape hatch
-  (P2.6) can be a generated file, not a redesign.
+- **Treat the cascade as an API.** Adding `className` alone is insufficient. Define
+  reset/base/theme/consumer layer order, root and slot override boundaries, semantic
+  variables, and inline-style precedence, then test plain CSS, CSS Modules, and
+  Tailwind consumers.
+- **Separate performance governance from performance proof.** Keep the existing hard
+  gates, then add representative consumer bundles that include extracted CSS and
+  library-specific peers. Market the measured result, not the architectural intent.
+- **Build one canonical metadata registry.** MDX, `docs.mjs`, CLI output, `llms.txt`,
+  templates, and MCP should be generated from the same component/block metadata.
+- **Ship machine-readable docs in-package.** Astryx's `docs.mjs` is compact and useful
+  offline. It does not require copying Astryx's complete CLI.
+- **Use templates before component lookup.** Promote matix's existing blocks into the
+  same canonical registry so agents can start with page structure and then retrieve
+  exact component contracts.
+- **Do not call swizzle cheap.** Robust ejection depends on source packaging, import
+  rewriting, path safety, build guidance, versioning, and tests. It belongs after the
+  registry and publish contracts are stable.
+- **Own accessibility above the primitive layer.** Base UI reduces primitive risk,
+  but matix still owns composition, chart semantics, keyboard workflows, theme
+  contrast, and browser regressions.
+- **Copy artifacts selectively.** A Tailwind token bridge and compact in-package docs
+  are useful. Shipping every source test and document in the core package is not
+  automatically desirable: Astryx core is ~3.3 MB compressed/~14.5 MB unpacked.
 
 ## How to stand out (positioning)
 
-Don't be "a smaller Astryx." Pick the wedge Meta structurally can't occupy:
+Do not position matix as “a smaller Astryx,” “the non-Meta option,” or the only
+beautiful system. Use a claim the implementation can substantiate:
 
-> **matix = the beautiful, tiny, performance-obsessed component + chart library with
-> distinctive built-in aesthetics.** Astryx is the beige enterprise canvas; matix is the
-> one that already looks good and stays under budget.
+> **matix is a compact, performance-governed React component and chart library with
+> polished defaults, effect-driven themes, and first-class motion and data
+> visualization.**
 
-Charts + motion + aesthetic themes is a lane where matix leads _today_. Lean all the
-way in.
+Once the npm artifact and representative consumer harness exist, “tiny and fast” can
+be promoted from an engineering goal to a measured product claim.
 
 ---
 
 ## Action plan
 
-### P0 — existential, do first (nothing else matters until these land)
+### P0 — make the package and its performance claims real
 
-1. **Fix the dist / globals.css pipeline so matix is installable.** matix cannot
-   compete, differentiate, or be agent-discovered if `npm install` doesn't work. This
-   is priority zero, full stop. (Already tracked as the npm-dist blocker.)
-   _Second-pass update: urgency ↑ — Astryx hit ~60k weekly downloads by week 2.5. The
-   window before it becomes the default React+agent choice is months, not years._
-2. **Make the positioning decision** (see fork below) before building more surface
-   area, so the roadmap isn't built blindly into Meta's shadow.
+1. **Finish the npm distribution pipeline.** Compile StyleX, extract and export CSS,
+   emit declarations, add a release workflow, and make `are-the-types-wrong`
+   blocking. Smoke-test packed artifacts in small Next.js and Vite consumers.
+2. **Define the consumer styling contract with the build.** Add root `className` only
+   after specifying CSS layers, stable selectors/slots, semantic variable overrides,
+   and precedence. Verify plain CSS, CSS Modules, and Tailwind.
+3. **Measure delivered consumer cost.** Add a hard compiled-CSS budget and a small
+   scenario harness (for example Button, Dialog, form, DataTable, and chart) that
+   includes library-specific peers and reports cold gzip cost. Keep the current
+   own-code and runtime-regression gates as complementary checks.
+4. **Make peer compatibility truthful.** Resolve the current Base UI mismatch
+   (`>=1.0.0` is declared while `1.0.0-rc.0` is installed), constrain/test the broad
+   StyleX range, and run a React 18/19 compatibility matrix or narrow the peer range.
 
-### P1 — press the live advantages
+### P1 — extend the product advantages that exist now
 
-3. **Double down on charts + motion.** More chart types, richer animation, interaction
-   polish. This is where matix is ahead of Meta _right now_ — extend the lead while it
-   exists. _Second-pass update: window confirmed holding — five Astryx releases with
-   zero movement on the canary charts/vega packages; their energy is going to
-   a11y/forms/templates. The only row with no Astryx velocity — weight it accordingly._
-4. **Productize the distinctive themes.** Treat Liquid Glass / Neumorph / Claymorphic
-   (+ new ones) as the headline product, not the component checklist. A gallery-quality
-   themes showcase. This is the moat.
+5. **Deepen chart quality rather than count.** Prioritize interaction polish,
+   accessibility, formatting, responsive behavior, animation, and non-Cartesian
+   quality. Monitor Astryx canary work; do not add WebGL without a demonstrated
+   large-data use case.
+6. **Productize the material/effect themes.** Build a gallery-quality showcase and
+   add cross-theme visual, browser axe, and keyboard regression coverage. The product
+   advantage is sustained design execution, not the mere existence of theme names.
+7. **Run a bounded interoperability spike.** Render `@matix/charts` under an Astryx
+   theme and map one theme through an explicit semantic-token adapter. Use the result
+   to decide whether an adapter is valuable; do not redesign matix as an Astryx layer
+   in the abstract.
 
-### P2 — close gaps that are now table stakes (adopt their good ideas, scoped to matix's size)
+### P2 — add agent tooling from one source of truth
 
-5. **Build the CLI for real + ship an MCP server / `llms.txt`.** No need for Meta's
-   whole surface — start with `component` / `docs` / `--json` / `--dense` and a minimal
-   MCP that lets Claude Code / Cursor discover components. Cheapest way to ride the
-   exact wave Astryx is publicizing.
-   _Second-pass blueprint (copy their shape, it's small): (a) ship `docs.mjs` inside
-   the npm package so agents read docs offline; (b) MCP = two tools, `search` + `get`;
-   (c) `matix init --features agents` generating CLAUDE.md / Cursor rules that teach
-   blocks-first → component-props workflow; (d) promote `blocks/` from docs-site
-   content into CLI-injectable templates as part of this._
-6. **Reconsider the styling escape hatch.** At minimum add a documented `className` +
-   CSS-var override path. Being stricter than Meta on lock-in is a losing stance.
-7. **Add swizzle/eject.** High perceived value, modest effort; answers the "will I
-   outgrow it" objection.
+8. **Build the canonical registry first.** Generate in-package docs, CLI
+   `component`/`docs`/`search`, dense/JSON output, `llms.txt`, and block templates from
+   it. Add the two-tool MCP facade (`search`, `get`) only after those local contracts
+   work.
 
-### P3 — patterns to absorb over time
+### P3 — add ownership and migration machinery when the contracts are stable
 
-8. `doctor`, codemods / `upgrade`, self-describing manifest, template/block injection
-   via CLI.
+9. Add swizzle/eject, `doctor`, codemods/`upgrade`, and integration discovery after
+   package layout, source packaging, registry schemas, and versioning are stable.
 
 ### Explicitly do NOT
 
-- Chase 150 components — matix will lose that race and dilute the curation that is its
-  advantage.
-- Try to out-enterprise Meta.
+- Chase 150 components or Astryx's enterprise surface area.
+- Add WebGL/canvas infrastructure without a concrete workload that needs it.
+- Claim end-user performance leadership before the consumer harness includes CSS and
+  library-specific peers.
+- Build positioning around Meta distrust or a two-comment launch thread.
 
 ---
 
-## The strategic fork worth deciding
+## Product architecture: standalone core, interoperable packages
 
-**Do you want matix to stay a standalone library, or reposition as a distinctive
-_aesthetic + charts layer_ that could even sit alongside / on top of systems like
-Astryx?** Both are viable; they lead to different roadmaps.
+The previous “standalone versus aesthetic layer” framing was a false binary.
 
-- **Standalone:** full P0→P2 path, own the "beautiful + tiny" niche end to end.
-- **Layer:** focus on themes + charts + motion, interoperate rather than compete on
-  breadth.
+- **`@matix/components` remains standalone.** It owns its design contract and does not
+  depend on Astryx.
+- **`@matix/charts` remains independently consumable.** It can work inside matix,
+  Astryx, or application-owned design systems without forcing component-library
+  adoption.
+- **Adapters are optional products, not the architecture.** A token/theme adapter must
+  prove that reset, variable, and cascade conflicts are manageable before it earns a
+  roadmap commitment.
 
-Either way, **P0.1 (installable dist) is unconditional** — it blocks everything.
+Installable distribution remains unconditional and blocks every model.
 
 ---
 
 ## Component & family map
 
-Family-by-family inventory. matix ships **43 components + 10 charts (53)**; Astryx's
-public `core/src` exposes **~99** (they market 150+ counting sub-exports and `lab/`).
-The gap is real but concentrated in **layout primitives, typography, and
-input-density** — not in the areas matix has chosen to polish.
+Family-by-family inventory. matix ships **44 component export paths + 10 chart entry
+points (54)**; Astryx `v0.1.6` has **105 capitalized core component export paths** and
+markets 150+ components by counting subcomponents and related surfaces. The gap is
+real but concentrated in **layout primitives, typography, and input-density** — not
+in the areas matix has chosen to polish. The family map is a product-surface snapshot,
+not an exhaustive count of every exported subcomponent.
 
 ### Scoreboard by family
 
@@ -204,14 +213,14 @@ input-density** — not in the areas matix has chosen to polish.
 | Layout & structure      |   2    |   13   | Astryx dominant — matix has almost no layout primitives           |
 | Typography & content    |   2    |   11   | Astryx dominant                                                   |
 | Foundation / primitives |   7    |   15   | Astryx broader; matix covers the essentials                       |
-| Buttons & actions       |   2    |   5    | Astryx broader                                                    |
+| Buttons & actions       |   3    |   5    | Astryx broader                                                    |
 | Form inputs             |   9    |   18   | Astryx much broader (many input variants)                         |
 | Form structure          |   2    |   3    | Parity                                                            |
 | Overlays & menus        |   7    |   14   | Astryx broader (command palette, hover/context)                   |
-| Navigation & disclosure |   5    |   11   | Astryx broader (nav shells, pagination)                           |
-| Data display & feedback |   4    |   7    | Astryx broader; matix's DataTable is richer                       |
+| Navigation & disclosure |   6    |   11   | Astryx broader through full navigation shells                     |
+| Data display & feedback |   4    |   7    | Astryx broader; table capability needs scenario comparison        |
 | Date & time             |   3    |   5    | **Different approach** — matix ships pickers, Astryx ships inputs |
-| Charts / data viz       | **10** | canary | **matix leads decisively**                                        |
+| Charts / data viz       | **10** | canary | **matix leads today; Astryx is moving quickly**                   |
 
 ### Layout & structure
 
@@ -220,8 +229,9 @@ input-density** — not in the areas matix has chosen to polish.
 | Separator, ScrollArea | AppShell, Layout, Section, Grid, Stack, HStack, VStack, Center, AspectRatio, Divider, Resizable, OverflowList, Outline |
 
 > **Biggest coverage gap.** matix has no stack/grid/app-shell primitives — it assumes
-> the consuming app owns layout. Astryx ships a full primitive layer. If matix adds any
-> here, `Stack`/`Grid`/`AppShell` are the highest-leverage.
+> the consuming app owns layout. Astryx ships a full primitive layer. Do not infer a
+> matix roadmap item from the inventory alone; add `Stack`/`Grid`/`AppShell` only when
+> target workflows demonstrate that library-owned layout is valuable.
 
 ### Typography & content
 
@@ -243,12 +253,12 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Buttons & actions
 
-| matix          | Astryx                                                          |
-| -------------- | --------------------------------------------------------------- |
-| Button, Toggle | Button, ButtonGroup, IconButton, ToggleButton, SegmentedControl |
+| matix                      | Astryx                                                          |
+| -------------------------- | --------------------------------------------------------------- |
+| Button, IconButton, Toggle | Button, ButtonGroup, IconButton, ToggleButton, SegmentedControl |
 
-> matix collapses IconButton into `Button` props. `ButtonGroup` + `SegmentedControl` are
-> cheap, high-use additions.
+> Astryx additionally ships `ButtonGroup` and `SegmentedControl`. Add either only from
+> demonstrated matix use cases, not to close the inventory count.
 
 ### Form inputs
 
@@ -277,13 +287,14 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Navigation & disclosure
 
-| matix                                                    | Astryx                                                                                                        |
-| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| NavigationMenu, Breadcrumb, Tabs, Accordion, Collapsible | Breadcrumbs, Pagination, TabList, TopNav, SideNav, MobileNav, NavMenu, NavItem, NavIcon, Toolbar, Collapsible |
+| matix                                                                | Astryx                                                                                                        |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| NavigationMenu, Breadcrumb, Pagination, Tabs, Accordion, Collapsible | Breadcrumbs, Pagination, TabList, TopNav, SideNav, MobileNav, NavMenu, NavItem, NavIcon, Toolbar, Collapsible |
 
 > matix uniquely ships `Accordion`. Astryx ships full nav _shells_ (Top/Side/Mobile) —
-> matix keeps those as docs-site blocks, not library components. `Pagination` + `Toolbar`
-> are gaps.
+> matix keeps those as docs-site blocks, not library components. `Toolbar` remains a
+> gap; full navigation shells should remain application/blocks concerns unless product
+> use cases justify promoting them.
 
 ### Data display & feedback
 
@@ -291,8 +302,10 @@ input-density** — not in the areas matix has chosen to polish.
 | -------------------------------------------------- | ---------------------------------------------------------------- |
 | Table, DataTable (TanStack), Progress, AlertBanner | Table, TreeList, ProgressBar, EmptyState, Banner, Chat, Carousel |
 
-> matix's `DataTable` (TanStack) is more capable than Astryx's `Table`. Gaps: `TreeList`,
-> `EmptyState`, `Carousel`, `Chat`.
+> Matix's TanStack-backed `DataTable` and Astryx's plugin-based `Table` both cover
+> advanced behavior; “more capable” requires a scenario-by-scenario comparison rather
+> than an inventory judgment. Astryx additionally ships `TreeList`, `EmptyState`,
+> `Carousel`, and `Chat`.
 
 ### Date & time
 
@@ -305,109 +318,97 @@ input-density** — not in the areas matix has chosen to polish.
 
 ### Charts / data viz
 
-| matix                                                                                                         | Astryx                                                          |
-| ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
-| LineChart, AreaChart, BarChart, Sparkline, PieChart, RadialBarChart, Treemap, FunnelChart, RadarChart, Sankey | `charts` + `vega` — **canary only**, wrapper over a peer engine |
+| matix                                                                                                         | Astryx                                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| LineChart, AreaChart, BarChart, Sparkline, PieChart, RadialBarChart, Treemap, FunnelChart, RadarChart, Sankey | D3 config-model `Chart` with 12 SVG/WebGL marks (`bar`, `line`, `area`, `dot`, `band`, candlestick/error/reference marks, and GL variants) — **canary only** |
 
-> **matix's clearest lead.** 10 production, animated, budget-enforced chart types vs an
-> unreleased canary. This is the wedge to widen.
-
----
-
-## Second pass — what two more weeks of signal changed (2026-07-15)
-
-A follow-up research pass on 2026-07-15 (releases, adoption metrics, HN reception,
-their AI docs, `core`'s package.json). The structure of the analysis holds; these are
-the deltas.
-
-### 1. Adoption: fast installs, muted buzz — both matter
-
-- **Hard adoption is fast:** 9,059 GitHub stars, **59,605 weekly npm downloads**
-  (`@astryxdesign/core`), 239 open issues at 2.5 weeks post-launch. Five releases
-  (v0.1.1→v0.1.5) at a ~4-day cadence. → P0 urgency up; the pre-default window is
-  months, not years.
-- **Organic buzz is strikingly muted:** the HN launch thread got **12 points and
-  2 comments**; top comment: _"Looks good but it's hard to trust Meta at this
-  point."_ The indie/craft-dev segment — shadcn's audience, and matix's natural
-  one — has not been captured. "Not being Meta" is a segment wedge, not a moat.
-
-### 2. Their agent stack is smaller than it looks — and matchable
-
-The actual MCP surface: a **hosted remote server at `astryx.atmeta.com/mcp` exposing
-two tools** — `search(query)` and `get(name)`. Everything else is
-`npx astryx init --features agents` generating context files (CLAUDE.md / Cursor /
-Copilot rules) that teach a 3-step workflow: `template --list` →
-`template <name> --skeleton` → `component <Name>`, plus convention guardrails ("no
-raw divs, no style={{}}, use tokens"). Two patterns worth copying outright:
-
-- **Docs ship inside the npm package** (`docs.mjs` export) — offline, scrape-free
-  agent docs.
-- **Template-first agent workflow** — agents assemble pages from templates before
-  touching components. Raises the strategic value of matix's `blocks/`.
-
-### 3. Accessibility is an unlisted Astryx strength
-
-Release notes are dominated by a11y hardening: full WAI-ARIA APG tree-view keyboard
-pattern, live regions, screen-reader announcements, non-English keyboard nav, ARIA
-grid validation. matix's counter is real but inherited: a11y comes from Base UI
-(MUI-maintained) rather than being hand-rolled. Say this out loud in positioning.
-
-### 4. "Headless base: tie" was wrong — it's a philosophical split
-
-Astryx core has **zero runtime dependencies** (peerDeps only: react, react-dom,
-stylex — no floating-ui, no TanStack, nothing). matix depends on **Base UI at
-`1.0.0-rc.0`** plus TanStack for DataTable. Their trade: supply-chain simplicity +
-8 years of in-house a11y. Ours: a shared a11y engine we don't maintain — a good
-trade, but the RC-version dependency is a fragility to track until Base UI hits 1.0.
-
-### 5. The Tailwind bridge is a shipped artifact
-
-Core exports `tailwind-theme.css` — their tokens as Tailwind utilities. The matix
-escape hatch (P2.6) can be a _generated file_, not an architecture change.
-
-### 6. The charts window is confirmed holding
-
-Five releases, zero movement on canary `charts`/`vega`. Their investment is going to
-a11y, forms, and templates. Charts remain the only dimension with no Astryx velocity —
-matix's clearest lead is stable. P1.3 gets more weight.
-
-### 7. Beta churn is real (and cuts both ways)
-
-Breaking changes in nearly every release (`xdsTokenDefaults`→`tokenDefaults`,
-`active`→`accent` color migration, prop removals). Their own docs flag three risks:
-_APIs may change before 1.0, CLI surface is early, adoption outside Meta unproven._
-"Astryx churns, matix is stable" isn't credible while matix is also pre-1.0 — but
-"budgeted, benchmarked, disciplined" is, and this evidence strengthens it.
-
-### Net strategy delta
-
-Priorities stay P0→P3 as written, with three amendments (inlined above):
-(a) **compress the P0 timeline** given ~60k downloads/week; (b) **re-scope MCP +
-in-package docs** from "big P2 project" to "small, well-specified P2 project" using
-their 2-tool blueprint; (c) **promote blocks/templates** into the agent story.
+> **matix's clearest current implementation lead.** It has broader ready-made and
+> non-Cartesian coverage, animation, accessible data, and hard budgets. Astryx has four
+> marks assessed as ship-ready for canary, plus explicit tooltip, documentation, test,
+> and accessibility work remaining. Protect the lead through quality rather than an
+> indiscriminate chart-count race.
 
 ---
 
-## Appendix — Astryx facts (as of 2026-07)
+## Evidence and caveats
 
-- **License / status:** MIT, public Beta, launched 2026-06-28.
-- **Scale:** 150+ components, 13,000+ internal apps, ~8 years internal maturity.
-- **Stack:** React + StyleX (authoring), TypeScript, pnpm 10, Node 22+.
-- **Packages:** `@astryxdesign/core`, `/cli`, `/build` (Babel/PostCSS/Vite plugins),
-  `/theme-*` (7 themes), `/charts` + `/vega` (canary), plus an unpublished `lab/`.
-- **Principles:** guidance over enforcement · strong documented conventions · unified
-  human–AI experience · measurement-driven evolution.
-- **Agent stack:** hosted MCP server (`astryx.atmeta.com/mcp`, two tools: `search`,
-  `get`) + CLI (`init`, `component`, `search`, `docs`, `template`, `hook`, `swizzle`,
-  `upgrade`, `theme build`, `discover`, `doctor`, `manifest`); global flags `--json`,
-  `--detail`, `--dense`, `--lang`; programmatic `@astryxdesign/cli/api`; in-package
-  `docs.mjs`; `init --features agents` generates CLAUDE.md / Cursor / Copilot rules.
-- **Dependencies:** core has zero runtime deps — peerDeps only (`react` ≥19,
-  `react-dom` ≥19, `@stylexjs/stylex` ^0.19); ships `reset.css`, `astryx.css`,
-  `tailwind-theme.css`.
-- **Adoption (2026-07-15):** 9,059 stars · 755 forks · 239 open issues · ~59.6k weekly
-  npm downloads of core · v0.1.5 · ~4-day release cadence.
-- **Reception:** HN launch thread 12 points / 2 comments; top comment cites Meta trust.
-- **Sources:** github.com/facebook/astryx · astryx.atmeta.com/blog/introducing-astryx ·
-  astryx.atmeta.com/docs/working-with-ai · news.ycombinator.com/item?id=48665555 ·
-  api.npmjs.org download stats.
+### Public traction is not the same as adoption
+
+GitHub attention and npm traffic justify urgency, but they do not prove how many teams
+have adopted Astryx in production. Automated installs, CI, mirrors, and Astryx's
+per-commit canary publishing can all contribute to download counts. Describe the
+public signals as **traction or distribution activity**, not hard adoption. Likewise,
+a two-comment Hacker News thread cannot establish that an indie segment is available
+or that Meta distrust is a useful wedge.
+
+### Internal heritage and public maturity are separate clocks
+
+Astryx legitimately carries eight years of component, accessibility, and interaction
+experience from 13,000+ internal applications. Its public package boundaries, theme
+contracts, CLI, source-build path, and semver guarantees are nevertheless beta and
+changing quickly. Matix should respect the former without treating the latter as an
+unassailable eight-year head start.
+
+### Performance needs an apples-to-apples artifact
+
+Matix's hard size and benchmark gates are real, but its size walker ignores external
+imports and the current dist contains uncompiled StyleX without extracted CSS. Astryx
+measures JS dependency graphs and always includes its complete `astryx.css` in bundle
+scenarios, but no hard CI budget was found. A single packed-consumer harness is needed
+before either implementation can be called faster for users.
+
+### Astryx's no-plugin setup has a fixed CSS and install-footprint cost
+
+The published core package trades simple consumption for one all-component stylesheet
+(~124 KB raw/~20.6 KB gzip). The `v0.1.6` tarball contains 2,345 files, including
+source, tests, and documentation, and is ~3.3 MB compressed/~14.5 MB unpacked. JS
+subpath exports can tree-shake; the documented CSS import is not component-pruned.
+This is a useful benchmark for matix's extraction design, not a reason to copy its
+packaging wholesale.
+
+### Accessibility is shared ownership
+
+Astryx's in-house accessibility depth and changed-Storybook axe job are strengths.
+Matix also owns more than the previous analysis credited: every component test file
+uses axe, and the chart package supplies accessible tables, labels, and formatting.
+Base UI reduces primitive risk but cannot validate composed workflows, visual theme
+contrast, or custom chart behavior.
+
+---
+
+## Appendix — Astryx facts (as of 2026-07-15)
+
+- **Audit basis:** repository `main` at `eba4f34`; npm core `v0.1.6`.
+- **License / status:** MIT, public beta, launched publicly in June 2026.
+- **Scale:** 150+ marketed components, 105 capitalized core component export paths,
+  13,000+ internal apps, and about eight years of internal heritage.
+- **Stack:** React 19+, StyleX `^0.19`, TypeScript, pnpm 11, Node 22+.
+- **Packages:** `@astryxdesign/core`, `/cli`, `/build`, seven `/theme-*` packages,
+  `/charts` + `/vega` under canary tags, plus an unpublished `lab` package.
+- **Stable consumption:** import `reset.css`, `astryx.css`, and a theme stylesheet;
+  no Babel/PostCSS/Vite plugin is required. `@astryxdesign/build` supports source and
+  swizzled StyleX builds.
+- **Themes:** neutral, butter, chocolate, matcha, stone, gothic, and y2k. Several
+  override typography, motion, radius, shadow, palettes, and component treatments.
+- **Charts:** active D3 config-model implementation with 12 SVG/WebGL marks. Bar,
+  line, area, dot, and core chrome are assessed as ship-ready for canary; stable and
+  full accessibility readiness remain outstanding.
+- **Dependencies:** core has no direct `dependencies` field; required runtime peers
+  are React >=19, ReactDOM >=19, and `@stylexjs/stylex` `^0.19`.
+- **Published artifact:** 2,345 files, ~3.3 MB compressed/~14.5 MB unpacked;
+  `astryx.css` is ~124 KB raw/~20.6 KB gzip.
+- **Agent stack:** hosted MCP (`search`, `get`), extensive CLI and programmatic API,
+  in-package `docs.mjs`, templates, generated agent instructions, swizzle, doctor,
+  codemods, manifest, and integration discovery.
+- **Performance tooling:** bundle graph/CSS measurement and PR size reporting were
+  found; no hard bundle-size rejection threshold was found.
+- **Public signals:** 9,088 stars, 756 forks, 266 open issues/PRs, and 59,605 npm core
+  downloads for 2026-07-08 through 2026-07-14. These are traction signals, not a
+  verified user count.
+- **Primary sources:** [repository](https://github.com/facebook/astryx),
+  [core quick start](https://github.com/facebook/astryx/tree/main/packages/core#quick-start),
+  [charts package](https://github.com/facebook/astryx/tree/main/packages/charts),
+  [chart readiness audit](https://github.com/facebook/astryx/blob/main/docs/CHARTV2_READINESS.md),
+  [GitHub repository API](https://api.github.com/repos/facebook/astryx),
+  [npm package metadata](https://registry.npmjs.org/@astryxdesign/core/latest), and
+  [npm weekly downloads](https://api.npmjs.org/downloads/point/last-week/%40astryxdesign%2Fcore).
