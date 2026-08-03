@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { Button as ButtonPrimitive } from '@base-ui-components/react/button';
+import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';

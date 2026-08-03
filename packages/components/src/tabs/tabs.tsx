@@ -1,7 +1,7 @@
 'use client';
 
 // Tabs is a client component but NOT an overlay — no useMatixConfig()
-import { Tabs as TabsPrimitive } from '@base-ui-components/react/tabs';
+import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './tabs.styles';

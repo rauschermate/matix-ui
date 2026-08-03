@@ -1,6 +1,11 @@
 import { defineConfig } from 'tsdown';
 import { readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import {
+  extractStylexCss,
+  preserveClientDirectivesPlugin,
+  stylexCompilePlugin,
+} from '../../tooling/build/stylex';
 
 // Auto-discover chart entry points (same pattern as @matix/components)
 const srcDir = 'src';
@@ -24,9 +29,14 @@ for (const name of readdirSync(srcDir)) {
 export default defineConfig({
   entry,
   format: 'esm',
+  platform: 'neutral',
   minify: true,
   outputOptions: { entryFileNames: '[name].js', chunkFileNames: '[name]-[hash].js' },
-  dts: false,
+  dts: true,
   clean: true,
-  external: ['react', 'react-dom', '@stylexjs/stylex', '@matix/tokens', '@matix/core'],
+  plugins: [stylexCompilePlugin(), preserveClientDirectivesPlugin()],
+  onSuccess: extractStylexCss('charts'),
+  deps: {
+    neverBundle: ['react', 'react-dom', '@stylexjs/stylex', '@matix/tokens', '@matix/core'],
+  },
 });

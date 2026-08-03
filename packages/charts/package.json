@@ -1,9 +1,14 @@
 {
   "name": "@matix/charts",
   "version": "0.1.0",
+  "description": "Accessible, performant SVG chart components for React.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rauschermate/matix-ui.git",
+    "directory": "packages/charts"
+  },
   "files": [
-    "dist",
-    "src"
+    "dist"
   ],
   "type": "module",
   "sideEffects": [
@@ -11,60 +16,65 @@
   ],
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "development": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
     "./line-chart": {
-      "types": "./src/line-chart/index.ts",
-      "development": "./src/line-chart/index.ts",
+      "types": "./dist/line-chart/index.d.ts",
+      "import": "./dist/line-chart/index.js",
       "default": "./dist/line-chart/index.js"
     },
     "./area-chart": {
-      "types": "./src/area-chart/index.ts",
-      "development": "./src/area-chart/index.ts",
+      "types": "./dist/area-chart/index.d.ts",
+      "import": "./dist/area-chart/index.js",
       "default": "./dist/area-chart/index.js"
     },
     "./bar-chart": {
-      "types": "./src/bar-chart/index.ts",
-      "development": "./src/bar-chart/index.ts",
+      "types": "./dist/bar-chart/index.d.ts",
+      "import": "./dist/bar-chart/index.js",
       "default": "./dist/bar-chart/index.js"
     },
     "./sparkline": {
-      "types": "./src/sparkline/index.ts",
-      "development": "./src/sparkline/index.ts",
+      "types": "./dist/sparkline/index.d.ts",
+      "import": "./dist/sparkline/index.js",
       "default": "./dist/sparkline/index.js"
     },
     "./pie-chart": {
-      "types": "./src/pie-chart/index.ts",
-      "development": "./src/pie-chart/index.ts",
+      "types": "./dist/pie-chart/index.d.ts",
+      "import": "./dist/pie-chart/index.js",
       "default": "./dist/pie-chart/index.js"
     },
     "./radial-bar-chart": {
-      "types": "./src/radial-bar-chart/index.ts",
-      "development": "./src/radial-bar-chart/index.ts",
+      "types": "./dist/radial-bar-chart/index.d.ts",
+      "import": "./dist/radial-bar-chart/index.js",
       "default": "./dist/radial-bar-chart/index.js"
     },
     "./radar-chart": {
-      "types": "./src/radar-chart/index.ts",
-      "development": "./src/radar-chart/index.ts",
+      "types": "./dist/radar-chart/index.d.ts",
+      "import": "./dist/radar-chart/index.js",
       "default": "./dist/radar-chart/index.js"
     },
     "./funnel-chart": {
-      "types": "./src/funnel-chart/index.ts",
-      "development": "./src/funnel-chart/index.ts",
+      "types": "./dist/funnel-chart/index.d.ts",
+      "import": "./dist/funnel-chart/index.js",
       "default": "./dist/funnel-chart/index.js"
     },
     "./treemap": {
-      "types": "./src/treemap/index.ts",
-      "development": "./src/treemap/index.ts",
+      "types": "./dist/treemap/index.d.ts",
+      "import": "./dist/treemap/index.js",
       "default": "./dist/treemap/index.js"
     },
     "./sankey": {
-      "types": "./src/sankey/index.ts",
-      "development": "./src/sankey/index.ts",
+      "types": "./dist/sankey/index.d.ts",
+      "import": "./dist/sankey/index.js",
       "default": "./dist/sankey/index.js"
-    }
+    },
+    "./globals.css": "./dist/globals.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
@@ -73,11 +83,11 @@
     "test": "cd ../.. && vitest run packages/charts/src"
   },
   "dependencies": {
-    "@matix/core": "workspace:*",
-    "@matix/tokens": "workspace:*"
+    "@matix/core": "^0.1.0",
+    "@matix/tokens": "^0.1.0"
   },
   "peerDependencies": {
-    "@stylexjs/stylex": ">=0.10.0",
-    "react": ">=18"
+    "@stylexjs/stylex": ">=0.18.0 <0.19.0",
+    "react": ">=18.2.0 <20.0.0"
   }
 }

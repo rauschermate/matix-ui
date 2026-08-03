@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { Slider as SliderPrimitive } from '@base-ui-components/react/slider';
+import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './slider.styles';

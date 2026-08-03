@@ -1,6 +1,7 @@
 {
   "name": "@matix/cli",
   "version": "0.1.0",
+  "private": true,
   "bin": {
     "matix": "./dist/index.js"
   },

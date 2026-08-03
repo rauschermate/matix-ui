@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import { Progress as ProgressPrimitive } from '@base-ui-components/react/progress';
+import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './progress.styles';

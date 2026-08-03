@@ -1,9 +1,14 @@
 {
   "name": "@matix/tokens",
   "version": "0.1.0",
+  "description": "Design tokens and themes for matix/ui.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rauschermate/matix-ui.git",
+    "directory": "packages/tokens"
+  },
   "files": [
-    "dist",
-    "src"
+    "dist"
   ],
   "type": "module",
   "sideEffects": [
@@ -11,18 +16,19 @@
   ],
   "exports": {
     ".": {
-      "types": "./src/index.stylex.ts",
-      "development": "./src/index.stylex.ts",
+      "types": "./dist/index.stylex.d.ts",
+      "import": "./dist/index.stylex.js",
       "default": "./dist/index.stylex.js"
     },
     "./index.stylex": {
-      "types": "./src/index.stylex.ts",
-      "development": "./src/index.stylex.ts",
+      "types": "./dist/index.stylex.d.ts",
+      "import": "./dist/index.stylex.js",
       "default": "./dist/index.stylex.js"
     },
     "./colors.stylex": {
-      "development": "./src/colors.stylex.ts",
-      "default": "./src/colors.stylex.ts"
+      "types": "./dist/colors.stylex.d.ts",
+      "import": "./dist/colors.stylex.js",
+      "default": "./dist/colors.stylex.js"
     },
     "./seeds.stylex": {
       "development": "./src/seeds.stylex.ts",
@@ -37,52 +43,69 @@
       "default": "./src/derive.ts"
     },
     "./motion.stylex": {
-      "development": "./src/motion.stylex.ts",
-      "default": "./src/motion.stylex.ts"
+      "types": "./dist/motion.stylex.d.ts",
+      "import": "./dist/motion.stylex.js",
+      "default": "./dist/motion.stylex.js"
     },
     "./shadows.stylex": {
-      "development": "./src/shadows.stylex.ts",
-      "default": "./src/shadows.stylex.ts"
+      "types": "./dist/shadows.stylex.d.ts",
+      "import": "./dist/shadows.stylex.js",
+      "default": "./dist/shadows.stylex.js"
     },
     "./spacing.stylex": {
-      "development": "./src/spacing.stylex.ts",
-      "default": "./src/spacing.stylex.ts"
+      "types": "./dist/spacing.stylex.d.ts",
+      "import": "./dist/spacing.stylex.js",
+      "default": "./dist/spacing.stylex.js"
     },
     "./radii.stylex": {
-      "development": "./src/radii.stylex.ts",
-      "default": "./src/radii.stylex.ts"
+      "types": "./dist/radii.stylex.d.ts",
+      "import": "./dist/radii.stylex.js",
+      "default": "./dist/radii.stylex.js"
     },
     "./typography.stylex": {
-      "development": "./src/typography.stylex.ts",
-      "default": "./src/typography.stylex.ts"
+      "types": "./dist/typography.stylex.d.ts",
+      "import": "./dist/typography.stylex.js",
+      "default": "./dist/typography.stylex.js"
     },
     "./z-index.stylex": {
-      "development": "./src/z-index.stylex.ts",
-      "default": "./src/z-index.stylex.ts"
+      "types": "./dist/z-index.stylex.d.ts",
+      "import": "./dist/z-index.stylex.js",
+      "default": "./dist/z-index.stylex.js"
     },
     "./surface.stylex": {
-      "development": "./src/surface.stylex.ts",
-      "default": "./src/surface.stylex.ts"
+      "types": "./dist/surface.stylex.d.ts",
+      "import": "./dist/surface.stylex.js",
+      "default": "./dist/surface.stylex.js"
     },
     "./charts.stylex": {
-      "development": "./src/charts.stylex.ts",
-      "default": "./src/charts.stylex.ts"
+      "types": "./dist/charts.stylex.d.ts",
+      "import": "./dist/charts.stylex.js",
+      "default": "./dist/charts.stylex.js"
     },
     "./themes/density-compact": {
-      "development": "./src/themes/density-compact.ts",
-      "default": "./src/themes/density-compact.ts"
+      "types": "./dist/themes/density-compact.d.ts",
+      "import": "./dist/themes/density-compact.js",
+      "default": "./dist/themes/density-compact.js"
     },
     "./themes/density-comfortable": {
-      "development": "./src/themes/density-comfortable.ts",
-      "default": "./src/themes/density-comfortable.ts"
+      "types": "./dist/themes/density-comfortable.d.ts",
+      "import": "./dist/themes/density-comfortable.js",
+      "default": "./dist/themes/density-comfortable.js"
+    },
+    "./themes/high-contrast": {
+      "types": "./dist/themes/high-contrast.d.ts",
+      "import": "./dist/themes/high-contrast.js",
+      "default": "./dist/themes/high-contrast.js"
     },
     "./base-palette": {
-      "development": "./src/base-palette.ts",
-      "default": "./src/base-palette.ts"
+      "types": "./dist/base-palette.d.ts",
+      "import": "./dist/base-palette.js",
+      "default": "./dist/base-palette.js"
     },
     "./themes/types": {
-      "development": "./src/themes/types.ts",
-      "default": "./src/themes/types.ts"
+      "types": "./dist/themes/types.d.ts",
+      "import": "./dist/themes/types.js",
+      "default": "./dist/themes/types.js"
     },
     "./themes/swiss": {
       "development": "./src/themes/swiss.ts",
@@ -93,41 +116,54 @@
       "default": "./src/themes/swiss.theme.ts"
     },
     "./themes/modern": {
-      "development": "./src/themes/modern.ts",
-      "default": "./src/themes/modern.ts"
+      "types": "./dist/themes/modern.d.ts",
+      "import": "./dist/themes/modern.js",
+      "default": "./dist/themes/modern.js"
     },
     "./themes/modern.theme": {
-      "development": "./src/themes/modern.theme.ts",
-      "default": "./src/themes/modern.theme.ts"
+      "types": "./dist/themes/modern.theme.d.ts",
+      "import": "./dist/themes/modern.theme.js",
+      "default": "./dist/themes/modern.theme.js"
     },
     "./themes/modern.css": "./src/themes/modern.css",
     "./themes/liquid-glass": {
-      "development": "./src/themes/liquid-glass.ts",
-      "default": "./src/themes/liquid-glass.ts"
+      "types": "./dist/themes/liquid-glass.d.ts",
+      "import": "./dist/themes/liquid-glass.js",
+      "default": "./dist/themes/liquid-glass.js"
     },
     "./themes/liquid-glass.theme": {
-      "development": "./src/themes/liquid-glass.theme.ts",
-      "default": "./src/themes/liquid-glass.theme.ts"
+      "types": "./dist/themes/liquid-glass.theme.d.ts",
+      "import": "./dist/themes/liquid-glass.theme.js",
+      "default": "./dist/themes/liquid-glass.theme.js"
     },
-    "./themes/liquid-glass.css": "./src/themes/liquid-glass.css",
+    "./themes/liquid-glass.css": "./dist/themes/liquid-glass.css",
     "./themes/skeuomorphic": {
-      "development": "./src/themes/skeuomorphic.ts",
-      "default": "./src/themes/skeuomorphic.ts"
+      "types": "./dist/themes/skeuomorphic.d.ts",
+      "import": "./dist/themes/skeuomorphic.js",
+      "default": "./dist/themes/skeuomorphic.js"
     },
     "./themes/skeuomorphic.theme": {
-      "development": "./src/themes/skeuomorphic.theme.ts",
-      "default": "./src/themes/skeuomorphic.theme.ts"
+      "types": "./dist/themes/skeuomorphic.theme.d.ts",
+      "import": "./dist/themes/skeuomorphic.theme.js",
+      "default": "./dist/themes/skeuomorphic.theme.js"
     },
-    "./themes/skeuomorphic.css": "./src/themes/skeuomorphic.css",
+    "./themes/skeuomorphic.css": "./dist/themes/skeuomorphic.css",
     "./themes/claymorphic": {
-      "development": "./src/themes/claymorphic.ts",
-      "default": "./src/themes/claymorphic.ts"
+      "types": "./dist/themes/claymorphic.d.ts",
+      "import": "./dist/themes/claymorphic.js",
+      "default": "./dist/themes/claymorphic.js"
     },
     "./themes/claymorphic.theme": {
-      "development": "./src/themes/claymorphic.theme.ts",
-      "default": "./src/themes/claymorphic.theme.ts"
+      "types": "./dist/themes/claymorphic.theme.d.ts",
+      "import": "./dist/themes/claymorphic.theme.js",
+      "default": "./dist/themes/claymorphic.theme.js"
     },
-    "./themes/claymorphic.css": "./src/themes/claymorphic.css"
+    "./themes/claymorphic.css": "./dist/themes/claymorphic.css",
+    "./globals.css": "./dist/globals.css"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
@@ -135,6 +171,6 @@
     "test": "cd ../.. && vitest run packages/tokens/src"
   },
   "peerDependencies": {
-    "@stylexjs/stylex": ">=0.10.0"
+    "@stylexjs/stylex": ">=0.18.0 <0.19.0"
   }
 }

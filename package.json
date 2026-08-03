@@ -8,12 +8,20 @@
   "type": "module",
   "scripts": {
     "build": "turbo build",
+    "build:packages": "turbo build --filter=@matix/tokens --filter=@matix/core --filter=@matix/components --filter=@matix/charts",
     "dev": "turbo dev",
     "test": "turbo test",
     "bench": "turbo bench",
     "lint": "oxlint .",
     "format": "oxfmt --check .",
     "typecheck": "turbo typecheck",
+    "package:validate": "node scripts/validate-package-artifacts.mjs",
+    "package:types": "attw --pack packages/tokens --profile esm-only --exclude-entrypoints globals.css --no-summary && attw --pack packages/core --profile esm-only --exclude-entrypoints globals.css --no-summary && attw --pack packages/components --profile esm-only --exclude-entrypoints globals.css --no-summary && attw --pack packages/charts --profile esm-only --exclude-entrypoints globals.css --no-summary",
+    "package:check": "bun run package:validate && bun run package:types",
+    "package:smoke": "node scripts/smoke-test-packages.mjs",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "bun run build:packages && bun run package:check && changeset publish",
     "check-size": "node scripts/check-bundle-size.mjs",
     "gen:theme-css": "bun scripts/generate-theme-css.mjs",
     "gen:theme-css:check": "bun scripts/generate-theme-css.mjs --check",
@@ -23,12 +31,13 @@
     "bench:check:test": "node scripts/check-bench-regression.test.mjs"
   },
   "dependencies": {
-    "@base-ui-components/react": "^1.0.0-rc.0",
+    "@base-ui/react": "^1.6.0",
     "next-mdx-remote": "^6.0.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@babel/core": "^7.29.7",
     "@babel/plugin-transform-class-properties": "^7.28.6",
     "@babel/plugin-transform-private-methods": "^7.28.6",
@@ -51,6 +60,7 @@
     "jsdom": "^25.0.0",
     "oxfmt": "^0.62.0",
     "oxlint": "^0.16.0",
+    "postcss": "^8.5.6",
     "tsdown": "^0.21.4",
     "turbo": "^2.0.0",
     "typescript": "^5.8.0",

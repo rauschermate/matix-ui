@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, useId, type ReactNode } from 'react';
-import { Switch as SwitchPrimitive } from '@base-ui-components/react/switch';
+import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './switch.styles';

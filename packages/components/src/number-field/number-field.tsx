@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { NumberField as NumberFieldPrimitive } from '@base-ui-components/react/number-field';
+import { NumberField as NumberFieldPrimitive } from '@base-ui/react/number-field';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
