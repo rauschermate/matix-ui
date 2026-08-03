@@ -2,6 +2,11 @@ import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { IconButton } from './icon-button';
+import { styles } from './icon-button.styles';
+import * as stylex from '@stylexjs/stylex';
+import { animationStyles } from '@matix/core/animation/styles';
+
+const variants = ['solid', 'outline', 'ghost', 'soft'] as const;
 
 const Icon = () => (
   <svg aria-hidden="true" width="16" height="16">
@@ -63,5 +68,22 @@ describe('IconButton', () => {
       </IconButton>,
     );
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it.each(variants)('preserves the %s resting classes alongside focus styles', (variant) => {
+    render(
+      <IconButton aria-label={`${variant} settings`} variant={variant}>
+        <Icon />
+      </IconButton>,
+    );
+    const button = screen.getByRole('button', { name: `${variant} settings` });
+    const restingClasses =
+      stylex
+        .props(styles.base, styles[variant], styles.md, animationStyles.transition)
+        .className?.split(/\s+/) ?? [];
+
+    for (const className of restingClasses) {
+      expect(button.classList).toContain(className);
+    }
   });
 });

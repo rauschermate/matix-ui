@@ -3,9 +3,12 @@ import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Button } from './button';
+import { styles } from './button.styles';
 import * as stylex from '@stylexjs/stylex';
+import { animationStyles } from '@matix/core/animation/styles';
 
 const testSx = stylex.create({ custom: { opacity: 0.9 } });
+const variants = ['solid', 'outline', 'ghost', 'soft', 'link', 'destructive'] as const;
 
 describe('Button', () => {
   it('renders without crashing', () => {
@@ -19,10 +22,22 @@ describe('Button', () => {
   });
 
   it('renders all variants without accessibility violations', async () => {
-    const variants = ['solid', 'outline', 'ghost', 'soft', 'link'] as const;
     for (const variant of variants) {
       const { container } = render(<Button variant={variant}>Button</Button>);
       expect(await axe(container)).toHaveNoViolations();
+    }
+  });
+
+  it.each(variants)('preserves the %s resting classes alongside focus styles', (variant) => {
+    render(<Button variant={variant}>Button</Button>);
+    const button = screen.getByRole('button', { name: 'Button' });
+    const restingClasses =
+      stylex
+        .props(styles.base, styles[variant], styles.md, animationStyles.transition)
+        .className?.split(/\s+/) ?? [];
+
+    for (const className of restingClasses) {
+      expect(button.classList).toContain(className);
     }
   });
 
