@@ -5,7 +5,7 @@ import {
   extractStylexCss,
   preserveClientDirectivesPlugin,
   stylexCompilePlugin,
-} from '../../tooling/build/stylex';
+} from '../../tooling/build/stylex.ts';
 
 // Auto-discover chart entry points (same pattern as @matix/components)
 const srcDir = 'src';

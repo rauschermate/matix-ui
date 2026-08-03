@@ -5,7 +5,7 @@ import {
   extractStylexCss,
   preserveClientDirectivesPlugin,
   stylexCompilePlugin,
-} from '../../tooling/build/stylex';
+} from '../../tooling/build/stylex.ts';
 
 // Auto-discover component entry points
 const srcDir = 'src';

@@ -1,5 +1,9 @@
 import { defineConfig } from 'tsdown';
-import { copyThemeStylesheets, extractStylexCss, stylexCompilePlugin } from '../../tooling/build/stylex';
+import {
+  copyThemeStylesheets,
+  extractStylexCss,
+  stylexCompilePlugin,
+} from '../../tooling/build/stylex.ts';
 
 export default defineConfig({
   entry: {

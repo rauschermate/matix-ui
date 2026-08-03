@@ -3,7 +3,7 @@ import {
   extractStylexCss,
   preserveClientDirectivesPlugin,
   stylexCompilePlugin,
-} from '../../tooling/build/stylex';
+} from '../../tooling/build/stylex.ts';
 
 export default defineConfig({
   entry: {
