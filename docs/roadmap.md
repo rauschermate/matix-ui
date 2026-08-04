@@ -37,32 +37,32 @@ The current dist is not consumable as a conventional npm package:
 Design doc §6 (CSS Extraction) remains the architectural starting point, but the
 packed-consumer tests are the acceptance contract.
 
-## P0.2 — consumer styling and delivered-performance contract
+## P0.2 — delivered-performance validation
 
-**Status:** not started — design together with P0.1 because CSS extraction determines
-cascade behavior and measurement.
+**Status:** not started — depends on the valid npm artifacts produced by P0.1.
 
-Adding `className` by itself is not a complete escape hatch. Astryx's override story
-works through an explicit reset/base/theme/consumer layer order, stable selectors,
-semantic variables, and documented precedence. Matix currently exposes `sx` and
-usually omits `className` from public props.
+Matix deliberately keeps visual customization inside component props, themes, and
+typed StyleX `sx` overrides. A framework-neutral cascade contract, root `className`,
+stable styling selectors, and Tailwind/CSS Modules override support are explicit
+non-goals; see the [StyleX-only styling contract](./styling-contract.md).
 
 The existing size checker is valuable but measures matix-owned JS only: it ignores
-external imports and the missing compiled CSS. It proves regression discipline, not
-yet the bundle cost a consumer receives.
+external imports and compiled CSS. It proves regression discipline, not yet the bundle
+cost a consumer receives.
 
 **Scope:**
 
-- Specify CSS layer order and precedence for internal styles, themes, consumer
-  classes, `sx`, and genuinely dynamic inline styles.
-- Define which roots and internal slots are stable override targets.
-- Add root `className` and semantic CSS-variable overrides only against that contract.
-- Verify plain CSS, CSS Modules, and Tailwind in packed-consumer fixtures.
-- Add a hard compiled-CSS budget.
-- Add representative cold-bundle scenarios (Button, Dialog, form, DataTable, chart)
-  that include library-specific peers and CSS.
+- Add hard raw and compressed budgets for each public package's compiled CSS.
+- Add representative packed-tarball cold-bundle scenarios for Button, Dialog, a form,
+  DataTable, and a chart.
+- Measure the complete production graph: matix JavaScript, library-specific peers,
+  shared chunks, and imported CSS.
+- Lock consumer toolchain and dependency versions, then report base-versus-head changes
+  with an explicit regression policy.
 - Keep the current per-entry/package own-code budgets and benchmark ratchet as
   complementary regression gates.
+- Publish the measurement method and use the same scenarios for any competitor
+  comparison.
 
 Do not market end-user performance leadership until these scenarios produce an
 apples-to-apples result.
@@ -84,6 +84,8 @@ not an indiscriminate chart-count race.
 - Maintain marginal and package-total chart budgets.
 - Treat Liquid Glass, Neumorph, and Claymorphic as coherent material/effect systems,
   with gallery-quality examples rather than isolated token swaps.
+- Make consumer-facing theme generation emit StyleX theme source; treat the current
+  raw CSS-variable export as internal tooling until then.
 - Add Storybook/browser axe, keyboard, and visual-regression coverage across themes.
 - Do not add WebGL/canvas infrastructure without a demonstrated large-data workload.
 
