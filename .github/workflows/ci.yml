@@ -33,6 +33,12 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
+      # Theme stylesheets are generated from each theme's `hooks` map. A hand
+      # edit to the CSS, or a `hooks` change without regenerating, would ship a
+      # theme whose stylesheet disagrees with its definition.
+      - name: Theme CSS up to date
+        run: bun run gen:theme-css:check
+
   test:
     name: Test
     runs-on: ubuntu-latest

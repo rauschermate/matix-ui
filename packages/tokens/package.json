@@ -80,14 +80,17 @@
       "development": "./src/themes/liquid-glass.ts",
       "default": "./src/themes/liquid-glass.ts"
     },
-    "./themes/neumorph": {
-      "development": "./src/themes/neumorph.ts",
-      "default": "./src/themes/neumorph.ts"
+    "./themes/liquid-glass.css": "./src/themes/liquid-glass.css",
+    "./themes/skeuomorphic": {
+      "development": "./src/themes/skeuomorphic.ts",
+      "default": "./src/themes/skeuomorphic.ts"
     },
+    "./themes/skeuomorphic.css": "./src/themes/skeuomorphic.css",
     "./themes/claymorphic": {
       "development": "./src/themes/claymorphic.ts",
       "default": "./src/themes/claymorphic.ts"
-    }
+    },
+    "./themes/claymorphic.css": "./src/themes/claymorphic.css"
   },
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",

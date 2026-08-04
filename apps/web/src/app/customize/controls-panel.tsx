@@ -39,7 +39,12 @@ export function ControlsPanel({
   onCopyCss,
 }: ControlsPanelProps) {
   function setValue(key: string, value: string | number | boolean) {
-    onChange({ ...state, values: { ...state.values, [key]: value } });
+    // Moving a control hands its tokens back to it, overriding the preset.
+    onChange({
+      ...state,
+      values: { ...state.values, [key]: value },
+      touched: { ...state.touched, [key]: true },
+    });
   }
 
   function setPreset(presetId: string) {
@@ -47,13 +52,16 @@ export function ControlsPanel({
     const preset = theme.presets[presetId];
     const presetTokens = isDark ? preset.dark : preset.light;
 
+    // Seed the color pickers so they display the preset's colors. Tokens the
+    // preset sets that no control owns — or that a slider owns — are applied
+    // by composeTokens, which is why `touched` resets here.
     const newValues = { ...state.values };
     for (const control of theme.controls) {
       if (control.type === 'color' && presetTokens[control.token] !== undefined) {
         newValues[control.key] = presetTokens[control.token];
       }
     }
-    onChange({ ...state, presetId, values: newValues });
+    onChange({ ...state, presetId, values: newValues, touched: {} });
   }
 
   return (
@@ -91,6 +99,7 @@ export function ControlsPanel({
                 className="customize-preset-btn"
                 onClick={() => setPreset(id)}
                 title={preset.label}
+                aria-pressed={state.presetId === id}
               >
                 <span className="customize-preset-swatch" style={{ background: preset.swatch }} />
                 <span>{preset.label}</span>

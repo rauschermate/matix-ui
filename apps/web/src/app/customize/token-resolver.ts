@@ -52,6 +52,7 @@ export const TOKEN_MAP: Record<string, string> = {
  */
 const HOOK_SOURCE_VARS: Record<string, string> = {
   'colors.accent': '--colors-accent',
+  'colors.bgBase': '--colors-bg-base',
 };
 
 /**
@@ -60,6 +61,14 @@ const HOOK_SOURCE_VARS: Record<string, string> = {
 export function resolveTokens(semanticTokens: Record<string, string>): Record<string, string> {
   const resolved: Record<string, string> = {};
   for (const [key, value] of Object.entries(semanticTokens)) {
+    // Raw custom properties pass through verbatim. Themes whose token values are
+    // `color-mix()` expressions (Skeuomorphic) declare the seeds those
+    // expressions read — `--mtx-skeu-tint` and friends — as plain hook vars, so
+    // a slider can drive a derivation without a StyleX token standing in for it.
+    if (key.startsWith('--')) {
+      resolved[key] = value;
+      continue;
+    }
     const compiledName = TOKEN_MAP[key];
     if (compiledName) {
       resolved[compiledName] = value;
@@ -81,18 +90,23 @@ export function generateCssExport(
   lightTokens: Record<string, string>,
   darkTokens: Record<string, string>,
 ): string {
+  const line = (indent: string, key: string, value: string): string | null => {
+    if (key.startsWith('--')) return `${indent}${key}: ${value};`;
+    const alias = HOOK_SOURCE_VARS[key];
+    const compiled = TOKEN_MAP[key];
+    if (!compiled) return null;
+    // Emit the stable alias alongside the hashed name — theme CSS derives from
+    // the alias, so an export without it would resolve to the built-in fallback.
+    const aliasLine = alias ? `${indent}${alias}: ${value};\n` : '';
+    return `${aliasLine}${indent}${compiled}: ${value};  /* ${key} */`;
+  };
+
   const lightLines = Object.entries(lightTokens)
-    .map(([key, value]) => {
-      const compiled = TOKEN_MAP[key];
-      return compiled ? `  ${compiled}: ${value};  /* ${key} */` : null;
-    })
+    .map(([key, value]) => line('  ', key, value))
     .filter(Boolean);
 
   const darkLines = Object.entries(darkTokens)
-    .map(([key, value]) => {
-      const compiled = TOKEN_MAP[key];
-      return compiled ? `    ${compiled}: ${value};  /* ${key} */` : null;
-    })
+    .map(([key, value]) => line('    ', key, value))
     .filter(Boolean);
 
   let css = `/* matix/ui — ${themeName} */\n:root {\n${lightLines.join('\n')}\n}`;

@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
-import { neumorphTheme } from '@matix/tokens/themes/neumorph';
+import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type {
   ThemeDefinition,
@@ -16,7 +16,12 @@ import { ComponentPreview } from './component-preview';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
-const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme, claymorphicTheme];
+const themes: ThemeDefinition[] = [
+  modernTheme,
+  liquidGlassTheme,
+  skeuomorphicTheme,
+  claymorphicTheme,
+];
 
 // ── Google Fonts ────────────────────────────────────────────────────────────
 
@@ -42,9 +47,80 @@ export type ThemeState = {
   presetId: string | null;
   /** Control values keyed by control.key */
   values: Record<string, string | number | boolean>;
+  /**
+   * Control keys the user has moved since picking the current preset.
+   * A preset may set tokens no control owns (Liquid Glass seeds `surface.bg`
+   * and `surface.borderColor`; those have no picker) and tokens a *slider*
+   * owns, which can't be inverted back into a slider position. So presets are
+   * applied as raw token overrides and win by default — until you touch the
+   * control that owns the token, at which point the control takes over.
+   */
+  touched: Record<string, true>;
   fontSans: string;
   fontMono: string;
 };
+
+/** Token keys a control writes — used to decide whether a preset value stands. */
+function controlTokens(control: ThemeDefinition['controls'][number]): string[] {
+  if (control.type === 'color' || control.type === 'select') return [control.token];
+  return Object.keys(control.tokens);
+}
+
+/**
+ * Compose a theme's semantic tokens for one appearance: base → preset → controls.
+ *
+ * The preset layer applies *every* token it declares, not just ones a color
+ * control happens to own — that was the old behavior, and it silently dropped
+ * Liquid Glass's `surface.bg`/`surface.borderColor` and Skeuomorphic's surface
+ * gradient. A control reclaims its tokens once the user has moved it.
+ */
+function composeTokens(
+  theme: ThemeDefinition,
+  state: ThemeState,
+  isDark: boolean,
+): Record<string, string> {
+  const tokens = isDark ? { ...theme.tokens.dark } : { ...theme.tokens.light };
+
+  const preset = state.presetId ? theme.presets?.[state.presetId] : undefined;
+  const presetTokens = preset ? (isDark ? preset.dark : preset.light) : {};
+  Object.assign(tokens, presetTokens);
+
+  const deferredToPreset = new Set<string>();
+  for (const control of theme.controls) {
+    if (state.touched[control.key]) continue;
+    for (const token of controlTokens(control)) {
+      if (presetTokens[token] !== undefined) deferredToPreset.add(token);
+    }
+  }
+
+  for (const control of theme.controls) {
+    const value = state.values[control.key];
+    if (value === undefined) continue;
+    const writes = controlTokens(control);
+    if (writes.length > 0 && writes.every((t) => deferredToPreset.has(t))) continue;
+
+    if (control.type === 'color' && typeof value === 'string') {
+      tokens[control.token] = value;
+      if (control.derive) {
+        for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
+          tokens[derivedToken] = deriveFn(value);
+        }
+      }
+    } else if (control.type === 'slider' && typeof value === 'number') {
+      for (const [tokenKey, transformFn] of Object.entries(control.tokens)) {
+        tokens[tokenKey] = transformFn(value);
+      }
+    } else if (control.type === 'toggle' && typeof value === 'boolean') {
+      for (const [tokenKey, { on, off }] of Object.entries(control.tokens)) {
+        tokens[tokenKey] = value ? on : off;
+      }
+    } else if (control.type === 'select' && typeof value === 'string') {
+      tokens[control.token] = value;
+    }
+  }
+
+  return tokens;
+}
 
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -99,31 +175,34 @@ export function CustomizePage() {
     themeId: 'modern',
     presetId: 'zinc',
     values: getDefaultValues(modernTheme),
+    touched: {},
     fontSans: '',
     fontMono: '',
   }));
 
   const theme = themes.find((t) => t.id === state.themeId) ?? modernTheme;
 
-  // Re-apply preset when theme or dark mode changes
+  // Keep the color pickers showing the active preset's colors. Token values
+  // themselves are applied in previewStyle straight from the preset, so this
+  // only syncs what the panel displays — and only for controls the user hasn't
+  // taken over, whose own value must not be clobbered on a dark-mode flip.
   useEffect(() => {
     const currentTheme = themes.find((t) => t.id === state.themeId) ?? modernTheme;
     const presetId = state.presetId;
-    if (presetId && currentTheme.presets?.[presetId]) {
-      const preset = currentTheme.presets[presetId];
-      const presetTokens = isDark ? preset.dark : preset.light;
+    if (!presetId || !currentTheme.presets?.[presetId]) return;
+    const preset = currentTheme.presets[presetId];
+    const presetTokens = isDark ? preset.dark : preset.light;
 
-      setState((prev) => {
-        const newValues = { ...prev.values };
-        // Apply preset colors to matching control keys
-        for (const control of currentTheme.controls) {
-          if (control.type === 'color' && presetTokens[control.token] !== undefined) {
-            newValues[control.key] = presetTokens[control.token];
-          }
+    setState((prev) => {
+      const newValues = { ...prev.values };
+      for (const control of currentTheme.controls) {
+        if (control.type !== 'color' || prev.touched[control.key]) continue;
+        if (presetTokens[control.token] !== undefined) {
+          newValues[control.key] = presetTokens[control.token];
         }
-        return { ...prev, values: newValues };
-      });
-    }
+      }
+      return { ...prev, values: newValues };
+    });
   }, [isDark, state.themeId, state.presetId]);
 
   // Load Google Fonts
@@ -141,36 +220,9 @@ export function CustomizePage() {
     });
   }, [state.fontSans, state.fontMono]);
 
-  // Build preview style from theme tokens + control overrides
+  // Build preview style from theme tokens + preset + control overrides
   const previewStyle = useMemo(() => {
-    // Start with theme base tokens
-    const baseTokens = isDark ? { ...theme.tokens.dark } : { ...theme.tokens.light };
-
-    // Apply control overrides on top
-    for (const control of theme.controls) {
-      const value = state.values[control.key];
-      if (value === undefined) continue;
-
-      if (control.type === 'color' && typeof value === 'string') {
-        baseTokens[control.token] = value;
-        // Apply derived tokens
-        if (control.derive) {
-          for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
-            baseTokens[derivedToken] = deriveFn(value);
-          }
-        }
-      } else if (control.type === 'slider' && typeof value === 'number') {
-        for (const [tokenKey, transformFn] of Object.entries(control.tokens)) {
-          baseTokens[tokenKey] = transformFn(value);
-        }
-      } else if (control.type === 'toggle' && typeof value === 'boolean') {
-        for (const [tokenKey, { on, off }] of Object.entries(control.tokens)) {
-          baseTokens[tokenKey] = value ? on : off;
-        }
-      } else if (control.type === 'select' && typeof value === 'string') {
-        baseTokens[control.token] = value;
-      }
-    }
+    const baseTokens = composeTokens(theme, state, isDark);
 
     // Also sync surface tokens with color tokens for the preview
     // (surface bg/border should match colors.bgBase/border when theme sets them)
@@ -203,7 +255,7 @@ export function CustomizePage() {
     if (baseTokens['colors.border']) resolved['--border'] = baseTokens['colors.border'];
 
     return resolved;
-  }, [theme, state.values, state.fontSans, isDark]);
+  }, [theme, state.values, state.presetId, state.touched, state.fontSans, isDark]);
 
   function handleThemeChange(themeId: string) {
     const newTheme = themes.find((t) => t.id === themeId) ?? modernTheme;
@@ -212,37 +264,26 @@ export function CustomizePage() {
       themeId,
       presetId: firstPreset,
       values: getDefaultValues(newTheme),
+      touched: {},
       fontSans: state.fontSans,
       fontMono: state.fontMono,
     });
   }
 
   function handleCopyCss() {
-    const baseTokens = isDark ? { ...theme.tokens.dark } : { ...theme.tokens.light };
-    // Apply control overrides
-    for (const control of theme.controls) {
-      const value = state.values[control.key];
-      if (value === undefined) continue;
-      if (control.type === 'color' && typeof value === 'string') {
-        baseTokens[control.token] = value;
-        if (control.derive) {
-          for (const [k, fn] of Object.entries(control.derive)) baseTokens[k] = fn(value);
-        }
-      } else if (control.type === 'slider' && typeof value === 'number') {
-        for (const [k, fn] of Object.entries(control.tokens)) baseTokens[k] = fn(value);
-      }
-    }
-    const css = generateCssExport(theme.name, baseTokens, theme.tokens.dark);
-    navigator.clipboard.writeText(css);
+    // Same composition the preview uses, so the export can't drift from it.
+    const light = composeTokens(theme, state, false);
+    const dark = composeTokens(theme, state, true);
+    navigator.clipboard.writeText(generateCssExport(theme.name, light, dark));
   }
 
   const isGlass = theme.id === 'liquid-glass';
-  const isNeumorph = theme.id === 'neumorph';
+  const isSkeuomorphic = theme.id === 'skeuomorphic';
   const isClay = theme.id === 'claymorphic';
   const previewClasses = [
     'customize-preview',
     isGlass ? 'customize-preview-glass' : '',
-    isNeumorph ? 'customize-preview-neumorph' : '',
+    isSkeuomorphic ? 'customize-preview-skeuomorphic' : '',
     isClay ? 'customize-preview-clay' : '',
   ]
     .filter(Boolean)
@@ -261,7 +302,10 @@ export function CustomizePage() {
           onCopyCss={handleCopyCss}
         />
       </aside>
-      <main className={previewClasses} style={previewStyle}>
+      {/* `data-theme` scopes any package-shipped theme CSS to the preview pane;
+          themes whose hooks still live in globals.css under `:root[data-theme]`
+          are unaffected and keep using their `customize-preview-*` class. */}
+      <main className={previewClasses} style={previewStyle} data-theme={theme.id}>
         <ComponentPreview />
       </main>
     </div>
