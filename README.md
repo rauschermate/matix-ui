@@ -148,9 +148,18 @@ const blueTheme = stylex.createTheme(colors, {
 });
 ```
 
+### Styling contract
+
+Visual customization is intentionally StyleX-only. Use documented component props,
+matix themes, custom `stylex.createTheme()` themes, or the typed `sx` prop. Components
+do not expose root `className`, stable internal selectors, or a parallel Tailwind/CSS
+Modules override surface. See the [styling contract](docs/styling-contract.md) for the
+supported boundaries and tradeoffs.
+
 Token categories: `colors`, `spacing`, `radii`, `typography`, `motion`, `shadows`, `z-index`.
 
-Use the interactive [Customize](http://localhost:3001/customize) page in the docs to preview theme changes live and copy the resulting CSS variables.
+Use the interactive [Customize](http://localhost:3001/customize) page in the docs to
+preview matix themes and token changes.
 
 ## Architecture
 

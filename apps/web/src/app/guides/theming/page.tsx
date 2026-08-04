@@ -3,7 +3,7 @@ import { CodeBlock } from '@/components/code-block';
 export const metadata = {
   title: 'Theming — matix/ui',
   description:
-    'How matix/ui theming works, creating custom themes with stylex.createTheme(), manual dark mode toggle, brand token customization, and high-contrast mode.',
+    'The StyleX-only styling contract, custom themes, manual dark mode, brand tokens, and high-contrast mode in matix/ui.',
 };
 
 export default function ThemingPage() {
@@ -31,6 +31,28 @@ export default function ThemingPage() {
           matix/ui themes are browser-native. Light mode, dark mode, and high-contrast mode are all
           handled via CSS media queries baked into the token definitions — no JavaScript, no React
           context, no hydration mismatch. The browser resolves the correct theme before first paint.
+        </p>
+
+        <hr className="md-hr" />
+
+        <h2 className="md-h2">Supported Styling Model</h2>
+        <p className="md-p">
+          matix/ui deliberately uses one visual customization system. Choose documented component
+          props and variants, apply a matix or custom StyleX theme, or use the typed{' '}
+          <code className="md-inline-code">sx</code> prop for a per-instance override.
+        </p>
+        <p className="md-p">
+          Styled component roots do not expose <code className="md-inline-code">className</code> as
+          a general styling escape hatch. Generated classes, internal selectors, undocumented CSS
+          variables, and DOM structure are not stable override targets. Plain CSS, CSS Modules, and
+          Tailwind are therefore not supported component-styling paths. Unstyled composition
+          primitives may still forward native classes when matix does not own their appearance.
+        </p>
+        <p className="md-p">
+          Default components use matix's precompiled styles. Configure the StyleX compiler in your
+          application only when authoring custom themes or{' '}
+          <code className="md-inline-code">sx</code> styles. For surrounding application layout, use
+          a wrapper or an <code className="md-inline-code">sx</code> layout rule on the component.
         </p>
 
         <hr className="md-hr" />

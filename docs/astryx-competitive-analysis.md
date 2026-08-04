@@ -6,9 +6,9 @@
 > the two, identifies where matix leads and where it trails, and sets a prioritized
 > action plan.
 >
-> _Authored: 2026-07-09. Updated 2026-07-15 after a direct source audit of
-> Astryx `v0.1.6`, its published npm artifact, current chart work, and matix's
-> distribution, performance, and accessibility contracts._
+> _Authored: 2026-07-09. Source audit updated 2026-07-15 against Astryx `v0.1.6`.
+> Strategy updated 2026-08-04 to record matix's deliberate StyleX-only styling
+> contract; the competitive evidence remains the July source-audit snapshot._
 
 ---
 
@@ -35,7 +35,7 @@ effect-driven themes, motion, and out-of-the-box polish.
 | Components                     | 44 component export paths + 10 chart entry points                                                 | 150+ marketed; 105 capitalized core component exports                                    | **Astryx breadth**                                                      |
 | Maturity                       | Months; pre-publish                                                                               | 8 years/13k internal apps, but public packages and APIs are beta                         | **Astryx interaction heritage; OSS maturity is less settled**           |
 | Authoring                      | StyleX; intended compile-time extraction                                                          | StyleX; published precompiled JS/CSS                                                     | Same authoring bet; Astryx distribution works today                     |
-| Consumer styling               | `sx` only; root `className` intentionally omitted                                                 | `className`, `style`, CSS variables, stable selectors, optional `xstyle`                 | **Astryx**                                                              |
+| Consumer styling               | Props, themes, and typed StyleX `sx`; framework-neutral overrides intentionally omitted           | `className`, `style`, CSS variables, stable selectors, optional `xstyle`                 | Astryx is more interoperable; matix is deliberately more constrained    |
 | Themes                         | Liquid Glass, Neumorph, Claymorphic, Modern + contrast/density modes                              | Neutral, butter, chocolate, matcha, stone, gothic, y2k; several are strongly styled      | Different aesthetic approaches; neither is neutral-only                 |
 | Charts                         | Custom zero-dependency React/SVG engine; 10 entry points; animated and budget-gated               | Active D3 config-model package with 12 marks and WebGL variants; canary-only             | **matix ready-made/non-Cartesian lead, actively contested**             |
 | Performance governance         | Hard own-code size budgets and statistical regression gates                                       | Bundle measurement and PR reporting; no hard rejection threshold found                   | **matix**                                                               |
@@ -66,6 +66,10 @@ effect-driven themes, motion, and out-of-the-box polish.
    Liquid Glass, Neumorph, and Claymorphic — paired with motion and data visualization.
 4. **Potential React 18 reach.** Astryx requires React 19. Matix advertises React 18,
    which could matter for adoption, but only after CI proves the advertised range.
+5. **One controlled styling model.** Matix intentionally limits visual customization
+   to component props, themes, and typed StyleX `sx` overrides. This narrows adoption
+   for teams that require framework-neutral CSS, but avoids maintaining overlapping
+   cascade contracts and protects the quality of the built-in visual systems.
 
 ## Where Astryx is a lot better
 
@@ -79,8 +83,9 @@ effect-driven themes, motion, and out-of-the-box polish.
    CLI, source-packaging, and test system. The endpoint is small; the backing system
    is not.
 4. **Styling interoperability.** Astryx combines `className`, stable selectors,
-   semantic variables, and an explicit CSS layer order. This is a complete override
-   contract rather than a single escape-hatch prop.
+   semantic variables, and an explicit CSS layer order. This is a broader override
+   contract than matix intends to support and a real advantage for teams that require
+   plain CSS, CSS Modules, or Tailwind integration.
 5. **Public operational maturity.** Releases, provenance, packaging, source exports,
    Storybook previews, and browser-level accessibility checks are already working.
 
@@ -88,10 +93,10 @@ effect-driven themes, motion, and out-of-the-box polish.
 
 ## What to learn
 
-- **Treat the cascade as an API.** Adding `className` alone is insufficient. Define
-  reset/base/theme/consumer layer order, root and slot override boundaries, semantic
-  variables, and inline-style precedence, then test plain CSS, CSS Modules, and
-  Tailwind consumers.
+- **Make the styling boundary explicit.** Do not add `className` or partial
+  framework-neutral overrides. Support visual customization through component props,
+  themes, and typed StyleX `sx`; document the accepted interoperability tradeoff and
+  keep internal selectors and variables private.
 - **Separate performance governance from performance proof.** Keep the existing hard
   gates, then add representative consumer bundles that include extracted CSS and
   library-specific peers. Market the measured result, not the architectural intent.
@@ -108,9 +113,10 @@ effect-driven themes, motion, and out-of-the-box polish.
 - **Own accessibility above the primitive layer.** Base UI reduces primitive risk,
   but matix still owns composition, chart semantics, keyboard workflows, theme
   contrast, and browser regressions.
-- **Copy artifacts selectively.** A Tailwind token bridge and compact in-package docs
-  are useful. Shipping every source test and document in the core package is not
-  automatically desirable: Astryx core is ~3.3 MB compressed/~14.5 MB unpacked.
+- **Copy artifacts selectively.** Compact in-package docs are useful. A Tailwind token
+  bridge would undermine the selected StyleX-only boundary, and shipping every source
+  test and document in the core package is not automatically desirable: Astryx core is
+  ~3.3 MB compressed/~14.5 MB unpacked.
 
 ## How to stand out (positioning)
 
@@ -133,9 +139,9 @@ be promoted from an engineering goal to a measured product claim.
 1. **Finish the npm distribution pipeline.** Compile StyleX, extract and export CSS,
    emit declarations, add a release workflow, and make `are-the-types-wrong`
    blocking. Smoke-test packed artifacts in small Next.js and Vite consumers.
-2. **Define the consumer styling contract with the build.** Add root `className` only
-   after specifying CSS layers, stable selectors/slots, semantic variable overrides,
-   and precedence. Verify plain CSS, CSS Modules, and Tailwind.
+2. **Preserve the StyleX-only styling contract.** Keep visual customization within
+   component props, themes, and typed `sx`. Do not add root `className`, stable styling
+   selectors, or a parallel Tailwind/CSS Modules cascade contract.
 3. **Measure delivered consumer cost.** Add a hard compiled-CSS budget and a small
    scenario harness (for example Button, Dialog, form, DataTable, and chart) that
    includes library-specific peers and reports cold gzip cost. Keep the current
@@ -173,6 +179,8 @@ be promoted from an engineering goal to a measured product claim.
 ### Explicitly do NOT
 
 - Chase 150 components or Astryx's enterprise surface area.
+- Add root `className`, stable styling selectors, or framework-neutral visual overrides
+  solely to match Astryx's interoperability surface.
 - Add WebGL/canvas infrastructure without a concrete workload that needs it.
 - Claim end-user performance leadership before the consumer harness includes CSS and
   library-specific peers.
