@@ -73,6 +73,40 @@ describe('Select', () => {
   });
 });
 
+describe('Select trigger label', () => {
+  it('shows the selected option label, not its raw value', () => {
+    render(<Select options={options} value="banana" aria-label="Fruit" />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('Banana');
+  });
+
+  it('shows the label for an intentionally empty value', () => {
+    // A "System default" choice carries value="" — rendering the raw value
+    // would leave the trigger blank rather than naming the current selection.
+    const withDefault = [{ value: '', label: 'System Default' }, ...options];
+    render(<Select options={withDefault} value="" aria-label="Fruit" />);
+    expect(screen.getByRole('combobox')).toHaveTextContent('System Default');
+  });
+
+  it('resolves labels from the items map for compositional children', () => {
+    render(
+      <Select value="apple" items={{ apple: 'Apple', banana: 'Banana' }} aria-label="Fruit">
+        <SelectItem value="apple">Apple</SelectItem>
+        <SelectItem value="banana">Banana</SelectItem>
+      </Select>,
+    );
+    expect(screen.getByRole('combobox')).toHaveTextContent('Apple');
+  });
+
+  it('falls back to the value when no label mapping exists', () => {
+    render(
+      <Select value="apple" aria-label="Fruit">
+        <SelectItem value="apple">Apple</SelectItem>
+      </Select>,
+    );
+    expect(screen.getByRole('combobox')).toHaveTextContent('apple');
+  });
+});
+
 describe('Select composition', () => {
   it('renders below position', async () => {
     const { user } = render(<Select options={options} position="below" aria-label="Fruit" />);
