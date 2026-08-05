@@ -23,6 +23,30 @@ export interface ThemeDefinition {
   controls: ThemeControl[];
   /** Named preset variants within this theme */
   presets?: Record<string, ThemePreset>;
+  /** Plain CSS custom properties emitted to `<id>.css` — see ThemeHooks */
+  hooks?: ThemeHooks;
+}
+
+/**
+ * Plain CSS custom properties a theme sets — the `--mtx-*` component hooks that
+ * Button, Field, Switch, Slider and Progress read through `var()`, plus any
+ * intermediate variables those hooks derive from.
+ *
+ * These can't be StyleX tokens: `defineVars` hashes its names, and component
+ * styles reference these as string literals precisely so themes authored
+ * outside the compiler can set them. And they can't live in `tokens` either —
+ * that map is only applied by the docs app's runtime, so a library consumer
+ * would get nothing.
+ *
+ * `scripts/generate-theme-css.mjs` emits them as a stylesheet the package
+ * exports, which is what makes a theme installable without any JS. Run
+ * `bun run gen:theme-css` after editing; CI checks the output is in sync.
+ */
+export interface ThemeHooks {
+  /** Emitted under `[data-theme='<id>']` — applies in both appearances. */
+  base: Record<string, string>;
+  /** Emitted under the dark-appearance selectors, overriding `base`. */
+  dark?: Record<string, string>;
 }
 
 export interface ThemePreset {

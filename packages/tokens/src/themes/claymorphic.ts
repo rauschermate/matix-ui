@@ -8,6 +8,94 @@ function hexToRgb(hex: string): string {
   return `${r}, ${g}, ${b}`;
 }
 
+/**
+ * Component hooks. Extracted from the docs app's globals.css so the theme works
+ * for a consumer who imports the stylesheet — see ThemeHooks in ./types.
+ *
+ * The `--clay-*` variables are the theme's internal palette: every hook below
+ * references them and nothing hardcodes a literal, so dark mode and presets
+ * only have to override the palette. They ship with the hooks because the hooks
+ * are meaningless without them.
+ *
+ * The page's warm backdrop wash stays in the docs app — it's site chrome.
+ */
+const baseHooks: Record<string, string> = {
+  '--clay-surface-top': '#fbf3e9',
+  '--clay-surface-bottom': '#efe2d1',
+  '--clay-track-top': '#d8c5af',
+  '--clay-track-bottom': '#ebdcc6',
+  '--clay-thumb-top': '#ffffff',
+  '--clay-thumb-bottom': '#e8d8c4',
+  '--clay-edge-rgb': '120, 70, 45',
+  '--clay-shadow-rgb': '168, 110, 78',
+  '--clay-highlight-rgb': '255, 255, 255',
+  '--clay-glow-rgb': '255, 240, 220',
+  '--clay-border-width': '1.5px',
+  '--mtx-btn-image':
+    'linear-gradient( 180deg, var(--clay-surface-top) 0%, var(--clay-surface-bottom) 100% )',
+  '--mtx-btn-shadow':
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18), 0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2)',
+  '--mtx-btn-shadow-hover':
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.65), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.22), 0 12px 22px rgba(var(--clay-shadow-rgb), 0.4), 0 3px 6px rgba(var(--clay-shadow-rgb), 0.24)',
+  '--mtx-btn-shadow-active':
+    'inset 0 1px 2px rgba(var(--clay-highlight-rgb), 0.4), inset 0 -1px 2px rgba(var(--clay-edge-rgb), 0.18), 0 4px 8px rgba(var(--clay-shadow-rgb), 0.3)',
+  '--mtx-btn-transform-hover': 'translateY(-1px)',
+  '--mtx-btn-transform-active': 'translateY(1px)',
+  '--mtx-btn-border': 'var(--clay-border-width) solid rgba(var(--clay-edge-rgb), 0.2)',
+  '--mtx-btn-solid-image':
+    'linear-gradient( 180deg, color-mix(in srgb, var(--colors-accent, #c96a4e) 88%, white) 0%, var(--colors-accent, #c96a4e) 100% )',
+  '--mtx-btn-solid-shadow':
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.3), inset 0 -3px 4px rgba(0, 0, 0, 0.18), 0 8px 16px color-mix(in srgb, var(--colors-accent, #c96a4e) 35%, transparent), 0 3px 6px color-mix(in srgb, var(--colors-accent, #c96a4e) 25%, transparent)',
+  '--mtx-btn-solid-shadow-hover':
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.35), inset 0 -3px 4px rgba(0, 0, 0, 0.18), 0 12px 20px color-mix(in srgb, var(--colors-accent, #c96a4e) 40%, transparent), 0 4px 8px color-mix(in srgb, var(--colors-accent, #c96a4e) 28%, transparent)',
+  '--mtx-field-image':
+    'linear-gradient( 180deg, var(--clay-surface-top) 0%, var(--clay-surface-bottom) 100% )',
+  '--mtx-field-border-width': 'var(--clay-border-width)',
+  '--mtx-field-border-color': 'rgba(var(--clay-edge-rgb), 0.2)',
+  '--mtx-field-shadow':
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18), 0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2)',
+  '--mtx-switch-image':
+    'linear-gradient( 180deg, var(--clay-surface-top) 0%, var(--clay-surface-bottom) 100% )',
+  '--mtx-switch-shadow':
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18), 0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2)',
+  '--mtx-switch-shadow-hover':
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.65), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.22), 0 12px 22px rgba(var(--clay-shadow-rgb), 0.4), 0 3px 6px rgba(var(--clay-shadow-rgb), 0.24)',
+  // Checked reuses the solid button's accent ramp so an "on" switch and a
+  // primary button read as the same clay. The inset deepens to seat the thumb.
+  '--mtx-switch-image-checked':
+    'linear-gradient( 180deg, color-mix(in srgb, var(--colors-accent, #c96a4e) 88%, white) 0%, var(--colors-accent, #c96a4e) 100% )',
+  '--mtx-switch-shadow-checked':
+    'inset 0 2px 4px rgba(0, 0, 0, 0.22), inset 0 -2px 3px rgba(var(--clay-highlight-rgb), 0.22), 0 6px 12px color-mix(in srgb, var(--colors-accent, #c96a4e) 35%, transparent)',
+  '--mtx-switch-shadow-checked-hover':
+    'inset 0 2px 4px rgba(0, 0, 0, 0.26), inset 0 -2px 3px rgba(var(--clay-highlight-rgb), 0.26), 0 8px 18px color-mix(in srgb, var(--colors-accent, #c96a4e) 42%, transparent)',
+  '--mtx-slider-track-image':
+    'linear-gradient( 180deg, var(--clay-track-top) 0%, var(--clay-track-bottom) 100% )',
+  '--mtx-slider-track-shadow':
+    'inset 0 2px 4px rgba(var(--clay-edge-rgb), 0.34), inset 0 -1px 0 rgba(var(--clay-highlight-rgb), 0.4)',
+  '--mtx-slider-thumb-image':
+    'linear-gradient( 180deg, var(--clay-thumb-top) 0%, var(--clay-thumb-bottom) 100% )',
+  '--mtx-slider-thumb-shadow':
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.7), inset 0 -2px 3px rgba(var(--clay-edge-rgb), 0.2), 0 4px 8px rgba(var(--clay-shadow-rgb), 0.42)',
+  '--mtx-progress-image':
+    'linear-gradient( 180deg, var(--clay-track-top) 0%, var(--clay-track-bottom) 100% )',
+  '--mtx-progress-shadow':
+    'inset 0 2px 4px rgba(var(--clay-edge-rgb), 0.34), inset 0 -1px 0 rgba(var(--clay-highlight-rgb), 0.4)',
+};
+
+/** Dark mode overrides for the same hooks. */
+const darkHooks: Record<string, string> = {
+  '--clay-surface-top': '#3d2a20',
+  '--clay-surface-bottom': '#261810',
+  '--clay-track-top': '#1a0e07',
+  '--clay-track-bottom': '#2c1d14',
+  '--clay-thumb-top': '#5a3e2c',
+  '--clay-thumb-bottom': '#2c1d14',
+  '--clay-edge-rgb': '0, 0, 0',
+  '--clay-shadow-rgb': '0, 0, 0',
+  '--clay-highlight-rgb': '255, 200, 160',
+  '--clay-glow-rgb': '255, 200, 160',
+};
+
 export const claymorphicTheme: ThemeDefinition = {
   id: 'claymorphic',
   name: 'Claymorphic',
@@ -78,6 +166,7 @@ export const claymorphicTheme: ThemeDefinition = {
       ...chartPaletteDark,
     },
   },
+  hooks: { base: baseHooks, dark: darkHooks },
   controls: [
     {
       type: 'color',

@@ -8,6 +8,139 @@ function hexToRgb(hex: string): string {
   return `${r}, ${g}, ${b}`;
 }
 
+/**
+ * Component hooks. Extracted from the docs app's globals.css so the theme works
+ * for a consumer who imports the stylesheet — see ThemeHooks in ./types.
+ *
+ * Glass is edge-light only: a bright 1px top highlight plus a faint all-round
+ * hairline, with the sheen pooled at 45° top-left rather than washed evenly
+ * across the top. No dark insets anywhere — a dark edge reads as a bevel, which
+ * is the one thing glass must not look like.
+ *
+ * Page-level hooks (`--mtx-page-image`, `--mtx-heading-text-shadow`,
+ * `--mtx-table-*`, `--mtx-chrome-*`) stay in the docs app: they style site
+ * chrome, not library components.
+ */
+const baseHooks: Record<string, string> = {
+  '--mtx-btn-image':
+    'radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient( 180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0) 100% )',
+  '--mtx-btn-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 14px rgba(0, 0, 0, 0.08)',
+  '--mtx-btn-shadow-hover':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 4px 20px rgba(0, 0, 0, 0.12)',
+  '--mtx-btn-transform-active': 'translateY(0.5px) scale(0.985)',
+  '--mtx-btn-backdrop-filter': 'blur(8px) saturate(1.2)',
+  '--mtx-btn-backdrop-filter-hover': 'blur(10px) saturate(1.3)',
+  '--mtx-field-image':
+    'radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient( 180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0) 100% )',
+  '--mtx-field-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 14px rgba(0, 0, 0, 0.08)',
+  '--mtx-field-backdrop-filter': 'blur(8px) saturate(1.2)',
+  '--mtx-switch-image':
+    'radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient( 180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0) 100% )',
+  '--mtx-switch-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 2px 14px rgba(0, 0, 0, 0.08)',
+  '--mtx-switch-shadow-hover':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 4px 20px rgba(0, 0, 0, 0.12)',
+  '--mtx-switch-backdrop-filter': 'blur(8px) saturate(1.2)',
+  '--mtx-switch-backdrop-filter-hover': 'blur(10px) saturate(1.3)',
+  '--mtx-slider-track-image':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.06) )',
+  '--mtx-slider-track-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.1)',
+  '--mtx-slider-thumb-image':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.1) )',
+  '--mtx-slider-thumb-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.15)',
+  '--mtx-progress-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.4)',
+  '--mtx-progress-backdrop-filter': 'blur(6px) saturate(1.2)',
+  '--mtx-btn-outline-image':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 100% )',
+  '--mtx-btn-outline-image-hover':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 100% )',
+  '--mtx-btn-outline-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 1px 4px rgba(0, 0, 0, 0.06)',
+  '--mtx-btn-outline-shadow-hover':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 1px 4px rgba(0, 0, 0, 0.06)',
+  '--mtx-btn-outline-color': '#0b0d10',
+  '--mtx-btn-outline-border': 'rgba(255, 255, 255, 0.55)',
+  '--mtx-btn-ghost-image': 'none',
+  '--mtx-btn-ghost-image-hover':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.12) 100% )',
+  '--mtx-btn-ghost-shadow': 'none',
+  '--mtx-btn-ghost-shadow-hover': 'inset 0 1px 0 rgba(255, 255, 255, 0.45)',
+  '--mtx-btn-ghost-backdrop': 'none',
+  '--mtx-btn-ghost-backdrop-hover': 'blur(8px) saturate(1.2)',
+  '--mtx-btn-ghost-color': '#0b0d10',
+  '--mtx-btn-soft-image':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 100% )',
+  '--mtx-btn-soft-image-hover':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 100% )',
+  '--mtx-btn-soft-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.05)',
+  '--mtx-btn-soft-shadow-hover':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.05)',
+  '--mtx-btn-soft-color': '#0b0d10',
+  '--mtx-btn-soft-border-width': '1px',
+  '--mtx-btn-soft-border': 'rgba(255, 255, 255, 0.35)',
+  '--mtx-btn-link-image': 'none',
+  '--mtx-btn-link-shadow': 'none',
+  '--mtx-btn-link-backdrop': 'none',
+  '--mtx-btn-link-color': '#0b0d10',
+  '--mtx-btn-link-decoration': 'underline',
+  '--mtx-btn-link-decoration-hover': 'underline',
+  '--mtx-btn-link-decoration-color': 'rgba(11, 13, 16, 0.35)',
+  '--mtx-btn-link-decoration-color-hover': 'rgba(11, 13, 16, 0.85)',
+  '--mtx-btn-link-underline-offset': '3px',
+};
+
+/** Dark mode overrides for the same hooks. */
+const darkHooks: Record<string, string> = {
+  '--mtx-btn-image':
+    'radial-gradient( 140% 100% at 18% -20%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55% ), linear-gradient( 180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0) 100% )',
+  '--mtx-btn-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 18px rgba(0, 0, 0, 0.35)',
+  '--mtx-btn-shadow-hover':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 24px rgba(0, 0, 0, 0.45)',
+  '--mtx-btn-backdrop-filter': 'blur(12px) saturate(1.2)',
+  '--mtx-btn-backdrop-filter-hover': 'blur(14px) saturate(1.3)',
+  '--mtx-field-image':
+    'radial-gradient( 140% 100% at 18% -20%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55% ), linear-gradient( 180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0) 100% )',
+  '--mtx-field-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 18px rgba(0, 0, 0, 0.35)',
+  '--mtx-field-backdrop-filter': 'blur(12px) saturate(1.2)',
+  '--mtx-switch-image':
+    'radial-gradient( 140% 100% at 18% -20%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55% ), linear-gradient( 180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0) 100% )',
+  '--mtx-switch-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 18px rgba(0, 0, 0, 0.35)',
+  '--mtx-switch-shadow-hover':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 24px rgba(0, 0, 0, 0.45)',
+  '--mtx-switch-backdrop-filter': 'blur(12px) saturate(1.2)',
+  '--mtx-switch-backdrop-filter-hover': 'blur(14px) saturate(1.3)',
+  '--mtx-btn-outline-image':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100% )',
+  '--mtx-btn-outline-image-hover':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100% )',
+  '--mtx-btn-outline-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3)',
+  '--mtx-btn-outline-shadow-hover':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3)',
+  '--mtx-btn-outline-color': '#f5f7fa',
+  '--mtx-btn-outline-border': 'rgba(255, 255, 255, 0.22)',
+  '--mtx-btn-ghost-image-hover':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 100% )',
+  '--mtx-btn-ghost-shadow-hover': 'inset 0 1px 0 rgba(255, 255, 255, 0.12)',
+  '--mtx-btn-ghost-color': '#f5f7fa',
+  '--mtx-btn-soft-image':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100% )',
+  '--mtx-btn-soft-image-hover':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100% )',
+  '--mtx-btn-soft-border': 'rgba(255, 255, 255, 0.14)',
+  '--mtx-btn-soft-color': '#f5f7fa',
+  '--mtx-btn-link-color': '#f5f7fa',
+  '--mtx-btn-link-decoration-color': 'rgba(245, 247, 250, 0.35)',
+  '--mtx-btn-link-decoration-color-hover': 'rgba(245, 247, 250, 0.9)',
+};
+
 export const liquidGlassTheme: ThemeDefinition = {
   id: 'liquid-glass',
   name: 'Liquid Glass',
@@ -80,6 +213,7 @@ export const liquidGlassTheme: ThemeDefinition = {
       ...chartPaletteDark,
     },
   },
+  hooks: { base: baseHooks, dark: darkHooks },
   controls: [
     {
       type: 'slider',

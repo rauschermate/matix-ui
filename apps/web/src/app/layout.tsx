@@ -2,6 +2,11 @@ import type { Metadata } from 'next';
 import { Agentation } from 'agentation';
 import { SiteHeader } from '@/components/site-header';
 import { GlassRefractDefs } from '@/components/glass-refract-defs';
+// Theme component hooks, generated from each theme's `hooks` map. Attribute-
+// scoped, so the customize preview picks them up from its own `data-theme`.
+import '@matix/tokens/themes/liquid-glass.css';
+import '@matix/tokens/themes/skeuomorphic.css';
+import '@matix/tokens/themes/claymorphic.css';
 import './globals.css';
 
 // Inline, render-blocking theme bootstrap to avoid a flash of the wrong theme.
@@ -18,7 +23,7 @@ import './globals.css';
 // while excluding iOS shells (all WebKit). Approach from samasante/liquid-glass
 // (MIT). use-site-theme.ts appends the url() to opted-in themes' surface.blur
 // only when this flag is set.
-const themeInit = `(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');if(t==='modern'||t==='liquid-glass'||t==='neumorph'||t==='claymorphic')d.setAttribute('data-theme',t);try{var ua=navigator.userAgent;var blink=navigator.userAgentData!=null||(/\\b(?:Chrome|Chromium|Edg)\\//.test(ua)&&!/\\b(?:CriOS|EdgiOS|FxiOS|OPiOS)\\b/.test(ua)&&!/iPhone|iPad|iPod/.test(ua));if(blink)d.setAttribute('data-bfurl','1')}catch(e){}})()`;
+const themeInit = `(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');if(t==='modern'||t==='liquid-glass'||t==='skeuomorphic'||t==='claymorphic')d.setAttribute('data-theme',t);try{var ua=navigator.userAgent;var blink=navigator.userAgentData!=null||(/\\b(?:Chrome|Chromium|Edg)\\//.test(ua)&&!/\\b(?:CriOS|EdgiOS|FxiOS|OPiOS)\\b/.test(ua)&&!/iPhone|iPad|iPod/.test(ua));if(blink)d.setAttribute('data-bfurl','1')}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: 'matix/ui — High-Performance React Components',

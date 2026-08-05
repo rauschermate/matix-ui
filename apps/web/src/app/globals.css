@@ -869,6 +869,11 @@ h4 {
   background: var(--bg-muted);
 }
 
+.customize-preset-btn[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--bg-muted);
+}
+
 .customize-preset-swatch {
   display: inline-block;
   width: 14px;
@@ -1020,142 +1025,19 @@ h4 {
 
 /* ── Liquid Glass Theme ───────────────────────────────────────────────────── */
 
-/* Themes drive components, chrome, and the page surface entirely through
-   `--mtx-*` hooks set here on :root (and the `.customize-preview-glass` mirror
-   the customize page uses). Base rules elsewhere consume these hooks with safe
-   fallbacks, so nothing in this file targets a component, element, or variant
-   per-theme — the hooks do the theming. */
+/* Site-chrome hooks only — the page surface, headings, and docs tables. The
+   component hooks (`--mtx-btn-*`, `--mtx-field-*`, `--mtx-switch-*`,
+   `--mtx-slider-*`, `--mtx-progress-*`) now ship with the package, generated
+   from the theme's `hooks` map into `@matix/tokens/themes/liquid-glass.css` and
+   imported in layout.tsx. They're attribute-scoped, so the customize preview
+   picks them up from its own `data-theme` and needs no mirror here.
+
+   Base rules elsewhere consume these hooks with safe fallbacks, so nothing in
+   this file targets a component, element, or variant per-theme. */
 .customize-preview-glass,
 :root[data-theme='liquid-glass'] {
-  /* Page surface — consumed by `body`. */
   --mtx-page-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
-  /* Prose readability — consumed by headings. */
   --mtx-heading-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-  /* Sheen is directional — light from 45° top-left (radial pooled at 18% -20%),
-     not a symmetric top wash. Edge light is bright-only: a 1px top highlight +
-     a faint all-round hairline. No dark insets — a dark edge reads as a bevel,
-     not glass. */
-  --mtx-btn-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 4px 20px rgba(0, 0, 0, 0.12);
-  --mtx-btn-transform-active: translateY(0.5px) scale(0.985);
-  --mtx-btn-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-btn-backdrop-filter-hover: blur(10px) saturate(1.3);
-  --mtx-field-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-field-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-switch-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 4px 20px rgba(0, 0, 0, 0.12);
-  --mtx-switch-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-switch-backdrop-filter-hover: blur(10px) saturate(1.3);
-  --mtx-slider-track-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.06)
-  );
-  --mtx-slider-track-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-  --mtx-slider-thumb-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.6),
-    rgba(255, 255, 255, 0.1)
-  );
-  --mtx-slider-thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.15);
-  --mtx-progress-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  --mtx-progress-backdrop-filter: blur(6px) saturate(1.2);
-
-  /* Button / IconButton variants — outline */
-  --mtx-btn-outline-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  --mtx-btn-outline-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  --mtx-btn-outline-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 1px 4px rgba(0, 0, 0, 0.06);
-  --mtx-btn-outline-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 1px 4px rgba(0, 0, 0, 0.06);
-  --mtx-btn-outline-color: #0b0d10;
-  --mtx-btn-outline-border: rgba(255, 255, 255, 0.55);
-  /* ghost */
-  --mtx-btn-ghost-image: none;
-  --mtx-btn-ghost-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  --mtx-btn-ghost-shadow: none;
-  --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-  --mtx-btn-ghost-backdrop: none;
-  --mtx-btn-ghost-backdrop-hover: blur(8px) saturate(1.2);
-  --mtx-btn-ghost-color: #0b0d10;
-  /* soft */
-  --mtx-btn-soft-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  --mtx-btn-soft-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  --mtx-btn-soft-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.05);
-  --mtx-btn-soft-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.05);
-  --mtx-btn-soft-color: #0b0d10;
-  --mtx-btn-soft-border-width: 1px;
-  --mtx-btn-soft-border: rgba(255, 255, 255, 0.35);
-  /* link */
-  --mtx-btn-link-image: none;
-  --mtx-btn-link-shadow: none;
-  --mtx-btn-link-backdrop: none;
-  --mtx-btn-link-color: #0b0d10;
-  --mtx-btn-link-decoration: underline;
-  --mtx-btn-link-decoration-hover: underline;
-  --mtx-btn-link-decoration-color: rgba(11, 13, 16, 0.35);
-  --mtx-btn-link-decoration-color-hover: rgba(11, 13, 16, 0.85);
-  --mtx-btn-link-underline-offset: 3px;
-
-  /* Docs tables (.api-table / .kbd-table) */
   --mtx-table-th-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.55) 0%,
@@ -1177,112 +1059,10 @@ h4 {
 /* Dark mode — var overrides for the same hooks. */
 :root[data-appearance='dark'][data-theme='liquid-glass'],
 :root[data-appearance='dark'] .customize-preview-glass {
-  --mtx-btn-image:
-    radial-gradient(
-      140% 100% at 18% -20%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 2px 18px rgba(0, 0, 0, 0.35);
-  --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 4px 24px rgba(0, 0, 0, 0.45);
-  --mtx-btn-backdrop-filter: blur(12px) saturate(1.2);
-  --mtx-btn-backdrop-filter-hover: blur(14px) saturate(1.3);
-  --mtx-field-image:
-    radial-gradient(
-      140% 100% at 18% -20%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 2px 18px rgba(0, 0, 0, 0.35);
-  --mtx-field-backdrop-filter: blur(12px) saturate(1.2);
-  --mtx-switch-image:
-    radial-gradient(
-      140% 100% at 18% -20%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 2px 18px rgba(0, 0, 0, 0.35);
-  --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 4px 24px rgba(0, 0, 0, 0.45);
-  --mtx-switch-backdrop-filter: blur(12px) saturate(1.2);
-  --mtx-switch-backdrop-filter-hover: blur(14px) saturate(1.3);
-
-  /* Page + prose */
   --mtx-page-image:
     linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)),
     url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
   --mtx-heading-text-shadow: 0 1px 0 rgba(0, 0, 0, 0.5);
-  /* Button / IconButton variants — outline */
-  --mtx-btn-outline-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  --mtx-btn-outline-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  --mtx-btn-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
-  --mtx-btn-outline-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
-  --mtx-btn-outline-color: #f5f7fa;
-  --mtx-btn-outline-border: rgba(255, 255, 255, 0.22);
-  /* ghost */
-  --mtx-btn-ghost-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  --mtx-btn-ghost-color: #f5f7fa;
-  /* soft */
-  --mtx-btn-soft-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  --mtx-btn-soft-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  --mtx-btn-soft-border: rgba(255, 255, 255, 0.14);
-  --mtx-btn-soft-color: #f5f7fa;
-  /* link */
-  --mtx-btn-link-color: #f5f7fa;
-  --mtx-btn-link-decoration-color: rgba(245, 247, 250, 0.35);
-  --mtx-btn-link-decoration-color-hover: rgba(245, 247, 250, 0.9);
-
-  /* Docs chrome surfaces — consumed by .preview-code-wrapper, .block-preview-frame,
-     .api-table-wrap, .kbd-table, .docs-import. */
   --mtx-chrome-image:
     radial-gradient(130% 60% at 18% -10%, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0) 55%),
     linear-gradient(180deg, rgba(28, 28, 30, 0.55) 0%, rgba(28, 28, 30, 0.4) 100%);
@@ -1290,7 +1070,6 @@ h4 {
   --mtx-chrome-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
     0 10px 40px rgba(0, 0, 0, 0.35);
-  /* Docs tables */
   --mtx-table-th-image: linear-gradient(
     180deg,
     rgba(255, 255, 255, 0.14) 0%,
@@ -1324,8 +1103,8 @@ button:not([data-variant]) {
 /* Only themes that define --mtx-btn-border restyle a bare button's border;
    Modern/Liquid Glass leave the element's own border intact. (Applying it in the
    base rule with a `revert` fallback reverted to the UA button border instead.) */
-:root[data-theme='neumorph'] button:not([data-variant]),
-.customize-preview-neumorph button:not([data-variant]),
+:root[data-theme='skeuomorphic'] button:not([data-variant]),
+.customize-preview-skeuomorphic button:not([data-variant]),
 :root[data-theme='claymorphic'] button:not([data-variant]),
 .customize-preview-clay button:not([data-variant]) {
   border: var(--mtx-btn-border);
@@ -1348,146 +1127,21 @@ button:not([data-variant]):active {
   transform: var(--mtx-btn-transform-active, var(--mtx-btn-transform, none));
 }
 
-/* ── Neumorph Theme ───────────────────────────────────────────────────────── */
+/* ── Skeuomorphic Theme ───────────────────────────────────────────────────────── */
 
-.customize-preview-neumorph,
-:root[data-theme='neumorph'] {
+.customize-preview-skeuomorphic,
+:root[data-theme='skeuomorphic'] {
   background-color: var(--bg-base);
   background-image:
     radial-gradient(140% 90% at 50% -10%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 55%),
     radial-gradient(120% 80% at 50% 110%, rgba(163, 177, 198, 0.18) 0%, rgba(163, 177, 198, 0) 55%);
 }
 
-:root[data-appearance='dark'] .customize-preview-neumorph,
-:root[data-appearance='dark'][data-theme='neumorph'] {
+:root[data-appearance='dark'] .customize-preview-skeuomorphic,
+:root[data-appearance='dark'][data-theme='skeuomorphic'] {
   background-image:
     radial-gradient(140% 90% at 50% -10%, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0) 55%),
     radial-gradient(120% 80% at 50% 110%, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 55%);
-}
-
-/* Neumorph — matix Button/IconButton consume these vars via component StyleX */
-.customize-preview-neumorph,
-:root[data-theme='neumorph'] {
-  --mtx-btn-image: linear-gradient(180deg, #f7f9fd 0%, #dde1ea 100%);
-  --mtx-btn-image-active: linear-gradient(180deg, #dde1ea 0%, #f0f3f9 100%);
-  --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(163, 177, 198, 0.35),
-    0 6px 14px rgba(163, 177, 198, 0.45), 0 2px 4px rgba(163, 177, 198, 0.25);
-  --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(163, 177, 198, 0.4),
-    0 8px 18px rgba(163, 177, 198, 0.5), 0 3px 6px rgba(163, 177, 198, 0.3);
-  --mtx-btn-shadow-active:
-    inset 0 2px 4px rgba(163, 177, 198, 0.55), inset 0 -1px 0 rgba(255, 255, 255, 0.6),
-    0 1px 2px rgba(163, 177, 198, 0.2);
-  --mtx-btn-transform-active: translateY(0.5px);
-  --mtx-btn-border: 1px solid rgba(163, 177, 198, 0.28);
-  --mtx-btn-solid-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--colors-accent, #5a67d8) 82%, white) 0%,
-    var(--colors-accent, #5a67d8) 100%
-  );
-  --mtx-btn-solid-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.15),
-    0 6px 14px color-mix(in srgb, var(--colors-accent, #5a67d8) 35%, transparent),
-    0 2px 4px color-mix(in srgb, var(--colors-accent, #5a67d8) 25%, transparent);
-  --mtx-field-image: linear-gradient(180deg, #f7f9fd 0%, #dde1ea 100%);
-  --mtx-field-border-color: rgba(163, 177, 198, 0.28);
-  --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(163, 177, 198, 0.35),
-    0 6px 14px rgba(163, 177, 198, 0.45), 0 2px 4px rgba(163, 177, 198, 0.25);
-  --mtx-switch-image: linear-gradient(180deg, #f7f9fd 0%, #dde1ea 100%);
-  --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(163, 177, 198, 0.35),
-    0 6px 14px rgba(163, 177, 198, 0.45), 0 2px 4px rgba(163, 177, 198, 0.25);
-  --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(163, 177, 198, 0.4),
-    0 8px 18px rgba(163, 177, 198, 0.5), 0 3px 6px rgba(163, 177, 198, 0.3);
-  --mtx-slider-track-image: linear-gradient(180deg, #d6dae4 0%, #eaedf3 100%);
-  --mtx-slider-track-shadow:
-    inset 0 2px 4px rgba(163, 177, 198, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.6);
-  --mtx-slider-thumb-image: linear-gradient(180deg, #ffffff 0%, #dde1ea 100%);
-  --mtx-slider-thumb-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(163, 177, 198, 0.35),
-    0 3px 8px rgba(163, 177, 198, 0.45);
-  --mtx-progress-image: linear-gradient(180deg, #d6dae4 0%, #eaedf3 100%);
-  --mtx-progress-shadow:
-    inset 0 2px 4px rgba(163, 177, 198, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.6);
-}
-
-/* Dark mode — var overrides for the same hooks (bare <button> elements pick
-   these up via the generic button:not([data-variant]) rule below). */
-:root[data-appearance='dark'][data-theme='neumorph'],
-:root[data-appearance='dark'] .customize-preview-neumorph {
-  --mtx-btn-image: linear-gradient(180deg, #363a4a 0%, #23263c 100%);
-  --mtx-btn-image-active: linear-gradient(180deg, #23263c 0%, #363a4a 100%);
-  --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-    0 8px 18px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.35);
-  --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-    0 10px 22px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.4);
-  --mtx-btn-shadow-active:
-    inset 0 2px 4px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.05),
-    0 1px 2px rgba(0, 0, 0, 0.3);
-  --mtx-btn-border: 1px solid rgba(255, 255, 255, 0.06);
-  --mtx-field-image: linear-gradient(180deg, #363a4a 0%, #23263c 100%);
-  --mtx-field-border-color: rgba(255, 255, 255, 0.06);
-  --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-    0 8px 18px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.35);
-  --mtx-switch-image: linear-gradient(180deg, #363a4a 0%, #23263c 100%);
-  --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-    0 8px 18px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.35);
-  --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.55),
-    0 10px 22px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.4);
-  --mtx-slider-track-image: linear-gradient(180deg, #1d2033 0%, #2e3142 100%);
-  --mtx-slider-track-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-  --mtx-slider-thumb-image: linear-gradient(180deg, #4a4e63 0%, #2a2d3d 100%);
-  --mtx-slider-thumb-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(0, 0, 0, 0.5),
-    0 4px 10px rgba(0, 0, 0, 0.5);
-  --mtx-progress-image: linear-gradient(180deg, #1d2033 0%, #2e3142 100%);
-  --mtx-progress-shadow:
-    inset 0 2px 4px rgba(0, 0, 0, 0.65), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
-}
-
-/* ── Claymorphic Theme ─────────────────────────────────────────────────────── */
-
-/*
- * All clay-specific colors live as CSS custom properties on the theme root,
- * so dark mode and presets only override these tokens — selectors below use
- * them exclusively (no hardcoded literals).
- */
-:root[data-theme='claymorphic'],
-.customize-preview-clay {
-  --clay-surface-top: #fbf3e9;
-  --clay-surface-bottom: #efe2d1;
-  --clay-track-top: #d8c5af;
-  --clay-track-bottom: #ebdcc6;
-  --clay-thumb-top: #ffffff;
-  --clay-thumb-bottom: #e8d8c4;
-  --clay-edge-rgb: 120, 70, 45; /* dark warm-brown — inner edge + border */
-  --clay-shadow-rgb: 168, 110, 78; /* mid clay — outer drop shadow */
-  --clay-highlight-rgb: 255, 255, 255; /* inner top highlight */
-  --clay-glow-rgb: 255, 240, 220; /* page wash glow */
-  --clay-border-width: 1.5px;
-}
-
-:root[data-appearance='dark'][data-theme='claymorphic'],
-:root[data-appearance='dark'] .customize-preview-clay {
-  --clay-surface-top: #3d2a20;
-  --clay-surface-bottom: #261810;
-  --clay-track-top: #1a0e07;
-  --clay-track-bottom: #2c1d14;
-  --clay-thumb-top: #5a3e2c;
-  --clay-thumb-bottom: #2c1d14;
-  --clay-edge-rgb: 0, 0, 0;
-  --clay-shadow-rgb: 0, 0, 0;
-  --clay-highlight-rgb: 255, 200, 160;
-  --clay-glow-rgb: 255, 200, 160;
 }
 
 /* Body — warm clay backdrop wash */
@@ -1514,91 +1168,6 @@ button:not([data-variant]):active {
       rgba(var(--clay-glow-rgb), 0) 55%
     ),
     radial-gradient(120% 80% at 50% 110%, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0) 55%);
-}
-
-/* Claymorphic — matix Button/IconButton consume these vars via component StyleX */
-.customize-preview-clay,
-:root[data-theme='claymorphic'] {
-  --mtx-btn-image: linear-gradient(
-    180deg,
-    var(--clay-surface-top) 0%,
-    var(--clay-surface-bottom) 100%
-  );
-  --mtx-btn-shadow:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55),
-    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18),
-    0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2);
-  --mtx-btn-shadow-hover:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.65),
-    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.22),
-    0 12px 22px rgba(var(--clay-shadow-rgb), 0.4), 0 3px 6px rgba(var(--clay-shadow-rgb), 0.24);
-  --mtx-btn-shadow-active:
-    inset 0 1px 2px rgba(var(--clay-highlight-rgb), 0.4),
-    inset 0 -1px 2px rgba(var(--clay-edge-rgb), 0.18), 0 4px 8px rgba(var(--clay-shadow-rgb), 0.3);
-  --mtx-btn-transform-hover: translateY(-1px);
-  --mtx-btn-transform-active: translateY(1px);
-  --mtx-btn-border: var(--clay-border-width) solid rgba(var(--clay-edge-rgb), 0.2);
-  --mtx-btn-solid-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--colors-accent, #c96a4e) 88%, white) 0%,
-    var(--colors-accent, #c96a4e) 100%
-  );
-  --mtx-btn-solid-shadow:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.3), inset 0 -3px 4px rgba(0, 0, 0, 0.18),
-    0 8px 16px color-mix(in srgb, var(--colors-accent, #c96a4e) 35%, transparent),
-    0 3px 6px color-mix(in srgb, var(--colors-accent, #c96a4e) 25%, transparent);
-  --mtx-btn-solid-shadow-hover:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.35), inset 0 -3px 4px rgba(0, 0, 0, 0.18),
-    0 12px 20px color-mix(in srgb, var(--colors-accent, #c96a4e) 40%, transparent),
-    0 4px 8px color-mix(in srgb, var(--colors-accent, #c96a4e) 28%, transparent);
-  --mtx-field-image: linear-gradient(
-    180deg,
-    var(--clay-surface-top) 0%,
-    var(--clay-surface-bottom) 100%
-  );
-  --mtx-field-border-width: var(--clay-border-width);
-  --mtx-field-border-color: rgba(var(--clay-edge-rgb), 0.2);
-  --mtx-field-shadow:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55),
-    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18),
-    0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2);
-  --mtx-switch-image: linear-gradient(
-    180deg,
-    var(--clay-surface-top) 0%,
-    var(--clay-surface-bottom) 100%
-  );
-  --mtx-switch-shadow:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55),
-    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18),
-    0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2);
-  --mtx-switch-shadow-hover:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.65),
-    inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.22),
-    0 12px 22px rgba(var(--clay-shadow-rgb), 0.4), 0 3px 6px rgba(var(--clay-shadow-rgb), 0.24);
-  --mtx-slider-track-image: linear-gradient(
-    180deg,
-    var(--clay-track-top) 0%,
-    var(--clay-track-bottom) 100%
-  );
-  --mtx-slider-track-shadow:
-    inset 0 2px 4px rgba(var(--clay-edge-rgb), 0.34),
-    inset 0 -1px 0 rgba(var(--clay-highlight-rgb), 0.4);
-  --mtx-slider-thumb-image: linear-gradient(
-    180deg,
-    var(--clay-thumb-top) 0%,
-    var(--clay-thumb-bottom) 100%
-  );
-  --mtx-slider-thumb-shadow:
-    inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.7),
-    inset 0 -2px 3px rgba(var(--clay-edge-rgb), 0.2), 0 4px 8px rgba(var(--clay-shadow-rgb), 0.42);
-  --mtx-progress-image: linear-gradient(
-    180deg,
-    var(--clay-track-top) 0%,
-    var(--clay-track-bottom) 100%
-  );
-  --mtx-progress-shadow:
-    inset 0 2px 4px rgba(var(--clay-edge-rgb), 0.34),
-    inset 0 -1px 0 rgba(var(--clay-highlight-rgb), 0.4);
 }
 
 .customize-preview-section h3 {

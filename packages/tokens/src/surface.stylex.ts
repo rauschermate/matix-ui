@@ -27,7 +27,23 @@ export const surface: VarGroup<{
   shadow: string;
   innerGlow: string;
 }> = stylex.defineVars({
-  // Surface background — solid for modern, semi-transparent for glass
+  /**
+   * Surface background. Holds either a color (Modern, Liquid Glass) or a
+   * gradient (Skeuomorphic, Claymorphic), which is why every surface component
+   * assigns this one token to BOTH `backgroundColor` and `backgroundImage`:
+   *
+   *   backgroundColor: surface.bg,
+   *   backgroundImage: surface.bg,
+   *
+   * Whichever declaration is invalid for the current value is dropped at
+   * computed-value time, so exactly one paints and the component never has to
+   * know which kind it got. It looks like a duplicated line and isn't.
+   *
+   * The `background` shorthand is NOT an alternative — StyleX drops it and
+   * emits no CSS at all, silently, leaving the surface with no background.
+   * Splitting into separate `bg` / `bgImage` tokens would be the way to make
+   * this explicit, at the cost of touching every surface component and theme.
+   */
   bg: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas' },
   bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'Canvas' },
 

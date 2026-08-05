@@ -68,7 +68,7 @@ which is out of scope for Tier 1.
 ### 3. SVG is the only renderer where our theming model is free
 
 `stroke: var(--chart-series-1)` cascades through every theme (light/dark,
-Liquid Glass, Neumorph, high-contrast, density variants) with zero JS —
+Liquid Glass, Skeuomorphic, high-contrast, density variants) with zero JS —
 identical to every other matix component. It also gives CSS/WAAPI animations
 under our existing "CSS over JS" convention, `prefers-reduced-motion` via
 media query, server-renderable static charts, and real ARIA semantics.

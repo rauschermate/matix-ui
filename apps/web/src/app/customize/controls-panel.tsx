@@ -1,6 +1,6 @@
 'use client';
 
-import { Select, SelectItem } from '@matix/components/select';
+import { Select } from '@matix/components/select';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import type { ThemeState } from './customize-page';
 
@@ -39,7 +39,12 @@ export function ControlsPanel({
   onCopyCss,
 }: ControlsPanelProps) {
   function setValue(key: string, value: string | number | boolean) {
-    onChange({ ...state, values: { ...state.values, [key]: value } });
+    // Moving a control hands its tokens back to it, overriding the preset.
+    onChange({
+      ...state,
+      values: { ...state.values, [key]: value },
+      touched: { ...state.touched, [key]: true },
+    });
   }
 
   function setPreset(presetId: string) {
@@ -47,13 +52,16 @@ export function ControlsPanel({
     const preset = theme.presets[presetId];
     const presetTokens = isDark ? preset.dark : preset.light;
 
+    // Seed the color pickers so they display the preset's colors. Tokens the
+    // preset sets that no control owns — or that a slider owns — are applied
+    // by composeTokens, which is why `touched` resets here.
     const newValues = { ...state.values };
     for (const control of theme.controls) {
       if (control.type === 'color' && presetTokens[control.token] !== undefined) {
         newValues[control.key] = presetTokens[control.token];
       }
     }
-    onChange({ ...state, presetId, values: newValues });
+    onChange({ ...state, presetId, values: newValues, touched: {} });
   }
 
   return (
@@ -69,13 +77,11 @@ export function ControlsPanel({
       <section className="customize-section">
         <h3>Theme</h3>
         <div className="customize-theme-select">
-          <Select value={state.themeId} onValueChange={(v) => v != null && onThemeChange(v)}>
-            {themes.map((t) => (
-              <SelectItem key={t.id} value={t.id}>
-                {t.name}
-              </SelectItem>
-            ))}
-          </Select>
+          <Select
+            value={state.themeId}
+            options={themes.map((t) => ({ value: t.id, label: t.name }))}
+            onValueChange={(v) => v != null && onThemeChange(v)}
+          />
         </div>
         <p className="customize-theme-desc">{theme.description}</p>
       </section>
@@ -91,6 +97,7 @@ export function ControlsPanel({
                 className="customize-preset-btn"
                 onClick={() => setPreset(id)}
                 title={preset.label}
+                aria-pressed={state.presetId === id}
               >
                 <span className="customize-preset-swatch" style={{ background: preset.swatch }} />
                 <span>{preset.label}</span>
@@ -113,31 +120,24 @@ export function ControlsPanel({
       {/* Typography (shared across all themes) */}
       <section className="customize-section">
         <h3>Typography</h3>
+        {/* `options` rather than children so the trigger can resolve a label:
+            "System Default" is an intentionally empty value, which would
+            otherwise render as a blank trigger. */}
         <div className="customize-select-label">
           <span>Sans font</span>
           <Select
             value={state.fontSans}
+            options={fontOptions.sans}
             onValueChange={(v) => v != null && onChange({ ...state, fontSans: v })}
-          >
-            {fontOptions.sans.map((o) => (
-              <SelectItem key={o.label} value={o.value}>
-                {o.label}
-              </SelectItem>
-            ))}
-          </Select>
+          />
         </div>
         <div className="customize-select-label">
           <span>Mono font</span>
           <Select
             value={state.fontMono}
+            options={fontOptions.mono}
             onValueChange={(v) => v != null && onChange({ ...state, fontMono: v })}
-          >
-            {fontOptions.mono.map((o) => (
-              <SelectItem key={o.label} value={o.value}>
-                {o.label}
-              </SelectItem>
-            ))}
-          </Select>
+          />
         </div>
       </section>
     </div>
@@ -221,13 +221,11 @@ function DynamicControl({
       <section className="customize-section">
         <div className="customize-select-label">
           <span>{control.label}</span>
-          <Select value={selectValue} onValueChange={(v) => v != null && onChange(v)}>
-            {control.options.map((o) => (
-              <SelectItem key={o.value} value={o.value}>
-                {o.label}
-              </SelectItem>
-            ))}
-          </Select>
+          <Select
+            value={selectValue}
+            options={control.options}
+            onValueChange={(v) => v != null && onChange(v)}
+          />
         </div>
       </section>
     );

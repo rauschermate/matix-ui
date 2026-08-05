@@ -33,6 +33,12 @@ jobs:
       - name: Typecheck
         run: bun run typecheck
 
+      # Theme stylesheets are generated from each theme's `hooks` map. A hand
+      # edit to the CSS, or a `hooks` change without regenerating, would ship a
+      # theme whose stylesheet disagrees with its definition.
+      - name: Theme CSS up to date
+        run: bun run gen:theme-css:check
+
   test:
     name: Test
     runs-on: ubuntu-latest
@@ -103,7 +109,10 @@ jobs:
           git fetch origin master
           echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           echo "BASE_SHA=$(git merge-base HEAD origin/master)" >> "$GITHUB_ENV"
-          git checkout "$(git merge-base HEAD origin/master)"
+          # --force: the build above rewrites generated files that may be
+          # tracked, and a plain checkout aborts on a dirty tree. Discarding
+          # build output is exactly what we want here.
+          git checkout --force "$(git merge-base HEAD origin/master)"
 
       - name: Install & build base
         if: github.event_name == 'pull_request'
@@ -121,7 +130,7 @@ jobs:
       # since the comparison script has zero dependencies.
       - name: Restore PR head
         if: github.event_name == 'pull_request'
-        run: git checkout "$HEAD_SHA"
+        run: git checkout --force "$HEAD_SHA"
 
       - name: Compare benchmarks (base vs. head)
         if: github.event_name == 'pull_request'

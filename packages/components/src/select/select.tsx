@@ -41,6 +41,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     position = 'align-item',
     sx: overrideSx,
     children,
+    items,
     // The accessible name belongs on the trigger button, not the Root.
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
@@ -49,8 +50,25 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   ref,
 ) {
   const alignItem = position === 'align-item';
+
+  // The trigger shows the selected item's *label*, not its raw value — a value
+  // is often an id or a font stack, and an intentionally empty one (a "System
+  // default" choice) would otherwise render as a blank trigger. `options`
+  // supplies the mapping for free; the compositional form can pass Base UI's
+  // `items` to get the same. Without either, the value is all we have.
+  const labels = items ?? options?.map((o) => ({ value: o.value, label: o.label }));
+  const labelFor = (value: string): ReactNode => {
+    if (labels == null) return value;
+    // `Array.isArray` doesn't narrow a `readonly [] | Record` union, so the
+    // record branch needs the assertion.
+    const match = Array.isArray(labels)
+      ? labels.find((item) => item.value === value)?.label
+      : (labels as Record<string, ReactNode>)[value];
+    return match ?? value;
+  };
+
   return (
-    <SelectPrimitive.Root {...props}>
+    <SelectPrimitive.Root items={items} {...props}>
       <SelectPrimitive.Trigger
         ref={ref}
         aria-label={ariaLabel}
@@ -66,7 +84,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         }
       >
         <SelectPrimitive.Value>
-          {(value: string | null) => value ?? placeholder}
+          {(value: string | null) => (value == null ? placeholder : labelFor(value))}
         </SelectPrimitive.Value>
         <span {...stylex.props(styles.icon)}>
           <ChevronDownIcon size={16} />

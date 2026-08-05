@@ -82,7 +82,7 @@ not an indiscriminate chart-count race.
 - Continue improving chart interaction, formatting, responsive behavior, animation,
   accessible data, and non-Cartesian visual quality.
 - Maintain marginal and package-total chart budgets.
-- Treat Liquid Glass, Neumorph, and Claymorphic as coherent material/effect systems,
+- Treat Liquid Glass, Skeuomorphic, and Claymorphic as coherent material/effect systems,
   with gallery-quality examples rather than isolated token swaps.
 - Make consumer-facing theme generation emit StyleX theme source; treat the current
   raw CSS-variable export as internal tooling until then.

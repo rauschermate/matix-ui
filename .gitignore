@@ -7,3 +7,9 @@ dist/
 .env.*
 .DS_Store
 coverage/
+
+# Next.js writes this on every dev/build run, and flips its route-types import
+# between ./.next/types and ./.next/dev/types depending on which ran last. Kept
+# out of git so a `git add -A` can't commit one variant and leave CI's build
+# regenerating the other into a dirty tree.
+next-env.d.ts

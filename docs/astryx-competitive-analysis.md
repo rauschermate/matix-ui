@@ -36,7 +36,7 @@ effect-driven themes, motion, and out-of-the-box polish.
 | Maturity                       | Months; pre-publish                                                                               | 8 years/13k internal apps, but public packages and APIs are beta                         | **Astryx interaction heritage; OSS maturity is less settled**           |
 | Authoring                      | StyleX; intended compile-time extraction                                                          | StyleX; published precompiled JS/CSS                                                     | Same authoring bet; Astryx distribution works today                     |
 | Consumer styling               | Props, themes, and typed StyleX `sx`; framework-neutral overrides intentionally omitted           | `className`, `style`, CSS variables, stable selectors, optional `xstyle`                 | Astryx is more interoperable; matix is deliberately more constrained    |
-| Themes                         | Liquid Glass, Neumorph, Claymorphic, Modern + contrast/density modes                              | Neutral, butter, chocolate, matcha, stone, gothic, y2k; several are strongly styled      | Different aesthetic approaches; neither is neutral-only                 |
+| Themes                         | Liquid Glass, Skeuomorphic, Claymorphic, Modern + contrast/density modes                          | Neutral, butter, chocolate, matcha, stone, gothic, y2k; several are strongly styled      | Different aesthetic approaches; neither is neutral-only                 |
 | Charts                         | Custom zero-dependency React/SVG engine; 10 entry points; animated and budget-gated               | Active D3 config-model package with 12 marks and WebGL variants; canary-only             | **matix ready-made/non-Cartesian lead, actively contested**             |
 | Performance governance         | Hard own-code size budgets and statistical regression gates                                       | Bundle measurement and PR reporting; no hard rejection threshold found                   | **matix**                                                               |
 | Delivered consumer performance | Not yet measurable from a valid npm artifact; current gates omit CSS and external peers           | Published artifact; all-component CSS is ~124 KB raw/~20.6 KB gzip                       | **Unproven until measured in one consumer harness**                     |
@@ -63,7 +63,7 @@ effect-driven themes, motion, and out-of-the-box polish.
 3. **Material and effect-driven themes.** Astryx now has distinctive token,
    typography, and component-skin themes, so “beautiful versus neutral” is false.
    Matix's narrower distinction is its coherent material/effect systems — especially
-   Liquid Glass, Neumorph, and Claymorphic — paired with motion and data visualization.
+   Liquid Glass, Skeuomorphic, and Claymorphic — paired with motion and data visualization.
 4. **Potential React 18 reach.** Astryx requires React 19. Matix advertises React 18,
    which could matter for adoption, but only after CI proves the advertised range.
 5. **One controlled styling model.** Matix intentionally limits visual customization

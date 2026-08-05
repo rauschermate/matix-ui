@@ -3,13 +3,18 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
-import { neumorphTheme } from '@matix/tokens/themes/neumorph';
+import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { baseColorPalette } from '@matix/tokens/base-palette';
 import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
 
-const themes: ThemeDefinition[] = [modernTheme, liquidGlassTheme, neumorphTheme, claymorphicTheme];
+const themes: ThemeDefinition[] = [
+  modernTheme,
+  liquidGlassTheme,
+  skeuomorphicTheme,
+  claymorphicTheme,
+];
 const STORAGE_KEY = 'theme';
 const PREV_VARS_KEY = 'siteThemeVars';
 
