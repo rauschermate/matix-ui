@@ -30,11 +30,25 @@ const TINT_DEFAULT = 18;
 const GRADIENT_DEFAULT = 45;
 const HIGHLIGHT_DEFAULT = 0.9;
 const ELEVATION_DEFAULT = 1;
+const RADIUS_DEFAULT = 8;
 
 const tint = (v: number) => `${v}%`;
 /** Gradient contrast splits into the two halves of the ramp. */
 const lift = (v: number) => `${Math.min(95, Math.round(v * 1.38))}%`;
 const sink = (v: number) => `${Math.round(v * 0.67)}%`;
+
+/** The radius scale, as ratios of the base. Shared by the slider and the tokens. */
+const radiusScale: Record<string, (v: number) => string> = {
+  'radii.sm': (v) => `${Math.round(v * 0.5)}px`,
+  'radii.md': (v) => `${v}px`,
+  'radii.lg': (v) => `${Math.round(v * 1.3)}px`,
+  'radii.xl': (v) => `${Math.round(v * 1.65)}px`,
+  'radii.2xl': (v) => `${Math.round(v * 2)}px`,
+};
+
+const defaultRadii = Object.fromEntries(
+  Object.entries(radiusScale).map(([token, fn]) => [token, fn(RADIUS_DEFAULT)]),
+);
 
 /** `color-mix()` off the surface's own cast shade, at a given opacity. */
 const ink = (pct: number) => `color-mix(in srgb, var(--mtx-skeu-ink) ${pct}%, transparent)`;
@@ -266,10 +280,7 @@ const derivedSurface: Record<string, string> = {
   'shadows.md': [drop(6, 16, ink(40)), drop(2, 4, ink(25))].join(', '),
   'shadows.lg': [drop(12, 28, ink(45)), drop(4, 8, ink(30))].join(', '),
   'shadows.xl': [drop(20, 40, ink(50)), drop(8, 16, ink(30))].join(', '),
-  'radii.md': '12px',
-  'radii.lg': '16px',
-  'radii.xl': '20px',
-  'radii.2xl': '24px',
+  ...defaultRadii,
 };
 
 /** Hover/active shift toward `--mtx-skeu-shift`, which flips per appearance. */
@@ -375,14 +386,8 @@ export const skeuomorphicTheme: ThemeDefinition = {
       max: 28,
       step: 1,
       unit: 'px',
-      defaultValue: 12,
-      tokens: {
-        'radii.sm': (v) => `${Math.round(v * 0.5)}px`,
-        'radii.md': (v) => `${v}px`,
-        'radii.lg': (v) => `${Math.round(v * 1.3)}px`,
-        'radii.xl': (v) => `${Math.round(v * 1.65)}px`,
-        'radii.2xl': (v) => `${Math.round(v * 2)}px`,
-      },
+      defaultValue: RADIUS_DEFAULT,
+      tokens: radiusScale,
       format: (v) => `${v}px`,
     },
   ],
@@ -408,11 +413,15 @@ export const skeuomorphicTheme: ThemeDefinition = {
       light: { 'colors.accent': '#4fb39b', 'colors.bgBase': '#dfeee9' },
       dark: { 'colors.accent': '#6dd5ba', 'colors.bgBase': '#1f2e2a' },
     },
+    // Ink on paper: the primary runs to near-black rather than a mid grey, and
+    // stops just short of #000 so the surface still reads as a material with a
+    // shade rather than a hole. Dark mode inverts to near-white for the same
+    // reason, matching how every other preset lightens its accent.
     paper: {
       label: 'Paper',
-      swatch: '#8a8f98',
-      light: { 'colors.accent': '#5b6472', 'colors.bgBase': '#ffffff' },
-      dark: { 'colors.accent': '#aab2c0', 'colors.bgBase': '#1c1e26' },
+      swatch: '#22252b',
+      light: { 'colors.accent': '#22252b', 'colors.bgBase': '#ffffff' },
+      dark: { 'colors.accent': '#e4e7ec', 'colors.bgBase': '#16181d' },
     },
   },
 };
