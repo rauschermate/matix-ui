@@ -100,6 +100,14 @@ const baseHooks: Record<string, string> = {
   '--mtx-skeu-well-lo':
     'color-mix(in oklab, #ffffff calc(var(--mtx-skeu-lift) * 0.55), var(--mtx-skeu-surface))',
 
+  // A shallower well for text fields. The track wells above are opaque bars
+  // with nothing on them; a field has to stay light enough behind body text,
+  // so it recesses at roughly half their depth.
+  '--mtx-skeu-field-hi':
+    'color-mix(in oklab, var(--mtx-skeu-ink) calc(var(--mtx-skeu-sink) * 0.55), var(--mtx-skeu-surface))',
+  '--mtx-skeu-field-lo':
+    'color-mix(in oklab, #ffffff calc(var(--mtx-skeu-lift) * 0.5), var(--mtx-skeu-surface))',
+
   '--mtx-skeu-edge': ink(28),
   '--mtx-skeu-glow':
     'color-mix(in srgb, #ffffff calc(var(--mtx-skeu-highlight) * 100%), transparent)',
@@ -161,9 +169,17 @@ const baseHooks: Record<string, string> = {
   ].join(', '),
 
   // ── Field / Switch ──
-  '--mtx-field-image': 'var(--mtx-btn-image)',
+  // A field is something you type into, not something you press: it recesses
+  // rather than sitting proud. The ramp runs backwards (dark at the top, where
+  // the lip would cast onto it) and there is no outer drop shadow at all —
+  // that shadow is what read as "raised" while this aliased the button.
+  '--mtx-field-image': ramp('var(--mtx-skeu-field-hi)', 'var(--mtx-skeu-field-lo)'),
   '--mtx-field-border-color': 'var(--mtx-skeu-edge)',
-  '--mtx-field-shadow': 'var(--mtx-btn-shadow)',
+  '--mtx-field-shadow': [
+    `inset 0 2px 4px ${ink(38)}`,
+    `inset 0 1px 1px ${ink(22)}`,
+    'inset 0 -1px 0 color-mix(in srgb, #ffffff 55%, transparent)',
+  ].join(', '),
   '--mtx-switch-image': 'var(--mtx-btn-image)',
   '--mtx-switch-shadow': 'var(--mtx-btn-shadow)',
   '--mtx-switch-shadow-hover': 'var(--mtx-btn-shadow-hover)',
@@ -230,7 +246,19 @@ const darkHooks: Record<string, string> = {
   '--mtx-skeu-well-lo':
     'color-mix(in oklab, #ffffff calc(var(--mtx-skeu-lift) * 0.6), var(--mtx-skeu-surface))',
 
+  // Wells sink toward black in dark, matching how the main ramp inverts.
+  '--mtx-skeu-field-hi':
+    'color-mix(in oklab, #000000 calc(var(--mtx-skeu-sink) * 0.6), var(--mtx-skeu-surface))',
+  '--mtx-skeu-field-lo':
+    'color-mix(in oklab, #ffffff calc(var(--mtx-skeu-lift) * 0.55), var(--mtx-skeu-surface))',
+
   '--mtx-skeu-edge': 'color-mix(in srgb, #ffffff 6%, transparent)',
+
+  '--mtx-field-shadow': [
+    `inset 0 2px 5px ${ink(55)}`,
+    `inset 0 1px 2px ${ink(35)}`,
+    'inset 0 -1px 0 color-mix(in srgb, #ffffff 8%, transparent)',
+  ].join(', '),
 
   // Dark bevels invert: a dim top highlight over a deep bottom shade.
   '--mtx-btn-shadow': [
