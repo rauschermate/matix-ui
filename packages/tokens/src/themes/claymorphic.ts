@@ -60,6 +60,14 @@ const baseHooks: Record<string, string> = {
     'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18), 0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2)',
   '--mtx-switch-shadow-hover':
     'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.65), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.22), 0 12px 22px rgba(var(--clay-shadow-rgb), 0.4), 0 3px 6px rgba(var(--clay-shadow-rgb), 0.24)',
+  // Checked reuses the solid button's accent ramp so an "on" switch and a
+  // primary button read as the same clay. The inset deepens to seat the thumb.
+  '--mtx-switch-image-checked':
+    'linear-gradient( 180deg, color-mix(in srgb, var(--colors-accent, #c96a4e) 88%, white) 0%, var(--colors-accent, #c96a4e) 100% )',
+  '--mtx-switch-shadow-checked':
+    'inset 0 2px 4px rgba(0, 0, 0, 0.22), inset 0 -2px 3px rgba(var(--clay-highlight-rgb), 0.22), 0 6px 12px color-mix(in srgb, var(--colors-accent, #c96a4e) 35%, transparent)',
+  '--mtx-switch-shadow-checked-hover':
+    'inset 0 2px 4px rgba(0, 0, 0, 0.26), inset 0 -2px 3px rgba(var(--clay-highlight-rgb), 0.26), 0 8px 18px color-mix(in srgb, var(--colors-accent, #c96a4e) 42%, transparent)',
   '--mtx-slider-track-image':
     'linear-gradient( 180deg, var(--clay-track-top) 0%, var(--clay-track-bottom) 100% )',
   '--mtx-slider-track-shadow':

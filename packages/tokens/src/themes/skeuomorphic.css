@@ -112,6 +112,15 @@
   --mtx-switch-image: var(--mtx-btn-image);
   --mtx-switch-shadow: var(--mtx-btn-shadow);
   --mtx-switch-shadow-hover: var(--mtx-btn-shadow-hover);
+  --mtx-switch-image-checked: var(--mtx-btn-solid-image);
+  --mtx-switch-shadow-checked:
+    inset 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+    0 calc(3px * var(--mtx-skeu-elevation)) calc(8px * var(--mtx-skeu-elevation))
+      color-mix(in srgb, var(--mtx-skeu-accent) 32%, transparent);
+  --mtx-switch-shadow-checked-hover:
+    inset 0 1px 2px rgba(0, 0, 0, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.3),
+    0 calc(4px * var(--mtx-skeu-elevation)) calc(12px * var(--mtx-skeu-elevation))
+      color-mix(in srgb, var(--mtx-skeu-accent) 40%, transparent);
   --mtx-slider-track-image: linear-gradient(
     180deg,
     var(--mtx-skeu-well-hi) 0%,

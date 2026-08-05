@@ -167,6 +167,20 @@ const baseHooks: Record<string, string> = {
   '--mtx-switch-image': 'var(--mtx-btn-image)',
   '--mtx-switch-shadow': 'var(--mtx-btn-shadow)',
   '--mtx-switch-shadow-hover': 'var(--mtx-btn-shadow-hover)',
+  // Checked reuses the solid button's material: the same accent ramp and
+  // accent-tinted drop, so an "on" switch and a primary button read as the
+  // same surface. The inset well keeps the thumb looking seated in it.
+  '--mtx-switch-image-checked': 'var(--mtx-btn-solid-image)',
+  '--mtx-switch-shadow-checked': [
+    'inset 0 1px 2px rgba(0, 0, 0, 0.22)',
+    'inset 0 -1px 0 rgba(255, 255, 255, 0.25)',
+    accentDrop(3, 8, 32),
+  ].join(', '),
+  '--mtx-switch-shadow-checked-hover': [
+    'inset 0 1px 2px rgba(0, 0, 0, 0.26)',
+    'inset 0 -1px 0 rgba(255, 255, 255, 0.3)',
+    accentDrop(4, 12, 40),
+  ].join(', '),
 
   // ── Slider / Progress ──
   '--mtx-slider-track-image': ramp('var(--mtx-skeu-well-hi)', 'var(--mtx-skeu-well-lo)'),

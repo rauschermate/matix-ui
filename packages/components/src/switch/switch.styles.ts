@@ -51,8 +51,20 @@ export const styles = stylex.create({
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 
+  // `backgroundColor: accent` alone is invisible under a theme that paints a
+  // `--mtx-switch-image` — a background-image always covers the color beneath
+  // it. Themes with a material track (Skeuomorphic, Claymorphic) opt into an
+  // accent-tinted checked state through these hooks; ones that don't fall back
+  // through to their resting image and shadow, unchanged.
   trackChecked: {
     backgroundColor: colors.accent,
+    backgroundImage: 'var(--mtx-switch-image-checked, var(--mtx-switch-image, none))',
+    boxShadow: {
+      default: 'var(--mtx-switch-shadow-checked, var(--mtx-switch-shadow, none))',
+      ':hover':
+        'var(--mtx-switch-shadow-checked-hover, var(--mtx-switch-shadow-checked, var(--mtx-switch-shadow, none)))',
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
   },
 
   trackDisabled: {
