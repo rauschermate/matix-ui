@@ -44,16 +44,24 @@ export const TOKEN_MAP: Record<string, string> = {
 };
 
 /**
- * Stable aliases for tokens the `--mtx-*` hooks in globals.css derive from.
- * Compiled StyleX var names are hashed, so static CSS can't reference them;
- * these bridge vars are emitted alongside them wherever tokens are applied
- * (site root via use-site-theme, customize preview via inline style), keeping
- * the hooks in sync with theme presets and customize controls.
+ * Stable, readable alias for a semantic token: `colors.bgBase` → `--colors-bg-base`.
+ *
+ * Compiled StyleX names are hashed *and* build-specific — they depend on the
+ * source path and config, so `--x1ixtxnz` from one build won't match another.
+ * Static CSS can't reference them and neither can a human. Every token gets an
+ * alias emitted alongside its hashed name wherever tokens are applied (site
+ * root via use-site-theme, customize preview via inline style), which is what
+ * lets theme stylesheets derive from `--colors-accent` and what makes the
+ * "Copy CSS" export legible.
  */
-const HOOK_SOURCE_VARS: Record<string, string> = {
-  'colors.accent': '--colors-accent',
-  'colors.bgBase': '--colors-bg-base',
-};
+export function aliasFor(key: string): string | null {
+  if (!TOKEN_MAP[key]) return null;
+  const dot = key.indexOf('.');
+  if (dot < 1) return null;
+  const group = key.slice(0, dot);
+  const name = key.slice(dot + 1).replace(/([a-z0-9])([A-Z])/g, '$1-$2');
+  return `--${group}-${name}`.toLowerCase();
+}
 
 /**
  * Resolve a theme's semantic token map to compiled CSS variable overrides.
@@ -73,17 +81,21 @@ export function resolveTokens(semanticTokens: Record<string, string>): Record<st
     if (compiledName) {
       resolved[compiledName] = value;
     }
-    const hookSourceName = HOOK_SOURCE_VARS[key];
-    if (hookSourceName) {
-      resolved[hookSourceName] = value;
+    const alias = aliasFor(key);
+    if (alias) {
+      resolved[alias] = value;
     }
   }
   return resolved;
 }
 
 /**
- * Generate CSS export string from semantic tokens.
- * Includes human-readable comments with semantic key names.
+ * Generate a CSS export from semantic tokens.
+ *
+ * The readable aliases carry the values — those are the part worth editing.
+ * Compiled StyleX names appear once at the end as forwarding declarations
+ * rather than being repeated with literal values in both appearances, so a
+ * value lives in exactly one place and dark mode can't drift from light.
  */
 export function generateCssExport(
   themeName: string,
@@ -91,14 +103,11 @@ export function generateCssExport(
   darkTokens: Record<string, string>,
 ): string {
   const line = (indent: string, key: string, value: string): string | null => {
+    // Raw hook vars (`--mtx-skeu-tint`) are already readable and are read by
+    // the theme stylesheet directly, so they pass through as-is.
     if (key.startsWith('--')) return `${indent}${key}: ${value};`;
-    const alias = HOOK_SOURCE_VARS[key];
-    const compiled = TOKEN_MAP[key];
-    if (!compiled) return null;
-    // Emit the stable alias alongside the hashed name — theme CSS derives from
-    // the alias, so an export without it would resolve to the built-in fallback.
-    const aliasLine = alias ? `${indent}${alias}: ${value};\n` : '';
-    return `${aliasLine}${indent}${compiled}: ${value};  /* ${key} */`;
+    const alias = aliasFor(key);
+    return alias ? `${indent}${alias}: ${value};` : null;
   };
 
   const lightLines = Object.entries(lightTokens)
@@ -109,10 +118,34 @@ export function generateCssExport(
     .map(([key, value]) => line('    ', key, value))
     .filter(Boolean);
 
-  let css = `/* matix/ui — ${themeName} */\n:root {\n${lightLines.join('\n')}\n}`;
+  // One binding per token that appears in either appearance. `var()` forwarding
+  // means these never need repeating — override an alias anywhere, in any
+  // media query or scope, and the binding follows.
+  const bindings = [...new Set([...Object.keys(lightTokens), ...Object.keys(darkTokens)])]
+    .filter((key) => !key.startsWith('--'))
+    .map((key) => {
+      const alias = aliasFor(key);
+      return alias ? `  ${TOKEN_MAP[key]}: var(${alias});  /* ${key} */` : null;
+    })
+    .filter(Boolean);
+
+  const header = [
+    `/* matix/ui — ${themeName}`,
+    ' *',
+    ' * Edit the variables below. The bindings at the end wire them to the',
+    ' * names matix/ui components compile to — those are generated per build,',
+    ' * so regenerate this export if you upgrade the library.',
+    ' */',
+  ].join('\n');
+
+  let css = `${header}\n:root {\n${lightLines.join('\n')}\n}`;
 
   if (darkLines.length > 0) {
     css += `\n\n@media (prefers-color-scheme: dark) {\n  :root {\n${darkLines.join('\n')}\n  }\n}`;
+  }
+
+  if (bindings.length > 0) {
+    css += `\n\n/* ── Compiled bindings — generated names, do not edit ── */\n:root {\n${bindings.join('\n')}\n}`;
   }
 
   return css;
