@@ -105,9 +105,24 @@ function render(theme, sourceFile, exportName) {
  * hand would then fail the drift check. Formatting here keeps both agreeing.
  */
 function format(path) {
-  const result = spawnSync(join(root, 'node_modules/.bin/oxfmt'), [path], { encoding: 'utf8' });
+  const bin = join(root, 'node_modules/.bin/oxfmt');
+  const result = spawnSync(bin, [path], { encoding: 'utf8' });
+  if (result.error?.code === 'ENOENT') {
+    console.error(
+      `oxfmt not found at ${relative(root, bin)}.\n` +
+        'It must be a declared devDependency — `bunx oxfmt` resolves without one, ' +
+        'so a missing entry only shows up here and in a clean install.',
+    );
+    process.exit(1);
+  }
   if (result.status !== 0) {
-    console.error(`oxfmt failed on ${relative(root, path)}:\n${result.stderr ?? ''}`);
+    const detail = [result.stderr, result.stdout, result.error?.message]
+      .filter(Boolean)
+      .join('\n')
+      .trim();
+    console.error(
+      `oxfmt exited ${result.status} on ${relative(root, path)}${detail ? `:\n${detail}` : ' with no output.'}`,
+    );
     process.exit(1);
   }
   return readFileSync(path, 'utf8');
@@ -115,7 +130,10 @@ function format(path) {
 
 /** Render → format, without committing to the real file. */
 function renderFormatted(theme, moduleName, exportName) {
-  const scratch = join(themesDir, `.${theme.id}.generated.css`);
+  // Not a dotfile: formatters and linters routinely skip hidden paths, and a
+  // silently-skipped scratch file would make the check compare against
+  // unformatted output.
+  const scratch = join(themesDir, `${theme.id}.generated-check.css`);
   try {
     writeFileSync(scratch, render(theme, `${moduleName}.ts`, exportName));
     return format(scratch);
