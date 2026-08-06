@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
@@ -19,14 +20,14 @@ export const styles = stylex.create({
     fontWeight: fontWeight.normal,
     backgroundColor: colors.bgBase,
     // Theme-driven hooks — themes set --mtx-field-* on :root[data-theme="..."].
-    backgroundImage: 'var(--mtx-field-image, none)',
-    backdropFilter: 'var(--mtx-field-backdrop-filter, none)',
-    WebkitBackdropFilter: 'var(--mtx-field-backdrop-filter, none)',
+    backgroundImage: `var(${hooks.fieldImage}, none)`,
+    backdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
+    WebkitBackdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
     color: colors.fgBase,
-    borderWidth: 'var(--mtx-field-border-width, 1px)',
+    borderWidth: `var(${hooks.fieldBorderWidth}, 1px)`,
     borderStyle: 'solid',
     borderColor: {
-      default: `var(--mtx-field-border-color, ${String(colors.border)})`,
+      default: `var(${hooks.fieldBorderColor}, ${String(colors.border)})`,
       ':hover': colors.borderFocus,
       ':focus': colors.borderFocus,
     },
@@ -42,11 +43,11 @@ export const styles = stylex.create({
       cursor: 'not-allowed',
       backgroundColor: colors.bgSubtle,
     },
-    // Focus ring color flows through `--mtx-field-ring` (default borderFocus);
+    // Focus ring color flows through `${hooks.fieldRing}` (default borderFocus);
     // the `invalid` style recolors it to destructive without restating geometry.
     boxShadow: {
-      default: 'var(--mtx-field-shadow, none)',
-      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px var(--mtx-field-ring, ${String(colors.borderFocus)})`,
+      default: `var(${hooks.fieldShadow}, none)`,
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px var(${hooks.fieldRing}, ${String(colors.borderFocus)})`,
     },
   },
 
@@ -56,7 +57,7 @@ export const styles = stylex.create({
     paddingInline: spacing['2.5'],
     fontSize: fontSize.sm,
     ':focus-visible': {
-      boxShadow: `0 0 0 1px ${String(colors.bgBase)}, 0 0 0 2px var(--mtx-field-ring, ${String(colors.borderFocus)})`,
+      boxShadow: `0 0 0 1px ${String(colors.bgBase)}, 0 0 0 2px var(${hooks.fieldRing}, ${String(colors.borderFocus)})`,
     },
   },
   md: {
@@ -106,6 +107,6 @@ export const styles = stylex.create({
       ':focus': colors.destructive,
       ':hover': colors.destructive,
     },
-    '--mtx-field-ring': colors.destructive,
+    [hooks.fieldRing]: colors.destructive,
   },
 });

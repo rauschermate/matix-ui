@@ -90,7 +90,6 @@
     inset 0 -1px 0 color-mix(in srgb, #ffffff 60%, transparent),
     0 1px 2px color-mix(in srgb, var(--mtx-skeu-ink) 20%, transparent);
   --mtx-btn-transform-active: translateY(0.5px);
-  --mtx-btn-border: 1px solid var(--mtx-skeu-edge);
   --mtx-btn-solid-image: linear-gradient(
     180deg,
     color-mix(in oklab, var(--mtx-skeu-accent) 82%, white) 0%,

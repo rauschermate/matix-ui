@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
@@ -42,8 +43,8 @@ export const styles = stylex.create({
     height: '4px',
     backgroundColor: colors.bgMuted,
     // Theme-driven hooks — themes set --mtx-slider-* on :root[data-theme="..."].
-    backgroundImage: 'var(--mtx-slider-track-image, none)',
-    boxShadow: 'var(--mtx-slider-track-shadow, none)',
+    backgroundImage: `var(${hooks.sliderTrackImage}, none)`,
+    boxShadow: `var(${hooks.sliderTrackShadow}, none)`,
     borderRadius: radii.full,
     overflow: 'hidden',
   },
@@ -71,9 +72,9 @@ export const styles = stylex.create({
     borderColor: colors.accent,
     outline: 'none',
     cursor: 'pointer',
-    backgroundImage: 'var(--mtx-slider-thumb-image, none)',
+    backgroundImage: `var(${hooks.sliderThumbImage}, none)`,
     boxShadow: {
-      default: 'var(--mtx-slider-thumb-shadow, 0 1px 3px rgba(0,0,0,0.15))',
+      default: `var(${hooks.sliderThumbShadow}, 0 1px 3px rgba(0,0,0,0.15))`,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
     transitionProperty: 'box-shadow',

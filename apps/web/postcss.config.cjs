@@ -21,6 +21,12 @@ module.exports = {
                 '@matix/tokens/colors.stylex': [
                   path.join(__dirname, '../../packages/tokens/src/colors.stylex.ts'),
                 ],
+                '@matix/tokens/seeds.stylex': [
+                  path.join(__dirname, '../../packages/tokens/src/seeds.stylex.ts'),
+                ],
+                '@matix/tokens/hooks.stylex': [
+                  path.join(__dirname, '../../packages/tokens/src/hooks.stylex.ts'),
+                ],
                 '@matix/tokens/spacing.stylex': [
                   path.join(__dirname, '../../packages/tokens/src/spacing.stylex.ts'),
                 ],

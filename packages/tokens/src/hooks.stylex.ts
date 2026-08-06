@@ -1,0 +1,165 @@
+import * as stylex from '@stylexjs/stylex';
+
+/**
+ * The `--mtx-*` component hook contract — every custom property a matix/ui
+ * component reads through `var()`, as compile-time constants.
+ *
+ * Hooks exist because themes authored as plain CSS need literal names:
+ * `defineVars` hashes its identifiers, so no static stylesheet can set them.
+ * These are the OTHER half of the theming contract next to the StyleX tokens
+ * — see `themes/types.ts` (ThemeHooks) and `scripts/generate-theme-css.mjs`.
+ *
+ * `defineConsts` inlines each name at compile time, so components composing
+ * `var(${hooks.btnShadow}, none)` pay zero runtime cost — while a typo'd
+ * hook is a type error instead of a silently dead style. Themes are checked
+ * against this manifest by `hooks.test.ts`; theme-internal variables (e.g.
+ * `--mtx-skeu-*`, `--clay-*`) are namespaced and deliberately not listed.
+ *
+ * Fallback cascade convention: `--mtx-<component>-<variant>-<prop>-<state>`
+ * falls back through the variant hook to the base component hook to the
+ * token default. Components own the chain; themes opt in per level.
+ */
+export const hooks: {
+  btnBackdropFilter: string;
+  btnBackdropFilterHover: string;
+  btnGhostBackdrop: string;
+  btnGhostBackdropHover: string;
+  btnGhostColor: string;
+  btnGhostImage: string;
+  btnGhostImageHover: string;
+  btnGhostShadow: string;
+  btnGhostShadowHover: string;
+  btnImage: string;
+  btnImageActive: string;
+  btnImageHover: string;
+  btnLinkBackdrop: string;
+  btnLinkColor: string;
+  btnLinkDecoration: string;
+  btnLinkDecorationColor: string;
+  btnLinkDecorationColorHover: string;
+  btnLinkDecorationHover: string;
+  btnLinkImage: string;
+  btnLinkShadow: string;
+  btnLinkUnderlineOffset: string;
+  btnOutlineBorder: string;
+  btnOutlineColor: string;
+  btnOutlineImage: string;
+  btnOutlineImageHover: string;
+  btnOutlineShadow: string;
+  btnOutlineShadowHover: string;
+  btnShadow: string;
+  btnShadowActive: string;
+  btnShadowHover: string;
+  btnSoftBorder: string;
+  btnSoftBorderWidth: string;
+  btnSoftColor: string;
+  btnSoftImage: string;
+  btnSoftImageHover: string;
+  btnSoftShadow: string;
+  btnSoftShadowHover: string;
+  btnSolidImage: string;
+  btnSolidImageActive: string;
+  btnSolidImageHover: string;
+  btnSolidShadow: string;
+  btnSolidShadowActive: string;
+  btnSolidShadowHover: string;
+  btnTransform: string;
+  btnTransformActive: string;
+  btnTransformHover: string;
+  fieldBackdropFilter: string;
+  fieldBorderColor: string;
+  fieldBorderWidth: string;
+  fieldImage: string;
+  fieldRing: string;
+  fieldShadow: string;
+  switchBackdropFilter: string;
+  switchBackdropFilterHover: string;
+  switchImage: string;
+  switchImageChecked: string;
+  switchImageHover: string;
+  switchShadow: string;
+  switchShadowChecked: string;
+  switchShadowCheckedHover: string;
+  switchShadowHover: string;
+  sliderThumbImage: string;
+  sliderThumbShadow: string;
+  sliderTrackImage: string;
+  sliderTrackShadow: string;
+  progressBackdropFilter: string;
+  progressImage: string;
+  progressShadow: string;
+} = stylex.defineConsts({
+  // ── Button ──
+  btnBackdropFilter: '--mtx-btn-backdrop-filter',
+  btnBackdropFilterHover: '--mtx-btn-backdrop-filter-hover',
+  btnGhostBackdrop: '--mtx-btn-ghost-backdrop',
+  btnGhostBackdropHover: '--mtx-btn-ghost-backdrop-hover',
+  btnGhostColor: '--mtx-btn-ghost-color',
+  btnGhostImage: '--mtx-btn-ghost-image',
+  btnGhostImageHover: '--mtx-btn-ghost-image-hover',
+  btnGhostShadow: '--mtx-btn-ghost-shadow',
+  btnGhostShadowHover: '--mtx-btn-ghost-shadow-hover',
+  btnImage: '--mtx-btn-image',
+  btnImageActive: '--mtx-btn-image-active',
+  btnImageHover: '--mtx-btn-image-hover',
+  btnLinkBackdrop: '--mtx-btn-link-backdrop',
+  btnLinkColor: '--mtx-btn-link-color',
+  btnLinkDecoration: '--mtx-btn-link-decoration',
+  btnLinkDecorationColor: '--mtx-btn-link-decoration-color',
+  btnLinkDecorationColorHover: '--mtx-btn-link-decoration-color-hover',
+  btnLinkDecorationHover: '--mtx-btn-link-decoration-hover',
+  btnLinkImage: '--mtx-btn-link-image',
+  btnLinkShadow: '--mtx-btn-link-shadow',
+  btnLinkUnderlineOffset: '--mtx-btn-link-underline-offset',
+  btnOutlineBorder: '--mtx-btn-outline-border',
+  btnOutlineColor: '--mtx-btn-outline-color',
+  btnOutlineImage: '--mtx-btn-outline-image',
+  btnOutlineImageHover: '--mtx-btn-outline-image-hover',
+  btnOutlineShadow: '--mtx-btn-outline-shadow',
+  btnOutlineShadowHover: '--mtx-btn-outline-shadow-hover',
+  btnShadow: '--mtx-btn-shadow',
+  btnShadowActive: '--mtx-btn-shadow-active',
+  btnShadowHover: '--mtx-btn-shadow-hover',
+  btnSoftBorder: '--mtx-btn-soft-border',
+  btnSoftBorderWidth: '--mtx-btn-soft-border-width',
+  btnSoftColor: '--mtx-btn-soft-color',
+  btnSoftImage: '--mtx-btn-soft-image',
+  btnSoftImageHover: '--mtx-btn-soft-image-hover',
+  btnSoftShadow: '--mtx-btn-soft-shadow',
+  btnSoftShadowHover: '--mtx-btn-soft-shadow-hover',
+  btnSolidImage: '--mtx-btn-solid-image',
+  btnSolidImageActive: '--mtx-btn-solid-image-active',
+  btnSolidImageHover: '--mtx-btn-solid-image-hover',
+  btnSolidShadow: '--mtx-btn-solid-shadow',
+  btnSolidShadowActive: '--mtx-btn-solid-shadow-active',
+  btnSolidShadowHover: '--mtx-btn-solid-shadow-hover',
+  btnTransform: '--mtx-btn-transform',
+  btnTransformActive: '--mtx-btn-transform-active',
+  btnTransformHover: '--mtx-btn-transform-hover',
+  // ── Field (Input / Textarea) ──
+  fieldBackdropFilter: '--mtx-field-backdrop-filter',
+  fieldBorderColor: '--mtx-field-border-color',
+  fieldBorderWidth: '--mtx-field-border-width',
+  fieldImage: '--mtx-field-image',
+  fieldRing: '--mtx-field-ring',
+  fieldShadow: '--mtx-field-shadow',
+  // ── Switch ──
+  switchBackdropFilter: '--mtx-switch-backdrop-filter',
+  switchBackdropFilterHover: '--mtx-switch-backdrop-filter-hover',
+  switchImage: '--mtx-switch-image',
+  switchImageChecked: '--mtx-switch-image-checked',
+  switchImageHover: '--mtx-switch-image-hover',
+  switchShadow: '--mtx-switch-shadow',
+  switchShadowChecked: '--mtx-switch-shadow-checked',
+  switchShadowCheckedHover: '--mtx-switch-shadow-checked-hover',
+  switchShadowHover: '--mtx-switch-shadow-hover',
+  // ── Slider ──
+  sliderThumbImage: '--mtx-slider-thumb-image',
+  sliderThumbShadow: '--mtx-slider-thumb-shadow',
+  sliderTrackImage: '--mtx-slider-track-image',
+  sliderTrackShadow: '--mtx-slider-track-shadow',
+  // ── Progress ──
+  progressBackdropFilter: '--mtx-progress-backdrop-filter',
+  progressImage: '--mtx-progress-image',
+  progressShadow: '--mtx-progress-shadow',
+});

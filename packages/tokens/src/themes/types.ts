@@ -41,6 +41,11 @@ export interface ThemeDefinition {
  * `scripts/generate-theme-css.mjs` emits them as a stylesheet the package
  * exports, which is what makes a theme installable without any JS. Run
  * `bun run gen:theme-css` after editing; CI checks the output is in sync.
+ *
+ * The set of hooks components actually read is the `hooks` manifest in
+ * `hooks.stylex.ts` — components import those constants, and `hooks.test.ts`
+ * fails on any `--mtx-*` key here that no component reads (theme-internal
+ * variables like `--mtx-skeu-*` are namespaced and exempt).
  */
 export interface ThemeHooks {
   /** Emitted under `[data-theme='<id>']` — applies in both appearances. */

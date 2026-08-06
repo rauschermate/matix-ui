@@ -138,7 +138,6 @@ const baseHooks: Record<string, string> = {
     `0 1px 2px ${ink(20)}`,
   ].join(', '),
   '--mtx-btn-transform-active': 'translateY(0.5px)',
-  '--mtx-btn-border': '1px solid var(--mtx-skeu-edge)',
 
   // Solid tracks the same rest → lift → sink arc, with the drop tinted by the
   // accent rather than the surface ink.

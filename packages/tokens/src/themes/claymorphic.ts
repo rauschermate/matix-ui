@@ -34,7 +34,6 @@ const baseHooks: Record<string, string> = {
     'inset 0 1px 2px rgba(var(--clay-highlight-rgb), 0.4), inset 0 -1px 2px rgba(var(--clay-edge-rgb), 0.18), 0 4px 8px rgba(var(--clay-shadow-rgb), 0.3)',
   '--mtx-btn-transform-hover': 'translateY(-1px)',
   '--mtx-btn-transform-active': 'translateY(1px)',
-  '--mtx-btn-border': 'var(--clay-border-width) solid rgba(var(--clay-edge-rgb), 0.2)',
   '--mtx-btn-solid-image':
     'linear-gradient( 180deg, color-mix(in srgb, var(--colors-accent, #c96a4e) 88%, white) 0%, var(--colors-accent, #c96a4e) 100% )',
   '--mtx-btn-solid-shadow':

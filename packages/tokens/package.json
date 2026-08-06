@@ -28,6 +28,10 @@
       "development": "./src/seeds.stylex.ts",
       "default": "./src/seeds.stylex.ts"
     },
+    "./hooks.stylex": {
+      "development": "./src/hooks.stylex.ts",
+      "default": "./src/hooks.stylex.ts"
+    },
     "./motion.stylex": {
       "development": "./src/motion.stylex.ts",
       "default": "./src/motion.stylex.ts"
