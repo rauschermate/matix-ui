@@ -55,7 +55,7 @@ export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors
   // ─── Accent ──────────────────────────────────────────────────────────────
   // Pure black primary in high-contrast. White foreground achieves 21:1.
   accent: '#000000',
-  accentFg: '#ffffff',
+  onAccent: '#ffffff',
   accentHover: '#1a1a1a',
   accentActive: '#333333',
 
@@ -63,22 +63,22 @@ export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors
   // AAA-compliant semantic colors. Dark shades chosen for 7:1 on white.
   // Destructive: deep crimson #9b0000 = 7.1:1 on white
   destructive: '#9b0000',
-  destructiveFg: '#ffffff',
+  onDestructive: '#ffffff',
   destructiveBg: '#fff0f0',
 
   // Success: deep forest green #145214 = 7.5:1 on white
   success: '#145214',
-  successFg: '#ffffff',
+  onSuccess: '#ffffff',
   successBg: '#f0fff0',
 
   // Warning: deep amber #6b3800 = 7.2:1 on white
   warning: '#6b3800',
-  warningFg: '#ffffff',
+  onWarning: '#ffffff',
   warningBg: '#fffbeb',
 
   // Info: deep navy #003087 = 8.6:1 on white
   info: '#003087',
-  infoFg: '#ffffff',
+  onInfo: '#ffffff',
   infoBg: '#f0f4ff',
 
   // ─── Borders ─────────────────────────────────────────────────────────────

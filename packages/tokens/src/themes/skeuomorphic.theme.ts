@@ -50,7 +50,7 @@ export const skeuomorphicColors: Theme<typeof colors> = stylex.createTheme(color
   bgSubtle: 'color-mix(in oklab, var(--mtx-skeu-ink) 8%, var(--mtx-skeu-surface))',
   border: 'color-mix(in srgb, var(--mtx-skeu-ink) 32%, transparent)',
   accent: { default: '#5a67d8', [DARK]: '#818cf8' },
-  accentFg: { default: '#ffffff', [DARK]: '#1a1c24' },
+  onAccent: { default: '#ffffff', [DARK]: '#1a1c24' },
   accentHover: {
     default: 'color-mix(in oklab, #5a67d8 88%, var(--mtx-skeu-shift))',
     [DARK]: 'color-mix(in oklab, #818cf8 88%, var(--mtx-skeu-shift))',

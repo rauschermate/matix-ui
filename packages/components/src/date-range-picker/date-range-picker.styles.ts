@@ -170,7 +170,7 @@ export const styles = stylex.create({
 
   cellRangeStart: {
     backgroundColor: colors.accent,
-    color: colors.accentFg,
+    color: colors.onAccent,
     borderStartStartRadius: radii.md,
     borderEndStartRadius: radii.md,
     borderStartEndRadius: 0,
@@ -179,7 +179,7 @@ export const styles = stylex.create({
 
   cellRangeEnd: {
     backgroundColor: colors.accent,
-    color: colors.accentFg,
+    color: colors.onAccent,
     borderStartEndRadius: radii.md,
     borderEndEndRadius: radii.md,
     borderStartStartRadius: 0,
@@ -188,7 +188,7 @@ export const styles = stylex.create({
 
   cellRangeSingle: {
     backgroundColor: colors.accent,
-    color: colors.accentFg,
+    color: colors.onAccent,
     borderRadius: radii.md,
   },
 

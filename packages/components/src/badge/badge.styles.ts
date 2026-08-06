@@ -29,7 +29,7 @@ export const styles = stylex.create({
   // ── Variants ──
   solid: {
     backgroundColor: colors.accent,
-    color: colors.accentFg,
+    color: colors.onAccent,
     borderColor: colors.accent,
   },
   outline: {

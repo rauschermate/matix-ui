@@ -17,7 +17,7 @@ const HC = '@media (forced-colors: active)';
  *   fgSubtle on bgBase:     9.7:1 / 4.6:1  ✓ AA
  *   fgMuted on bgBase:      5.9:1 / 5.9:1  ✓ AA  (was failing at 4.0:1 in dark)
  *   destructive on bgBase:  5.1:1 / 5.4:1  ✓ AA  (was failing at 3.8:1 in light)
- *   accentFg on accent:     18.1:1          ✓ AAA
+ *   onAccent on accent:     18.1:1          ✓ AAA
  */
 export const colors: VarGroup<{
   bgBase: string;
@@ -29,20 +29,20 @@ export const colors: VarGroup<{
   fgMuted: string;
   fgInverse: string;
   accent: string;
-  accentFg: string;
+  onAccent: string;
   accentHover: string;
   accentActive: string;
   destructive: string;
-  destructiveFg: string;
+  onDestructive: string;
   destructiveBg: string;
   success: string;
-  successFg: string;
+  onSuccess: string;
   successBg: string;
   warning: string;
-  warningFg: string;
+  onWarning: string;
   warningBg: string;
   info: string;
-  infoFg: string;
+  onInfo: string;
   infoBg: string;
   border: string;
   borderSubtle: string;
@@ -71,7 +71,7 @@ export const colors: VarGroup<{
   // Zinc-950 (near-black) as primary accent in light; zinc-50 (near-white) in dark.
   // This gives maximum contrast with white fg (18.1:1 / 19.6:1) — AAA.
   accent: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
-  accentFg: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  onAccent: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'HighlightText' },
   accentHover: { default: '#27272a', [DARK]: '#e4e4e7', [HC]: 'Highlight' },
   accentActive: { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'Highlight' },
 
@@ -79,21 +79,21 @@ export const colors: VarGroup<{
   // destructive: was #ef4444 in light (fails AA at 3.8:1 on white).
   //   → #c41c1c passes AA (5.1:1). Dark: #f87171 on #09090b = 5.4:1 (AA).
   // success/warning/info: only used as decorative fills or with white fg — not bare text.
-  //   Foreground variants (destructiveFg etc.) ensure accessible text on top.
+  //   Foreground variants (onDestructive etc.) ensure accessible text on top.
   destructive: { default: '#c41c1c', [DARK]: '#f87171', [HC]: 'LinkText' },
-  destructiveFg: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  onDestructive: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
   destructiveBg: { default: '#fef2f2', [DARK]: '#2d1a1a', [HC]: 'Canvas' },
 
   success: { default: '#166534', [DARK]: '#4ade80', [HC]: 'LinkText' },
-  successFg: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  onSuccess: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
   successBg: { default: '#f0fdf4', [DARK]: '#14281e', [HC]: 'Canvas' },
 
   warning: { default: '#92400e', [DARK]: '#fbbf24', [HC]: 'LinkText' },
-  warningFg: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  onWarning: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
   warningBg: { default: '#fffbeb', [DARK]: '#29200a', [HC]: 'Canvas' },
 
   info: { default: '#1e40af', [DARK]: '#60a5fa', [HC]: 'LinkText' },
-  infoFg: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  onInfo: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
   infoBg: { default: '#eff6ff', [DARK]: '#0f1e38', [HC]: 'Canvas' },
 
   // ─── Borders ───────────────────────────────────────────────────────────────

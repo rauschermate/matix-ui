@@ -160,7 +160,7 @@ export const liquidGlassTheme: ThemeDefinition = {
         'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12)',
       // Colors — slightly tinted for glass feel
       'colors.accent': '#0071e3',
-      'colors.accentFg': '#ffffff',
+      'colors.onAccent': '#ffffff',
       'colors.accentHover': '#0077ed',
       'colors.accentActive': '#006edb',
       'colors.bgBase': '#f5f5f7',
@@ -192,7 +192,7 @@ export const liquidGlassTheme: ThemeDefinition = {
         'inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08)',
       // Colors — Apple dark palette
       'colors.accent': '#0a84ff',
-      'colors.accentFg': '#ffffff',
+      'colors.onAccent': '#ffffff',
       'colors.accentHover': '#409cff',
       'colors.accentActive': '#64b5f6',
       'colors.bgBase': '#1c1c1e',

@@ -59,7 +59,7 @@ export const styles = stylex.create({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: colors.accentFg,
+    color: colors.onAccent,
     width: '10px',
     height: '10px',
   },

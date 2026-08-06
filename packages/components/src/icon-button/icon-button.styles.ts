@@ -52,7 +52,7 @@ export const styles = stylex.create({
       ':hover': colors.accentHover,
       ':active': colors.accentActive,
     },
-    color: colors.accentFg,
+    color: colors.onAccent,
     backgroundImage: {
       default: 'var(--mtx-btn-solid-image, var(--mtx-btn-image, none))',
       ':hover':

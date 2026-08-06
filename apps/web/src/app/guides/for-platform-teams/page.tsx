@@ -191,7 +191,7 @@ import { colors } from '@matix/tokens';
  */
 export const brandTheme = stylex.createTheme(colors, {
   accent:        '#6366f1',  // Indigo 500
-  accentFg:      '#ffffff',
+  onAccent:      '#ffffff',
   accentHover:   '#4f46e5',  // Indigo 600
   accentActive:  '#4338ca',  // Indigo 700
   bgBase:        '#ffffff',
@@ -284,7 +284,7 @@ const dangerSx = stylex.create({
       default: colors.destructive,
       ':hover': '#dc2626',
     },
-    color: colors.destructiveFg,
+    color: colors.onDestructive,
   },
 });
 
@@ -454,7 +454,7 @@ const dangerStyles = stylex.create({
       ':hover':  '#dc2626',
       ':active': '#b91c1c',
     },
-    color:       colors.destructiveFg,
+    color:       colors.onDestructive,
     borderColor: colors.destructive,
   },
 });

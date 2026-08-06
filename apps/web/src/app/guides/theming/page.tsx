@@ -91,7 +91,7 @@ export const colors = stylex.defineVars({
   bgBase:       { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas'      },
   fgBase:       { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText'  },
   accent:       { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight'   },
-  accentFg:     { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText'},
+  onAccent:     { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText'},
   border:       { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText'  },
   destructive:  { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText'    },
   // ... all color tokens follow this shape
@@ -126,7 +126,7 @@ import { colors } from '@matix/tokens';
 
 export const brandTheme = stylex.createTheme(colors, {
   accent:        '#6366f1',  // Indigo 500
-  accentFg:      '#ffffff',
+  onAccent:      '#ffffff',
   accentHover:   '#4f46e5',  // Indigo 600
   accentActive:  '#4338ca',  // Indigo 700
   accentActive:  '#4338ca',
@@ -202,7 +202,7 @@ export const forceDark = stylex.createTheme(colors, {
   fgMuted:      '#71717a',
   fgInverse:    '#09090b',
   accent:       '#fafafa',
-  accentFg:     '#18181b',
+  onAccent:     '#18181b',
   accentHover:  '#e4e4e7',
   accentActive: '#d4d4d8',
   border:       '#27272a',
@@ -291,7 +291,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           minimal. Every token that varies between light and dark mode is a{' '}
           <code className="md-inline-code">defineVars</code> CSS variable. All you need to do to
           apply a brand color is override <code className="md-inline-code">accent</code>,{' '}
-          <code className="md-inline-code">accentFg</code>,{' '}
+          <code className="md-inline-code">onAccent</code>,{' '}
           <code className="md-inline-code">accentHover</code>, and{' '}
           <code className="md-inline-code">accentActive</code>.
         </p>
@@ -299,7 +299,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         <CodeBlock>{`// Example: Violet brand
 export const violetTheme = stylex.createTheme(colors, {
   accent:        '#7c3aed',  // Violet 600
-  accentFg:      '#ffffff',
+  onAccent:      '#ffffff',
   accentHover:   '#6d28d9',  // Violet 700
   accentActive:  '#5b21b6',  // Violet 800
   bgSubtle:      '#f5f3ff',  // Violet 50
@@ -310,7 +310,7 @@ export const violetTheme = stylex.createTheme(colors, {
 // Example: Rose brand
 export const roseTheme = stylex.createTheme(colors, {
   accent:        '#e11d48',  // Rose 600
-  accentFg:      '#ffffff',
+  onAccent:      '#ffffff',
   accentHover:   '#be123c',  // Rose 700
   accentActive:  '#9f1239',  // Rose 800
   bgSubtle:      '#fff1f2',  // Rose 50
@@ -418,7 +418,7 @@ const HC = '@media (forced-colors: active)';
 
 export const brandTheme = stylex.createTheme(colors, {
   accent:      { default: '#6366f1', [HC]: 'Highlight'     },
-  accentFg:    { default: '#ffffff', [HC]: 'HighlightText'  },
+  onAccent:    { default: '#ffffff', [HC]: 'HighlightText'  },
   accentHover: { default: '#4f46e5', [HC]: 'Highlight'      },
   borderFocus: { default: '#6366f1', [HC]: 'Highlight'      },
   bgSubtle:    { default: '#f5f3ff', [HC]: 'Canvas'         },

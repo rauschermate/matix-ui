@@ -48,7 +48,7 @@ export const claymorphicCharts: Theme<typeof charts> = stylex.createTheme(charts
 
 export const claymorphicColors: Theme<typeof colors> = stylex.createTheme(colors, {
   accent: { default: '#c96a4e', [DARK]: '#e88564' },
-  accentFg: { default: '#ffffff', [DARK]: '#1a0e07' },
+  onAccent: { default: '#ffffff', [DARK]: '#1a0e07' },
   accentHover: { default: '#d57a5f', [DARK]: '#ee9778' },
   accentActive: { default: '#b35a40', [DARK]: '#d4724f' },
   bgBase: { default: '#f5ece1', [DARK]: '#2c1d14' },

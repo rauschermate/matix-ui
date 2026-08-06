@@ -46,7 +46,7 @@ export const modernCharts: Theme<typeof charts> = stylex.createTheme(charts, {
 
 export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
   accent: { default: '#18181b', [DARK]: '#fafafa' },
-  accentFg: { default: '#fafafa', [DARK]: '#09090b' },
+  onAccent: { default: '#fafafa', [DARK]: '#09090b' },
   accentHover: { default: '#3f3f46', [DARK]: '#e4e4e7' },
   accentActive: { default: '#52525b', [DARK]: '#d4d4d8' },
   bgBase: { default: '#ffffff', [DARK]: '#09090b' },

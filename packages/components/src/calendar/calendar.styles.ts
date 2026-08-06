@@ -131,7 +131,7 @@ export const styles = stylex.create({
       default: colors.accent,
       ':hover': colors.accentHover,
     },
-    color: colors.accentFg,
+    color: colors.onAccent,
   },
 
   cellDisabled: {

@@ -114,7 +114,7 @@ export const claymorphicTheme: ThemeDefinition = {
         'inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 4px rgba(120, 70, 45, 0.18)',
       // Colors — warm terracotta accent on cream
       'colors.accent': '#c96a4e',
-      'colors.accentFg': '#ffffff',
+      'colors.onAccent': '#ffffff',
       'colors.accentHover': '#d57a5f',
       'colors.accentActive': '#b35a40',
       'colors.bgBase': '#f5ece1',
@@ -146,7 +146,7 @@ export const claymorphicTheme: ThemeDefinition = {
       'surface.innerGlow':
         'inset 0 2px 3px rgba(255, 200, 160, 0.12), inset 0 -3px 4px rgba(0, 0, 0, 0.5)',
       'colors.accent': '#e88564',
-      'colors.accentFg': '#1a0e07',
+      'colors.onAccent': '#1a0e07',
       'colors.accentHover': '#ee9778',
       'colors.accentActive': '#d4724f',
       'colors.bgBase': '#2c1d14',

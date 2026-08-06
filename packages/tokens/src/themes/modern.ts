@@ -30,7 +30,7 @@ export const modernTheme: ThemeDefinition = {
   tokens: {
     light: {
       'colors.accent': '#18181b',
-      'colors.accentFg': '#fafafa',
+      'colors.onAccent': '#fafafa',
       'colors.accentHover': '#3f3f46',
       'colors.accentActive': '#52525b',
       'colors.bgBase': '#ffffff',
@@ -49,7 +49,7 @@ export const modernTheme: ThemeDefinition = {
     },
     dark: {
       'colors.accent': '#fafafa',
-      'colors.accentFg': '#09090b',
+      'colors.onAccent': '#09090b',
       'colors.accentHover': '#e4e4e7',
       'colors.accentActive': '#d4d4d8',
       'colors.bgBase': '#09090b',
@@ -78,7 +78,7 @@ export const modernTheme: ThemeDefinition = {
         'colors.accentActive': (v) => adjustLightness(v, 0.2),
       },
     },
-    { type: 'color', key: 'accentFg', label: 'Primary foreground', token: 'colors.accentFg' },
+    { type: 'color', key: 'onAccent', label: 'Primary foreground', token: 'colors.onAccent' },
     { type: 'color', key: 'bgBase', label: 'Background', token: 'colors.bgBase' },
     { type: 'color', key: 'bgSubtle', label: 'Subtle background', token: 'colors.bgSubtle' },
     { type: 'color', key: 'fgBase', label: 'Text', token: 'colors.fgBase' },
@@ -131,7 +131,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#18181b',
       light: {
         'colors.accent': '#18181b',
-        'colors.accentFg': '#fafafa',
+        'colors.onAccent': '#fafafa',
         'colors.accentHover': '#3f3f46',
         'colors.accentActive': '#52525b',
         'colors.bgBase': '#ffffff',
@@ -142,7 +142,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         'colors.accent': '#fafafa',
-        'colors.accentFg': '#09090b',
+        'colors.onAccent': '#09090b',
         'colors.accentHover': '#e4e4e7',
         'colors.accentActive': '#d4d4d8',
         'colors.bgBase': '#09090b',
@@ -157,7 +157,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#2563eb',
       light: {
         'colors.accent': '#2563eb',
-        'colors.accentFg': '#ffffff',
+        'colors.onAccent': '#ffffff',
         'colors.accentHover': '#1d4ed8',
         'colors.accentActive': '#1e40af',
         'colors.bgBase': '#ffffff',
@@ -168,7 +168,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         'colors.accent': '#3b82f6',
-        'colors.accentFg': '#ffffff',
+        'colors.onAccent': '#ffffff',
         'colors.accentHover': '#60a5fa',
         'colors.accentActive': '#93bbfd',
         'colors.bgBase': '#020617',
@@ -183,7 +183,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#16a34a',
       light: {
         'colors.accent': '#16a34a',
-        'colors.accentFg': '#ffffff',
+        'colors.onAccent': '#ffffff',
         'colors.accentHover': '#15803d',
         'colors.accentActive': '#166534',
         'colors.bgBase': '#ffffff',
@@ -194,7 +194,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         'colors.accent': '#22c55e',
-        'colors.accentFg': '#ffffff',
+        'colors.onAccent': '#ffffff',
         'colors.accentHover': '#4ade80',
         'colors.accentActive': '#86efac',
         'colors.bgBase': '#052e16',
@@ -209,7 +209,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#ea580c',
       light: {
         'colors.accent': '#ea580c',
-        'colors.accentFg': '#ffffff',
+        'colors.onAccent': '#ffffff',
         'colors.accentHover': '#c2410c',
         'colors.accentActive': '#9a3412',
         'colors.bgBase': '#ffffff',
@@ -220,7 +220,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         'colors.accent': '#f97316',
-        'colors.accentFg': '#ffffff',
+        'colors.onAccent': '#ffffff',
         'colors.accentHover': '#fb923c',
         'colors.accentActive': '#fdba74',
         'colors.bgBase': '#1c1917',
@@ -235,7 +235,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#e11d48',
       light: {
         'colors.accent': '#e11d48',
-        'colors.accentFg': '#ffffff',
+        'colors.onAccent': '#ffffff',
         'colors.accentHover': '#be123c',
         'colors.accentActive': '#9f1239',
         'colors.bgBase': '#ffffff',
@@ -246,7 +246,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         'colors.accent': '#fb7185',
-        'colors.accentFg': '#1c1917',
+        'colors.onAccent': '#1c1917',
         'colors.accentHover': '#fda4af',
         'colors.accentActive': '#fecdd3',
         'colors.bgBase': '#171717',

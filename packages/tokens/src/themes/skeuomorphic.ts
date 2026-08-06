@@ -337,7 +337,7 @@ export const skeuomorphicTheme: ThemeDefinition = {
     light: {
       ...derivedSurface,
       'colors.accent': '#5a67d8',
-      'colors.accentFg': '#ffffff',
+      'colors.onAccent': '#ffffff',
       'colors.accentHover': accentHover('#5a67d8'),
       'colors.accentActive': accentActive('#5a67d8'),
       'colors.bgBase': '#e6e9f0',
@@ -349,7 +349,7 @@ export const skeuomorphicTheme: ThemeDefinition = {
     dark: {
       ...derivedSurface,
       'colors.accent': '#818cf8',
-      'colors.accentFg': '#1a1c24',
+      'colors.onAccent': '#1a1c24',
       'colors.accentHover': accentHover('#818cf8'),
       'colors.accentActive': accentActive('#818cf8'),
       'colors.bgBase': '#272a3c',

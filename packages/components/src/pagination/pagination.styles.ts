@@ -56,7 +56,7 @@ export const styles = stylex.create({
 
   linkActive: {
     backgroundColor: colors.accent,
-    color: colors.accentFg,
+    color: colors.onAccent,
     ':hover': {
       backgroundColor: colors.accentHover,
     },

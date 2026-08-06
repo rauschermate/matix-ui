@@ -247,7 +247,7 @@ export function CustomizePage() {
 
     // Add globals.css vars for site chrome
     if (baseTokens['colors.accent']) resolved['--accent'] = baseTokens['colors.accent'];
-    if (baseTokens['colors.accentFg']) resolved['--accent-fg'] = baseTokens['colors.accentFg'];
+    if (baseTokens['colors.onAccent']) resolved['--accent-fg'] = baseTokens['colors.onAccent'];
     if (baseTokens['colors.bgBase']) resolved['--bg-base'] = baseTokens['colors.bgBase'];
     if (baseTokens['colors.bgSubtle']) resolved['--bg-subtle'] = baseTokens['colors.bgSubtle'];
     if (baseTokens['colors.fgBase']) resolved['--fg-base'] = baseTokens['colors.fgBase'];
