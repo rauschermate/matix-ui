@@ -63,6 +63,8 @@ export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors
   // AAA-compliant semantic colors. Dark shades chosen for 7:1 on white.
   // Destructive: deep crimson #9b0000 = 7.1:1 on white
   destructive: '#9b0000',
+  destructiveHover: '#7a0000',
+  destructiveActive: '#5c0000',
   onDestructive: '#ffffff',
   destructiveBg: '#fff0f0',
 

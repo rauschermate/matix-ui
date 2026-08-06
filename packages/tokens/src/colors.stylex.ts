@@ -41,6 +41,8 @@ export const colors: VarGroup<{
   accentHover: string;
   accentActive: string;
   destructive: string;
+  destructiveHover: string;
+  destructiveActive: string;
   onDestructive: string;
   destructiveBg: string;
   success: string;
@@ -103,6 +105,16 @@ export const colors: VarGroup<{
   //   → #c41c1c passes AA (5.1:1). Dark: #f87171 on #09090b = 5.4:1 (AA).
   // success/warning/info: decorative fills or paired with explicit fg — not bare text.
   destructive: { default: `${seeds.destructive}`, [HC]: 'LinkText' },
+  destructiveHover: {
+    default: `color-mix(in oklch shorter hue, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklch shorter hue, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    [HC]: 'LinkText',
+  },
+  destructiveActive: {
+    default: `color-mix(in oklch shorter hue, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklch shorter hue, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    [HC]: 'LinkText',
+  },
   onDestructive: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
   destructiveBg: {
     default: `color-mix(in oklch shorter hue, ${seeds.destructive} 8%, #ffffff)`,

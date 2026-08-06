@@ -50,6 +50,8 @@ export const baseColorPalette: AppearancePalette = {
     'colors.accentActive': `color-mix(in oklch shorter hue, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
     // Semantic
     'colors.destructive': `${seeds.destructive}`,
+    'colors.destructiveHover': `color-mix(in oklch shorter hue, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    'colors.destructiveActive': `color-mix(in oklch shorter hue, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
     'colors.onDestructive': '#ffffff',
     'colors.destructiveBg': `color-mix(in oklch shorter hue, ${seeds.destructive} 8%, #ffffff)`,
     'colors.success': `${seeds.success}`,
@@ -94,6 +96,8 @@ export const baseColorPalette: AppearancePalette = {
     'colors.accentActive': `color-mix(in oklch shorter hue, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     // Semantic
     'colors.destructive': `${seeds.destructive}`,
+    'colors.destructiveHover': `color-mix(in oklch shorter hue, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    'colors.destructiveActive': `color-mix(in oklch shorter hue, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     'colors.onDestructive': '#09090b',
     'colors.destructiveBg': `color-mix(in oklch shorter hue, ${seeds.destructive} 32%, #000000)`,
     'colors.success': `${seeds.success}`,

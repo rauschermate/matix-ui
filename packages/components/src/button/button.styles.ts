@@ -170,15 +170,10 @@ export const styles = stylex.create({
   destructive: {
     backgroundColor: {
       default: colors.destructive,
-      ':hover': colors.destructive,
-      ':active': colors.destructive,
+      ':hover': colors.destructiveHover,
+      ':active': colors.destructiveActive,
     },
     color: colors.onDestructive,
-    filter: {
-      default: 'none',
-      ':hover': 'brightness(0.92)',
-      ':active': 'brightness(0.85)',
-    },
   },
 
   // ── Sizes ──
