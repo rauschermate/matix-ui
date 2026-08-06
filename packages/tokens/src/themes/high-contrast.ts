@@ -68,17 +68,14 @@ export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors
 
   // Success: deep forest green #145214 = 7.5:1 on white
   success: '#145214',
-  onSuccess: '#ffffff',
   successBg: '#f0fff0',
 
   // Warning: deep amber #6b3800 = 7.2:1 on white
   warning: '#6b3800',
-  onWarning: '#ffffff',
   warningBg: '#fffbeb',
 
   // Info: deep navy #003087 = 8.6:1 on white
   info: '#003087',
-  onInfo: '#ffffff',
   infoBg: '#f0f4ff',
 
   // ─── Borders ─────────────────────────────────────────────────────────────

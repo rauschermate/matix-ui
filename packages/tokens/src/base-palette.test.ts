@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { describe, it, expect } from 'vitest';
 import { baseColorPalette } from './base-palette';
+import { seeds } from './seeds.stylex';
 
 /**
  * Guards the appearance floor against drift from the source token files. Parses
@@ -9,24 +10,44 @@ import { baseColorPalette } from './base-palette';
  * plus the appearance-varying surface tokens. If a value or the token set in
  * colors.stylex.ts / surface.stylex.ts changes, this fails until the floor is
  * updated — otherwise the appearance toggle would leak the stale/OS value.
+ *
+ * Values may be template literals over the seed vars (`${seeds.accent}` in
+ * source). The floor builds its values from the same templates, so parsed
+ * source values are normalized by substituting each `${seeds.<name>}` with the
+ * compiled var reference before comparing.
  */
 function parseTokens(relPath: string): Record<string, { light: string; dark: string }> {
   const src = readFileSync(new URL(relPath, import.meta.url), 'utf-8');
   // Only the defineVars body — skip the `VarGroup<{ name: string }>` annotation.
   const body = src.slice(src.indexOf('defineVars({'));
   const out: Record<string, { light: string; dark: string }> = {};
-  const re = /^\s*([a-zA-Z0-9]+):\s*(?:\{([^}]*)\}|'([^']*)')\s*,?\s*$/gm;
+
+  const normalize = (v: string) =>
+    v.replace(/\$\{seeds\.([a-zA-Z0-9]+)\}/g, (_m, name: string) =>
+      String((seeds as unknown as Record<string, string>)[name]),
+    );
+  const pick = (m: RegExpMatchArray | null) => {
+    if (!m) return null;
+    const raw = m[1] ?? m[2];
+    return raw == null ? null : normalize(raw);
+  };
+
+  // Entries start at two-space indent. A chunk runs to the next entry or the
+  // closing `});` — values never contain a newline followed by an entry key.
+  // String literals may be '…' or `…`; only the latter can contain `${…}`.
+  const entryRe = /^ {2}([a-zA-Z0-9]+): ([\s\S]*?)(?=\n {2}[a-zA-Z0-9]+: |\n\}\);)/gm;
   let m: RegExpExecArray | null;
-  while ((m = re.exec(body)) !== null) {
-    const [, name, objBody, singleVal] = m;
-    if (singleVal != null) {
-      out[name] = { light: singleVal, dark: singleVal };
-      continue;
+  while ((m = entryRe.exec(body)) !== null) {
+    const [, name, chunk] = m;
+    if (chunk.trimStart().startsWith('{')) {
+      const light = pick(chunk.match(/default:\s*(?:'([^']*)'|`([^`]*)`)/));
+      if (light == null) continue;
+      const dark = pick(chunk.match(/\[DARK\]:\s*(?:'([^']*)'|`([^`]*)`)/));
+      out[name] = { light, dark: dark ?? light };
+    } else {
+      const single = pick(chunk.trim().match(/^(?:'([^']*)'|`([^`]*)`)/));
+      if (single != null) out[name] = { light: single, dark: single };
     }
-    const def = objBody.match(/default:\s*'([^']*)'/);
-    if (!def) continue;
-    const dark = objBody.match(/\[DARK\]:\s*'([^']*)'/);
-    out[name] = { light: def[1], dark: dark ? dark[1] : def[1] };
   }
   return out;
 }

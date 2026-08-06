@@ -1,11 +1,19 @@
 import * as stylex from '@stylexjs/stylex';
 import type { VarGroup } from '@stylexjs/stylex';
+import { seeds } from './seeds.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
 const HC = '@media (forced-colors: active)';
 
 /**
  * Matix UI color tokens — zinc-based neutral palette.
+ *
+ * SEED CONTRACT: the accent and semantic families derive from one seed each
+ * (see `seeds.stylex.ts`). Interactive states and tinted backgrounds are
+ * `color-mix(in oklch shorter hue, …)` expressions over the seed var, so a
+ * theme that overrides a seed re-colors the whole family — hover, active,
+ * tinted bg — without touching the derived tokens. Derived tokens can still
+ * be pinned individually when a design needs special treatment.
  *
  * All foreground/background pairs are verified against WCAG 2.1:
  *   - AA text (4.5:1): fgBase, fgSubtle on their respective backgrounds
@@ -36,13 +44,10 @@ export const colors: VarGroup<{
   onDestructive: string;
   destructiveBg: string;
   success: string;
-  onSuccess: string;
   successBg: string;
   warning: string;
-  onWarning: string;
   warningBg: string;
   info: string;
-  onInfo: string;
   infoBg: string;
   border: string;
   borderSubtle: string;
@@ -68,33 +73,63 @@ export const colors: VarGroup<{
   fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
 
   // ─── Accent ────────────────────────────────────────────────────────────────
-  // Zinc-950 (near-black) as primary accent in light; zinc-50 (near-white) in dark.
-  // This gives maximum contrast with white fg (18.1:1 / 19.6:1) — AAA.
-  accent: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
+  // Seed: zinc-950 (near-black) in light; zinc-50 (near-white) in dark —
+  // maximum contrast with the on-color (18.1:1 / 19.6:1, AAA).
+  //
+  // Hover/active mix the seed toward an anchor the browser picks per seed:
+  // `oklch(from <seed> clamp(0, (T - l) * infinity, 1) 0 h)` collapses to
+  // white when the seed's lightness is below T and black above it. In light
+  // appearance T=0.35 — mid and vivid accents darken on hover, only
+  // near-black ones lighten (they can't go darker). In dark appearance
+  // T=0.80 — accents lighten, only near-white ones darken. This matches the
+  // direction of every hand-designed preset ramp.
+  accent: { default: `${seeds.accent}`, [HC]: 'Highlight' },
   onAccent: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'HighlightText' },
-  accentHover: { default: '#27272a', [DARK]: '#e4e4e7', [HC]: 'Highlight' },
-  accentActive: { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'Highlight' },
+  accentHover: {
+    default: `color-mix(in oklch shorter hue, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklch shorter hue, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    [HC]: 'Highlight',
+  },
+  accentActive: {
+    default: `color-mix(in oklch shorter hue, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklch shorter hue, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    [HC]: 'Highlight',
+  },
 
   // ─── Semantic ──────────────────────────────────────────────────────────────
-  // destructive: was #ef4444 in light (fails AA at 3.8:1 on white).
+  // One seed per family (seeds.stylex.ts); the tinted bg derives from it:
+  // a whisper of seed in white on light, a deeper steep in black on dark.
+  // destructive seed: was #ef4444 in light (fails AA at 3.8:1 on white).
   //   → #c41c1c passes AA (5.1:1). Dark: #f87171 on #09090b = 5.4:1 (AA).
-  // success/warning/info: only used as decorative fills or with white fg — not bare text.
-  //   Foreground variants (onDestructive etc.) ensure accessible text on top.
-  destructive: { default: '#c41c1c', [DARK]: '#f87171', [HC]: 'LinkText' },
+  // success/warning/info: decorative fills or paired with explicit fg — not bare text.
+  destructive: { default: `${seeds.destructive}`, [HC]: 'LinkText' },
   onDestructive: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
-  destructiveBg: { default: '#fef2f2', [DARK]: '#2d1a1a', [HC]: 'Canvas' },
+  destructiveBg: {
+    default: `color-mix(in oklch shorter hue, ${seeds.destructive} 8%, #ffffff)`,
+    [DARK]: `color-mix(in oklch shorter hue, ${seeds.destructive} 32%, #000000)`,
+    [HC]: 'Canvas',
+  },
 
-  success: { default: '#166534', [DARK]: '#4ade80', [HC]: 'LinkText' },
-  onSuccess: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
-  successBg: { default: '#f0fdf4', [DARK]: '#14281e', [HC]: 'Canvas' },
+  success: { default: `${seeds.success}`, [HC]: 'LinkText' },
+  successBg: {
+    default: `color-mix(in oklch shorter hue, ${seeds.success} 8%, #ffffff)`,
+    [DARK]: `color-mix(in oklch shorter hue, ${seeds.success} 32%, #000000)`,
+    [HC]: 'Canvas',
+  },
 
-  warning: { default: '#92400e', [DARK]: '#fbbf24', [HC]: 'LinkText' },
-  onWarning: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
-  warningBg: { default: '#fffbeb', [DARK]: '#29200a', [HC]: 'Canvas' },
+  warning: { default: `${seeds.warning}`, [HC]: 'LinkText' },
+  warningBg: {
+    default: `color-mix(in oklch shorter hue, ${seeds.warning} 8%, #ffffff)`,
+    [DARK]: `color-mix(in oklch shorter hue, ${seeds.warning} 32%, #000000)`,
+    [HC]: 'Canvas',
+  },
 
-  info: { default: '#1e40af', [DARK]: '#60a5fa', [HC]: 'LinkText' },
-  onInfo: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
-  infoBg: { default: '#eff6ff', [DARK]: '#0f1e38', [HC]: 'Canvas' },
+  info: { default: `${seeds.info}`, [HC]: 'LinkText' },
+  infoBg: {
+    default: `color-mix(in oklch shorter hue, ${seeds.info} 8%, #ffffff)`,
+    [DARK]: `color-mix(in oklch shorter hue, ${seeds.info} 32%, #000000)`,
+    [HC]: 'Canvas',
+  },
 
   // ─── Borders ───────────────────────────────────────────────────────────────
   // borderFocus uses a 2px outline — 3:1 against bgBase meets WCAG 1.4.11.

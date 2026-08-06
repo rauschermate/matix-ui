@@ -1,0 +1,194 @@
+/**
+ * Color derivation for matix/ui themes.
+ *
+ * Every derived color is a CSS `color-mix(in oklch shorter hue, …)` string —
+ * the browser does the math at paint time, so expressions stay valid for any
+ * seed a user picks and keep tracking `var()` references they contain.
+ * JavaScript is only used to make *discrete* choices CSS can't express across
+ * two candidate tokens: which direction a hover ramp moves, and which
+ * foreground a fill needs. Those decisions read the seed's OKLab lightness at
+ * derive time (customize page / theme authoring), never at paint time.
+ *
+ * The percentages below are calibrated so that deriving from the zinc seed
+ * (#71717a) reproduces the hand-designed zinc palette in `colors.stylex.ts`
+ * within ~1 lightness point. Stock presets pin their designed values on top,
+ * so derivation only takes over when a user picks a custom seed.
+ */
+
+const SPACE = 'in oklch shorter hue';
+const WHITE = '#ffffff';
+const BLACK = '#000000';
+
+/** `color-mix(in oklch shorter hue, seed keep%, anchor)` */
+export function mix(seed: string, keepPct: number, anchor: string): string {
+  return `color-mix(${SPACE}, ${seed} ${keepPct}%, ${anchor})`;
+}
+
+/**
+ * OKLab/OKLCH lightness of a `#rgb`/`#rrggbb` color, in [0, 1].
+ * Non-hex input (named colors, color functions from the free-text field)
+ * returns 0.5 so downstream direction choices stay sane.
+ */
+export function oklabLightness(hex: string): number {
+  let h = hex.trim().replace(/^#/, '');
+  if (h.length === 3) h = h.replace(/./g, (c) => c + c);
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return 0.5;
+  const lin = (i: number) => {
+    const c = parseInt(h.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  };
+  const r = lin(0);
+  const g = lin(2);
+  const b = lin(4);
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+}
+
+// ─── Interactive states ───────────────────────────────────────────────────────
+
+/**
+ * Hover/active ramp for a solid fill.
+ *
+ * Direction rule (matches every hand-designed preset ramp): darken on light
+ * appearance, lighten on dark appearance — hover moves the fill toward the
+ * page's foreground so it gains contrast against the surface. Seeds too close
+ * to an extreme to move that way clamp to the only available direction.
+ */
+export function accentStates(seed: string, isDark: boolean): { hover: string; active: string } {
+  const l = oklabLightness(seed);
+  let anchor: string;
+  if (l > 0.8) anchor = BLACK;
+  else if (l < 0.25) anchor = WHITE;
+  else anchor = isDark ? WHITE : BLACK;
+  return { hover: mix(seed, 88, anchor), active: mix(seed, 78, anchor) };
+}
+
+/**
+ * Readable text for content sitting ON a solid seed-colored fill.
+ * Flips between the fgBase/fgInverse pair: light fills get the dark one,
+ * dark fills get the light one. (Which token holds "dark" depends on the
+ * appearance, hence the isDark switch.)
+ *
+ * References the stable `--colors-fg-*` hook aliases rather than hashed
+ * StyleX names — importing the compiled token module here would drag the
+ * StyleX runtime into plain-node consumers (the theme-css generator).
+ * Fallbacks are the zinc value for the current appearance.
+ */
+export function contrastText(seed: string, isDark: boolean): string {
+  const needsDarkText = oklabLightness(seed) >= 0.65;
+  const fgBase = `var(--colors-fg-base, ${isDark ? '#fafafa' : '#09090b'})`;
+  const fgInverse = `var(--colors-fg-inverse, ${isDark ? '#09090b' : '#fafafa'})`;
+  const darkText = isDark ? fgInverse : fgBase;
+  const lightText = isDark ? fgBase : fgInverse;
+  return needsDarkText ? darkText : lightText;
+}
+
+// ─── Primary scale ────────────────────────────────────────────────────────────
+
+/**
+ * Tailwind-style 50…950 scale derived from one seed, emitted as
+ * `--mtx-primary-<step>` custom properties. 50 is always the lightest step
+ * regardless of seed lightness. Percentages approximate Tailwind's lightness
+ * spacing (calibrated against blue-500).
+ */
+const SCALE: ReadonlyArray<readonly [number, number, string]> = [
+  [50, 8, WHITE],
+  [100, 20, WHITE],
+  [200, 34, WHITE],
+  [300, 53, WHITE],
+  [400, 76, WHITE],
+  [500, 100, WHITE],
+  [600, 88, BLACK],
+  [700, 78, BLACK],
+  [800, 68, BLACK],
+  [900, 60, BLACK],
+  [950, 45, BLACK],
+];
+
+export function primaryScale(seed: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [step, pct, anchor] of SCALE) {
+    out[`--mtx-primary-${step}`] = pct === 100 ? seed : mix(seed, pct, anchor);
+  }
+  return out;
+}
+
+// ─── Neutrals from one base seed ─────────────────────────────────────────────
+
+/**
+ * The full neutral ramp (backgrounds, foregrounds, borders, surface) derived
+ * from a single base seed — the palette's hue carrier, conceptually the
+ * mid-gray (zinc-500 for the stock look). Percentages reproduce zinc when
+ * seeded with #71717a.
+ */
+export function neutrals(seed: string, isDark: boolean): Record<string, string> {
+  if (!isDark) {
+    const bgBase = mix(seed, 3, WHITE);
+    const bgSubtle = mix(seed, 7, WHITE);
+    const bgMuted = mix(seed, 17, WHITE);
+    return {
+      'colors.bgBase': bgBase,
+      'colors.bgSubtle': bgSubtle,
+      'colors.bgMuted': bgMuted,
+      'colors.bgInverse': mix(seed, 24, BLACK),
+      'colors.fgBase': mix(seed, 24, BLACK),
+      'colors.fgSubtle': mix(seed, 68, BLACK),
+      'colors.fgMuted': seed,
+      'colors.fgInverse': mix(seed, 3, WHITE),
+      'colors.border': bgMuted,
+      'colors.borderSubtle': bgSubtle,
+      'colors.borderStrong': mix(seed, 64, WHITE),
+      'surface.bg': bgBase,
+      'surface.bgSubtle': bgSubtle,
+      'surface.borderColor': bgMuted,
+    };
+  }
+  const bgBase = mix(seed, 24, BLACK);
+  const bgSubtle = mix(seed, 34, BLACK);
+  const bgMuted = mix(seed, 45, BLACK);
+  return {
+    'colors.bgBase': bgBase,
+    'colors.bgSubtle': bgSubtle,
+    'colors.bgMuted': bgMuted,
+    'colors.bgInverse': mix(seed, 3, WHITE),
+    'colors.fgBase': mix(seed, 3, WHITE),
+    'colors.fgSubtle': mix(seed, 27, WHITE),
+    'colors.fgMuted': mix(seed, 64, WHITE),
+    'colors.fgInverse': bgBase,
+    'colors.border': bgMuted,
+    'colors.borderSubtle': bgSubtle,
+    'colors.borderStrong': mix(seed, 80, BLACK),
+    'surface.bg': bgBase,
+    'surface.bgSubtle': bgSubtle,
+    'surface.borderColor': bgMuted,
+  };
+}
+
+// ─── Prebuilt derive maps for theme controls ─────────────────────────────────
+
+type DeriveFn = (value: string, isDark: boolean) => string;
+
+const NEUTRAL_KEYS = Object.keys(neutrals('#71717a', false));
+
+/** Derive map for a "Base" color control: the entire neutral ramp. */
+export function neutralDeriveMap(): Record<string, DeriveFn> {
+  return Object.fromEntries(
+    NEUTRAL_KEYS.map((key) => [key, (v: string, isDark: boolean) => neutrals(v, isDark)[key]]),
+  );
+}
+
+/** Derive map for a "Primary" color control: states, on-color, 50–950 scale. */
+export function primaryDeriveMap(): Record<string, DeriveFn> {
+  const scaleEntries = SCALE.map(([step]) => [
+    `--mtx-primary-${step}`,
+    (v: string) => primaryScale(v)[`--mtx-primary-${step}`],
+  ]);
+  return {
+    'colors.accentHover': (v, isDark) => accentStates(v, isDark).hover,
+    'colors.accentActive': (v, isDark) => accentStates(v, isDark).active,
+    'colors.onAccent': (v, isDark) => contrastText(v, isDark),
+    ...Object.fromEntries(scaleEntries),
+  };
+}

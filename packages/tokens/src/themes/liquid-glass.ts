@@ -1,13 +1,6 @@
 import type { ThemeDefinition } from './types';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 
-function hexToRgb(hex: string): string {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  return `${r}, ${g}, ${b}`;
-}
-
 /**
  * Component hooks. Extracted from the docs app's globals.css so the theme works
  * for a consumer who imports the stylesheet — see ThemeHooks in ./types.
@@ -263,10 +256,8 @@ export const liquidGlassTheme: ThemeDefinition = {
       label: 'Glass Tint',
       token: 'colors.accent',
       derive: {
-        'colors.accentHover': (v) => {
-          const rgb = hexToRgb(v);
-          return `rgba(${rgb}, 0.85)`;
-        },
+        // Same 15% translucency as the old rgba fade, expressed as a mix.
+        'colors.accentHover': (v) => `color-mix(in oklch shorter hue, ${v} 85%, transparent)`,
       },
     },
     {

@@ -5,11 +5,7 @@ import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
-import type {
-  ThemeDefinition,
-  ThemeSliderControl,
-  ThemeColorControl,
-} from '@matix/tokens/themes/types';
+import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
@@ -96,17 +92,28 @@ function composeTokens(
   for (const control of theme.controls) {
     const value = state.values[control.key];
     if (value === undefined) continue;
+
+    // Color controls run their derivation even while deferred to a preset —
+    // off the preset's seed — so a preset only has to pin the seed and any
+    // token it deliberately designs; everything else follows the formula.
+    // A preset pin on a derived token stands until the user moves the seed.
+    if (control.type === 'color' && typeof value === 'string') {
+      const deferred = deferredToPreset.has(control.token);
+      const seedValue = deferred ? presetTokens[control.token] : value;
+      if (!deferred) tokens[control.token] = value;
+      if (control.derive && typeof seedValue === 'string' && seedValue !== '') {
+        for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
+          if (!state.touched[control.key] && presetTokens[derivedToken] !== undefined) continue;
+          tokens[derivedToken] = deriveFn(seedValue, isDark);
+        }
+      }
+      continue;
+    }
+
     const writes = controlTokens(control);
     if (writes.length > 0 && writes.every((t) => deferredToPreset.has(t))) continue;
 
-    if (control.type === 'color' && typeof value === 'string') {
-      tokens[control.token] = value;
-      if (control.derive) {
-        for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
-          tokens[derivedToken] = deriveFn(value);
-        }
-      }
-    } else if (control.type === 'slider' && typeof value === 'number') {
+    if (control.type === 'slider' && typeof value === 'number') {
       for (const [tokenKey, transformFn] of Object.entries(control.tokens)) {
         tokens[tokenKey] = transformFn(value);
       }

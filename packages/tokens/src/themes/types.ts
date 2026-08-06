@@ -66,10 +66,21 @@ export interface ThemeColorControl {
   type: 'color';
   key: string;
   label: string;
-  /** Semantic token key this control maps to */
+  /**
+   * Semantic token key this control maps to. A raw `--mtx-*` custom property
+   * is also valid — used for pure seeds (`--mtx-base`) that exist only to be
+   * derived from and don't map to a StyleX token themselves.
+   */
   token: string;
-  /** Additional tokens to auto-derive (e.g., hover/active from accent) */
-  derive?: Record<string, (value: string) => string>;
+  /**
+   * Tokens auto-derived from this control's value (hover/active states,
+   * on-colors, the neutral ramp). Derivation runs off the effective seed —
+   * the user's pick, or the active preset's — and a preset that pins a
+   * derived token keeps its pin until the user takes over the seed control.
+   * Emit `color-mix(in oklch shorter hue, …)` expressions; JS only decides
+   * discrete direction choices (see `derive.ts`).
+   */
+  derive?: Record<string, (value: string, isDark: boolean) => string>;
 }
 
 export interface ThemeSliderControl {

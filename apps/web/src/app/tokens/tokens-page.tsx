@@ -166,11 +166,6 @@ const COLOR_GROUPS: ColorGroup[] = [
         items: [
           { name: 'Default', ref: 'colors.success', cssVar: colors.success as unknown as string },
           {
-            name: 'Foreground',
-            ref: 'colors.onSuccess',
-            cssVar: colors.onSuccess as unknown as string,
-          },
-          {
             name: 'Background',
             ref: 'colors.successBg',
             cssVar: colors.successBg as unknown as string,
@@ -182,11 +177,6 @@ const COLOR_GROUPS: ColorGroup[] = [
         items: [
           { name: 'Default', ref: 'colors.warning', cssVar: colors.warning as unknown as string },
           {
-            name: 'Foreground',
-            ref: 'colors.onWarning',
-            cssVar: colors.onWarning as unknown as string,
-          },
-          {
             name: 'Background',
             ref: 'colors.warningBg',
             cssVar: colors.warningBg as unknown as string,
@@ -197,7 +187,6 @@ const COLOR_GROUPS: ColorGroup[] = [
         title: 'Info',
         items: [
           { name: 'Default', ref: 'colors.info', cssVar: colors.info as unknown as string },
-          { name: 'Foreground', ref: 'colors.onInfo', cssVar: colors.onInfo as unknown as string },
           { name: 'Background', ref: 'colors.infoBg', cssVar: colors.infoBg as unknown as string },
         ],
       },

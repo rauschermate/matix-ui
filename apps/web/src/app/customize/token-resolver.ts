@@ -7,6 +7,7 @@
  */
 
 import { colors } from '@matix/tokens/colors.stylex';
+import { seeds } from '@matix/tokens/seeds.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
@@ -34,6 +35,7 @@ function buildMap(prefix: string, tokenGroup: TokenRef): Record<string, string> 
 /** Maps semantic keys to compiled CSS variable names */
 export const TOKEN_MAP: Record<string, string> = {
   ...buildMap('colors', colors as unknown as TokenRef),
+  ...buildMap('seeds', seeds as unknown as TokenRef),
   ...buildMap('spacing', spacing as unknown as TokenRef),
   ...buildMap('radii', radii as unknown as TokenRef),
   ...buildMap('shadows', shadows as unknown as TokenRef),

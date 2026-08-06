@@ -326,8 +326,8 @@ const derivedSurface: Record<string, string> = {
 };
 
 /** Hover/active shift toward `--mtx-skeu-shift`, which flips per appearance. */
-const accentHover = (v: string) => `color-mix(in oklab, ${v} 88%, var(--mtx-skeu-shift))`;
-const accentActive = (v: string) => `color-mix(in oklab, ${v} 76%, var(--mtx-skeu-shift))`;
+const accentHover = (v: string) => `color-mix(in oklch shorter hue, ${v} 88%, var(--mtx-skeu-shift))`;
+const accentActive = (v: string) => `color-mix(in oklch shorter hue, ${v} 76%, var(--mtx-skeu-shift))`;
 
 export const skeuomorphicTheme: ThemeDefinition = {
   id: 'skeuomorphic',
