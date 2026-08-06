@@ -39,6 +39,12 @@ jobs:
       - name: Theme CSS up to date
         run: bun run gen:theme-css:check
 
+      # The appearance floor is generated from the token sources — a token
+      # change without regenerating would leak the OS value under the
+      # data-appearance toggle.
+      - name: Base palette up to date
+        run: bun run gen:base-palette:check
+
   test:
     name: Test
     runs-on: ubuntu-latest
