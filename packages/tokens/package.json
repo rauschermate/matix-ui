@@ -76,19 +76,35 @@
       "development": "./src/themes/modern.ts",
       "default": "./src/themes/modern.ts"
     },
+    "./themes/modern.theme": {
+      "development": "./src/themes/modern.theme.ts",
+      "default": "./src/themes/modern.theme.ts"
+    },
     "./themes/liquid-glass": {
       "development": "./src/themes/liquid-glass.ts",
       "default": "./src/themes/liquid-glass.ts"
+    },
+    "./themes/liquid-glass.theme": {
+      "development": "./src/themes/liquid-glass.theme.ts",
+      "default": "./src/themes/liquid-glass.theme.ts"
     },
     "./themes/liquid-glass.css": "./src/themes/liquid-glass.css",
     "./themes/skeuomorphic": {
       "development": "./src/themes/skeuomorphic.ts",
       "default": "./src/themes/skeuomorphic.ts"
     },
+    "./themes/skeuomorphic.theme": {
+      "development": "./src/themes/skeuomorphic.theme.ts",
+      "default": "./src/themes/skeuomorphic.theme.ts"
+    },
     "./themes/skeuomorphic.css": "./src/themes/skeuomorphic.css",
     "./themes/claymorphic": {
       "development": "./src/themes/claymorphic.ts",
       "default": "./src/themes/claymorphic.ts"
+    },
+    "./themes/claymorphic.theme": {
+      "development": "./src/themes/claymorphic.theme.ts",
+      "default": "./src/themes/claymorphic.theme.ts"
     },
     "./themes/claymorphic.css": "./src/themes/claymorphic.css"
   },

@@ -1,21 +1,32 @@
 /**
- * Emit each theme's `hooks` as a stylesheet the package exports.
+ * Emit the two shippable halves of every theme, from its definition.
  *
- * Themes carry two kinds of value. Semantic `tokens` resolve to compiled StyleX
- * variables and are applied by the docs app's runtime — JS-only, by nature. But
- * the `--mtx-*` component hooks can't work that way: Button, Field, Switch,
- * Slider and Progress read them as string literals in their StyleX styles
- * precisely so themes authored outside the compiler can set them, and nothing
- * in the packages applies theme values at runtime. Without a stylesheet, a
- * consumer who installs @matix/tokens gets a theme object nobody applies and
- * completely flat controls.
+ * A theme has to reach components through two different mechanisms, and
+ * neither one covers both:
  *
- * So the theme definition stays the single source of truth and this script
- * emits the CSS. Selectors are attribute-scoped rather than `:root`-anchored so
- * a theme applies to a subtree (the customize preview pane) as readily as to
- * the page.
+ *   <id>.css        The `--mtx-*` component hooks, from the theme's `hooks`
+ *                   map. Button, Field, Switch, Slider and Progress read these
+ *                   as string literals precisely so themes authored outside
+ *                   the StyleX compiler can set them. Selectors are
+ *                   attribute-scoped rather than `:root`-anchored, so a theme
+ *                   applies to a subtree (a preview pane) as readily as to the
+ *                   page.
  *
- *   bun run gen:theme-css           write packages/tokens/src/themes/<id>.css
+ *   <id>.theme.ts   `stylex.createTheme()` overrides, from the theme's
+ *                   `tokens` map. Surface components — Card, Dialog, Popover,
+ *                   Menu, Toast, Drawer, Select — read StyleX tokens, whose
+ *                   names are hashed and build-specific. No static CSS can set
+ *                   those, so they need a compile-time theme resolved in the
+ *                   consumer's own build.
+ *
+ * Nothing in the packages applies theme values at runtime — only the docs app
+ * does, via inline styles. Without both artifacts a consumer installing
+ * @matix/tokens gets a theme object nobody applies: flat controls from the
+ * first gap, white surfaces from the second.
+ *
+ * The theme definition stays the single source of truth for both.
+ *
+ *   bun run gen:theme-css           write packages/tokens/src/themes/<id>.{css,theme.ts}
  *   bun run gen:theme-css --check   exit 1 if any file is out of date (CI)
  */
 
@@ -99,6 +110,114 @@ function render(theme, sourceFile, exportName) {
   return `${parts.join('\n')}\n`;
 }
 
+/** Semantic token group → the module its VarGroup lives in. */
+const VAR_GROUPS = {
+  colors: 'colors.stylex',
+  surface: 'surface.stylex',
+  radii: 'radii.stylex',
+  shadows: 'shadows.stylex',
+  charts: 'charts.stylex',
+};
+
+const camel = (id) => id.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+const quote = (v) => `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+
+/**
+ * Render a theme's semantic tokens as `stylex.createTheme()` calls.
+ *
+ * The `--mtx-*` stylesheet themes Button, Field, Switch, Slider and Progress,
+ * but it can't touch anything reading a StyleX token — `defineVars` names are
+ * hashed and build-specific, so no static CSS can set them. That left Card,
+ * Dialog, Popover, Menu, Toast, Drawer and the Select/Combobox dropdowns at
+ * their default white for anyone outside the docs app, whose runtime writes
+ * the hashed names as inline styles.
+ *
+ * `createTheme` is the mechanism that does reach them: it resolves the hashes
+ * at compile time in the consumer's own build. Dark values ride along as a
+ * `prefers-color-scheme` condition, matching how the base tokens already
+ * declare theirs.
+ */
+function renderTheme(theme, moduleName) {
+  const light = theme.tokens.light;
+  const dark = theme.tokens.dark;
+  const keys = [...new Set([...Object.keys(light), ...Object.keys(dark)])].filter(
+    // Raw hook vars aren't StyleX tokens; they ship in the stylesheet instead.
+    (k) => !k.startsWith('--') && VAR_GROUPS[k.slice(0, k.indexOf('.'))],
+  );
+
+  const byGroup = {};
+  for (const key of keys) {
+    const dot = key.indexOf('.');
+    (byGroup[key.slice(0, dot)] ??= []).push(key.slice(dot + 1));
+  }
+
+  const used = Object.keys(byGroup).sort();
+  if (used.length === 0) return null;
+
+  const name = camel(theme.id);
+  const imports = used.map((g) => `import { ${g} } from '../${VAR_GROUPS[g]}';`).join('\n');
+
+  const themes = used.map((group) => {
+    const decls = byGroup[group]
+      .map((prop) => {
+        const key = `${group}.${prop}`;
+        const l = light[key] ?? dark[key];
+        const d = dark[key] ?? light[key];
+        const value = l === d ? quote(l) : `{ default: ${quote(l)}, [DARK]: ${quote(d)} }`;
+        return `  ${quote(prop)}: ${value},`;
+      })
+      .join('\n');
+    const varName = `${name}${group[0].toUpperCase()}${group.slice(1)}`;
+    return {
+      varName,
+      code: `export const ${varName}: Theme<typeof ${group}> = stylex.createTheme(${group}, {\n${decls}\n});`,
+    };
+  });
+
+  const tupleType = used.map((g) => `Theme<typeof ${g}>`).join(', ');
+
+  return `/**
+ * GENERATED FILE — DO NOT EDIT.
+ *
+ * Source: ${moduleName}.ts
+ * Regenerate: bun run gen:theme-css
+ *
+ * StyleX token overrides for the ${theme.name} theme — the half of the theme
+ * that static CSS cannot express, because \`defineVars\` names are hashed at
+ * compile time. Surface components (Card, Dialog, Popover, Menu, Toast,
+ * Drawer, Select) read those tokens, so without this they stay unthemed.
+ *
+ * Apply it alongside the stylesheet, on the same element or an ancestor —
+ * both are needed, and the values here reference variables the stylesheet
+ * defines:
+ *
+ *   import '@matix/tokens/themes/${theme.id}.css';
+ *   import { ${name}Tokens } from '@matix/tokens/themes/${theme.id}.theme';
+ *
+ *   <div data-theme="${theme.id}" {...stylex.props(...${name}Tokens)}>
+ *
+ * The \`data-theme\` attribute activates the stylesheet's \`--mtx-*\` hooks;
+ * the class activates these token overrides. Dark mode follows
+ * \`prefers-color-scheme\`, as the base tokens do.
+ *
+ * Note: createTheme has strict static analysis — import this module directly,
+ * never through a barrel, or the compiler won't resolve it.
+ */
+import * as stylex from '@stylexjs/stylex';
+import type { Theme } from '@stylexjs/stylex';
+${imports}
+
+const DARK = '@media (prefers-color-scheme: dark)';
+
+${themes.map((t) => t.code).join('\n\n')}
+
+/** Convenience tuple — spread into stylex.props(). */
+export const ${name}Tokens: readonly [${tupleType}] = [
+${themes.map((t) => `  ${t.varName},`).join('\n')}
+];
+`;
+}
+
 /**
  * Run the repo formatter over a file. oxfmt formats CSS as well as TS, so
  * output that skipped this would fail CI's format check — and "fixing" it by
@@ -129,13 +248,13 @@ function format(path) {
 }
 
 /** Render → format, without committing to the real file. */
-function renderFormatted(theme, moduleName, exportName) {
+function renderFormatted(content, id, extension) {
   // Not a dotfile: formatters and linters routinely skip hidden paths, and a
   // silently-skipped scratch file would make the check compare against
   // unformatted output.
-  const scratch = join(themesDir, `${theme.id}.generated-check.css`);
+  const scratch = join(themesDir, `${id}.generated-check.${extension}`);
   try {
-    writeFileSync(scratch, render(theme, `${moduleName}.ts`, exportName));
+    writeFileSync(scratch, content);
     return format(scratch);
   } finally {
     rmSync(scratch, { force: true });
@@ -146,6 +265,19 @@ const check = process.argv.includes('--check');
 const stale = [];
 let written = 0;
 
+/** Compare a rendered artifact against what's on disk; write or flag it. */
+function reconcile(outPath, next) {
+  const current = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;
+  if (current === next) return;
+  if (check) {
+    stale.push(relative(root, outPath));
+  } else {
+    writeFileSync(outPath, next);
+    console.log(`  wrote ${relative(root, outPath)}`);
+    written++;
+  }
+}
+
 for (const moduleName of THEME_MODULES) {
   const sourcePath = join(themesDir, `${moduleName}.ts`);
   if (!existsSync(sourcePath)) continue;
@@ -155,10 +287,21 @@ for (const moduleName of THEME_MODULES) {
     Object.entries(module).find(
       ([, value]) => value && typeof value === 'object' && 'id' in value,
     ) ?? [];
-  if (!theme?.hooks) continue;
+  if (!theme) continue;
+
+  // StyleX token overrides — emitted for any theme, hooks or not.
+  const themeSource = renderTheme(theme, moduleName);
+  if (themeSource) {
+    reconcile(
+      join(themesDir, `${theme.id}.theme.ts`),
+      renderFormatted(themeSource, theme.id, 'ts'),
+    );
+  }
+
+  if (!theme.hooks) continue;
 
   const outPath = join(themesDir, `${theme.id}.css`);
-  const next = renderFormatted(theme, moduleName, exportName);
+  const next = renderFormatted(render(theme, `${moduleName}.ts`, exportName), theme.id, 'css');
   const current = existsSync(outPath) ? readFileSync(outPath, 'utf8') : null;
 
   if (current === next) continue;

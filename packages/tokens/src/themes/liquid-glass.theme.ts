@@ -1,0 +1,101 @@
+/**
+ * GENERATED FILE — DO NOT EDIT.
+ *
+ * Source: liquid-glass.ts
+ * Regenerate: bun run gen:theme-css
+ *
+ * StyleX token overrides for the Liquid Glass theme — the half of the theme
+ * that static CSS cannot express, because `defineVars` names are hashed at
+ * compile time. Surface components (Card, Dialog, Popover, Menu, Toast,
+ * Drawer, Select) read those tokens, so without this they stay unthemed.
+ *
+ * Apply it alongside the stylesheet, on the same element or an ancestor —
+ * both are needed, and the values here reference variables the stylesheet
+ * defines:
+ *
+ *   import '@matix/tokens/themes/liquid-glass.css';
+ *   import { liquidGlassTokens } from '@matix/tokens/themes/liquid-glass.theme';
+ *
+ *   <div data-theme="liquid-glass" {...stylex.props(...liquidGlassTokens)}>
+ *
+ * The `data-theme` attribute activates the stylesheet's `--mtx-*` hooks;
+ * the class activates these token overrides. Dark mode follows
+ * `prefers-color-scheme`, as the base tokens do.
+ *
+ * Note: createTheme has strict static analysis — import this module directly,
+ * never through a barrel, or the compiler won't resolve it.
+ */
+import * as stylex from '@stylexjs/stylex';
+import type { Theme } from '@stylexjs/stylex';
+import { charts } from '../charts.stylex';
+import { colors } from '../colors.stylex';
+import { radii } from '../radii.stylex';
+import { shadows } from '../shadows.stylex';
+import { surface } from '../surface.stylex';
+
+const DARK = '@media (prefers-color-scheme: dark)';
+
+export const liquidGlassCharts: Theme<typeof charts> = stylex.createTheme(charts, {
+  series1: { default: '#2a78d6', [DARK]: '#3987e5' },
+  series2: { default: '#1baf7a', [DARK]: '#199e70' },
+  series3: { default: '#eda100', [DARK]: '#c98500' },
+  series4: '#008300',
+  series5: { default: '#4a3aa7', [DARK]: '#9085e9' },
+  series6: { default: '#e34948', [DARK]: '#e66767' },
+  series7: { default: '#e87ba4', [DARK]: '#d55181' },
+  series8: { default: '#eb6834', [DARK]: '#d95926' },
+});
+
+export const liquidGlassColors: Theme<typeof colors> = stylex.createTheme(colors, {
+  accent: { default: '#0071e3', [DARK]: '#0a84ff' },
+  accentFg: '#ffffff',
+  accentHover: { default: '#0077ed', [DARK]: '#409cff' },
+  accentActive: { default: '#006edb', [DARK]: '#64b5f6' },
+  bgBase: { default: '#f5f5f7', [DARK]: '#1c1c1e' },
+  bgSubtle: { default: '#ebebed', [DARK]: '#2c2c2e' },
+  fgBase: { default: '#1d1d1f', [DARK]: '#f5f5f7' },
+  fgMuted: { default: '#6e6e73', [DARK]: '#98989d' },
+  border: { default: 'rgba(0, 0, 0, 0.08)', [DARK]: 'rgba(255, 255, 255, 0.08)' },
+  overlay: { default: 'rgba(0, 0, 0, 0.2)', [DARK]: 'rgba(0, 0, 0, 0.4)' },
+});
+
+export const liquidGlassRadii: Theme<typeof radii> = stylex.createTheme(radii, {
+  lg: '16px',
+  xl: '20px',
+  '2xl': '24px',
+});
+
+export const liquidGlassShadows: Theme<typeof shadows> = stylex.createTheme(shadows, {
+  sm: { default: '0 2px 16px rgba(0, 0, 0, 0.04)', [DARK]: '0 2px 16px rgba(0, 0, 0, 0.2)' },
+  md: { default: '0 4px 24px rgba(0, 0, 0, 0.06)', [DARK]: '0 4px 24px rgba(0, 0, 0, 0.25)' },
+  lg: { default: '0 8px 32px rgba(0, 0, 0, 0.06)', [DARK]: '0 8px 32px rgba(0, 0, 0, 0.3)' },
+  xl: { default: '0 16px 48px rgba(0, 0, 0, 0.06)', [DARK]: '0 16px 48px rgba(0, 0, 0, 0.3)' },
+});
+
+export const liquidGlassSurface: Theme<typeof surface> = stylex.createTheme(surface, {
+  bg: { default: 'rgba(255, 255, 255, 0.45)', [DARK]: 'rgba(28, 28, 30, 0.52)' },
+  bgSubtle: { default: 'rgba(255, 255, 255, 0.3)', [DARK]: 'rgba(44, 44, 46, 0.4)' },
+  blur: { default: 'blur(10px) saturate(1.25)', [DARK]: 'blur(14px) saturate(1.25)' },
+  borderColor: { default: 'rgba(255, 255, 255, 0.5)', [DARK]: 'rgba(255, 255, 255, 0.12)' },
+  borderWidth: '1px',
+  shadow: { default: '0 10px 40px rgba(0, 0, 0, 0.1)', [DARK]: '0 10px 40px rgba(0, 0, 0, 0.35)' },
+  innerGlow: {
+    default: 'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12)',
+    [DARK]: 'inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08)',
+  },
+});
+
+/** Convenience tuple — spread into stylex.props(). */
+export const liquidGlassTokens: readonly [
+  Theme<typeof charts>,
+  Theme<typeof colors>,
+  Theme<typeof radii>,
+  Theme<typeof shadows>,
+  Theme<typeof surface>,
+] = [
+  liquidGlassCharts,
+  liquidGlassColors,
+  liquidGlassRadii,
+  liquidGlassShadows,
+  liquidGlassSurface,
+];
