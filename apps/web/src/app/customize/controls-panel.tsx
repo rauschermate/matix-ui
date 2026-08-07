@@ -185,7 +185,7 @@ function DynamicControl({
     return (
       <section className="customize-section">
         <label className="customize-color-row">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
             {control.label}
             {control.info && <ControlInfo label={control.label} text={control.info} />}
           </span>
