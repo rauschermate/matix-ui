@@ -122,11 +122,12 @@ export const styles = stylex.create({
     },
     color: `var(${hooks.btnGhostColor}, ${String(colors.fgMuted)})`,
   },
+  // Accent-tinted soft — same recipe as Button so the two read as one family.
   soft: {
     backgroundColor: {
-      default: colors.bgSubtle,
-      ':hover': colors.bgMuted,
-      ':active': colors.bgSubtle,
+      default: `color-mix(in oklch shorter hue, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
+      ':hover': `color-mix(in oklch shorter hue, ${String(colors.accent)} 16%, ${String(colors.bgBase)})`,
+      ':active': `color-mix(in oklch shorter hue, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
     },
     backgroundImage: {
       default: `var(${hooks.btnSoftImage}, var(${hooks.btnImage}, none))`,
@@ -138,7 +139,7 @@ export const styles = stylex.create({
       ':hover':
         `var(${hooks.btnSoftShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
-    color: `var(${hooks.btnSoftColor}, ${String(colors.fgSubtle)})`,
+    color: `var(${hooks.btnSoftColor}, color-mix(in oklch shorter hue, ${String(colors.accent)} 55%, ${String(colors.fgBase)}))`,
     borderWidth: `var(${hooks.btnSoftBorderWidth}, 0)`,
     borderStyle: 'solid',
     borderColor: `var(${hooks.btnSoftBorder}, transparent)`,

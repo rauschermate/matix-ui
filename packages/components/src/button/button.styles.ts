@@ -127,11 +127,16 @@ export const styles = stylex.create({
     },
     color: `var(${hooks.btnGhostColor}, ${String(colors.fgBase)})`,
   },
+  // Soft is the accent-tinted variant: bg is a whisper of accent over the page
+  // background, text is the accent steeped toward fgBase — "darker primary" in
+  // light appearance, lighter in dark, readable on the tint either way. All
+  // three mix over token vars, so the whole variant follows the primary seed.
+  // (Outline and ghost stay neutral: their hover states are base-derived.)
   soft: {
     backgroundColor: {
-      default: colors.bgSubtle,
-      ':hover': colors.bgMuted,
-      ':active': colors.bgSubtle,
+      default: `color-mix(in oklch shorter hue, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
+      ':hover': `color-mix(in oklch shorter hue, ${String(colors.accent)} 16%, ${String(colors.bgBase)})`,
+      ':active': `color-mix(in oklch shorter hue, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
     },
     backgroundImage: {
       default: `var(${hooks.btnSoftImage}, var(${hooks.btnImage}, none))`,
@@ -143,7 +148,7 @@ export const styles = stylex.create({
       ':hover':
         `var(${hooks.btnSoftShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
-    color: `var(${hooks.btnSoftColor}, ${String(colors.fgSubtle)})`,
+    color: `var(${hooks.btnSoftColor}, color-mix(in oklch shorter hue, ${String(colors.accent)} 55%, ${String(colors.fgBase)}))`,
     borderWidth: `var(${hooks.btnSoftBorderWidth}, 0)`,
     borderStyle: 'solid',
     borderColor: `var(${hooks.btnSoftBorder}, transparent)`,
