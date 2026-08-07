@@ -125,9 +125,14 @@ export const modernTheme: ThemeDefinition = {
       format: (v) => (v === 0 ? 'None' : v <= 1 ? 'Low' : v <= 2 ? 'Med' : 'High'),
     },
   ],
-  // Presets pin seeds + the designed neutral quintet. Interactive states, the
-  // on-color and the primary scale are derived from the seeds — the old
-  // hand-authored accentHover/accentActive/onAccent pins are gone on purpose.
+  // Presets pin seeds + designed neutrals. Interactive states, the on-color
+  // and the primary scale are derived from the seeds — the old hand-authored
+  // accentHover/accentActive/onAccent pins are gone on purpose.
+  //
+  // Pinned neutrals must be BASE-hued (zinc/slate/stone), never accent-washed:
+  // bgSubtle doubles as the ghost/outline hover state, so an accent-tinted pin
+  // (rose-50, orange-50…) leaks the primary into hovers that are contractually
+  // neutral. Accent-tinted surfaces are the soft variant's job.
   presets: {
     zinc: {
       label: 'Zinc',
@@ -180,7 +185,6 @@ export const modernTheme: ThemeDefinition = {
         '--mtx-base': '#4b5563',
         'colors.accent': '#16a34a',
         'colors.bgBase': '#ffffff',
-        'colors.bgSubtle': '#f0fdf4',
         'colors.fgBase': '#052e16',
         'colors.fgMuted': '#4b5563',
         'colors.border': '#d1d5db',
@@ -189,7 +193,6 @@ export const modernTheme: ThemeDefinition = {
         '--mtx-base': '#4b5563',
         'colors.accent': '#22c55e',
         'colors.bgBase': '#052e16',
-        'colors.bgSubtle': '#14532d',
         'colors.fgBase': '#f0fdf4',
         'colors.fgMuted': '#86efac',
         'colors.border': '#166534',
@@ -202,7 +205,6 @@ export const modernTheme: ThemeDefinition = {
         '--mtx-base': '#78716c',
         'colors.accent': '#ea580c',
         'colors.bgBase': '#ffffff',
-        'colors.bgSubtle': '#fff7ed',
         'colors.fgBase': '#1c1917',
         'colors.fgMuted': '#78716c',
         'colors.border': '#e7e5e4',
@@ -224,7 +226,6 @@ export const modernTheme: ThemeDefinition = {
         '--mtx-base': '#737373',
         'colors.accent': '#e11d48',
         'colors.bgBase': '#ffffff',
-        'colors.bgSubtle': '#fff1f2',
         'colors.fgBase': '#171717',
         'colors.fgMuted': '#737373',
         'colors.border': '#e5e5e5',
