@@ -3,7 +3,6 @@
 import { Info } from 'lucide-react';
 import { Select } from '@matix/components/select';
 import { Tooltip } from '@matix/components/tooltip';
-import { IconButton } from '@matix/components/icon-button';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import type { ThemeState } from './customize-page';
 
@@ -12,7 +11,12 @@ function ControlInfo({ label, text }: { label: string; text: string }) {
   return (
     <Tooltip.Root>
       <Tooltip.Trigger
-        render={<IconButton variant="ghost" size="xs" aria-label={`About ${label}`} />}
+        render={
+          <span
+            aria-label={`About ${label}`}
+            style={{ display: 'inline-flex', color: 'var(--fg-muted)', cursor: 'help' }}
+          />
+        }
       >
         <Info size={13} aria-hidden="true" />
       </Tooltip.Trigger>
@@ -181,7 +185,7 @@ function DynamicControl({
     return (
       <section className="customize-section">
         <label className="customize-color-row">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
             {control.label}
             {control.info && <ControlInfo label={control.label} text={control.info} />}
           </span>
