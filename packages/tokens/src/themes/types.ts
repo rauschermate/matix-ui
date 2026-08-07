@@ -71,6 +71,8 @@ export interface ThemeColorControl {
   type: 'color';
   key: string;
   label: string;
+  /** Short explanation shown in an info tooltip next to the label. */
+  info?: string;
   /**
    * Semantic token key this control maps to. A raw `--mtx-*` custom property
    * is also valid — used for pure seeds (`--mtx-base`) that exist only to be
