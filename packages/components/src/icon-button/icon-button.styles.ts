@@ -56,17 +56,13 @@ export const styles = stylex.create({
     color: colors.onAccent,
     backgroundImage: {
       default: `var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none))`,
-      ':hover':
-        `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
-      ':active':
-        `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
+      ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
+      ':active': `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
     },
     boxShadow: {
       default: `var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none))`,
-      ':hover':
-        `var(${hooks.btnSolidShadowHover}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
-      ':active':
-        `var(${hooks.btnSolidShadowActive}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
+      ':hover': `var(${hooks.btnSolidShadowHover}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
+      ':active': `var(${hooks.btnSolidShadowActive}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
     },
   },
   // Per-variant `--mtx-btn-<variant>-*` hooks mirror the Button component so a
@@ -81,13 +77,11 @@ export const styles = stylex.create({
     },
     backgroundImage: {
       default: `var(${hooks.btnOutlineImage}, var(${hooks.btnImage}, none))`,
-      ':hover':
-        `var(${hooks.btnOutlineImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
+      ':hover': `var(${hooks.btnOutlineImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
     },
     boxShadow: {
       default: `var(${hooks.btnOutlineShadow}, var(${hooks.btnShadow}, none))`,
-      ':hover':
-        `var(${hooks.btnOutlineShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
+      ':hover': `var(${hooks.btnOutlineShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
     color: `var(${hooks.btnOutlineColor}, ${String(colors.fgBase)})`,
     borderWidth: '1px',
@@ -102,23 +96,19 @@ export const styles = stylex.create({
     },
     backgroundImage: {
       default: `var(${hooks.btnGhostImage}, var(${hooks.btnImage}, none))`,
-      ':hover':
-        `var(${hooks.btnGhostImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
+      ':hover': `var(${hooks.btnGhostImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
     },
     boxShadow: {
       default: `var(${hooks.btnGhostShadow}, var(${hooks.btnShadow}, none))`,
-      ':hover':
-        `var(${hooks.btnGhostShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
+      ':hover': `var(${hooks.btnGhostShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
     backdropFilter: {
       default: `var(${hooks.btnGhostBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
-      ':hover':
-        `var(${hooks.btnGhostBackdropHover}, var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none)))`,
+      ':hover': `var(${hooks.btnGhostBackdropHover}, var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none)))`,
     },
     WebkitBackdropFilter: {
       default: `var(${hooks.btnGhostBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
-      ':hover':
-        `var(${hooks.btnGhostBackdropHover}, var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none)))`,
+      ':hover': `var(${hooks.btnGhostBackdropHover}, var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none)))`,
     },
     color: `var(${hooks.btnGhostColor}, ${String(colors.fgMuted)})`,
   },
@@ -131,13 +121,11 @@ export const styles = stylex.create({
     },
     backgroundImage: {
       default: `var(${hooks.btnSoftImage}, var(${hooks.btnImage}, none))`,
-      ':hover':
-        `var(${hooks.btnSoftImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
+      ':hover': `var(${hooks.btnSoftImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
     },
     boxShadow: {
       default: `var(${hooks.btnSoftShadow}, var(${hooks.btnShadow}, none))`,
-      ':hover':
-        `var(${hooks.btnSoftShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
+      ':hover': `var(${hooks.btnSoftShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
     color: `var(${hooks.btnSoftColor}, color-mix(in oklch shorter hue, ${String(colors.accent)} 55%, ${String(colors.fgBase)}))`,
     borderWidth: `var(${hooks.btnSoftBorderWidth}, 0)`,

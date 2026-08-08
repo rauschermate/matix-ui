@@ -62,8 +62,7 @@ export const styles = stylex.create({
     backgroundImage: `var(${hooks.switchImageChecked}, var(${hooks.switchImage}, none))`,
     boxShadow: {
       default: `var(${hooks.switchShadowChecked}, var(${hooks.switchShadow}, none))`,
-      ':hover':
-        `var(${hooks.switchShadowCheckedHover}, var(${hooks.switchShadowChecked}, var(${hooks.switchShadow}, none)))`,
+      ':hover': `var(${hooks.switchShadowCheckedHover}, var(${hooks.switchShadowChecked}, var(${hooks.switchShadow}, none)))`,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
   },
