@@ -177,18 +177,24 @@ describe('CSS / JS parity', () => {
   });
 
   // Every relative-color-syntax value needs a literal sibling, or an
-  // unsupported browser resolves the custom property to `transparent`.
-  it('pairs every oklch(from …) value with an @supports guard and a fallback', () => {
+  // unsupported browser resolves the custom property to `transparent`. The
+  // fallback block must repeat [HC] too: StyleX emits @supports after
+  // @media (forced-colors: active), so without it the fallback would override
+  // the forced-colors keyword on browsers that take the fallback.
+  it('guards every oklch(from …) value with a fallback block', () => {
     for (const token of [...RAMP_TOKENS, 'onAccent', 'onDestructive']) {
-      const { light, dark } = branches(token);
-      for (const [half, body] of [
-        ['light', light],
-        ['dark', dark],
-      ] as const) {
-        expect(body, `${token} ${half} uses oklch(from …)`).toContain('oklch(from ');
-        expect(body, `${token} ${half} guards it`).toContain('[RCS]:');
-        expect(body, `${token} ${half} has a hex fallback`).toMatch(/default: '#[0-9a-f]{6}'/);
-      }
+      const block = cssSource.match(new RegExp(`^  ${token}: \\{[\\s\\S]*?\\n  \\},$`, 'm'));
+      expect(block, `no ${token} entry`).not.toBeNull();
+      const body = block![0];
+      expect(body, `${token} uses oklch(from …)`).toContain('oklch(from ');
+      const fallback = body.match(/\[NO_RCS\]: \{([^}]*)\}/);
+      expect(fallback, `${token} has a [NO_RCS] fallback`).not.toBeNull();
+      expect(fallback![1], `${token} fallback covers light`).toMatch(/default: '#[0-9a-f]{6}'/);
+      expect(fallback![1], `${token} fallback covers dark`).toMatch(/\[DARK\]: '#[0-9a-f]{6}'/);
+      expect(fallback![1], `${token} fallback repeats [HC]`).toContain('[HC]:');
+      // The forced-colors keyword must match the one outside the block.
+      const outerHc = body.match(/\n    \[HC\]: '([A-Za-z]+)'/);
+      expect(fallback![1]).toContain(`[HC]: '${outerHc![1]}'`);
     }
   });
 

@@ -11,22 +11,29 @@ const HC = '@media (forced-colors: active)';
  * it fails hard rather than softly: an unsupported browser keeps the custom
  * property's token stream, then `background-color: var(--token)` is invalid at
  * computed-value time and resolves to `transparent` — a hover that erases the
- * button. So every token that uses it ships a literal fallback first and the
- * derived expression inside this query.
+ * button. So every token that uses it ships literal values inside this NEGATIVE
+ * query, which a browser with the feature skips.
+ *
+ * Negative, not positive, for two reasons. The derived expression stays the
+ * plain value, so it is what the base-palette generator and anything else
+ * reading this file sees. And StyleX emits `@supports` after
+ * `@media (forced-colors: active)` at equal specificity — a positive query
+ * would override the forced-colors keyword and break high-contrast mode. Each
+ * branch therefore repeats `[HC]` so the keyword wins either way.
  *
  * The fallbacks are the exact values the expressions produce for the stock
  * seeds, so the default palette renders identically either way. A theme that
  * overrides only a seed falls back to the stock ramp on those browsers; pin the
  * derived tokens too if you need to support them.
  *
- * Each of these two-rung values carries `as unknown as string`: StyleX's
+ * Each fallback block carries `as unknown as string`: StyleX's
  * `FlattenTokens` collapses one level of conditional value, so a second level
  * widens the inferred token type and stops matching the `VarGroup<…>`
  * annotation below. The cast keeps the annotation a flat name-to-string map,
  * which is what consumers see. The compiler output is byte-identical with or
  * without it — verified against the babel plugin.
  */
-const RCS = '@supports (color: oklch(from red l c h))';
+const NO_RCS = '@supports not (color: oklch(from red l c h))';
 
 /**
  * Matix UI color tokens — zinc-based neutral palette.
@@ -125,37 +132,22 @@ export const colors: VarGroup<{
   // derive.ts; derive.test.ts fails if they drift.
   accent: { default: `${seeds.accent}`, [HC]: 'Highlight' },
   onAccent: {
-    default: {
-      default: '#fafafa',
-      [RCS]: `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
-    } as unknown as string,
-    [DARK]: {
-      default: '#0a0a0a',
-      [RCS]: `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
-    } as unknown as string,
+    default: `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
+    [DARK]: `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
     [HC]: 'HighlightText',
+    [NO_RCS]: { default: '#fafafa', [DARK]: '#0a0a0a', [HC]: 'HighlightText' } as unknown as string,
   },
   accentHover: {
-    default: {
-      default: '#2f2f32',
-      [RCS]: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    } as unknown as string,
-    [DARK]: {
-      default: '#d3d3d3',
-      [RCS]: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
-    } as unknown as string,
+    default: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'Highlight',
+    [NO_RCS]: { default: '#2f2f32', [DARK]: '#d3d3d3', [HC]: 'Highlight' } as unknown as string,
   },
   accentActive: {
-    default: {
-      default: '#47474a',
-      [RCS]: `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    } as unknown as string,
-    [DARK]: {
-      default: '#adadad',
-      [RCS]: `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
-    } as unknown as string,
+    default: `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'Highlight',
+    [NO_RCS]: { default: '#47474a', [DARK]: '#adadad', [HC]: 'Highlight' } as unknown as string,
   },
 
   // ─── Semantic ──────────────────────────────────────────────────────────────
@@ -166,37 +158,22 @@ export const colors: VarGroup<{
   // success/warning/info: decorative fills or paired with explicit fg — not bare text.
   destructive: { default: `${seeds.destructive}`, [HC]: 'LinkText' },
   destructiveHover: {
-    default: {
-      default: '#a51616',
-      [RCS]: `color-mix(in oklab, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    } as unknown as string,
-    [DARK]: {
-      default: '#fb8482',
-      [RCS]: `color-mix(in oklab, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
-    } as unknown as string,
+    default: `color-mix(in oklab, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'LinkText',
+    [NO_RCS]: { default: '#a51616', [DARK]: '#fb8482', [HC]: 'LinkText' } as unknown as string,
   },
   destructiveActive: {
-    default: {
-      default: '#871010',
-      [RCS]: `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    } as unknown as string,
-    [DARK]: {
-      default: '#fe9692',
-      [RCS]: `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
-    } as unknown as string,
+    default: `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'LinkText',
+    [NO_RCS]: { default: '#871010', [DARK]: '#fe9692', [HC]: 'LinkText' } as unknown as string,
   },
   onDestructive: {
-    default: {
-      default: '#fafafa',
-      [RCS]: `oklch(from ${seeds.destructive} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
-    } as unknown as string,
-    [DARK]: {
-      default: '#0a0a0a',
-      [RCS]: `oklch(from ${seeds.destructive} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
-    } as unknown as string,
+    default: `oklch(from ${seeds.destructive} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
+    [DARK]: `oklch(from ${seeds.destructive} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
     [HC]: 'HighlightText',
+    [NO_RCS]: { default: '#fafafa', [DARK]: '#0a0a0a', [HC]: 'HighlightText' } as unknown as string,
   },
   destructiveBg: {
     default: `color-mix(in oklab, ${seeds.destructive} 8%, #ffffff)`,
