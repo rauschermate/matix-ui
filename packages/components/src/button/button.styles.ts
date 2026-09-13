@@ -122,11 +122,19 @@ export const styles = stylex.create({
   // light appearance, lighter in dark, readable on the tint either way. All
   // three mix over token vars, so the whole variant follows the primary seed.
   // (Outline and ghost stay neutral: their hover states are base-derived.)
+  //
+  // 50% text, not 55%: at 55% ten of 84 measured accent/state pairs miss AA
+  // against their own tint (pale yellows and limes worst, #fef08a at 4.10).
+  // 50% clears every one with 4.83 to spare.
+  //
+  // A theme that doesn't want the tint sets --mtx-btn-soft-bg rather than
+  // painting a background-image over it. Badge's soft variant mirrors these
+  // same two expressions.
   soft: {
     backgroundColor: {
-      default: `color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
-      ':hover': `color-mix(in oklab, ${String(colors.accent)} 16%, ${String(colors.bgBase)})`,
-      ':active': `color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
+      default: `var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)}))`,
+      ':hover': `var(${hooks.btnSoftBgHover}, color-mix(in oklab, ${String(colors.accent)} 16%, ${String(colors.bgBase)}))`,
+      ':active': `var(${hooks.btnSoftBgActive}, var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})))`,
     },
     backgroundImage: {
       default: `var(${hooks.btnSoftImage}, var(${hooks.btnImage}, none))`,
@@ -136,7 +144,7 @@ export const styles = stylex.create({
       default: `var(${hooks.btnSoftShadow}, var(${hooks.btnShadow}, none))`,
       ':hover': `var(${hooks.btnSoftShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
-    color: `var(${hooks.btnSoftColor}, color-mix(in oklab, ${String(colors.accent)} 55%, ${String(colors.fgBase)}))`,
+    color: `var(${hooks.btnSoftColor}, color-mix(in oklab, ${String(colors.accent)} 50%, ${String(colors.fgBase)}))`,
     borderWidth: `var(${hooks.btnSoftBorderWidth}, 0)`,
     borderStyle: 'solid',
     borderColor: `var(${hooks.btnSoftBorder}, transparent)`,

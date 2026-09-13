@@ -50,6 +50,9 @@ export const hooks: {
   btnShadow: string;
   btnShadowActive: string;
   btnShadowHover: string;
+  btnSoftBg: string;
+  btnSoftBgActive: string;
+  btnSoftBgHover: string;
   btnSoftBorder: string;
   btnSoftBorderWidth: string;
   btnSoftColor: string;
@@ -120,6 +123,9 @@ export const hooks: {
   btnShadow: '--mtx-btn-shadow',
   btnShadowActive: '--mtx-btn-shadow-active',
   btnShadowHover: '--mtx-btn-shadow-hover',
+  btnSoftBg: '--mtx-btn-soft-bg',
+  btnSoftBgActive: '--mtx-btn-soft-bg-active',
+  btnSoftBgHover: '--mtx-btn-soft-bg-hover',
   btnSoftBorder: '--mtx-btn-soft-border',
   btnSoftBorderWidth: '--mtx-btn-soft-border-width',
   btnSoftColor: '--mtx-btn-soft-color',

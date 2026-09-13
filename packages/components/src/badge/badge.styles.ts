@@ -37,10 +37,14 @@ export const styles = stylex.create({
     color: colors.fgBase,
     borderColor: colors.border,
   },
+  // Accent-tinted, with the same two expressions Button and IconButton use —
+  // `soft` has to mean one thing across the library, and the customize preview
+  // renders a soft Button next to a soft Badge. This also makes soft the accent
+  // member of the tinted family below (successBg/success, infoBg/info, …).
   soft: {
-    backgroundColor: colors.bgSubtle,
-    color: colors.fgSubtle,
-    borderColor: colors.bgSubtle,
+    backgroundColor: `color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
+    color: `color-mix(in oklab, ${String(colors.accent)} 50%, ${String(colors.fgBase)})`,
+    borderColor: `color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
   },
   success: {
     backgroundColor: colors.successBg,
