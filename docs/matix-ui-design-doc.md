@@ -258,13 +258,13 @@ export const colors = stylex.defineVars({
 
   // Accent
   accent: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
-  accentFg: { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText' },
+  onAccent: { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText' },
   accentHover: { default: '#27272a', [DARK]: '#e4e4e7', [HC]: 'Highlight' },
   accentActive: { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'Highlight' },
 
   // Semantic
   destructive: { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText' },
-  destructiveFg: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'HighlightText' },
+  onDestructive: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'HighlightText' },
   success: { default: '#22c55e', [DARK]: '#16a34a', [HC]: 'LinkText' },
   warning: { default: '#f59e0b', [DARK]: '#d97706', [HC]: 'LinkText' },
   info: { default: '#3b82f6', [DARK]: '#2563eb', [HC]: 'LinkText' },
@@ -311,7 +311,7 @@ import { colors } from '@matix/tokens';
 
 export const brandTheme = stylex.createTheme(colors, {
   accent:      '#6366f1',
-  accentFg:    '#ffffff',
+  onAccent:    '#ffffff',
   accentHover: '#4f46e5',
   // ... other overrides — unspecified values fall back to defaults
 });
@@ -335,7 +335,7 @@ export const forceDark = stylex.createTheme(colors, {
   bgBase:   '#09090b',
   fgBase:   '#fafafa',
   accent:   '#fafafa',
-  accentFg: '#18181b',
+  onAccent: '#18181b',
   // ... map all colors to their dark values
 });
 
@@ -808,7 +808,7 @@ export const styles = stylex.create({
       ':hover': colors.accentHover,
       ':active': colors.accentActive,
     },
-    color: colors.accentFg,
+    color: colors.onAccent,
   },
   outline: {
     backgroundColor: {
@@ -1468,7 +1468,7 @@ import { colors } from '@matix/tokens';
 
 const brandTheme = stylex.createTheme(colors, {
   accent: '#6366f1',
-  accentFg: '#ffffff',
+  onAccent: '#ffffff',
 });
 
 // Apply at root — all matix components inside inherit the theme
