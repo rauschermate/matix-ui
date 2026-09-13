@@ -13,6 +13,7 @@
   --border: #e4e4e7;
   --border-subtle: #f4f4f5;
   --primary: #18181b;
+  --primary-hover: #2f2f32;
   --primary-fg: #fafafa;
   --ring: #18181b;
   --font-sans:
@@ -35,6 +36,7 @@
   --border: #27272a;
   --border-subtle: #18181b;
   --primary: #fafafa;
+  --primary-hover: #d3d3d3;
   --primary-fg: #09090b;
   --ring: #d4d4d8;
   color-scheme: dark;
@@ -52,6 +54,7 @@
     --border: #27272a;
     --border-subtle: #18181b;
     --primary: #fafafa;
+    --primary-hover: #d3d3d3;
     --primary-fg: #09090b;
     --ring: #d4d4d8;
     color-scheme: dark;
