@@ -101,6 +101,11 @@ function composeTokens(
       const deferred = deferredToPreset.has(control.token);
       const seedValue = deferred ? presetTokens[control.token] : value;
       if (!deferred) tokens[control.token] = value;
+      // The hex text field accepts free text, and the derive functions read the
+      // seed's lightness to choose a hover direction and an on-color.
+      // oklabLightness() answers 0.5 for anything it can't parse as hex, so a
+      // half-typed or `oklch(…)` value derives from mid-gray rather than
+      // throwing — the next keystroke corrects it.
       if (control.derive && typeof seedValue === 'string' && seedValue !== '') {
         for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
           if (!state.touched[control.key] && presetTokens[derivedToken] !== undefined) continue;

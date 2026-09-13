@@ -112,6 +112,96 @@ export const colors = stylex.defineVars({
 
         <hr className="md-hr" />
 
+        <h2 className="md-h2">Seeds and Derived Tokens</h2>
+        <p className="md-p">
+          Each color family grows from one seed. The seeds live in{' '}
+          <code className="md-inline-code">@matix/tokens/seeds.stylex</code> — one each for{' '}
+          <code className="md-inline-code">accent</code>,{' '}
+          <code className="md-inline-code">destructive</code>,{' '}
+          <code className="md-inline-code">success</code>,{' '}
+          <code className="md-inline-code">warning</code> and{' '}
+          <code className="md-inline-code">info</code>. Every other token in a family is a{' '}
+          <code className="md-inline-code">color-mix()</code> over its seed variable, so overriding
+          the seed recolors the family and the browser does the arithmetic at paint time.
+        </p>
+
+        <CodeBlock>{`import * as stylex from '@stylexjs/stylex';
+import { seeds } from '@matix/tokens/seeds.stylex';
+
+// One value. Hover, active, the tinted soft background and the text
+// that sits on the fill all follow.
+export const blueTheme = stylex.createTheme(seeds, {
+  accent: '#2563eb',
+});
+`}</CodeBlock>
+
+        <p className="md-p">
+          Two decisions can't be expressed as a plain mix, so the tokens read the seed's own OKLab
+          lightness with relative color syntax:
+        </p>
+        <ul className="md-ul">
+          <li className="md-li">
+            <strong>Hover direction.</strong> A fill gains contrast against the page by darkening in
+            light appearance and lightening in dark — except near the extremes, where it can only
+            move one way. A near-black accent lightens on hover in both appearances.
+          </li>
+          <li className="md-li">
+            <strong>On-color.</strong> <code className="md-inline-code">onAccent</code> and{' '}
+            <code className="md-inline-code">onDestructive</code> flip between near-white and
+            near-black at the lightness where black text overtakes white, so a seed override can't
+            leave pale text on a pale fill.
+          </li>
+        </ul>
+
+        <CodeBlock>{`// colors.stylex.ts — how a derived token is written
+accentHover: {
+  default: {
+    // Literal fallback first, for browsers without relative color syntax.
+    default: '#2f2f32',
+    [RCS]: \`color-mix(in oklab, \${seeds.accent} 88%,
+      oklch(from \${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))\`,
+  },
+  // ... [DARK] branch, then [HC]
+},
+`}</CodeBlock>
+
+        <p className="md-p">
+          Mixes interpolate in <code className="md-inline-code">oklab</code>, never{' '}
+          <code className="md-inline-code">oklch</code>. OKLCH interpolates the hue channel, so an
+          anchor with any chroma at all pulls the seed's hue toward its own — a lime seed mixed into
+          zinc-950 lands on teal. OKLab scales the a/b pair and preserves hue.
+        </p>
+
+        <p className="md-p">
+          Pin a derived token whenever the design wants a specific value. A pin always wins over the
+          derivation.
+        </p>
+
+        <h3 className="md-h3">The primary scale</h3>
+        <p className="md-p">
+          Themes that expose a primary control also emit a Tailwind-shaped ramp from the same seed,
+          as <code className="md-inline-code">--mtx-primary-50</code> through{' '}
+          <code className="md-inline-code">--mtx-primary-950</code>. Step 500 is the seed itself,
+          and 50 is always the lightest step whatever the seed's lightness. No component reads these
+          — they exist so app code can reach the user's primary at a specific tint.
+        </p>
+
+        <CodeBlock>{`.callout {
+  background: var(--mtx-primary-50);
+  border-left: 3px solid var(--mtx-primary-500);
+  color: var(--mtx-primary-900);
+}
+`}</CodeBlock>
+
+        <p className="md-p">
+          Derived tokens need <code className="md-inline-code">color-mix()</code> and relative color
+          syntax: Chrome 119, Safari 16.4, Firefox 128 and up. Tokens using relative color syntax
+          carry an <code className="md-inline-code">@supports</code> fallback, so older browsers get
+          the stock ramp rather than a broken one.
+        </p>
+
+        <hr className="md-hr" />
+
         <h2 className="md-h2">Creating a Custom Theme</h2>
         <p className="md-p">
           Use <code className="md-inline-code">stylex.createTheme()</code> to override any subset of

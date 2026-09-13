@@ -38,14 +38,13 @@ function declaredTokens(file, src) {
 }
 
 /**
- * The last value in a token's value position, where a value is a single-quoted
- * or backtick string following a colon (so an at-rule key written as a literal
- * string can't be mistaken for one).
+ * A token's value for one appearance: a single-quoted or backtick string in value
+ * position, i.e. following a colon, so an at-rule key written as a literal string
+ * can't be mistaken for one.
  *
- * "Last" is load-bearing. A value may be a progressive-enhancement ladder —
- * `{ default: <literal fallback>, [RCS]: <derived expression> }` — and the floor
- * has to take the most capable rung: it is applied as inline styles, which carry
- * no at-rules, and the docs site targets browsers that support the derived form.
+ * Takes the LAST match rather than the first, so a value nested one level under
+ * an at-rule resolves to the inner, more capable rung. The floor is applied as
+ * inline styles and carries no at-rules, so it has to pick exactly one.
  */
 function lastValue(segment) {
   let found = null;

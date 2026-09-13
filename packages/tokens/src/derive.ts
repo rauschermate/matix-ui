@@ -115,6 +115,10 @@ export function contrastText(seed: string, isDark: boolean): string {
  * `--mtx-primary-<step>` custom properties. 50 is always the lightest step
  * regardless of seed lightness. Percentages approximate Tailwind's lightness
  * spacing (calibrated against blue-500).
+ *
+ * Nothing in the library reads these — they are an escape hatch for app code
+ * that needs the user's primary at a specific tint, so they ship even though no
+ * component or theme consumes one.
  */
 const SCALE: ReadonlyArray<readonly [number, number, string]> = [
   [50, 8, WHITE],
@@ -204,9 +208,11 @@ export function neutralDeriveMap(): Record<string, DeriveFn> {
 
 /** Derive map for a "Primary" color control: states, on-color, 50–950 scale. */
 export function primaryDeriveMap(): Record<string, DeriveFn> {
-  const scaleEntries = SCALE.map(([step]) => [
+  // Each step derives from its own row rather than calling primaryScale() and
+  // indexing one key out, which rebuilt all eleven entries eleven times.
+  const scaleEntries = SCALE.map(([step, pct, anchor]) => [
     `--mtx-primary-${step}`,
-    (v: string) => primaryScale(v)[`--mtx-primary-${step}`],
+    (v: string) => (pct === 100 ? v : mix(v, pct, anchor)),
   ]);
   return {
     'colors.accentHover': (v, isDark) => accentStates(v, isDark).hover,

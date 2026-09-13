@@ -6,16 +6,18 @@ import { Tooltip } from '@matix/components/tooltip';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import type { ThemeState } from './customize-page';
 
-/** Info icon + tooltip explaining what a seed control drives. */
+/**
+ * Info icon + tooltip explaining what a seed control drives.
+ *
+ * The trigger is a real button so it takes focus — Base UI opens the tooltip on
+ * focus as well as hover, so this is the whole of keyboard access to the text.
+ */
 function ControlInfo({ label, text }: { label: string; text: string }) {
   return (
     <Tooltip.Root>
       <Tooltip.Trigger
         render={
-          <span
-            aria-label={`About ${label}`}
-            style={{ display: 'inline-flex', color: 'var(--fg-muted)', cursor: 'help' }}
-          />
+          <button type="button" aria-label={`About ${label}`} className="customize-control-info" />
         }
       >
         <Info size={13} aria-hidden="true" />
@@ -182,15 +184,17 @@ function DynamicControl({
 }) {
   if (control.type === 'color') {
     const colorValue = typeof value === 'string' ? value : '';
+    const swatchId = `customize-color-${control.key}`;
     return (
       <section className="customize-section">
-        <label className="customize-color-row">
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            {control.label}
+        <div className="customize-color-row">
+          <span className="customize-control-label">
+            <label htmlFor={swatchId}>{control.label}</label>
             {control.info && <ControlInfo label={control.label} text={control.info} />}
           </span>
           <div className="customize-color-input-wrap">
             <input
+              id={swatchId}
               type="color"
               value={colorValue}
               onChange={(e) => onChange(e.target.value)}
@@ -201,10 +205,11 @@ function DynamicControl({
               value={colorValue}
               onChange={(e) => onChange(e.target.value)}
               className="customize-color-hex"
+              aria-label={`${control.label} hex value`}
               spellCheck={false}
             />
           </div>
-        </label>
+        </div>
       </section>
     );
   }
