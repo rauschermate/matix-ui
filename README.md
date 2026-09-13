@@ -159,7 +159,7 @@ const pinned = stylex.createTheme(colors, {
 });
 ```
 
-Derived color tokens need relative color syntax and `color-mix()` — Chrome 119, Safari 16.4, Firefox 128 and up.
+Derived color tokens need `color-mix()` and relative color syntax: Chrome 119, Safari 16.4, Firefox 128 and up. The six tokens that use relative color syntax carry an `@supports` fallback, so older browsers get the stock ramp rather than a broken one. See [browser support](docs/browser-support.md).
 
 ### Styling contract
 

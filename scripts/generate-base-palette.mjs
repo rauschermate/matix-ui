@@ -38,6 +38,22 @@ function declaredTokens(file, src) {
 }
 
 /**
+ * The last value in a token's value position, where a value is a single-quoted
+ * or backtick string following a colon (so an at-rule key written as a literal
+ * string can't be mistaken for one).
+ *
+ * "Last" is load-bearing. A value may be a progressive-enhancement ladder —
+ * `{ default: <literal fallback>, [RCS]: <derived expression> }` — and the floor
+ * has to take the most capable rung: it is applied as inline styles, which carry
+ * no at-rules, and the docs site targets browsers that support the derived form.
+ */
+function lastValue(segment) {
+  let found = null;
+  for (const m of segment.matchAll(/:\s*(?:'([^']*)'|`([^`]*)`)/g)) found = m[1] ?? m[2];
+  return found;
+}
+
+/**
  * Parse a defineVars body into { name: { light, dark } }. Entries start at
  * two-space indent; a chunk runs to the next entry or the closing `});`.
  * String values may be '…' or `…` — only the latter can contain `${…}`,
@@ -56,28 +72,31 @@ function parseTokens(file) {
   const body = src.slice(src.indexOf('defineVars({'));
   const out = {};
   const entryRe = /^ {2}([a-zA-Z0-9]+): ([\s\S]*?)(?=\n {2}[a-zA-Z0-9]+: |\n\}\);)/gm;
-  const pick = (m) => (m ? (m[1] ?? m[2]) : null);
   let m;
   while ((m = entryRe.exec(body)) !== null) {
     const [, name, chunk] = m;
+    const fail = (what) => {
+      throw new Error(
+        `${file}: cannot read ${what} for '${name}'. Values must be a single-quoted ` +
+          `or backtick string, optionally nested one level under an at-rule key.`,
+      );
+    };
     if (chunk.trimStart().startsWith('{')) {
-      const light = pick(chunk.match(/default:\s*(?:'([^']*)'|`([^`]*)`)/));
-      if (light == null) {
-        throw new Error(
-          `${file}: cannot read a 'default:' value for '${name}'. Values must be a ` +
-            `single-quoted or backtick string on one line.`,
-        );
+      const darkAt = chunk.indexOf('[DARK]:');
+      const hcAt = chunk.indexOf('[HC]:');
+      const lightEnd = darkAt >= 0 ? darkAt : hcAt >= 0 ? hcAt : chunk.length;
+      const light = lastValue(chunk.slice(0, lightEnd)) ?? fail("a 'default:' value");
+      if (darkAt < 0) {
+        out[name] = { light, dark: light };
+        continue;
       }
-      const dark = pick(chunk.match(/\[DARK\]:\s*(?:'([^']*)'|`([^`]*)`)/));
-      out[name] = { light, dark: dark ?? light };
+      const darkEnd = hcAt > darkAt ? hcAt : chunk.length;
+      const dark = lastValue(chunk.slice(darkAt, darkEnd)) ?? fail("a '[DARK]:' value");
+      out[name] = { light, dark };
     } else {
-      const single = pick(chunk.trim().match(/^(?:'([^']*)'|`([^`]*)`)/));
-      if (single == null) {
-        throw new Error(
-          `${file}: cannot read the value for '${name}'. Values must be a ` +
-            `single-quoted or backtick string on one line.`,
-        );
-      }
+      // A bare value: the chunk is the string itself, with no key before it.
+      const bare = chunk.trim().match(/^(?:'([^']*)'|`([^`]*)`)/);
+      const single = bare ? (bare[1] ?? bare[2]) : fail('the value');
       out[name] = { light: single, dark: single };
     }
   }

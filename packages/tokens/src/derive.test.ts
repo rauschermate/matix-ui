@@ -143,33 +143,53 @@ describe('CSS / JS parity', () => {
     for (const t of found) expect(t).toBe(ON_COLOR_THRESHOLD);
   });
 
+  /** A token's `defineVars` entry, split into its light and dark halves. */
+  const branches = (token: string) => {
+    const block = cssSource.match(new RegExp(`^  ${token}: \\{[\\s\\S]*?\\n  \\},$`, 'm'));
+    expect(block, `no ${token} entry found`).not.toBeNull();
+    const body = block![0];
+    const darkAt = body.indexOf('[DARK]:');
+    expect(darkAt, `${token} has no [DARK] branch`).toBeGreaterThan(0);
+    const hcAt = body.indexOf('[HC]:');
+    return { light: body.slice(0, darkAt), dark: body.slice(darkAt, hcAt > 0 ? hcAt : undefined) };
+  };
+
+  const RAMP_TOKENS = ['accentHover', 'accentActive', 'destructiveHover', 'destructiveActive'];
+
   it('hover/active ramp thresholds match the inlined CSS values', () => {
-    // Light values sit on a `default:` line, dark ones on a `[DARK]:` line.
-    const thresholds = (line: string) =>
-      [
-        ...cssSource.matchAll(
-          new RegExp(`${line}.*?clamp\\(0, \\((0\\.\\d+) - l\\) \\* infinity, 1\\) 0 h`, 'g'),
-        ),
-      ].map((m) => Number(m[1]));
-    const light = thresholds('default:');
-    const dark = thresholds('\\[DARK\\]:');
-    expect(light.length).toBeGreaterThan(0);
-    expect(dark.length).toBe(light.length);
-    for (const t of light) expect(t).toBe(RAMP_THRESHOLD_LIGHT);
-    for (const t of dark) expect(t).toBe(RAMP_THRESHOLD_DARK);
+    const thresholds = (s: string) =>
+      [...s.matchAll(/clamp\(0, \((0\.\d+) - l\) \* infinity, 1\) 0 h/g)].map((m) => Number(m[1]));
+    for (const token of RAMP_TOKENS) {
+      const { light, dark } = branches(token);
+      expect(thresholds(light), `${token} light`).toEqual([RAMP_THRESHOLD_LIGHT]);
+      expect(thresholds(dark), `${token} dark`).toEqual([RAMP_THRESHOLD_DARK]);
+    }
   });
 
   it('hover/active percentages match the inlined CSS values', () => {
-    const pcts = (token: string) =>
-      new Set(
-        [...cssSource.matchAll(new RegExp(`${token}: \\{[\\s\\S]*?\\n  \\}`, 'g'))]
-          .flatMap((m) => [...m[0].matchAll(/ (\d+)%,/g)])
-          .map((m) => Number(m[1])),
-      );
-    expect(pcts('accentHover')).toEqual(new Set([RAMP_HOVER_PCT]));
-    expect(pcts('accentActive')).toEqual(new Set([RAMP_ACTIVE_PCT]));
-    expect(pcts('destructiveHover')).toEqual(new Set([RAMP_HOVER_PCT]));
-    expect(pcts('destructiveActive')).toEqual(new Set([RAMP_ACTIVE_PCT]));
+    const pcts = (s: string) => [...s.matchAll(/ (\d+)%,/g)].map((m) => Number(m[1]));
+    for (const token of RAMP_TOKENS) {
+      const want = token.endsWith('Hover') ? RAMP_HOVER_PCT : RAMP_ACTIVE_PCT;
+      const { light, dark } = branches(token);
+      expect(pcts(light), `${token} light`).toEqual([want]);
+      expect(pcts(dark), `${token} dark`).toEqual([want]);
+    }
+  });
+
+  // Every relative-color-syntax value needs a literal sibling, or an
+  // unsupported browser resolves the custom property to `transparent`.
+  it('pairs every oklch(from …) value with an @supports guard and a fallback', () => {
+    for (const token of [...RAMP_TOKENS, 'onAccent', 'onDestructive']) {
+      const { light, dark } = branches(token);
+      for (const [half, body] of [
+        ['light', light],
+        ['dark', dark],
+      ] as const) {
+        expect(body, `${token} ${half} uses oklch(from …)`).toContain('oklch(from ');
+        expect(body, `${token} ${half} guards it`).toContain('[RCS]:');
+        expect(body, `${token} ${half} has a hex fallback`).toMatch(/default: '#[0-9a-f]{6}'/);
+      }
+    }
   });
 
   it('keeps every CSS color-mix in oklab', () => {
