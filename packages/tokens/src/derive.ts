@@ -67,6 +67,16 @@ export function accentStates(seed: string, isDark: boolean): { hover: string; ac
 }
 
 /**
+ * OKLab lightness at which a fill stops needing light text.
+ *
+ * Inlined as the `0.58` in the `onAccent`/`onDestructive` expressions in
+ * `colors.stylex.ts` — `defineVars` values have to be statically analyzable,
+ * so the number can't be imported there. `derive.test.ts` asserts the two
+ * agree.
+ */
+export const ON_COLOR_THRESHOLD = 0.58;
+
+/**
  * Readable text for content sitting ON a solid seed-colored fill.
  * Flips between the fgBase/fgInverse pair: light fills get the dark one,
  * dark fills get the light one. (Which token holds "dark" depends on the
@@ -78,7 +88,7 @@ export function accentStates(seed: string, isDark: boolean): { hover: string; ac
  * Fallbacks are the zinc value for the current appearance.
  */
 export function contrastText(seed: string, isDark: boolean): string {
-  const needsDarkText = oklabLightness(seed) >= 0.65;
+  const needsDarkText = oklabLightness(seed) >= ON_COLOR_THRESHOLD;
   const fgBase = `var(--colors-fg-base, ${isDark ? '#fafafa' : '#09090b'})`;
   const fgInverse = `var(--colors-fg-inverse, ${isDark ? '#09090b' : '#fafafa'})`;
   const darkText = isDark ? fgInverse : fgBase;

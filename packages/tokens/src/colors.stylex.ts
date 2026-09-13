@@ -29,7 +29,7 @@ const HC = '@media (forced-colors: active)';
  *   fgSubtle on bgBase:     9.7:1 / 4.6:1  ✓ AA
  *   fgMuted on bgBase:      5.9:1 / 5.9:1  ✓ AA  (was failing at 4.0:1 in dark)
  *   destructive on bgBase:  5.1:1 / 5.4:1  ✓ AA  (was failing at 3.8:1 in light)
- *   onAccent on accent:     18.1:1          ✓ AAA
+ *   onAccent on accent:     17.2:1 / 18.9:1 ✓ AAA (derived from the seed)
  */
 export const colors: VarGroup<{
   bgBase: string;
@@ -80,7 +80,7 @@ export const colors: VarGroup<{
 
   // ─── Accent ────────────────────────────────────────────────────────────────
   // Seed: zinc-950 (near-black) in light; zinc-50 (near-white) in dark —
-  // maximum contrast with the on-color (18.1:1 / 19.6:1, AAA).
+  // maximum contrast with the on-color (17.0:1 / 19.0:1, AAA).
   //
   // Hover/active mix the seed toward an anchor the browser picks per seed:
   // `oklch(from <seed> clamp(0, (T - l) * infinity, 1) 0 h)` collapses to
@@ -89,8 +89,22 @@ export const colors: VarGroup<{
   // near-black ones lighten (they can't go darker). In dark appearance
   // T=0.80 — accents lighten, only near-white ones darken. This matches the
   // direction of every hand-designed preset ramp.
+  //
+  // The on-color derives from the seed too, so a seed-only override can't put
+  // pale text on a pale fill. Same collapse trick at T=0.58 — the OKLab
+  // lightness where black text overtakes white on the same fill. 0.58 beats the
+  // obvious 0.65: measured across 60 Tailwind 400/500/600 seeds, 0.65 hands 13
+  // of them the worse of the two text colors and 0.58 only 3, and those 3 sit
+  // within 0.3 contrast of the best available. The calc maps the 0-or-1 onto
+  // zinc-50 (L 0.985) / zinc-950 (L 0.145) rather than pure white/black —
+  // those are the values the palette was designed around, and pure white on a
+  // dark fill glares. T must stay in step with `ON_COLOR_THRESHOLD` in
+  // derive.ts; derive.test.ts fails if they drift.
   accent: { default: `${seeds.accent}`, [HC]: 'Highlight' },
-  onAccent: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  onAccent: {
+    default: `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
+    [HC]: 'HighlightText',
+  },
   accentHover: {
     default: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
     [DARK]: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
@@ -119,7 +133,10 @@ export const colors: VarGroup<{
     [DARK]: `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'LinkText',
   },
-  onDestructive: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  onDestructive: {
+    default: `oklch(from ${seeds.destructive} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
+    [HC]: 'HighlightText',
+  },
   destructiveBg: {
     default: `color-mix(in oklab, ${seeds.destructive} 8%, #ffffff)`,
     [DARK]: `color-mix(in oklab, ${seeds.destructive} 32%, #000000)`,

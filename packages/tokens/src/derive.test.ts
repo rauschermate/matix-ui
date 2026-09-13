@@ -1,5 +1,8 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  ON_COLOR_THRESHOLD,
   accentStates,
   contrastText,
   mix,
@@ -11,7 +14,7 @@ import {
 } from './derive';
 
 describe('mix', () => {
-  it('emits oklch shorter-hue color-mix', () => {
+  it('interpolates in oklab, never oklch', () => {
     expect(mix('#ff0000', 88, '#ffffff')).toBe('color-mix(in oklab, #ff0000 88%, #ffffff)');
   });
 });
@@ -103,5 +106,28 @@ describe('derive maps', () => {
     expect(map['--mtx-primary-300']('#2563eb', false)).toBe(
       primaryScale('#2563eb')['--mtx-primary-300'],
     );
+  });
+});
+
+describe('CSS / JS parity', () => {
+  // Vitest runs from the repo root (single config, `packages/*/src/**` include).
+  const cssSource = readFileSync(
+    join(process.cwd(), 'packages/tokens/src/colors.stylex.ts'),
+    'utf-8',
+  );
+
+  // The CSS on-color expressions inline their threshold, because `defineVars`
+  // values have to be statically analyzable. These assertions are the only
+  // thing stopping the two halves of one rule from drifting apart.
+  it('on-color threshold matches the inlined CSS value', () => {
+    const found = [
+      ...cssSource.matchAll(/clamp\(0, \((0\.\d+) - l\) \* infinity, 1\) \* 0\.84\)/g),
+    ].map((m) => Number(m[1]));
+    expect(found.length).toBeGreaterThan(0);
+    for (const t of found) expect(t).toBe(ON_COLOR_THRESHOLD);
+  });
+
+  it('keeps every CSS color-mix in oklab', () => {
+    expect(cssSource).not.toContain('in oklch');
   });
 });
