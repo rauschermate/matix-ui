@@ -26,10 +26,30 @@ const tokensDir = join(root, 'packages/tokens/src');
 const outFile = join(tokensDir, 'base-palette.ts');
 
 /**
+ * Token names from the `VarGroup<{ … }>` type annotation — the declaration the
+ * compiler checks, so it is the authority on what the palette must cover.
+ */
+function declaredTokens(file, src) {
+  const m = src.match(/VarGroup<\{([\s\S]*?)\n\}>/);
+  if (!m) throw new Error(`${file}: no VarGroup<{ … }> annotation — cannot verify coverage.`);
+  const names = [...m[1].matchAll(/^\s*([a-zA-Z0-9]+)\??:/gm)].map((x) => x[1]);
+  if (names.length === 0) throw new Error(`${file}: VarGroup<{ … }> declares no tokens.`);
+  return names;
+}
+
+/**
  * Parse a defineVars body into { name: { light, dark } }. Entries start at
  * two-space indent; a chunk runs to the next entry or the closing `});`.
  * String values may be '…' or `…` — only the latter can contain `${…}`,
  * which is why brace-counting parsers don't work here.
+ *
+ * Every failure here throws. A token this parser drops silently would fall
+ * through to the OS `prefers-color-scheme` value — the exact leak the palette
+ * exists to stop — and `--check` could not catch it, because the generator and
+ * the generated file would agree on the same omission. The key set is checked
+ * against the type declaration for the same reason: the entry regex is coupled
+ * to the source's indentation, so a formatter change could otherwise drop an
+ * entry without a word.
  */
 function parseTokens(file) {
   const src = readFileSync(join(tokensDir, file), 'utf-8');
@@ -42,13 +62,32 @@ function parseTokens(file) {
     const [, name, chunk] = m;
     if (chunk.trimStart().startsWith('{')) {
       const light = pick(chunk.match(/default:\s*(?:'([^']*)'|`([^`]*)`)/));
-      if (light == null) continue;
+      if (light == null) {
+        throw new Error(
+          `${file}: cannot read a 'default:' value for '${name}'. Values must be a ` +
+            `single-quoted or backtick string on one line.`,
+        );
+      }
       const dark = pick(chunk.match(/\[DARK\]:\s*(?:'([^']*)'|`([^`]*)`)/));
       out[name] = { light, dark: dark ?? light };
     } else {
       const single = pick(chunk.trim().match(/^(?:'([^']*)'|`([^`]*)`)/));
-      if (single != null) out[name] = { light: single, dark: single };
+      if (single == null) {
+        throw new Error(
+          `${file}: cannot read the value for '${name}'. Values must be a ` +
+            `single-quoted or backtick string on one line.`,
+        );
+      }
+      out[name] = { light: single, dark: single };
     }
+  }
+
+  const missing = declaredTokens(file, src).filter((name) => !(name in out));
+  if (missing.length > 0) {
+    throw new Error(
+      `${file}: ${missing.length} declared token(s) not parsed: ${missing.join(', ')}. ` +
+        `Entries must sit at two-space indent inside defineVars({ … }).`,
+    );
   }
   return out;
 }
