@@ -3,6 +3,10 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ON_COLOR_THRESHOLD,
+  RAMP_ACTIVE_PCT,
+  RAMP_HOVER_PCT,
+  RAMP_THRESHOLD_DARK,
+  RAMP_THRESHOLD_LIGHT,
   accentStates,
   contrastText,
   mix,
@@ -47,6 +51,18 @@ describe('accentStates', () => {
   });
   it('darkens a near-white seed even on dark appearance', () => {
     expect(accentStates('#fafafa', true).hover).toContain('#000000');
+  });
+  it('lightens seeds in the 0.25-0.35 band on light appearance', () => {
+    // The band where the two halves used to disagree. #3b0764 (L 0.291) sits
+    // inside it: the CSS has always lightened it, the old JS threshold of 0.25
+    // darkened it. #3730a3 (L 0.398) is above the band and darkens either way.
+    expect(accentStates('#3b0764', false).hover).toContain('#ffffff');
+    expect(accentStates('#3730a3', false).hover).toContain('#000000');
+  });
+  it('active sits further along the ramp than hover', () => {
+    expect(accentStates('#2563eb', false).hover).toContain(`${RAMP_HOVER_PCT}%`);
+    expect(accentStates('#2563eb', false).active).toContain(`${RAMP_ACTIVE_PCT}%`);
+    expect(RAMP_ACTIVE_PCT).toBeLessThan(RAMP_HOVER_PCT);
   });
 });
 
@@ -125,6 +141,35 @@ describe('CSS / JS parity', () => {
     ].map((m) => Number(m[1]));
     expect(found.length).toBeGreaterThan(0);
     for (const t of found) expect(t).toBe(ON_COLOR_THRESHOLD);
+  });
+
+  it('hover/active ramp thresholds match the inlined CSS values', () => {
+    // Light values sit on a `default:` line, dark ones on a `[DARK]:` line.
+    const thresholds = (line: string) =>
+      [
+        ...cssSource.matchAll(
+          new RegExp(`${line}.*?clamp\\(0, \\((0\\.\\d+) - l\\) \\* infinity, 1\\) 0 h`, 'g'),
+        ),
+      ].map((m) => Number(m[1]));
+    const light = thresholds('default:');
+    const dark = thresholds('\\[DARK\\]:');
+    expect(light.length).toBeGreaterThan(0);
+    expect(dark.length).toBe(light.length);
+    for (const t of light) expect(t).toBe(RAMP_THRESHOLD_LIGHT);
+    for (const t of dark) expect(t).toBe(RAMP_THRESHOLD_DARK);
+  });
+
+  it('hover/active percentages match the inlined CSS values', () => {
+    const pcts = (token: string) =>
+      new Set(
+        [...cssSource.matchAll(new RegExp(`${token}: \\{[\\s\\S]*?\\n  \\}`, 'g'))]
+          .flatMap((m) => [...m[0].matchAll(/ (\d+)%,/g)])
+          .map((m) => Number(m[1])),
+      );
+    expect(pcts('accentHover')).toEqual(new Set([RAMP_HOVER_PCT]));
+    expect(pcts('accentActive')).toEqual(new Set([RAMP_ACTIVE_PCT]));
+    expect(pcts('destructiveHover')).toEqual(new Set([RAMP_HOVER_PCT]));
+    expect(pcts('destructiveActive')).toEqual(new Set([RAMP_ACTIVE_PCT]));
   });
 
   it('keeps every CSS color-mix in oklab', () => {

@@ -50,20 +50,32 @@ export function oklabLightness(hex: string): number {
 // ─── Interactive states ───────────────────────────────────────────────────────
 
 /**
+ * Hover/active ramp constants, shared with the `accentHover`/`accentActive`
+ * expressions in `colors.stylex.ts`, which inline them (`defineVars` values
+ * have to be statically analyzable). `derive.test.ts` asserts the two agree —
+ * they were 0.25/78 here against 0.35/76 there, so the customize export drifted
+ * from the library default for every seed.
+ */
+export const RAMP_THRESHOLD_LIGHT = 0.35;
+export const RAMP_THRESHOLD_DARK = 0.8;
+export const RAMP_HOVER_PCT = 88;
+export const RAMP_ACTIVE_PCT = 76;
+
+/**
  * Hover/active ramp for a solid fill.
  *
  * Direction rule (matches every hand-designed preset ramp): darken on light
  * appearance, lighten on dark appearance — hover moves the fill toward the
  * page's foreground so it gains contrast against the surface. Seeds too close
- * to an extreme to move that way clamp to the only available direction.
+ * to an extreme to move that way clamp to the only available direction, which
+ * is what the per-appearance threshold encodes: in light only a near-black
+ * seed (below 0.35) lightens, in dark only a near-white one (above 0.80)
+ * darkens.
  */
 export function accentStates(seed: string, isDark: boolean): { hover: string; active: string } {
-  const l = oklabLightness(seed);
-  let anchor: string;
-  if (l > 0.8) anchor = BLACK;
-  else if (l < 0.25) anchor = WHITE;
-  else anchor = isDark ? WHITE : BLACK;
-  return { hover: mix(seed, 88, anchor), active: mix(seed, 78, anchor) };
+  const threshold = isDark ? RAMP_THRESHOLD_DARK : RAMP_THRESHOLD_LIGHT;
+  const anchor = oklabLightness(seed) < threshold ? WHITE : BLACK;
+  return { hover: mix(seed, RAMP_HOVER_PCT, anchor), active: mix(seed, RAMP_ACTIVE_PCT, anchor) };
 }
 
 /**
