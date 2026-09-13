@@ -7,9 +7,14 @@ const DARK = '@media (prefers-color-scheme: dark)';
  * Seed colors — the single source each color family derives from.
  *
  * The contract: a theme restyles a family by overriding ONE seed, and every
- * derived token (hover/active states, tinted backgrounds) follows through the
- * `color-mix(in oklch shorter hue, …)` expressions in `colors.stylex.ts`,
+ * derived token (hover/active states, tinted backgrounds, on-colors) follows
+ * through the `color-mix(in oklab, …)` expressions in `colors.stylex.ts`,
  * evaluated by the browser at paint time.
+ *
+ * Mix in `oklab`, never `oklch`. OKLCH interpolates the hue channel, so any
+ * anchor that is not perfectly neutral drags the seed's hue toward its own —
+ * mixing a lime seed into zinc-950 (chroma 0.004, hue 286°) lands on teal.
+ * OKLab scales the a/b pair instead, which preserves hue exactly.
  *
  * Seeds carry no forced-colors values — under forced-colors the derived
  * tokens in `colors.stylex.ts` override to system keywords wholesale, so the

@@ -9,11 +9,15 @@ const HC = '@media (forced-colors: active)';
  * Matix UI color tokens — zinc-based neutral palette.
  *
  * SEED CONTRACT: the accent and semantic families derive from one seed each
- * (see `seeds.stylex.ts`). Interactive states and tinted backgrounds are
- * `color-mix(in oklch shorter hue, …)` expressions over the seed var, so a
- * theme that overrides a seed re-colors the whole family — hover, active,
- * tinted bg — without touching the derived tokens. Derived tokens can still
- * be pinned individually when a design needs special treatment.
+ * (see `seeds.stylex.ts`). Interactive states, tinted backgrounds and
+ * on-colors are `color-mix(in oklab, …)` / `oklch(from …)` expressions over
+ * the seed var, so a theme that overrides a seed re-colors the whole family —
+ * hover, active, tinted bg, the text that sits on it — without touching the
+ * derived tokens. Derived tokens can still be pinned individually when a
+ * design needs special treatment.
+ *
+ * Mix in `oklab`, never `oklch`: OKLCH interpolates hue, so an anchor with any
+ * chroma at all rotates the seed's hue (see `seeds.stylex.ts`).
  *
  * All foreground/background pairs are verified against WCAG 2.1:
  *   - AA text (4.5:1): fgBase, fgSubtle on their respective backgrounds
@@ -88,13 +92,13 @@ export const colors: VarGroup<{
   accent: { default: `${seeds.accent}`, [HC]: 'Highlight' },
   onAccent: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'HighlightText' },
   accentHover: {
-    default: `color-mix(in oklch shorter hue, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    [DARK]: `color-mix(in oklch shorter hue, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    default: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'Highlight',
   },
   accentActive: {
-    default: `color-mix(in oklch shorter hue, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    [DARK]: `color-mix(in oklch shorter hue, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    default: `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'Highlight',
   },
 
@@ -106,40 +110,40 @@ export const colors: VarGroup<{
   // success/warning/info: decorative fills or paired with explicit fg — not bare text.
   destructive: { default: `${seeds.destructive}`, [HC]: 'LinkText' },
   destructiveHover: {
-    default: `color-mix(in oklch shorter hue, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    [DARK]: `color-mix(in oklch shorter hue, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    default: `color-mix(in oklab, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'LinkText',
   },
   destructiveActive: {
-    default: `color-mix(in oklch shorter hue, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    [DARK]: `color-mix(in oklch shorter hue, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    default: `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'LinkText',
   },
   onDestructive: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'HighlightText' },
   destructiveBg: {
-    default: `color-mix(in oklch shorter hue, ${seeds.destructive} 8%, #ffffff)`,
-    [DARK]: `color-mix(in oklch shorter hue, ${seeds.destructive} 32%, #000000)`,
+    default: `color-mix(in oklab, ${seeds.destructive} 8%, #ffffff)`,
+    [DARK]: `color-mix(in oklab, ${seeds.destructive} 32%, #000000)`,
     [HC]: 'Canvas',
   },
 
   success: { default: `${seeds.success}`, [HC]: 'LinkText' },
   successBg: {
-    default: `color-mix(in oklch shorter hue, ${seeds.success} 8%, #ffffff)`,
-    [DARK]: `color-mix(in oklch shorter hue, ${seeds.success} 32%, #000000)`,
+    default: `color-mix(in oklab, ${seeds.success} 8%, #ffffff)`,
+    [DARK]: `color-mix(in oklab, ${seeds.success} 32%, #000000)`,
     [HC]: 'Canvas',
   },
 
   warning: { default: `${seeds.warning}`, [HC]: 'LinkText' },
   warningBg: {
-    default: `color-mix(in oklch shorter hue, ${seeds.warning} 8%, #ffffff)`,
-    [DARK]: `color-mix(in oklch shorter hue, ${seeds.warning} 32%, #000000)`,
+    default: `color-mix(in oklab, ${seeds.warning} 8%, #ffffff)`,
+    [DARK]: `color-mix(in oklab, ${seeds.warning} 32%, #000000)`,
     [HC]: 'Canvas',
   },
 
   info: { default: `${seeds.info}`, [HC]: 'LinkText' },
   infoBg: {
-    default: `color-mix(in oklch shorter hue, ${seeds.info} 8%, #ffffff)`,
-    [DARK]: `color-mix(in oklch shorter hue, ${seeds.info} 32%, #000000)`,
+    default: `color-mix(in oklab, ${seeds.info} 8%, #ffffff)`,
+    [DARK]: `color-mix(in oklab, ${seeds.info} 32%, #000000)`,
     [HC]: 'Canvas',
   },
 

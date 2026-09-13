@@ -1,9 +1,10 @@
 /**
  * Color derivation for matix/ui themes.
  *
- * Every derived color is a CSS `color-mix(in oklch shorter hue, …)` string —
- * the browser does the math at paint time, so expressions stay valid for any
- * seed a user picks and keep tracking `var()` references they contain.
+ * Every derived color is a CSS `color-mix(in oklab, …)` string — the browser
+ * does the math at paint time, so expressions stay valid for any seed a user
+ * picks and keep tracking `var()` references they contain. OKLab, not OKLCH:
+ * OKLCH interpolates hue, so a tinted anchor rotates the seed's hue.
  * JavaScript is only used to make *discrete* choices CSS can't express across
  * two candidate tokens: which direction a hover ramp moves, and which
  * foreground a fill needs. Those decisions read the seed's OKLab lightness at
@@ -15,11 +16,11 @@
  * so derivation only takes over when a user picks a custom seed.
  */
 
-const SPACE = 'in oklch shorter hue';
+const SPACE = 'in oklab';
 const WHITE = '#ffffff';
 const BLACK = '#000000';
 
-/** `color-mix(in oklch shorter hue, seed keep%, anchor)` */
+/** `color-mix(in oklab, seed keep%, anchor)` */
 export function mix(seed: string, keepPct: number, anchor: string): string {
   return `color-mix(${SPACE}, ${seed} ${keepPct}%, ${anchor})`;
 }

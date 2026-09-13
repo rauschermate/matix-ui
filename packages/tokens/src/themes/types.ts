@@ -84,7 +84,7 @@ export interface ThemeColorControl {
    * on-colors, the neutral ramp). Derivation runs off the effective seed —
    * the user's pick, or the active preset's — and a preset that pins a
    * derived token keeps its pin until the user takes over the seed control.
-   * Emit `color-mix(in oklch shorter hue, …)` expressions; JS only decides
+   * Emit `color-mix(in oklab, …)` expressions; JS only decides
    * discrete direction choices (see `derive.ts`).
    */
   derive?: Record<string, (value: string, isDark: boolean) => string>;

@@ -52,12 +52,12 @@ export const skeuomorphicColors: Theme<typeof colors> = stylex.createTheme(color
   accent: { default: '#5a67d8', [DARK]: '#818cf8' },
   onAccent: { default: '#ffffff', [DARK]: '#1a1c24' },
   accentHover: {
-    default: 'color-mix(in oklch shorter hue, #5a67d8 88%, var(--mtx-skeu-shift))',
-    [DARK]: 'color-mix(in oklch shorter hue, #818cf8 88%, var(--mtx-skeu-shift))',
+    default: 'color-mix(in oklab, #5a67d8 88%, var(--mtx-skeu-shift))',
+    [DARK]: 'color-mix(in oklab, #818cf8 88%, var(--mtx-skeu-shift))',
   },
   accentActive: {
-    default: 'color-mix(in oklch shorter hue, #5a67d8 76%, var(--mtx-skeu-shift))',
-    [DARK]: 'color-mix(in oklch shorter hue, #818cf8 76%, var(--mtx-skeu-shift))',
+    default: 'color-mix(in oklab, #5a67d8 76%, var(--mtx-skeu-shift))',
+    [DARK]: 'color-mix(in oklab, #818cf8 76%, var(--mtx-skeu-shift))',
   },
   bgBase: { default: '#e6e9f0', [DARK]: '#272a3c' },
   fgBase: { default: '#2d3142', [DARK]: '#eef0f7' },

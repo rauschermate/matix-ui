@@ -257,7 +257,7 @@ export const liquidGlassTheme: ThemeDefinition = {
       token: 'colors.accent',
       derive: {
         // Same 15% translucency as the old rgba fade, expressed as a mix.
-        'colors.accentHover': (v) => `color-mix(in oklch shorter hue, ${v} 85%, transparent)`,
+        'colors.accentHover': (v) => `color-mix(in oklab, ${v} 85%, transparent)`,
       },
     },
     {

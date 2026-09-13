@@ -169,9 +169,9 @@ export const claymorphicTheme: ThemeDefinition = {
         // Clay softens toward the live surface color on interaction — the
         // oklch equivalent of the old alpha-fade, minus the blend ambiguity.
         'colors.accentHover': (v) =>
-          `color-mix(in oklch shorter hue, ${v} 88%, var(--colors-bg-base, #f5ece1))`,
+          `color-mix(in oklab, ${v} 88%, var(--colors-bg-base, #f5ece1))`,
         'colors.accentActive': (v) =>
-          `color-mix(in oklch shorter hue, ${v} 75%, var(--colors-bg-base, #f5ece1))`,
+          `color-mix(in oklab, ${v} 75%, var(--colors-bg-base, #f5ece1))`,
       },
     },
     { type: 'color', key: 'bgBase', label: 'Surface color', token: 'colors.bgBase' },

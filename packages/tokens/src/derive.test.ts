@@ -12,9 +12,7 @@ import {
 
 describe('mix', () => {
   it('emits oklch shorter-hue color-mix', () => {
-    expect(mix('#ff0000', 88, '#ffffff')).toBe(
-      'color-mix(in oklch shorter hue, #ff0000 88%, #ffffff)',
-    );
+    expect(mix('#ff0000', 88, '#ffffff')).toBe('color-mix(in oklab, #ff0000 88%, #ffffff)');
   });
 });
 
