@@ -54,11 +54,11 @@ export const styles = stylex.create({
   // ── Variants ──
   solid: {
     backgroundColor: {
-      default: colors.accent,
-      ':hover': colors.accentHover,
-      ':active': colors.accentActive,
+      default: colors.primary,
+      ':hover': colors.primaryHover,
+      ':active': colors.primaryActive,
     },
-    color: colors.onAccent,
+    color: colors.onPrimary,
     backgroundImage: {
       default: `var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none))`,
       ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
@@ -117,13 +117,13 @@ export const styles = stylex.create({
     },
     color: `var(${hooks.btnGhostColor}, ${String(colors.fgBase)})`,
   },
-  // Soft is the accent-tinted variant: bg is a whisper of accent over the page
-  // background, text is the accent steeped toward fgBase — "darker primary" in
+  // Soft is the primary-tinted variant: bg is a whisper of primary over the page
+  // background, text is the primary steeped toward fgBase — "darker primary" in
   // light appearance, lighter in dark, readable on the tint either way. All
   // three mix over token vars, so the whole variant follows the primary seed.
   // (Outline and ghost stay neutral: their hover states are base-derived.)
   //
-  // 50% text, not 55%: at 55% ten of 84 measured accent/state pairs miss AA
+  // 50% text, not 55%: at 55% ten of 84 measured primary/state pairs miss AA
   // against their own tint (pale yellows and limes worst, #fef08a at 4.10).
   // 50% clears every one with 4.83 to spare.
   //
@@ -132,9 +132,9 @@ export const styles = stylex.create({
   // same two expressions.
   soft: {
     backgroundColor: {
-      default: `var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)}))`,
-      ':hover': `var(${hooks.btnSoftBgHover}, color-mix(in oklab, ${String(colors.accent)} 16%, ${String(colors.bgBase)}))`,
-      ':active': `var(${hooks.btnSoftBgActive}, var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})))`,
+      default: `var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.primary)} 10%, ${String(colors.bgBase)}))`,
+      ':hover': `var(${hooks.btnSoftBgHover}, color-mix(in oklab, ${String(colors.primary)} 16%, ${String(colors.bgBase)}))`,
+      ':active': `var(${hooks.btnSoftBgActive}, var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.primary)} 10%, ${String(colors.bgBase)})))`,
     },
     backgroundImage: {
       default: `var(${hooks.btnSoftImage}, var(${hooks.btnImage}, none))`,
@@ -144,7 +144,7 @@ export const styles = stylex.create({
       default: `var(${hooks.btnSoftShadow}, var(${hooks.btnShadow}, none))`,
       ':hover': `var(${hooks.btnSoftShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
-    color: `var(${hooks.btnSoftColor}, color-mix(in oklab, ${String(colors.accent)} 50%, ${String(colors.fgBase)}))`,
+    color: `var(${hooks.btnSoftColor}, color-mix(in oklab, ${String(colors.primary)} 50%, ${String(colors.fgBase)}))`,
     borderWidth: `var(${hooks.btnSoftBorderWidth}, 0)`,
     borderStyle: 'solid',
     borderColor: `var(${hooks.btnSoftBorder}, transparent)`,
@@ -155,7 +155,7 @@ export const styles = stylex.create({
     boxShadow: `var(${hooks.btnLinkShadow}, var(${hooks.btnShadow}, none))`,
     backdropFilter: `var(${hooks.btnLinkBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
     WebkitBackdropFilter: `var(${hooks.btnLinkBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
-    color: `var(${hooks.btnLinkColor}, ${String(colors.accent)})`,
+    color: `var(${hooks.btnLinkColor}, ${String(colors.primary)})`,
     paddingBlock: '0px',
     paddingInline: '0px',
     borderRadius: '0px',

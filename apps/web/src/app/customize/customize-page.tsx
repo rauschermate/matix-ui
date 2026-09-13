@@ -9,6 +9,7 @@ import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
+import { ColorScales } from './color-scales';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
@@ -258,8 +259,8 @@ export function CustomizePage() {
     }
 
     // Add globals.css vars for site chrome
-    if (baseTokens['colors.accent']) resolved['--accent'] = baseTokens['colors.accent'];
-    if (baseTokens['colors.onAccent']) resolved['--accent-fg'] = baseTokens['colors.onAccent'];
+    if (baseTokens['colors.primary']) resolved['--primary'] = baseTokens['colors.primary'];
+    if (baseTokens['colors.onPrimary']) resolved['--primary-fg'] = baseTokens['colors.onPrimary'];
     if (baseTokens['colors.bgBase']) resolved['--bg-base'] = baseTokens['colors.bgBase'];
     if (baseTokens['colors.bgSubtle']) resolved['--bg-subtle'] = baseTokens['colors.bgSubtle'];
     if (baseTokens['colors.fgBase']) resolved['--fg-base'] = baseTokens['colors.fgBase'];
@@ -318,6 +319,7 @@ export function CustomizePage() {
           themes whose hooks still live in globals.css under `:root[data-theme]`
           are unaffected and keep using their `customize-preview-*` class. */}
       <main className={previewClasses} style={previewStyle} data-theme={theme.id}>
+        <ColorScales theme={theme} />
         <ComponentPreview />
       </main>
     </div>

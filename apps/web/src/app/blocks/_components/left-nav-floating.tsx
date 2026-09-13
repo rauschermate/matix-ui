@@ -119,10 +119,10 @@ function Floating({
               width: 32,
               height: 32,
               borderRadius: 8,
-              background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))',
+              background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
               display: 'grid',
               placeItems: 'center',
-              color: 'var(--accent-fg)',
+              color: 'var(--primary-fg)',
               fontWeight: 700,
               fontSize: 13,
             }}

@@ -59,7 +59,7 @@ export const styles = stylex.create({
 
   tabSelected: {
     color: colors.fgBase,
-    borderBottomColor: colors.accent,
+    borderBottomColor: colors.primary,
   },
 
   tabDisabled: {

@@ -56,7 +56,7 @@ export const styles = stylex.create({
   },
 
   indicator: {
-    backgroundColor: colors.accent,
+    backgroundColor: colors.primary,
     borderRadius: radii.full,
   },
 
@@ -69,7 +69,7 @@ export const styles = stylex.create({
     backgroundColor: colors.bgBase,
     borderWidth: '2px',
     borderStyle: 'solid',
-    borderColor: colors.accent,
+    borderColor: colors.primary,
     outline: 'none',
     cursor: 'pointer',
     backgroundImage: `var(${hooks.sliderThumbImage}, none)`,

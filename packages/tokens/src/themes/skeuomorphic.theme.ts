@@ -49,13 +49,13 @@ export const skeuomorphicCharts: Theme<typeof charts> = stylex.createTheme(chart
 export const skeuomorphicColors: Theme<typeof colors> = stylex.createTheme(colors, {
   bgSubtle: 'color-mix(in oklab, var(--mtx-skeu-ink) 8%, var(--mtx-skeu-surface))',
   border: 'color-mix(in srgb, var(--mtx-skeu-ink) 32%, transparent)',
-  accent: { default: '#5a67d8', [DARK]: '#818cf8' },
-  onAccent: { default: '#ffffff', [DARK]: '#1a1c24' },
-  accentHover: {
+  primary: { default: '#5a67d8', [DARK]: '#818cf8' },
+  onPrimary: { default: '#ffffff', [DARK]: '#1a1c24' },
+  primaryHover: {
     default: 'color-mix(in oklab, #5a67d8 88%, var(--mtx-skeu-shift))',
     [DARK]: 'color-mix(in oklab, #818cf8 88%, var(--mtx-skeu-shift))',
   },
-  accentActive: {
+  primaryActive: {
     default: 'color-mix(in oklab, #5a67d8 76%, var(--mtx-skeu-shift))',
     [DARK]: 'color-mix(in oklab, #818cf8 76%, var(--mtx-skeu-shift))',
   },

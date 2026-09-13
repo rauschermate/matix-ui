@@ -28,7 +28,7 @@ export interface AppearancePalette {
 export const baseColorPalette: AppearancePalette = {
   light: {
     // Seeds (per-appearance pins so derived formulas follow the toggle)
-    'seeds.accent': '#18181b',
+    'seeds.primary': '#18181b',
     'seeds.destructive': '#c41c1c',
     'seeds.success': '#166534',
     'seeds.warning': '#92400e',
@@ -42,10 +42,10 @@ export const baseColorPalette: AppearancePalette = {
     'colors.fgSubtle': '#3f3f46',
     'colors.fgMuted': '#71717a',
     'colors.fgInverse': '#fafafa',
-    'colors.accent': `${seeds.accent}`,
-    'colors.onAccent': `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
-    'colors.accentHover': `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    'colors.accentActive': `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    'colors.primary': `${seeds.primary}`,
+    'colors.onPrimary': `oklch(from ${seeds.primary} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
+    'colors.primaryHover': `color-mix(in oklab, ${seeds.primary} 88%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    'colors.primaryActive': `color-mix(in oklab, ${seeds.primary} 76%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
     'colors.destructive': `${seeds.destructive}`,
     'colors.destructiveHover': `color-mix(in oklab, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
     'colors.destructiveActive': `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
@@ -69,7 +69,7 @@ export const baseColorPalette: AppearancePalette = {
   },
   dark: {
     // Seeds (per-appearance pins so derived formulas follow the toggle)
-    'seeds.accent': '#fafafa',
+    'seeds.primary': '#fafafa',
     'seeds.destructive': '#f87171',
     'seeds.success': '#4ade80',
     'seeds.warning': '#fbbf24',
@@ -83,10 +83,10 @@ export const baseColorPalette: AppearancePalette = {
     'colors.fgSubtle': '#d4d4d8',
     'colors.fgMuted': '#a1a1aa',
     'colors.fgInverse': '#09090b',
-    'colors.accent': `${seeds.accent}`,
-    'colors.onAccent': `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
-    'colors.accentHover': `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
-    'colors.accentActive': `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    'colors.primary': `${seeds.primary}`,
+    'colors.onPrimary': `oklch(from ${seeds.primary} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
+    'colors.primaryHover': `color-mix(in oklab, ${seeds.primary} 88%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    'colors.primaryActive': `color-mix(in oklab, ${seeds.primary} 76%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     'colors.destructive': `${seeds.destructive}`,
     'colors.destructiveHover': `color-mix(in oklab, ${seeds.destructive} 88%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     'colors.destructiveActive': `color-mix(in oklab, ${seeds.destructive} 76%, oklch(from ${seeds.destructive} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,

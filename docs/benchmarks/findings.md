@@ -27,7 +27,7 @@ All values measured with WCAG 2.1 relative luminance formula. Target: AA (4.5:1 
 | `fgBase` on `bgBase`      | 21.0:1            | 19.6:1     | AAA        |
 | `fgSubtle` on `bgBase`    | 9.7:1             | 4.6:1      | AA         |
 | `fgMuted` on `bgBase`     | 5.9:1             | 4.6:1      | AA         |
-| `onAccent` on `accent`   | 17.2:1            | 18.9:1     | AAA        |
+| `onPrimary` on `primary`  | 17.2:1            | 18.9:1     | AAA        |
 | `destructive` on `bgBase` | 5.1:1             | 5.4:1      | AA         |
 | `borderFocus` offset ring | 3px visual weight | —          | 1.4.11     |
 

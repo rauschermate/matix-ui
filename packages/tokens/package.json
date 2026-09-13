@@ -32,6 +32,10 @@
       "development": "./src/hooks.stylex.ts",
       "default": "./src/hooks.stylex.ts"
     },
+    "./derive": {
+      "development": "./src/derive.ts",
+      "default": "./src/derive.ts"
+    },
     "./motion.stylex": {
       "development": "./src/motion.stylex.ts",
       "default": "./src/motion.stylex.ts"

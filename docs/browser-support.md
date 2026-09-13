@@ -3,12 +3,12 @@
 matix/ui targets browsers that support the CSS colour features its tokens are
 built from. The floor is:
 
-| Browser         | Minimum | Released |
-| --------------- | ------- | -------- |
-| Chrome / Edge   | 119     | Oct 2023 |
-| Safari (macOS)  | 16.4    | Mar 2023 |
-| Safari (iOS)    | 16.4    | Mar 2023 |
-| Firefox         | 128     | Jul 2024 |
+| Browser        | Minimum | Released |
+| -------------- | ------- | -------- |
+| Chrome / Edge  | 119     | Oct 2023 |
+| Safari (macOS) | 16.4    | Mar 2023 |
+| Safari (iOS)   | 16.4    | Mar 2023 |
+| Firefox        | 128     | Jul 2024 |
 
 Firefox sets the floor. 128 is also the current ESR, so ESR users are covered.
 
@@ -35,15 +35,15 @@ state that erases the button rather than just looking plain. Each affected token
 therefore declares a literal first and the derived expression inside
 `@supports (color: oklch(from red l c h))`:
 
-- `colors.onAccent`, `colors.onDestructive`
-- `colors.accentHover`, `colors.accentActive`
+- `colors.onPrimary`, `colors.onDestructive`
+- `colors.primaryHover`, `colors.primaryActive`
 - `colors.destructiveHover`, `colors.destructiveActive`
 
 The fallbacks are the exact values those expressions produce for the stock
 seeds, so the default palette renders identically either way.
 
 The limit: a fallback is a literal and cannot read a seed. A theme that
-overrides only `seeds.accent` gets the stock ramp on those browsers, not its own.
+overrides only `seeds.primary` gets the stock ramp on those browsers, not its own.
 Pin the derived tokens as well if you need to support them:
 
 ```ts
@@ -51,9 +51,9 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 
 const pinned = stylex.createTheme(colors, {
-  accentHover: '#1d4ed8',
-  accentActive: '#1e40af',
-  onAccent: '#ffffff',
+  primaryHover: '#1d4ed8',
+  primaryActive: '#1e40af',
+  onPrimary: '#ffffff',
 });
 ```
 

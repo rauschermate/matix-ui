@@ -16,7 +16,7 @@ function scaleShadow(base: string, multiplier: number): string {
  *   Base    (`--mtx-base`)   → the neutral ramp: backgrounds, text, borders,
  *                              surface. The palette's hue carrier — think
  *                              zinc-500.
- *   Primary (`colors.accent`) → interactive states, the on-color, and the
+ *   Primary (`colors.primary`) → interactive states, the on-color, and the
  *                              `--mtx-primary-50…950` scale.
  *
  * Presets pin their hand-designed neutral values on top (a preset is a
@@ -30,10 +30,10 @@ export const modernTheme: ThemeDefinition = {
   tokens: {
     light: {
       '--mtx-base': '#71717a',
-      'colors.accent': '#18181b',
-      'colors.onAccent': '#fafafa',
-      'colors.accentHover': '#3f3f46',
-      'colors.accentActive': '#52525b',
+      'colors.primary': '#18181b',
+      'colors.onPrimary': '#fafafa',
+      'colors.primaryHover': '#3f3f46',
+      'colors.primaryActive': '#52525b',
       'colors.bgBase': '#ffffff',
       'colors.bgSubtle': '#f4f4f5',
       'colors.fgBase': '#09090b',
@@ -50,10 +50,10 @@ export const modernTheme: ThemeDefinition = {
     },
     dark: {
       '--mtx-base': '#71717a',
-      'colors.accent': '#fafafa',
-      'colors.onAccent': '#09090b',
-      'colors.accentHover': '#e4e4e7',
-      'colors.accentActive': '#d4d4d8',
+      'colors.primary': '#fafafa',
+      'colors.onPrimary': '#09090b',
+      'colors.primaryHover': '#e4e4e7',
+      'colors.primaryActive': '#d4d4d8',
       'colors.bgBase': '#09090b',
       'colors.bgSubtle': '#18181b',
       'colors.fgBase': '#fafafa',
@@ -80,10 +80,10 @@ export const modernTheme: ThemeDefinition = {
     },
     {
       type: 'color',
-      key: 'accent',
+      key: 'primary',
       label: 'Primary',
-      info: 'Becomes accent — hover and active states, the on-color and the 50–950 scale are derived from it.',
-      token: 'colors.accent',
+      info: 'Becomes primary — hover and active states, the on-color and the 50–950 scale are derived from it.',
+      token: 'colors.primary',
       derive: primaryDeriveMap(),
     },
     {
@@ -129,19 +129,19 @@ export const modernTheme: ThemeDefinition = {
   ],
   // Presets pin seeds + designed neutrals. Interactive states, the on-color
   // and the primary scale are derived from the seeds — the old hand-authored
-  // accentHover/accentActive/onAccent pins are gone on purpose.
+  // primaryHover/primaryActive/onPrimary pins are gone on purpose.
   //
-  // Pinned neutrals must be BASE-hued (zinc/slate/stone), never accent-washed:
-  // bgSubtle doubles as the ghost/outline hover state, so an accent-tinted pin
+  // Pinned neutrals must be BASE-hued (zinc/slate/stone), never primary-washed:
+  // bgSubtle doubles as the ghost/outline hover state, so a primary-tinted pin
   // (rose-50, orange-50…) leaks the primary into hovers that are contractually
-  // neutral. Accent-tinted surfaces are the soft variant's job.
+  // neutral. Primary-tinted surfaces are the soft variant's job.
   presets: {
     zinc: {
       label: 'Zinc',
       swatch: '#18181b',
       light: {
         '--mtx-base': '#71717a',
-        'colors.accent': '#18181b',
+        'colors.primary': '#18181b',
         'colors.bgBase': '#ffffff',
         'colors.bgSubtle': '#f4f4f5',
         'colors.fgBase': '#09090b',
@@ -150,7 +150,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         '--mtx-base': '#71717a',
-        'colors.accent': '#fafafa',
+        'colors.primary': '#fafafa',
         'colors.bgBase': '#09090b',
         'colors.bgSubtle': '#18181b',
         'colors.fgBase': '#fafafa',
@@ -163,7 +163,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#2563eb',
       light: {
         '--mtx-base': '#64748b',
-        'colors.accent': '#2563eb',
+        'colors.primary': '#2563eb',
         'colors.bgBase': '#ffffff',
         'colors.bgSubtle': '#f8fafc',
         'colors.fgBase': '#0f172a',
@@ -172,7 +172,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         '--mtx-base': '#64748b',
-        'colors.accent': '#3b82f6',
+        'colors.primary': '#3b82f6',
         'colors.bgBase': '#020617',
         'colors.bgSubtle': '#0f172a',
         'colors.fgBase': '#f8fafc',
@@ -185,7 +185,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#16a34a',
       light: {
         '--mtx-base': '#4b5563',
-        'colors.accent': '#16a34a',
+        'colors.primary': '#16a34a',
         'colors.bgBase': '#ffffff',
         'colors.fgBase': '#052e16',
         'colors.fgMuted': '#4b5563',
@@ -193,7 +193,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         '--mtx-base': '#4b5563',
-        'colors.accent': '#22c55e',
+        'colors.primary': '#22c55e',
         'colors.bgBase': '#052e16',
         'colors.fgBase': '#f0fdf4',
         'colors.fgMuted': '#86efac',
@@ -205,7 +205,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#ea580c',
       light: {
         '--mtx-base': '#78716c',
-        'colors.accent': '#ea580c',
+        'colors.primary': '#ea580c',
         'colors.bgBase': '#ffffff',
         'colors.fgBase': '#1c1917',
         'colors.fgMuted': '#78716c',
@@ -213,7 +213,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         '--mtx-base': '#78716c',
-        'colors.accent': '#f97316',
+        'colors.primary': '#f97316',
         'colors.bgBase': '#1c1917',
         'colors.bgSubtle': '#292524',
         'colors.fgBase': '#fafaf9',
@@ -226,7 +226,7 @@ export const modernTheme: ThemeDefinition = {
       swatch: '#e11d48',
       light: {
         '--mtx-base': '#737373',
-        'colors.accent': '#e11d48',
+        'colors.primary': '#e11d48',
         'colors.bgBase': '#ffffff',
         'colors.fgBase': '#171717',
         'colors.fgMuted': '#737373',
@@ -234,7 +234,7 @@ export const modernTheme: ThemeDefinition = {
       },
       dark: {
         '--mtx-base': '#737373',
-        'colors.accent': '#fb7185',
+        'colors.primary': '#fb7185',
         'colors.bgBase': '#171717',
         'colors.bgSubtle': '#262626',
         'colors.fgBase': '#fafafa',

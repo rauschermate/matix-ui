@@ -39,13 +39,13 @@ export const styles = stylex.create({
   },
 
   checkboxChecked: {
-    backgroundColor: colors.accent,
-    borderColor: colors.accent,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
 
   checkboxIndeterminate: {
-    backgroundColor: colors.accent,
-    borderColor: colors.accent,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
 
   checkboxFocusVisible: {
@@ -59,7 +59,7 @@ export const styles = stylex.create({
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-    color: colors.onAccent,
+    color: colors.onPrimary,
     width: '10px',
     height: '10px',
   },

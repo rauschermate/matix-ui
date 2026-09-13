@@ -123,15 +123,15 @@ export const styles = stylex.create({
 
   cellToday: {
     fontWeight: fontWeight.semibold,
-    color: colors.accent,
+    color: colors.primary,
   },
 
   cellSelected: {
     backgroundColor: {
-      default: colors.accent,
-      ':hover': colors.accentHover,
+      default: colors.primary,
+      ':hover': colors.primaryHover,
     },
-    color: colors.onAccent,
+    color: colors.onPrimary,
   },
 
   cellDisabled: {

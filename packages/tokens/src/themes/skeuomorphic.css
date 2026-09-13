@@ -15,7 +15,7 @@
 
 [data-theme='skeuomorphic'] {
   --mtx-skeu-surface: var(--colors-bg-base, #e6e9f0);
-  --mtx-skeu-accent: var(--colors-accent, #5a67d8);
+  --mtx-skeu-primary: var(--colors-primary, #5a67d8);
   --mtx-skeu-tint: 18%;
   --mtx-skeu-lift: 62%;
   --mtx-skeu-sink: 30%;
@@ -23,7 +23,7 @@
   --mtx-skeu-elevation: 1;
   --mtx-skeu-ink: color-mix(
     in oklab,
-    var(--mtx-skeu-accent) var(--mtx-skeu-tint),
+    var(--mtx-skeu-primary) var(--mtx-skeu-tint),
     color-mix(in oklab, var(--mtx-skeu-surface) 42%, #3d4557)
   );
   --mtx-skeu-hi: color-mix(in oklab, #ffffff var(--mtx-skeu-lift), var(--mtx-skeu-surface));
@@ -92,29 +92,29 @@
   --mtx-btn-transform-active: translateY(0.5px);
   --mtx-btn-solid-image: linear-gradient(
     180deg,
-    color-mix(in oklab, var(--mtx-skeu-accent) 82%, white) 0%,
-    var(--mtx-skeu-accent) 100%
+    color-mix(in oklab, var(--mtx-skeu-primary) 82%, white) 0%,
+    var(--mtx-skeu-primary) 100%
   );
   --mtx-btn-solid-image-active: linear-gradient(
     180deg,
-    var(--mtx-skeu-accent) 0%,
-    color-mix(in oklab, var(--mtx-skeu-accent) 88%, white) 100%
+    var(--mtx-skeu-primary) 0%,
+    color-mix(in oklab, var(--mtx-skeu-primary) 88%, white) 100%
   );
   --mtx-btn-solid-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -1px 0 rgba(0, 0, 0, 0.15),
     0 calc(6px * var(--mtx-skeu-elevation)) calc(14px * var(--mtx-skeu-elevation))
-      color-mix(in srgb, var(--mtx-skeu-accent) 35%, transparent),
+      color-mix(in srgb, var(--mtx-skeu-primary) 35%, transparent),
     0 calc(2px * var(--mtx-skeu-elevation)) calc(4px * var(--mtx-skeu-elevation))
-      color-mix(in srgb, var(--mtx-skeu-accent) 25%, transparent);
+      color-mix(in srgb, var(--mtx-skeu-primary) 25%, transparent);
   --mtx-btn-solid-shadow-hover:
     inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -1px 0 rgba(0, 0, 0, 0.18),
     0 calc(8px * var(--mtx-skeu-elevation)) calc(18px * var(--mtx-skeu-elevation))
-      color-mix(in srgb, var(--mtx-skeu-accent) 42%, transparent),
+      color-mix(in srgb, var(--mtx-skeu-primary) 42%, transparent),
     0 calc(3px * var(--mtx-skeu-elevation)) calc(6px * var(--mtx-skeu-elevation))
-      color-mix(in srgb, var(--mtx-skeu-accent) 30%, transparent);
+      color-mix(in srgb, var(--mtx-skeu-primary) 30%, transparent);
   --mtx-btn-solid-shadow-active:
     inset 0 2px 4px rgba(0, 0, 0, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.25),
-    0 1px 2px color-mix(in srgb, var(--mtx-skeu-accent) 20%, transparent);
+    0 1px 2px color-mix(in srgb, var(--mtx-skeu-primary) 20%, transparent);
   --mtx-field-image: linear-gradient(
     180deg,
     var(--mtx-skeu-field-hi) 0%,
@@ -132,11 +132,11 @@
   --mtx-switch-shadow-checked:
     inset 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.25),
     0 calc(3px * var(--mtx-skeu-elevation)) calc(8px * var(--mtx-skeu-elevation))
-      color-mix(in srgb, var(--mtx-skeu-accent) 32%, transparent);
+      color-mix(in srgb, var(--mtx-skeu-primary) 32%, transparent);
   --mtx-switch-shadow-checked-hover:
     inset 0 1px 2px rgba(0, 0, 0, 0.26), inset 0 -1px 0 rgba(255, 255, 255, 0.3),
     0 calc(4px * var(--mtx-skeu-elevation)) calc(12px * var(--mtx-skeu-elevation))
-      color-mix(in srgb, var(--mtx-skeu-accent) 40%, transparent);
+      color-mix(in srgb, var(--mtx-skeu-primary) 40%, transparent);
   --mtx-slider-track-image: linear-gradient(
     180deg,
     var(--mtx-skeu-well-hi) 0%,
@@ -162,14 +162,14 @@
 [data-appearance='dark'] [data-theme='skeuomorphic'],
 [data-appearance='dark'][data-theme='skeuomorphic'] {
   --mtx-skeu-surface: var(--colors-bg-base, #272a3c);
-  --mtx-skeu-accent: var(--colors-accent, #818cf8);
+  --mtx-skeu-primary: var(--colors-primary, #818cf8);
   --mtx-skeu-shift: #ffffff;
   --mtx-skeu-highlight: 0.1;
   --mtx-skeu-lift: 14%;
   --mtx-skeu-sink: 42%;
   --mtx-skeu-ink: color-mix(
     in oklab,
-    var(--mtx-skeu-accent) calc(var(--mtx-skeu-tint) * 0.5),
+    var(--mtx-skeu-primary) calc(var(--mtx-skeu-tint) * 0.5),
     color-mix(in oklab, var(--mtx-skeu-surface) 25%, #000000)
   );
   --mtx-skeu-hi: color-mix(in oklab, #ffffff var(--mtx-skeu-lift), var(--mtx-skeu-surface));
@@ -230,13 +230,13 @@
   --mtx-btn-solid-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 -1px 0 rgba(0, 0, 0, 0.4),
     0 calc(8px * var(--mtx-skeu-elevation)) calc(18px * var(--mtx-skeu-elevation))
-      color-mix(in srgb, var(--mtx-skeu-accent) 30%, transparent),
+      color-mix(in srgb, var(--mtx-skeu-primary) 30%, transparent),
     0 calc(3px * var(--mtx-skeu-elevation)) calc(6px * var(--mtx-skeu-elevation))
       rgba(0, 0, 0, 0.35);
   --mtx-btn-solid-shadow-hover:
     inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(0, 0, 0, 0.45),
     0 calc(10px * var(--mtx-skeu-elevation)) calc(22px * var(--mtx-skeu-elevation))
-      color-mix(in srgb, var(--mtx-skeu-accent) 38%, transparent),
+      color-mix(in srgb, var(--mtx-skeu-primary) 38%, transparent),
     0 calc(4px * var(--mtx-skeu-elevation)) calc(8px * var(--mtx-skeu-elevation)) rgba(0, 0, 0, 0.4);
   --mtx-btn-solid-shadow-active:
     inset 0 2px 4px rgba(0, 0, 0, 0.5), inset 0 -1px 0 rgba(255, 255, 255, 0.1),

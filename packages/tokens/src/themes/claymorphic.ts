@@ -35,11 +35,11 @@ const baseHooks: Record<string, string> = {
   '--mtx-btn-transform-hover': 'translateY(-1px)',
   '--mtx-btn-transform-active': 'translateY(1px)',
   '--mtx-btn-solid-image':
-    'linear-gradient( 180deg, color-mix(in srgb, var(--colors-accent, #c96a4e) 88%, white) 0%, var(--colors-accent, #c96a4e) 100% )',
+    'linear-gradient( 180deg, color-mix(in srgb, var(--colors-primary, #c96a4e) 88%, white) 0%, var(--colors-primary, #c96a4e) 100% )',
   '--mtx-btn-solid-shadow':
-    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.3), inset 0 -3px 4px rgba(0, 0, 0, 0.18), 0 8px 16px color-mix(in srgb, var(--colors-accent, #c96a4e) 35%, transparent), 0 3px 6px color-mix(in srgb, var(--colors-accent, #c96a4e) 25%, transparent)',
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.3), inset 0 -3px 4px rgba(0, 0, 0, 0.18), 0 8px 16px color-mix(in srgb, var(--colors-primary, #c96a4e) 35%, transparent), 0 3px 6px color-mix(in srgb, var(--colors-primary, #c96a4e) 25%, transparent)',
   '--mtx-btn-solid-shadow-hover':
-    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.35), inset 0 -3px 4px rgba(0, 0, 0, 0.18), 0 12px 20px color-mix(in srgb, var(--colors-accent, #c96a4e) 40%, transparent), 0 4px 8px color-mix(in srgb, var(--colors-accent, #c96a4e) 28%, transparent)',
+    'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.35), inset 0 -3px 4px rgba(0, 0, 0, 0.18), 0 12px 20px color-mix(in srgb, var(--colors-primary, #c96a4e) 40%, transparent), 0 4px 8px color-mix(in srgb, var(--colors-primary, #c96a4e) 28%, transparent)',
   '--mtx-field-image':
     'linear-gradient( 180deg, var(--clay-surface-top) 0%, var(--clay-surface-bottom) 100% )',
   '--mtx-field-border-width': 'var(--clay-border-width)',
@@ -52,14 +52,14 @@ const baseHooks: Record<string, string> = {
     'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.55), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.18), 0 8px 16px rgba(var(--clay-shadow-rgb), 0.32), 0 2px 4px rgba(var(--clay-shadow-rgb), 0.2)',
   '--mtx-switch-shadow-hover':
     'inset 0 2px 3px rgba(var(--clay-highlight-rgb), 0.65), inset 0 -3px 4px rgba(var(--clay-edge-rgb), 0.22), 0 12px 22px rgba(var(--clay-shadow-rgb), 0.4), 0 3px 6px rgba(var(--clay-shadow-rgb), 0.24)',
-  // Checked reuses the solid button's accent ramp so an "on" switch and a
+  // Checked reuses the solid button's primary ramp so an "on" switch and a
   // primary button read as the same clay. The inset deepens to seat the thumb.
   '--mtx-switch-image-checked':
-    'linear-gradient( 180deg, color-mix(in srgb, var(--colors-accent, #c96a4e) 88%, white) 0%, var(--colors-accent, #c96a4e) 100% )',
+    'linear-gradient( 180deg, color-mix(in srgb, var(--colors-primary, #c96a4e) 88%, white) 0%, var(--colors-primary, #c96a4e) 100% )',
   '--mtx-switch-shadow-checked':
-    'inset 0 2px 4px rgba(0, 0, 0, 0.22), inset 0 -2px 3px rgba(var(--clay-highlight-rgb), 0.22), 0 6px 12px color-mix(in srgb, var(--colors-accent, #c96a4e) 35%, transparent)',
+    'inset 0 2px 4px rgba(0, 0, 0, 0.22), inset 0 -2px 3px rgba(var(--clay-highlight-rgb), 0.22), 0 6px 12px color-mix(in srgb, var(--colors-primary, #c96a4e) 35%, transparent)',
   '--mtx-switch-shadow-checked-hover':
-    'inset 0 2px 4px rgba(0, 0, 0, 0.26), inset 0 -2px 3px rgba(var(--clay-highlight-rgb), 0.26), 0 8px 18px color-mix(in srgb, var(--colors-accent, #c96a4e) 42%, transparent)',
+    'inset 0 2px 4px rgba(0, 0, 0, 0.26), inset 0 -2px 3px rgba(var(--clay-highlight-rgb), 0.26), 0 8px 18px color-mix(in srgb, var(--colors-primary, #c96a4e) 42%, transparent)',
   '--mtx-slider-track-image':
     'linear-gradient( 180deg, var(--clay-track-top) 0%, var(--clay-track-bottom) 100% )',
   '--mtx-slider-track-shadow':
@@ -104,11 +104,11 @@ export const claymorphicTheme: ThemeDefinition = {
         '0 10px 22px rgba(168, 110, 78, 0.32), 0 3px 6px rgba(168, 110, 78, 0.18), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 4px rgba(120, 70, 45, 0.18)',
       'surface.innerGlow':
         'inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 4px rgba(120, 70, 45, 0.18)',
-      // Colors — warm terracotta accent on cream
-      'colors.accent': '#c96a4e',
-      'colors.onAccent': '#ffffff',
-      'colors.accentHover': '#d57a5f',
-      'colors.accentActive': '#b35a40',
+      // Colors — warm terracotta primary on cream
+      'colors.primary': '#c96a4e',
+      'colors.onPrimary': '#ffffff',
+      'colors.primaryHover': '#d57a5f',
+      'colors.primaryActive': '#b35a40',
       'colors.bgBase': '#f5ece1',
       'colors.bgSubtle': '#ebdfd0',
       'colors.fgBase': '#3a2a1f',
@@ -137,10 +137,10 @@ export const claymorphicTheme: ThemeDefinition = {
         '0 12px 24px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 2px 3px rgba(255, 200, 160, 0.12), inset 0 -3px 4px rgba(0, 0, 0, 0.5)',
       'surface.innerGlow':
         'inset 0 2px 3px rgba(255, 200, 160, 0.12), inset 0 -3px 4px rgba(0, 0, 0, 0.5)',
-      'colors.accent': '#e88564',
-      'colors.onAccent': '#1a0e07',
-      'colors.accentHover': '#ee9778',
-      'colors.accentActive': '#d4724f',
+      'colors.primary': '#e88564',
+      'colors.onPrimary': '#1a0e07',
+      'colors.primaryHover': '#ee9778',
+      'colors.primaryActive': '#d4724f',
       'colors.bgBase': '#2c1d14',
       'colors.bgSubtle': '#22150e',
       'colors.fgBase': '#f7ead9',
@@ -162,15 +162,15 @@ export const claymorphicTheme: ThemeDefinition = {
   controls: [
     {
       type: 'color',
-      key: 'accent',
+      key: 'primary',
       label: 'Primary',
-      token: 'colors.accent',
+      token: 'colors.primary',
       derive: {
         // Clay softens toward the live surface color on interaction — the
         // oklch equivalent of the old alpha-fade, minus the blend ambiguity.
-        'colors.accentHover': (v) =>
+        'colors.primaryHover': (v) =>
           `color-mix(in oklab, ${v} 88%, var(--colors-bg-base, #f5ece1))`,
-        'colors.accentActive': (v) =>
+        'colors.primaryActive': (v) =>
           `color-mix(in oklab, ${v} 75%, var(--colors-bg-base, #f5ece1))`,
       },
     },
@@ -246,11 +246,11 @@ export const claymorphicTheme: ThemeDefinition = {
       label: 'Terracotta',
       swatch: '#c96a4e',
       light: {
-        'colors.accent': '#c96a4e',
+        'colors.primary': '#c96a4e',
         'colors.bgBase': '#f5ece1',
       },
       dark: {
-        'colors.accent': '#e88564',
+        'colors.primary': '#e88564',
         'colors.bgBase': '#2c1d14',
       },
     },
@@ -258,11 +258,11 @@ export const claymorphicTheme: ThemeDefinition = {
       label: 'Sage',
       swatch: '#7da17e',
       light: {
-        'colors.accent': '#7da17e',
+        'colors.primary': '#7da17e',
         'colors.bgBase': '#ecf0e6',
       },
       dark: {
-        'colors.accent': '#9bc09c',
+        'colors.primary': '#9bc09c',
         'colors.bgBase': '#1e2820',
       },
     },
@@ -270,11 +270,11 @@ export const claymorphicTheme: ThemeDefinition = {
       label: 'Sand',
       swatch: '#c9a96a',
       light: {
-        'colors.accent': '#c9a96a',
+        'colors.primary': '#c9a96a',
         'colors.bgBase': '#f4ecdc',
       },
       dark: {
-        'colors.accent': '#dfc488',
+        'colors.primary': '#dfc488',
         'colors.bgBase': '#2c2418',
       },
     },
@@ -282,11 +282,11 @@ export const claymorphicTheme: ThemeDefinition = {
       label: 'Plum',
       swatch: '#8b5e7e',
       light: {
-        'colors.accent': '#8b5e7e',
+        'colors.primary': '#8b5e7e',
         'colors.bgBase': '#efe5ec',
       },
       dark: {
-        'colors.accent': '#b07ea1',
+        'colors.primary': '#b07ea1',
         'colors.bgBase': '#2a1c26',
       },
     },

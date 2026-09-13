@@ -55,10 +55,10 @@ function Rail({ active, onSelect }: { active: string; onSelect: (id: string) => 
           width: 36,
           height: 36,
           borderRadius: 10,
-          background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))',
+          background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
           display: 'grid',
           placeItems: 'center',
-          color: 'var(--accent-fg)',
+          color: 'var(--primary-fg)',
           fontWeight: 700,
           marginBottom: 8,
         }}

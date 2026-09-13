@@ -49,7 +49,7 @@ matix/ui has these token groups (all in `packages/tokens/src/`):
 
 **Seed tokens** (`seeds.stylex.ts`) — one per color family:
 
-- `accent`, `destructive`, `success`, `warning`, `info`
+- `primary`, `destructive`, `success`, `warning`, `info`
 
 Override a seed and the whole family follows — hover, active, tinted background
 and on-color are all `color-mix()` / `oklch(from …)` expressions over it. Set a
@@ -60,7 +60,7 @@ the design needs a value the derivation won't produce.
 
 - Backgrounds: `bgBase`, `bgSubtle`, `bgMuted`, `bgInverse`
 - Foregrounds: `fgBase`, `fgSubtle`, `fgMuted`, `fgInverse`
-- Accent: `accent`, `onAccent`, `accentHover`, `accentActive`
+- Primary: `primary`, `onPrimary`, `primaryHover`, `primaryActive`
 - Semantic: `destructive`, `onDestructive`, `destructiveHover`, `destructiveActive`, `destructiveBg`, `success`, `successBg`, `warning`, `warningBg`, `info`, `infoBg`
 - Borders: `border`, `borderSubtle`, `borderStrong`, `borderFocus`
 - Overlay: `overlay`
@@ -101,7 +101,7 @@ interface ThemeDefinition {
 }
 ```
 
-Token keys use the `group.property` format: `colors.accent`, `surface.bg`, `shadows.md`, `radii.lg`, etc.
+Token keys use the `group.property` format: `colors.primary`, `surface.bg`, `shadows.md`, `radii.lg`, etc.
 
 ### 4. Define Controls
 

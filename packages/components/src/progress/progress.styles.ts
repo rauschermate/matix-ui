@@ -56,7 +56,7 @@ export const styles = stylex.create({
 
   indicator: {
     height: '100%',
-    backgroundColor: colors.accent,
+    backgroundColor: colors.primary,
     borderRadius: radii.full,
     transitionProperty: 'width',
     transitionDuration: {

@@ -1,35 +1,9 @@
 'use client';
 
-import { Info } from 'lucide-react';
 import { Select } from '@matix/components/select';
-import { Tooltip } from '@matix/components/tooltip';
+import { InfoTip } from './info-tip';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import type { ThemeState } from './customize-page';
-
-/**
- * Info icon + tooltip explaining what a seed control drives.
- *
- * The trigger is a real button so it takes focus — Base UI opens the tooltip on
- * focus as well as hover, so this is the whole of keyboard access to the text.
- */
-function ControlInfo({ label, text }: { label: string; text: string }) {
-  return (
-    <Tooltip.Root>
-      <Tooltip.Trigger
-        render={
-          <button type="button" aria-label={`About ${label}`} className="customize-control-info" />
-        }
-      >
-        <Info size={13} aria-hidden="true" />
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={6}>
-          <Tooltip.Popup>{text}</Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
-  );
-}
 
 const fontOptions = {
   sans: [
@@ -190,7 +164,7 @@ function DynamicControl({
         <div className="customize-color-row">
           <span className="customize-control-label">
             <label htmlFor={swatchId}>{control.label}</label>
-            {control.info && <ControlInfo label={control.label} text={control.info} />}
+            {control.info && <InfoTip label={control.label} text={control.info} />}
           </span>
           <div className="customize-color-input-wrap">
             <input

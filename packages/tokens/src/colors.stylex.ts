@@ -38,7 +38,7 @@ const NO_RCS = '@supports not (color: oklch(from red l c h))';
 /**
  * Matix UI color tokens — zinc-based neutral palette.
  *
- * SEED CONTRACT: the accent and semantic families derive from one seed each
+ * SEED CONTRACT: the primary and semantic families derive from one seed each
  * (see `seeds.stylex.ts`). Interactive states, tinted backgrounds and
  * on-colors are `color-mix(in oklab, …)` / `oklch(from …)` expressions over
  * the seed var, so a theme that overrides a seed re-colors the whole family —
@@ -59,7 +59,7 @@ const NO_RCS = '@supports not (color: oklch(from red l c h))';
  *   fgSubtle on bgBase:     9.7:1 / 4.6:1  ✓ AA
  *   fgMuted on bgBase:      5.9:1 / 5.9:1  ✓ AA  (was failing at 4.0:1 in dark)
  *   destructive on bgBase:  5.1:1 / 5.4:1  ✓ AA  (was failing at 3.8:1 in light)
- *   onAccent on accent:     17.2:1 / 18.9:1 ✓ AAA (derived from the seed)
+ *   onPrimary on primary:   17.2:1 / 18.9:1 ✓ AAA (derived from the seed)
  */
 export const colors: VarGroup<{
   bgBase: string;
@@ -70,10 +70,10 @@ export const colors: VarGroup<{
   fgSubtle: string;
   fgMuted: string;
   fgInverse: string;
-  accent: string;
-  onAccent: string;
-  accentHover: string;
-  accentActive: string;
+  primary: string;
+  onPrimary: string;
+  primaryHover: string;
+  primaryActive: string;
   destructive: string;
   destructiveHover: string;
   destructiveActive: string;
@@ -108,7 +108,7 @@ export const colors: VarGroup<{
   fgMuted: { default: '#71717a', [DARK]: '#a1a1aa', [HC]: 'GrayText' },
   fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
 
-  // ─── Accent ────────────────────────────────────────────────────────────────
+  // ─── Primary ───────────────────────────────────────────────────────────────
   // Seed: zinc-950 (near-black) in light; zinc-50 (near-white) in dark —
   // maximum contrast with the on-color (17.0:1 / 19.0:1, AAA).
   //
@@ -130,22 +130,22 @@ export const colors: VarGroup<{
   // those are the values the palette was designed around, and pure white on a
   // dark fill glares. T must stay in step with `ON_COLOR_THRESHOLD` in
   // derive.ts; derive.test.ts fails if they drift.
-  accent: { default: `${seeds.accent}`, [HC]: 'Highlight' },
-  onAccent: {
-    default: `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
-    [DARK]: `oklch(from ${seeds.accent} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
+  primary: { default: `${seeds.primary}`, [HC]: 'Highlight' },
+  onPrimary: {
+    default: `oklch(from ${seeds.primary} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
+    [DARK]: `oklch(from ${seeds.primary} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
     [HC]: 'HighlightText',
     [NO_RCS]: { default: '#fafafa', [DARK]: '#0a0a0a', [HC]: 'HighlightText' } as unknown as string,
   },
-  accentHover: {
-    default: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    [DARK]: `color-mix(in oklab, ${seeds.accent} 88%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+  primaryHover: {
+    default: `color-mix(in oklab, ${seeds.primary} 88%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.primary} 88%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'Highlight',
     [NO_RCS]: { default: '#2f2f32', [DARK]: '#d3d3d3', [HC]: 'Highlight' } as unknown as string,
   },
-  accentActive: {
-    default: `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    [DARK]: `color-mix(in oklab, ${seeds.accent} 76%, oklch(from ${seeds.accent} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+  primaryActive: {
+    default: `color-mix(in oklab, ${seeds.primary} 76%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.primary} 76%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'Highlight',
     [NO_RCS]: { default: '#47474a', [DARK]: '#adadad', [HC]: 'Highlight' } as unknown as string,
   },

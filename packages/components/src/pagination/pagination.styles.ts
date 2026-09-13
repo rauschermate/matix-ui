@@ -55,10 +55,10 @@ export const styles = stylex.create({
   },
 
   linkActive: {
-    backgroundColor: colors.accent,
-    color: colors.onAccent,
+    backgroundColor: colors.primary,
+    color: colors.onPrimary,
     ':hover': {
-      backgroundColor: colors.accentHover,
+      backgroundColor: colors.primaryHover,
     },
   },
 

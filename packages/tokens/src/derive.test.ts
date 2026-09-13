@@ -7,7 +7,7 @@ import {
   RAMP_HOVER_PCT,
   RAMP_THRESHOLD_DARK,
   RAMP_THRESHOLD_LIGHT,
-  accentStates,
+  primaryStates,
   contrastText,
   mix,
   neutrals,
@@ -39,29 +39,29 @@ describe('oklabLightness', () => {
   });
 });
 
-describe('accentStates', () => {
+describe('primaryStates', () => {
   it('lightens a near-black seed even on light appearance', () => {
-    expect(accentStates('#18181b', false).hover).toContain('#ffffff');
+    expect(primaryStates('#18181b', false).hover).toContain('#ffffff');
   });
   it('darkens a mid seed on light appearance', () => {
-    expect(accentStates('#2563eb', false).hover).toContain('#000000');
+    expect(primaryStates('#2563eb', false).hover).toContain('#000000');
   });
   it('lightens a mid seed on dark appearance', () => {
-    expect(accentStates('#3b82f6', true).hover).toContain('#ffffff');
+    expect(primaryStates('#3b82f6', true).hover).toContain('#ffffff');
   });
   it('darkens a near-white seed even on dark appearance', () => {
-    expect(accentStates('#fafafa', true).hover).toContain('#000000');
+    expect(primaryStates('#fafafa', true).hover).toContain('#000000');
   });
   it('lightens seeds in the 0.25-0.35 band on light appearance', () => {
     // The band where the two halves used to disagree. #3b0764 (L 0.291) sits
     // inside it: the CSS has always lightened it, the old JS threshold of 0.25
     // darkened it. #3730a3 (L 0.398) is above the band and darkens either way.
-    expect(accentStates('#3b0764', false).hover).toContain('#ffffff');
-    expect(accentStates('#3730a3', false).hover).toContain('#000000');
+    expect(primaryStates('#3b0764', false).hover).toContain('#ffffff');
+    expect(primaryStates('#3730a3', false).hover).toContain('#000000');
   });
   it('active sits further along the ramp than hover', () => {
-    expect(accentStates('#2563eb', false).hover).toContain(`${RAMP_HOVER_PCT}%`);
-    expect(accentStates('#2563eb', false).active).toContain(`${RAMP_ACTIVE_PCT}%`);
+    expect(primaryStates('#2563eb', false).hover).toContain(`${RAMP_HOVER_PCT}%`);
+    expect(primaryStates('#2563eb', false).active).toContain(`${RAMP_ACTIVE_PCT}%`);
     expect(RAMP_ACTIVE_PCT).toBeLessThan(RAMP_HOVER_PCT);
   });
 });
@@ -117,8 +117,10 @@ describe('derive maps', () => {
   });
   it('primaryDeriveMap derives states, on-color, and scale', () => {
     const map = primaryDeriveMap();
-    expect(map['colors.accentHover']('#2563eb', false)).toBe(accentStates('#2563eb', false).hover);
-    expect(map['colors.onAccent']('#2563eb', false)).toBe('var(--colors-fg-inverse, #fafafa)');
+    expect(map['colors.primaryHover']('#2563eb', false)).toBe(
+      primaryStates('#2563eb', false).hover,
+    );
+    expect(map['colors.onPrimary']('#2563eb', false)).toBe('var(--colors-fg-inverse, #fafafa)');
     expect(map['--mtx-primary-300']('#2563eb', false)).toBe(
       primaryScale('#2563eb')['--mtx-primary-300'],
     );
@@ -154,7 +156,7 @@ describe('CSS / JS parity', () => {
     return { light: body.slice(0, darkAt), dark: body.slice(darkAt, hcAt > 0 ? hcAt : undefined) };
   };
 
-  const RAMP_TOKENS = ['accentHover', 'accentActive', 'destructiveHover', 'destructiveActive'];
+  const RAMP_TOKENS = ['primaryHover', 'primaryActive', 'destructiveHover', 'destructiveActive'];
 
   it('hover/active ramp thresholds match the inlined CSS values', () => {
     const thresholds = (s: string) =>
@@ -182,7 +184,7 @@ describe('CSS / JS parity', () => {
   // @media (forced-colors: active), so without it the fallback would override
   // the forced-colors keyword on browsers that take the fallback.
   it('guards every oklch(from …) value with a fallback block', () => {
-    for (const token of [...RAMP_TOKENS, 'onAccent', 'onDestructive']) {
+    for (const token of [...RAMP_TOKENS, 'onPrimary', 'onDestructive']) {
       const block = cssSource.match(new RegExp(`^  ${token}: \\{[\\s\\S]*?\\n  \\},$`, 'm'));
       expect(block, `no ${token} entry`).not.toBeNull();
       const body = block![0];

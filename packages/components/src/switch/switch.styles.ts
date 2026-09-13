@@ -52,13 +52,13 @@ export const styles = stylex.create({
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 
-  // `backgroundColor: accent` alone is invisible under a theme that paints a
+  // `backgroundColor: primary` alone is invisible under a theme that paints a
   // `${hooks.switchImage}` — a background-image always covers the color beneath
   // it. Themes with a material track (Skeuomorphic, Claymorphic) opt into an
-  // accent-tinted checked state through these hooks; ones that don't fall back
+  // primary-tinted checked state through these hooks; ones that don't fall back
   // through to their resting image and shadow, unchanged.
   trackChecked: {
-    backgroundColor: colors.accent,
+    backgroundColor: colors.primary,
     backgroundImage: `var(${hooks.switchImageChecked}, var(${hooks.switchImage}, none))`,
     boxShadow: {
       default: `var(${hooks.switchShadowChecked}, var(${hooks.switchShadow}, none))`,

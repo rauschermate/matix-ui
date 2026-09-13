@@ -47,10 +47,10 @@ export const liquidGlassCharts: Theme<typeof charts> = stylex.createTheme(charts
 });
 
 export const liquidGlassColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  accent: { default: '#0071e3', [DARK]: '#0a84ff' },
-  onAccent: '#ffffff',
-  accentHover: { default: '#0077ed', [DARK]: '#409cff' },
-  accentActive: { default: '#006edb', [DARK]: '#64b5f6' },
+  primary: { default: '#0071e3', [DARK]: '#0a84ff' },
+  onPrimary: '#ffffff',
+  primaryHover: { default: '#0077ed', [DARK]: '#409cff' },
+  primaryActive: { default: '#006edb', [DARK]: '#64b5f6' },
   bgBase: { default: '#f5f5f7', [DARK]: '#1c1c1e' },
   bgSubtle: { default: '#ebebed', [DARK]: '#2c2c2e' },
   fgBase: { default: '#1d1d1f', [DARK]: '#f5f5f7' },

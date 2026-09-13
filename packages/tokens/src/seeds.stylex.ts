@@ -25,13 +25,13 @@ const DARK = '@media (prefers-color-scheme: dark)';
  * seeds themselves still flip on the OS media query.
  */
 export const seeds: VarGroup<{
-  accent: string;
+  primary: string;
   destructive: string;
   success: string;
   warning: string;
   info: string;
 }> = stylex.defineVars({
-  accent: { default: '#18181b', [DARK]: '#fafafa' },
+  primary: { default: '#18181b', [DARK]: '#fafafa' },
   destructive: { default: '#c41c1c', [DARK]: '#f87171' },
   success: { default: '#166534', [DARK]: '#4ade80' },
   warning: { default: '#92400e', [DARK]: '#fbbf24' },

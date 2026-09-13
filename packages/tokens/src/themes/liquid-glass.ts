@@ -152,10 +152,10 @@ export const liquidGlassTheme: ThemeDefinition = {
       'surface.innerGlow':
         'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12)',
       // Colors — slightly tinted for glass feel
-      'colors.accent': '#0071e3',
-      'colors.onAccent': '#ffffff',
-      'colors.accentHover': '#0077ed',
-      'colors.accentActive': '#006edb',
+      'colors.primary': '#0071e3',
+      'colors.onPrimary': '#ffffff',
+      'colors.primaryHover': '#0077ed',
+      'colors.primaryActive': '#006edb',
       'colors.bgBase': '#f5f5f7',
       'colors.bgSubtle': '#ebebed',
       'colors.fgBase': '#1d1d1f',
@@ -184,10 +184,10 @@ export const liquidGlassTheme: ThemeDefinition = {
       'surface.innerGlow':
         'inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08)',
       // Colors — Apple dark palette
-      'colors.accent': '#0a84ff',
-      'colors.onAccent': '#ffffff',
-      'colors.accentHover': '#409cff',
-      'colors.accentActive': '#64b5f6',
+      'colors.primary': '#0a84ff',
+      'colors.onPrimary': '#ffffff',
+      'colors.primaryHover': '#409cff',
+      'colors.primaryActive': '#64b5f6',
       'colors.bgBase': '#1c1c1e',
       'colors.bgSubtle': '#2c2c2e',
       'colors.fgBase': '#f5f5f7',
@@ -254,10 +254,10 @@ export const liquidGlassTheme: ThemeDefinition = {
       type: 'color',
       key: 'tint',
       label: 'Glass Tint',
-      token: 'colors.accent',
+      token: 'colors.primary',
       derive: {
         // Same 15% translucency as the old rgba fade, expressed as a mix.
-        'colors.accentHover': (v) => `color-mix(in oklab, ${v} 85%, transparent)`,
+        'colors.primaryHover': (v) => `color-mix(in oklab, ${v} 85%, transparent)`,
       },
     },
     {
@@ -284,13 +284,13 @@ export const liquidGlassTheme: ThemeDefinition = {
       label: 'Zinc',
       swatch: '#52525b',
       light: {
-        'colors.accent': '#3f3f46',
+        'colors.primary': '#3f3f46',
         'colors.bgBase': '#f4f4f5',
         'surface.bg': 'rgba(250, 250, 250, 0.45)',
         'surface.borderColor': 'rgba(63, 63, 70, 0.15)',
       },
       dark: {
-        'colors.accent': '#e4e4e7',
+        'colors.primary': '#e4e4e7',
         'colors.bgBase': '#18181b',
         'surface.bg': 'rgba(39, 39, 42, 0.52)',
         'surface.borderColor': 'rgba(228, 228, 231, 0.1)',
@@ -300,12 +300,12 @@ export const liquidGlassTheme: ThemeDefinition = {
       label: 'Frost',
       swatch: '#0071e3',
       light: {
-        'colors.accent': '#0071e3',
+        'colors.primary': '#0071e3',
         'colors.bgBase': '#f5f5f7',
         'surface.bg': 'rgba(255, 255, 255, 0.45)',
       },
       dark: {
-        'colors.accent': '#0a84ff',
+        'colors.primary': '#0a84ff',
         'colors.bgBase': '#1c1c1e',
         'surface.bg': 'rgba(28, 28, 30, 0.55)',
       },
@@ -314,13 +314,13 @@ export const liquidGlassTheme: ThemeDefinition = {
       label: 'Sapphire',
       swatch: '#5856d6',
       light: {
-        'colors.accent': '#5856d6',
+        'colors.primary': '#5856d6',
         'colors.bgBase': '#f0f0ff',
         'surface.bg': 'rgba(240, 240, 255, 0.42)',
         'surface.borderColor': 'rgba(88, 86, 214, 0.15)',
       },
       dark: {
-        'colors.accent': '#7d7aff',
+        'colors.primary': '#7d7aff',
         'colors.bgBase': '#1c1c2e',
         'surface.bg': 'rgba(28, 28, 46, 0.52)',
         'surface.borderColor': 'rgba(125, 122, 255, 0.12)',
@@ -330,13 +330,13 @@ export const liquidGlassTheme: ThemeDefinition = {
       label: 'Rose',
       swatch: '#ff375f',
       light: {
-        'colors.accent': '#ff375f',
+        'colors.primary': '#ff375f',
         'colors.bgBase': '#fff5f5',
         'surface.bg': 'rgba(255, 245, 245, 0.42)',
         'surface.borderColor': 'rgba(255, 55, 95, 0.12)',
       },
       dark: {
-        'colors.accent': '#ff6482',
+        'colors.primary': '#ff6482',
         'colors.bgBase': '#2c1c1e',
         'surface.bg': 'rgba(44, 28, 30, 0.52)',
         'surface.borderColor': 'rgba(255, 100, 130, 0.1)',

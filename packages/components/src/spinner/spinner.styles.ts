@@ -31,7 +31,7 @@ export const styles = stylex.create({
   },
 
   indicator: {
-    stroke: colors.accent,
+    stroke: colors.primary,
   },
 
   // ── Sizes ──

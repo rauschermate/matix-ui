@@ -90,8 +90,8 @@ const HC   = '@media (forced-colors: active)';
 export const colors = stylex.defineVars({
   bgBase:       { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas'      },
   fgBase:       { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText'  },
-  accent:       { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight'   },
-  onAccent:     { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText'},
+  primary:       { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight'   },
+  onPrimary:     { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText'},
   border:       { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText'  },
   destructive:  { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText'    },
   // ... all color tokens follow this shape
@@ -116,7 +116,7 @@ export const colors = stylex.defineVars({
         <p className="md-p">
           Each color family grows from one seed. The seeds live in{' '}
           <code className="md-inline-code">@matix/tokens/seeds.stylex</code> — one each for{' '}
-          <code className="md-inline-code">accent</code>,{' '}
+          <code className="md-inline-code">primary</code>,{' '}
           <code className="md-inline-code">destructive</code>,{' '}
           <code className="md-inline-code">success</code>,{' '}
           <code className="md-inline-code">warning</code> and{' '}
@@ -131,7 +131,7 @@ import { seeds } from '@matix/tokens/seeds.stylex';
 // One value. Hover, active, the tinted soft background and the text
 // that sits on the fill all follow.
 export const blueTheme = stylex.createTheme(seeds, {
-  accent: '#2563eb',
+  primary: '#2563eb',
 });
 `}</CodeBlock>
 
@@ -143,10 +143,10 @@ export const blueTheme = stylex.createTheme(seeds, {
           <li className="md-li">
             <strong>Hover direction.</strong> A fill gains contrast against the page by darkening in
             light appearance and lightening in dark — except near the extremes, where it can only
-            move one way. A near-black accent lightens on hover in both appearances.
+            move one way. A near-black primary lightens on hover in both appearances.
           </li>
           <li className="md-li">
-            <strong>On-color.</strong> <code className="md-inline-code">onAccent</code> and{' '}
+            <strong>On-color.</strong> <code className="md-inline-code">onPrimary</code> and{' '}
             <code className="md-inline-code">onDestructive</code> flip between near-white and
             near-black at the lightness where black text overtakes white, so a seed override can't
             leave pale text on a pale fill.
@@ -154,12 +154,12 @@ export const blueTheme = stylex.createTheme(seeds, {
         </ul>
 
         <CodeBlock>{`// colors.stylex.ts — how a derived token is written
-accentHover: {
+primaryHover: {
   default: {
     // Literal fallback first, for browsers without relative color syntax.
     default: '#2f2f32',
-    [RCS]: \`color-mix(in oklab, \${seeds.accent} 88%,
-      oklch(from \${seeds.accent} clamp(0, (0.35 - l) * infinity, 1) 0 h))\`,
+    [RCS]: \`color-mix(in oklab, \${seeds.primary} 88%,
+      oklch(from \${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))\`,
   },
   // ... [DARK] branch, then [HC]
 },
@@ -215,11 +215,11 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens';
 
 export const brandTheme = stylex.createTheme(colors, {
-  accent:        '#6366f1',  // Indigo 500
-  onAccent:      '#ffffff',
-  accentHover:   '#4f46e5',  // Indigo 600
-  accentActive:  '#4338ca',  // Indigo 700
-  accentActive:  '#4338ca',
+  primary:        '#6366f1',  // Indigo 500
+  onPrimary:      '#ffffff',
+  primaryHover:   '#4f46e5',  // Indigo 600
+  primaryActive:  '#4338ca',  // Indigo 700
+  primaryActive:  '#4338ca',
   bgSubtle:      '#f5f3ff',  // Indigo 50
   bgMuted:       '#ede9fe',  // Indigo 100
   borderFocus:   '#6366f1',
@@ -291,10 +291,10 @@ export const forceDark = stylex.createTheme(colors, {
   fgSubtle:     '#a1a1aa',
   fgMuted:      '#71717a',
   fgInverse:    '#09090b',
-  accent:       '#fafafa',
-  onAccent:     '#18181b',
-  accentHover:  '#e4e4e7',
-  accentActive: '#d4d4d8',
+  primary:       '#fafafa',
+  onPrimary:     '#18181b',
+  primaryHover:  '#e4e4e7',
+  primaryActive: '#d4d4d8',
   border:       '#27272a',
   borderSubtle: '#18181b',
   borderFocus:  '#fafafa',
@@ -380,18 +380,18 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           The token shape in <code className="md-inline-code">@matix/tokens</code> is intentionally
           minimal. Every token that varies between light and dark mode is a{' '}
           <code className="md-inline-code">defineVars</code> CSS variable. All you need to do to
-          apply a brand color is override <code className="md-inline-code">accent</code>,{' '}
-          <code className="md-inline-code">onAccent</code>,{' '}
-          <code className="md-inline-code">accentHover</code>, and{' '}
-          <code className="md-inline-code">accentActive</code>.
+          apply a brand color is override <code className="md-inline-code">primary</code>,{' '}
+          <code className="md-inline-code">onPrimary</code>,{' '}
+          <code className="md-inline-code">primaryHover</code>, and{' '}
+          <code className="md-inline-code">primaryActive</code>.
         </p>
 
         <CodeBlock>{`// Example: Violet brand
 export const violetTheme = stylex.createTheme(colors, {
-  accent:        '#7c3aed',  // Violet 600
-  onAccent:      '#ffffff',
-  accentHover:   '#6d28d9',  // Violet 700
-  accentActive:  '#5b21b6',  // Violet 800
+  primary:        '#7c3aed',  // Violet 600
+  onPrimary:      '#ffffff',
+  primaryHover:   '#6d28d9',  // Violet 700
+  primaryActive:  '#5b21b6',  // Violet 800
   bgSubtle:      '#f5f3ff',  // Violet 50
   bgMuted:       '#ede9fe',  // Violet 100
   borderFocus:   '#7c3aed',
@@ -399,10 +399,10 @@ export const violetTheme = stylex.createTheme(colors, {
 
 // Example: Rose brand
 export const roseTheme = stylex.createTheme(colors, {
-  accent:        '#e11d48',  // Rose 600
-  onAccent:      '#ffffff',
-  accentHover:   '#be123c',  // Rose 700
-  accentActive:  '#9f1239',  // Rose 800
+  primary:        '#e11d48',  // Rose 600
+  onPrimary:      '#ffffff',
+  primaryHover:   '#be123c',  // Rose 700
+  primaryActive:  '#9f1239',  // Rose 800
   bgSubtle:      '#fff1f2',  // Rose 50
   bgMuted:       '#ffe4e6',  // Rose 100
   borderFocus:   '#e11d48',
@@ -461,13 +461,13 @@ export const roseTheme = stylex.createTheme(colors, {
                 </td>
               </tr>
               <tr>
-                <td className="md-td">Focus rings / accent</td>
+                <td className="md-td">Focus rings / primary</td>
                 <td className="md-td">
                   <code className="md-inline-code">Highlight</code>
                 </td>
               </tr>
               <tr>
-                <td className="md-td">Accent text</td>
+                <td className="md-td">Primary text</td>
                 <td className="md-td">
                   <code className="md-inline-code">HighlightText</code>
                 </td>
@@ -507,9 +507,9 @@ import { colors } from '@matix/tokens';
 const HC = '@media (forced-colors: active)';
 
 export const brandTheme = stylex.createTheme(colors, {
-  accent:      { default: '#6366f1', [HC]: 'Highlight'     },
-  onAccent:    { default: '#ffffff', [HC]: 'HighlightText'  },
-  accentHover: { default: '#4f46e5', [HC]: 'Highlight'      },
+  primary:      { default: '#6366f1', [HC]: 'Highlight'     },
+  onPrimary:    { default: '#ffffff', [HC]: 'HighlightText'  },
+  primaryHover: { default: '#4f46e5', [HC]: 'Highlight'      },
   borderFocus: { default: '#6366f1', [HC]: 'Highlight'      },
   bgSubtle:    { default: '#f5f3ff', [HC]: 'Canvas'         },
   bgMuted:     { default: '#ede9fe', [HC]: 'Canvas'         },
@@ -574,7 +574,7 @@ export const brandTheme = stylex.createTheme(colors, {
                 <td className="md-td">Custom brand colors</td>
                 <td className="md-td">
                   <code className="md-inline-code">
-                    stylex.createTheme(colors, &#123; accent: '...' &#125;)
+                    stylex.createTheme(colors, &#123; primary: '...' &#125;)
                   </code>
                 </td>
               </tr>

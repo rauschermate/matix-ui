@@ -50,7 +50,7 @@ export function oklabLightness(hex: string): number {
 // ─── Interactive states ───────────────────────────────────────────────────────
 
 /**
- * Hover/active ramp constants, shared with the `accentHover`/`accentActive`
+ * Hover/active ramp constants, shared with the `primaryHover`/`primaryActive`
  * expressions in `colors.stylex.ts`, which inline them (`defineVars` values
  * have to be statically analyzable). `derive.test.ts` asserts the two agree —
  * they were 0.25/78 here against 0.35/76 there, so the customize export drifted
@@ -72,7 +72,7 @@ export const RAMP_ACTIVE_PCT = 76;
  * seed (below 0.35) lightens, in dark only a near-white one (above 0.80)
  * darkens.
  */
-export function accentStates(seed: string, isDark: boolean): { hover: string; active: string } {
+export function primaryStates(seed: string, isDark: boolean): { hover: string; active: string } {
   const threshold = isDark ? RAMP_THRESHOLD_DARK : RAMP_THRESHOLD_LIGHT;
   const anchor = oklabLightness(seed) < threshold ? WHITE : BLACK;
   return { hover: mix(seed, RAMP_HOVER_PCT, anchor), active: mix(seed, RAMP_ACTIVE_PCT, anchor) };
@@ -81,7 +81,7 @@ export function accentStates(seed: string, isDark: boolean): { hover: string; ac
 /**
  * OKLab lightness at which a fill stops needing light text.
  *
- * Inlined as the `0.58` in the `onAccent`/`onDestructive` expressions in
+ * Inlined as the `0.58` in the `onPrimary`/`onDestructive` expressions in
  * `colors.stylex.ts` — `defineVars` values have to be statically analyzable,
  * so the number can't be imported there. `derive.test.ts` asserts the two
  * agree.
@@ -108,7 +108,9 @@ export function contrastText(seed: string, isDark: boolean): string {
   return needsDarkText ? darkText : lightText;
 }
 
-// ─── Primary scale ────────────────────────────────────────────────────────────
+type DeriveFn = (value: string, isDark: boolean) => string;
+
+// ─── Scales ───────────────────────────────────────────────────────────────────
 
 /**
  * Tailwind-style 50…950 scale derived from one seed, emitted as
@@ -134,12 +136,32 @@ const SCALE: ReadonlyArray<readonly [number, number, string]> = [
   [950, 45, BLACK],
 ];
 
-export function primaryScale(seed: string): Record<string, string> {
+/** The step numbers, in order — 50 lightest through 950 darkest. */
+export const SCALE_STEPS: readonly number[] = SCALE.map(([step]) => step);
+
+function scaleFrom(seed: string, prefix: string): Record<string, string> {
   const out: Record<string, string> = {};
   for (const [step, pct, anchor] of SCALE) {
-    out[`--mtx-primary-${step}`] = pct === 100 ? seed : mix(seed, pct, anchor);
+    out[`--mtx-${prefix}-${step}`] = pct === 100 ? seed : mix(seed, pct, anchor);
   }
   return out;
+}
+
+export function primaryScale(seed: string): Record<string, string> {
+  return scaleFrom(seed, 'primary');
+}
+
+/** The same ramp off the neutral seed, as `--mtx-base-<step>`. */
+export function baseScale(seed: string): Record<string, string> {
+  return scaleFrom(seed, 'base');
+}
+
+/** Per-step derive entries, so a lookup doesn't rebuild the whole ramp. */
+function scaleEntries(prefix: string): Array<[string, DeriveFn]> {
+  return SCALE.map(([step, pct, anchor]) => [
+    `--mtx-${prefix}-${step}`,
+    (v: string) => (pct === 100 ? v : mix(v, pct, anchor)),
+  ]);
 }
 
 // ─── Neutrals from one base seed ─────────────────────────────────────────────
@@ -195,29 +217,24 @@ export function neutrals(seed: string, isDark: boolean): Record<string, string> 
 
 // ─── Prebuilt derive maps for theme controls ─────────────────────────────────
 
-type DeriveFn = (value: string, isDark: boolean) => string;
-
 const NEUTRAL_KEYS = Object.keys(neutrals('#71717a', false));
 
-/** Derive map for a "Base" color control: the entire neutral ramp. */
+/** Derive map for a "Base" color control: the neutral ramp, plus the 50–950 scale. */
 export function neutralDeriveMap(): Record<string, DeriveFn> {
-  return Object.fromEntries(
-    NEUTRAL_KEYS.map((key) => [key, (v: string, isDark: boolean) => neutrals(v, isDark)[key]]),
-  );
+  return {
+    ...Object.fromEntries(
+      NEUTRAL_KEYS.map((key) => [key, (v: string, isDark: boolean) => neutrals(v, isDark)[key]]),
+    ),
+    ...Object.fromEntries(scaleEntries('base')),
+  };
 }
 
 /** Derive map for a "Primary" color control: states, on-color, 50–950 scale. */
 export function primaryDeriveMap(): Record<string, DeriveFn> {
-  // Each step derives from its own row rather than calling primaryScale() and
-  // indexing one key out, which rebuilt all eleven entries eleven times.
-  const scaleEntries = SCALE.map(([step, pct, anchor]) => [
-    `--mtx-primary-${step}`,
-    (v: string) => (pct === 100 ? v : mix(v, pct, anchor)),
-  ]);
   return {
-    'colors.accentHover': (v, isDark) => accentStates(v, isDark).hover,
-    'colors.accentActive': (v, isDark) => accentStates(v, isDark).active,
-    'colors.onAccent': (v, isDark) => contrastText(v, isDark),
-    ...Object.fromEntries(scaleEntries),
+    'colors.primaryHover': (v, isDark) => primaryStates(v, isDark).hover,
+    'colors.primaryActive': (v, isDark) => primaryStates(v, isDark).active,
+    'colors.onPrimary': (v, isDark) => contrastText(v, isDark),
+    ...Object.fromEntries(scaleEntries('primary')),
   };
 }

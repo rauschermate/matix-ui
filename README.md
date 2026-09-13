@@ -143,7 +143,7 @@ import * as stylex from '@stylexjs/stylex';
 import { seeds } from '@matix/tokens/seeds.stylex';
 
 const blueTheme = stylex.createTheme(seeds, {
-  accent: '#2563eb',
+  primary: '#2563eb',
 });
 ```
 
@@ -153,9 +153,9 @@ Pin a derived token when a design needs a specific value instead of the derived 
 import { colors } from '@matix/tokens/colors.stylex';
 
 const pinned = stylex.createTheme(colors, {
-  accentHover: '#1d4ed8',
-  accentActive: '#1e40af',
-  onAccent: '#ffffff',
+  primaryHover: '#1d4ed8',
+  primaryActive: '#1e40af',
+  onPrimary: '#ffffff',
 });
 ```
 

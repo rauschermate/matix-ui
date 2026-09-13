@@ -52,12 +52,12 @@ export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors
   fgMuted: '#767676',
   fgInverse: '#ffffff',
 
-  // ─── Accent ──────────────────────────────────────────────────────────────
+  // ─── Primary ─────────────────────────────────────────────────────────────
   // Pure black primary in high-contrast. White foreground achieves 21:1.
-  accent: '#000000',
-  onAccent: '#ffffff',
-  accentHover: '#1a1a1a',
-  accentActive: '#333333',
+  primary: '#000000',
+  onPrimary: '#ffffff',
+  primaryHover: '#1a1a1a',
+  primaryActive: '#333333',
 
   // ─── Semantic ────────────────────────────────────────────────────────────
   // AAA-compliant semantic colors. Dark shades chosen for 7:1 on white.

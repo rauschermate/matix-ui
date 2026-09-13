@@ -44,7 +44,7 @@ export const styles = stylex.create({
   },
 
   radioChecked: {
-    borderColor: colors.accent,
+    borderColor: colors.primary,
   },
 
   radioFocusVisible: {
@@ -63,7 +63,7 @@ export const styles = stylex.create({
     width: '8px',
     height: '8px',
     borderRadius: radii.full,
-    backgroundColor: colors.accent,
+    backgroundColor: colors.primary,
     display: 'none',
   },
 

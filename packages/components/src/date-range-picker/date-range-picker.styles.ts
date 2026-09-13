@@ -160,7 +160,7 @@ export const styles = stylex.create({
 
   cellToday: {
     fontWeight: fontWeight.semibold,
-    color: colors.accent,
+    color: colors.primary,
   },
 
   cellInRange: {
@@ -169,8 +169,8 @@ export const styles = stylex.create({
   },
 
   cellRangeStart: {
-    backgroundColor: colors.accent,
-    color: colors.onAccent,
+    backgroundColor: colors.primary,
+    color: colors.onPrimary,
     borderStartStartRadius: radii.md,
     borderEndStartRadius: radii.md,
     borderStartEndRadius: 0,
@@ -178,8 +178,8 @@ export const styles = stylex.create({
   },
 
   cellRangeEnd: {
-    backgroundColor: colors.accent,
-    color: colors.onAccent,
+    backgroundColor: colors.primary,
+    color: colors.onPrimary,
     borderStartEndRadius: radii.md,
     borderEndEndRadius: radii.md,
     borderStartStartRadius: 0,
@@ -187,8 +187,8 @@ export const styles = stylex.create({
   },
 
   cellRangeSingle: {
-    backgroundColor: colors.accent,
-    color: colors.onAccent,
+    backgroundColor: colors.primary,
+    color: colors.onPrimary,
     borderRadius: radii.md,
   },
 

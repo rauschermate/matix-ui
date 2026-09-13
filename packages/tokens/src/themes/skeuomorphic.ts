@@ -4,7 +4,7 @@ import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 /**
  * Skeuomorphic — modern skeuomorphism, derived from two seed colors.
  *
- * Only `colors.accent` and `colors.bgBase` are literal. Every gradient, border,
+ * Only `colors.primary` and `colors.bgBase` are literal. Every gradient, border,
  * shadow and highlight is a `color-mix()` off one of them, so changing the
  * surface color re-derives the whole material instead of leaving grey-blue
  * depth cues on a tinted background — and setting it to #ffffff yields a
@@ -55,19 +55,19 @@ const ink = (pct: number) => `color-mix(in srgb, var(--mtx-skeu-ink) ${pct}%, tr
 /** Elevation-scaled drop shadow: offset, blur, then a color. */
 const drop = (y: number, blur: number, color: string) =>
   `0 calc(${y}px * var(--mtx-skeu-elevation)) calc(${blur}px * var(--mtx-skeu-elevation)) ${color}`;
-const accentDrop = (y: number, blur: number, pct: number) =>
-  drop(y, blur, `color-mix(in srgb, var(--mtx-skeu-accent) ${pct}%, transparent)`);
+const primaryDrop = (y: number, blur: number, pct: number) =>
+  drop(y, blur, `color-mix(in srgb, var(--mtx-skeu-primary) ${pct}%, transparent)`);
 
 const ramp = (top: string, bottom: string) => `linear-gradient(180deg, ${top} 0%, ${bottom} 100%)`;
 
 // ── Component hooks ─────────────────────────────────────────────────────────
 
 const baseHooks: Record<string, string> = {
-  // Seeds. `--colors-bg-base` and `--colors-accent` are stable aliases the token
+  // Seeds. `--colors-bg-base` and `--colors-primary` are stable aliases the token
   // pipeline emits alongside the hashed StyleX names, since static CSS can't
   // reference a hashed name. The fallbacks keep the stylesheet self-sufficient.
   '--mtx-skeu-surface': 'var(--colors-bg-base, #e6e9f0)',
-  '--mtx-skeu-accent': 'var(--colors-accent, #5a67d8)',
+  '--mtx-skeu-primary': 'var(--colors-primary, #5a67d8)',
 
   // Tunables — the customize sliders override these inline.
   '--mtx-skeu-tint': tint(TINT_DEFAULT),
@@ -77,11 +77,11 @@ const baseHooks: Record<string, string> = {
   '--mtx-skeu-elevation': `${ELEVATION_DEFAULT}`,
 
   // The shade the surface casts: itself pushed toward a cool dark, then pulled
-  // `tint` of the way to the accent. At tint 0 the depth is achromatic; higher
+  // `tint` of the way to the primary. At tint 0 the depth is achromatic; higher
   // and it picks up the primary's hue, which is what makes a tinted surface
   // read as one material rather than a colored panel with grey shadows.
   '--mtx-skeu-ink':
-    'color-mix(in oklab, var(--mtx-skeu-accent) var(--mtx-skeu-tint), color-mix(in oklab, var(--mtx-skeu-surface) 42%, #3d4557))',
+    'color-mix(in oklab, var(--mtx-skeu-primary) var(--mtx-skeu-tint), color-mix(in oklab, var(--mtx-skeu-surface) 42%, #3d4557))',
 
   // Gradient stops: the surface lifted toward white, and sunk toward its ink.
   '--mtx-skeu-hi': 'color-mix(in oklab, #ffffff var(--mtx-skeu-lift), var(--mtx-skeu-surface))',
@@ -113,7 +113,7 @@ const baseHooks: Record<string, string> = {
     'color-mix(in srgb, #ffffff calc(var(--mtx-skeu-highlight) * 100%), transparent)',
 
   // Which way an interaction state moves a color: light surfaces darken on
-  // hover, dark ones lighten. Flipping this one var lets the accent's
+  // hover, dark ones lighten. Flipping this one var lets the primary's
   // hover/active derivations below stay appearance-agnostic.
   '--mtx-skeu-shift': '#000000',
 
@@ -140,31 +140,31 @@ const baseHooks: Record<string, string> = {
   '--mtx-btn-transform-active': 'translateY(0.5px)',
 
   // Solid tracks the same rest → lift → sink arc, with the drop tinted by the
-  // accent rather than the surface ink.
+  // primary rather than the surface ink.
   '--mtx-btn-solid-image': ramp(
-    'color-mix(in oklab, var(--mtx-skeu-accent) 82%, white)',
-    'var(--mtx-skeu-accent)',
+    'color-mix(in oklab, var(--mtx-skeu-primary) 82%, white)',
+    'var(--mtx-skeu-primary)',
   ),
   '--mtx-btn-solid-image-active': ramp(
-    'var(--mtx-skeu-accent)',
-    'color-mix(in oklab, var(--mtx-skeu-accent) 88%, white)',
+    'var(--mtx-skeu-primary)',
+    'color-mix(in oklab, var(--mtx-skeu-primary) 88%, white)',
   ),
   '--mtx-btn-solid-shadow': [
     'inset 0 1px 0 rgba(255, 255, 255, 0.35)',
     'inset 0 -1px 0 rgba(0, 0, 0, 0.15)',
-    accentDrop(6, 14, 35),
-    accentDrop(2, 4, 25),
+    primaryDrop(6, 14, 35),
+    primaryDrop(2, 4, 25),
   ].join(', '),
   '--mtx-btn-solid-shadow-hover': [
     'inset 0 1px 0 rgba(255, 255, 255, 0.45)',
     'inset 0 -1px 0 rgba(0, 0, 0, 0.18)',
-    accentDrop(8, 18, 42),
-    accentDrop(3, 6, 30),
+    primaryDrop(8, 18, 42),
+    primaryDrop(3, 6, 30),
   ].join(', '),
   '--mtx-btn-solid-shadow-active': [
     'inset 0 2px 4px rgba(0, 0, 0, 0.28)',
     'inset 0 -1px 0 rgba(255, 255, 255, 0.25)',
-    '0 1px 2px color-mix(in srgb, var(--mtx-skeu-accent) 20%, transparent)',
+    '0 1px 2px color-mix(in srgb, var(--mtx-skeu-primary) 20%, transparent)',
   ].join(', '),
 
   // ── Field / Switch ──
@@ -182,19 +182,19 @@ const baseHooks: Record<string, string> = {
   '--mtx-switch-image': 'var(--mtx-btn-image)',
   '--mtx-switch-shadow': 'var(--mtx-btn-shadow)',
   '--mtx-switch-shadow-hover': 'var(--mtx-btn-shadow-hover)',
-  // Checked reuses the solid button's material: the same accent ramp and
-  // accent-tinted drop, so an "on" switch and a primary button read as the
+  // Checked reuses the solid button's material: the same primary ramp and
+  // primary-tinted drop, so an "on" switch and a primary button read as the
   // same surface. The inset well keeps the thumb looking seated in it.
   '--mtx-switch-image-checked': 'var(--mtx-btn-solid-image)',
   '--mtx-switch-shadow-checked': [
     'inset 0 1px 2px rgba(0, 0, 0, 0.22)',
     'inset 0 -1px 0 rgba(255, 255, 255, 0.25)',
-    accentDrop(3, 8, 32),
+    primaryDrop(3, 8, 32),
   ].join(', '),
   '--mtx-switch-shadow-checked-hover': [
     'inset 0 1px 2px rgba(0, 0, 0, 0.26)',
     'inset 0 -1px 0 rgba(255, 255, 255, 0.3)',
-    accentDrop(4, 12, 40),
+    primaryDrop(4, 12, 40),
   ].join(', '),
 
   // ── Slider / Progress ──
@@ -224,7 +224,7 @@ const baseHooks: Record<string, string> = {
  */
 const darkHooks: Record<string, string> = {
   '--mtx-skeu-surface': 'var(--colors-bg-base, #272a3c)',
-  '--mtx-skeu-accent': 'var(--colors-accent, #818cf8)',
+  '--mtx-skeu-primary': 'var(--colors-primary, #818cf8)',
   '--mtx-skeu-shift': '#ffffff',
 
   '--mtx-skeu-highlight': '0.1',
@@ -232,7 +232,7 @@ const darkHooks: Record<string, string> = {
   '--mtx-skeu-sink': '42%',
 
   '--mtx-skeu-ink':
-    'color-mix(in oklab, var(--mtx-skeu-accent) calc(var(--mtx-skeu-tint) * 0.5), color-mix(in oklab, var(--mtx-skeu-surface) 25%, #000000))',
+    'color-mix(in oklab, var(--mtx-skeu-primary) calc(var(--mtx-skeu-tint) * 0.5), color-mix(in oklab, var(--mtx-skeu-surface) 25%, #000000))',
 
   '--mtx-skeu-hi': 'color-mix(in oklab, #ffffff var(--mtx-skeu-lift), var(--mtx-skeu-surface))',
   '--mtx-skeu-lo': 'color-mix(in oklab, #000000 var(--mtx-skeu-sink), var(--mtx-skeu-surface))',
@@ -281,13 +281,13 @@ const darkHooks: Record<string, string> = {
   '--mtx-btn-solid-shadow': [
     'inset 0 1px 0 rgba(255, 255, 255, 0.18)',
     'inset 0 -1px 0 rgba(0, 0, 0, 0.4)',
-    accentDrop(8, 18, 30),
+    primaryDrop(8, 18, 30),
     drop(3, 6, 'rgba(0, 0, 0, 0.35)'),
   ].join(', '),
   '--mtx-btn-solid-shadow-hover': [
     'inset 0 1px 0 rgba(255, 255, 255, 0.24)',
     'inset 0 -1px 0 rgba(0, 0, 0, 0.45)',
-    accentDrop(10, 22, 38),
+    primaryDrop(10, 22, 38),
     drop(4, 8, 'rgba(0, 0, 0, 0.4)'),
   ].join(', '),
   '--mtx-btn-solid-shadow-active': [
@@ -325,8 +325,8 @@ const derivedSurface: Record<string, string> = {
 };
 
 /** Hover/active shift toward `--mtx-skeu-shift`, which flips per appearance. */
-const accentHover = (v: string) => `color-mix(in oklab, ${v} 88%, var(--mtx-skeu-shift))`;
-const accentActive = (v: string) => `color-mix(in oklab, ${v} 76%, var(--mtx-skeu-shift))`;
+const primaryHover = (v: string) => `color-mix(in oklab, ${v} 88%, var(--mtx-skeu-shift))`;
+const primaryActive = (v: string) => `color-mix(in oklab, ${v} 76%, var(--mtx-skeu-shift))`;
 
 export const skeuomorphicTheme: ThemeDefinition = {
   id: 'skeuomorphic',
@@ -335,10 +335,10 @@ export const skeuomorphicTheme: ThemeDefinition = {
   tokens: {
     light: {
       ...derivedSurface,
-      'colors.accent': '#5a67d8',
-      'colors.onAccent': '#ffffff',
-      'colors.accentHover': accentHover('#5a67d8'),
-      'colors.accentActive': accentActive('#5a67d8'),
+      'colors.primary': '#5a67d8',
+      'colors.onPrimary': '#ffffff',
+      'colors.primaryHover': primaryHover('#5a67d8'),
+      'colors.primaryActive': primaryActive('#5a67d8'),
       'colors.bgBase': '#e6e9f0',
       'colors.fgBase': '#2d3142',
       'colors.fgMuted': '#6c7293',
@@ -347,10 +347,10 @@ export const skeuomorphicTheme: ThemeDefinition = {
     },
     dark: {
       ...derivedSurface,
-      'colors.accent': '#818cf8',
-      'colors.onAccent': '#1a1c24',
-      'colors.accentHover': accentHover('#818cf8'),
-      'colors.accentActive': accentActive('#818cf8'),
+      'colors.primary': '#818cf8',
+      'colors.onPrimary': '#1a1c24',
+      'colors.primaryHover': primaryHover('#818cf8'),
+      'colors.primaryActive': primaryActive('#818cf8'),
       'colors.bgBase': '#272a3c',
       'colors.fgBase': '#eef0f7',
       'colors.fgMuted': '#9ca3b8',
@@ -362,19 +362,19 @@ export const skeuomorphicTheme: ThemeDefinition = {
   controls: [
     {
       type: 'color',
-      key: 'accent',
+      key: 'primary',
       label: 'Primary',
-      token: 'colors.accent',
+      token: 'colors.primary',
       derive: {
-        'colors.accentHover': accentHover,
-        'colors.accentActive': accentActive,
+        'colors.primaryHover': primaryHover,
+        'colors.primaryActive': primaryActive,
       },
     },
     { type: 'color', key: 'bgBase', label: 'Surface color', token: 'colors.bgBase' },
     {
       type: 'slider',
       key: 'tint',
-      label: 'Accent Tint',
+      label: 'Primary Tint',
       min: 0,
       max: 40,
       step: 1,
@@ -439,30 +439,30 @@ export const skeuomorphicTheme: ThemeDefinition = {
     dove: {
       label: 'Dove',
       swatch: '#5a67d8',
-      light: { 'colors.accent': '#5a67d8', 'colors.bgBase': '#e6e9f0' },
-      dark: { 'colors.accent': '#818cf8', 'colors.bgBase': '#272a3c' },
+      light: { 'colors.primary': '#5a67d8', 'colors.bgBase': '#e6e9f0' },
+      dark: { 'colors.primary': '#818cf8', 'colors.bgBase': '#272a3c' },
     },
     pebble: {
       label: 'Pebble',
       swatch: '#a78968',
-      light: { 'colors.accent': '#a78968', 'colors.bgBase': '#ece4d6' },
-      dark: { 'colors.accent': '#c4a98a', 'colors.bgBase': '#2e2920' },
+      light: { 'colors.primary': '#a78968', 'colors.bgBase': '#ece4d6' },
+      dark: { 'colors.primary': '#c4a98a', 'colors.bgBase': '#2e2920' },
     },
     mint: {
       label: 'Mint',
       swatch: '#4fb39b',
-      light: { 'colors.accent': '#4fb39b', 'colors.bgBase': '#dfeee9' },
-      dark: { 'colors.accent': '#6dd5ba', 'colors.bgBase': '#1f2e2a' },
+      light: { 'colors.primary': '#4fb39b', 'colors.bgBase': '#dfeee9' },
+      dark: { 'colors.primary': '#6dd5ba', 'colors.bgBase': '#1f2e2a' },
     },
     // Ink on paper: the primary runs to near-black rather than a mid grey, and
     // stops just short of #000 so the surface still reads as a material with a
     // shade rather than a hole. Dark mode inverts to near-white for the same
-    // reason, matching how every other preset lightens its accent.
+    // reason, matching how every other preset lightens its primary.
     paper: {
       label: 'Paper',
       swatch: '#22252b',
-      light: { 'colors.accent': '#22252b', 'colors.bgBase': '#ffffff' },
-      dark: { 'colors.accent': '#e4e7ec', 'colors.bgBase': '#16181d' },
+      light: { 'colors.primary': '#22252b', 'colors.bgBase': '#ffffff' },
+      dark: { 'colors.primary': '#e4e7ec', 'colors.bgBase': '#16181d' },
     },
   },
 };

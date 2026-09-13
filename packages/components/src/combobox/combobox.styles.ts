@@ -125,7 +125,7 @@ export const styles = stylex.create({
 
   itemSelected: {
     fontWeight: fontWeight.medium,
-    color: colors.accent,
+    color: colors.primary,
   },
 
   itemDisabled: {

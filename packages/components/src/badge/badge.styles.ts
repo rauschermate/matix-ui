@@ -28,23 +28,23 @@ export const styles = stylex.create({
 
   // ── Variants ──
   solid: {
-    backgroundColor: colors.accent,
-    color: colors.onAccent,
-    borderColor: colors.accent,
+    backgroundColor: colors.primary,
+    color: colors.onPrimary,
+    borderColor: colors.primary,
   },
   outline: {
     backgroundColor: 'transparent',
     color: colors.fgBase,
     borderColor: colors.border,
   },
-  // Accent-tinted, with the same two expressions Button and IconButton use —
+  // Primary-tinted, with the same two expressions Button and IconButton use —
   // `soft` has to mean one thing across the library, and the customize preview
-  // renders a soft Button next to a soft Badge. This also makes soft the accent
+  // renders a soft Button next to a soft Badge. This also makes soft the primary
   // member of the tinted family below (successBg/success, infoBg/info, …).
   soft: {
-    backgroundColor: `color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
-    color: `color-mix(in oklab, ${String(colors.accent)} 50%, ${String(colors.fgBase)})`,
-    borderColor: `color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})`,
+    backgroundColor: `color-mix(in oklab, ${String(colors.primary)} 10%, ${String(colors.bgBase)})`,
+    color: `color-mix(in oklab, ${String(colors.primary)} 50%, ${String(colors.fgBase)})`,
+    borderColor: `color-mix(in oklab, ${String(colors.primary)} 10%, ${String(colors.bgBase)})`,
   },
   success: {
     backgroundColor: colors.successBg,

@@ -49,11 +49,11 @@ export const styles = stylex.create({
   // ── Variants ──
   solid: {
     backgroundColor: {
-      default: colors.accent,
-      ':hover': colors.accentHover,
-      ':active': colors.accentActive,
+      default: colors.primary,
+      ':hover': colors.primaryHover,
+      ':active': colors.primaryActive,
     },
-    color: colors.onAccent,
+    color: colors.onPrimary,
     backgroundImage: {
       default: `var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none))`,
       ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
@@ -112,12 +112,12 @@ export const styles = stylex.create({
     },
     color: `var(${hooks.btnGhostColor}, ${String(colors.fgMuted)})`,
   },
-  // Accent-tinted soft — same recipe as Button so the two read as one family.
+  // Primary-tinted soft — same recipe as Button so the two read as one family.
   soft: {
     backgroundColor: {
-      default: `var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)}))`,
-      ':hover': `var(${hooks.btnSoftBgHover}, color-mix(in oklab, ${String(colors.accent)} 16%, ${String(colors.bgBase)}))`,
-      ':active': `var(${hooks.btnSoftBgActive}, var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.accent)} 10%, ${String(colors.bgBase)})))`,
+      default: `var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.primary)} 10%, ${String(colors.bgBase)}))`,
+      ':hover': `var(${hooks.btnSoftBgHover}, color-mix(in oklab, ${String(colors.primary)} 16%, ${String(colors.bgBase)}))`,
+      ':active': `var(${hooks.btnSoftBgActive}, var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.primary)} 10%, ${String(colors.bgBase)})))`,
     },
     backgroundImage: {
       default: `var(${hooks.btnSoftImage}, var(${hooks.btnImage}, none))`,
@@ -127,7 +127,7 @@ export const styles = stylex.create({
       default: `var(${hooks.btnSoftShadow}, var(${hooks.btnShadow}, none))`,
       ':hover': `var(${hooks.btnSoftShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
-    color: `var(${hooks.btnSoftColor}, color-mix(in oklab, ${String(colors.accent)} 50%, ${String(colors.fgBase)}))`,
+    color: `var(${hooks.btnSoftColor}, color-mix(in oklab, ${String(colors.primary)} 50%, ${String(colors.fgBase)}))`,
     borderWidth: `var(${hooks.btnSoftBorderWidth}, 0)`,
     borderStyle: 'solid',
     borderColor: `var(${hooks.btnSoftBorder}, transparent)`,

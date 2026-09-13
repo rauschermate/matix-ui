@@ -58,12 +58,12 @@
     "vitest": "^3.0.0",
     "vitest-axe": "^0.1.0"
   },
-  "packageManager": "bun@1.2.0",
   "browserslist": [
     "chrome >= 119",
     "edge >= 119",
     "safari >= 16.4",
     "ios_saf >= 16.4",
     "firefox >= 128"
-  ]
+  ],
+  "packageManager": "bun@1.2.0"
 }
