@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import {
   compareBenchmarks,
+  confirmRegressions,
   detectAffectedBenchmarkPackages,
   formatReport,
   scopeBenchmarkComparison,
@@ -286,8 +287,9 @@ function writeReport(name, data) {
   return path;
 }
 
-function runCli(baseFile, headFile, env = {}) {
-  return spawnSync(process.execPath, [SCRIPT, baseFile, headFile], {
+function runCli(...args) {
+  const env = typeof args.at(-1) === 'object' && !Array.isArray(args.at(-1)) ? args.pop() : {};
+  return spawnSync(process.execPath, [SCRIPT, ...args], {
     encoding: 'utf8',
     env: { ...process.env, ...env },
   });
@@ -351,6 +353,71 @@ test('CLI exits 0 on global drift with the label override, but still prints it',
   assert.equal(result.status, 0);
   assert.match(result.stdout, /GLOBAL DRIFT/);
   assert.match(result.stdout, /Override active/);
+});
+
+// --- confirmRegressions() — two-run agreement -------------------------
+
+const regressed = (mean = 1.5) =>
+  compareBenchmarks(report([bench('render', 1.0)]), report([bench('render', mean)]));
+const clean = () =>
+  compareBenchmarks(report([bench('render', 1.0)]), report([bench('render', 1.0)]));
+
+test('a single pass is unchanged: its regressions stand on their own', () => {
+  const verdict = confirmRegressions([regressed()]);
+  assert.equal(verdict.passes, 1);
+  assert.equal(verdict.confirmed.length, 1);
+  assert.equal(verdict.unconfirmed.length, 0);
+});
+
+test('a regression in every pass is confirmed', () => {
+  const verdict = confirmRegressions([regressed(), regressed(1.6)]);
+  assert.equal(verdict.confirmed.length, 1);
+  assert.equal(verdict.unconfirmed.length, 0);
+});
+
+test('a regression in only the first pass is treated as noise', () => {
+  const verdict = confirmRegressions([regressed(), clean()]);
+  assert.equal(verdict.confirmed.length, 0);
+  assert.equal(verdict.unconfirmed.length, 1);
+});
+
+test('a regression appearing only in a later pass is treated as noise', () => {
+  const verdict = confirmRegressions([clean(), regressed()]);
+  assert.equal(verdict.confirmed.length, 0);
+  assert.equal(verdict.unconfirmed.length, 1);
+});
+
+test('global drift must reproduce in every pass', () => {
+  const drift = { ...clean(), globalDrift: true };
+  assert.equal(confirmRegressions([drift, drift]).globalDrift, true);
+  assert.equal(confirmRegressions([drift, clean()]).globalDrift, false);
+});
+
+test('CLI with two pairs exits 0 when the regression does not reproduce', () => {
+  const base1 = writeReport('b1.json', report([bench('render', 1.0)]));
+  const head1 = writeReport('h1.json', report([bench('render', 1.5)]));
+  const base2 = writeReport('b2.json', report([bench('render', 1.0)]));
+  const head2 = writeReport('h2.json', report([bench('render', 1.0)]));
+  const result = runCli(base1, head1, base2, head2, { BENCH_SKIP: '', BENCH_REGRESSION_OK: '' });
+  assert.equal(result.status, 0);
+  assert.match(result.stdout, /not reproduced/);
+});
+
+test('CLI with two pairs exits 1 when the regression reproduces', () => {
+  const base1 = writeReport('b3.json', report([bench('render', 1.0)]));
+  const head1 = writeReport('h3.json', report([bench('render', 1.5)]));
+  const base2 = writeReport('b4.json', report([bench('render', 1.0)]));
+  const head2 = writeReport('h4.json', report([bench('render', 1.6)]));
+  const result = runCli(base1, head1, base2, head2, { BENCH_SKIP: '', BENCH_REGRESSION_OK: '' });
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /reproduced/);
+});
+
+test('CLI rejects an odd number of report files', () => {
+  const base = writeReport('b5.json', report([bench('render', 1.0)]));
+  const head = writeReport('h5.json', report([bench('render', 1.0)]));
+  const result = runCli(base, head, base, { BENCH_SKIP: '', BENCH_REGRESSION_OK: '' });
+  assert.equal(result.status, 2);
 });
 
 rmSync(tmpDir, { recursive: true, force: true });

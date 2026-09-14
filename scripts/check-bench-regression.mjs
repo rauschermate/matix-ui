@@ -325,6 +325,52 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
 }
 
 /**
+ * Intersect the regressions of independent measurement passes.
+ *
+ * A real regression reproduces; runner noise does not. On this repo's shared
+ * runners a single pass has blamed a different, often untouched benchmark on
+ * nearly every run — the same 100k-point chart bench has read +75% and +103%
+ * against a base that itself moved 2x between runs of identical code. Widening
+ * the threshold far enough to absorb that would stop catching real
+ * regressions, so instead a benchmark has to regress in EVERY pass to fail.
+ *
+ * Global drift is intersected the same way: a genuine suite-wide slowdown
+ * shows up in both passes, a descheduled runner in one.
+ */
+export function confirmRegressions(comparisons) {
+  const [first] = comparisons;
+  if (comparisons.length < 2) {
+    return { ...first, confirmed: first.regressions, unconfirmed: [], passes: comparisons.length };
+  }
+
+  const laterKeys = comparisons.slice(1).map((c) => new Set(c.regressions.map((r) => r.key)));
+  const confirmed = [];
+  const unconfirmed = [];
+  for (const regression of first.regressions) {
+    const inEvery = laterKeys.every((keys) => keys.has(regression.key));
+    (inEvery ? confirmed : unconfirmed).push(regression);
+  }
+
+  // A pass can only flag what it also measured; one that never saw the
+  // benchmark should not silently confirm or clear it.
+  for (const later of comparisons.slice(1)) {
+    const firstKeys = new Set(first.regressions.map((r) => r.key));
+    for (const regression of later.regressions) {
+      if (firstKeys.has(regression.key)) continue;
+      unconfirmed.push(regression);
+    }
+  }
+
+  return {
+    ...first,
+    confirmed,
+    unconfirmed,
+    globalDrift: comparisons.every((c) => c.globalDrift),
+    passes: comparisons.length,
+  };
+}
+
+/**
  * Keeps measurements for the full suite but prevents an unchanged package's
  * noisy sample from failing an unrelated PR.
  */
@@ -448,19 +494,21 @@ export function formatReport(comparison) {
 }
 
 async function main() {
-  const [, , baseFile, headFile] = process.argv;
-  if (!baseFile || !headFile) {
-    console.error('Usage: node scripts/check-bench-regression.mjs <base.json> <head.json>');
+  const files = process.argv.slice(2);
+  if (files.length < 2 || files.length % 2 !== 0) {
+    console.error(
+      'Usage: node scripts/check-bench-regression.mjs <base.json> <head.json> [<base2.json> <head2.json> ...]\n' +
+        'Pass more than one base/head pair to require a regression to reproduce before failing.',
+    );
     process.exit(2);
   }
 
   const { readFile } = await import('node:fs/promises');
-  const [baseReport, headReport] = await Promise.all([
-    readFile(baseFile, 'utf8').then(JSON.parse),
-    readFile(headFile, 'utf8').then(JSON.parse),
-  ]);
+  const reports = await Promise.all(files.map((f) => readFile(f, 'utf8').then(JSON.parse)));
 
-  let comparison = compareBenchmarks(baseReport, headReport);
+  // Scope every pass the same way, so a package the PR did not touch cannot
+  // fail it in one pass and pass in another.
+  let affectedPackages;
   const { BASE_SHA: baseSha, HEAD_SHA: headSha } = process.env;
   if (baseSha && headSha) {
     try {
@@ -470,41 +518,71 @@ async function main() {
       })
         .split('\n')
         .filter(Boolean);
-      comparison = scopeBenchmarkComparison(
-        comparison,
-        detectAffectedBenchmarkPackages(changedFiles),
-      );
+      affectedPackages = detectAffectedBenchmarkPackages(changedFiles);
     } catch (error) {
       console.warn(`Could not determine benchmark package scope: ${error.message}`);
     }
   }
-  console.log(formatReport(comparison));
+
+  const comparisons = [];
+  for (let i = 0; i < reports.length; i += 2) {
+    let comparison = compareBenchmarks(reports[i], reports[i + 1]);
+    if (affectedPackages !== undefined) {
+      comparison = scopeBenchmarkComparison(comparison, affectedPackages);
+    }
+    comparisons.push(comparison);
+  }
+
+  // The first pass carries the detail; later passes only confirm or clear it.
+  console.log(formatReport(comparisons[0]));
+
+  const verdict = confirmRegressions(comparisons);
+
+  if (verdict.passes > 1) {
+    console.log(`\nConfirmation: ${verdict.passes} independent passes.`);
+    for (const regression of verdict.unconfirmed) {
+      console.log(
+        `  [not reproduced] ${regression.key} — flagged in one pass only, treated as noise.`,
+      );
+    }
+    for (const regression of verdict.confirmed) {
+      console.log(`  [reproduced]     ${regression.key} — regressed in every pass.`);
+    }
+    if (verdict.confirmed.length === 0 && verdict.unconfirmed.length === 0) {
+      console.log('  No pass flagged a regression.');
+    }
+  }
 
   const override = process.env.BENCH_SKIP === '1' || process.env.BENCH_REGRESSION_OK === '1';
 
-  if (comparison.regressions.length > 0 || comparison.globalDrift) {
+  if (verdict.confirmed.length > 0 || verdict.globalDrift) {
     if (override) {
       console.log(
         '\nOverride active (BENCH_SKIP or bench-regression-ok label) — not failing the build.',
       );
       process.exit(0);
     }
-    if (comparison.globalDrift) {
+    if (verdict.globalDrift) {
       console.error(
-        '\nFAIL: suite-wide slowdown ([GLOBAL DRIFT] above). Re-run the job if this was ' +
-          'runner noise; otherwise fix the global regression, or add the ' +
-          '"bench-regression-ok" label to the PR to justify and merge anyway.',
+        '\nFAIL: suite-wide slowdown ([GLOBAL DRIFT] above), reproduced in every pass. ' +
+          'Fix the global regression, or add the "bench-regression-ok" label to the PR to ' +
+          'justify and merge anyway.',
       );
     } else {
       console.error(
-        '\nFAIL: benchmark regression ratchet tripped. Fix the regression, or add the ' +
-          '"bench-regression-ok" label to the PR to justify and merge anyway.',
+        '\nFAIL: benchmark regression ratchet tripped, reproduced in every pass. Fix the ' +
+          'regression, or add the "bench-regression-ok" label to the PR to justify and merge ' +
+          'anyway.',
       );
     }
     process.exit(1);
   }
 
-  console.log('\nNo benchmark regressions detected.');
+  console.log(
+    verdict.unconfirmed.length > 0
+      ? '\nNo benchmark regression reproduced across passes.'
+      : '\nNo benchmark regressions detected.',
+  );
 }
 
 const isMain = import.meta.url === `file://${process.argv[1]}`;
