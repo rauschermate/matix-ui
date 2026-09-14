@@ -8,14 +8,24 @@ import type { ThemeState } from './customize-page';
 const fontOptions = {
   sans: [
     { label: 'System Default', value: '' },
+    { label: 'Geist', value: '"Geist", system-ui, sans-serif' },
     { label: 'Inter', value: '"Inter", system-ui, sans-serif' },
+    { label: 'Montserrat', value: '"Montserrat", system-ui, sans-serif' },
     { label: 'Nunito', value: '"Nunito", system-ui, sans-serif' },
+    { label: 'Open Sans', value: '"Open Sans", system-ui, sans-serif' },
     { label: 'Plus Jakarta Sans', value: '"Plus Jakarta Sans", system-ui, sans-serif' },
+    // Licensed commercially, so no webfont ships with it. Montserrat carries the
+    // preview for anyone without a local copy installed.
+    { label: 'Proxima Nova (local)', value: '"Proxima Nova", "Montserrat", system-ui, sans-serif' },
+    { label: 'Roboto', value: '"Roboto", system-ui, sans-serif' },
   ],
   mono: [
     { label: 'System Default', value: '' },
-    { label: 'JetBrains Mono', value: '"JetBrains Mono", monospace' },
+    { label: 'Commit Mono', value: '"Commit Mono", monospace' },
     { label: 'Fira Code', value: '"Fira Code", monospace' },
+    { label: 'IBM Plex Mono', value: '"IBM Plex Mono", monospace' },
+    { label: 'JetBrains Mono', value: '"JetBrains Mono", monospace' },
+    { label: 'Roboto Mono', value: '"Roboto Mono", monospace' },
     { label: 'Source Code Pro', value: '"Source Code Pro", monospace' },
   ],
 };
