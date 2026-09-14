@@ -92,6 +92,15 @@
       "development": "./src/themes/swiss.theme.ts",
       "default": "./src/themes/swiss.theme.ts"
     },
+    "./themes/modern": {
+      "development": "./src/themes/modern.ts",
+      "default": "./src/themes/modern.ts"
+    },
+    "./themes/modern.theme": {
+      "development": "./src/themes/modern.theme.ts",
+      "default": "./src/themes/modern.theme.ts"
+    },
+    "./themes/modern.css": "./src/themes/modern.css",
     "./themes/liquid-glass": {
       "development": "./src/themes/liquid-glass.ts",
       "default": "./src/themes/liquid-glass.ts"

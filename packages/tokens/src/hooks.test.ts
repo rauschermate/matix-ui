@@ -23,7 +23,7 @@ const themes: ThemeDefinition[] = [
   claymorphicTheme,
 ];
 
-const INTERNAL_PREFIXES = ['--mtx-skeu-'];
+const INTERNAL_PREFIXES = ['--mtx-skeu-', '--mtx-mod-'];
 
 const manifest = new Set<string>(Object.values(hooks as unknown as Record<string, string>));
 

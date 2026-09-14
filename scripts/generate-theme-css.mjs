@@ -39,7 +39,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const themesDir = join(root, 'packages/tokens/src/themes');
 
 /** Theme modules to scan. A theme without `hooks` is skipped. */
-const THEME_MODULES = ['swiss', 'liquid-glass', 'skeuomorphic', 'claymorphic'];
+const THEME_MODULES = ['swiss', 'modern', 'liquid-glass', 'skeuomorphic', 'claymorphic'];
 
 const BANNER = `/**
  * GENERATED FILE — DO NOT EDIT.

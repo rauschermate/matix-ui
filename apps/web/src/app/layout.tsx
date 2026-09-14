@@ -6,6 +6,7 @@ import { LogoShadowDefs } from '@/components/logo-shadow-defs';
 import { SITE_THEMES } from '@/lib/site-themes';
 // Theme component hooks, generated from each theme's `hooks` map. Attribute-
 // scoped, so the customize preview picks them up from its own `data-theme`.
+import '@matix/tokens/themes/modern.css';
 import '@matix/tokens/themes/liquid-glass.css';
 import '@matix/tokens/themes/skeuomorphic.css';
 import '@matix/tokens/themes/claymorphic.css';

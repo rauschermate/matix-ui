@@ -1,4 +1,5 @@
 import { swissTheme } from '@matix/tokens/themes/swiss';
+import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
@@ -7,6 +8,7 @@ import type { ThemeDefinition } from '@matix/tokens/themes/types';
 /** The themes the picker and the customize page both offer. */
 export const SITE_THEMES: ThemeDefinition[] = [
   swissTheme,
+  modernTheme,
   liquidGlassTheme,
   skeuomorphicTheme,
   claymorphicTheme,

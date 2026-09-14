@@ -1,0 +1,112 @@
+/**
+ * GENERATED FILE — DO NOT EDIT.
+ *
+ * Source: modern.ts
+ * Regenerate: bun run gen:theme-css
+ *
+ * StyleX token overrides for the Modern theme — the half of the theme
+ * that static CSS cannot express, because `defineVars` names are hashed at
+ * compile time. Surface components (Card, Dialog, Popover, Menu, Toast,
+ * Drawer, Select) read those tokens, so without this they stay unthemed.
+ *
+ * Apply it alongside the stylesheet, on the same element or an ancestor —
+ * both are needed, and the values here reference variables the stylesheet
+ * defines:
+ *
+ *   import '@matix/tokens/themes/modern.css';
+ *   import { modernTokens } from '@matix/tokens/themes/modern.theme';
+ *
+ *   <div data-theme="modern" {...stylex.props(...modernTokens)}>
+ *
+ * The `data-theme` attribute activates the stylesheet's `--mtx-*` hooks;
+ * the class activates these token overrides. Dark mode follows
+ * `prefers-color-scheme`, as the base tokens do.
+ *
+ * Note: createTheme has strict static analysis — import this module directly,
+ * never through a barrel, or the compiler won't resolve it.
+ */
+import * as stylex from '@stylexjs/stylex';
+import type { Theme } from '@stylexjs/stylex';
+import { charts } from '../charts.stylex';
+import { colors } from '../colors.stylex';
+import { radii } from '../radii.stylex';
+import { shadows } from '../shadows.stylex';
+import { surface } from '../surface.stylex';
+
+const DARK = '@media (prefers-color-scheme: dark)';
+
+export const modernCharts: Theme<typeof charts> = stylex.createTheme(charts, {
+  series1: { default: '#2a78d6', [DARK]: '#3987e5' },
+  series2: { default: '#1baf7a', [DARK]: '#199e70' },
+  series3: { default: '#eda100', [DARK]: '#c98500' },
+  series4: '#008300',
+  series5: { default: '#4a3aa7', [DARK]: '#9085e9' },
+  series6: { default: '#e34948', [DARK]: '#e66767' },
+  series7: { default: '#e87ba4', [DARK]: '#d55181' },
+  series8: { default: '#eb6834', [DARK]: '#d95926' },
+});
+
+export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
+  bgBase: { default: '#fbfbfb', [DARK]: '#0a0a0a' },
+  bgSubtle: { default: '#f2f2f2', [DARK]: '#141414' },
+  fgBase: { default: '#171717', [DARK]: '#f5f5f5' },
+  fgMuted: { default: '#737373', [DARK]: '#a1a1a1' },
+  border: { default: '#e6e6e6', [DARK]: '#333333' },
+  primary: { default: '#056dff', [DARK]: '#045ede' },
+  onPrimary: '#ffffff',
+  primaryHover: { default: '#035bd7', [DARK]: '#3482ff' },
+  primaryActive: { default: '#034fbe', [DARK]: '#056dff' },
+});
+
+export const modernRadii: Theme<typeof radii> = stylex.createTheme(radii, {
+  sm: '5px',
+  md: '8px',
+  lg: '12px',
+  xl: '16px',
+  '2xl': '24px',
+});
+
+export const modernShadows: Theme<typeof shadows> = stylex.createTheme(shadows, {
+  xs: { default: '0 1px 2px 0 rgba(0, 0, 0, 0.05)', [DARK]: '0 1px 2px 0 rgba(0, 0, 0, 0.3)' },
+  sm: {
+    default: '0 0 1px 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+    [DARK]: '0 0 1px 0.5px rgba(255, 255, 255, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.3)',
+  },
+  md: {
+    default: '0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 4px 8px -2px rgba(0, 0, 0, 0.05)',
+    [DARK]: '0 2px 4px -1px rgba(0, 0, 0, 0.35), 0 4px 8px -2px rgba(0, 0, 0, 0.3)',
+  },
+  lg: {
+    default: '0 4px 8px -2px rgba(0, 0, 0, 0.06), 0 12px 20px -6px rgba(0, 0, 0, 0.06)',
+    [DARK]: '0 4px 8px -2px rgba(0, 0, 0, 0.4), 0 12px 20px -6px rgba(0, 0, 0, 0.35)',
+  },
+  xl: {
+    default: '0 8px 16px -4px rgba(0, 0, 0, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.04)',
+    [DARK]: '0 8px 16px -4px rgba(0, 0, 0, 0.45), 0 20px 25px -5px rgba(0, 0, 0, 0.35)',
+  },
+});
+
+export const modernSurface: Theme<typeof surface> = stylex.createTheme(surface, {
+  bg: { default: '#ffffff', [DARK]: '#171717' },
+  bgSubtle: { default: '#f8f8f8', [DARK]: '#0f0f0f' },
+  blur: 'none',
+  borderColor: { default: 'rgba(10, 10, 10, 0.1)', [DARK]: 'rgba(255, 255, 255, 0.1)' },
+  borderWidth: '1px',
+  shadow: {
+    default: '0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 0 1px 0.5px rgba(0, 0, 0, 0.06)',
+    [DARK]: '0 1px 2px 0 rgba(0, 0, 0, 0.32), 0 0 1px 0.5px rgba(255, 255, 255, 0.06)',
+  },
+  innerGlow: {
+    default: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)',
+    [DARK]: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
+  },
+});
+
+/** Convenience tuple — spread into stylex.props(). */
+export const modernTokens: readonly [
+  Theme<typeof charts>,
+  Theme<typeof colors>,
+  Theme<typeof radii>,
+  Theme<typeof shadows>,
+  Theme<typeof surface>,
+] = [modernCharts, modernColors, modernRadii, modernShadows, modernSurface];

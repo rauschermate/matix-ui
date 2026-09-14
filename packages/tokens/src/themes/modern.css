@@ -1,0 +1,119 @@
+/**
+ * GENERATED FILE — DO NOT EDIT.
+ *
+ * Source: modern.ts
+ * Regenerate: bun run gen:theme-css
+ *
+ * Component hooks for the Modern theme. Import alongside the theme definition:
+ *
+ *   import { modernTheme } from '@matix/tokens/themes/modern';
+ *   import '@matix/tokens/themes/modern.css';
+ *
+ * The theme object alone leaves every control flat — the hooks below are what
+ * Button, Field, Switch, Slider and Progress actually read.
+ */
+
+[data-theme='modern'] {
+  --mtx-mod-gloss: 18;
+  --mtx-mod-elevation: 1;
+  --mtx-mod-edge: rgba(0, 0, 0, 0.12);
+  --mtx-mod-drop: rgba(0, 0, 0, 0.08);
+  --mtx-mod-focus: rgba(10, 10, 10, 0.5);
+  --mtx-btn-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 1%), transparent) 0%,
+    transparent 100%
+  );
+  --mtx-btn-image-hover: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 1.7%), transparent) 0%,
+    transparent 100%
+  );
+  --mtx-btn-image-active: linear-gradient(
+    180deg,
+    transparent 0%,
+    color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 0.6%), transparent) 100%
+  );
+  --mtx-btn-shadow:
+    inset 0 1px 0 color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 1.6%), transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 calc(1px * var(--mtx-mod-elevation)) calc(2px * var(--mtx-mod-elevation)) var(--mtx-mod-drop);
+  --mtx-btn-shadow-hover:
+    inset 0 1px 0 color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 2%), transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 calc(2px * var(--mtx-mod-elevation)) calc(5px * var(--mtx-mod-elevation)) var(--mtx-mod-drop);
+  --mtx-btn-shadow-active: inset 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  --mtx-btn-transform-active: translateY(0.5px);
+  --mtx-btn-outline-image: none;
+  --mtx-btn-outline-image-hover: none;
+  --mtx-btn-outline-border: transparent;
+  --mtx-btn-outline-shadow:
+    inset 0 0 0 1px var(--mtx-mod-edge),
+    0 calc(1px * var(--mtx-mod-elevation)) calc(2px * var(--mtx-mod-elevation)) var(--mtx-mod-drop);
+  --mtx-btn-outline-shadow-hover:
+    inset 0 0 0 1px var(--mtx-mod-edge),
+    0 calc(2px * var(--mtx-mod-elevation)) calc(4px * var(--mtx-mod-elevation)) var(--mtx-mod-drop);
+  --mtx-btn-ghost-image: none;
+  --mtx-btn-ghost-image-hover: none;
+  --mtx-btn-ghost-shadow: none;
+  --mtx-btn-ghost-shadow-hover: none;
+  --mtx-btn-soft-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 0.45%), transparent) 0%,
+    transparent 100%
+  );
+  --mtx-btn-soft-image-hover: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 0.7%), transparent) 0%,
+    transparent 100%
+  );
+  --mtx-btn-soft-shadow: inset 0 0 0 1px var(--mtx-mod-edge);
+  --mtx-btn-soft-shadow-hover:
+    inset 0 0 0 1px var(--mtx-mod-edge),
+    0 calc(1px * var(--mtx-mod-elevation)) calc(2px * var(--mtx-mod-elevation)) var(--mtx-mod-drop);
+  --mtx-btn-link-image: none;
+  --mtx-btn-link-shadow: none;
+  --mtx-field-image: none;
+  --mtx-field-border-color: var(--mtx-mod-edge);
+  --mtx-field-border-width: 1px;
+  --mtx-field-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.04);
+  --mtx-field-ring: var(--mtx-mod-focus);
+  --mtx-switch-image: none;
+  --mtx-switch-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1), inset 0 0 0 1px var(--mtx-mod-edge);
+  --mtx-switch-image-checked: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 1%), transparent) 0%,
+    transparent 100%
+  );
+  --mtx-switch-shadow-checked:
+    inset 0 1px 0 color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 1.4%), transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+  --mtx-switch-shadow-checked-hover:
+    inset 0 1px 0 color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 1.8%), transparent),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.14),
+    0 calc(1px * var(--mtx-mod-elevation)) calc(3px * var(--mtx-mod-elevation)) var(--mtx-mod-drop);
+  --mtx-slider-track-image: none;
+  --mtx-slider-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+  --mtx-slider-thumb-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 0.8%), transparent) 0%,
+    transparent 100%
+  );
+  --mtx-slider-thumb-shadow:
+    0 0 1px 0.5px var(--mtx-mod-edge),
+    0 calc(1px * var(--mtx-mod-elevation)) calc(2px * var(--mtx-mod-elevation)) var(--mtx-mod-drop),
+    inset 0 1px 0 color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 1.2%), transparent);
+  --mtx-progress-image: none;
+  --mtx-progress-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+[data-appearance='dark'] [data-theme='modern'],
+[data-appearance='dark'][data-theme='modern'] {
+  --mtx-mod-edge: rgba(255, 255, 255, 0.1);
+  --mtx-mod-drop: rgba(0, 0, 0, 0.32);
+  --mtx-mod-focus: rgba(233, 233, 233, 0.5);
+  --mtx-field-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.25);
+  --mtx-switch-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), inset 0 0 0 1px var(--mtx-mod-edge);
+  --mtx-slider-track-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  --mtx-progress-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
