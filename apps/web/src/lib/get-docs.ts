@@ -150,9 +150,28 @@ const CATEGORY_ORDER = [
   'Charts',
 ];
 
+/**
+ * Pages that belong in a category but are not MDX component docs — they are
+ * hand-written routes, so `getAllDocs()` cannot see them.
+ */
+const EXTRA_PAGES: Record<string, DocMeta[]> = {
+  Foundation: [
+    {
+      slug: 'color',
+      title: 'Color',
+      description: 'How a ramp is built from one seed, and which step each token uses',
+      source: '',
+      rsc: false,
+      mdxPath: '',
+    },
+  ],
+};
+
 export function getDocsByCategory(): DocCategory[] {
   const docs = getAllDocs();
   const grouped: Map<string, DocMeta[]> = new Map();
+
+  for (const [label, pages] of Object.entries(EXTRA_PAGES)) grouped.set(label, [...pages]);
 
   for (const doc of docs) {
     const category = CATEGORY_MAP[doc.slug] ?? 'Other';
