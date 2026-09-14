@@ -32,23 +32,19 @@ const fontsource = (id: string, version: string) =>
     (w) => `https://cdn.jsdelivr.net/npm/@fontsource/${id}@${version}/${w}.css`,
   );
 
-/**
- * Stylesheets to load per font stack. A stack with no entry here loads nothing
- * and falls through to whatever the visitor has installed — that is how
- * Proxima Nova is offered, since it is a commercial face we cannot serve.
- */
+/** Stylesheets to load per font stack. A stack with no entry here loads nothing. */
 const webFontUrls: Record<string, string[]> = {
+  '"Figtree", system-ui, sans-serif': [googleFont('Figtree')],
   '"Geist", system-ui, sans-serif': [googleFont('Geist')],
   '"Inter", system-ui, sans-serif': [googleFont('Inter')],
   '"Montserrat", system-ui, sans-serif': [googleFont('Montserrat')],
   '"Nunito", system-ui, sans-serif': [googleFont('Nunito')],
   '"Open Sans", system-ui, sans-serif': [googleFont('Open Sans')],
   '"Plus Jakarta Sans", system-ui, sans-serif': [googleFont('Plus Jakarta Sans')],
-  // Serves the fallback, never Proxima Nova itself.
-  '"Proxima Nova", "Montserrat", system-ui, sans-serif': [googleFont('Montserrat')],
   '"Roboto", system-ui, sans-serif': [googleFont('Roboto')],
   '"Commit Mono", monospace': fontsource('commit-mono', '5.3.0'),
   '"Fira Code", monospace': [googleFont('Fira Code')],
+  '"Geist Mono", monospace': [googleFont('Geist Mono')],
   '"IBM Plex Mono", monospace': [googleFont('IBM Plex Mono')],
   '"JetBrains Mono", monospace': [googleFont('JetBrains Mono')],
   '"Roboto Mono", monospace': [googleFont('Roboto Mono')],
