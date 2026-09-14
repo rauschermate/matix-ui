@@ -9,18 +9,9 @@ export const metadata = {
 export default function ForPlatformTeamsPage() {
   return (
     <article>
-      <header style={{ marginBottom: '32px' }}>
-        <h1
-          style={{
-            fontSize: '28px',
-            fontWeight: 700,
-            letterSpacing: '-0.02em',
-            marginBottom: '8px',
-          }}
-        >
-          For Platform Teams
-        </h1>
-        <p style={{ fontSize: '15px', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
+      <header className="docs-header">
+        <h1 className="docs-title">For Platform Teams</h1>
+        <p className="docs-description">
           How to wrap matix/ui components with constrained sx types, lock down tokens, restrict
           variants, and enforce design system compliance at compile time.
         </p>

@@ -9,18 +9,9 @@ export const metadata = {
 export default function ThemingPage() {
   return (
     <article>
-      <header style={{ marginBottom: '32px' }}>
-        <h1
-          style={{
-            fontSize: '28px',
-            fontWeight: 700,
-            letterSpacing: '-0.02em',
-            marginBottom: '8px',
-          }}
-        >
-          Theming
-        </h1>
-        <p style={{ fontSize: '15px', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
+      <header className="docs-header">
+        <h1 className="docs-title">Theming</h1>
+        <p className="docs-description">
           How matix/ui theming works, creating custom themes with stylex.createTheme(), manual dark
           mode toggle, brand token customization, and high-contrast mode.
         </p>

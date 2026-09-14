@@ -12,6 +12,7 @@ import { DataTable } from '@matix/components/data-table';
 import { Badge } from '@matix/components/badge';
 import { Input } from '@matix/components/input';
 import { Button } from '@matix/components/button';
+import { styles } from './data-table.styles';
 
 interface User {
   name: string;
@@ -143,7 +144,7 @@ export function DataTableWithToolbar() {
           placeholder="Search users…"
           value={globalFilter}
           onChange={(e) => setGlobalFilter(e.currentTarget.value)}
-          style={{ maxWidth: 260 }}
+          sx={styles.narrowInput}
         />
       }
       pagination={
@@ -165,6 +166,7 @@ export function DataTableWithToolbar() {
 export const DataTableWithToolbarCode = `import { DataTable } from '@matix/components/data-table';
 import { Input } from '@matix/components/input';
 import { Button } from '@matix/components/button';
+import { styles } from './data-table.styles';
 
 <DataTable
   table={table}
