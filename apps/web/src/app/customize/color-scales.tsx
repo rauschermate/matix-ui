@@ -133,7 +133,7 @@ function Swatch({
         render={<button type="button" className="customize-swatch" aria-label={name} />}
       >
         <span className="customize-swatch-chip" style={{ background: `var(${cssVar})` }} />
-        <span className="customize-swatch-name">{step}</span>
+        <span className="customize-swatch-name">{name}</span>
       </Tooltip.Trigger>
       <Tooltip.Portal>
         <Tooltip.Positioner side="top" sideOffset={8}>

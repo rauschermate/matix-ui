@@ -1215,6 +1215,14 @@ button:not([data-variant]):active {
 
 /* ── Customize: colour scales ──────────────────────────────────────────────── */
 
+/* Sits outside .customize-preview-grid, so it has to repeat the grid's width
+   constraint to line up with the sections below it. The bottom margin stands
+   in for the gap it would have inherited as a grid child. */
+.customize-scales {
+  max-width: 720px;
+  margin: 0 auto 24px;
+}
+
 .customize-scale + .customize-scale {
   margin-top: 20px;
 }
@@ -1281,10 +1289,11 @@ button:not([data-variant]):active {
 .customize-swatch-name {
   font-family: var(--font-mono);
   font-size: 9px;
+  line-height: 1.25;
   color: var(--fg-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Wraps at the hyphen instead of truncating: "primary-950" is ~59px of text
+     in a ~62px column, so it would clip the step number at narrow widths. */
+  overflow-wrap: anywhere;
 }
 
 .customize-swatch-card {
