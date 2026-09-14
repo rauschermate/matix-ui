@@ -19,7 +19,7 @@ const REQUIREMENTS: { name: string; version: string }[] = [
   { name: 'React', version: '>=18.2.0 <20.0.0' },
   { name: 'React DOM', version: '>=18.2.0 <20.0.0' },
   { name: '@stylexjs/stylex', version: '>=0.18.0 <0.19.0' },
-  { name: '@base-ui/react', version: '>=1.0.0 <2.0.0' },
+  { name: '@base-ui/react', version: '>=1.6.0 <2.0.0' },
 ];
 
 const installCmd = 'bun add @matix/components @stylexjs/stylex @base-ui/react';
