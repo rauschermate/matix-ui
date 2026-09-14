@@ -1,7 +1,7 @@
 'use client';
 
 import { SCALE_STEPS } from '@matix/tokens/derive';
-import { Tooltip } from '@matix/components/tooltip';
+import { Popover } from '@matix/components/popover';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import { aliasFor } from './token-resolver';
 import { InfoTip } from './info-tip';
@@ -55,29 +55,21 @@ function rampPosition(value: string): number | null {
   return m[2] === '#ffffff' ? pct / 2 : 1 - pct / 2;
 }
 
-interface StepMatch {
-  token: string;
-  exact: boolean;
-}
-
-/**
- * Assign each named token in a control's derive map to its nearest ramp step.
- * `exact` means the expressions are character-identical, not merely closest.
- */
+/** Assign each named token in a control's derive map to its nearest ramp step. */
 function mapTokensToSteps(
   derive: Record<string, (v: string, isDark: boolean) => string>,
   isDark: boolean,
-): { byStep: Map<number, StepMatch[]>; offRamp: string[] } {
-  const stepPos = new Map<number, { pos: number; value: string }>();
+): { byStep: Map<number, string[]>; offRamp: string[] } {
+  const stepPos = new Map<number, number>();
   for (const step of SCALE_STEPS) {
     const key = Object.keys(derive).find((k) => k.endsWith(`-${step}`) && SCALE_KEY.test(k));
     if (!key) continue;
     const value = derive[key](PROBE, isDark);
     const pos = rampPosition(value);
-    if (pos !== null) stepPos.set(step, { pos, value });
+    if (pos !== null) stepPos.set(step, pos);
   }
 
-  const byStep = new Map<number, StepMatch[]>();
+  const byStep = new Map<number, string[]>();
   const offRamp: string[] = [];
   for (const [token, fn] of Object.entries(derive)) {
     if (SCALE_KEY.test(token)) continue;
@@ -89,18 +81,15 @@ function mapTokensToSteps(
     }
     let best: number | null = null;
     let bestDist = Infinity;
-    for (const [step, s] of stepPos) {
-      const d = Math.abs(s.pos - pos);
+    for (const [step, stepAt] of stepPos) {
+      const d = Math.abs(stepAt - pos);
       if (d < bestDist) {
         bestDist = d;
         best = step;
       }
     }
     if (best === null) continue;
-    const exact = stepPos.get(best)!.value === value;
-    const list = byStep.get(best) ?? [];
-    list.push({ token, exact });
-    byStep.set(best, list);
+    byStep.set(best, [...(byStep.get(best) ?? []), token]);
   }
   return { byStep, offRamp };
 }
@@ -117,7 +106,7 @@ function Swatch({
 }: {
   prefix: string;
   step: number;
-  matches: StepMatch[];
+  matches: string[];
   seedToken: string | null;
   offRamp: string[];
 }) {
@@ -125,47 +114,38 @@ function Swatch({
   const cssVar = `--mtx-${prefix}-${step}`;
   // The seed sits at 500, and anything off the ramp is defined against it —
   // onPrimary is the text that rides on this exact fill, so it belongs here.
-  const seedRows = step === 500 && seedToken ? [seedToken, ...offRamp] : [];
+  const rows = step === 500 && seedToken ? [seedToken, ...offRamp, ...matches] : matches;
 
   return (
-    <Tooltip.Root>
-      <Tooltip.Trigger
+    <Popover.Root>
+      <Popover.Trigger
         render={<button type="button" className="customize-swatch" aria-label={name} />}
       >
         <span className="customize-swatch-chip" style={{ background: `var(${cssVar})` }} />
         <span className="customize-swatch-name">{name}</span>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Positioner side="top" sideOffset={8}>
-          <Tooltip.Popup>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Positioner side="top" sideOffset={8}>
+          <Popover.Popup>
             <div className="customize-swatch-card">
               <code className="customize-swatch-card-var">{cssVar}</code>
-              {seedRows.length + matches.length === 0 ? (
+              {rows.length === 0 ? (
                 <p className="customize-swatch-card-empty">No token maps to this step.</p>
               ) : (
                 <ul>
-                  {seedRows.map((token) => (
+                  {rows.map((token) => (
                     <li key={token}>
                       <code>{shortName(token)}</code>
-                      {USAGE[token] && <span>{USAGE[token]}</span>}
-                    </li>
-                  ))}
-                  {matches.map(({ token, exact }) => (
-                    <li key={token}>
-                      <code>
-                        {shortName(token)}
-                        {!exact && <span className="customize-swatch-card-approx"> ≈</span>}
-                      </code>
                       {USAGE[token] && <span>{USAGE[token]}</span>}
                     </li>
                   ))}
                 </ul>
               )}
             </div>
-          </Tooltip.Popup>
-        </Tooltip.Positioner>
-      </Tooltip.Portal>
-    </Tooltip.Root>
+          </Popover.Popup>
+        </Popover.Positioner>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }
 

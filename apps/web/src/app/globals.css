@@ -1251,8 +1251,8 @@ button:not([data-variant]):active {
   gap: 4px;
 }
 
-/* A real button so the tooltip is reachable by keyboard, reset to look like
-   the plain swatch it replaces. */
+/* A real button so the card is reachable by keyboard, reset to look like the
+   plain swatch it replaces. */
 .customize-swatch {
   display: flex;
   flex-direction: column;
@@ -1262,7 +1262,7 @@ button:not([data-variant]):active {
   border: none;
   background: none;
   font: inherit;
-  cursor: help;
+  cursor: pointer;
   text-align: center;
 }
 
@@ -1297,45 +1297,47 @@ button:not([data-variant]):active {
 }
 
 .customize-swatch-card {
-  max-width: 280px;
   text-align: left;
 }
 
 .customize-swatch-card-var {
   font-family: var(--font-mono);
   font-size: 11px;
-  opacity: 0.75;
+  color: var(--fg-muted);
 }
 
 .customize-swatch-card ul {
   list-style: none;
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   display: grid;
-  gap: 5px;
+  gap: 4px;
+}
+
+.customize-swatch-card li {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: 11px;
 }
 
 .customize-swatch-card li code {
   font-family: var(--font-mono);
   font-size: 11px;
-  display: block;
+  flex: none;
+  color: var(--fg-base);
 }
 
 .customize-swatch-card li span {
-  display: block;
-  font-size: 10px;
-  opacity: 0.7;
-  line-height: 1.3;
-}
-
-.customize-swatch-card-approx {
-  opacity: 0.6;
+  font-size: 11px;
+  color: var(--fg-muted);
+  line-height: 1.35;
 }
 
 .customize-swatch-card-empty {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 11px;
-  opacity: 0.7;
+  color: var(--fg-muted);
 }
 
 /* ── Docs Layout ───────────────────────────────────────────────────────────── */
