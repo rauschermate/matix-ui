@@ -4,11 +4,13 @@ import { Search, Bell, Plus, CircleHelp } from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
 import { Badge } from '@matix/components/badge';
 import { Button } from '@matix/components/button';
+import { IconButton } from '@matix/components/icon-button';
 import { Input } from '@matix/components/input';
 import { Kbd } from '@matix/components/kbd';
 import { Menu } from '@matix/components/menu';
 import { Breadcrumb } from '@matix/components/breadcrumb';
 import { Logo } from '@/components/logo';
+import { styles } from './top-nav-dashboard.styles';
 
 export function TopNavDashboardBlock() {
   return (
@@ -96,23 +98,15 @@ function DashboardNav() {
           New
         </Button>
 
-        <Button variant="ghost" size="sm" aria-label="Help">
+        <IconButton variant="ghost" size="sm" aria-label="Help">
           <CircleHelp size="1em" aria-hidden="true" />
-        </Button>
-        <Button variant="ghost" size="sm" aria-label="Notifications">
+        </IconButton>
+        <IconButton variant="ghost" size="sm" aria-label="Notifications">
           <Bell size="1em" aria-hidden="true" />
-        </Button>
+        </IconButton>
 
         <Menu.Root>
-          <Menu.Trigger
-            render={
-              <button
-                type="button"
-                aria-label="Account menu"
-                style={{ all: 'unset', cursor: 'pointer', borderRadius: 999 }}
-              />
-            }
-          >
+          <Menu.Trigger aria-label="Account menu" sx={styles.userMenuTrigger}>
             <Avatar fallback="MR" size="sm" />
           </Menu.Trigger>
           <Menu.Portal>
