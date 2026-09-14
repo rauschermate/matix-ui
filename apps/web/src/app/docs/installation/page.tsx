@@ -118,11 +118,9 @@ export default function InstallationPage() {
           <CopyButton text={installCmd} sx={copyButtonStyles.centered} />
         </div>
         <p className="docs-section-description md-content">
-          matix/ui has peer dependencies on{' '}
-          <code className="md-inline-code">@stylexjs/stylex</code>{' '}
-          and{' '}
-          <code className="md-inline-code">@base-ui-components/react</code>
-          . You also need React 18+ and React DOM.
+          matix/ui has peer dependencies on <code className="md-inline-code">@stylexjs/stylex</code>{' '}
+          and <code className="md-inline-code">@base-ui-components/react</code>. You also need React
+          18+ and React DOM.
         </p>
       </section>
 

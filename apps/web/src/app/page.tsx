@@ -31,12 +31,7 @@ export default function HomePage() {
           >
             Browse Components
           </Button>
-          <Button
-            variant="outline"
-            size="md"
-            nativeButton={false}
-            render={<Link href="/blocks" />}
-          >
+          <Button variant="outline" size="md" nativeButton={false} render={<Link href="/blocks" />}>
             Browse Blocks
           </Button>
         </div>
