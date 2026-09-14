@@ -1306,26 +1306,29 @@ button:not([data-variant]):active {
   color: var(--fg-muted);
 }
 
+/* Two columns over the whole list, not per row, so every name and every
+   description lines up regardless of name length. `display: contents` on the
+   li lets its two children land directly in this grid. */
 .customize-swatch-card ul {
   list-style: none;
   margin: 8px 0 0;
   padding: 0;
   display: grid;
-  gap: 4px;
+  grid-template-columns: auto 1fr;
+  column-gap: 12px;
+  row-gap: 5px;
+  align-items: baseline;
 }
 
 .customize-swatch-card li {
-  display: flex;
-  gap: 8px;
-  align-items: baseline;
-  font-size: 11px;
+  display: contents;
 }
 
 .customize-swatch-card li code {
   font-family: var(--font-mono);
   font-size: 11px;
-  flex: none;
   color: var(--fg-base);
+  white-space: nowrap;
 }
 
 .customize-swatch-card li span {

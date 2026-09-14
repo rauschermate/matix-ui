@@ -1,9 +1,10 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
+
 import { SCALE_STEPS } from '@matix/tokens/derive';
 import { Popover } from '@matix/components/popover';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
-import { aliasFor } from './token-resolver';
 import { InfoTip } from './info-tip';
 
 /**
@@ -27,6 +28,7 @@ const USAGE: Record<string, string> = {
   'colors.border': 'Default borders — inputs, cards, buttons, tables',
   'colors.borderSubtle': 'Separator lines',
   'colors.borderStrong': 'Scrollbar thumb',
+  '--mtx-base': 'The neutral seed every background, text and border derives from',
   'surface.bg': 'Elevated surface background — dialog, popover, menu, toast',
   'surface.bgSubtle': 'Secondary fill inside an elevated surface',
   'surface.borderColor': 'Elevated surface border',
@@ -95,7 +97,9 @@ function mapTokensToSteps(
 }
 
 const shortName = (token: string) =>
-  token.startsWith('--') ? token : token.slice(token.indexOf('.') + 1);
+  token.startsWith('--') || !token.startsWith('colors.')
+    ? token
+    : token.slice(token.indexOf('.') + 1);
 
 function Swatch({
   prefix,
@@ -110,6 +114,25 @@ function Swatch({
   seedToken: string | null;
   offRamp: string[];
 }) {
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = null;
+  };
+  const show = () => {
+    cancelClose();
+    setOpen(true);
+  };
+  // A grace period so the pointer can cross the gap into the card without it
+  // closing — that is what keeps the variable names selectable.
+  const hide = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpen(false), 140);
+  };
+  useEffect(() => cancelClose, []);
+
   const name = `${prefix}-${step}`;
   const cssVar = `--mtx-${prefix}-${step}`;
   // The seed sits at 500, and anything off the ramp is defined against it —
@@ -117,16 +140,27 @@ function Swatch({
   const rows = step === 500 && seedToken ? [seedToken, ...offRamp, ...matches] : matches;
 
   return (
-    <Popover.Root>
+    <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger
-        render={<button type="button" className="customize-swatch" aria-label={name} />}
+        render={
+          <button
+            type="button"
+            className="customize-swatch"
+            aria-label={name}
+            onMouseEnter={show}
+            onMouseLeave={hide}
+            onFocus={show}
+            onBlur={hide}
+          />
+        }
       >
         <span className="customize-swatch-chip" style={{ background: `var(${cssVar})` }} />
         <span className="customize-swatch-name">{name}</span>
       </Popover.Trigger>
       <Popover.Portal>
         <Popover.Positioner side="top" sideOffset={8}>
-          <Popover.Popup>
+          {/* Opened by hover, so it must not pull focus off the swatch. */}
+          <Popover.Popup initialFocus={false} onMouseEnter={show} onMouseLeave={hide}>
             <div className="customize-swatch-card">
               <code className="customize-swatch-card-var">{cssVar}</code>
               {rows.length === 0 ? (
@@ -136,7 +170,9 @@ function Swatch({
                   {rows.map((token) => (
                     <li key={token}>
                       <code>{shortName(token)}</code>
-                      {USAGE[token] && <span>{USAGE[token]}</span>}
+                      {/* Always rendered, empty or not: the two columns are one
+                          grid, so a missing cell would knock the rows out of line. */}
+                      <span>{USAGE[token] ?? ''}</span>
                     </li>
                   ))}
                 </ul>
@@ -180,7 +216,7 @@ function Scale({
             prefix={prefix}
             step={step}
             matches={byStep.get(step) ?? []}
-            seedToken={aliasFor(control.token) ? control.token : null}
+            seedToken={control.token}
             offRamp={offRamp}
           />
         ))}
