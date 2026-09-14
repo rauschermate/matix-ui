@@ -31,16 +31,19 @@
       "default": "./dist/colors.stylex.js"
     },
     "./seeds.stylex": {
-      "development": "./src/seeds.stylex.ts",
-      "default": "./src/seeds.stylex.ts"
+      "types": "./dist/seeds.stylex.d.ts",
+      "import": "./dist/seeds.stylex.js",
+      "default": "./dist/seeds.stylex.js"
     },
     "./hooks.stylex": {
-      "development": "./src/hooks.stylex.ts",
-      "default": "./src/hooks.stylex.ts"
+      "types": "./dist/hooks.stylex.d.ts",
+      "import": "./dist/hooks.stylex.js",
+      "default": "./dist/hooks.stylex.js"
     },
     "./derive": {
-      "development": "./src/derive.ts",
-      "default": "./src/derive.ts"
+      "types": "./dist/derive.d.ts",
+      "import": "./dist/derive.js",
+      "default": "./dist/derive.js"
     },
     "./motion.stylex": {
       "types": "./dist/motion.stylex.d.ts",
