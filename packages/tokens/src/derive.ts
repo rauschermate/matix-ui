@@ -30,10 +30,10 @@ export function mix(seed: string, keepPct: number, anchor: string): string {
  * Non-hex input (named colors, color functions from the free-text field)
  * returns 0.5 so downstream direction choices stay sane.
  */
-export function oklabLightness(hex: string): number {
+function oklab(hex: string): [number, number, number] {
   let h = hex.trim().replace(/^#/, '');
   if (h.length === 3) h = h.replace(/./g, (c) => c + c);
-  if (!/^[0-9a-fA-F]{6}$/.test(h)) return 0.5;
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return [0.5, 0, 0];
   const lin = (i: number) => {
     const c = parseInt(h.slice(i, i + 2), 16) / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
@@ -44,7 +44,21 @@ export function oklabLightness(hex: string): number {
   const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
   const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
   const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
-  return 0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s;
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ];
+}
+
+export function oklabLightness(hex: string): number {
+  return oklab(hex)[0];
+}
+
+/** OKLCH chroma of a hex colour — how far it is from grey. */
+export function oklabChroma(hex: string): number {
+  const [, a, b] = oklab(hex);
+  return Math.hypot(a, b);
 }
 
 // ─── Interactive states ───────────────────────────────────────────────────────
@@ -66,6 +80,16 @@ export function oklabLightness(hex: string): number {
  */
 export const RAMP_THRESHOLD_LIGHT = 0.35;
 export const RAMP_THRESHOLD_DARK = 0.8;
+/**
+ * The percentages `colors.stylex.ts` inlines for the primary fill and states.
+ *
+ * They are the mid-anchor table's rows for 600/700/800. The CSS default can
+ * only express this case: picking a step by the seed's lightness needs a branch
+ * on a number, and `l` is readable only inside `oklch(from …)`, never in the
+ * surrounding calc. So a pinned seed gets its ramp ends through the derive maps
+ * — the customize page, theme authoring, the exported CSS — while the pure-CSS
+ * default stays on the mid-tone rule. `derive.test.ts` holds the two together.
+ */
 export const PRIMARY_FILL_PCT = 88;
 export const PRIMARY_HOVER_PCT = 78;
 export const PRIMARY_ACTIVE_PCT = 68;
@@ -73,35 +97,41 @@ export const DESTRUCTIVE_HOVER_PCT = 88;
 export const DESTRUCTIVE_ACTIVE_PCT = 76;
 
 /**
- * Which way a fill moves to gain contrast against the page.
+ * Which steps the solid fill and its states use, from where the pick sits.
  *
- * Darken on light appearance, lighten on dark. Seeds too close to an extreme to
- * move that way clamp to the only direction available, which is what the
- * per-appearance threshold encodes: in light only a near-black seed (below
- * 0.35) lightens, in dark only a near-white one (above 0.80) darkens. That
- * clamp is why no seed can produce a fill and a hover that look the same.
+ * A mid-tone pick uses 600/700/800 in light and 400/300/200 in dark — the
+ * button is the deeper variant of the brand colour, and in dark it sits lighter
+ * than the pick because that is the direction with room.
+ *
+ * A pick anchored at an end uses the ramp's extremes instead: 950 in light and
+ * 50 in dark, stepping inward for hover and active. That is how a near-black
+ * primary keeps a near-black button in light and a near-white one in dark, off
+ * a single ramp, instead of needing a separate seed per appearance.
  */
-function rampAnchor(seed: string, isDark: boolean): string {
-  const threshold = isDark ? RAMP_THRESHOLD_DARK : RAMP_THRESHOLD_LIGHT;
-  return oklabLightness(seed) < threshold ? WHITE : BLACK;
+export function primarySteps(
+  seed: string,
+  isDark: boolean,
+): { fill: number; hover: number; active: number } {
+  if (scaleAnchor(seed) === 500) {
+    return isDark ? { fill: 400, hover: 300, active: 200 } : { fill: 600, hover: 700, active: 800 };
+  }
+  return isDark ? { fill: 50, hover: 100, active: 200 } : { fill: 950, hover: 900, active: 800 };
 }
 
 /**
- * The solid primary fill and its interactive states, one step apart along the
- * ramp. In light appearance these are steps 600/700/800; where the direction
- * flips they are 400/300/200, which is the only way a near-black or near-white
- * seed can keep its states distinguishable.
+ * The solid primary fill and its interactive states, as colours.
+ *
+ * Every value is a step of the seed's own ramp, so the fill always has a
+ * distinguishable hover: the ramp is spread by construction, whatever the pick.
  */
 export function primaryStates(
   seed: string,
   isDark: boolean,
 ): { fill: string; hover: string; active: string } {
-  const anchor = rampAnchor(seed, isDark);
-  return {
-    fill: mix(seed, PRIMARY_FILL_PCT, anchor),
-    hover: mix(seed, PRIMARY_HOVER_PCT, anchor),
-    active: mix(seed, PRIMARY_ACTIVE_PCT, anchor),
-  };
+  const steps = primarySteps(seed, isDark);
+  const scale = primaryScale(seed);
+  const at = (n: number) => scale[`--mtx-primary-${n}`];
+  return { fill: at(steps.fill), hover: at(steps.hover), active: at(steps.active) };
 }
 
 /**
@@ -116,14 +146,15 @@ export const ON_COLOR_THRESHOLD = 0.58;
 
 /**
  * Readable text for content sitting ON a solid fill.
- * Flips between the fgBase/fgInverse pair: light fills get the dark one,
- * dark fills get the light one. (Which token holds "dark" depends on the
- * appearance, hence the isDark switch.)
  *
- * References the stable `--colors-fg-*` hook aliases rather than hashed
- * StyleX names — importing the compiled token module here would drag the
- * StyleX runtime into plain-node consumers (the theme-css generator).
- * Fallbacks are the zinc value for the current appearance.
+ * Flips between the fgBase/fgInverse pair: light fills get the dark one, dark
+ * fills get the light one. (Which token holds "dark" depends on the appearance,
+ * hence the isDark switch.) Pass the FILL, not the seed — with the fill a step
+ * away from the seed the two can disagree.
+ *
+ * References the stable `--colors-fg-*` hook aliases rather than hashed StyleX
+ * names — importing the compiled token module here would drag the StyleX
+ * runtime into plain-node consumers (the theme-css generator).
  */
 export function contrastText(seed: string, isDark: boolean): string {
   const needsDarkText = oklabLightness(seed) >= ON_COLOR_THRESHOLD;
@@ -148,13 +179,30 @@ type DeriveFn = (value: string, isDark: boolean) => string;
  * that needs the user's primary at a specific tint, so they ship even though no
  * component or theme consumes one.
  */
-const SCALE: ReadonlyArray<readonly [number, number, string]> = [
+type Row = readonly [step: number, keepPct: number, anchor: string | null];
+
+/**
+ * Where the picked colour sits on its own ramp.
+ *
+ * A mid-tone pick anchors at 500 and the ramp runs both ways from it. A pick
+ * too close to an extreme cannot do that — half its ramp collapses into a band
+ * of near-identical shades (zinc at 500 gave six visually black steps). Those
+ * anchor at the END they already occupy, and the whole ramp runs away from
+ * them, which keeps the pick exact AND spreads the other ten steps.
+ */
+export const DARK_PIN_MAX_L = 0.3;
+export const LIGHT_PIN_MIN_L = 0.9;
+/** A vivid pale colour (yellow ~0.90) is not a near-white, so chroma gates it. */
+export const LIGHT_PIN_MAX_C = 0.06;
+
+/** Seed at 500 — the ramp runs both ways. */
+const SCALE_MID: readonly Row[] = [
   [50, 8, WHITE],
   [100, 20, WHITE],
   [200, 34, WHITE],
   [300, 53, WHITE],
   [400, 76, WHITE],
-  [500, 100, WHITE],
+  [500, 100, null],
   [600, 88, BLACK],
   [700, 78, BLACK],
   [800, 68, BLACK],
@@ -162,13 +210,60 @@ const SCALE: ReadonlyArray<readonly [number, number, string]> = [
   [950, 45, BLACK],
 ];
 
-/** The step numbers, in order — 50 lightest through 950 darkest. */
+/** Seed at 950 — a near-black pick; every other step lightens away from it. */
+const SCALE_DARK_PIN: readonly Row[] = [
+  [50, 4, WHITE],
+  [100, 9, WHITE],
+  [200, 17, WHITE],
+  [300, 27, WHITE],
+  [400, 38, WHITE],
+  [500, 50, WHITE],
+  [600, 62, WHITE],
+  [700, 73, WHITE],
+  [800, 83, WHITE],
+  [900, 92, WHITE],
+  [950, 100, null],
+];
+
+/** Seed at 50 — a near-white pick; the mirror of the above. */
+const SCALE_LIGHT_PIN: readonly Row[] = [
+  [50, 100, null],
+  [100, 92, BLACK],
+  [200, 83, BLACK],
+  [300, 73, BLACK],
+  [400, 62, BLACK],
+  [500, 50, BLACK],
+  [600, 38, BLACK],
+  [700, 27, BLACK],
+  [800, 17, BLACK],
+  [900, 9, BLACK],
+  [950, 4, BLACK],
+];
+
+export type ScaleAnchor = 50 | 500 | 950;
+
+/** Which step the picked colour occupies, from its own lightness and chroma. */
+export function scaleAnchor(seed: string): ScaleAnchor {
+  const [l, a, b] = oklab(seed);
+  if (l < DARK_PIN_MAX_L) return 950;
+  if (l > LIGHT_PIN_MIN_L && Math.hypot(a, b) < LIGHT_PIN_MAX_C) return 50;
+  return 500;
+}
+
+function scaleRows(anchor: ScaleAnchor): readonly Row[] {
+  if (anchor === 950) return SCALE_DARK_PIN;
+  if (anchor === 50) return SCALE_LIGHT_PIN;
+  return SCALE_MID;
+}
+
+const SCALE = SCALE_MID;
+
 export const SCALE_STEPS: readonly number[] = SCALE.map(([step]) => step);
 
 function scaleFrom(seed: string, prefix: string): Record<string, string> {
   const out: Record<string, string> = {};
-  for (const [step, pct, anchor] of SCALE) {
-    out[`--mtx-${prefix}-${step}`] = pct === 100 ? seed : mix(seed, pct, anchor);
+  for (const [step, pct, anchor] of scaleRows(scaleAnchor(seed))) {
+    out[`--mtx-${prefix}-${step}`] = anchor === null ? seed : mix(seed, pct, anchor);
   }
   return out;
 }
@@ -184,9 +279,11 @@ export function baseScale(seed: string): Record<string, string> {
 
 /** Per-step derive entries, so a lookup doesn't rebuild the whole ramp. */
 function scaleEntries(prefix: string): Array<[string, DeriveFn]> {
-  return SCALE.map(([step, pct, anchor]) => [
+  // Read the row at call time, not build time: which table applies depends on
+  // the seed, and the seed is the argument.
+  return SCALE_MID.map(([step]) => [
     `--mtx-${prefix}-${step}`,
-    (v: string) => (pct === 100 ? v : mix(v, pct, anchor)),
+    (v: string) => scaleFrom(v, prefix)[`--mtx-${prefix}-${step}`],
   ]);
 }
 

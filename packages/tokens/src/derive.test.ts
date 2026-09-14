@@ -8,6 +8,9 @@ import {
   PRIMARY_ACTIVE_PCT,
   PRIMARY_FILL_PCT,
   PRIMARY_HOVER_PCT,
+  SCALE_STEPS,
+  primarySteps,
+  scaleAnchor,
   RAMP_THRESHOLD_DARK,
   RAMP_THRESHOLD_LIGHT,
   primaryStates,
@@ -62,29 +65,74 @@ describe('primaryStates', () => {
     expect(primaryStates('#3b0764', false).hover).toContain('#ffffff');
     expect(primaryStates('#3730a3', false).hover).toContain('#000000');
   });
-  it('fill, hover and active step down the ramp in order', () => {
-    const s = primaryStates('#2563eb', false);
-    expect(s.fill).toContain(`${PRIMARY_FILL_PCT}%`);
-    expect(s.hover).toContain(`${PRIMARY_HOVER_PCT}%`);
-    expect(s.active).toContain(`${PRIMARY_ACTIVE_PCT}%`);
-    expect(PRIMARY_ACTIVE_PCT).toBeLessThan(PRIMARY_HOVER_PCT);
-    expect(PRIMARY_HOVER_PCT).toBeLessThan(PRIMARY_FILL_PCT);
-  });
+});
 
-  it('the fill is the scale step next to the seed, not the seed', () => {
-    // 88/78/68 are the scale's own percentages for 600/700/800.
-    const scale = primaryScale('#2563eb');
-    expect(primaryStates('#2563eb', false).fill).toBe(scale['--mtx-primary-600']);
-    expect(primaryStates('#2563eb', false).hover).toBe(scale['--mtx-primary-700']);
-    expect(primaryStates('#2563eb', false).active).toBe(scale['--mtx-primary-800']);
+describe('scaleAnchor', () => {
+  it('anchors a mid-tone pick at 500', () => {
+    for (const hex of ['#2563eb', '#16a34a', '#ea580c', '#e11d48', '#71717a']) {
+      expect(scaleAnchor(hex), hex).toBe(500);
+    }
   });
+  it('anchors a near-black pick at 950', () => {
+    for (const hex of ['#18181b', '#0a0a0a', '#000000', '#1a0033']) {
+      expect(scaleAnchor(hex), hex).toBe(950);
+    }
+  });
+  it('anchors a near-white pick at 50', () => {
+    for (const hex of ['#fafafa', '#ffffff', '#f5f5f5']) {
+      expect(scaleAnchor(hex), hex).toBe(50);
+    }
+  });
+  it('treats a vivid pale colour as mid, not near-white', () => {
+    // Yellow sits at L ~0.90 but is nowhere near neutral, so chroma gates it.
+    expect(scaleAnchor('#fde047')).toBe(500);
+    expect(scaleAnchor('#a3e635')).toBe(500);
+  });
+});
 
-  it('flips direction rather than collapsing on a near-black seed', () => {
-    // #0a0a0a has no room to darken, so the ramp runs the other way and the
-    // states stay distinguishable instead of all converging on black.
-    const s = primaryStates('#0a0a0a', false);
-    for (const v of [s.fill, s.hover, s.active]) expect(v).toContain('#ffffff');
-    expect(new Set([s.fill, s.hover, s.active]).size).toBe(3);
+describe('primarySteps', () => {
+  it('uses 600/700/800 in light and 400/300/200 in dark for a mid pick', () => {
+    expect(primarySteps('#2563eb', false)).toEqual({ fill: 600, hover: 700, active: 800 });
+    expect(primarySteps('#2563eb', true)).toEqual({ fill: 400, hover: 300, active: 200 });
+  });
+  it('uses the ramp ends for a pinned pick', () => {
+    expect(primarySteps('#18181b', false)).toEqual({ fill: 950, hover: 900, active: 800 });
+    expect(primarySteps('#18181b', true)).toEqual({ fill: 50, hover: 100, active: 200 });
+  });
+});
+
+describe('primaryScale spread', () => {
+  const L = (hex: string) => oklabLightness(hex);
+  // Resolve a color-mix expression the same way the browser would: OKLab is
+  // linear, so the mix is a straight interpolation of the two lightnesses.
+  const stepL = (expr: string, seed: string) => {
+    const m = /color-mix\(in oklab, \S+ (\d+)%, (#\w+)\)/.exec(expr);
+    if (!m) return L(seed);
+    const p = Number(m[1]) / 100;
+    return p * L(seed) + (1 - p) * L(m[2]);
+  };
+
+  it.each([['#18181b'], ['#fafafa'], ['#2563eb'], ['#1a0033']])(
+    'spreads every step for %s',
+    (seed) => {
+      const scale = primaryScale(seed);
+      const ls = SCALE_STEPS.map((n) => stepL(scale[`--mtx-primary-${n}`], seed));
+      // Monotonic light to dark, and no two neighbours visually identical.
+      for (let i = 1; i < ls.length; i++) {
+        expect(ls[i], `${seed} step ${SCALE_STEPS[i]}`).toBeLessThan(ls[i - 1]);
+        expect(ls[i - 1] - ls[i], `${seed} gap at ${SCALE_STEPS[i]}`).toBeGreaterThan(0.02);
+      }
+      // The ramp reaches both ends rather than bunching at one.
+      expect(ls[0]).toBeGreaterThan(0.9);
+      expect(ls[ls.length - 1]).toBeLessThan(0.3);
+    },
+  );
+
+  it('keeps the picked colour exactly, at whichever step it anchors', () => {
+    for (const seed of ['#2563eb', '#18181b', '#fafafa']) {
+      const scale = primaryScale(seed);
+      expect(scale[`--mtx-primary-${scaleAnchor(seed)}`]).toBe(seed);
+    }
   });
 });
 
