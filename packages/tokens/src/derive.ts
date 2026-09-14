@@ -195,7 +195,20 @@ export const LIGHT_PIN_MIN_L = 0.9;
 /** A vivid pale colour (yellow ~0.90) is not a near-white, so chroma gates it. */
 export const LIGHT_PIN_MAX_C = 0.06;
 
-/** Seed at 500 — the ramp runs both ways. */
+/**
+ * Seed at 500 — the ramp runs both ways.
+ *
+ * The percentages are not arbitrary and not evenly spaced: they reproduce
+ * Tailwind's own lightness curve, matching blue-50…950 within 0.01 L at every
+ * step. A step number therefore means roughly what someone coming from
+ * Tailwind expects it to mean.
+ *
+ * Even spacing would be worse, not better. Tailwind's gaps run 0.039 to 0.097
+ * L (a 2.5x spread; ours is 2.1x) because the light end is where subtle
+ * background tints live and needs fine control, while the middle steps are
+ * distinct UI colours that want separating. Flattening it to a constant 0.069
+ * would coarsen 50-200 and crowd 400-600.
+ */
 const SCALE_MID: readonly Row[] = [
   [50, 8, WHITE],
   [100, 20, WHITE],
@@ -296,6 +309,10 @@ function scaleEntries(prefix: string): Array<[string, DeriveFn]> {
  * seeded with #71717a.
  */
 export function neutrals(seed: string, isDark: boolean): Record<string, string> {
+  // These three are bound rather than inlined because each is used three or
+  // four times below — border IS bgMuted, surface.bg IS bgBase, and so on.
+  // The binding is what states that they are deliberately the same colour;
+  // inlining would let a later edit move one and silently break the pairing.
   if (!isDark) {
     const bgBase = mix(seed, 3, WHITE);
     const bgSubtle = mix(seed, 7, WHITE);
