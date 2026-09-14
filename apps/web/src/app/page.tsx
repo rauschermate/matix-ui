@@ -22,8 +22,8 @@ export default function HomePage() {
           <Link href="/docs/button" className="hero-btn-primary">
             Browse Components
           </Link>
-          <Link href="/examples" className="hero-btn-secondary">
-            View Examples
+          <Link href="/blocks" className="hero-btn-secondary">
+            Browse Blocks
           </Link>
         </div>
         <div className="hero-install">
