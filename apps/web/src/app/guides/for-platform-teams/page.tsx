@@ -176,7 +176,7 @@ interface DSCardProps {
         <CodeBlock>{`// packages/design-system/src/tokens/brand-theme.stylex.ts
 // NOTE: Must be in a .stylex.ts file — the StyleX compiler requires it.
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matix/tokens/colors.stylex';
 
 /**
  * The official brand theme. Product teams apply this at the app root.
@@ -425,7 +425,7 @@ tsc --noEmit --project packages/design-system/tsconfig.json
 import { Button as MatixButton } from '@matix/components/button';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStylesWithout } from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matix/tokens/colors.stylex';
 
 // ── Sanctioned variants only ──────────────────────────────────────────────
 

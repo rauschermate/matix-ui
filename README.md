@@ -203,6 +203,8 @@ supported boundaries and tradeoffs.
 
 Token categories: `seeds`, `colors`, `spacing`, `radii`, `typography`, `motion`, `shadows`, `z-index`, `surface`, `charts`.
 
+`motion`, `z-index` and `hooks` are compile-time constants. The published package ships their string values, so use them at runtime or in theme CSS, not inside your own `stylex.create()`.
+
 Use the interactive [Customize](http://localhost:3001/customize) page in the docs to
 preview matix themes and token changes.
 

@@ -23,8 +23,14 @@ The package build now produces conventional npm artifacts:
 - Changesets creates version PRs and publishes public packages with npm provenance
   after rebuilding and revalidating their artifacts.
 
-The repository still needs an `NPM_TOKEN` secret with publish access to the `@matix`
-scope before the first release can run.
+Before the first release can run, the repository needs:
+
+- an `NPM_TOKEN` secret with publish access to the `@matix` scope;
+- public visibility — npm provenance only attests packages published from a public
+  repository, so publishing must wait for the open-source release (or provenance must be
+  turned off in `publishConfig` and `release.yml`);
+- the "Allow GitHub Actions to create and approve pull requests" setting, which the
+  Changesets action needs to open the version PR.
 
 Design doc §6 (CSS Extraction) remains the architectural starting point, but the
 packed-consumer tests are the acceptance contract.

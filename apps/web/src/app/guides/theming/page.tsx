@@ -205,7 +205,7 @@ primaryHover: {
 // NOTE: createTheme() calls must be in .stylex.ts files.
 // The StyleX compiler requires static analysis of these files.
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matix/tokens/colors.stylex';
 
 export const brandTheme = stylex.createTheme(colors, {
   primary:        '#6366f1',  // Indigo 500
@@ -269,7 +269,7 @@ export function MarketingSection({ children }: { children: React.ReactNode }) {
 
         <CodeBlock>{`// tokens/force-dark.stylex.ts
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matix/tokens/colors.stylex';
 
 /**
  * Applies dark mode regardless of OS preference.
@@ -495,7 +495,7 @@ export const roseTheme = stylex.createTheme(colors, {
 
         <CodeBlock>{`// brand-theme.stylex.ts — with forced-colors support
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matix/tokens/colors.stylex';
 
 const HC = '@media (forced-colors: active)';
 

@@ -89,7 +89,7 @@ Confirm the package manager and the commit cadence only if they are unclear.
 Follow `references/01-setup-stylex.md`.
 
 1. Install `@matix/components`, `@matix/tokens`, `@matix/core`, `@stylexjs/stylex`,
-   and `@base-ui-components/react`. Add `@matix/charts` when the app has charts and
+   and `@base-ui/react`. Add `@matix/charts` when the app has charts and
    `@tanstack/react-table` when it needs `DataTable`.
 2. Install the compiler for the bundler in use and configure it. The compiler must
    process the app source and `node_modules/@matix/**`.
