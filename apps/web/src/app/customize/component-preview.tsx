@@ -14,11 +14,25 @@ import { Avatar } from '@matix/components/avatar';
 import { Progress } from '@matix/components/progress';
 import { Table } from '@matix/components/table';
 import { Kbd } from '@matix/components/kbd';
+import { BarChart } from '@matix/charts/bar-chart';
 import { previewSx } from './component-preview.styles';
+
+const revenueCategories = ['Jan', 'Feb', 'Mar', 'Apr', 'May'];
+
+const revenueSeries = [
+  { id: 'direct', label: 'Direct', data: [18_200, 21_400, 19_800, 26_100, 24_500] },
+  { id: 'organic', label: 'Organic', data: [12_600, 14_100, 17_300, 16_900, 20_400] },
+  { id: 'referral', label: 'Referral', data: [6_400, 7_900, 7_100, 9_600, 11_200] },
+];
+
+const revenueFormatters = {
+  value: (value: number) =>
+    value === 0 ? '$0' : `$${(value / 1000).toFixed(1).replace(/\.0$/, '')}k`,
+};
 
 export function ComponentPreview() {
   return (
-    <div className="customize-preview-grid">
+    <>
       {/* Buttons */}
       <section className="customize-preview-section">
         <h3>Buttons</h3>
@@ -149,6 +163,27 @@ export function ComponentPreview() {
 
       <Separator />
 
+      {/* Chart */}
+      <section className="customize-preview-section">
+        <h3>Chart</h3>
+        <Card>
+          <Card.Header>
+            <Card.Title>Revenue by channel</Card.Title>
+            <Card.Description>The last five months, in thousands of dollars.</Card.Description>
+          </Card.Header>
+          <Card.Body>
+            <BarChart
+              categories={revenueCategories}
+              series={revenueSeries}
+              formatters={revenueFormatters}
+              label="Revenue by channel"
+            />
+          </Card.Body>
+        </Card>
+      </section>
+
+      <Separator />
+
       {/* Table */}
       <section className="customize-preview-section">
         <h3>Table</h3>
@@ -201,6 +236,6 @@ export function ComponentPreview() {
           </Table.Body>
         </Table>
       </section>
-    </div>
+    </>
   );
 }

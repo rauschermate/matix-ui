@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within, runAxe } from '../test-utils';
 import { RadarChart } from './radar-chart';
 import type { RadarSeries } from './radar-chart';
+import { estimateTextWidth } from '../internal/layout';
 
 const WIDTH = 600;
 const HEIGHT = 280;
@@ -155,7 +156,7 @@ describe('RadarChart — grid & labels', () => {
     expect(labels).toHaveLength(mobileCategories.length);
     labels.forEach((label, index) => {
       const x = Number(label.getAttribute('x'));
-      const estimatedWidth = mobileCategories[index].length * 6.6;
+      const estimatedWidth = estimateTextWidth(mobileCategories[index]);
       const anchor = label.getAttribute('text-anchor');
       const left =
         anchor === 'end' ? x - estimatedWidth : anchor === 'middle' ? x - estimatedWidth / 2 : x;
