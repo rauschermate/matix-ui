@@ -91,11 +91,7 @@ export function useSiteTheme() {
   themeIdRef.current = themeId;
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    const initial = normalizeThemeId(stored);
-    // Persist the migrated id so the pre-paint bootstrap and this hook agree
-    // on the next load.
-    if (stored && stored !== initial) localStorage.setItem(STORAGE_KEY, initial);
+    const initial = normalizeThemeId(localStorage.getItem(STORAGE_KEY));
     setThemeId(initial);
     applyThemeVars(initial);
 

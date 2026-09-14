@@ -3,7 +3,7 @@ import { Agentation } from 'agentation';
 import { SiteHeader } from '@/components/site-header';
 import { GlassRefractDefs } from '@/components/glass-refract-defs';
 import { LogoShadowDefs } from '@/components/logo-shadow-defs';
-import { SITE_THEMES, LEGACY_THEME_IDS } from '@/lib/site-themes';
+import { SITE_THEMES } from '@/lib/site-themes';
 // Theme component hooks, generated from each theme's `hooks` map. Attribute-
 // scoped, so the customize preview picks them up from its own `data-theme`.
 import '@matix/tokens/themes/liquid-glass.css';
@@ -26,15 +26,11 @@ import './globals.css';
 // (MIT). use-site-theme.ts appends the url() to opted-in themes' surface.blur
 // only when this flag is set.
 //
-// The theme allowlist and the legacy-id map are interpolated from
-// site-themes.ts so a new theme, or a renamed one, only has to be declared
-// once. The bootstrap migrates a legacy id and writes it back here, before the
-// hook reads it — otherwise the pre-paint `data-theme` and the hydrated theme
-// disagree for one frame.
+// The allowlist is interpolated from site-themes.ts so a new theme only has to
+// be declared once.
 const THEME_IDS = JSON.stringify(SITE_THEMES.map((t) => t.id));
-const LEGACY_IDS = JSON.stringify(LEGACY_THEME_IDS);
 
-const themeInit = `(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');var L=${LEGACY_IDS};if(t&&L[t]){t=L[t];try{localStorage.setItem('theme',t)}catch(e){}}if(${THEME_IDS}.indexOf(t)>-1)d.setAttribute('data-theme',t);try{var ua=navigator.userAgent;var blink=navigator.userAgentData!=null||(/\\b(?:Chrome|Chromium|Edg)\\//.test(ua)&&!/\\b(?:CriOS|EdgiOS|FxiOS|OPiOS)\\b/.test(ua)&&!/iPhone|iPad|iPod/.test(ua));if(blink)d.setAttribute('data-bfurl','1')}catch(e){}})()`;
+const themeInit = `(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');if(${THEME_IDS}.indexOf(t)>-1)d.setAttribute('data-theme',t);try{var ua=navigator.userAgent;var blink=navigator.userAgentData!=null||(/\\b(?:Chrome|Chromium|Edg)\\//.test(ua)&&!/\\b(?:CriOS|EdgiOS|FxiOS|OPiOS)\\b/.test(ua)&&!/iPhone|iPad|iPod/.test(ua));if(blink)d.setAttribute('data-bfurl','1')}catch(e){}})()`;
 
 export const metadata: Metadata = {
   title: 'matix/ui — High-Performance React Components',

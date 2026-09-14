@@ -15,18 +15,6 @@ export const SITE_THEMES: ThemeDefinition[] = [
 export const DEFAULT_THEME_ID = swissTheme.id;
 
 /**
- * Old theme ids, mapped to the id that replaced them.
- *
- * The Swiss theme shipped as `modern`. A later theme takes the `modern` id
- * back with a different look, so a stored `modern` must resolve to `swiss`
- * here. Without this map that user silently lands on the new theme. Keep every
- * entry forever — a removed entry reintroduces the same silent switch.
- */
-export const LEGACY_THEME_IDS: Record<string, string> = {
-  modern: 'swiss',
-};
-
-/**
  * Themes whose presets set `colors.*` but leave `surface.*` alone.
  *
  * The customize preview mirrors `colors.bgBase` and `colors.border` onto the
@@ -39,6 +27,5 @@ export const SURFACE_MIRROR_THEME_IDS = new Set(['swiss']);
 /** Resolve a stored theme id to a live one, or to the default. */
 export function normalizeThemeId(stored: string | null | undefined): string {
   if (!stored) return DEFAULT_THEME_ID;
-  const id = LEGACY_THEME_IDS[stored] ?? stored;
-  return SITE_THEMES.some((theme) => theme.id === id) ? id : DEFAULT_THEME_ID;
+  return SITE_THEMES.some((theme) => theme.id === stored) ? stored : DEFAULT_THEME_ID;
 }
