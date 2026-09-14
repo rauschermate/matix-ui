@@ -107,6 +107,9 @@ function stylexSourceGlobs(packageName: StyledPackage): string[] {
   return globs;
 }
 
+// Test files define throwaway styles; they must not reach the shipped stylesheet.
+const nonShippingSources = ['**/*.test.{ts,tsx}', '**/*.bench.{ts,tsx}', '**/test-utils.tsx'];
+
 /** Extract the complete CSS contract for a publishable leaf package. */
 export function extractStylexCss(packageName: StyledPackage): () => Promise<void> {
   return async () => {
@@ -115,6 +118,7 @@ export function extractStylexCss(packageName: StyledPackage): () => Promise<void
       stylexPostcssPlugin({
         cwd: repoRoot,
         include: stylexSourceGlobs(packageName),
+        exclude: nonShippingSources,
         useCSSLayers: false,
         babelConfig: {
           babelrc: false,
