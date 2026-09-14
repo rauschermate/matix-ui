@@ -1303,7 +1303,7 @@ button:not([data-variant]):active {
 .customize-swatch-card-var {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--fg-muted);
+  color: var(--colors-fg-muted, var(--fg-muted));
 }
 
 /* Two columns over the whole list, not per row, so every name and every
@@ -1327,20 +1327,20 @@ button:not([data-variant]):active {
 .customize-swatch-card li code {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--fg-base);
+  color: var(--colors-fg-base, var(--fg-base));
   white-space: nowrap;
 }
 
 .customize-swatch-card li span {
   font-size: 11px;
-  color: var(--fg-muted);
+  color: var(--colors-fg-muted, var(--fg-muted));
   line-height: 1.35;
 }
 
 .customize-swatch-card-empty {
   margin: 8px 0 0;
   font-size: 11px;
-  color: var(--fg-muted);
+  color: var(--colors-fg-muted, var(--fg-muted));
 }
 
 /* ── Docs Layout ───────────────────────────────────────────────────────────── */
