@@ -22,6 +22,16 @@ export async function Sidebar() {
         </ul>
       </section>
 
+      {/* Foundation */}
+      <section className="sidebar-section">
+        <p className="sidebar-heading">Foundation</p>
+        <ul className="sidebar-list">
+          <li>
+            <SidebarLink href="/docs/color">Color</SidebarLink>
+          </li>
+        </ul>
+      </section>
+
       {/* Component sections */}
       {categories.map((category) => (
         <section key={category.label} className="sidebar-section">

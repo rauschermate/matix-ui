@@ -23,6 +23,13 @@ const STATIC_ENTRIES: SearchEntry[] = [
     section: 'Getting Started',
   },
   {
+    title: 'Color',
+    description: 'How a ramp is built from one seed, and which step each token uses',
+    url: '/docs/color',
+    section: 'Foundation',
+    keywords: 'palette ramp scale primary base swatch oklab seed token contrast',
+  },
+  {
     title: 'Theming',
     description: 'Customize tokens and create your own themes',
     url: '/guides/theming',

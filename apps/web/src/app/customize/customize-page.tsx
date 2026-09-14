@@ -10,6 +10,7 @@ import { resolveTokens, generateCssExport } from './token-resolver';
 import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
 import { ColorScales } from './color-scales';
+import { useIsDark } from '@/lib/use-is-dark';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
@@ -163,32 +164,6 @@ function getDefaultValues(theme: ThemeDefinition): Record<string, string | numbe
     }
   }
   return values;
-}
-
-function useIsDark() {
-  const [isDark, setIsDark] = useState(false);
-  useEffect(() => {
-    function check() {
-      const attr = document.documentElement.getAttribute('data-appearance');
-      if (attr === 'dark') return true;
-      if (attr === 'light') return false;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    setIsDark(check());
-    const observer = new MutationObserver(() => setIsDark(check()));
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-appearance'],
-    });
-    const mql = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = () => setIsDark(check());
-    mql.addEventListener('change', handler);
-    return () => {
-      observer.disconnect();
-      mql.removeEventListener('change', handler);
-    };
-  }, []);
-  return isDark;
 }
 
 // ── Component ───────────────────────────────────────────────────────────────
