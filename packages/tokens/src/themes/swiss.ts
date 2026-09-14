@@ -23,10 +23,10 @@ function scaleShadow(base: string, multiplier: number): string {
  * designed artifact, not a formula); derivation takes over for any token a
  * preset leaves unpinned, and for everything once the user moves a seed.
  */
-export const modernTheme: ThemeDefinition = {
-  id: 'modern',
-  name: 'Modern',
-  description: 'Clean, solid surfaces with subtle shadows',
+export const swissTheme: ThemeDefinition = {
+  id: 'swiss',
+  name: 'Swiss',
+  description: 'Swiss minimalism — solid surfaces, hairline borders, restrained neutrals',
   tokens: {
     light: {
       '--mtx-base': '#71717a',

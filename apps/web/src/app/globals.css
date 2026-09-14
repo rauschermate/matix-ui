@@ -1148,7 +1148,7 @@ button:not([data-variant]) {
 }
 
 /* Only themes that define --mtx-btn-border restyle a bare button's border;
-   Modern/Liquid Glass leave the element's own border intact. (Applying it in the
+   Swiss/Liquid Glass leave the element's own border intact. (Applying it in the
    base rule with a `revert` fallback reverted to the UA button border instead.) */
 :root[data-theme='skeuomorphic'] button:not([data-variant]),
 .customize-preview-skeuomorphic button:not([data-variant]),

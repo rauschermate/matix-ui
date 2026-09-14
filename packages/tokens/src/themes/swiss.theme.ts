@@ -1,10 +1,10 @@
 /**
  * GENERATED FILE — DO NOT EDIT.
  *
- * Source: modern.ts
+ * Source: swiss.ts
  * Regenerate: bun run gen:theme-css
  *
- * StyleX token overrides for the Modern theme — the half of the theme
+ * StyleX token overrides for the Swiss theme — the half of the theme
  * that static CSS cannot express, because `defineVars` names are hashed at
  * compile time. Surface components (Card, Dialog, Popover, Menu, Toast,
  * Drawer, Select) read those tokens, so without this they stay unthemed.
@@ -13,10 +13,10 @@
  * both are needed, and the values here reference variables the stylesheet
  * defines:
  *
- *   import '@matix/tokens/themes/modern.css';
- *   import { modernTokens } from '@matix/tokens/themes/modern.theme';
+ *   import '@matix/tokens/themes/swiss.css';
+ *   import { swissTokens } from '@matix/tokens/themes/swiss.theme';
  *
- *   <div data-theme="modern" {...stylex.props(...modernTokens)}>
+ *   <div data-theme="swiss" {...stylex.props(...swissTokens)}>
  *
  * The `data-theme` attribute activates the stylesheet's `--mtx-*` hooks;
  * the class activates these token overrides. Dark mode follows
@@ -33,7 +33,7 @@ import { surface } from '../surface.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
 
-export const modernCharts: Theme<typeof charts> = stylex.createTheme(charts, {
+export const swissCharts: Theme<typeof charts> = stylex.createTheme(charts, {
   series1: { default: '#2a78d6', [DARK]: '#3987e5' },
   series2: { default: '#1baf7a', [DARK]: '#199e70' },
   series3: { default: '#eda100', [DARK]: '#c98500' },
@@ -44,7 +44,7 @@ export const modernCharts: Theme<typeof charts> = stylex.createTheme(charts, {
   series8: { default: '#eb6834', [DARK]: '#d95926' },
 });
 
-export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
+export const swissColors: Theme<typeof colors> = stylex.createTheme(colors, {
   primary: { default: '#18181b', [DARK]: '#fafafa' },
   onPrimary: { default: '#fafafa', [DARK]: '#09090b' },
   primaryHover: { default: '#3f3f46', [DARK]: '#e4e4e7' },
@@ -56,7 +56,7 @@ export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
   border: { default: '#e4e4e7', [DARK]: '#27272a' },
 });
 
-export const modernSurface: Theme<typeof surface> = stylex.createTheme(surface, {
+export const swissSurface: Theme<typeof surface> = stylex.createTheme(surface, {
   bg: { default: '#ffffff', [DARK]: '#09090b' },
   bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b' },
   blur: 'none',
@@ -67,8 +67,8 @@ export const modernSurface: Theme<typeof surface> = stylex.createTheme(surface, 
 });
 
 /** Convenience tuple — spread into stylex.props(). */
-export const modernTokens: readonly [
+export const swissTokens: readonly [
   Theme<typeof charts>,
   Theme<typeof colors>,
   Theme<typeof surface>,
-] = [modernCharts, modernColors, modernSurface];
+] = [swissCharts, swissColors, swissSurface];

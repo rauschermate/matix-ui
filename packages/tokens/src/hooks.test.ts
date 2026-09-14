@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hooks } from './hooks.stylex';
-import { modernTheme } from './themes/modern';
+import { swissTheme } from './themes/swiss';
 import { liquidGlassTheme } from './themes/liquid-glass';
 import { skeuomorphicTheme } from './themes/skeuomorphic';
 import { claymorphicTheme } from './themes/claymorphic';
@@ -17,7 +17,7 @@ import type { ThemeDefinition } from './themes/types';
  * hook values derive from, never read by components directly).
  */
 const themes: ThemeDefinition[] = [
-  modernTheme,
+  swissTheme,
   liquidGlassTheme,
   skeuomorphicTheme,
   claymorphicTheme,

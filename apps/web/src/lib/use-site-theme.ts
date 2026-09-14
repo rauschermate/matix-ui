@@ -1,21 +1,13 @@
 'use client';
 
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { modernTheme } from '@matix/tokens/themes/modern';
-import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
-import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
-import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
-import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { baseColorPalette } from '@matix/tokens/base-palette';
 import { primaryScale, baseScale } from '@matix/tokens/derive';
 import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
+import { SITE_THEMES, DEFAULT_THEME_ID, normalizeThemeId } from '@/lib/site-themes';
 
-const themes: ThemeDefinition[] = [
-  modernTheme,
-  liquidGlassTheme,
-  skeuomorphicTheme,
-  claymorphicTheme,
-];
+const themes = SITE_THEMES;
+const DEFAULT_THEME = themes.find((t) => t.id === DEFAULT_THEME_ID) ?? themes[0];
 const STORAGE_KEY = 'theme';
 const PREV_VARS_KEY = 'siteThemeVars';
 
@@ -32,8 +24,6 @@ const REFRACTION_FILTERS: Record<string, string> = {
   'liquid-glass': 'mtx-glass-refract',
 };
 
-export const SITE_THEMES = themes;
-
 function detectAppearance(): 'light' | 'dark' {
   const attr = document.documentElement.getAttribute('data-appearance');
   if (attr === 'dark') return 'dark';
@@ -46,7 +36,7 @@ function detectAppearance(): 'light' | 'dark' {
 
 function applyThemeVars(themeId: string) {
   const html = document.documentElement;
-  const theme = themes.find((t) => t.id === themeId) ?? modernTheme;
+  const theme = themes.find((t) => t.id === themeId) ?? DEFAULT_THEME;
   const isDark = detectAppearance() === 'dark';
   const tokens = isDark ? theme.tokens.dark : theme.tokens.light;
 
@@ -96,13 +86,16 @@ function applyThemeVars(themeId: string) {
 }
 
 export function useSiteTheme() {
-  const [themeId, setThemeId] = useState<string>('modern');
+  const [themeId, setThemeId] = useState<string>(DEFAULT_THEME_ID);
   const themeIdRef = useRef(themeId);
   themeIdRef.current = themeId;
 
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
-    const initial = stored && themes.some((t) => t.id === stored) ? stored : 'modern';
+    const initial = normalizeThemeId(stored);
+    // Persist the migrated id so the pre-paint bootstrap and this hook agree
+    // on the next load.
+    if (stored && stored !== initial) localStorage.setItem(STORAGE_KEY, initial);
     setThemeId(initial);
     applyThemeVars(initial);
 
