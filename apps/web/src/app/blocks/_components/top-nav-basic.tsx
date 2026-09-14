@@ -10,6 +10,7 @@ import { Menu } from '@matix/components/menu';
 import { Drawer } from '@matix/components/drawer';
 import { NavigationMenu } from '@matix/components/navigation-menu';
 import { Separator } from '@matix/components/separator';
+import { Logo } from '@/components/logo';
 
 // ── Block ──────────────────────────────────────────────────────────
 
@@ -90,11 +91,9 @@ function Brand() {
           display: 'grid',
           placeItems: 'center',
           color: 'var(--colors-on-primary, var(--primary-fg))',
-          fontWeight: 700,
-          fontSize: 13,
         }}
       >
-        M
+        <Logo size={16} />
       </div>
       <div style={{ fontWeight: 600, fontSize: 14 }}>Matix</div>
     </div>

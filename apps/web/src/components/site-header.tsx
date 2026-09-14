@@ -6,6 +6,7 @@ import { ThemePicker } from './theme-picker';
 import { GitHubStars } from './github-stars';
 import { TopNavSearch } from './top-nav-search';
 import { MobileNav } from './mobile-nav';
+import { Logo } from './logo';
 import { getSearchIndex } from '@/lib/search-index';
 import { getDocsByCategory } from '@/lib/get-docs';
 
@@ -21,6 +22,7 @@ export function SiteHeader() {
             <MobileNav categories={categories} index={searchIndex} />
           </span>
           <Link href="/" className="site-logo">
+            <Logo size={22} />
             matix<span>/ui</span>
           </Link>
           <nav className="site-nav">

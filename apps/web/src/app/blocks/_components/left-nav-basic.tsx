@@ -19,6 +19,7 @@ import { Separator } from '@matix/components/separator';
 import { Menu } from '@matix/components/menu';
 import { Collapsible } from '@matix/components/collapsible';
 import { ScrollArea } from '@matix/components/scroll-area';
+import { Logo } from '@/components/logo';
 
 // ── Data ───────────────────────────────────────────────────────────
 
@@ -111,11 +112,9 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
             display: 'grid',
             placeItems: 'center',
             color: 'var(--colors-on-primary, var(--primary-fg))',
-            fontWeight: 700,
-            fontSize: 13,
           }}
         >
-          M
+          <Logo size={16} />
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 600, fontSize: 13 }}>Matix Inc.</div>
