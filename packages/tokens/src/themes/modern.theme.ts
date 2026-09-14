@@ -47,15 +47,15 @@ export const modernCharts: Theme<typeof charts> = stylex.createTheme(charts, {
 });
 
 export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  bgBase: { default: '#fbfbfb', [DARK]: '#0a0a0a' },
-  bgSubtle: { default: '#f2f2f2', [DARK]: '#141414' },
-  fgBase: { default: '#171717', [DARK]: '#f5f5f5' },
-  fgMuted: { default: '#737373', [DARK]: '#a1a1a1' },
-  border: { default: '#e6e6e6', [DARK]: '#333333' },
-  primary: { default: '#056dff', [DARK]: '#045ede' },
-  onPrimary: '#ffffff',
-  primaryHover: { default: '#035bd7', [DARK]: '#3482ff' },
-  primaryActive: { default: '#034fbe', [DARK]: '#056dff' },
+  bgBase: { default: '#fafafa', [DARK]: '#09090b' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#131316' },
+  fgBase: { default: '#09090b', [DARK]: '#f4f4f5' },
+  fgMuted: { default: '#71717b', [DARK]: '#9f9fa9' },
+  border: { default: '#e4e4e7', [DARK]: '#27272a' },
+  primary: { default: '#18181b', [DARK]: '#fafafa' },
+  onPrimary: { default: '#fafafa', [DARK]: '#09090b' },
+  primaryHover: { default: '#3f3f46', [DARK]: '#e4e4e7' },
+  primaryActive: { default: '#52525c', [DARK]: '#d4d4d8' },
 });
 
 export const modernRadii: Theme<typeof radii> = stylex.createTheme(radii, {
@@ -87,8 +87,8 @@ export const modernShadows: Theme<typeof shadows> = stylex.createTheme(shadows, 
 });
 
 export const modernSurface: Theme<typeof surface> = stylex.createTheme(surface, {
-  bg: { default: '#ffffff', [DARK]: '#171717' },
-  bgSubtle: { default: '#f8f8f8', [DARK]: '#0f0f0f' },
+  bg: { default: '#ffffff', [DARK]: '#18181b' },
+  bgSubtle: { default: '#fafafa', [DARK]: '#111114' },
   blur: 'none',
   borderColor: { default: 'rgba(10, 10, 10, 0.1)', [DARK]: 'rgba(255, 255, 255, 0.1)' },
   borderWidth: '1px',

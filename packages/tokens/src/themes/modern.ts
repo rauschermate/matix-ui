@@ -11,11 +11,12 @@ import { neutralDeriveMap, primaryDeriveMap } from '../derive';
  * This theme ports that material to every control.
  *
  * The one change is how the gradient is expressed. Kumo mixes named brand
- * colors; here the gloss is a translucent WHITE overlay on top of whatever
- * `colors.primary` resolves to. Components already paint the primary as
- * `background-color`, so an overlay re-derives itself for any hue the user
- * picks — no color-mix chain per variant, and the customize page's primary
- * control drives the whole material for free.
+ * colors; here the gloss is a translucent overlay — white at the top, black
+ * at the bottom — on whatever `colors.primary` resolves to. Components
+ * already paint the primary as `background-color`, so the overlay re-derives
+ * itself for any hue the user picks: no color-mix chain per variant, and the
+ * customize page's primary control drives the whole material for free. See
+ * `gloss()` for why the ramp darkens as well as lightens.
  *
  * Depth comes from two inks, never one:
  *
@@ -65,8 +66,25 @@ const defaultRadii = Object.fromEntries(
  */
 const sheen = (mult: number) =>
   `color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * ${mult}%), transparent)`;
+const shade = (mult: number) =>
+  `color-mix(in srgb, #000000 calc(var(--mtx-mod-gloss) * ${mult}%), transparent)`;
 
 const ramp = (top: string, bottom: string) => `linear-gradient(180deg, ${top} 0%, ${bottom} 100%)`;
+
+/**
+ * The gloss: white at the top, black at the bottom, both scaled off one
+ * setting. Kumo only lightens — its gradient runs from the brand lifted
+ * toward white down to the brand itself — which works because a Kumo brand
+ * is always saturated. A near-white fill has no headroom above it, so a
+ * lighten-only ramp leaves the default zinc preset flat in dark appearance.
+ * Darkening the bottom gives every fill somewhere to go, and on a saturated
+ * fill it lands closer to Kumo than the lighten-only version did: their
+ * gradient bottom is the raw brand sitting under a background one shade
+ * lighter still.
+ */
+// Rounded: the multiplier is interpolated straight into CSS, and 0.8 * 0.35
+// spells itself 0.27999999999999997 in the generated stylesheet otherwise.
+const gloss = (mult: number) => ramp(sheen(mult), shade(Math.round(mult * 350) / 1000));
 
 /** Elevation-scaled drop shadow. Offsets collapse to 0 when elevation is 0. */
 const drop = (y: number, blur: number) =>
@@ -99,9 +117,9 @@ const baseHooks: Record<string, string> = {
   // Base carries the emphasis material: `solid` and `destructive` both read it,
   // and both paint a saturated background-color for the gloss to sit on.
   // Neutral variants opt out below.
-  '--mtx-btn-image': ramp(sheen(1), 'transparent'),
-  '--mtx-btn-image-hover': ramp(sheen(1.7), 'transparent'),
-  '--mtx-btn-image-active': ramp('transparent', sheen(0.6)),
+  '--mtx-btn-image': gloss(1),
+  '--mtx-btn-image-hover': gloss(1.7),
+  '--mtx-btn-image-active': ramp(shade(0.5), sheen(0.4)),
   '--mtx-btn-shadow': [`inset 0 1px 0 ${sheen(1.6)}`, rim, drop(1, 2)].join(', '),
   '--mtx-btn-shadow-hover': [`inset 0 1px 0 ${sheen(2)}`, rim, drop(2, 5)].join(', '),
   '--mtx-btn-shadow-active': ['inset 0 1px 2px rgba(0, 0, 0, 0.22)', rim].join(', '),
@@ -123,8 +141,8 @@ const baseHooks: Record<string, string> = {
 
   // Soft sits between the two: a tinted fill earns a hairline and a whisper of
   // gloss, but not the emphasis ring.
-  '--mtx-btn-soft-image': ramp(sheen(0.45), 'transparent'),
-  '--mtx-btn-soft-image-hover': ramp(sheen(0.7), 'transparent'),
+  '--mtx-btn-soft-image': gloss(0.45),
+  '--mtx-btn-soft-image-hover': gloss(0.7),
   '--mtx-btn-soft-shadow': edge,
   '--mtx-btn-soft-shadow-hover': [edge, drop(1, 2)].join(', '),
 
@@ -145,7 +163,7 @@ const baseHooks: Record<string, string> = {
   // so an "on" switch and a primary button read as the same surface.
   '--mtx-switch-image': 'none',
   '--mtx-switch-shadow': ['inset 0 1px 2px rgba(0, 0, 0, 0.10)', edge].join(', '),
-  '--mtx-switch-image-checked': ramp(sheen(1), 'transparent'),
+  '--mtx-switch-image-checked': gloss(1),
   '--mtx-switch-shadow-checked': [`inset 0 1px 0 ${sheen(1.4)}`, rim].join(', '),
   '--mtx-switch-shadow-checked-hover': [`inset 0 1px 0 ${sheen(1.8)}`, rim, drop(1, 3)].join(', '),
 
@@ -154,7 +172,7 @@ const baseHooks: Record<string, string> = {
   // is built on, at its smallest.
   '--mtx-slider-track-image': 'none',
   '--mtx-slider-track-shadow': 'inset 0 1px 2px rgba(0, 0, 0, 0.10)',
-  '--mtx-slider-thumb-image': ramp(sheen(0.8), 'transparent'),
+  '--mtx-slider-thumb-image': gloss(0.8),
   '--mtx-slider-thumb-shadow': [
     '0 0 1px 0.5px var(--mtx-mod-edge)',
     drop(1, 2),
@@ -182,28 +200,34 @@ const darkHooks: Record<string, string> = {
   '--mtx-progress-shadow': 'inset 0 1px 2px rgba(0, 0, 0, 0.35)',
 };
 
-// ── Neutral ramps ───────────────────────────────────────────────────────────
+// ── Neutral ramp ────────────────────────────────────────────────────────────
 // Kumo stacks four greys: canvas (the page), elevated, recessed, and base (a
 // card). A card is LIGHTER than the page in dark appearance and equal-or-
 // lighter in light appearance, which is what makes surfaces read as lifted
 // without a heavy shadow.
+//
+// The hue is zinc rather than Kumo's achromatic neutral, because the default
+// preset is a monochrome zinc primary and a pure grey ramp under it reads
+// colder than the primary does. `#111114` and `#131316` are the two rungs
+// Tailwind's zinc scale has no entry for — zinc's own chroma at 18% and 19%
+// lightness.
 
 const lightNeutrals = {
-  '--mtx-base': '#737373',
-  'colors.bgBase': '#fbfbfb',
-  'colors.bgSubtle': '#f2f2f2',
-  'colors.fgBase': '#171717',
-  'colors.fgMuted': '#737373',
-  'colors.border': '#e6e6e6',
+  '--mtx-base': '#71717b',
+  'colors.bgBase': '#fafafa',
+  'colors.bgSubtle': '#f4f4f5',
+  'colors.fgBase': '#09090b',
+  'colors.fgMuted': '#71717b',
+  'colors.border': '#e4e4e7',
 };
 
 const darkNeutrals = {
-  '--mtx-base': '#737373',
-  'colors.bgBase': '#0a0a0a',
-  'colors.bgSubtle': '#141414',
-  'colors.fgBase': '#f5f5f5',
-  'colors.fgMuted': '#a1a1a1',
-  'colors.border': '#333333',
+  '--mtx-base': '#71717b',
+  'colors.bgBase': '#09090b',
+  'colors.bgSubtle': '#131316',
+  'colors.fgBase': '#f4f4f5',
+  'colors.fgMuted': '#9f9fa9',
+  'colors.border': '#27272a',
 };
 
 const PRIMARY = (hex: string) => ({ 'colors.primary': hex });
@@ -215,12 +239,12 @@ export const modernTheme: ThemeDefinition = {
   tokens: {
     light: {
       ...lightNeutrals,
-      'colors.primary': '#056dff',
-      'colors.onPrimary': '#ffffff',
-      'colors.primaryHover': '#035bd7',
-      'colors.primaryActive': '#034fbe',
+      'colors.primary': '#18181b',
+      'colors.onPrimary': '#fafafa',
+      'colors.primaryHover': '#3f3f46',
+      'colors.primaryActive': '#52525c',
       'surface.bg': '#ffffff',
-      'surface.bgSubtle': '#f8f8f8',
+      'surface.bgSubtle': '#fafafa',
       'surface.blur': 'none',
       'surface.borderColor': 'rgba(10, 10, 10, 0.1)',
       'surface.borderWidth': '1px',
@@ -236,12 +260,12 @@ export const modernTheme: ThemeDefinition = {
     },
     dark: {
       ...darkNeutrals,
-      'colors.primary': '#045ede',
-      'colors.onPrimary': '#ffffff',
-      'colors.primaryHover': '#3482ff',
-      'colors.primaryActive': '#056dff',
-      'surface.bg': '#171717',
-      'surface.bgSubtle': '#0f0f0f',
+      'colors.primary': '#fafafa',
+      'colors.onPrimary': '#09090b',
+      'colors.primaryHover': '#e4e4e7',
+      'colors.primaryActive': '#d4d4d8',
+      'surface.bg': '#18181b',
+      'surface.bgSubtle': '#111114',
       'surface.blur': 'none',
       'surface.borderColor': 'rgba(255, 255, 255, 0.1)',
       'surface.borderWidth': '1px',
@@ -319,7 +343,11 @@ export const modernTheme: ThemeDefinition = {
   //
   // Hover, active and the on-color derive from the seed; pinning them would
   // freeze a light-appearance choice into dark.
+  // Zinc leads, and `tokens` above carries the same pair — a preset is only
+  // reachable from the customize page, so the theme picker needs the default
+  // spelled out in the tokens too.
   presets: {
+    zinc: { label: 'Zinc', swatch: '#18181b', light: PRIMARY('#18181b'), dark: PRIMARY('#fafafa') },
     blue: { label: 'Blue', swatch: '#056dff', light: PRIMARY('#056dff'), dark: PRIMARY('#045ede') },
     orange: {
       label: 'Orange',
