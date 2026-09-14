@@ -1225,14 +1225,6 @@ button:not([data-variant]):active {
 
 /* ── Customize: colour scales ──────────────────────────────────────────────── */
 
-/* Sits outside .customize-preview-grid, so it has to repeat the grid's width
-   constraint to line up with the sections below it. The bottom margin stands
-   in for the gap it would have inherited as a grid child. */
-.customize-scales {
-  max-width: 720px;
-  margin: 0 auto 24px;
-}
-
 .customize-scale + .customize-scale {
   margin-top: 20px;
 }

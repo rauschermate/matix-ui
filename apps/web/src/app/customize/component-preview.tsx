@@ -32,7 +32,7 @@ const revenueFormatters = {
 
 export function ComponentPreview() {
   return (
-    <div className="customize-preview-grid">
+    <>
       {/* Buttons */}
       <section className="customize-preview-section">
         <h3>Buttons</h3>
@@ -236,6 +236,6 @@ export function ComponentPreview() {
           </Table.Body>
         </Table>
       </section>
-    </div>
+    </>
   );
 }
