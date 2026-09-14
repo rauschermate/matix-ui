@@ -16,7 +16,7 @@
     "format": "oxfmt --check .",
     "typecheck": "turbo typecheck",
     "package:validate": "node scripts/validate-package-artifacts.mjs",
-    "package:types": "attw --pack packages/tokens --profile esm-only --exclude-entrypoints globals.css --no-summary && attw --pack packages/core --profile esm-only --exclude-entrypoints globals.css --no-summary && attw --pack packages/components --profile esm-only --exclude-entrypoints globals.css --no-summary && attw --pack packages/charts --profile esm-only --exclude-entrypoints globals.css --no-summary",
+    "package:types": "node scripts/check-package-types.mjs",
     "package:check": "bun run package:validate && bun run package:types",
     "package:smoke": "node scripts/smoke-test-packages.mjs",
     "changeset": "changeset",
