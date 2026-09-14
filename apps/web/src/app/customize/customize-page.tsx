@@ -319,7 +319,7 @@ export function CustomizePage() {
           themes whose hooks still live in globals.css under `:root[data-theme]`
           are unaffected and keep using their `customize-preview-*` class. */}
       <main className={previewClasses} style={previewStyle} data-theme={theme.id}>
-        <ColorScales theme={theme} />
+        <ColorScales theme={theme} isDark={isDark} />
         <ComponentPreview />
       </main>
     </div>

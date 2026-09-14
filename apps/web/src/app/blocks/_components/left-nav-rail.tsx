@@ -55,8 +55,7 @@ function Rail({ active, onSelect }: { active: string; onSelect: (id: string) => 
           width: 36,
           height: 36,
           borderRadius: 10,
-          background:
-            'linear-gradient(135deg, var(--mtx-primary-700), var(--mtx-primary-400))',
+          background: 'linear-gradient(135deg, var(--mtx-primary-700), var(--mtx-primary-400))',
           display: 'grid',
           placeItems: 'center',
           color: 'var(--colors-on-primary, var(--primary-fg))',

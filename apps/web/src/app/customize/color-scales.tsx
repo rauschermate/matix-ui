@@ -1,7 +1,8 @@
 'use client';
 
 import { SCALE_STEPS } from '@matix/tokens/derive';
-import type { ThemeDefinition } from '@matix/tokens/themes/types';
+import { Tooltip } from '@matix/components/tooltip';
+import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import { aliasFor } from './token-resolver';
 import { InfoTip } from './info-tip';
 
@@ -32,51 +33,159 @@ const USAGE: Record<string, string> = {
 };
 
 const SCALE_KEY = /^--mtx-([a-z]+)-(\d+)$/;
+const PROBE = '#5eed5eed';
 
-/** Split a control's derive map into its numbered ramp and its named tokens. */
-function partition(derive: Record<string, unknown>) {
-  let prefix: string | null = null;
-  const named: string[] = [];
-  for (const key of Object.keys(derive)) {
-    const m = SCALE_KEY.exec(key);
-    if (m) prefix = m[1];
-    else named.push(key);
+/**
+ * Where a derived value sits on the ramp, as 0 (white) to 1 (black).
+ *
+ * Every step and every derived token is `color-mix(in oklab, seed P%, anchor)`
+ * off the same seed, and OKLab lightness is linear in P, so mapping a white
+ * anchor to P/2 and a black anchor to 1 - P/2 orders them all on one axis with
+ * the seed itself at 0.5. That ordering holds for any seed, which is why this
+ * can be computed once rather than per colour the user picks.
+ *
+ * Returns null for values that are not a mix off the seed at all — `onPrimary`
+ * is an `oklch(from …)` contrast flip, so it has no place on the ramp.
+ */
+function rampPosition(value: string): number | null {
+  if (value === PROBE) return 0.5;
+  const m = /color-mix\(in oklab, \S+ (\d+)%, (#ffffff|#000000)\)/.exec(value);
+  if (!m) return null;
+  const pct = Number(m[1]) / 100;
+  return m[2] === '#ffffff' ? pct / 2 : 1 - pct / 2;
+}
+
+interface StepMatch {
+  token: string;
+  exact: boolean;
+}
+
+/**
+ * Assign each named token in a control's derive map to its nearest ramp step.
+ * `exact` means the expressions are character-identical, not merely closest.
+ */
+function mapTokensToSteps(
+  derive: Record<string, (v: string, isDark: boolean) => string>,
+  isDark: boolean,
+): { byStep: Map<number, StepMatch[]>; offRamp: string[] } {
+  const stepPos = new Map<number, { pos: number; value: string }>();
+  for (const step of SCALE_STEPS) {
+    const key = Object.keys(derive).find((k) => k.endsWith(`-${step}`) && SCALE_KEY.test(k));
+    if (!key) continue;
+    const value = derive[key](PROBE, isDark);
+    const pos = rampPosition(value);
+    if (pos !== null) stepPos.set(step, { pos, value });
   }
-  return { prefix, named };
+
+  const byStep = new Map<number, StepMatch[]>();
+  const offRamp: string[] = [];
+  for (const [token, fn] of Object.entries(derive)) {
+    if (SCALE_KEY.test(token)) continue;
+    const value = fn(PROBE, isDark);
+    const pos = rampPosition(value);
+    if (pos === null) {
+      offRamp.push(token);
+      continue;
+    }
+    let best: number | null = null;
+    let bestDist = Infinity;
+    for (const [step, s] of stepPos) {
+      const d = Math.abs(s.pos - pos);
+      if (d < bestDist) {
+        bestDist = d;
+        best = step;
+      }
+    }
+    if (best === null) continue;
+    const exact = stepPos.get(best)!.value === value;
+    const list = byStep.get(best) ?? [];
+    list.push({ token, exact });
+    byStep.set(best, list);
+  }
+  return { byStep, offRamp };
 }
 
-/** `var()` reference for a token key, via the readable alias the page emits. */
-function cssVar(token: string): string | null {
-  if (token.startsWith('--')) return `var(${token})`;
-  const alias = aliasFor(token);
-  return alias ? `var(${alias})` : null;
-}
+const shortName = (token: string) =>
+  token.startsWith('--') ? token : token.slice(token.indexOf('.') + 1);
 
-function Swatch({ name, value }: { name: string; value: string }) {
+function Swatch({
+  prefix,
+  step,
+  matches,
+  seedToken,
+  offRamp,
+}: {
+  prefix: string;
+  step: number;
+  matches: StepMatch[];
+  seedToken: string | null;
+  offRamp: string[];
+}) {
+  const name = `${prefix}-${step}`;
+  const cssVar = `--mtx-${prefix}-${step}`;
+  // The seed sits at 500, and anything off the ramp is defined against it —
+  // onPrimary is the text that rides on this exact fill, so it belongs here.
+  const seedRows = step === 500 && seedToken ? [seedToken, ...offRamp] : [];
+
   return (
-    <div className="customize-swatch">
-      <div className="customize-swatch-chip" style={{ background: value }} />
-      <span className="customize-swatch-name">{name}</span>
-    </div>
+    <Tooltip.Root>
+      <Tooltip.Trigger
+        render={<button type="button" className="customize-swatch" aria-label={name} />}
+      >
+        <span className="customize-swatch-chip" style={{ background: `var(${cssVar})` }} />
+        <span className="customize-swatch-name">{step}</span>
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Positioner side="top" sideOffset={8}>
+          <Tooltip.Popup>
+            <div className="customize-swatch-card">
+              <code className="customize-swatch-card-var">{cssVar}</code>
+              {seedRows.length + matches.length === 0 ? (
+                <p className="customize-swatch-card-empty">No token maps to this step.</p>
+              ) : (
+                <ul>
+                  {seedRows.map((token) => (
+                    <li key={token}>
+                      <code>{shortName(token)}</code>
+                      {USAGE[token] && <span>{USAGE[token]}</span>}
+                    </li>
+                  ))}
+                  {matches.map(({ token, exact }) => (
+                    <li key={token}>
+                      <code>
+                        {shortName(token)}
+                        {!exact && <span className="customize-swatch-card-approx"> ≈</span>}
+                      </code>
+                      {USAGE[token] && <span>{USAGE[token]}</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </Tooltip.Popup>
+        </Tooltip.Positioner>
+      </Tooltip.Portal>
+    </Tooltip.Root>
   );
 }
 
 function Scale({
   label,
   control,
+  isDark,
 }: {
   label: string;
-  control: ThemeDefinition['controls'][number];
+  control: ThemeControl;
+  isDark: boolean;
 }) {
   if (control.type !== 'color') return null;
   const derive = control.derive ?? {};
-  const { prefix, named } = partition(derive);
+  const prefix = Object.keys(derive)
+    .map((k) => SCALE_KEY.exec(k)?.[1])
+    .find(Boolean);
+  if (!prefix) return null;
 
-  // The seed itself first — it is the value the picker holds, and every row
-  // below is derived from it.
-  const rows = [control.token, ...named].filter(
-    (token, i, all) => all.indexOf(token) === i && cssVar(token) !== null,
-  );
+  const { byStep, offRamp } = mapTokensToSteps(derive, isDark);
 
   return (
     <section className="customize-scale">
@@ -84,31 +193,18 @@ function Scale({
         <h4>{label}</h4>
         {control.info && <InfoTip label={label} text={control.info} />}
       </header>
-
-      {prefix && (
-        <div className="customize-scale-ramp">
-          {SCALE_STEPS.map((step) => (
-            <Swatch key={step} name={`${prefix}-${step}`} value={`var(--mtx-${prefix}-${step})`} />
-          ))}
-        </div>
-      )}
-
-      <ul className="customize-scale-uses">
-        {rows.map((token) => {
-          const short = token.startsWith('--') ? token : token.slice(token.indexOf('.') + 1);
-          const usage = USAGE[token];
-          return (
-            <li key={token} className="customize-scale-use">
-              <span
-                className="customize-swatch-chip customize-swatch-chip-sm"
-                style={{ background: cssVar(token) as string }}
-              />
-              <code>{short}</code>
-              {usage && <InfoTip label={short} text={usage} />}
-            </li>
-          );
-        })}
-      </ul>
+      <div className="customize-scale-ramp">
+        {SCALE_STEPS.map((step) => (
+          <Swatch
+            key={step}
+            prefix={prefix}
+            step={step}
+            matches={byStep.get(step) ?? []}
+            seedToken={aliasFor(control.token) ? control.token : null}
+            offRamp={offRamp}
+          />
+        ))}
+      </div>
     </section>
   );
 }
@@ -119,18 +215,16 @@ function Scale({
  * Driven entirely by each colour control's `derive` map, so a theme that adds
  * or drops a derived token shows the change here without an edit.
  */
-export function ColorScales({ theme }: { theme: ThemeDefinition }) {
+export function ColorScales({ theme, isDark }: { theme: ThemeDefinition; isDark: boolean }) {
   const colorControls = theme.controls.filter((c) => c.type === 'color');
   if (colorControls.length === 0) return null;
 
   return (
     <section className="customize-preview-section customize-scales">
       <h3>Color scales</h3>
-      <div className="customize-scales-grid">
-        {colorControls.map((control) => (
-          <Scale key={control.key} label={control.label} control={control} />
-        ))}
-      </div>
+      {colorControls.map((control) => (
+        <Scale key={control.key} label={control.label} control={control} isDark={isDark} />
+      ))}
     </section>
   );
 }

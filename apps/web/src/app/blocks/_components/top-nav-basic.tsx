@@ -86,8 +86,7 @@ function Brand() {
           width: 28,
           height: 28,
           borderRadius: 8,
-          background:
-            'linear-gradient(135deg, var(--mtx-primary-700), var(--mtx-primary-400))',
+          background: 'linear-gradient(135deg, var(--mtx-primary-700), var(--mtx-primary-400))',
           display: 'grid',
           placeItems: 'center',
           color: 'var(--colors-on-primary, var(--primary-fg))',
