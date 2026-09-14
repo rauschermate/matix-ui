@@ -1,15 +1,12 @@
 /**
  * The matix mark.
  *
- * The source art in `public/logo.svg` carries a Figma filter stack — one drop
- * shadow and five inner shadows tuned for a 136px render. Every on-screen use
- * here is 16-28px, where those filters resolve to sub-pixel blur and cost a
- * filter region per instance, so the component draws the shapes flat. The
- * filtered originals stay in `public/` for large-format use.
- *
  * Ink comes from `currentColor`, so the mark follows whatever context it sits
  * in — `--logo-ink` in the site header, `--accent-fg` on an accent chip — and
  * light/dark falls out of the same token switch the rest of the site uses.
+ *
+ * The shadow stack lives in `<LogoShadowDefs>` in the root layout. Without it
+ * the mark still draws, just flat.
  */
 
 const PATHS = [
@@ -36,9 +33,11 @@ export function Logo({ size = 20, label }: LogoProps) {
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       focusable="false"
     >
-      {PATHS.map((d) => (
-        <path key={d} d={d} />
-      ))}
+      <g filter="url(#mtx-logo-shadow)">
+        {PATHS.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
     </svg>
   );
 }

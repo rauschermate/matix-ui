@@ -1062,7 +1062,8 @@ h4 {
 }
 
 /* Defs-only SVG (the Chromium refraction filter) — takes no layout space. */
-.glass-refract-defs {
+.glass-refract-defs,
+.logo-shadow-defs {
   position: absolute;
   width: 0;
   height: 0;
