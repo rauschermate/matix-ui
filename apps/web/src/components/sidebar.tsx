@@ -1,3 +1,4 @@
+import { Badge } from '@matix/components/badge';
 import { getDocsByCategory } from '@/lib/get-docs';
 import { SidebarLink } from './sidebar-link';
 
@@ -34,7 +35,11 @@ export async function Sidebar() {
               <li key={doc.slug}>
                 <SidebarLink href={`/docs/${doc.slug}`}>
                   <span>{doc.title}</span>
-                  {doc.rsc && <span className="sidebar-badge">RSC</span>}
+                  {doc.rsc && (
+                    <Badge size="sm" variant="soft">
+                      RSC
+                    </Badge>
+                  )}
                 </SidebarLink>
               </li>
             ))}

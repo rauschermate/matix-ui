@@ -3,6 +3,7 @@
 import { useState, type ComponentType } from 'react';
 import { Home, Inbox, Calendar, Folder, BarChart3, Settings, type LucideProps } from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
+import { IconButton } from '@matix/components/icon-button';
 import { Tooltip } from '@matix/components/tooltip';
 import { Separator } from '@matix/components/separator';
 import { Logo } from '@/components/logo';
@@ -103,24 +104,12 @@ function RailButton({
     <Tooltip.Root>
       <Tooltip.Trigger
         render={
-          <button
-            type="button"
+          <IconButton
+            variant={active ? 'soft' : 'ghost'}
+            size="lg"
             onClick={onSelect}
             aria-label={item.label}
             aria-current={active ? 'page' : undefined}
-            style={{
-              all: 'unset',
-              cursor: 'pointer',
-              width: 40,
-              height: 40,
-              display: 'grid',
-              placeItems: 'center',
-              borderRadius: 10,
-              color: active
-                ? 'var(--colors-fg-base, var(--fg-base))'
-                : 'var(--colors-fg-muted, var(--fg-muted))',
-              background: active ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
-            }}
           />
         }
       >

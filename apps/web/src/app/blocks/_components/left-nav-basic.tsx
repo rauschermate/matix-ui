@@ -14,12 +14,15 @@ import {
 } from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
 import { Badge } from '@matix/components/badge';
+import { Button } from '@matix/components/button';
+import { IconButton } from '@matix/components/icon-button';
 import { Input } from '@matix/components/input';
 import { Separator } from '@matix/components/separator';
 import { Menu } from '@matix/components/menu';
 import { Collapsible } from '@matix/components/collapsible';
 import { ScrollArea } from '@matix/components/scroll-area';
 import { Logo } from '@/components/logo';
+import { styles } from './left-nav-basic.styles';
 
 // ── Data ───────────────────────────────────────────────────────────
 
@@ -152,22 +155,9 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
                 >
                   <span>{section.title}</span>
                   {section.title === 'Projects' && (
-                    <button
-                      type="button"
-                      aria-label="New project"
-                      style={{
-                        all: 'unset',
-                        cursor: 'pointer',
-                        display: 'grid',
-                        placeItems: 'center',
-                        width: 18,
-                        height: 18,
-                        borderRadius: 4,
-                        color: 'var(--colors-fg-muted, var(--fg-muted))',
-                      }}
-                    >
+                    <IconButton variant="ghost" size="xs" aria-label="New project">
                       <Plus size={14} aria-hidden="true" />
-                    </button>
+                    </IconButton>
                   )}
                 </div>
                 <ul
@@ -207,23 +197,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
       <Separator />
       <div style={{ padding: 12 }}>
         <Menu.Root>
-          <Menu.Trigger
-            render={
-              <button
-                type="button"
-                style={{
-                  all: 'unset',
-                  cursor: 'pointer',
-                  width: '100%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 10,
-                  padding: 8,
-                  borderRadius: 8,
-                }}
-              />
-            }
-          >
+          <Menu.Trigger sx={styles.userTrigger}>
             <Avatar fallback="MR" size="sm" />
             <div style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
               <div
@@ -285,28 +259,14 @@ function NavButton({
 }) {
   const Icon = item.icon;
   return (
-    <button
+    <Button
       type="button"
       onClick={onSelect}
       aria-current={active ? 'page' : undefined}
-      style={{
-        all: 'unset',
-        cursor: 'pointer',
-        width: '100%',
-        boxSizing: 'border-box',
-        display: 'flex',
-        alignItems: 'center',
-        gap: 10,
-        padding: '6px 8px',
-        paddingLeft: 8 + depth * 20,
-        borderRadius: 6,
-        fontSize: 13,
-        color: active
-          ? 'var(--colors-fg-base, var(--fg-base))'
-          : 'var(--colors-fg-muted, var(--fg-muted))',
-        background: active ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
-        fontWeight: active ? 500 : 400,
-      }}
+      variant={active ? 'soft' : 'ghost'}
+      size="sm"
+      sx={styles.navRow}
+      style={{ paddingInlineStart: 8 + depth * 20 }}
     >
       {Icon && (
         <span style={{ display: 'grid', placeItems: 'center', color: 'inherit', flexShrink: 0 }}>
@@ -317,7 +277,7 @@ function NavButton({
         {item.label}
       </span>
       {item.badge && <Badge variant="soft">{item.badge}</Badge>}
-    </button>
+    </Button>
   );
 }
 
@@ -333,26 +293,7 @@ function NestedItem({
   const Icon = item.icon;
   return (
     <Collapsible.Root defaultOpen>
-      <Collapsible.Trigger
-        render={
-          <button
-            type="button"
-            style={{
-              all: 'unset',
-              cursor: 'pointer',
-              width: '100%',
-              boxSizing: 'border-box',
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              padding: '6px 8px',
-              borderRadius: 6,
-              fontSize: 13,
-              color: 'var(--colors-fg-muted, var(--fg-muted))',
-            }}
-          />
-        }
-      >
+      <Collapsible.Trigger sx={styles.nestedTrigger}>
         {Icon && (
           <span style={{ display: 'grid', placeItems: 'center', flexShrink: 0 }}>
             <Icon size={16} aria-hidden="true" />

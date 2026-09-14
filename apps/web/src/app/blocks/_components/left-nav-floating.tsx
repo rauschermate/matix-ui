@@ -13,8 +13,11 @@ import {
 } from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
 import { Badge } from '@matix/components/badge';
+import { Button } from '@matix/components/button';
+import { Card } from '@matix/components/card';
 import { Menu } from '@matix/components/menu';
 import { Separator } from '@matix/components/separator';
+import { styles } from './left-nav-floating.styles';
 
 type IconComponent = ComponentType<LucideProps>;
 
@@ -82,38 +85,10 @@ function Floating({
   onTeamChange: (t: (typeof teams)[number]) => void;
 }) {
   return (
-    <aside
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        background: 'var(--colors-bg-base, var(--bg-base))',
-        border: '1px solid var(--colors-border-subtle, var(--border-subtle))',
-        borderRadius: 12,
-        boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04)',
-        height: 'calc(100vh - 32px)',
-        position: 'sticky',
-        top: 16,
-        overflow: 'hidden',
-      }}
-    >
+    <Card variant="elevated" sx={styles.sidebar}>
       {/* Team switcher */}
       <Menu.Root>
-        <Menu.Trigger
-          render={
-            <button
-              type="button"
-              style={{
-                all: 'unset',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: 12,
-                borderBottom: '1px solid var(--colors-border-subtle, var(--border-subtle))',
-              }}
-            />
-          }
-        >
+        <Menu.Trigger sx={styles.teamTrigger}>
           <div
             style={{
               width: 32,
@@ -181,33 +156,21 @@ function Floating({
           const Icon = item.icon;
           const isActive = active === item.id;
           return (
-            <button
+            <Button
               key={item.id}
               type="button"
               onClick={() => onSelect(item.id)}
               aria-current={isActive ? 'page' : undefined}
-              style={{
-                all: 'unset',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '8px 10px',
-                borderRadius: 8,
-                fontSize: 13,
-                color: isActive
-                  ? 'var(--colors-fg-base, var(--fg-base))'
-                  : 'var(--colors-fg-muted, var(--fg-muted))',
-                background: isActive ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
-                fontWeight: isActive ? 500 : 400,
-              }}
+              variant={isActive ? 'soft' : 'ghost'}
+              size="sm"
+              sx={styles.navRow}
             >
               <span style={{ display: 'grid', placeItems: 'center', flexShrink: 0 }}>
                 <Icon size={16} aria-hidden="true" />
               </span>
               <span style={{ flex: 1 }}>{item.label}</span>
               {item.badge && <Badge variant="soft">{item.badge}</Badge>}
-            </button>
+            </Button>
           );
         })}
       </nav>
@@ -241,6 +204,6 @@ function Floating({
           </span>
         </div>
       </div>
-    </aside>
+    </Card>
   );
 }

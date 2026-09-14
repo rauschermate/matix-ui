@@ -9,18 +9,9 @@ export const metadata = {
 export default function PerformancePage() {
   return (
     <article>
-      <header style={{ marginBottom: '32px' }}>
-        <h1
-          style={{
-            fontSize: '28px',
-            fontWeight: 700,
-            letterSpacing: '-0.02em',
-            marginBottom: '8px',
-          }}
-        >
-          Performance
-        </h1>
-        <p style={{ fontSize: '15px', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
+      <header className="docs-header">
+        <h1 className="docs-title">Performance</h1>
+        <p className="docs-description">
           Virtualization for large collections, bundle budgets, tree-shaking, SSR performance,
           profiling with React DevTools, and bundle analysis.
         </p>

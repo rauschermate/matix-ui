@@ -23,11 +23,7 @@ export function Playground({ config }: PlaygroundProps) {
   return (
     <div className="playground-shell">
       <div className="playground-main">
-        <ComponentPreview
-          code={code}
-          previewClassName="playground-preview"
-          previewStyle={{ minHeight: 320, padding: 24 }}
-        >
+        <ComponentPreview code={code} previewClassName="playground-preview">
           {config.renderChart(values)}
         </ComponentPreview>
       </div>

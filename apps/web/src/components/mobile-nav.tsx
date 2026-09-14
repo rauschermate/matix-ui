@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import { Menu, ChevronRight, ChevronLeft, Sun, Moon, Check } from 'lucide-react';
 import { IconButton } from '@matix/components/icon-button';
 import { Button } from '@matix/components/button';
+import { Badge } from '@matix/components/badge';
 import { Drawer } from '@matix/components/drawer';
 import { useSiteTheme } from '@/lib/use-site-theme';
 import { CHARTS } from './charts-playground/chart-nav';
@@ -73,14 +74,15 @@ export function MobileNav({
                 </div>
                 <ul className="mobile-nav-list">
                   <li>
-                    <button
-                      type="button"
-                      className="mobile-nav-row mobile-nav-row-button"
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      sx={styles.navRowButton}
                       onClick={() => setLevel('components')}
                     >
                       <span>Components</span>
                       <ChevronRight size={16} aria-hidden="true" />
-                    </button>
+                    </Button>
                   </li>
                   <li>
                     <Link href="/tokens" className="mobile-nav-row">
@@ -116,15 +118,16 @@ export function MobileNav({
                     const selected = t.id === themeId;
                     return (
                       <li key={t.id}>
-                        <button
-                          type="button"
-                          className="mobile-nav-row mobile-nav-row-button"
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          sx={styles.navRowButton}
                           aria-pressed={selected}
                           onClick={() => setTheme(t.id)}
                         >
                           <span>{t.name}</span>
                           {selected && <Check size={16} aria-hidden="true" />}
-                        </button>
+                        </Button>
                       </li>
                     );
                   })}
@@ -133,9 +136,10 @@ export function MobileNav({
 
                   <li className="mobile-nav-section-label">Appearance</li>
                   <li>
-                    <button
-                      type="button"
-                      className="mobile-nav-row mobile-nav-row-button"
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      sx={styles.navRowButton}
                       aria-pressed={appearance === 'light'}
                       onClick={() => setAppearanceMode('light')}
                     >
@@ -144,12 +148,13 @@ export function MobileNav({
                         Light
                       </span>
                       {appearance === 'light' && <Check size={16} aria-hidden="true" />}
-                    </button>
+                    </Button>
                   </li>
                   <li>
-                    <button
-                      type="button"
-                      className="mobile-nav-row mobile-nav-row-button"
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      sx={styles.navRowButton}
                       aria-pressed={appearance === 'dark'}
                       onClick={() => setAppearanceMode('dark')}
                     >
@@ -158,7 +163,7 @@ export function MobileNav({
                         Dark
                       </span>
                       {appearance === 'dark' && <Check size={16} aria-hidden="true" />}
-                    </button>
+                    </Button>
                   </li>
                 </ul>
               </>
@@ -188,10 +193,15 @@ export function MobileNav({
               </>
             ) : (
               <>
-                <button type="button" className="mobile-nav-back" onClick={() => setLevel('root')}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  sx={styles.backButton}
+                  onClick={() => setLevel('root')}
+                >
                   <ChevronLeft size={16} aria-hidden="true" />
                   Back
-                </button>
+                </Button>
                 {categories.map((category) => (
                   <section key={category.label} className="mobile-nav-category">
                     <p className="mobile-nav-category-label">{category.label}</p>
@@ -200,7 +210,11 @@ export function MobileNav({
                         <li key={doc.slug}>
                           <Link href={`/docs/${doc.slug}`} className="mobile-nav-row">
                             <span>{doc.title}</span>
-                            {doc.rsc && <span className="mobile-nav-badge">RSC</span>}
+                            {doc.rsc && (
+                              <Badge size="sm" variant="soft">
+                                RSC
+                              </Badge>
+                            )}
                           </Link>
                         </li>
                       ))}

@@ -4,13 +4,14 @@ import { useState } from 'react';
 import { Search, Menu as MenuIcon, Bell } from 'lucide-react';
 import { Avatar } from '@matix/components/avatar';
 import { Badge } from '@matix/components/badge';
-import { Button } from '@matix/components/button';
+import { IconButton } from '@matix/components/icon-button';
 import { Input } from '@matix/components/input';
 import { Menu } from '@matix/components/menu';
 import { Drawer } from '@matix/components/drawer';
 import { NavigationMenu } from '@matix/components/navigation-menu';
 import { Separator } from '@matix/components/separator';
 import { Logo } from '@/components/logo';
+import { styles } from './top-nav-basic.styles';
 
 // ── Block ──────────────────────────────────────────────────────────
 
@@ -69,9 +70,9 @@ function TopNav() {
               prefix={<Search size={16} aria-hidden="true" />}
             />
           </div>
-          <Button variant="ghost" size="sm" aria-label="Notifications">
+          <IconButton variant="ghost" size="sm" aria-label="Notifications">
             <Bell size={16} aria-hidden="true" />
-          </Button>
+          </IconButton>
           <UserMenu />
         </div>
       </div>
@@ -177,15 +178,7 @@ function FeatureLink({
 function UserMenu() {
   return (
     <Menu.Root>
-      <Menu.Trigger
-        render={
-          <button
-            type="button"
-            aria-label="Account menu"
-            style={{ all: 'unset', cursor: 'pointer', borderRadius: 999 }}
-          />
-        }
-      >
+      <Menu.Trigger aria-label="Account menu" sx={styles.userMenuTrigger}>
         <Avatar fallback="MR" size="sm" />
       </Menu.Trigger>
       <Menu.Portal>
@@ -211,9 +204,9 @@ function MobileNav() {
       <Drawer.Root open={open} onOpenChange={setOpen}>
         <Drawer.Trigger
           render={
-            <Button variant="ghost" size="sm" aria-label="Open menu">
+            <IconButton variant="ghost" size="sm" aria-label="Open menu">
               <MenuIcon size={16} aria-hidden="true" />
-            </Button>
+            </IconButton>
           }
         />
         <Drawer.Portal>

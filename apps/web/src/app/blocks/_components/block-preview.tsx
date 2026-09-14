@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState, type ReactNode } from 'react';
+import { useMemo, type ReactNode } from 'react';
+import { Tabs } from '@matix/components/tabs';
 import { CopyButton } from '@/components/copy-button';
 import { highlight } from '@/lib/highlight';
 
@@ -10,33 +11,27 @@ interface BlockPreviewProps {
 }
 
 export function BlockPreview({ children, code }: BlockPreviewProps) {
-  const [tab, setTab] = useState<'preview' | 'code'>('preview');
   const highlighted = useMemo(() => highlight(code, 'tsx'), [code]);
 
   return (
     <div className="preview-wrapper block-preview-wrapper">
-      <div className="preview-tabs">
-        <button
-          className="preview-tab"
-          data-active={tab === 'preview'}
-          onClick={() => setTab('preview')}
-        >
-          Preview
-        </button>
-        <button className="preview-tab" data-active={tab === 'code'} onClick={() => setTab('code')}>
-          Code
-        </button>
-      </div>
-      {tab === 'preview' ? (
-        <div className="block-preview-frame">{children}</div>
-      ) : (
-        <div className="preview-code-wrapper">
-          <pre className="preview-code block-preview-code">
-            <code dangerouslySetInnerHTML={{ __html: highlighted }} />
-          </pre>
-          <CopyButton text={code} />
-        </div>
-      )}
+      <Tabs.Root defaultValue="preview">
+        <Tabs.List>
+          <Tabs.Tab value="preview">Preview</Tabs.Tab>
+          <Tabs.Tab value="code">Code</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="preview">
+          <div className="block-preview-frame">{children}</div>
+        </Tabs.Panel>
+        <Tabs.Panel value="code">
+          <div className="preview-code-wrapper">
+            <pre className="preview-code block-preview-code">
+              <code dangerouslySetInnerHTML={{ __html: highlighted }} />
+            </pre>
+            <CopyButton text={code} />
+          </div>
+        </Tabs.Panel>
+      </Tabs.Root>
     </div>
   );
 }

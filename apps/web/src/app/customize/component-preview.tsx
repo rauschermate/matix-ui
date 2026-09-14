@@ -6,6 +6,7 @@ import { Textarea } from '@matix/components/textarea';
 import { Switch } from '@matix/components/switch';
 import { Checkbox } from '@matix/components/checkbox';
 import { Slider } from '@matix/components/slider';
+import { Field } from '@matix/components/field';
 import { Badge } from '@matix/components/badge';
 import { Card } from '@matix/components/card';
 import { Separator } from '@matix/components/separator';
@@ -68,27 +69,20 @@ export function ComponentPreview() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ display: 'flex', gap: 12 }}>
                 <div style={{ flex: 1 }}>
-                  <label
-                    style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}
-                  >
-                    First name
-                  </label>
-                  <Input placeholder="John" />
+                  <Field label="First name">
+                    <Input placeholder="John" />
+                  </Field>
                 </div>
                 <div style={{ flex: 1 }}>
-                  <label
-                    style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}
-                  >
-                    Last name
-                  </label>
-                  <Input placeholder="Doe" />
+                  <Field label="Last name">
+                    <Input placeholder="Doe" />
+                  </Field>
                 </div>
               </div>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}>
-                  Bio
-                </label>
-                <Textarea placeholder="Tell us about yourself..." />
+                <Field label="Bio">
+                  <Textarea placeholder="Tell us about yourself..." />
+                </Field>
               </div>
               <Switch label="Email notifications" defaultChecked />
               <Checkbox label="I agree to the terms of service" defaultChecked />
