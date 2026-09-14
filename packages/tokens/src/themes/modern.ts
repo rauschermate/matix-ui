@@ -1,19 +1,6 @@
 import type { ThemeDefinition } from './types';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
-
-function adjustLightness(hex: string, amount: number): string {
-  const r = parseInt(hex.slice(1, 3), 16);
-  const g = parseInt(hex.slice(3, 5), 16);
-  const b = parseInt(hex.slice(5, 7), 16);
-  const clamp = (v: number) => Math.min(255, Math.max(0, Math.round(v)));
-  return `#${[r, g, b]
-    .map((c) =>
-      clamp(c + (255 - c) * amount)
-        .toString(16)
-        .padStart(2, '0'),
-    )
-    .join('')}`;
-}
+import { neutralDeriveMap, primaryDeriveMap } from '../derive';
 
 function scaleShadow(base: string, multiplier: number): string {
   if (multiplier === 0) return 'none';
@@ -23,16 +10,30 @@ function scaleShadow(base: string, multiplier: number): string {
   );
 }
 
+/**
+ * Customize model: two color seeds, everything else derived.
+ *
+ *   Base    (`--mtx-base`)   → the neutral ramp: backgrounds, text, borders,
+ *                              surface. The palette's hue carrier — think
+ *                              zinc-500.
+ *   Primary (`colors.primary`) → interactive states, the on-color, and the
+ *                              `--mtx-primary-50…950` scale.
+ *
+ * Presets pin their hand-designed neutral values on top (a preset is a
+ * designed artifact, not a formula); derivation takes over for any token a
+ * preset leaves unpinned, and for everything once the user moves a seed.
+ */
 export const modernTheme: ThemeDefinition = {
   id: 'modern',
   name: 'Modern',
   description: 'Clean, solid surfaces with subtle shadows',
   tokens: {
     light: {
-      'colors.accent': '#18181b',
-      'colors.accentFg': '#fafafa',
-      'colors.accentHover': '#3f3f46',
-      'colors.accentActive': '#52525b',
+      '--mtx-base': '#71717a',
+      'colors.primary': '#18181b',
+      'colors.onPrimary': '#fafafa',
+      'colors.primaryHover': '#3f3f46',
+      'colors.primaryActive': '#52525b',
       'colors.bgBase': '#ffffff',
       'colors.bgSubtle': '#f4f4f5',
       'colors.fgBase': '#09090b',
@@ -48,10 +49,11 @@ export const modernTheme: ThemeDefinition = {
       ...chartPaletteLight,
     },
     dark: {
-      'colors.accent': '#fafafa',
-      'colors.accentFg': '#09090b',
-      'colors.accentHover': '#e4e4e7',
-      'colors.accentActive': '#d4d4d8',
+      '--mtx-base': '#71717a',
+      'colors.primary': '#fafafa',
+      'colors.onPrimary': '#09090b',
+      'colors.primaryHover': '#e4e4e7',
+      'colors.primaryActive': '#d4d4d8',
       'colors.bgBase': '#09090b',
       'colors.bgSubtle': '#18181b',
       'colors.fgBase': '#fafafa',
@@ -70,20 +72,20 @@ export const modernTheme: ThemeDefinition = {
   controls: [
     {
       type: 'color',
-      key: 'accent',
-      label: 'Primary',
-      token: 'colors.accent',
-      derive: {
-        'colors.accentHover': (v) => adjustLightness(v, 0.1),
-        'colors.accentActive': (v) => adjustLightness(v, 0.2),
-      },
+      key: 'base',
+      label: 'Base',
+      info: 'Becomes fgMuted — every other neutral (backgrounds, text, borders) is derived from it.',
+      token: '--mtx-base',
+      derive: neutralDeriveMap(),
     },
-    { type: 'color', key: 'accentFg', label: 'Primary foreground', token: 'colors.accentFg' },
-    { type: 'color', key: 'bgBase', label: 'Background', token: 'colors.bgBase' },
-    { type: 'color', key: 'bgSubtle', label: 'Subtle background', token: 'colors.bgSubtle' },
-    { type: 'color', key: 'fgBase', label: 'Text', token: 'colors.fgBase' },
-    { type: 'color', key: 'fgMuted', label: 'Muted text', token: 'colors.fgMuted' },
-    { type: 'color', key: 'border', label: 'Border', token: 'colors.border' },
+    {
+      type: 'color',
+      key: 'primary',
+      label: 'Primary',
+      info: 'Becomes primary — hover and active states, the on-color and the 50–950 scale are derived from it.',
+      token: 'colors.primary',
+      derive: primaryDeriveMap(),
+    },
     {
       type: 'slider',
       key: 'radius',
@@ -125,15 +127,21 @@ export const modernTheme: ThemeDefinition = {
       format: (v) => (v === 0 ? 'None' : v <= 1 ? 'Low' : v <= 2 ? 'Med' : 'High'),
     },
   ],
+  // Presets pin seeds + designed neutrals. Interactive states, the on-color
+  // and the primary scale are derived from the seeds — the old hand-authored
+  // primaryHover/primaryActive/onPrimary pins are gone on purpose.
+  //
+  // Pinned neutrals must be BASE-hued (zinc/slate/stone), never primary-washed:
+  // bgSubtle doubles as the ghost/outline hover state, so a primary-tinted pin
+  // (rose-50, orange-50…) leaks the primary into hovers that are contractually
+  // neutral. Primary-tinted surfaces are the soft variant's job.
   presets: {
     zinc: {
       label: 'Zinc',
       swatch: '#18181b',
       light: {
-        'colors.accent': '#18181b',
-        'colors.accentFg': '#fafafa',
-        'colors.accentHover': '#3f3f46',
-        'colors.accentActive': '#52525b',
+        '--mtx-base': '#71717a',
+        'colors.primary': '#18181b',
         'colors.bgBase': '#ffffff',
         'colors.bgSubtle': '#f4f4f5',
         'colors.fgBase': '#09090b',
@@ -141,10 +149,8 @@ export const modernTheme: ThemeDefinition = {
         'colors.border': '#e4e4e7',
       },
       dark: {
-        'colors.accent': '#fafafa',
-        'colors.accentFg': '#09090b',
-        'colors.accentHover': '#e4e4e7',
-        'colors.accentActive': '#d4d4d8',
+        '--mtx-base': '#71717a',
+        'colors.primary': '#fafafa',
         'colors.bgBase': '#09090b',
         'colors.bgSubtle': '#18181b',
         'colors.fgBase': '#fafafa',
@@ -156,10 +162,8 @@ export const modernTheme: ThemeDefinition = {
       label: 'Blue',
       swatch: '#2563eb',
       light: {
-        'colors.accent': '#2563eb',
-        'colors.accentFg': '#ffffff',
-        'colors.accentHover': '#1d4ed8',
-        'colors.accentActive': '#1e40af',
+        '--mtx-base': '#64748b',
+        'colors.primary': '#2563eb',
         'colors.bgBase': '#ffffff',
         'colors.bgSubtle': '#f8fafc',
         'colors.fgBase': '#0f172a',
@@ -167,10 +171,8 @@ export const modernTheme: ThemeDefinition = {
         'colors.border': '#e2e8f0',
       },
       dark: {
-        'colors.accent': '#3b82f6',
-        'colors.accentFg': '#ffffff',
-        'colors.accentHover': '#60a5fa',
-        'colors.accentActive': '#93bbfd',
+        '--mtx-base': '#64748b',
+        'colors.primary': '#3b82f6',
         'colors.bgBase': '#020617',
         'colors.bgSubtle': '#0f172a',
         'colors.fgBase': '#f8fafc',
@@ -182,23 +184,17 @@ export const modernTheme: ThemeDefinition = {
       label: 'Green',
       swatch: '#16a34a',
       light: {
-        'colors.accent': '#16a34a',
-        'colors.accentFg': '#ffffff',
-        'colors.accentHover': '#15803d',
-        'colors.accentActive': '#166534',
+        '--mtx-base': '#4b5563',
+        'colors.primary': '#16a34a',
         'colors.bgBase': '#ffffff',
-        'colors.bgSubtle': '#f0fdf4',
         'colors.fgBase': '#052e16',
         'colors.fgMuted': '#4b5563',
         'colors.border': '#d1d5db',
       },
       dark: {
-        'colors.accent': '#22c55e',
-        'colors.accentFg': '#ffffff',
-        'colors.accentHover': '#4ade80',
-        'colors.accentActive': '#86efac',
+        '--mtx-base': '#4b5563',
+        'colors.primary': '#22c55e',
         'colors.bgBase': '#052e16',
-        'colors.bgSubtle': '#14532d',
         'colors.fgBase': '#f0fdf4',
         'colors.fgMuted': '#86efac',
         'colors.border': '#166534',
@@ -208,21 +204,16 @@ export const modernTheme: ThemeDefinition = {
       label: 'Orange',
       swatch: '#ea580c',
       light: {
-        'colors.accent': '#ea580c',
-        'colors.accentFg': '#ffffff',
-        'colors.accentHover': '#c2410c',
-        'colors.accentActive': '#9a3412',
+        '--mtx-base': '#78716c',
+        'colors.primary': '#ea580c',
         'colors.bgBase': '#ffffff',
-        'colors.bgSubtle': '#fff7ed',
         'colors.fgBase': '#1c1917',
         'colors.fgMuted': '#78716c',
         'colors.border': '#e7e5e4',
       },
       dark: {
-        'colors.accent': '#f97316',
-        'colors.accentFg': '#ffffff',
-        'colors.accentHover': '#fb923c',
-        'colors.accentActive': '#fdba74',
+        '--mtx-base': '#78716c',
+        'colors.primary': '#f97316',
         'colors.bgBase': '#1c1917',
         'colors.bgSubtle': '#292524',
         'colors.fgBase': '#fafaf9',
@@ -234,21 +225,16 @@ export const modernTheme: ThemeDefinition = {
       label: 'Rose',
       swatch: '#e11d48',
       light: {
-        'colors.accent': '#e11d48',
-        'colors.accentFg': '#ffffff',
-        'colors.accentHover': '#be123c',
-        'colors.accentActive': '#9f1239',
+        '--mtx-base': '#737373',
+        'colors.primary': '#e11d48',
         'colors.bgBase': '#ffffff',
-        'colors.bgSubtle': '#fff1f2',
         'colors.fgBase': '#171717',
         'colors.fgMuted': '#737373',
         'colors.border': '#e5e5e5',
       },
       dark: {
-        'colors.accent': '#fb7185',
-        'colors.accentFg': '#1c1917',
-        'colors.accentHover': '#fda4af',
-        'colors.accentActive': '#fecdd3',
+        '--mtx-base': '#737373',
+        'colors.primary': '#fb7185',
         'colors.bgBase': '#171717',
         'colors.bgSubtle': '#262626',
         'colors.fgBase': '#fafafa',

@@ -41,6 +41,11 @@ export interface ThemeDefinition {
  * `scripts/generate-theme-css.mjs` emits them as a stylesheet the package
  * exports, which is what makes a theme installable without any JS. Run
  * `bun run gen:theme-css` after editing; CI checks the output is in sync.
+ *
+ * The set of hooks components actually read is the `hooks` manifest in
+ * `hooks.stylex.ts` — components import those constants, and `hooks.test.ts`
+ * fails on any `--mtx-*` key here that no component reads (theme-internal
+ * variables like `--mtx-skeu-*` are namespaced and exempt).
  */
 export interface ThemeHooks {
   /** Emitted under `[data-theme='<id>']` — applies in both appearances. */
@@ -66,10 +71,23 @@ export interface ThemeColorControl {
   type: 'color';
   key: string;
   label: string;
-  /** Semantic token key this control maps to */
+  /** Short explanation shown in an info tooltip next to the label. */
+  info?: string;
+  /**
+   * Semantic token key this control maps to. A raw `--mtx-*` custom property
+   * is also valid — used for pure seeds (`--mtx-base`) that exist only to be
+   * derived from and don't map to a StyleX token themselves.
+   */
   token: string;
-  /** Additional tokens to auto-derive (e.g., hover/active from accent) */
-  derive?: Record<string, (value: string) => string>;
+  /**
+   * Tokens auto-derived from this control's value (hover/active states,
+   * on-colors, the neutral ramp). Derivation runs off the effective seed —
+   * the user's pick, or the active preset's — and a preset that pins a
+   * derived token keeps its pin until the user takes over the seed control.
+   * Emit `color-mix(in oklab, …)` expressions; JS only decides
+   * discrete direction choices (see `derive.ts`).
+   */
+  derive?: Record<string, (value: string, isDark: boolean) => string>;
 }
 
 export interface ThemeSliderControl {

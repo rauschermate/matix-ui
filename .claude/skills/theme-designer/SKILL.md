@@ -47,12 +47,21 @@ matix/ui has these token groups (all in `packages/tokens/src/`):
 - `surface.shadow` — surface box-shadow
 - `surface.innerGlow` — inner highlight effect
 
-**Color tokens** (`colors.stylex.ts`) — 30 tokens:
+**Seed tokens** (`seeds.stylex.ts`) — one per color family:
+
+- `primary`, `destructive`, `success`, `warning`, `info`
+
+Override a seed and the whole family follows — hover, active, tinted background
+and on-color are all `color-mix()` / `oklch(from …)` expressions over it. Set a
+seed in preference to listing the derived tokens; pin a derived token only where
+the design needs a value the derivation won't produce.
+
+**Color tokens** (`colors.stylex.ts`) — 28 tokens:
 
 - Backgrounds: `bgBase`, `bgSubtle`, `bgMuted`, `bgInverse`
 - Foregrounds: `fgBase`, `fgSubtle`, `fgMuted`, `fgInverse`
-- Accent: `accent`, `accentFg`, `accentHover`, `accentActive`
-- Semantic: `destructive/Fg/Bg`, `success/Fg/Bg`, `warning/Fg/Bg`, `info/Fg/Bg`
+- Primary: `primary`, `onPrimary`, `primaryHover`, `primaryActive`
+- Semantic: `destructive`, `onDestructive`, `destructiveHover`, `destructiveActive`, `destructiveBg`, `success`, `successBg`, `warning`, `warningBg`, `info`, `infoBg`
 - Borders: `border`, `borderSubtle`, `borderStrong`, `borderFocus`
 - Overlay: `overlay`
 
@@ -92,7 +101,7 @@ interface ThemeDefinition {
 }
 ```
 
-Token keys use the `group.property` format: `colors.accent`, `surface.bg`, `shadows.md`, `radii.lg`, etc.
+Token keys use the `group.property` format: `colors.primary`, `surface.bg`, `shadows.md`, `radii.lg`, etc.
 
 ### 4. Define Controls
 

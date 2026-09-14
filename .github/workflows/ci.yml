@@ -39,6 +39,12 @@ jobs:
       - name: Theme CSS up to date
         run: bun run gen:theme-css:check
 
+      # The appearance floor is generated from the token sources — a token
+      # change without regenerating would leak the OS value under the
+      # data-appearance toggle.
+      - name: Base palette up to date
+        run: bun run gen:base-palette:check
+
   test:
     name: Test
     runs-on: ubuntu-latest
@@ -99,9 +105,17 @@ jobs:
         if: github.event_name == 'pull_request'
         run: bunx vitest bench --run
 
-      - name: Benchmark PR head
+      # Two measurements per side. A real regression reproduces; runner noise
+      # does not, and on shared runners a single pass has flagged a different
+      # untouched benchmark on most runs. The checker requires a benchmark to
+      # regress in BOTH pairings before failing.
+      - name: Benchmark PR head (pass 1)
         if: github.event_name == 'pull_request'
-        run: bunx vitest bench --run --outputJson bench-head.json
+        run: bunx vitest bench --run --outputJson bench-head-1.json
+
+      - name: Benchmark PR head (pass 2)
+        if: github.event_name == 'pull_request'
+        run: bunx vitest bench --run --outputJson bench-head-2.json
 
       - name: Checkout merge-base with master
         if: github.event_name == 'pull_request'
@@ -120,9 +134,13 @@ jobs:
           bun install --frozen-lockfile
           bun run build
 
-      - name: Benchmark base
+      - name: Benchmark base (pass 1)
         if: github.event_name == 'pull_request'
-        run: bunx vitest bench --run --outputJson bench-base.json
+        run: bunx vitest bench --run --outputJson bench-base-1.json
+
+      - name: Benchmark base (pass 2)
+        if: github.event_name == 'pull_request'
+        run: bunx vitest bench --run --outputJson bench-base-2.json
 
       # Restores the PR's source tree (including this script) so the
       # comparison below runs against the head version of the checker.
@@ -138,7 +156,10 @@ jobs:
           # Set by the `bench-regression-ok` PR label — an explicit,
           # reviewable way to justify and merge an intentional regression.
           BENCH_REGRESSION_OK: ${{ contains(github.event.pull_request.labels.*.name, 'bench-regression-ok') && '1' || '0' }}
-        run: node scripts/check-bench-regression.mjs bench-base.json bench-head.json
+        run: |
+          node scripts/check-bench-regression.mjs \
+            bench-base-1.json bench-head-1.json \
+            bench-base-2.json bench-head-2.json
 
   build:
     name: Build & Size Check

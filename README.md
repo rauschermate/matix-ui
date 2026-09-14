@@ -134,19 +134,32 @@ export function LoginCard() {
 
 ## Theming
 
-All visual tokens are defined with StyleX `defineVars` and can be overridden with `stylex.createTheme()`:
+All visual tokens are defined with StyleX `defineVars` and can be overridden with `stylex.createTheme()`.
+
+Each color family derives from a single seed, so recoloring one means overriding one value. Hover, active, the tinted `soft` background and the text that sits on the fill all follow, as `color-mix()` the browser evaluates at paint time:
 
 ```ts
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
+import { seeds } from '@matix/tokens/seeds.stylex';
 
-const blueTheme = stylex.createTheme(colors, {
-  accent: '#2563eb',
-  accentFg: '#ffffff',
-  accentHover: '#1d4ed8',
-  accentActive: '#1e40af',
+const blueTheme = stylex.createTheme(seeds, {
+  primary: '#2563eb',
 });
 ```
+
+Pin a derived token when a design needs a specific value instead of the derived one:
+
+```ts
+import { colors } from '@matix/tokens/colors.stylex';
+
+const pinned = stylex.createTheme(colors, {
+  primaryHover: '#1d4ed8',
+  primaryActive: '#1e40af',
+  onPrimary: '#ffffff',
+});
+```
+
+Derived color tokens need `color-mix()` and relative color syntax: Chrome 119, Safari 16.4, Firefox 128 and up. The six tokens that use relative color syntax carry an `@supports` fallback, so older browsers get the stock ramp rather than a broken one. See [browser support](docs/browser-support.md).
 
 ### Styling contract
 
@@ -156,7 +169,7 @@ do not expose root `className`, stable internal selectors, or a parallel Tailwin
 Modules override surface. See the [styling contract](docs/styling-contract.md) for the
 supported boundaries and tradeoffs.
 
-Token categories: `colors`, `spacing`, `radii`, `typography`, `motion`, `shadows`, `z-index`.
+Token categories: `seeds`, `colors`, `spacing`, `radii`, `typography`, `motion`, `shadows`, `z-index`, `surface`, `charts`.
 
 Use the interactive [Customize](http://localhost:3001/customize) page in the docs to
 preview matix themes and token changes.

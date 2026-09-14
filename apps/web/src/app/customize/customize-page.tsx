@@ -5,14 +5,12 @@ import { modernTheme } from '@matix/tokens/themes/modern';
 import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
-import type {
-  ThemeDefinition,
-  ThemeSliderControl,
-  ThemeColorControl,
-} from '@matix/tokens/themes/types';
+import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
+import { ColorScales } from './color-scales';
+import { useIsDark } from '@/lib/use-is-dark';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
@@ -96,17 +94,44 @@ function composeTokens(
   for (const control of theme.controls) {
     const value = state.values[control.key];
     if (value === undefined) continue;
+
+    // Color controls run their derivation even while deferred to a preset —
+    // off the preset's seed — so a preset only has to pin the seed and any
+    // token it deliberately designs; everything else follows the formula.
+    // A preset pin on a derived token stands until the user moves the seed.
+    if (control.type === 'color' && typeof value === 'string') {
+      const deferred = deferredToPreset.has(control.token);
+      const seedValue = deferred ? presetTokens[control.token] : value;
+      if (!deferred) tokens[control.token] = value;
+      // The hex text field accepts free text, and the derive functions read the
+      // seed's lightness to choose a hover direction and an on-color.
+      // oklabLightness() answers 0.5 for anything it can't parse as hex, so a
+      // half-typed or `oklch(…)` value derives from mid-gray rather than
+      // throwing — the next keystroke corrects it.
+      if (control.derive && typeof seedValue === 'string' && seedValue !== '') {
+        for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
+          // A preset pin on a derived token stands until the user moves the
+          // seed — except on the control's own token, which IS the seed. Its
+          // pin is the input to the derivation, not a replacement for the
+          // output, so skipping it would leave a preset on step 500 while its
+          // hover derived to 700.
+          if (
+            derivedToken !== control.token &&
+            !state.touched[control.key] &&
+            presetTokens[derivedToken] !== undefined
+          ) {
+            continue;
+          }
+          tokens[derivedToken] = deriveFn(seedValue, isDark);
+        }
+      }
+      continue;
+    }
+
     const writes = controlTokens(control);
     if (writes.length > 0 && writes.every((t) => deferredToPreset.has(t))) continue;
 
-    if (control.type === 'color' && typeof value === 'string') {
-      tokens[control.token] = value;
-      if (control.derive) {
-        for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
-          tokens[derivedToken] = deriveFn(value);
-        }
-      }
-    } else if (control.type === 'slider' && typeof value === 'number') {
+    if (control.type === 'slider' && typeof value === 'number') {
       for (const [tokenKey, transformFn] of Object.entries(control.tokens)) {
         tokens[tokenKey] = transformFn(value);
       }
@@ -139,32 +164,6 @@ function getDefaultValues(theme: ThemeDefinition): Record<string, string | numbe
     }
   }
   return values;
-}
-
-function useIsDark() {
-  const [isDark, setIsDark] = useState(false);
-  useEffect(() => {
-    function check() {
-      const attr = document.documentElement.getAttribute('data-appearance');
-      if (attr === 'dark') return true;
-      if (attr === 'light') return false;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    setIsDark(check());
-    const observer = new MutationObserver(() => setIsDark(check()));
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-appearance'],
-    });
-    const mql = window.matchMedia('(prefers-color-scheme: dark)');
-    const handler = () => setIsDark(check());
-    mql.addEventListener('change', handler);
-    return () => {
-      observer.disconnect();
-      mql.removeEventListener('change', handler);
-    };
-  }, []);
-  return isDark;
 }
 
 // ── Component ───────────────────────────────────────────────────────────────
@@ -246,8 +245,8 @@ export function CustomizePage() {
     }
 
     // Add globals.css vars for site chrome
-    if (baseTokens['colors.accent']) resolved['--accent'] = baseTokens['colors.accent'];
-    if (baseTokens['colors.accentFg']) resolved['--accent-fg'] = baseTokens['colors.accentFg'];
+    if (baseTokens['colors.primary']) resolved['--primary'] = baseTokens['colors.primary'];
+    if (baseTokens['colors.onPrimary']) resolved['--primary-fg'] = baseTokens['colors.onPrimary'];
     if (baseTokens['colors.bgBase']) resolved['--bg-base'] = baseTokens['colors.bgBase'];
     if (baseTokens['colors.bgSubtle']) resolved['--bg-subtle'] = baseTokens['colors.bgSubtle'];
     if (baseTokens['colors.fgBase']) resolved['--fg-base'] = baseTokens['colors.fgBase'];
@@ -306,6 +305,7 @@ export function CustomizePage() {
           themes whose hooks still live in globals.css under `:root[data-theme]`
           are unaffected and keep using their `customize-preview-*` class. */}
       <main className={previewClasses} style={previewStyle} data-theme={theme.id}>
+        <ColorScales theme={theme} isDark={isDark} />
         <ComponentPreview />
       </main>
     </div>

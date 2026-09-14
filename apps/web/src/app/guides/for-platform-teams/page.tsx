@@ -190,10 +190,10 @@ import { colors } from '@matix/tokens';
  * Do not create additional themes — use this one.
  */
 export const brandTheme = stylex.createTheme(colors, {
-  accent:        '#6366f1',  // Indigo 500
-  accentFg:      '#ffffff',
-  accentHover:   '#4f46e5',  // Indigo 600
-  accentActive:  '#4338ca',  // Indigo 700
+  primary:        '#6366f1',  // Indigo 500
+  onPrimary:      '#ffffff',
+  primaryHover:   '#4f46e5',  // Indigo 600
+  primaryActive:  '#4338ca',  // Indigo 700
   bgBase:        '#ffffff',
   bgSubtle:      '#f5f3ff',  // Indigo 50
   bgMuted:       '#ede9fe',  // Indigo 100
@@ -284,7 +284,7 @@ const dangerSx = stylex.create({
       default: colors.destructive,
       ':hover': '#dc2626',
     },
-    color: colors.destructiveFg,
+    color: colors.onDestructive,
   },
 });
 
@@ -454,7 +454,7 @@ const dangerStyles = stylex.create({
       ':hover':  '#dc2626',
       ':active': '#b91c1c',
     },
-    color:       colors.destructiveFg,
+    color:       colors.onDestructive,
     borderColor: colors.destructive,
   },
 });

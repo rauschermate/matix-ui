@@ -19,7 +19,9 @@ export function TopNavBasicBlock() {
       <TopNav />
       <div style={{ padding: 48, maxWidth: 960, margin: '0 auto' }}>
         <h1 style={{ fontSize: 32, fontWeight: 600, letterSpacing: '-0.02em' }}>Main content</h1>
-        <p style={{ color: 'var(--fg-muted)', marginTop: 12, fontSize: 15 }}>
+        <p
+          style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 12, fontSize: 15 }}
+        >
           The top nav is sticky, uses NavigationMenu on desktop, and collapses into a Drawer on
           mobile. Resize the viewport to see the mobile trigger.
         </p>
@@ -35,8 +37,8 @@ function TopNav() {
         position: 'sticky',
         top: 0,
         zIndex: 10,
-        background: 'var(--bg-base)',
-        borderBottom: '1px solid var(--border-subtle)',
+        background: 'var(--colors-bg-base, var(--bg-base))',
+        borderBottom: '1px solid var(--colors-border-subtle, var(--border-subtle))',
       }}
     >
       <div
@@ -84,10 +86,10 @@ function Brand() {
           width: 28,
           height: 28,
           borderRadius: 8,
-          background: 'linear-gradient(135deg, var(--accent), var(--accent-hover))',
+          background: 'linear-gradient(135deg, var(--mtx-primary-700), var(--mtx-primary-400))',
           display: 'grid',
           placeItems: 'center',
-          color: 'var(--accent-fg)',
+          color: 'var(--colors-on-primary, var(--primary-fg))',
           fontWeight: 700,
           fontSize: 13,
         }}
@@ -166,7 +168,9 @@ function FeatureLink({
         <span style={{ fontWeight: 500, fontSize: 13 }}>{title}</span>
         {badge && <Badge variant="soft">{badge}</Badge>}
       </div>
-      <div style={{ fontSize: 12, color: 'var(--fg-muted)', marginTop: 2 }}>{description}</div>
+      <div style={{ fontSize: 12, color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 2 }}>
+        {description}
+      </div>
     </NavigationMenu.Link>
   );
 }
@@ -244,7 +248,7 @@ function MobileNav() {
                     padding: '10px 12px',
                     borderRadius: 6,
                     fontSize: 14,
-                    color: 'var(--fg-base)',
+                    color: 'var(--colors-fg-base, var(--fg-base))',
                     textDecoration: 'none',
                   }}
                 >

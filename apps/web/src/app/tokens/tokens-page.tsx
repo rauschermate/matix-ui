@@ -124,16 +124,24 @@ const COLOR_GROUPS: ColorGroup[] = [
     ],
   },
   {
-    title: 'Accent',
+    title: 'Primary',
     description: 'Primary interactive color for buttons, links, and focus rings.',
     items: [
-      { name: 'Default', ref: 'colors.accent', cssVar: colors.accent as unknown as string },
-      { name: 'Foreground', ref: 'colors.accentFg', cssVar: colors.accentFg as unknown as string },
-      { name: 'Hover', ref: 'colors.accentHover', cssVar: colors.accentHover as unknown as string },
+      { name: 'Default', ref: 'colors.primary', cssVar: colors.primary as unknown as string },
+      {
+        name: 'Foreground',
+        ref: 'colors.onPrimary',
+        cssVar: colors.onPrimary as unknown as string,
+      },
+      {
+        name: 'Hover',
+        ref: 'colors.primaryHover',
+        cssVar: colors.primaryHover as unknown as string,
+      },
       {
         name: 'Active',
-        ref: 'colors.accentActive',
-        cssVar: colors.accentActive as unknown as string,
+        ref: 'colors.primaryActive',
+        cssVar: colors.primaryActive as unknown as string,
       },
     ],
   },
@@ -151,8 +159,8 @@ const COLOR_GROUPS: ColorGroup[] = [
           },
           {
             name: 'Foreground',
-            ref: 'colors.destructiveFg',
-            cssVar: colors.destructiveFg as unknown as string,
+            ref: 'colors.onDestructive',
+            cssVar: colors.onDestructive as unknown as string,
           },
           {
             name: 'Background',
@@ -166,11 +174,6 @@ const COLOR_GROUPS: ColorGroup[] = [
         items: [
           { name: 'Default', ref: 'colors.success', cssVar: colors.success as unknown as string },
           {
-            name: 'Foreground',
-            ref: 'colors.successFg',
-            cssVar: colors.successFg as unknown as string,
-          },
-          {
             name: 'Background',
             ref: 'colors.successBg',
             cssVar: colors.successBg as unknown as string,
@@ -182,11 +185,6 @@ const COLOR_GROUPS: ColorGroup[] = [
         items: [
           { name: 'Default', ref: 'colors.warning', cssVar: colors.warning as unknown as string },
           {
-            name: 'Foreground',
-            ref: 'colors.warningFg',
-            cssVar: colors.warningFg as unknown as string,
-          },
-          {
             name: 'Background',
             ref: 'colors.warningBg',
             cssVar: colors.warningBg as unknown as string,
@@ -197,7 +195,6 @@ const COLOR_GROUPS: ColorGroup[] = [
         title: 'Info',
         items: [
           { name: 'Default', ref: 'colors.info', cssVar: colors.info as unknown as string },
-          { name: 'Foreground', ref: 'colors.infoFg', cssVar: colors.infoFg as unknown as string },
           { name: 'Background', ref: 'colors.infoBg', cssVar: colors.infoBg as unknown as string },
         ],
       },
@@ -465,7 +462,7 @@ export function TokensPage() {
         <section className="tokens-supersection">
           <header className="tokens-supersection-header">
             <h2>Colors</h2>
-            <p>Backgrounds, foregrounds, accent, semantic states, borders, and overlays.</p>
+            <p>Backgrounds, foregrounds, primary, semantic states, borders, and overlays.</p>
           </header>
           <div className="tokens-sections">
             {COLOR_GROUPS.map((group) => (

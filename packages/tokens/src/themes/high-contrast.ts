@@ -52,33 +52,32 @@ export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors
   fgMuted: '#767676',
   fgInverse: '#ffffff',
 
-  // ─── Accent ──────────────────────────────────────────────────────────────
+  // ─── Primary ─────────────────────────────────────────────────────────────
   // Pure black primary in high-contrast. White foreground achieves 21:1.
-  accent: '#000000',
-  accentFg: '#ffffff',
-  accentHover: '#1a1a1a',
-  accentActive: '#333333',
+  primary: '#000000',
+  onPrimary: '#ffffff',
+  primaryHover: '#1a1a1a',
+  primaryActive: '#333333',
 
   // ─── Semantic ────────────────────────────────────────────────────────────
   // AAA-compliant semantic colors. Dark shades chosen for 7:1 on white.
   // Destructive: deep crimson #9b0000 = 7.1:1 on white
   destructive: '#9b0000',
-  destructiveFg: '#ffffff',
+  destructiveHover: '#7a0000',
+  destructiveActive: '#5c0000',
+  onDestructive: '#ffffff',
   destructiveBg: '#fff0f0',
 
   // Success: deep forest green #145214 = 7.5:1 on white
   success: '#145214',
-  successFg: '#ffffff',
   successBg: '#f0fff0',
 
   // Warning: deep amber #6b3800 = 7.2:1 on white
   warning: '#6b3800',
-  warningFg: '#ffffff',
   warningBg: '#fffbeb',
 
   // Info: deep navy #003087 = 8.6:1 on white
   info: '#003087',
-  infoFg: '#ffffff',
   infoBg: '#f0f4ff',
 
   // ─── Borders ─────────────────────────────────────────────────────────────

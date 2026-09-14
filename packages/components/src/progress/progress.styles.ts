@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
@@ -37,10 +38,10 @@ export const styles = stylex.create({
     width: '100%',
     backgroundColor: colors.bgMuted,
     // Theme-driven hooks — themes set --mtx-progress-* on :root[data-theme="..."].
-    backgroundImage: 'var(--mtx-progress-image, none)',
-    boxShadow: 'var(--mtx-progress-shadow, none)',
-    backdropFilter: 'var(--mtx-progress-backdrop-filter, none)',
-    WebkitBackdropFilter: 'var(--mtx-progress-backdrop-filter, none)',
+    backgroundImage: `var(${hooks.progressImage}, none)`,
+    boxShadow: `var(${hooks.progressShadow}, none)`,
+    backdropFilter: `var(${hooks.progressBackdropFilter}, none)`,
+    WebkitBackdropFilter: `var(${hooks.progressBackdropFilter}, none)`,
     borderRadius: radii.full,
     overflow: 'hidden',
   },
@@ -55,7 +56,7 @@ export const styles = stylex.create({
 
   indicator: {
     height: '100%',
-    backgroundColor: colors.accent,
+    backgroundColor: colors.primary,
     borderRadius: radii.full,
     transitionProperty: 'width',
     transitionDuration: {

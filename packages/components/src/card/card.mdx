@@ -85,14 +85,14 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens';
 
 const custom = stylex.create({
-  accent: { borderColor: colors.accent, borderWidth: '2px' },
+  primary: { borderColor: colors.primary, borderWidth: '2px' },
 });
 
-<Card sx={custom.accent} style={{ maxWidth: 300 }}>
+<Card sx={custom.primary} style={{ maxWidth: 300 }}>
   <Card.Header>
     <Card.Title>Highlighted</Card.Title>
   </Card.Header>
-  <Card.Body>A card with a custom accent border.</Card.Body>
+  <Card.Body>A card with a custom primary border.</Card.Body>
 </Card>;
 ```
 

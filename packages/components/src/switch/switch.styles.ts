@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
@@ -25,20 +26,20 @@ export const styles = stylex.create({
     },
     // Theme-driven hooks — themes set --mtx-switch-* on :root[data-theme="..."].
     backgroundImage: {
-      default: 'var(--mtx-switch-image, none)',
-      ':hover': 'var(--mtx-switch-image-hover, var(--mtx-switch-image, none))',
+      default: `var(${hooks.switchImage}, none)`,
+      ':hover': `var(${hooks.switchImageHover}, var(${hooks.switchImage}, none))`,
     },
     backdropFilter: {
-      default: 'var(--mtx-switch-backdrop-filter, none)',
-      ':hover': 'var(--mtx-switch-backdrop-filter-hover, var(--mtx-switch-backdrop-filter, none))',
+      default: `var(${hooks.switchBackdropFilter}, none)`,
+      ':hover': `var(${hooks.switchBackdropFilterHover}, var(${hooks.switchBackdropFilter}, none))`,
     },
     WebkitBackdropFilter: {
-      default: 'var(--mtx-switch-backdrop-filter, none)',
-      ':hover': 'var(--mtx-switch-backdrop-filter-hover, var(--mtx-switch-backdrop-filter, none))',
+      default: `var(${hooks.switchBackdropFilter}, none)`,
+      ':hover': `var(${hooks.switchBackdropFilterHover}, var(${hooks.switchBackdropFilter}, none))`,
     },
     boxShadow: {
-      default: 'var(--mtx-switch-shadow, none)',
-      ':hover': 'var(--mtx-switch-shadow-hover, var(--mtx-switch-shadow, none))',
+      default: `var(${hooks.switchShadow}, none)`,
+      ':hover': `var(${hooks.switchShadowHover}, var(${hooks.switchShadow}, none))`,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
     borderWidth: '0',
@@ -51,18 +52,17 @@ export const styles = stylex.create({
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 
-  // `backgroundColor: accent` alone is invisible under a theme that paints a
-  // `--mtx-switch-image` — a background-image always covers the color beneath
+  // `backgroundColor: primary` alone is invisible under a theme that paints a
+  // `${hooks.switchImage}` — a background-image always covers the color beneath
   // it. Themes with a material track (Skeuomorphic, Claymorphic) opt into an
-  // accent-tinted checked state through these hooks; ones that don't fall back
+  // primary-tinted checked state through these hooks; ones that don't fall back
   // through to their resting image and shadow, unchanged.
   trackChecked: {
-    backgroundColor: colors.accent,
-    backgroundImage: 'var(--mtx-switch-image-checked, var(--mtx-switch-image, none))',
+    backgroundColor: colors.primary,
+    backgroundImage: `var(${hooks.switchImageChecked}, var(${hooks.switchImage}, none))`,
     boxShadow: {
-      default: 'var(--mtx-switch-shadow-checked, var(--mtx-switch-shadow, none))',
-      ':hover':
-        'var(--mtx-switch-shadow-checked-hover, var(--mtx-switch-shadow-checked, var(--mtx-switch-shadow, none)))',
+      default: `var(${hooks.switchShadowChecked}, var(${hooks.switchShadow}, none))`,
+      ':hover': `var(${hooks.switchShadowCheckedHover}, var(${hooks.switchShadowChecked}, var(${hooks.switchShadow}, none)))`,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
   },

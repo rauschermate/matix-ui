@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
@@ -26,51 +27,47 @@ export const styles = stylex.create({
     outline: 'none',
     WebkitTapHighlightColor: 'transparent',
     backgroundImage: {
-      default: 'var(--mtx-btn-image, none)',
-      ':hover': 'var(--mtx-btn-image-hover, var(--mtx-btn-image, none))',
-      ':active': 'var(--mtx-btn-image-active, var(--mtx-btn-image, none))',
+      default: `var(${hooks.btnImage}, none)`,
+      ':hover': `var(${hooks.btnImageHover}, var(${hooks.btnImage}, none))`,
+      ':active': `var(${hooks.btnImageActive}, var(${hooks.btnImage}, none))`,
     },
     boxShadow: {
-      default: 'var(--mtx-btn-shadow, none)',
-      ':hover': 'var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none))',
-      ':active': 'var(--mtx-btn-shadow-active, var(--mtx-btn-shadow, none))',
+      default: `var(${hooks.btnShadow}, none)`,
+      ':hover': `var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none))`,
+      ':active': `var(${hooks.btnShadowActive}, var(${hooks.btnShadow}, none))`,
     },
     transform: {
-      default: 'var(--mtx-btn-transform, none)',
-      ':hover': 'var(--mtx-btn-transform-hover, none)',
-      ':active': 'var(--mtx-btn-transform-active, none)',
+      default: `var(${hooks.btnTransform}, none)`,
+      ':hover': `var(${hooks.btnTransformHover}, none)`,
+      ':active': `var(${hooks.btnTransformActive}, none)`,
     },
     backdropFilter: {
-      default: 'var(--mtx-btn-backdrop-filter, none)',
-      ':hover': 'var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none))',
+      default: `var(${hooks.btnBackdropFilter}, none)`,
+      ':hover': `var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none))`,
     },
     WebkitBackdropFilter: {
-      default: 'var(--mtx-btn-backdrop-filter, none)',
-      ':hover': 'var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none))',
+      default: `var(${hooks.btnBackdropFilter}, none)`,
+      ':hover': `var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none))`,
     },
   },
 
   // ── Variants ──
   solid: {
     backgroundColor: {
-      default: colors.accent,
-      ':hover': colors.accentHover,
-      ':active': colors.accentActive,
+      default: colors.primary,
+      ':hover': colors.primaryHover,
+      ':active': colors.primaryActive,
     },
-    color: colors.accentFg,
+    color: colors.onPrimary,
     backgroundImage: {
-      default: 'var(--mtx-btn-solid-image, var(--mtx-btn-image, none))',
-      ':hover':
-        'var(--mtx-btn-solid-image-hover, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
-      ':active':
-        'var(--mtx-btn-solid-image-active, var(--mtx-btn-solid-image, var(--mtx-btn-image, none)))',
+      default: `var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none))`,
+      ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
+      ':active': `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
     },
     boxShadow: {
-      default: 'var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none))',
-      ':hover':
-        'var(--mtx-btn-solid-shadow-hover, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
-      ':active':
-        'var(--mtx-btn-solid-shadow-active, var(--mtx-btn-solid-shadow, var(--mtx-btn-shadow, none)))',
+      default: `var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none))`,
+      ':hover': `var(${hooks.btnSolidShadowHover}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
+      ':active': `var(${hooks.btnSolidShadowActive}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
     },
   },
   // Variants expose per-variant `--mtx-btn-<variant>-*` hooks. Each hook falls
@@ -84,19 +81,17 @@ export const styles = stylex.create({
       ':active': colors.bgMuted,
     },
     backgroundImage: {
-      default: 'var(--mtx-btn-outline-image, var(--mtx-btn-image, none))',
-      ':hover':
-        'var(--mtx-btn-outline-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+      default: `var(${hooks.btnOutlineImage}, var(${hooks.btnImage}, none))`,
+      ':hover': `var(${hooks.btnOutlineImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
     },
     boxShadow: {
-      default: 'var(--mtx-btn-outline-shadow, var(--mtx-btn-shadow, none))',
-      ':hover':
-        'var(--mtx-btn-outline-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+      default: `var(${hooks.btnOutlineShadow}, var(${hooks.btnShadow}, none))`,
+      ':hover': `var(${hooks.btnOutlineShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
-    color: `var(--mtx-btn-outline-color, ${String(colors.fgBase)})`,
+    color: `var(${hooks.btnOutlineColor}, ${String(colors.fgBase)})`,
     borderWidth: '1px',
     borderStyle: 'solid',
-    borderColor: `var(--mtx-btn-outline-border, ${String(colors.border)})`,
+    borderColor: `var(${hooks.btnOutlineBorder}, ${String(colors.border)})`,
   },
   ghost: {
     backgroundColor: {
@@ -105,80 +100,82 @@ export const styles = stylex.create({
       ':active': colors.bgMuted,
     },
     backgroundImage: {
-      default: 'var(--mtx-btn-ghost-image, var(--mtx-btn-image, none))',
-      ':hover':
-        'var(--mtx-btn-ghost-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+      default: `var(${hooks.btnGhostImage}, var(${hooks.btnImage}, none))`,
+      ':hover': `var(${hooks.btnGhostImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
     },
     boxShadow: {
-      default: 'var(--mtx-btn-ghost-shadow, var(--mtx-btn-shadow, none))',
-      ':hover':
-        'var(--mtx-btn-ghost-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+      default: `var(${hooks.btnGhostShadow}, var(${hooks.btnShadow}, none))`,
+      ':hover': `var(${hooks.btnGhostShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
     backdropFilter: {
-      default: 'var(--mtx-btn-ghost-backdrop, var(--mtx-btn-backdrop-filter, none))',
-      ':hover':
-        'var(--mtx-btn-ghost-backdrop-hover, var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none)))',
+      default: `var(${hooks.btnGhostBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
+      ':hover': `var(${hooks.btnGhostBackdropHover}, var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none)))`,
     },
     WebkitBackdropFilter: {
-      default: 'var(--mtx-btn-ghost-backdrop, var(--mtx-btn-backdrop-filter, none))',
-      ':hover':
-        'var(--mtx-btn-ghost-backdrop-hover, var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none)))',
+      default: `var(${hooks.btnGhostBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
+      ':hover': `var(${hooks.btnGhostBackdropHover}, var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none)))`,
     },
-    color: `var(--mtx-btn-ghost-color, ${String(colors.fgBase)})`,
+    color: `var(${hooks.btnGhostColor}, ${String(colors.fgBase)})`,
   },
+  // Soft is the primary-tinted variant: bg is a whisper of primary over the page
+  // background, text is the primary steeped toward fgBase — "darker primary" in
+  // light appearance, lighter in dark, readable on the tint either way. All
+  // three mix over token vars, so the whole variant follows the primary seed.
+  // (Outline and ghost stay neutral: their hover states are base-derived.)
+  //
+  // 50% text, not 55%: at 55% ten of 84 measured primary/state pairs miss AA
+  // against their own tint (pale yellows and limes worst, #fef08a at 4.10).
+  // 50% clears every one with 4.83 to spare.
+  //
+  // A theme that doesn't want the tint sets --mtx-btn-soft-bg rather than
+  // painting a background-image over it. Badge's soft variant mirrors these
+  // same two expressions.
   soft: {
     backgroundColor: {
-      default: colors.bgSubtle,
-      ':hover': colors.bgMuted,
-      ':active': colors.bgSubtle,
+      default: `var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.primary)} 10%, ${String(colors.bgBase)}))`,
+      ':hover': `var(${hooks.btnSoftBgHover}, color-mix(in oklab, ${String(colors.primary)} 16%, ${String(colors.bgBase)}))`,
+      ':active': `var(${hooks.btnSoftBgActive}, var(${hooks.btnSoftBg}, color-mix(in oklab, ${String(colors.primary)} 10%, ${String(colors.bgBase)})))`,
     },
     backgroundImage: {
-      default: 'var(--mtx-btn-soft-image, var(--mtx-btn-image, none))',
-      ':hover':
-        'var(--mtx-btn-soft-image-hover, var(--mtx-btn-image-hover, var(--mtx-btn-image, none)))',
+      default: `var(${hooks.btnSoftImage}, var(${hooks.btnImage}, none))`,
+      ':hover': `var(${hooks.btnSoftImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
     },
     boxShadow: {
-      default: 'var(--mtx-btn-soft-shadow, var(--mtx-btn-shadow, none))',
-      ':hover':
-        'var(--mtx-btn-soft-shadow-hover, var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none)))',
+      default: `var(${hooks.btnSoftShadow}, var(${hooks.btnShadow}, none))`,
+      ':hover': `var(${hooks.btnSoftShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
-    color: `var(--mtx-btn-soft-color, ${String(colors.fgSubtle)})`,
-    borderWidth: 'var(--mtx-btn-soft-border-width, 0)',
+    color: `var(${hooks.btnSoftColor}, color-mix(in oklab, ${String(colors.primary)} 50%, ${String(colors.fgBase)}))`,
+    borderWidth: `var(${hooks.btnSoftBorderWidth}, 0)`,
     borderStyle: 'solid',
-    borderColor: 'var(--mtx-btn-soft-border, transparent)',
+    borderColor: `var(${hooks.btnSoftBorder}, transparent)`,
   },
   link: {
     backgroundColor: 'transparent',
-    backgroundImage: 'var(--mtx-btn-link-image, var(--mtx-btn-image, none))',
-    boxShadow: 'var(--mtx-btn-link-shadow, var(--mtx-btn-shadow, none))',
-    backdropFilter: 'var(--mtx-btn-link-backdrop, var(--mtx-btn-backdrop-filter, none))',
-    WebkitBackdropFilter: 'var(--mtx-btn-link-backdrop, var(--mtx-btn-backdrop-filter, none))',
-    color: `var(--mtx-btn-link-color, ${String(colors.accent)})`,
+    backgroundImage: `var(${hooks.btnLinkImage}, var(${hooks.btnImage}, none))`,
+    boxShadow: `var(${hooks.btnLinkShadow}, var(${hooks.btnShadow}, none))`,
+    backdropFilter: `var(${hooks.btnLinkBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
+    WebkitBackdropFilter: `var(${hooks.btnLinkBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
+    color: `var(${hooks.btnLinkColor}, ${String(colors.primary)})`,
     paddingBlock: '0px',
     paddingInline: '0px',
     borderRadius: '0px',
     textDecoration: {
-      default: 'var(--mtx-btn-link-decoration, none)',
-      ':hover': 'var(--mtx-btn-link-decoration-hover, underline)',
+      default: `var(${hooks.btnLinkDecoration}, none)`,
+      ':hover': `var(${hooks.btnLinkDecorationHover}, underline)`,
     },
     textDecorationColor: {
-      default: 'var(--mtx-btn-link-decoration-color, currentColor)',
-      ':hover': 'var(--mtx-btn-link-decoration-color-hover, currentColor)',
+      default: `var(${hooks.btnLinkDecorationColor}, currentColor)`,
+      ':hover': `var(${hooks.btnLinkDecorationColorHover}, currentColor)`,
     },
-    textUnderlineOffset: 'var(--mtx-btn-link-underline-offset, auto)',
+    textUnderlineOffset: `var(${hooks.btnLinkUnderlineOffset}, auto)`,
   },
   destructive: {
     backgroundColor: {
       default: colors.destructive,
-      ':hover': colors.destructive,
-      ':active': colors.destructive,
+      ':hover': colors.destructiveHover,
+      ':active': colors.destructiveActive,
     },
-    color: colors.destructiveFg,
-    filter: {
-      default: 'none',
-      ':hover': 'brightness(0.92)',
-      ':active': 'brightness(0.85)',
-    },
+    color: colors.onDestructive,
   },
 
   // ── Sizes ──

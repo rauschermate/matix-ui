@@ -24,6 +24,18 @@
       "development": "./src/colors.stylex.ts",
       "default": "./src/colors.stylex.ts"
     },
+    "./seeds.stylex": {
+      "development": "./src/seeds.stylex.ts",
+      "default": "./src/seeds.stylex.ts"
+    },
+    "./hooks.stylex": {
+      "development": "./src/hooks.stylex.ts",
+      "default": "./src/hooks.stylex.ts"
+    },
+    "./derive": {
+      "development": "./src/derive.ts",
+      "default": "./src/derive.ts"
+    },
     "./motion.stylex": {
       "development": "./src/motion.stylex.ts",
       "default": "./src/motion.stylex.ts"

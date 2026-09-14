@@ -256,15 +256,15 @@ export const colors = stylex.defineVars({
   fgMuted: { default: '#71717a', [DARK]: '#71717a', [HC]: 'GrayText' },
   fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
 
-  // Accent
-  accent: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
-  accentFg: { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText' },
-  accentHover: { default: '#27272a', [DARK]: '#e4e4e7', [HC]: 'Highlight' },
-  accentActive: { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'Highlight' },
+  // Primary
+  primary: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
+  onPrimary: { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText' },
+  primaryHover: { default: '#27272a', [DARK]: '#e4e4e7', [HC]: 'Highlight' },
+  primaryActive: { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'Highlight' },
 
   // Semantic
   destructive: { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText' },
-  destructiveFg: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'HighlightText' },
+  onDestructive: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'HighlightText' },
   success: { default: '#22c55e', [DARK]: '#16a34a', [HC]: 'LinkText' },
   warning: { default: '#f59e0b', [DARK]: '#d97706', [HC]: 'LinkText' },
   info: { default: '#3b82f6', [DARK]: '#2563eb', [HC]: 'LinkText' },
@@ -310,9 +310,9 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens';
 
 export const brandTheme = stylex.createTheme(colors, {
-  accent:      '#6366f1',
-  accentFg:    '#ffffff',
-  accentHover: '#4f46e5',
+  primary:      '#6366f1',
+  onPrimary:    '#ffffff',
+  primaryHover: '#4f46e5',
   // ... other overrides — unspecified values fall back to defaults
 });
 
@@ -334,8 +334,8 @@ import { colors } from '@matix/tokens';
 export const forceDark = stylex.createTheme(colors, {
   bgBase:   '#09090b',
   fgBase:   '#fafafa',
-  accent:   '#fafafa',
-  accentFg: '#18181b',
+  primary:   '#fafafa',
+  onPrimary: '#18181b',
   // ... map all colors to their dark values
 });
 
@@ -804,11 +804,11 @@ export const styles = stylex.create({
   // ── Variants ──
   solid: {
     backgroundColor: {
-      default: colors.accent,
-      ':hover': colors.accentHover,
-      ':active': colors.accentActive,
+      default: colors.primary,
+      ':hover': colors.primaryHover,
+      ':active': colors.primaryActive,
     },
-    color: colors.accentFg,
+    color: colors.onPrimary,
   },
   outline: {
     backgroundColor: {
@@ -838,7 +838,7 @@ export const styles = stylex.create({
   },
   link: {
     backgroundColor: 'transparent',
-    color: colors.accent,
+    color: colors.primary,
     paddingBlock: 0,
     paddingInline: 0,
     borderRadius: 0,
@@ -1467,8 +1467,8 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens';
 
 const brandTheme = stylex.createTheme(colors, {
-  accent: '#6366f1',
-  accentFg: '#ffffff',
+  primary: '#6366f1',
+  onPrimary: '#ffffff',
 });
 
 // Apply at root — all matix components inside inherit the theme

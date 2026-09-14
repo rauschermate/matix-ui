@@ -47,10 +47,10 @@ export const claymorphicCharts: Theme<typeof charts> = stylex.createTheme(charts
 });
 
 export const claymorphicColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  accent: { default: '#c96a4e', [DARK]: '#e88564' },
-  accentFg: { default: '#ffffff', [DARK]: '#1a0e07' },
-  accentHover: { default: '#d57a5f', [DARK]: '#ee9778' },
-  accentActive: { default: '#b35a40', [DARK]: '#d4724f' },
+  primary: { default: '#c96a4e', [DARK]: '#e88564' },
+  onPrimary: { default: '#ffffff', [DARK]: '#1a0e07' },
+  primaryHover: { default: '#d57a5f', [DARK]: '#ee9778' },
+  primaryActive: { default: '#b35a40', [DARK]: '#d4724f' },
   bgBase: { default: '#f5ece1', [DARK]: '#2c1d14' },
   bgSubtle: { default: '#ebdfd0', [DARK]: '#22150e' },
   fgBase: { default: '#3a2a1f', [DARK]: '#f7ead9' },

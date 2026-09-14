@@ -1,12 +1,13 @@
 /**
  * Token resolver — maps semantic theme keys to compiled StyleX variable names.
  *
- * Theme definitions use semantic keys like 'colors.accent' or 'surface.bg'.
+ * Theme definitions use semantic keys like 'colors.primary' or 'surface.bg'.
  * StyleX compiles these to hashed names like 'var(--x1abc123)'.
  * This module bridges the two at runtime.
  */
 
 import { colors } from '@matix/tokens/colors.stylex';
+import { seeds } from '@matix/tokens/seeds.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
@@ -34,6 +35,7 @@ function buildMap(prefix: string, tokenGroup: TokenRef): Record<string, string> 
 /** Maps semantic keys to compiled CSS variable names */
 export const TOKEN_MAP: Record<string, string> = {
   ...buildMap('colors', colors as unknown as TokenRef),
+  ...buildMap('seeds', seeds as unknown as TokenRef),
   ...buildMap('spacing', spacing as unknown as TokenRef),
   ...buildMap('radii', radii as unknown as TokenRef),
   ...buildMap('shadows', shadows as unknown as TokenRef),
@@ -51,7 +53,7 @@ export const TOKEN_MAP: Record<string, string> = {
  * Static CSS can't reference them and neither can a human. Every token gets an
  * alias emitted alongside its hashed name wherever tokens are applied (site
  * root via use-site-theme, customize preview via inline style), which is what
- * lets theme stylesheets derive from `--colors-accent` and what makes the
+ * lets theme stylesheets derive from `--colors-primary` and what makes the
  * "Copy CSS" export legible.
  */
 export function aliasFor(key: string): string | null {

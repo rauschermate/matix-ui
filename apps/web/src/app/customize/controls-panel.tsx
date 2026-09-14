@@ -1,6 +1,7 @@
 'use client';
 
 import { Select } from '@matix/components/select';
+import { InfoTip } from './info-tip';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import type { ThemeState } from './customize-page';
 
@@ -157,12 +158,17 @@ function DynamicControl({
 }) {
   if (control.type === 'color') {
     const colorValue = typeof value === 'string' ? value : '';
+    const swatchId = `customize-color-${control.key}`;
     return (
       <section className="customize-section">
-        <label className="customize-color-row">
-          <span>{control.label}</span>
+        <div className="customize-color-row">
+          <span className="customize-control-label">
+            <label htmlFor={swatchId}>{control.label}</label>
+            {control.info && <InfoTip label={control.label} text={control.info} />}
+          </span>
           <div className="customize-color-input-wrap">
             <input
+              id={swatchId}
               type="color"
               value={colorValue}
               onChange={(e) => onChange(e.target.value)}
@@ -173,10 +179,11 @@ function DynamicControl({
               value={colorValue}
               onChange={(e) => onChange(e.target.value)}
               className="customize-color-hex"
+              aria-label={`${control.label} hex value`}
               spellCheck={false}
             />
           </div>
-        </label>
+        </div>
       </section>
     );
   }
