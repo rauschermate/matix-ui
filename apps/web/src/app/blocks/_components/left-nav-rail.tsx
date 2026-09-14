@@ -55,7 +55,8 @@ function Rail({ active, onSelect }: { active: string; onSelect: (id: string) => 
           width: 36,
           height: 36,
           borderRadius: 10,
-          background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
+          background:
+            'linear-gradient(135deg, var(--mtx-primary-700, var(--colors-primary, var(--primary))), var(--mtx-primary-400, var(--colors-primary-hover, var(--primary-hover))))',
           display: 'grid',
           placeItems: 'center',
           color: 'var(--colors-on-primary, var(--primary-fg))',
@@ -116,7 +117,9 @@ function RailButton({
               display: 'grid',
               placeItems: 'center',
               borderRadius: 10,
-              color: active ? 'var(--colors-fg-base, var(--fg-base))' : 'var(--colors-fg-muted, var(--fg-muted))',
+              color: active
+                ? 'var(--colors-fg-base, var(--fg-base))'
+                : 'var(--colors-fg-muted, var(--fg-muted))',
               background: active ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
             }}
           />

@@ -52,7 +52,8 @@ function DashboardNav() {
               width: 26,
               height: 26,
               borderRadius: 7,
-              background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
+              background:
+                'linear-gradient(135deg, var(--mtx-primary-700, var(--colors-primary, var(--primary))), var(--mtx-primary-400, var(--colors-primary-hover, var(--primary-hover))))',
               display: 'grid',
               placeItems: 'center',
               color: 'var(--colors-on-primary, var(--primary-fg))',
@@ -158,9 +159,13 @@ function TabLink({ children, active }: { children: React.ReactNode; active?: boo
         padding: '10px 12px',
         fontSize: 13,
         fontWeight: 500,
-        color: active ? 'var(--colors-fg-base, var(--fg-base))' : 'var(--colors-fg-muted, var(--fg-muted))',
+        color: active
+          ? 'var(--colors-fg-base, var(--fg-base))'
+          : 'var(--colors-fg-muted, var(--fg-muted))',
         textDecoration: 'none',
-        borderBottom: active ? '2px solid var(--colors-primary, var(--primary))' : '2px solid transparent',
+        borderBottom: active
+          ? '2px solid var(--colors-primary, var(--primary))'
+          : '2px solid transparent',
         marginBottom: -1,
       }}
     >

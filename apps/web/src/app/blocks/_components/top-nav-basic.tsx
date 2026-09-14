@@ -19,7 +19,9 @@ export function TopNavBasicBlock() {
       <TopNav />
       <div style={{ padding: 48, maxWidth: 960, margin: '0 auto' }}>
         <h1 style={{ fontSize: 32, fontWeight: 600, letterSpacing: '-0.02em' }}>Main content</h1>
-        <p style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 12, fontSize: 15 }}>
+        <p
+          style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 12, fontSize: 15 }}
+        >
           The top nav is sticky, uses NavigationMenu on desktop, and collapses into a Drawer on
           mobile. Resize the viewport to see the mobile trigger.
         </p>
@@ -84,7 +86,8 @@ function Brand() {
           width: 28,
           height: 28,
           borderRadius: 8,
-          background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
+          background:
+            'linear-gradient(135deg, var(--mtx-primary-700, var(--colors-primary, var(--primary))), var(--mtx-primary-400, var(--colors-primary-hover, var(--primary-hover))))',
           display: 'grid',
           placeItems: 'center',
           color: 'var(--colors-on-primary, var(--primary-fg))',
@@ -166,7 +169,9 @@ function FeatureLink({
         <span style={{ fontWeight: 500, fontSize: 13 }}>{title}</span>
         {badge && <Badge variant="soft">{badge}</Badge>}
       </div>
-      <div style={{ fontSize: 12, color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 2 }}>{description}</div>
+      <div style={{ fontSize: 12, color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 2 }}>
+        {description}
+      </div>
     </NavigationMenu.Link>
   );
 }

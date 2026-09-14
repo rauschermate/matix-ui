@@ -119,7 +119,8 @@ function Floating({
               width: 32,
               height: 32,
               borderRadius: 8,
-              background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
+              background:
+                'linear-gradient(135deg, var(--mtx-primary-700, var(--colors-primary, var(--primary))), var(--mtx-primary-400, var(--colors-primary-hover, var(--primary-hover))))',
               display: 'grid',
               placeItems: 'center',
               color: 'var(--colors-on-primary, var(--primary-fg))',
@@ -141,9 +142,13 @@ function Floating({
             >
               {team.label}
             </div>
-            <div style={{ fontSize: 11, color: 'var(--colors-fg-muted, var(--fg-muted))' }}>{team.plan} plan</div>
+            <div style={{ fontSize: 11, color: 'var(--colors-fg-muted, var(--fg-muted))' }}>
+              {team.plan} plan
+            </div>
           </div>
-          <span style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}>
+          <span
+            style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}
+          >
             <ArrowLeftRight size={16} aria-hidden="true" />
           </span>
         </Menu.Trigger>
@@ -191,7 +196,9 @@ function Floating({
                 padding: '8px 10px',
                 borderRadius: 8,
                 fontSize: 13,
-                color: isActive ? 'var(--colors-fg-base, var(--fg-base))' : 'var(--colors-fg-muted, var(--fg-muted))',
+                color: isActive
+                  ? 'var(--colors-fg-base, var(--fg-base))'
+                  : 'var(--colors-fg-muted, var(--fg-muted))',
                 background: isActive ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
                 fontWeight: isActive ? 500 : 400,
               }}
@@ -228,7 +235,9 @@ function Floating({
               mate@matix.dev
             </div>
           </div>
-          <span style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}>
+          <span
+            style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}
+          >
             <ChevronRight size={16} aria-hidden="true" />
           </span>
         </div>

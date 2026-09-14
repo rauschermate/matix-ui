@@ -7,6 +7,7 @@ import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { baseColorPalette } from '@matix/tokens/base-palette';
+import { primaryScale, baseScale } from '@matix/tokens/derive';
 import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
 
 const themes: ThemeDefinition[] = [
@@ -57,7 +58,21 @@ function applyThemeVars(themeId: string) {
   // so we don't clobber the OS-provided system colors (`Canvas`/`CanvasText`).
   const forcedColors = window.matchMedia('(forced-colors: active)').matches;
   const floor = forcedColors ? {} : isDark ? baseColorPalette.dark : baseColorPalette.light;
-  const resolved = resolveTokens({ ...floor, ...tokens });
+  const merged = { ...floor, ...tokens };
+
+  // `--mtx-primary-*` / `--mtx-base-*` are a documented escape hatch for app
+  // code, but only the customize page ran the derive maps that produce them —
+  // so everywhere else they resolved to nothing. Derive them from whatever the
+  // active theme settled on. The seed may be a `var()` rather than a literal
+  // (the appearance floor references the compiled seed variable); `color-mix()`
+  // takes either. Spread first so a theme that pins a step still wins.
+  const scales: Record<string, string> = {};
+  const primarySeed = merged['colors.primary'];
+  if (primarySeed) Object.assign(scales, primaryScale(primarySeed));
+  const baseSeed = merged['--mtx-base'];
+  if (baseSeed) Object.assign(scales, baseScale(baseSeed));
+
+  const resolved = resolveTokens({ ...scales, ...merged });
 
   const refractionId = REFRACTION_FILTERS[theme.id];
   if (refractionId && html.dataset.bfurl === '1') {

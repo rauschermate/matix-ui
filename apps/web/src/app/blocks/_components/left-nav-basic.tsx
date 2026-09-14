@@ -107,7 +107,8 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
             width: 28,
             height: 28,
             borderRadius: 8,
-            background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
+            background:
+              'linear-gradient(135deg, var(--mtx-primary-700, var(--colors-primary, var(--primary))), var(--mtx-primary-400, var(--colors-primary-hover, var(--primary-hover))))',
             display: 'grid',
             placeItems: 'center',
             color: 'var(--colors-on-primary, var(--primary-fg))',
@@ -119,7 +120,9 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 600, fontSize: 13 }}>Matix Inc.</div>
-          <div style={{ fontSize: 11, color: 'var(--colors-fg-muted, var(--fg-muted))' }}>Pro plan</div>
+          <div style={{ fontSize: 11, color: 'var(--colors-fg-muted, var(--fg-muted))' }}>
+            Pro plan
+          </div>
         </div>
       </div>
 
@@ -248,7 +251,9 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
                 mate@matix.dev
               </div>
             </div>
-            <span style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}>
+            <span
+              style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}
+            >
               <ChevronsUpDown size={16} aria-hidden="true" />
             </span>
           </Menu.Trigger>
@@ -298,7 +303,9 @@ function NavButton({
         paddingLeft: 8 + depth * 20,
         borderRadius: 6,
         fontSize: 13,
-        color: active ? 'var(--colors-fg-base, var(--fg-base))' : 'var(--colors-fg-muted, var(--fg-muted))',
+        color: active
+          ? 'var(--colors-fg-base, var(--fg-base))'
+          : 'var(--colors-fg-muted, var(--fg-muted))',
         background: active ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
         fontWeight: active ? 500 : 400,
       }}

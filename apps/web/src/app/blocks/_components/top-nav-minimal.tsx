@@ -10,7 +10,14 @@ export function TopNavMinimalBlock() {
         <h1 style={{ fontSize: 48, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.1 }}>
           Ship faster with matix/ui
         </h1>
-        <p style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 20, fontSize: 18, lineHeight: 1.6 }}>
+        <p
+          style={{
+            color: 'var(--colors-fg-muted, var(--fg-muted))',
+            marginTop: 20,
+            fontSize: 18,
+            lineHeight: 1.6,
+          }}
+        >
           A minimal landing-page top nav: centered brand, a few links, primary CTA.
         </p>
       </div>
@@ -52,7 +59,8 @@ function MinimalNav() {
               width: 28,
               height: 28,
               borderRadius: 8,
-              background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
+              background:
+                'linear-gradient(135deg, var(--mtx-primary-700, var(--colors-primary, var(--primary))), var(--mtx-primary-400, var(--colors-primary-hover, var(--primary-hover))))',
               display: 'grid',
               placeItems: 'center',
               color: 'var(--colors-on-primary, var(--primary-fg))',
