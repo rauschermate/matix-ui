@@ -53,7 +53,7 @@ function DashboardNav() {
               height: 26,
               borderRadius: 7,
               background:
-                'linear-gradient(135deg, var(--mtx-primary-700, var(--colors-primary, var(--primary))), var(--mtx-primary-400, var(--colors-primary-hover, var(--primary-hover))))',
+                'linear-gradient(135deg, var(--mtx-primary-700), var(--mtx-primary-400))',
               display: 'grid',
               placeItems: 'center',
               color: 'var(--colors-on-primary, var(--primary-fg))',
