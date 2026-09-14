@@ -132,6 +132,21 @@ export function LoginCard() {
 }
 ```
 
+## Migrate to matix
+
+Moving from shadcn/ui, Material UI, Ant Design, Chakra, Mantine, Radix Themes, HeroUI,
+Bootstrap, Tailwind, Emotion, or styled-components? The `matix-migrate` agent skill in
+[`skills/`](skills/) does the work: it detects the current system, asks whether to keep the
+look or adopt a matix theme and how much to migrate, sets up StyleX, maps tokens, converts
+components one by one, and reports the bundle before and after.
+
+```bash
+npx skills add rauschermate/matix-ui --skill matix-migrate
+```
+
+Then tell your agent "Migrate this app to matix/ui". The docs page **Getting Started →
+Migrate to matix** has copy-and-paste prompts per source system.
+
 ## Theming
 
 All visual tokens are defined with StyleX `defineVars` and can be overridden with `stylex.createTheme()`.

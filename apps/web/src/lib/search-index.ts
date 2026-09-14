@@ -23,6 +23,15 @@ const STATIC_ENTRIES: SearchEntry[] = [
     section: 'Getting Started',
   },
   {
+    title: 'Migrate to matix',
+    description:
+      'Move an app from shadcn, MUI, Ant Design, Chakra, Mantine, or Tailwind with an agent',
+    url: '/docs/migrate',
+    section: 'Getting Started',
+    keywords:
+      'migration migrate skill agent shadcn mui material antd chakra mantine radix heroui bootstrap tailwind emotion styled-components',
+  },
+  {
     title: 'Color',
     description: 'How a ramp is built from one seed, and which step each token uses',
     url: '/docs/color',

@@ -17,6 +17,9 @@ export async function Sidebar() {
             <SidebarLink href="/docs/installation">Installation</SidebarLink>
           </li>
           <li>
+            <SidebarLink href="/docs/migrate">Migrate to matix</SidebarLink>
+          </li>
+          <li>
             <SidebarLink href="/guides/theming">Theming</SidebarLink>
           </li>
         </ul>
