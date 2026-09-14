@@ -50,32 +50,58 @@ export function oklabLightness(hex: string): number {
 // ─── Interactive states ───────────────────────────────────────────────────────
 
 /**
- * Hover/active ramp constants, shared with the `primaryHover`/`primaryActive`
- * expressions in `colors.stylex.ts`, which inline them (`defineVars` values
- * have to be statically analyzable). `derive.test.ts` asserts the two agree —
- * they were 0.25/78 here against 0.35/76 there, so the customize export drifted
- * from the library default for every seed.
+ * Ramp constants, shared with the expressions in `colors.stylex.ts`, which
+ * inline them (`defineVars` values have to be statically analyzable).
+ * `derive.test.ts` asserts the two agree — they were 0.25/78 here against
+ * 0.35/76 there, so the customize export drifted from the library default for
+ * every seed.
+ *
+ * The seed the user picks is step 500. The primary FILL sits one step further
+ * along the ramp, so a picked colour reads as the brand value and the button is
+ * the deeper variant of it — 88/78/68 are the scale's own percentages for
+ * 600/700/800, so the fill and its states land exactly on those steps.
+ *
+ * Destructive keeps the older 88/76 pair: its seed is a designed value chosen
+ * for contrast on white, not a brand colour a user picks.
  */
 export const RAMP_THRESHOLD_LIGHT = 0.35;
 export const RAMP_THRESHOLD_DARK = 0.8;
-export const RAMP_HOVER_PCT = 88;
-export const RAMP_ACTIVE_PCT = 76;
+export const PRIMARY_FILL_PCT = 88;
+export const PRIMARY_HOVER_PCT = 78;
+export const PRIMARY_ACTIVE_PCT = 68;
+export const DESTRUCTIVE_HOVER_PCT = 88;
+export const DESTRUCTIVE_ACTIVE_PCT = 76;
 
 /**
- * Hover/active ramp for a solid fill.
+ * Which way a fill moves to gain contrast against the page.
  *
- * Direction rule (matches every hand-designed preset ramp): darken on light
- * appearance, lighten on dark appearance — hover moves the fill toward the
- * page's foreground so it gains contrast against the surface. Seeds too close
- * to an extreme to move that way clamp to the only available direction, which
- * is what the per-appearance threshold encodes: in light only a near-black
- * seed (below 0.35) lightens, in dark only a near-white one (above 0.80)
- * darkens.
+ * Darken on light appearance, lighten on dark. Seeds too close to an extreme to
+ * move that way clamp to the only direction available, which is what the
+ * per-appearance threshold encodes: in light only a near-black seed (below
+ * 0.35) lightens, in dark only a near-white one (above 0.80) darkens. That
+ * clamp is why no seed can produce a fill and a hover that look the same.
  */
-export function primaryStates(seed: string, isDark: boolean): { hover: string; active: string } {
+function rampAnchor(seed: string, isDark: boolean): string {
   const threshold = isDark ? RAMP_THRESHOLD_DARK : RAMP_THRESHOLD_LIGHT;
-  const anchor = oklabLightness(seed) < threshold ? WHITE : BLACK;
-  return { hover: mix(seed, RAMP_HOVER_PCT, anchor), active: mix(seed, RAMP_ACTIVE_PCT, anchor) };
+  return oklabLightness(seed) < threshold ? WHITE : BLACK;
+}
+
+/**
+ * The solid primary fill and its interactive states, one step apart along the
+ * ramp. In light appearance these are steps 600/700/800; where the direction
+ * flips they are 400/300/200, which is the only way a near-black or near-white
+ * seed can keep its states distinguishable.
+ */
+export function primaryStates(
+  seed: string,
+  isDark: boolean,
+): { fill: string; hover: string; active: string } {
+  const anchor = rampAnchor(seed, isDark);
+  return {
+    fill: mix(seed, PRIMARY_FILL_PCT, anchor),
+    hover: mix(seed, PRIMARY_HOVER_PCT, anchor),
+    active: mix(seed, PRIMARY_ACTIVE_PCT, anchor),
+  };
 }
 
 /**
@@ -89,7 +115,7 @@ export function primaryStates(seed: string, isDark: boolean): { hover: string; a
 export const ON_COLOR_THRESHOLD = 0.58;
 
 /**
- * Readable text for content sitting ON a solid seed-colored fill.
+ * Readable text for content sitting ON a solid fill.
  * Flips between the fgBase/fgInverse pair: light fills get the dark one,
  * dark fills get the light one. (Which token holds "dark" depends on the
  * appearance, hence the isDark switch.)
@@ -232,9 +258,12 @@ export function neutralDeriveMap(): Record<string, DeriveFn> {
 /** Derive map for a "Primary" color control: states, on-color, 50–950 scale. */
 export function primaryDeriveMap(): Record<string, DeriveFn> {
   return {
+    // The picked colour is step 500; the fill is the deeper step next to it.
+    'colors.primary': (v, isDark) => primaryStates(v, isDark).fill,
     'colors.primaryHover': (v, isDark) => primaryStates(v, isDark).hover,
     'colors.primaryActive': (v, isDark) => primaryStates(v, isDark).active,
-    'colors.onPrimary': (v, isDark) => contrastText(v, isDark),
+    // The on-colour rides on the fill, not on the seed.
+    'colors.onPrimary': (v, isDark) => contrastText(primaryStates(v, isDark).fill, isDark),
     ...Object.fromEntries(scaleEntries('primary')),
   };
 }

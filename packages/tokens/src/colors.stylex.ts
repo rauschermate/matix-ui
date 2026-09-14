@@ -130,7 +130,12 @@ export const colors: VarGroup<{
   // those are the values the palette was designed around, and pure white on a
   // dark fill glares. T must stay in step with `ON_COLOR_THRESHOLD` in
   // derive.ts; derive.test.ts fails if they drift.
-  primary: { default: `${seeds.primary}`, [HC]: 'Highlight' },
+  primary: {
+    default: `color-mix(in oklab, ${seeds.primary} 88%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.primary} 88%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    [HC]: 'Highlight',
+    [NO_RCS]: { default: '#2f2f32', [DARK]: '#d3d3d3', [HC]: 'Highlight' } as unknown as string,
+  },
   onPrimary: {
     default: `oklch(from ${seeds.primary} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
     [DARK]: `oklch(from ${seeds.primary} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
@@ -138,16 +143,16 @@ export const colors: VarGroup<{
     [NO_RCS]: { default: '#fafafa', [DARK]: '#0a0a0a', [HC]: 'HighlightText' } as unknown as string,
   },
   primaryHover: {
-    default: `color-mix(in oklab, ${seeds.primary} 88%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    [DARK]: `color-mix(in oklab, ${seeds.primary} 88%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    default: `color-mix(in oklab, ${seeds.primary} 78%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.primary} 78%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'Highlight',
-    [NO_RCS]: { default: '#2f2f32', [DARK]: '#d3d3d3', [HC]: 'Highlight' } as unknown as string,
+    [NO_RCS]: { default: '#434346', [DARK]: '#b4b4b4', [HC]: 'Highlight' } as unknown as string,
   },
   primaryActive: {
-    default: `color-mix(in oklab, ${seeds.primary} 76%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
-    [DARK]: `color-mix(in oklab, ${seeds.primary} 76%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
+    default: `color-mix(in oklab, ${seeds.primary} 68%, oklch(from ${seeds.primary} clamp(0, (0.35 - l) * infinity, 1) 0 h))`,
+    [DARK]: `color-mix(in oklab, ${seeds.primary} 68%, oklch(from ${seeds.primary} clamp(0, (0.80 - l) * infinity, 1) 0 h))`,
     [HC]: 'Highlight',
-    [NO_RCS]: { default: '#47474a', [DARK]: '#adadad', [HC]: 'Highlight' } as unknown as string,
+    [NO_RCS]: { default: '#58585b', [DARK]: '#959595', [HC]: 'Highlight' } as unknown as string,
   },
 
   // ─── Semantic ──────────────────────────────────────────────────────────────

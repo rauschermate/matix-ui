@@ -3,8 +3,11 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   ON_COLOR_THRESHOLD,
-  RAMP_ACTIVE_PCT,
-  RAMP_HOVER_PCT,
+  DESTRUCTIVE_ACTIVE_PCT,
+  DESTRUCTIVE_HOVER_PCT,
+  PRIMARY_ACTIVE_PCT,
+  PRIMARY_FILL_PCT,
+  PRIMARY_HOVER_PCT,
   RAMP_THRESHOLD_DARK,
   RAMP_THRESHOLD_LIGHT,
   primaryStates,
@@ -59,10 +62,29 @@ describe('primaryStates', () => {
     expect(primaryStates('#3b0764', false).hover).toContain('#ffffff');
     expect(primaryStates('#3730a3', false).hover).toContain('#000000');
   });
-  it('active sits further along the ramp than hover', () => {
-    expect(primaryStates('#2563eb', false).hover).toContain(`${RAMP_HOVER_PCT}%`);
-    expect(primaryStates('#2563eb', false).active).toContain(`${RAMP_ACTIVE_PCT}%`);
-    expect(RAMP_ACTIVE_PCT).toBeLessThan(RAMP_HOVER_PCT);
+  it('fill, hover and active step down the ramp in order', () => {
+    const s = primaryStates('#2563eb', false);
+    expect(s.fill).toContain(`${PRIMARY_FILL_PCT}%`);
+    expect(s.hover).toContain(`${PRIMARY_HOVER_PCT}%`);
+    expect(s.active).toContain(`${PRIMARY_ACTIVE_PCT}%`);
+    expect(PRIMARY_ACTIVE_PCT).toBeLessThan(PRIMARY_HOVER_PCT);
+    expect(PRIMARY_HOVER_PCT).toBeLessThan(PRIMARY_FILL_PCT);
+  });
+
+  it('the fill is the scale step next to the seed, not the seed', () => {
+    // 88/78/68 are the scale's own percentages for 600/700/800.
+    const scale = primaryScale('#2563eb');
+    expect(primaryStates('#2563eb', false).fill).toBe(scale['--mtx-primary-600']);
+    expect(primaryStates('#2563eb', false).hover).toBe(scale['--mtx-primary-700']);
+    expect(primaryStates('#2563eb', false).active).toBe(scale['--mtx-primary-800']);
+  });
+
+  it('flips direction rather than collapsing on a near-black seed', () => {
+    // #0a0a0a has no room to darken, so the ramp runs the other way and the
+    // states stay distinguishable instead of all converging on black.
+    const s = primaryStates('#0a0a0a', false);
+    for (const v of [s.fill, s.hover, s.active]) expect(v).toContain('#ffffff');
+    expect(new Set([s.fill, s.hover, s.active]).size).toBe(3);
   });
 });
 
@@ -156,7 +178,20 @@ describe('CSS / JS parity', () => {
     return { light: body.slice(0, darkAt), dark: body.slice(darkAt, hcAt > 0 ? hcAt : undefined) };
   };
 
-  const RAMP_TOKENS = ['primaryHover', 'primaryActive', 'destructiveHover', 'destructiveActive'];
+  const RAMP_TOKENS = [
+    'primary',
+    'primaryHover',
+    'primaryActive',
+    'destructiveHover',
+    'destructiveActive',
+  ];
+  const EXPECTED_PCT: Record<string, number> = {
+    primary: PRIMARY_FILL_PCT,
+    primaryHover: PRIMARY_HOVER_PCT,
+    primaryActive: PRIMARY_ACTIVE_PCT,
+    destructiveHover: DESTRUCTIVE_HOVER_PCT,
+    destructiveActive: DESTRUCTIVE_ACTIVE_PCT,
+  };
 
   it('hover/active ramp thresholds match the inlined CSS values', () => {
     const thresholds = (s: string) =>
@@ -171,7 +206,7 @@ describe('CSS / JS parity', () => {
   it('hover/active percentages match the inlined CSS values', () => {
     const pcts = (s: string) => [...s.matchAll(/ (\d+)%,/g)].map((m) => Number(m[1]));
     for (const token of RAMP_TOKENS) {
-      const want = token.endsWith('Hover') ? RAMP_HOVER_PCT : RAMP_ACTIVE_PCT;
+      const want = EXPECTED_PCT[token];
       const { light, dark } = branches(token);
       expect(pcts(light), `${token} light`).toEqual([want]);
       expect(pcts(dark), `${token} dark`).toEqual([want]);

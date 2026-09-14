@@ -109,7 +109,18 @@ function composeTokens(
       // throwing — the next keystroke corrects it.
       if (control.derive && typeof seedValue === 'string' && seedValue !== '') {
         for (const [derivedToken, deriveFn] of Object.entries(control.derive)) {
-          if (!state.touched[control.key] && presetTokens[derivedToken] !== undefined) continue;
+          // A preset pin on a derived token stands until the user moves the
+          // seed — except on the control's own token, which IS the seed. Its
+          // pin is the input to the derivation, not a replacement for the
+          // output, so skipping it would leave a preset on step 500 while its
+          // hover derived to 700.
+          if (
+            derivedToken !== control.token &&
+            !state.touched[control.key] &&
+            presetTokens[derivedToken] !== undefined
+          ) {
+            continue;
+          }
           tokens[derivedToken] = deriveFn(seedValue, isDark);
         }
       }
