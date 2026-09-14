@@ -179,6 +179,12 @@ export function getDocsByCategory(): DocCategory[] {
     grouped.get(category)!.push(doc);
   }
 
+  // getAllDocs() is sorted, but the extras above are prepended, so re-sort each
+  // category with the same comparator to keep every menu alphabetical.
+  for (const components of grouped.values()) {
+    components.sort((a, b) => a.title.localeCompare(b.title));
+  }
+
   const categories: DocCategory[] = [];
   for (const label of CATEGORY_ORDER) {
     const components = grouped.get(label);
