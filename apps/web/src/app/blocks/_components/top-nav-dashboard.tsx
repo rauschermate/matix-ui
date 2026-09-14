@@ -8,6 +8,7 @@ import { Input } from '@matix/components/input';
 import { Kbd } from '@matix/components/kbd';
 import { Menu } from '@matix/components/menu';
 import { Breadcrumb } from '@matix/components/breadcrumb';
+import { Logo } from '@/components/logo';
 
 export function TopNavDashboardBlock() {
   return (
@@ -56,11 +57,9 @@ function DashboardNav() {
               display: 'grid',
               placeItems: 'center',
               color: 'var(--colors-on-primary, var(--primary-fg))',
-              fontWeight: 700,
-              fontSize: 12,
             }}
           >
-            M
+            <Logo size={15} />
           </div>
           <span style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', fontSize: 14 }}>/</span>
           <Breadcrumb>

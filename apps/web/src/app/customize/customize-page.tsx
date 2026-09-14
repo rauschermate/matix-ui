@@ -21,21 +21,34 @@ const themes: ThemeDefinition[] = [
   claymorphicTheme,
 ];
 
-// ── Google Fonts ────────────────────────────────────────────────────────────
+// ── Web fonts ───────────────────────────────────────────────────────────────
 
-const googleFontUrls: Record<string, string> = {
-  '"Inter", system-ui, sans-serif':
-    'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
-  '"Nunito", system-ui, sans-serif':
-    'https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap',
-  '"Plus Jakarta Sans", system-ui, sans-serif':
-    'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
-  '"JetBrains Mono", monospace':
-    'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap',
-  '"Fira Code", monospace':
-    'https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&display=swap',
-  '"Source Code Pro", monospace':
-    'https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600;700&display=swap',
+const googleFont = (family: string) =>
+  `https://fonts.googleapis.com/css2?family=${family.replace(/ /g, '+')}:wght@400;500;600;700&display=swap`;
+
+// Fontsource publishes one stylesheet per weight, so a family costs four links.
+const fontsource = (id: string, version: string) =>
+  [400, 500, 600, 700].map(
+    (w) => `https://cdn.jsdelivr.net/npm/@fontsource/${id}@${version}/${w}.css`,
+  );
+
+/** Stylesheets to load per font stack. A stack with no entry here loads nothing. */
+const webFontUrls: Record<string, string[]> = {
+  '"Figtree", system-ui, sans-serif': [googleFont('Figtree')],
+  '"Geist", system-ui, sans-serif': [googleFont('Geist')],
+  '"Inter", system-ui, sans-serif': [googleFont('Inter')],
+  '"Montserrat", system-ui, sans-serif': [googleFont('Montserrat')],
+  '"Nunito", system-ui, sans-serif': [googleFont('Nunito')],
+  '"Open Sans", system-ui, sans-serif': [googleFont('Open Sans')],
+  '"Plus Jakarta Sans", system-ui, sans-serif': [googleFont('Plus Jakarta Sans')],
+  '"Roboto", system-ui, sans-serif': [googleFont('Roboto')],
+  '"Commit Mono", monospace': fontsource('commit-mono', '5.3.0'),
+  '"Fira Code", monospace': [googleFont('Fira Code')],
+  '"Geist Mono", monospace': [googleFont('Geist Mono')],
+  '"IBM Plex Mono", monospace': [googleFont('IBM Plex Mono')],
+  '"JetBrains Mono", monospace': [googleFont('JetBrains Mono')],
+  '"Roboto Mono", monospace': [googleFont('Roboto Mono')],
+  '"Source Code Pro", monospace': [googleFont('Source Code Pro')],
 };
 
 // ── Types ───────────────────────────────────────────────────────────────────
@@ -144,6 +157,9 @@ function composeTokens(
     }
   }
 
+  if (state.fontSans) tokens['fontFamily.sans'] = state.fontSans;
+  if (state.fontMono) tokens['fontFamily.mono'] = state.fontMono;
+
   return tokens;
 }
 
@@ -204,18 +220,18 @@ export function CustomizePage() {
     });
   }, [isDark, state.themeId, state.presetId]);
 
-  // Load Google Fonts
+  // Load web fonts
   useEffect(() => {
     [state.fontSans, state.fontMono].filter(Boolean).forEach((font) => {
-      const url = googleFontUrls[font];
-      if (!url) return;
-      const id = `gfont-${font.replace(/[^a-z]/gi, '')}`;
-      if (document.getElementById(id)) return;
-      const link = document.createElement('link');
-      link.id = id;
-      link.rel = 'stylesheet';
-      link.href = url;
-      document.head.appendChild(link);
+      (webFontUrls[font] ?? []).forEach((url, i) => {
+        const id = `webfont-${font.replace(/[^a-z]/gi, '')}-${i}`;
+        if (document.getElementById(id)) return;
+        const link = document.createElement('link');
+        link.id = id;
+        link.rel = 'stylesheet';
+        link.href = url;
+        document.head.appendChild(link);
+      });
     });
   }, [state.fontSans, state.fontMono]);
 
@@ -239,7 +255,9 @@ export function CustomizePage() {
     // Resolve semantic keys → compiled CSS variable names
     const resolved = resolveTokens(baseTokens);
 
-    // Add font overrides
+    // composeTokens already set the sans token, which components read. This
+    // also sets the container's own font-family so preview text that styles
+    // itself with plain CSS follows the pick.
     if (state.fontSans) {
       resolved['fontFamily'] = state.fontSans;
     }
@@ -254,7 +272,7 @@ export function CustomizePage() {
     if (baseTokens['colors.border']) resolved['--border'] = baseTokens['colors.border'];
 
     return resolved;
-  }, [theme, state.values, state.presetId, state.touched, state.fontSans, isDark]);
+  }, [theme, state.values, state.presetId, state.touched, state.fontSans, state.fontMono, isDark]);
 
   function handleThemeChange(themeId: string) {
     const newTheme = themes.find((t) => t.id === themeId) ?? modernTheme;

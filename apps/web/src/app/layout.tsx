@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Agentation } from 'agentation';
 import { SiteHeader } from '@/components/site-header';
 import { GlassRefractDefs } from '@/components/glass-refract-defs';
+import { LogoShadowDefs } from '@/components/logo-shadow-defs';
 // Theme component hooks, generated from each theme's `hooks` map. Attribute-
 // scoped, so the customize preview picks them up from its own `data-theme`.
 import '@matix/tokens/themes/liquid-glass.css';
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <GlassRefractDefs />
+        <LogoShadowDefs />
         <SiteHeader />
         {children}
         {process.env.NODE_ENV === 'development' && <Agentation endpoint="http://localhost:4747" />}

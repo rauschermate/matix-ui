@@ -1,6 +1,7 @@
 'use client';
 
 import { Button } from '@matix/components/button';
+import { Logo } from '@/components/logo';
 
 export function TopNavMinimalBlock() {
   return (
@@ -63,11 +64,9 @@ function MinimalNav() {
               display: 'grid',
               placeItems: 'center',
               color: 'var(--colors-on-primary, var(--primary-fg))',
-              fontWeight: 700,
-              fontSize: 13,
             }}
           >
-            M
+            <Logo size={16} />
           </div>
           <div style={{ fontWeight: 700, fontSize: 15, letterSpacing: '-0.01em' }}>Matix</div>
         </div>

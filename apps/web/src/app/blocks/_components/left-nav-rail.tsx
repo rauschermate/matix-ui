@@ -5,6 +5,7 @@ import { Home, Inbox, Calendar, Folder, BarChart3, Settings, type LucideProps } 
 import { Avatar } from '@matix/components/avatar';
 import { Tooltip } from '@matix/components/tooltip';
 import { Separator } from '@matix/components/separator';
+import { Logo } from '@/components/logo';
 
 type IconComponent = ComponentType<LucideProps>;
 
@@ -59,11 +60,10 @@ function Rail({ active, onSelect }: { active: string; onSelect: (id: string) => 
           display: 'grid',
           placeItems: 'center',
           color: 'var(--colors-on-primary, var(--primary-fg))',
-          fontWeight: 700,
           marginBottom: 8,
         }}
       >
-        M
+        <Logo size={20} label="Matix" />
       </div>
 
       <Separator />
