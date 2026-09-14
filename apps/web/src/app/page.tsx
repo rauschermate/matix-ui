@@ -1,5 +1,9 @@
 import Link from 'next/link';
+import { Button } from '@matix/components/button';
+import { Card } from '@matix/components/card';
+import { Badge } from '@matix/components/badge';
 import { getAllDocs } from '@/lib/get-docs';
+import { styles } from './page.styles';
 
 export default function HomePage() {
   const docs = getAllDocs();
@@ -19,12 +23,22 @@ export default function HomePage() {
           composable, and fast. Every component ships under 5KB gzipped.
         </p>
         <div className="hero-actions">
-          <Link href="/docs/button" className="hero-btn-primary">
+          <Button
+            variant="solid"
+            size="md"
+            nativeButton={false}
+            render={<Link href="/docs/button" />}
+          >
             Browse Components
-          </Link>
-          <Link href="/blocks" className="hero-btn-secondary">
+          </Button>
+          <Button
+            variant="outline"
+            size="md"
+            nativeButton={false}
+            render={<Link href="/blocks" />}
+          >
             Browse Blocks
-          </Link>
+          </Button>
         </div>
         <div className="hero-install">
           <code>bun add @matix/components</code>
@@ -34,54 +48,66 @@ export default function HomePage() {
       {/* Features */}
       <section className="features">
         <div className="features-grid">
-          <div className="feature-card">
-            <div className="feature-card-icon">0</div>
-            <h3>Zero Runtime</h3>
-            <p>
-              StyleX compiles all styles at build time. No CSS-in-JS runtime, no style injection, no
-              FOUC. Just static CSS.
-            </p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-card-icon">A</div>
-            <h3>Accessible</h3>
-            <p>
-              Built on Base UI primitives with full WAI-ARIA support. Keyboard navigation, focus
-              management, and screen reader support out of the box.
-            </p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-card-icon">&lt;5K</div>
-            <h3>Tiny Bundles</h3>
-            <p>
-              Every component ships under 5KB gzipped. Per-component entry points for optimal
-              tree-shaking.
-            </p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-card-icon">RSC</div>
-            <h3>Server Components</h3>
-            <p>
-              Static components like Badge, Card, and Separator are server components — zero
-              JavaScript shipped to the browser.
-            </p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-card-icon">{'{}'}</div>
-            <h3>Composable</h3>
-            <p>
-              Compound component patterns with namespace exports. Override any style with the sx
-              prop. Uncontrolled by default, controlled as opt-in.
-            </p>
-          </div>
-          <div className="feature-card">
-            <div className="feature-card-icon">DM</div>
-            <h3>Dark Mode</h3>
-            <p>
-              Automatic dark mode via CSS media queries. No React context, no hydration mismatch.
-              Custom themes with stylex.createTheme().
-            </p>
-          </div>
+          <Card variant="ghost" sx={styles.featureCard}>
+            <Card.Body sx={styles.featureCardBody}>
+              <div className="feature-card-icon">0</div>
+              <Card.Title sx={styles.featureCardTitle}>Zero Runtime</Card.Title>
+              <Card.Description>
+                StyleX compiles all styles at build time. No CSS-in-JS runtime, no style injection,
+                no FOUC. Just static CSS.
+              </Card.Description>
+            </Card.Body>
+          </Card>
+          <Card variant="ghost" sx={styles.featureCard}>
+            <Card.Body sx={styles.featureCardBody}>
+              <div className="feature-card-icon">A</div>
+              <Card.Title sx={styles.featureCardTitle}>Accessible</Card.Title>
+              <Card.Description>
+                Built on Base UI primitives with full WAI-ARIA support. Keyboard navigation, focus
+                management, and screen reader support out of the box.
+              </Card.Description>
+            </Card.Body>
+          </Card>
+          <Card variant="ghost" sx={styles.featureCard}>
+            <Card.Body sx={styles.featureCardBody}>
+              <div className="feature-card-icon">&lt;5K</div>
+              <Card.Title sx={styles.featureCardTitle}>Tiny Bundles</Card.Title>
+              <Card.Description>
+                Every component ships under 5KB gzipped. Per-component entry points for optimal
+                tree-shaking.
+              </Card.Description>
+            </Card.Body>
+          </Card>
+          <Card variant="ghost" sx={styles.featureCard}>
+            <Card.Body sx={styles.featureCardBody}>
+              <div className="feature-card-icon">RSC</div>
+              <Card.Title sx={styles.featureCardTitle}>Server Components</Card.Title>
+              <Card.Description>
+                Static components like Badge, Card, and Separator are server components — zero
+                JavaScript shipped to the browser.
+              </Card.Description>
+            </Card.Body>
+          </Card>
+          <Card variant="ghost" sx={styles.featureCard}>
+            <Card.Body sx={styles.featureCardBody}>
+              <div className="feature-card-icon">{'{}'}</div>
+              <Card.Title sx={styles.featureCardTitle}>Composable</Card.Title>
+              <Card.Description>
+                Compound component patterns with namespace exports. Override any style with the sx
+                prop. Uncontrolled by default, controlled as opt-in.
+              </Card.Description>
+            </Card.Body>
+          </Card>
+          <Card variant="ghost" sx={styles.featureCard}>
+            <Card.Body sx={styles.featureCardBody}>
+              <div className="feature-card-icon">DM</div>
+              <Card.Title sx={styles.featureCardTitle}>Dark Mode</Card.Title>
+              <Card.Description>
+                Automatic dark mode via CSS media queries. No React context, no hydration mismatch.
+                Custom themes with stylex.createTheme().
+              </Card.Description>
+            </Card.Body>
+          </Card>
         </div>
       </section>
 
@@ -92,7 +118,11 @@ export default function HomePage() {
           {docs.map((doc) => (
             <Link key={doc.slug} href={`/docs/${doc.slug}`} className="component-card">
               <span>{doc.title}</span>
-              {doc.rsc && <span className="sidebar-badge">RSC</span>}
+              {doc.rsc && (
+                <Badge size="sm" variant="soft">
+                  RSC
+                </Badge>
+              )}
             </Link>
           ))}
         </div>

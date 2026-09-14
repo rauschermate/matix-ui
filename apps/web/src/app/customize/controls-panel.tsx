@@ -1,7 +1,13 @@
 'use client';
 
 import { Select } from '@matix/components/select';
+import { Button } from '@matix/components/button';
+import { Input } from '@matix/components/input';
+import { Slider } from '@matix/components/slider';
+import { Switch } from '@matix/components/switch';
+import { Toggle } from '@matix/components/toggle';
 import { InfoTip } from './info-tip';
+import { styles } from './controls-panel.styles';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
 import type { ThemeState } from './customize-page';
 
@@ -78,9 +84,9 @@ export function ControlsPanel({
     <div className="customize-controls">
       <div className="customize-controls-header">
         <h2>Customize</h2>
-        <button className="customize-copy-btn" onClick={onCopyCss} title="Copy CSS variables">
+        <Button variant="outline" size="sm" onClick={onCopyCss} title="Copy CSS variables">
           Copy CSS
-        </button>
+        </Button>
       </div>
 
       {/* Theme Selector */}
@@ -102,16 +108,16 @@ export function ControlsPanel({
           <h3>Presets</h3>
           <div className="customize-presets">
             {Object.entries(theme.presets).map(([id, preset]) => (
-              <button
+              <Toggle
                 key={id}
-                className="customize-preset-btn"
-                onClick={() => setPreset(id)}
+                size="sm"
+                pressed={state.presetId === id}
+                onPressedChange={() => setPreset(id)}
                 title={preset.label}
-                aria-pressed={state.presetId === id}
               >
                 <span className="customize-preset-swatch" style={{ background: preset.swatch }} />
                 <span>{preset.label}</span>
-              </button>
+              </Toggle>
             ))}
           </div>
         </section>
@@ -183,13 +189,13 @@ function DynamicControl({
               onChange={(e) => onChange(e.target.value)}
               className="customize-color-input"
             />
-            <input
-              type="text"
+            <Input
+              size="sm"
               value={colorValue}
               onChange={(e) => onChange(e.target.value)}
-              className="customize-color-hex"
               aria-label={`${control.label} hex value`}
               spellCheck={false}
+              sx={styles.hexField}
             />
           </div>
         </div>
@@ -204,14 +210,13 @@ function DynamicControl({
       <section className="customize-section">
         <h3>{control.label}</h3>
         <div className="customize-slider-row">
-          <input
-            type="range"
+          <Slider
             min={control.min}
             max={control.max}
             step={control.step}
             value={numValue}
-            onChange={(e) => onChange(Number(e.target.value))}
-            className="customize-slider"
+            onValueChange={(v) => onChange(typeof v === 'number' ? v : v[0])}
+            sx={styles.sliderField}
           />
           <span className="customize-slider-value">{displayValue}</span>
         </div>
@@ -223,10 +228,7 @@ function DynamicControl({
     const boolValue = typeof value === 'boolean' ? value : control.defaultValue;
     return (
       <section className="customize-section">
-        <label className="customize-toggle-row">
-          <span>{control.label}</span>
-          <input type="checkbox" checked={boolValue} onChange={(e) => onChange(e.target.checked)} />
-        </label>
+        <Switch label={control.label} checked={boolValue} onCheckedChange={onChange} />
       </section>
     );
   }
