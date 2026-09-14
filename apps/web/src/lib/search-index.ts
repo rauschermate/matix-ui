@@ -83,31 +83,6 @@ const STATIC_ENTRIES: SearchEntry[] = [
     section: 'Blocks',
     keywords: 'sidebar rail navigation',
   },
-  {
-    title: 'Examples',
-    description: 'Full application examples built with matix/ui',
-    url: '/examples',
-    section: 'Examples',
-  },
-  {
-    title: 'Dashboard Example',
-    description: 'Analytics dashboard with charts and tables',
-    url: '/examples/dashboard',
-    section: 'Examples',
-  },
-  {
-    title: 'Authentication Example',
-    description: 'Sign in and sign up flows',
-    url: '/examples/authentication',
-    section: 'Examples',
-    keywords: 'login signup auth',
-  },
-  {
-    title: 'Settings Example',
-    description: 'User settings and preferences page',
-    url: '/examples/settings',
-    section: 'Examples',
-  },
 ];
 
 export function getSearchIndex(): SearchEntry[] {

@@ -2107,7 +2107,7 @@ button:not([data-variant]):active {
   text-decoration: none;
 }
 
-/* ── Examples / Blocks ─────────────────────────────────────────────────────── */
+/* ── Blocks ────────────────────────────────────────────────────────────────── */
 
 .examples-layout {
   min-height: calc(100vh - var(--header-height));
@@ -2209,7 +2209,7 @@ button:not([data-variant]):active {
   color: var(--fg-muted);
 }
 
-/* ── Example Page Frame ────────────────────────────────────────────────────── */
+/* ── Block Page Frame ──────────────────────────────────────────────────────── */
 
 .example-frame {
   min-height: calc(100vh - var(--header-height));
@@ -2227,26 +2227,6 @@ button:not([data-variant]):active {
   border-radius: 12px;
   overflow: hidden;
   min-height: calc(100vh - var(--header-height) - 48px);
-}
-
-.example-frame-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 24px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-base);
-}
-
-.example-frame-bar h2 {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.example-frame-content {
-  padding: 24px;
-  max-width: 1200px;
-  margin: 0 auto;
 }
 
 /* ── Stacked Block Variants ────────────────────────────────────────────────── */

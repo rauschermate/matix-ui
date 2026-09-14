@@ -99,11 +99,6 @@ export function MobileNav({
                     </Button>
                   </li>
                   <li>
-                    <Link href="/examples" className="mobile-nav-row">
-                      Examples
-                    </Link>
-                  </li>
-                  <li>
                     <Link href="/blocks" className="mobile-nav-row">
                       Blocks
                     </Link>
