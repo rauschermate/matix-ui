@@ -17,7 +17,7 @@ export function TopNavDashboardBlock() {
         <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
           Dashboard content
         </h1>
-        <p style={{ color: 'var(--fg-muted)', marginTop: 8 }}>
+        <p style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 8 }}>
           Two-row top nav: breadcrumb + primary actions, followed by section tabs or filters.
         </p>
       </div>
@@ -32,8 +32,8 @@ function DashboardNav() {
         position: 'sticky',
         top: 0,
         zIndex: 10,
-        background: 'var(--bg-base)',
-        borderBottom: '1px solid var(--border-subtle)',
+        background: 'var(--colors-bg-base, var(--bg-base))',
+        borderBottom: '1px solid var(--colors-border-subtle, var(--border-subtle))',
       }}
     >
       <div
@@ -52,17 +52,17 @@ function DashboardNav() {
               width: 26,
               height: 26,
               borderRadius: 7,
-              background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
+              background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
               display: 'grid',
               placeItems: 'center',
-              color: 'var(--primary-fg)',
+              color: 'var(--colors-on-primary, var(--primary-fg))',
               fontWeight: 700,
               fontSize: 12,
             }}
           >
             M
           </div>
-          <span style={{ color: 'var(--fg-muted)', fontSize: 14 }}>/</span>
+          <span style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', fontSize: 14 }}>/</span>
           <Breadcrumb>
             <Breadcrumb.List>
               <Breadcrumb.Item>
@@ -158,9 +158,9 @@ function TabLink({ children, active }: { children: React.ReactNode; active?: boo
         padding: '10px 12px',
         fontSize: 13,
         fontWeight: 500,
-        color: active ? 'var(--fg-base)' : 'var(--fg-muted)',
+        color: active ? 'var(--colors-fg-base, var(--fg-base))' : 'var(--colors-fg-muted, var(--fg-muted))',
         textDecoration: 'none',
-        borderBottom: active ? '2px solid var(--primary)' : '2px solid transparent',
+        borderBottom: active ? '2px solid var(--colors-primary, var(--primary))' : '2px solid transparent',
         marginBottom: -1,
       }}
     >

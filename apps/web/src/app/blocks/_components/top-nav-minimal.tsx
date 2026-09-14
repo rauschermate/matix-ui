@@ -10,7 +10,7 @@ export function TopNavMinimalBlock() {
         <h1 style={{ fontSize: 48, fontWeight: 600, letterSpacing: '-0.03em', lineHeight: 1.1 }}>
           Ship faster with matix/ui
         </h1>
-        <p style={{ color: 'var(--fg-muted)', marginTop: 20, fontSize: 18, lineHeight: 1.6 }}>
+        <p style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 20, fontSize: 18, lineHeight: 1.6 }}>
           A minimal landing-page top nav: centered brand, a few links, primary CTA.
         </p>
       </div>
@@ -25,8 +25,8 @@ function MinimalNav() {
         position: 'sticky',
         top: 0,
         zIndex: 10,
-        background: 'var(--bg-base)',
-        borderBottom: '1px solid var(--border-subtle)',
+        background: 'var(--colors-bg-base, var(--bg-base))',
+        borderBottom: '1px solid var(--colors-border-subtle, var(--border-subtle))',
       }}
     >
       <div
@@ -52,10 +52,10 @@ function MinimalNav() {
               width: 28,
               height: 28,
               borderRadius: 8,
-              background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
+              background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
               display: 'grid',
               placeItems: 'center',
-              color: 'var(--primary-fg)',
+              color: 'var(--colors-on-primary, var(--primary-fg))',
               fontWeight: 700,
               fontSize: 13,
             }}
@@ -84,7 +84,7 @@ function NavLink({ children }: { children: React.ReactNode }) {
       href="#"
       style={{
         fontSize: 14,
-        color: 'var(--fg-muted)',
+        color: 'var(--colors-fg-muted, var(--fg-muted))',
         textDecoration: 'none',
         fontWeight: 500,
       }}

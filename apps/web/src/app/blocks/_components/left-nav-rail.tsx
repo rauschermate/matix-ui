@@ -23,9 +23,9 @@ export function LeftNavRailBlock() {
     <div className="example-frame">
       <div style={{ display: 'grid', gridTemplateColumns: '64px 1fr', minHeight: '100vh' }}>
         <Rail active={active} onSelect={setActive} />
-        <main style={{ padding: 32, background: 'var(--bg-subtle)' }}>
+        <main style={{ padding: 32, background: 'var(--colors-bg-subtle, var(--bg-subtle))' }}>
           <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>Icon rail</h1>
-          <p style={{ color: 'var(--fg-muted)', marginTop: 8 }}>
+          <p style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 8 }}>
             Compact icon-only sidebar with tooltips on hover. Active: <strong>{active}</strong>
           </p>
         </main>
@@ -43,8 +43,8 @@ function Rail({ active, onSelect }: { active: string; onSelect: (id: string) => 
         alignItems: 'center',
         gap: 4,
         padding: '12px 0',
-        background: 'var(--bg-base)',
-        borderRight: '1px solid var(--border-subtle)',
+        background: 'var(--colors-bg-base, var(--bg-base))',
+        borderRight: '1px solid var(--colors-border-subtle, var(--border-subtle))',
         height: '100vh',
         position: 'sticky',
         top: 0,
@@ -55,10 +55,10 @@ function Rail({ active, onSelect }: { active: string; onSelect: (id: string) => 
           width: 36,
           height: 36,
           borderRadius: 10,
-          background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
+          background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
           display: 'grid',
           placeItems: 'center',
-          color: 'var(--primary-fg)',
+          color: 'var(--colors-on-primary, var(--primary-fg))',
           fontWeight: 700,
           marginBottom: 8,
         }}
@@ -116,8 +116,8 @@ function RailButton({
               display: 'grid',
               placeItems: 'center',
               borderRadius: 10,
-              color: active ? 'var(--fg-base)' : 'var(--fg-muted)',
-              background: active ? 'var(--bg-subtle)' : 'transparent',
+              color: active ? 'var(--colors-fg-base, var(--fg-base))' : 'var(--colors-fg-muted, var(--fg-muted))',
+              background: active ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
             }}
           />
         }

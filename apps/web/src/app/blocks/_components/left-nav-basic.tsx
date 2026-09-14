@@ -76,9 +76,9 @@ export function LeftNavBasicBlock() {
     <div className="example-frame">
       <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: '100vh' }}>
         <Sidebar active={active} onSelect={setActive} />
-        <main style={{ padding: 32, background: 'var(--bg-subtle)' }}>
+        <main style={{ padding: 32, background: 'var(--colors-bg-subtle, var(--bg-subtle))' }}>
           <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>Main content</h1>
-          <p style={{ color: 'var(--fg-muted)', marginTop: 8 }}>
+          <p style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 8 }}>
             Active section: <strong>{active}</strong>
           </p>
         </main>
@@ -93,8 +93,8 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
       style={{
         display: 'flex',
         flexDirection: 'column',
-        background: 'var(--bg-base)',
-        borderRight: '1px solid var(--border-subtle)',
+        background: 'var(--colors-bg-base, var(--bg-base))',
+        borderRight: '1px solid var(--colors-border-subtle, var(--border-subtle))',
         height: '100vh',
         position: 'sticky',
         top: 0,
@@ -107,10 +107,10 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
             width: 28,
             height: 28,
             borderRadius: 8,
-            background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
+            background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
             display: 'grid',
             placeItems: 'center',
-            color: 'var(--primary-fg)',
+            color: 'var(--colors-on-primary, var(--primary-fg))',
             fontWeight: 700,
             fontSize: 13,
           }}
@@ -119,7 +119,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 600, fontSize: 13 }}>Matix Inc.</div>
-          <div style={{ fontSize: 11, color: 'var(--fg-muted)' }}>Pro plan</div>
+          <div style={{ fontSize: 11, color: 'var(--colors-fg-muted, var(--fg-muted))' }}>Pro plan</div>
         </div>
       </div>
 
@@ -140,7 +140,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
                   style={{
                     fontSize: 11,
                     fontWeight: 500,
-                    color: 'var(--fg-muted)',
+                    color: 'var(--colors-fg-muted, var(--fg-muted))',
                     textTransform: 'uppercase',
                     letterSpacing: '0.04em',
                     padding: '4px 8px 6px',
@@ -162,7 +162,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
                         width: 18,
                         height: 18,
                         borderRadius: 4,
-                        color: 'var(--fg-muted)',
+                        color: 'var(--colors-fg-muted, var(--fg-muted))',
                       }}
                     >
                       <Plus size={14} aria-hidden="true" />
@@ -239,7 +239,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
               <div
                 style={{
                   fontSize: 11,
-                  color: 'var(--fg-muted)',
+                  color: 'var(--colors-fg-muted, var(--fg-muted))',
                   overflow: 'hidden',
                   textOverflow: 'ellipsis',
                   whiteSpace: 'nowrap',
@@ -248,7 +248,7 @@ function Sidebar({ active, onSelect }: { active: string; onSelect: (id: string) 
                 mate@matix.dev
               </div>
             </div>
-            <span style={{ color: 'var(--fg-muted)', display: 'inline-flex' }}>
+            <span style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}>
               <ChevronsUpDown size={16} aria-hidden="true" />
             </span>
           </Menu.Trigger>
@@ -298,8 +298,8 @@ function NavButton({
         paddingLeft: 8 + depth * 20,
         borderRadius: 6,
         fontSize: 13,
-        color: active ? 'var(--fg-base)' : 'var(--fg-muted)',
-        background: active ? 'var(--bg-subtle)' : 'transparent',
+        color: active ? 'var(--colors-fg-base, var(--fg-base))' : 'var(--colors-fg-muted, var(--fg-muted))',
+        background: active ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
         fontWeight: active ? 500 : 400,
       }}
     >
@@ -343,7 +343,7 @@ function NestedItem({
               padding: '6px 8px',
               borderRadius: 6,
               fontSize: 13,
-              color: 'var(--fg-muted)',
+              color: 'var(--colors-fg-muted, var(--fg-muted))',
             }}
           />
         }
@@ -356,7 +356,7 @@ function NestedItem({
         <span style={{ flex: 1, textAlign: 'left' }}>{item.label}</span>
         <span
           style={{
-            color: 'var(--fg-muted)',
+            color: 'var(--colors-fg-muted, var(--fg-muted))',
             transition: 'transform 200ms',
             display: 'inline-flex',
           }}

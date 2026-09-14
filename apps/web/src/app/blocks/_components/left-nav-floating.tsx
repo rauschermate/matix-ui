@@ -45,22 +45,22 @@ export function LeftNavFloatingBlock() {
           minHeight: '100vh',
           padding: 16,
           gap: 16,
-          background: 'var(--bg-subtle)',
+          background: 'var(--colors-bg-subtle, var(--bg-subtle))',
         }}
       >
         <Floating active={active} onSelect={setActive} team={team} onTeamChange={setTeam} />
         <main
           style={{
             padding: 24,
-            background: 'var(--bg-base)',
+            background: 'var(--colors-bg-base, var(--bg-base))',
             borderRadius: 12,
-            border: '1px solid var(--border-subtle)',
+            border: '1px solid var(--colors-border-subtle, var(--border-subtle))',
           }}
         >
           <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>
             Floating sidebar
           </h1>
-          <p style={{ color: 'var(--fg-muted)', marginTop: 8 }}>
+          <p style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 8 }}>
             Elevated card-style sidebar with team switcher. Active: <strong>{active}</strong> ·
             Team: <strong>{team.label}</strong>
           </p>
@@ -86,8 +86,8 @@ function Floating({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        background: 'var(--bg-base)',
-        border: '1px solid var(--border-subtle)',
+        background: 'var(--colors-bg-base, var(--bg-base))',
+        border: '1px solid var(--colors-border-subtle, var(--border-subtle))',
         borderRadius: 12,
         boxShadow: '0 1px 3px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.04)',
         height: 'calc(100vh - 32px)',
@@ -109,7 +109,7 @@ function Floating({
                 alignItems: 'center',
                 gap: 10,
                 padding: 12,
-                borderBottom: '1px solid var(--border-subtle)',
+                borderBottom: '1px solid var(--colors-border-subtle, var(--border-subtle))',
               }}
             />
           }
@@ -119,10 +119,10 @@ function Floating({
               width: 32,
               height: 32,
               borderRadius: 8,
-              background: 'linear-gradient(135deg, var(--primary), var(--primary-hover))',
+              background: 'linear-gradient(135deg, var(--colors-primary, var(--primary)), var(--colors-primary-hover, var(--primary-hover)))',
               display: 'grid',
               placeItems: 'center',
-              color: 'var(--primary-fg)',
+              color: 'var(--colors-on-primary, var(--primary-fg))',
               fontWeight: 700,
               fontSize: 13,
             }}
@@ -141,9 +141,9 @@ function Floating({
             >
               {team.label}
             </div>
-            <div style={{ fontSize: 11, color: 'var(--fg-muted)' }}>{team.plan} plan</div>
+            <div style={{ fontSize: 11, color: 'var(--colors-fg-muted, var(--fg-muted))' }}>{team.plan} plan</div>
           </div>
-          <span style={{ color: 'var(--fg-muted)', display: 'inline-flex' }}>
+          <span style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}>
             <ArrowLeftRight size={16} aria-hidden="true" />
           </span>
         </Menu.Trigger>
@@ -191,8 +191,8 @@ function Floating({
                 padding: '8px 10px',
                 borderRadius: 8,
                 fontSize: 13,
-                color: isActive ? 'var(--fg-base)' : 'var(--fg-muted)',
-                background: isActive ? 'var(--bg-subtle)' : 'transparent',
+                color: isActive ? 'var(--colors-fg-base, var(--fg-base))' : 'var(--colors-fg-muted, var(--fg-muted))',
+                background: isActive ? 'var(--colors-bg-subtle, var(--bg-subtle))' : 'transparent',
                 fontWeight: isActive ? 500 : 400,
               }}
             >
@@ -219,7 +219,7 @@ function Floating({
             <div
               style={{
                 fontSize: 11,
-                color: 'var(--fg-muted)',
+                color: 'var(--colors-fg-muted, var(--fg-muted))',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -228,7 +228,7 @@ function Floating({
               mate@matix.dev
             </div>
           </div>
-          <span style={{ color: 'var(--fg-muted)', display: 'inline-flex' }}>
+          <span style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', display: 'inline-flex' }}>
             <ChevronRight size={16} aria-hidden="true" />
           </span>
         </div>
