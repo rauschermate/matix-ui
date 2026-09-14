@@ -25,6 +25,33 @@ function hasClientModule(directory) {
   ).some((file) => clientDirective.test(readFileSync(file, 'utf8')));
 }
 
+function cssVariableDefinitions(css) {
+  return new Set([...css.matchAll(/(--x[0-9a-z]+)\s*:/g)].map((match) => match[1]));
+}
+
+function cssVariableReferences(css) {
+  return new Set([...css.matchAll(/var\((--x[0-9a-z]+)/g)].map((match) => match[1]));
+}
+
+function cssClassNames(css) {
+  return new Set([...css.matchAll(/\.(x[0-9a-z]+)(?![0-9a-z-])/g)].map((match) => match[1]));
+}
+
+// Compiled StyleX style objects are flat literals ending in `$$css:!0`; every
+// string value inside one is a space-separated list of class names the
+// stylesheet must define.
+function compiledClassNames(js) {
+  const names = new Set();
+  for (const object of js.matchAll(/\{([^{}]*)\$\$css:(?:!0|true)[^{}]*\}/g)) {
+    for (const value of object[1].matchAll(/:[`"']([^`"']*)[`"']/g)) {
+      for (const name of value[1].split(/\s+/)) {
+        if (/^x[0-9a-z]+$/.test(name)) names.add(name);
+      }
+    }
+  }
+  return names;
+}
+
 for (const packageName of packageNames) {
   const packageRoot = path.join(repoRoot, 'packages', packageName);
   const manifest = JSON.parse(readFileSync(path.join(packageRoot, 'package.json'), 'utf8'));
@@ -111,17 +138,51 @@ for (const packageName of packageNames) {
     }
   }
 
+  // A consumer's StyleX compiler hashes `@matix/tokens/<name>.stylex` from the
+  // dist path it resolves to. Every variable file must therefore publish at
+  // `dist/<name>.js` under the subpath `./<name>` — nothing else matches the
+  // names compiled into the library.
+  if (packageName === 'tokens') {
+    const sourceRoot = path.join(packageRoot, 'src');
+    for (const file of filesUnder(sourceRoot, (candidate) => candidate.endsWith('.stylex.ts'))) {
+      const name = path.relative(sourceRoot, file).slice(0, -'.ts'.length);
+      assert.equal(
+        manifest.exports[`./${name}`]?.import,
+        `./dist/${name}.js`,
+        `${manifest.name} must export ./${name} from ./dist/${name}.js`,
+      );
+    }
+  }
+
   const distFiles = filesUnder(path.join(packageRoot, 'dist'));
   const declarations = distFiles.filter((file) => file.endsWith('.d.ts'));
   assert(declarations.length > 0, `${manifest.name} emitted no declarations`);
 
-  for (const file of distFiles.filter((candidate) => candidate.endsWith('.js'))) {
-    assert(!compilerCall.test(readFileSync(file, 'utf8')), `${file} contains uncompiled StyleX`);
-  }
-
   const css = readFileSync(path.join(packageRoot, 'dist/globals.css'), 'utf8');
   assert(css.includes(':root'), `${manifest.name} CSS is missing token variables`);
   assert(css.length > 1_000, `${manifest.name} CSS is unexpectedly small`);
+
+  const definedVariables = cssVariableDefinitions(css);
+  const undefinedVariables = [...cssVariableReferences(css)].filter(
+    (variable) => !definedVariables.has(variable),
+  );
+  assert.deepEqual(
+    undefinedVariables,
+    [],
+    `${manifest.name} CSS references StyleX variables it never defines`,
+  );
+
+  const classNames = cssClassNames(css);
+  for (const file of distFiles.filter((candidate) => candidate.endsWith('.js'))) {
+    const js = readFileSync(file, 'utf8');
+    assert(!compilerCall.test(js), `${file} contains uncompiled StyleX`);
+    const missingClasses = [...compiledClassNames(js)].filter((name) => !classNames.has(name));
+    assert.deepEqual(
+      missingClasses,
+      [],
+      `${path.relative(repoRoot, file)} uses class names missing from globals.css`,
+    );
+  }
 }
 
 console.log(`Validated compiled artifacts and exports for ${packageNames.length} packages.`);

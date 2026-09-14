@@ -85,11 +85,13 @@ try {
   }
 
   const dependencies = {
+    '@babel/core': '7.29.7',
     '@base-ui/react': '1.6.0',
     '@matix/charts': `file:${tarballs.charts}`,
     '@matix/components': `file:${tarballs.components}`,
     '@matix/core': `file:${tarballs.core}`,
     '@matix/tokens': `file:${tarballs.tokens}`,
+    '@stylexjs/babel-plugin': '0.18.2',
     '@stylexjs/stylex': '0.18.2',
     '@tanstack/react-table': '8.21.3',
     '@types/node': '^25.0.0',
@@ -166,7 +168,21 @@ try {
     );
   }
 
+  // A consumer that compiles its own StyleX resolves `@matix/tokens/*.stylex`
+  // through the packed tarball. Its variable names must match the ones the
+  // library was compiled with, or `createTheme` and token references target
+  // variables that nothing defines.
+  await writeFile(
+    path.join(consumer, 'stylex-consumer.mjs'),
+    `import * as stylex from '@stylexjs/stylex';\nimport { colors } from '@matix/tokens/colors.stylex';\nimport { seeds } from '@matix/tokens/seeds.stylex';\nimport { spacing } from '@matix/tokens/spacing.stylex';\n\nexport const brand = stylex.createTheme(seeds, { primary: '#2563eb' });\nexport const styles = stylex.create({ card: { color: colors.primary, padding: spacing['4'] } });\n`,
+  );
+  await writeFile(
+    path.join(consumer, 'stylex-check.mjs'),
+    `import assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { createRequire } from 'node:module';\nimport { transformAsync } from '@babel/core';\nimport stylexPlugin from '@stylexjs/babel-plugin';\n\nconst require = createRequire(import.meta.url);\nconst filename = new URL('./stylex-consumer.mjs', import.meta.url).pathname;\nconst result = await transformAsync(readFileSync(filename, 'utf8'), {\n  filename,\n  babelrc: false,\n  configFile: false,\n  plugins: [[stylexPlugin, { dev: false, runtimeInjection: false, unstable_moduleResolution: { type: 'commonJS', rootDir: process.cwd() } }]],\n});\nconst css = readFileSync(require.resolve('@matix/tokens/globals.css'), 'utf8');\nconst defined = new Set([...css.matchAll(/(--x[0-9a-z]+)\\s*:/g)].map((m) => m[1]));\nconst rules = result.metadata.stylex.map(([, rule]) => rule.ltr);\nassert(rules.length >= 3, 'consumer compile produced no StyleX rules');\nfor (const rule of rules) {\n  for (const [, variable] of rule.matchAll(/var\\((--x[0-9a-z]+)/g)) {\n    assert(defined.has(variable), rule + ' references ' + variable + ', which @matix/tokens/globals.css never defines');\n  }\n  for (const [, variable] of rule.matchAll(/\\{(--x[0-9a-z]+):/g)) {\n    assert(defined.has(variable), rule + ' themes ' + variable + ', which @matix/tokens/globals.css never defines');\n  }\n}\nassert(rules.some((rule) => rule.includes('#2563eb')), 'createTheme did not compile');\nconsole.log('Consumer StyleX compile matched ' + rules.length + ' rules against the packed tokens.');\n`,
+  );
+
   await run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], consumer);
+  await run('node', ['stylex-check.mjs'], consumer);
   await run('npm', ['run', 'build:vite'], consumer);
   await assertBundledCss(path.join(consumer, 'vite-dist'), `Vite / React ${reactMajor}`);
 

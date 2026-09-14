@@ -1,8 +1,14 @@
 import { transformAsync } from '@babel/core';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 
 const monoRoot = __dirname;
+// Vite bundles this config into ESM, where a static import of a CommonJS file
+// turns into a `require` that does not exist; load it at runtime instead.
+const stylexResolution: typeof import('./tooling/build/stylex-resolution.cjs') = createRequire(
+  path.join(monoRoot, 'package.json'),
+)('./tooling/build/stylex-resolution.cjs');
 
 // Calls that the StyleX compiler must rewrite — anything else runs fine untransformed.
 const NEEDS_COMPILE_RE = /stylex\.(create|defineVars|defineConsts|keyframes|createTheme)\s*\(/;
@@ -38,10 +44,8 @@ export function stylexPlugin(): Plugin {
               runtimeInjection: false,
               genConditionalClasses: true,
               treeshakeCompensation: true,
-              unstable_moduleResolution: {
-                type: 'commonJS',
-                rootDir: monoRoot,
-              },
+              aliases: stylexResolution.aliases,
+              unstable_moduleResolution: stylexResolution.moduleResolution,
             },
           ],
         ],

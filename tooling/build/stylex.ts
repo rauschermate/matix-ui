@@ -2,41 +2,25 @@ import { transformAsync } from '@babel/core';
 import stylexBabelPlugin from '@stylexjs/babel-plugin';
 import stylexPostcssPlugin from '@stylexjs/postcss-plugin';
 import { readdirSync, readFileSync } from 'node:fs';
-import { copyFile } from 'node:fs/promises';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import postcss from 'postcss';
 import type { TsdownPlugin } from 'tsdown';
+import stylexResolution from './stylex-resolution.cjs';
 
-const repoRoot = path.resolve(import.meta.dirname, '../..');
-const packagesRoot = path.join(repoRoot, 'packages');
+const { aliases, moduleResolution, packagesRoot, repoRoot } = stylexResolution;
 const needsCompile = /stylex\.(create|defineVars|defineConsts|keyframes|createTheme)\s*\(/;
 const clientDirective = /^\s*(['"])use client\1;?/;
 
-const tokenAliases = {
-  '@matix/tokens/colors.stylex': [path.join(packagesRoot, 'tokens/src/colors.stylex.ts')],
-  '@matix/tokens/spacing.stylex': [path.join(packagesRoot, 'tokens/src/spacing.stylex.ts')],
-  '@matix/tokens/radii.stylex': [path.join(packagesRoot, 'tokens/src/radii.stylex.ts')],
-  '@matix/tokens/typography.stylex': [path.join(packagesRoot, 'tokens/src/typography.stylex.ts')],
-  '@matix/tokens/shadows.stylex': [path.join(packagesRoot, 'tokens/src/shadows.stylex.ts')],
-  '@matix/tokens/motion.stylex': [path.join(packagesRoot, 'tokens/src/motion.stylex.ts')],
-  '@matix/tokens/z-index.stylex': [path.join(packagesRoot, 'tokens/src/z-index.stylex.ts')],
-  '@matix/tokens/surface.stylex': [path.join(packagesRoot, 'tokens/src/surface.stylex.ts')],
-  '@matix/tokens/charts.stylex': [path.join(packagesRoot, 'tokens/src/charts.stylex.ts')],
-  '@matix/tokens/index.stylex': [path.join(packagesRoot, 'tokens/src/index.stylex.ts')],
-  '@matix/core/*': [path.join(packagesRoot, 'core/src/*')],
-};
-
+// Shared by the JS transform and the CSS extraction. The two passes must
+// resolve token imports identically or class names and stylesheet drift apart.
 const stylexOptions = {
   dev: false,
   runtimeInjection: false,
   genConditionalClasses: true,
   treeshakeCompensation: true,
-  aliases: tokenAliases,
-  unstable_moduleResolution: {
-    type: 'commonJS',
-    rootDir: repoRoot,
-  },
+  aliases,
+  unstable_moduleResolution: moduleResolution,
 };
 
 /** Compile static StyleX definitions before tsdown bundles each module. */
