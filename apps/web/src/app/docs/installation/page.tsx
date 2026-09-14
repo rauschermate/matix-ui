@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { CopyButton } from '@/components/copy-button';
+// Imported straight from the .styles.ts file: StyleX only compiles those, and
+// re-exporting the object through copy-button.tsx breaks its static analysis.
+import { styles as copyButtonStyles } from '@/components/copy-button.styles';
 import { CopyPageButton } from '@/components/copy-page-button';
 import { CodeBlock } from '@/components/code-block';
 
@@ -112,7 +115,7 @@ export default function InstallationPage() {
         <h2 className="docs-section-title">1. Install dependencies</h2>
         <div className="docs-import">
           <code>{installCmd}</code>
-          <CopyButton text={installCmd} />
+          <CopyButton text={installCmd} sx={copyButtonStyles.centered} />
         </div>
         <p className="docs-section-description md-content">
           matix/ui has peer dependencies on{' '}

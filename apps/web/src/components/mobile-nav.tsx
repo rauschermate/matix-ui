@@ -193,10 +193,15 @@ export function MobileNav({
               </>
             ) : (
               <>
-                <button type="button" className="mobile-nav-back" onClick={() => setLevel('root')}>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  sx={styles.backButton}
+                  onClick={() => setLevel('root')}
+                >
                   <ChevronLeft size={16} aria-hidden="true" />
                   Back
-                </button>
+                </Button>
                 {categories.map((category) => (
                   <section key={category.label} className="mobile-nav-category">
                     <p className="mobile-nav-category-label">{category.label}</p>

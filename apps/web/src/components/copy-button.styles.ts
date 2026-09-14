@@ -9,4 +9,10 @@ export const styles = stylex.create({
     top: '10px',
     right: '10px',
   },
+  // Short single-line boxes centre the button instead, which the old
+  // `.docs-import > .copy-btn` rule used to do.
+  centered: {
+    top: '50%',
+    transform: 'translateY(-50%)',
+  },
 });
