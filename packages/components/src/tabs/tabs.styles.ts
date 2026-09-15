@@ -96,8 +96,12 @@ export const styles = stylex.create({
     // ignores the value it can't parse.
     backgroundColor: surface.bgSubtle,
     backgroundImage: `var(${hooks.tabsPillListImage}, ${String(surface.bgSubtle)})`,
-    backdropFilter: surface.blur,
-    WebkitBackdropFilter: surface.blur,
+    // Its own blur hook, NOT surface.blur. A pill bar is control-scale, and
+    // glass themes hang a nine-slice refraction filter off surface.blur that
+    // needs the element to clear 2×GLASS_SLICE on both axes. A 33px-tall bar
+    // does not, and its corner tiles would overlap.
+    backdropFilter: `var(${hooks.tabsPillListBackdrop}, none)`,
+    WebkitBackdropFilter: `var(${hooks.tabsPillListBackdrop}, none)`,
     boxShadow: `var(${hooks.tabsPillListShadow}, none)`,
     borderWidth: 0,
     borderStyle: 'none',

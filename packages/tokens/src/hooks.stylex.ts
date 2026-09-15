@@ -88,6 +88,7 @@ export const hooks: {
   sliderThumbShadow: string;
   sliderTrackImage: string;
   sliderTrackShadow: string;
+  tabsPillListBackdrop: string;
   tabsPillListImage: string;
   tabsPillListShadow: string;
   tabsPillImage: string;
@@ -169,6 +170,7 @@ export const hooks: {
   sliderTrackImage: '--mtx-slider-track-image',
   sliderTrackShadow: '--mtx-slider-track-shadow',
   // ── Tabs (pill variant only — the default variant has no surface) ──
+  tabsPillListBackdrop: '--mtx-tabs-pill-list-backdrop',
   tabsPillListImage: '--mtx-tabs-pill-list-image',
   tabsPillListShadow: '--mtx-tabs-pill-list-shadow',
   tabsPillImage: '--mtx-tabs-pill-image',
