@@ -88,6 +88,10 @@ export const hooks: {
   sliderThumbShadow: string;
   sliderTrackImage: string;
   sliderTrackShadow: string;
+  tabsPillListImage: string;
+  tabsPillListShadow: string;
+  tabsPillImage: string;
+  tabsPillShadow: string;
   progressBackdropFilter: string;
   progressImage: string;
   progressShadow: string;
@@ -164,6 +168,11 @@ export const hooks: {
   sliderThumbShadow: '--mtx-slider-thumb-shadow',
   sliderTrackImage: '--mtx-slider-track-image',
   sliderTrackShadow: '--mtx-slider-track-shadow',
+  // ── Tabs (pill variant only — the default variant has no surface) ──
+  tabsPillListImage: '--mtx-tabs-pill-list-image',
+  tabsPillListShadow: '--mtx-tabs-pill-list-shadow',
+  tabsPillImage: '--mtx-tabs-pill-image',
+  tabsPillShadow: '--mtx-tabs-pill-shadow',
   // ── Progress ──
   progressBackdropFilter: '--mtx-progress-backdrop-filter',
   progressImage: '--mtx-progress-image',
