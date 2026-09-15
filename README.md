@@ -189,6 +189,26 @@ Token categories: `seeds`, `colors`, `spacing`, `radii`, `typography`, `motion`,
 Use the interactive [Customize](http://localhost:3001/customize) page in the docs to
 preview matix themes and token changes.
 
+### Experimental themes
+
+The Liquid Glass, Skeuomorphic and Claymorphic themes are not ready yet. A feature
+flag keeps these three experimental themes out of production. The docs site offers
+all four themes in development and only Modern in a production build. The theme
+picker hides itself when one theme remains.
+
+To show the experimental themes in a production build, set the environment variable
+before `turbo build`:
+
+```bash
+NEXT_PUBLIC_MATIX_EXPERIMENTAL_THEMES=1
+```
+
+Next.js inlines the value at build time, so a bundle keeps the setting it was built
+with.
+
+The flag lives in `apps/web/src/lib/feature-flags.ts` and controls the docs site
+only. `@matix/tokens` still exports every theme.
+
 ## Architecture
 
 ```
