@@ -1,9 +1,16 @@
 import Link from 'next/link';
+import * as stylex from '@stylexjs/stylex';
 import { Button } from '@matix/components/button';
 import { Card } from '@matix/components/card';
 import { Badge } from '@matix/components/badge';
+import { Code } from '@matix/components/code';
+import { CopyButton } from '@/components/copy-button';
+import { styles as copyButtonStyles } from '@/components/copy-button.styles';
+import { StyleXIcon } from '@/components/stylex-icon';
 import { getAllDocs } from '@/lib/get-docs';
 import { styles } from './page.styles';
+
+const INSTALL_CMD = 'bun add @matix/components';
 
 export default function HomePage() {
   const docs = getAllDocs();
@@ -11,32 +18,38 @@ export default function HomePage() {
   return (
     <main>
       {/* Hero */}
-      <section className="hero">
-        <div className="hero-badge">Zero-runtime CSS &middot; Built on Base UI</div>
-        <h1 className="hero-title">
-          Build your UI
-          <br />
-          with zero runtime.
-        </h1>
-        <p className="hero-subtitle">
+      <section {...stylex.props(styles.hero)}>
+        <Badge variant="outline" size="lg" icon={<StyleXIcon />} sx={styles.heroBadge}>
+          The StyleX design system
+        </Badge>
+        <h1 {...stylex.props(styles.heroTitle)}>Build your typed, themable design system</h1>
+        <p {...stylex.props(styles.heroSubtitle)}>
           A high-performance React component library built on Base UI and StyleX. Accessible,
           composable, and fast. Every component ships under 5KB gzipped.
         </p>
-        <div className="hero-actions">
+        <div {...stylex.props(styles.heroActions)}>
           <Button
             variant="solid"
-            size="md"
+            size="lg"
+            nativeButton={false}
+            render={<Link href="/customize" />}
+          >
+            Customize
+          </Button>
+          <Button
+            variant="outline"
+            size="lg"
             nativeButton={false}
             render={<Link href="/docs/button" />}
           >
-            Browse Components
-          </Button>
-          <Button variant="outline" size="md" nativeButton={false} render={<Link href="/blocks" />}>
-            Browse Blocks
+            Browse components
           </Button>
         </div>
-        <div className="hero-install">
-          <code>bun add @matix/components</code>
+        <div {...stylex.props(styles.heroInstall)}>
+          <Code.Block size="sm" sx={styles.heroInstallCode}>
+            {INSTALL_CMD}
+          </Code.Block>
+          <CopyButton text={INSTALL_CMD} sx={copyButtonStyles.centered} />
         </div>
       </section>
 
