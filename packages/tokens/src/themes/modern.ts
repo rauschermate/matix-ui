@@ -244,7 +244,9 @@ export const modernTheme: ThemeDefinition = {
       'colors.primaryHover': '#3f3f46',
       'colors.primaryActive': '#52525c',
       'surface.bg': '#ffffff',
-      'surface.bgSubtle': '#fafafa',
+      // Not #fafafa: that is the page colour, and recessed surfaces (the pill
+      // tab trough) read this token — at #fafafa they vanish into the page.
+      'surface.bgSubtle': '#f4f4f5',
       'surface.blur': 'none',
       'surface.borderColor': 'rgba(10, 10, 10, 0.1)',
       'surface.borderWidth': '1px',

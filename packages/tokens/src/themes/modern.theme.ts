@@ -88,7 +88,7 @@ export const modernShadows: Theme<typeof shadows> = stylex.createTheme(shadows, 
 
 export const modernSurface: Theme<typeof surface> = stylex.createTheme(surface, {
   bg: { default: '#ffffff', [DARK]: '#18181b' },
-  bgSubtle: { default: '#fafafa', [DARK]: '#111114' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#111114' },
   blur: 'none',
   borderColor: { default: 'rgba(10, 10, 10, 0.1)', [DARK]: 'rgba(255, 255, 255, 0.1)' },
   borderWidth: '1px',
