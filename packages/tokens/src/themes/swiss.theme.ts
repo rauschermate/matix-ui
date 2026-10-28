@@ -9,18 +9,15 @@
  * compile time. Surface components (Card, Dialog, Popover, Menu, Toast,
  * Drawer, Select) read those tokens, so without this they stay unthemed.
  *
- * Apply it alongside the stylesheet, on the same element or an ancestor —
- * both are needed, and the values here reference variables the stylesheet
- * defines:
+ * This theme sets no `--mtx-*` component hooks, so it ships no stylesheet
+ * and there is nothing to import alongside — these token overrides are the
+ * whole theme. Apply them on the element or an ancestor:
  *
- *   import '@matix/tokens/themes/swiss.css';
  *   import { swissTokens } from '@matix/tokens/themes/swiss.theme';
  *
- *   <div data-theme="swiss" {...stylex.props(...swissTokens)}>
+ *   <div {...stylex.props(...swissTokens)}>
  *
- * The `data-theme` attribute activates the stylesheet's `--mtx-*` hooks;
- * the class activates these token overrides. Dark mode follows
- * `prefers-color-scheme`, as the base tokens do.
+ * Dark mode follows `prefers-color-scheme`, as the base tokens do.
  *
  * Note: createTheme has strict static analysis — import this module directly,
  * never through a barrel, or the compiler won't resolve it.
