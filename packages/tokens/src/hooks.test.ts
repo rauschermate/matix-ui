@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { hooks } from './hooks.stylex';
 import { swissTheme } from './themes/swiss';
+import { modernTheme } from './themes/modern';
 import { liquidGlassTheme } from './themes/liquid-glass';
 import { skeuomorphicTheme } from './themes/skeuomorphic';
 import { claymorphicTheme } from './themes/claymorphic';
@@ -18,6 +19,7 @@ import type { ThemeDefinition } from './themes/types';
  */
 const themes: ThemeDefinition[] = [
   swissTheme,
+  modernTheme,
   liquidGlassTheme,
   skeuomorphicTheme,
   claymorphicTheme,
