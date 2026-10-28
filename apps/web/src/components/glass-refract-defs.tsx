@@ -27,11 +27,11 @@ import { GLASS_REFRACT_SLICES, GLASS_SLICE } from './glass-refract-map';
  * displacement `scale` is a constant pixel amount rather than a fraction of
  * the diagonal.
  *
- * The nine-slice needs the element to be at least 2×GLASS_SLICE on both axes;
- * below that the corner tiles would overlap. That is why the refraction rides
- * `surface.blur` — surfaces (Card, Dialog, Popover, Menu, Toast, Drawer) are
- * comfortably larger — and why control-scale glass (buttons, the pill tab bar)
- * uses its own plain-blur hook instead.
+ * Below 2×GLASS_SLICE on an axis the tiles clamp to half the element and meet
+ * in the middle (see TILES), so small surfaces degrade to a thinner rim rather
+ * than breaking. Control-scale glass (buttons, the pill tab bar) still uses its
+ * own plain-blur hook: a three-pass displacement chain is a lot of filter work
+ * for an element that size, and the rim would be too thin to read.
  *
  * Rendered once in the root layout for ALL themes: it is defs-only (zero
  * size, aria-hidden) and costs nothing while unreferenced. A theme opts in
@@ -55,20 +55,27 @@ const ISOLATE_B = '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0';
 // Lift the map's B channel into a white specular mask (128 → 0, 255 → 1).
 const SHEEN_LIFT = `0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 1 0 ${-128 / 255}`;
 
+// Every length is clamped so the layout holds below 2×GLASS_SLICE. Unclamped,
+// a 40px-tall popup (a one-item Menu, an empty Combobox) gave the side strips
+// a negative height — an error that disables the primitive — and overlapped
+// the corners. Clamped, each corner takes at most half the element on each
+// axis, the two meet exactly in the middle, and a strip with no room left
+// collapses to zero size, which draws nothing.
 const S = GLASS_SLICE;
-const FAR = `calc(100% - ${S}px)`;
-const SPAN = `calc(100% - ${2 * S}px)`;
+const C = `min(${S}px, 50%)`;
+const FAR = `max(50%, calc(100% - ${S}px))`;
+const SPAN = `max(0px, calc(100% - ${2 * S}px))`;
 
 /** The nine-slice layout: which tile goes where, in CSS pixel subregions. */
 const TILES = [
-  { key: 'top', x: S, y: 0, width: SPAN, height: S },
-  { key: 'bottom', x: S, y: FAR, width: SPAN, height: S },
-  { key: 'left', x: 0, y: S, width: S, height: SPAN },
-  { key: 'right', x: FAR, y: S, width: S, height: SPAN },
-  { key: 'topLeft', x: 0, y: 0, width: S, height: S },
-  { key: 'topRight', x: FAR, y: 0, width: S, height: S },
-  { key: 'bottomLeft', x: 0, y: FAR, width: S, height: S },
-  { key: 'bottomRight', x: FAR, y: FAR, width: S, height: S },
+  { key: 'top', x: C, y: 0, width: SPAN, height: C },
+  { key: 'bottom', x: C, y: FAR, width: SPAN, height: C },
+  { key: 'left', x: 0, y: C, width: C, height: SPAN },
+  { key: 'right', x: FAR, y: C, width: C, height: SPAN },
+  { key: 'topLeft', x: 0, y: 0, width: C, height: C },
+  { key: 'topRight', x: FAR, y: 0, width: C, height: C },
+  { key: 'bottomLeft', x: 0, y: FAR, width: C, height: C },
+  { key: 'bottomRight', x: FAR, y: FAR, width: C, height: C },
 ] as const;
 
 export function GlassRefractDefs() {
