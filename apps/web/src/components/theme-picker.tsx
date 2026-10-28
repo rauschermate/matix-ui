@@ -11,6 +11,9 @@ export function ThemePicker() {
   const [open, setOpen] = useState(false);
   const active = themes.find((t) => t.id === themeId);
 
+  // A production build hides the experimental themes, which leaves one choice.
+  if (themes.length < 2) return null;
+
   return (
     <Popover.Root open={open} onOpenChange={setOpen}>
       <Popover.Trigger

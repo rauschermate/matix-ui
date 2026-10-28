@@ -92,13 +92,15 @@ export function ControlsPanel({
       {/* Theme Selector */}
       <section className="customize-section">
         <h3>Theme</h3>
-        <div className="customize-theme-select">
-          <Select
-            value={state.themeId}
-            options={themes.map((t) => ({ value: t.id, label: t.name }))}
-            onValueChange={(v) => v != null && onThemeChange(v)}
-          />
-        </div>
+        {themes.length > 1 && (
+          <div className="customize-theme-select">
+            <Select
+              value={state.themeId}
+              options={themes.map((t) => ({ value: t.id, label: t.name }))}
+              onValueChange={(v) => v != null && onThemeChange(v)}
+            />
+          </div>
+        )}
         <p className="customize-theme-desc">{theme.description}</p>
       </section>
 

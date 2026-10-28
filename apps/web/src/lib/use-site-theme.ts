@@ -9,13 +9,14 @@ import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { baseColorPalette } from '@matix/tokens/base-palette';
 import { primaryScale, baseScale } from '@matix/tokens/derive';
 import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
+import { visibleThemes } from '@/lib/feature-flags';
 
-const themes: ThemeDefinition[] = [
+const themes: ThemeDefinition[] = visibleThemes([
   modernTheme,
   liquidGlassTheme,
   skeuomorphicTheme,
   claymorphicTheme,
-];
+]);
 const STORAGE_KEY = 'theme';
 const PREV_VARS_KEY = 'siteThemeVars';
 

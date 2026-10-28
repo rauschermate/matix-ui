@@ -12,15 +12,16 @@ import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
 import { ColorScales } from './color-scales';
 import { useIsDark } from '@/lib/use-is-dark';
+import { visibleThemes } from '@/lib/feature-flags';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
-const themes: ThemeDefinition[] = [
+const themes: ThemeDefinition[] = visibleThemes([
   modernTheme,
   liquidGlassTheme,
   skeuomorphicTheme,
   claymorphicTheme,
-];
+]);
 
 // ── Web fonts ───────────────────────────────────────────────────────────────
 

@@ -111,26 +111,30 @@ export function MobileNav({
                     </Link>
                   </li>
 
-                  <li className="mobile-nav-divider" aria-hidden="true" />
+                  {themes.length > 1 && (
+                    <>
+                      <li className="mobile-nav-divider" aria-hidden="true" />
 
-                  <li className="mobile-nav-section-label">Theme</li>
-                  {themes.map((t) => {
-                    const selected = t.id === themeId;
-                    return (
-                      <li key={t.id}>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          sx={styles.navRowButton}
-                          aria-pressed={selected}
-                          onClick={() => setTheme(t.id)}
-                        >
-                          <span>{t.name}</span>
-                          {selected && <Check size={16} aria-hidden="true" />}
-                        </Button>
-                      </li>
-                    );
-                  })}
+                      <li className="mobile-nav-section-label">Theme</li>
+                      {themes.map((t) => {
+                        const selected = t.id === themeId;
+                        return (
+                          <li key={t.id}>
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              sx={styles.navRowButton}
+                              aria-pressed={selected}
+                              onClick={() => setTheme(t.id)}
+                            >
+                              <span>{t.name}</span>
+                              {selected && <Check size={16} aria-hidden="true" />}
+                            </Button>
+                          </li>
+                        );
+                      })}
+                    </>
+                  )}
 
                   <li className="mobile-nav-divider" aria-hidden="true" />
 
