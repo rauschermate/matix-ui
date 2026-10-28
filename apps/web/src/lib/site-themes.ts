@@ -17,14 +17,44 @@ export const SITE_THEMES: ThemeDefinition[] = [
 export const DEFAULT_THEME_ID = swissTheme.id;
 
 /**
- * Themes whose presets set `colors.*` but leave `surface.*` alone.
- *
- * The customize preview mirrors `colors.bgBase` and `colors.border` onto the
- * surface tokens for these ids. Without the mirror a preset repaints the page
- * but leaves every card on the theme's own default surface. A new theme opts
- * in by adding its id here.
+ * Themes whose presets pin `colors.*` neutrals but leave `surface.*` alone.
+ * A new theme opts in by adding its id here.
  */
 export const SURFACE_MIRROR_THEME_IDS = new Set(['swiss']);
+
+const SURFACE_MIRROR: ReadonlyArray<readonly [string, string]> = [
+  ['colors.bgBase', 'surface.bg'],
+  ['colors.bgSubtle', 'surface.bgSubtle'],
+  ['colors.border', 'surface.borderColor'],
+];
+
+/**
+ * Carry a preset's pinned neutrals onto the matching surface tokens.
+ *
+ * The Base control derives `colors.*` and `surface.*` from one seed, and a
+ * preset pin on `colors.bgSubtle` stands while the control is untouched —
+ * but nothing pins `surface.bgSubtle`, so the surface keeps the DERIVED
+ * value. A preset's hand-picked `#0f172a` then repaints the page while the
+ * pill tab trough and every card stay on the formula.
+ *
+ * Keyed on the pin still standing (`tokens[from] === pinned`), not on the
+ * surface token being unset: the derivation always sets it, so a guard on
+ * "unset" never fires. Once the user moves the seed the derivation owns both
+ * sides again and the pin no longer stands, so nothing is mirrored.
+ */
+export function mirrorSurfacePins(
+  themeId: string,
+  presetTokens: Record<string, string>,
+  tokens: Record<string, string>,
+): void {
+  if (!SURFACE_MIRROR_THEME_IDS.has(themeId)) return;
+  for (const [from, to] of SURFACE_MIRROR) {
+    const pinned = presetTokens[from];
+    if (pinned !== undefined && presetTokens[to] === undefined && tokens[from] === pinned) {
+      tokens[to] = pinned;
+    }
+  }
+}
 
 /** Resolve a stored theme id to a live one, or to the default. */
 export function normalizeThemeId(stored: string | null | undefined): string {

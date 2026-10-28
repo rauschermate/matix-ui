@@ -7,7 +7,7 @@ import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
 import { ColorScales } from './color-scales';
 import { useIsDark } from '@/lib/use-is-dark';
-import { SITE_THEMES, DEFAULT_THEME_ID, SURFACE_MIRROR_THEME_IDS } from '@/lib/site-themes';
+import { SITE_THEMES, DEFAULT_THEME_ID, mirrorSurfacePins } from '@/lib/site-themes';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
@@ -232,15 +232,8 @@ export function CustomizePage() {
   const previewStyle = useMemo(() => {
     const baseTokens = composeTokens(theme, state, isDark);
 
-    // Also sync surface tokens with color tokens for the preview
-    // (surface bg/border should match colors.bgBase/border when theme sets them)
-    const mirrorsSurface = SURFACE_MIRROR_THEME_IDS.has(theme.id);
-    if (baseTokens['colors.bgBase'] && !baseTokens['surface.bg'] && mirrorsSurface) {
-      baseTokens['surface.bg'] = baseTokens['colors.bgBase'];
-    }
-    if (baseTokens['colors.border'] && !baseTokens['surface.borderColor'] && mirrorsSurface) {
-      baseTokens['surface.borderColor'] = baseTokens['colors.border'];
-    }
+    const preset = state.presetId ? theme.presets?.[state.presetId] : undefined;
+    mirrorSurfacePins(theme.id, preset ? (isDark ? preset.dark : preset.light) : {}, baseTokens);
 
     // Resolve semantic keys → compiled CSS variable names
     const resolved = resolveTokens(baseTokens);
