@@ -56,4 +56,9 @@ describe('Progress', () => {
     render(<Progress aria-label="Loading" value={42} max={100} />);
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '42');
   });
+
+  it('computes the displayed percentage from min', () => {
+    render(<Progress aria-label="Loading" min={50} max={150} value={100} showValue />);
+    expect(screen.getByText('50%')).toBeInTheDocument();
+  });
 });
