@@ -17,6 +17,8 @@ import {
   addDays,
   addMonths,
   buildMonthGrid,
+  clampToMonth,
+  findEnabledDate,
   formatLongDate,
   formatMonthYear,
   getWeekdayLabels,
@@ -71,12 +73,22 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
   const [internalValue, setInternalValue] = useState<Date | null>(defaultValue);
   const selected = isControlled ? (value ?? null) : internalValue;
 
-  // View month — anchored on the selected date, or today.
   const today = useMemo(() => startOfDay(new Date()), []);
-  const [viewMonth, setViewMonth] = useState<Date>(() => startOfMonth(selected ?? today));
+  const isDisabled = useCallback(
+    (date: Date): boolean => {
+      if (minDate && isBefore(date, minDate)) return true;
+      if (maxDate && isAfter(date, maxDate)) return true;
+      if (isDateDisabled?.(date)) return true;
+      return false;
+    },
+    [minDate, maxDate, isDateDisabled],
+  );
 
   // Focused cell — the one users are navigating with the keyboard.
-  const [focusedDate, setFocusedDate] = useState<Date>(() => selected ?? today);
+  const [focusedDate, setFocusedDate] = useState<Date>(() =>
+    findEnabledDate(selected ?? today, isDisabled),
+  );
+  const [viewMonth, setViewMonth] = useState<Date>(() => startOfMonth(selected ?? focusedDate));
   const shouldFocusRef = useRef(false);
 
   // Keep view in sync when the selected value jumps to a different month.
@@ -90,16 +102,6 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     }
     prevSelectedRef.current = selected;
   }, [selected, viewMonth]);
-
-  const isDisabled = useCallback(
-    (date: Date): boolean => {
-      if (minDate && isBefore(date, minDate)) return true;
-      if (maxDate && isAfter(date, maxDate)) return true;
-      if (isDateDisabled?.(date)) return true;
-      return false;
-    },
-    [minDate, maxDate, isDateDisabled],
-  );
 
   const commit = useCallback(
     (date: Date) => {
@@ -144,10 +146,10 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
           next = addMonths(focusedDate, event.shiftKey ? 12 : 1);
           break;
         case 'Home':
-          next = addDays(focusedDate, -focusedDate.getDay() + weekStartsOn);
+          next = addDays(focusedDate, -((focusedDate.getDay() - weekStartsOn + 7) % 7));
           break;
         case 'End':
-          next = addDays(focusedDate, 6 - focusedDate.getDay() + weekStartsOn);
+          next = addDays(focusedDate, 6 - ((focusedDate.getDay() - weekStartsOn + 7) % 7));
           break;
         case 'Enter':
         case ' ':
@@ -163,6 +165,12 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     [focusedDate, commit, moveFocus, weekStartsOn],
   );
 
+  const changeMonth = (delta: number) => {
+    const month = addMonths(viewMonth, delta);
+    setViewMonth(month);
+    setFocusedDate(findEnabledDate(clampToMonth(focusedDate, month), isDisabled, month));
+  };
+
   const wso = weekStartsOn as 0 | 1;
   const weekdayLabels = useMemo(() => getWeekdayLabels(wso), [wso]);
   const cells = useMemo(() => buildMonthGrid(viewMonth, wso), [viewMonth, wso]);
@@ -171,8 +179,8 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     <div ref={ref} {...stylex.props(styles.root, overrideSx)}>
       <Header
         viewMonth={viewMonth}
-        onPrev={() => setViewMonth(addMonths(viewMonth, -1))}
-        onNext={() => setViewMonth(addMonths(viewMonth, 1))}
+        onPrev={() => changeMonth(-1)}
+        onNext={() => changeMonth(1)}
         minDate={minDate}
         maxDate={maxDate}
       />

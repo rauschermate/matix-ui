@@ -2,6 +2,7 @@ import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Calendar } from './calendar';
+import { addMonths } from './date-utils';
 
 const JUNE_10 = new Date(2026, 5, 10);
 
@@ -90,5 +91,36 @@ describe('Calendar constraints', () => {
     expect(onValueChange).toHaveBeenCalledTimes(1);
     expect((onValueChange.mock.lastCall?.[0] as Date).getDate()).toBe(11);
     expect(grid).toBeInTheDocument();
+  });
+
+  it('Home and End respect weekStartsOn', async () => {
+    // 2026-06-14 is a Sunday.
+    const { user } = render(<Calendar defaultValue={new Date(2026, 5, 14)} weekStartsOn={1} />);
+    const cell = screen.getByRole('gridcell', { selected: true });
+    cell.focus();
+    await user.keyboard('{Home}');
+    expect(document.activeElement).toHaveAccessibleName(/June 8, 2026/);
+    await user.keyboard('{End}');
+    expect(document.activeElement).toHaveAccessibleName(/June 14, 2026/);
+  });
+
+  it('addMonths clamps to the last day of the target month', () => {
+    const next = addMonths(new Date(2026, 0, 31), 1);
+    expect([next.getMonth(), next.getDate()]).toEqual([1, 28]);
+  });
+
+  it('keeps a focusable day after changing month', async () => {
+    const { user } = render(<Calendar defaultValue={new Date(2026, 0, 31)} />);
+    await user.click(screen.getByRole('button', { name: 'Next month' }));
+    const tabbable = screen.getAllByRole('gridcell').filter((c) => c.tabIndex === 0);
+    expect(tabbable).toHaveLength(1);
+    expect(tabbable[0]).toHaveAccessibleName(/February 28, 2026/);
+  });
+
+  it('starts focus on an enabled day when the initial day is disabled', () => {
+    render(<Calendar defaultValue={null} minDate={new Date(Date.now() + 10 * 86_400_000)} />);
+    const tabbable = screen.getAllByRole('gridcell').filter((c) => c.tabIndex === 0);
+    expect(tabbable).toHaveLength(1);
+    expect(tabbable[0]).not.toBeDisabled();
   });
 });
