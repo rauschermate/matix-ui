@@ -193,8 +193,8 @@ preview matix themes and token changes.
 
 The Liquid Glass, Skeuomorphic and Claymorphic themes are not ready yet. A feature
 flag keeps these three experimental themes out of production. The docs site offers
-all four themes in development and only Modern in a production build. The theme
-picker hides itself when one theme remains.
+all five themes in development and only Swiss and Modern in a production build. The
+theme picker hides itself when one theme remains.
 
 To show the experimental themes in a production build, set the environment variable
 before `turbo build`:

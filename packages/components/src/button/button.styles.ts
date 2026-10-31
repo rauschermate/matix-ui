@@ -8,7 +8,7 @@ import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.style
 export const styles = stylex.create({
   // Theme-driven visual hooks. Themes set the `--mtx-btn-*` custom properties on
   // `:root[data-theme="..."]`; the component consumes them with safe fallbacks
-  // so the modern theme (no overrides) renders cleanly.
+  // so the Swiss theme (no overrides) renders cleanly.
   base: {
     display: 'inline-flex',
     alignItems: 'center',

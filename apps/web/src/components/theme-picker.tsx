@@ -21,8 +21,8 @@ export function ThemePicker() {
           <IconButton
             variant="ghost"
             size="sm"
-            aria-label={`Theme: ${active?.name ?? 'Modern'}`}
-            title={`Theme: ${active?.name ?? 'Modern'}`}
+            aria-label={`Theme: ${active?.name ?? 'Swiss'}`}
+            title={`Theme: ${active?.name ?? 'Swiss'}`}
           />
         }
       >

@@ -47,6 +47,19 @@ const baseHooks: Record<string, string> = {
     'inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.15)',
   '--mtx-progress-shadow': 'inset 0 1px 0 rgba(255, 255, 255, 0.4)',
   '--mtx-progress-backdrop-filter': 'blur(6px) saturate(1.2)',
+  // Pill tabs are two sheets of glass: a dim trough with the selected lens
+  // riding on top of it. The trough stays duller than any other glass surface
+  // on purpose — it has to read as BEHIND the lens, and matching the button's
+  // sheen would flatten the two into one plane.
+  '--mtx-tabs-pill-list-backdrop': 'blur(10px) saturate(1.25)',
+  '--mtx-tabs-pill-list-image':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 100% )',
+  '--mtx-tabs-pill-list-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1)',
+  '--mtx-tabs-pill-image':
+    'radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient( 180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.05) 45%, rgba(255, 255, 255, 0) 100% )',
+  '--mtx-tabs-pill-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.14), 0 2px 10px rgba(0, 0, 0, 0.1)',
   '--mtx-btn-outline-image':
     'linear-gradient( 180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.04) 100% )',
   '--mtx-btn-outline-image-hover':
@@ -109,6 +122,15 @@ const darkHooks: Record<string, string> = {
     'inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 4px 24px rgba(0, 0, 0, 0.45)',
   '--mtx-switch-backdrop-filter': 'blur(12px) saturate(1.2)',
   '--mtx-switch-backdrop-filter-hover': 'blur(14px) saturate(1.3)',
+  '--mtx-tabs-pill-list-backdrop': 'blur(14px) saturate(1.25)',
+  '--mtx-tabs-pill-list-image':
+    'linear-gradient( 180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 100% )',
+  '--mtx-tabs-pill-list-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07)',
+  '--mtx-tabs-pill-image':
+    'radial-gradient( 140% 100% at 18% -20%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0) 55% ), linear-gradient( 180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0) 100% )',
+  '--mtx-tabs-pill-shadow':
+    'inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 2px 14px rgba(0, 0, 0, 0.35)',
   '--mtx-btn-outline-image':
     'linear-gradient( 180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 100% )',
   '--mtx-btn-outline-image-hover':

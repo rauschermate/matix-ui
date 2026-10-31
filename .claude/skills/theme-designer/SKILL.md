@@ -134,7 +134,7 @@ Design 3-5 named presets (color/mood variants within the style). Each should fee
 
 6. **Mind performance.** `backdrop-filter: blur()` is GPU-intensive. Recommend reasonable blur values (8-32px). Document if the style involves multiple stacked glass layers.
 
-7. **Use existing references.** Read `packages/tokens/src/themes/modern.ts` and `packages/tokens/src/themes/liquid-glass.ts` for concrete examples of the format, control definitions, and preset structure.
+7. **Use existing references.** Read `packages/tokens/src/themes/swiss.ts` and `packages/tokens/src/themes/liquid-glass.ts` for concrete examples of the format, control definitions, and preset structure.
 
 ## Reference Files
 
@@ -142,5 +142,5 @@ Design 3-5 named presets (color/mood variants within the style). Each should fee
 - [Surface tokens](../../../../packages/tokens/src/surface.stylex.ts)
 - [Color tokens](../../../../packages/tokens/src/colors.stylex.ts)
 - [Shadow tokens](../../../../packages/tokens/src/shadows.stylex.ts)
-- [Modern theme example](../../../../packages/tokens/src/themes/modern.ts)
+- [Swiss theme example](../../../../packages/tokens/src/themes/swiss.ts)
 - [Liquid Glass theme example](../../../../packages/tokens/src/themes/liquid-glass.ts)

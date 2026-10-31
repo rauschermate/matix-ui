@@ -52,7 +52,7 @@ Put this at the end of `MIGRATION.md` and post it in chat.
 ## Migration report
 
 **Scope:** whole codebase | <folders> | one component (<name>)
-**Look and feel:** kept current look | matix <theme> | configured Modern
+**Look and feel:** kept current look | matix <theme> | configured Swiss
 **Source system:** <name> <version> → matix/ui <version>
 
 ### Bundle

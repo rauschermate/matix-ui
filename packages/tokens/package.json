@@ -84,6 +84,14 @@
       "development": "./src/themes/types.ts",
       "default": "./src/themes/types.ts"
     },
+    "./themes/swiss": {
+      "development": "./src/themes/swiss.ts",
+      "default": "./src/themes/swiss.ts"
+    },
+    "./themes/swiss.theme": {
+      "development": "./src/themes/swiss.theme.ts",
+      "default": "./src/themes/swiss.theme.ts"
+    },
     "./themes/modern": {
       "development": "./src/themes/modern.ts",
       "default": "./src/themes/modern.ts"
@@ -92,6 +100,7 @@
       "development": "./src/themes/modern.theme.ts",
       "default": "./src/themes/modern.theme.ts"
     },
+    "./themes/modern.css": "./src/themes/modern.css",
     "./themes/liquid-glass": {
       "development": "./src/themes/liquid-glass.ts",
       "default": "./src/themes/liquid-glass.ts"

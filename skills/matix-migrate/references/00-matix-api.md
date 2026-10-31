@@ -260,12 +260,14 @@ theme can set them in a stylesheet scoped to `[data-theme='<id>']`. The full man
 | `--mtx-switch-image-checked`, `--mtx-switch-shadow`                                                                         | switch                                          |
 | `--mtx-slider-track-image`, `--mtx-slider-thumb-shadow`                                                                     | slider                                          |
 | `--mtx-progress-image`                                                                                                      | progress bar fill                               |
+| `--mtx-tabs-pill-list-image`, `--mtx-tabs-pill-list-shadow`, `--mtx-tabs-pill-list-backdrop`                                | the `pill` tabs trough                          |
+| `--mtx-tabs-pill-image`, `--mtx-tabs-pill-shadow`                                                                           | the selected `pill` tab                         |
 
 ## Themes
 
-- **Modern** is the default. Nothing to install.
-- **Liquid Glass, Skeuomorphic, Claymorphic** need two things on the same element or an
-  ancestor: the stylesheet and the StyleX token overrides.
+- **Swiss** is the default: the base tokens are the Swiss theme. Nothing to install.
+- **Modern, Liquid Glass, Skeuomorphic, Claymorphic** need two things on the same element
+  or an ancestor: the stylesheet and the StyleX token overrides.
 
 ```tsx
 import '@matix/tokens/themes/liquid-glass.css';
@@ -275,8 +277,8 @@ import * as stylex from '@stylexjs/stylex';
 <body data-theme="liquid-glass" {...stylex.props(...liquidGlassTokens)}>
 ```
 
-Replace `liquid-glass`/`liquidGlassTokens` with `skeuomorphic`/`skeuomorphicTokens` or
-`claymorphic`/`claymorphicTokens`. Import the `.theme` module directly, never through a
+Replace `liquid-glass`/`liquidGlassTokens` with `modern`/`modernTokens`,
+`skeuomorphic`/`skeuomorphicTokens`, or `claymorphic`/`claymorphicTokens`. Import the `.theme` module directly, never through a
 barrel.
 
 - **Density**: `<MatixProvider density="compact">` (or `"comfortable"`) from

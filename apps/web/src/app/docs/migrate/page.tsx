@@ -33,7 +33,7 @@ function buildPrompt(system?: { name: string; guide: string }) {
     '',
     'Follow the phases in order. Before you change any code, ask me the two questions from Phase 1',
     'unless I answer them here:',
-    '- Look and feel: [keep my current look | adopt the matix Modern / Liquid Glass / Skeuomorphic / Claymorphic theme | configure Modern with primary #..., radius ...px, density ...]',
+    '- Look and feel: [keep my current look | adopt the matix Swiss / Modern / Liquid Glass / Skeuomorphic / Claymorphic theme | configure Swiss with primary #..., radius ...px, density ...]',
     '- Scope: [whole codebase | only <folders or features> | one component first: Button]',
     '',
     'Commit after each component family. Keep the old system working until the scope is done.',
@@ -103,7 +103,7 @@ const generalPrompt = buildPrompt();
 
 const tryOnePrompt = buildPrompt()
   .replace(
-    '- Look and feel: [keep my current look | adopt the matix Modern / Liquid Glass / Skeuomorphic / Claymorphic theme | configure Modern with primary #..., radius ...px, density ...]',
+    '- Look and feel: [keep my current look | adopt the matix Swiss / Modern / Liquid Glass / Skeuomorphic / Claymorphic theme | configure Swiss with primary #..., radius ...px, density ...]',
     '- Look and feel: keep my current look',
   )
   .replace(
@@ -273,8 +273,8 @@ export default function MigratePage() {
               <tr>
                 <td>Look and feel</td>
                 <td>
-                  Keep my current look · Adopt a matix theme (Modern, Liquid Glass, Skeuomorphic,
-                  Claymorphic) · Configure Modern (primary, radius, density)
+                  Keep my current look · Adopt a matix theme (Swiss, Modern, Liquid Glass,
+                  Skeuomorphic, Claymorphic) · Configure Swiss (primary, radius, density)
                 </td>
                 <td>
                   Extracts your tokens and writes a <code>stylex.createTheme()</code> file so matix

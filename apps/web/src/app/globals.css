@@ -1135,45 +1135,6 @@ h4 {
   --mtx-table-code-border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Bare <button> elements (e.g. block-demo nav rails that aren't matix Buttons)
-   consume the same base button hooks a theme sets, so they pick up a theme's
-   surface treatment without any per-theme selector. Inert (none) when a theme
-   sets no hooks. Themed component buttons target [data-variant] and are excluded. */
-button:not([data-variant]) {
-  background-image: var(--mtx-btn-image, none);
-  box-shadow: var(--mtx-btn-shadow, none);
-  backdrop-filter: var(--mtx-btn-backdrop-filter, none);
-  -webkit-backdrop-filter: var(--mtx-btn-backdrop-filter, none);
-  transform: var(--mtx-btn-transform, none);
-}
-
-/* Only themes that define --mtx-btn-border restyle a bare button's border;
-   Modern/Liquid Glass leave the element's own border intact. (Applying it in the
-   base rule with a `revert` fallback reverted to the UA button border instead.) */
-:root[data-theme='skeuomorphic'] button:not([data-variant]),
-.customize-preview-skeuomorphic button:not([data-variant]),
-:root[data-theme='claymorphic'] button:not([data-variant]),
-.customize-preview-clay button:not([data-variant]) {
-  border: var(--mtx-btn-border);
-}
-
-button:not([data-variant]):hover {
-  background-image: var(--mtx-btn-image-hover, var(--mtx-btn-image, none));
-  box-shadow: var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none));
-  backdrop-filter: var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none));
-  -webkit-backdrop-filter: var(
-    --mtx-btn-backdrop-filter-hover,
-    var(--mtx-btn-backdrop-filter, none)
-  );
-  transform: var(--mtx-btn-transform-hover, var(--mtx-btn-transform, none));
-}
-
-button:not([data-variant]):active {
-  background-image: var(--mtx-btn-image-active, var(--mtx-btn-image, none));
-  box-shadow: var(--mtx-btn-shadow-active, var(--mtx-btn-shadow, none));
-  transform: var(--mtx-btn-transform-active, var(--mtx-btn-transform, none));
-}
-
 /* ── Skeuomorphic Theme ───────────────────────────────────────────────────────── */
 
 .customize-preview-skeuomorphic,

@@ -1,10 +1,6 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
-import { modernTheme } from '@matix/tokens/themes/modern';
-import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
-import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
-import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { Separator } from '@matix/components/separator';
@@ -12,16 +8,12 @@ import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
 import { ColorScales } from './color-scales';
 import { useIsDark } from '@/lib/use-is-dark';
-import { visibleThemes } from '@/lib/feature-flags';
+import { SITE_THEMES, DEFAULT_THEME_ID, mirrorSurfacePins } from '@/lib/site-themes';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
-const themes: ThemeDefinition[] = visibleThemes([
-  modernTheme,
-  liquidGlassTheme,
-  skeuomorphicTheme,
-  claymorphicTheme,
-]);
+const themes = SITE_THEMES;
+const DEFAULT_THEME = themes.find((t) => t.id === DEFAULT_THEME_ID) ?? themes[0];
 
 // ── Web fonts ───────────────────────────────────────────────────────────────
 
@@ -189,22 +181,22 @@ function getDefaultValues(theme: ThemeDefinition): Record<string, string | numbe
 export function CustomizePage() {
   const isDark = useIsDark();
   const [state, setState] = useState<ThemeState>(() => ({
-    themeId: 'modern',
+    themeId: DEFAULT_THEME_ID,
     presetId: 'zinc',
-    values: getDefaultValues(modernTheme),
+    values: getDefaultValues(DEFAULT_THEME),
     touched: {},
     fontSans: '',
     fontMono: '',
   }));
 
-  const theme = themes.find((t) => t.id === state.themeId) ?? modernTheme;
+  const theme = themes.find((t) => t.id === state.themeId) ?? DEFAULT_THEME;
 
   // Keep the color pickers showing the active preset's colors. Token values
   // themselves are applied in previewStyle straight from the preset, so this
   // only syncs what the panel displays — and only for controls the user hasn't
   // taken over, whose own value must not be clobbered on a dark-mode flip.
   useEffect(() => {
-    const currentTheme = themes.find((t) => t.id === state.themeId) ?? modernTheme;
+    const currentTheme = themes.find((t) => t.id === state.themeId) ?? DEFAULT_THEME;
     const presetId = state.presetId;
     if (!presetId || !currentTheme.presets?.[presetId]) return;
     const preset = currentTheme.presets[presetId];
@@ -241,18 +233,8 @@ export function CustomizePage() {
   const previewStyle = useMemo(() => {
     const baseTokens = composeTokens(theme, state, isDark);
 
-    // Also sync surface tokens with color tokens for the preview
-    // (surface bg/border should match colors.bgBase/border when theme sets them)
-    if (baseTokens['colors.bgBase'] && !baseTokens['surface.bg'] && theme.id === 'modern') {
-      baseTokens['surface.bg'] = baseTokens['colors.bgBase'];
-    }
-    if (
-      baseTokens['colors.border'] &&
-      !baseTokens['surface.borderColor'] &&
-      theme.id === 'modern'
-    ) {
-      baseTokens['surface.borderColor'] = baseTokens['colors.border'];
-    }
+    const preset = state.presetId ? theme.presets?.[state.presetId] : undefined;
+    mirrorSurfacePins(theme.id, preset ? (isDark ? preset.dark : preset.light) : {}, baseTokens);
 
     // Resolve semantic keys → compiled CSS variable names
     const resolved = resolveTokens(baseTokens);
@@ -277,7 +259,7 @@ export function CustomizePage() {
   }, [theme, state.values, state.presetId, state.touched, state.fontSans, state.fontMono, isDark]);
 
   function handleThemeChange(themeId: string) {
-    const newTheme = themes.find((t) => t.id === themeId) ?? modernTheme;
+    const newTheme = themes.find((t) => t.id === themeId) ?? DEFAULT_THEME;
     const firstPreset = newTheme.presets ? Object.keys(newTheme.presets)[0] : null;
     setState({
       themeId,

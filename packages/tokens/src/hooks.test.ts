@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { hooks } from './hooks.stylex';
+import { swissTheme } from './themes/swiss';
 import { modernTheme } from './themes/modern';
 import { liquidGlassTheme } from './themes/liquid-glass';
 import { skeuomorphicTheme } from './themes/skeuomorphic';
@@ -17,13 +18,14 @@ import type { ThemeDefinition } from './themes/types';
  * hook values derive from, never read by components directly).
  */
 const themes: ThemeDefinition[] = [
+  swissTheme,
   modernTheme,
   liquidGlassTheme,
   skeuomorphicTheme,
   claymorphicTheme,
 ];
 
-const INTERNAL_PREFIXES = ['--mtx-skeu-'];
+const INTERNAL_PREFIXES = ['--mtx-skeu-', '--mtx-mod-'];
 
 const manifest = new Set<string>(Object.values(hooks as unknown as Record<string, string>));
 

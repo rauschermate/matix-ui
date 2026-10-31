@@ -29,6 +29,8 @@ import * as stylex from '@stylexjs/stylex';
 import type { Theme } from '@stylexjs/stylex';
 import { charts } from '../charts.stylex';
 import { colors } from '../colors.stylex';
+import { radii } from '../radii.stylex';
+import { shadows } from '../shadows.stylex';
 import { surface } from '../surface.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
@@ -45,30 +47,66 @@ export const modernCharts: Theme<typeof charts> = stylex.createTheme(charts, {
 });
 
 export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
+  bgBase: { default: '#fafafa', [DARK]: '#09090b' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#131316' },
+  fgBase: { default: '#09090b', [DARK]: '#f4f4f5' },
+  fgMuted: { default: '#71717b', [DARK]: '#9f9fa9' },
+  border: { default: '#e4e4e7', [DARK]: '#27272a' },
   primary: { default: '#18181b', [DARK]: '#fafafa' },
   onPrimary: { default: '#fafafa', [DARK]: '#09090b' },
   primaryHover: { default: '#3f3f46', [DARK]: '#e4e4e7' },
-  primaryActive: { default: '#52525b', [DARK]: '#d4d4d8' },
-  bgBase: { default: '#ffffff', [DARK]: '#09090b' },
-  bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b' },
-  fgBase: { default: '#09090b', [DARK]: '#fafafa' },
-  fgMuted: { default: '#71717a', [DARK]: '#a1a1aa' },
-  border: { default: '#e4e4e7', [DARK]: '#27272a' },
+  primaryActive: { default: '#52525c', [DARK]: '#d4d4d8' },
+});
+
+export const modernRadii: Theme<typeof radii> = stylex.createTheme(radii, {
+  sm: '5px',
+  md: '8px',
+  lg: '12px',
+  xl: '16px',
+  '2xl': '24px',
+});
+
+export const modernShadows: Theme<typeof shadows> = stylex.createTheme(shadows, {
+  xs: { default: '0 1px 2px 0 rgba(0, 0, 0, 0.05)', [DARK]: '0 1px 2px 0 rgba(0, 0, 0, 0.3)' },
+  sm: {
+    default: '0 0 1px 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+    [DARK]: '0 0 1px 0.5px rgba(255, 255, 255, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.3)',
+  },
+  md: {
+    default: '0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 4px 8px -2px rgba(0, 0, 0, 0.05)',
+    [DARK]: '0 2px 4px -1px rgba(0, 0, 0, 0.35), 0 4px 8px -2px rgba(0, 0, 0, 0.3)',
+  },
+  lg: {
+    default: '0 4px 8px -2px rgba(0, 0, 0, 0.06), 0 12px 20px -6px rgba(0, 0, 0, 0.06)',
+    [DARK]: '0 4px 8px -2px rgba(0, 0, 0, 0.4), 0 12px 20px -6px rgba(0, 0, 0, 0.35)',
+  },
+  xl: {
+    default: '0 8px 16px -4px rgba(0, 0, 0, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.04)',
+    [DARK]: '0 8px 16px -4px rgba(0, 0, 0, 0.45), 0 20px 25px -5px rgba(0, 0, 0, 0.35)',
+  },
 });
 
 export const modernSurface: Theme<typeof surface> = stylex.createTheme(surface, {
-  bg: { default: '#ffffff', [DARK]: '#09090b' },
-  bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b' },
+  bg: { default: '#ffffff', [DARK]: '#18181b' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#111114' },
   blur: 'none',
-  borderColor: { default: '#e4e4e7', [DARK]: '#27272a' },
+  borderColor: { default: 'rgba(10, 10, 10, 0.1)', [DARK]: 'rgba(255, 255, 255, 0.1)' },
   borderWidth: '1px',
-  shadow: 'none',
-  innerGlow: 'none',
+  shadow: {
+    default: '0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 0 1px 0.5px rgba(0, 0, 0, 0.06)',
+    [DARK]: '0 1px 2px 0 rgba(0, 0, 0, 0.32), 0 0 1px 0.5px rgba(255, 255, 255, 0.06)',
+  },
+  innerGlow: {
+    default: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.6)',
+    [DARK]: 'inset 0 1px 0 0 rgba(255, 255, 255, 0.06)',
+  },
 });
 
 /** Convenience tuple — spread into stylex.props(). */
 export const modernTokens: readonly [
   Theme<typeof charts>,
   Theme<typeof colors>,
+  Theme<typeof radii>,
+  Theme<typeof shadows>,
   Theme<typeof surface>,
-] = [modernCharts, modernColors, modernSurface];
+] = [modernCharts, modernColors, modernRadii, modernShadows, modernSurface];

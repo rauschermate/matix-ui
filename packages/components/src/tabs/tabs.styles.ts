@@ -3,6 +3,8 @@ import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { shadows } from '@matix/tokens/shadows.stylex';
+import { surface } from '@matix/tokens/surface.stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
@@ -79,14 +81,30 @@ export const styles = stylex.create({
   },
 
   // ── Pill variant ──────────────────────────────────────────────────
-  // Segmented-control look: light container with a raised active pill.
+  // Segmented-control look: a recessed container with a raised active pill.
+  //
+  // The container is a SURFACE, not a flat color. Reading surface.* is what
+  // lets a theme's own material carry it — Liquid Glass frosts the bar and
+  // blurs what sits behind it, Claymorphic sculpts it — instead of every
+  // theme getting the same grey. The default variant stays backgroundless in
+  // every theme; this is the one that earns a background.
 
   listPill: {
     alignSelf: 'flex-start',
-    backgroundColor: colors.bgSubtle,
-    borderBottomWidth: 0,
-    borderBottomStyle: 'none',
-    borderBottomColor: 'transparent',
+    // Assigned to BOTH properties, as every surface component does: the token
+    // holds a color in some themes and a gradient in others, and each property
+    // ignores the value it can't parse.
+    backgroundColor: surface.bgSubtle,
+    backgroundImage: `var(${hooks.tabsPillListImage}, ${String(surface.bgSubtle)})`,
+    // Its own blur hook, NOT surface.blur. A pill bar is control-scale, and
+    // glass themes hang a three-pass refraction filter off surface.blur — a
+    // lot of work for a 33px bar, whose rim would be too thin to read anyway.
+    backdropFilter: `var(${hooks.tabsPillListBackdrop}, none)`,
+    WebkitBackdropFilter: `var(${hooks.tabsPillListBackdrop}, none)`,
+    boxShadow: `var(${hooks.tabsPillListShadow}, none)`,
+    borderWidth: 0,
+    borderStyle: 'none',
+    borderColor: 'transparent',
     borderRadius: radii.lg,
     padding: spacing['1'],
     gap: spacing['1'],
@@ -104,10 +122,14 @@ export const styles = stylex.create({
     transition: 'color 100ms ease, background-color 100ms ease, box-shadow 100ms ease',
   },
 
+  // The raised pill sits ON the container, so it takes the surface's own
+  // foreground layer. Under Liquid Glass this is the lighter lens that reads
+  // as a second sheet of glass above the bar.
   tabPillSelected: {
     color: colors.fgBase,
-    backgroundColor: colors.bgBase,
+    backgroundColor: surface.bg,
+    backgroundImage: `var(${hooks.tabsPillImage}, ${String(surface.bg)})`,
     borderBottomColor: 'transparent',
-    boxShadow: shadows.sm,
+    boxShadow: `var(${hooks.tabsPillShadow}, ${String(shadows.sm)})`,
   },
 });

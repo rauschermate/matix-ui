@@ -66,11 +66,11 @@ ask again. Do not start Phase 2 before you have both answers.
 system, or adopt a matix theme?"
 
 - **Keep the current look.** Phase 3 builds a matix theme from the old tokens.
-- **Adopt a matix theme.** Ask which one: Modern (default, no extra setup), Liquid
-  Glass, Skeuomorphic, or Claymorphic. Offer the optional configuration: primary
+- **Adopt a matix theme.** Ask which one: Swiss (default, no extra setup), Modern,
+  Liquid Glass, Skeuomorphic, or Claymorphic. Offer the optional configuration: primary
   color, border radius, density (compact, regular, comfortable), and dark mode
   strategy (follow the OS, a manual toggle, or both).
-- **Configure.** Modern with the user's own seeds, radius, and density.
+- **Configure.** Swiss with the user's own seeds, radius, and density.
 
 **Question 2 — Scope.** "Do you want to migrate the whole codebase, a part of it, or
 test one component first?"

@@ -2,11 +2,11 @@
 
 The answer to Question 1 decides this phase.
 
-| Answer                | What you build                                                        |
-| --------------------- | --------------------------------------------------------------------- |
-| Keep the current look | A custom theme from the old tokens (Path A)                           |
-| Adopt a matix theme   | The bundled theme, plus optional seeds, radius, density (Path B)      |
-| Configure             | Modern with the user's seeds, radius, density, dark strategy (Path C) |
+| Answer                | What you build                                                       |
+| --------------------- | -------------------------------------------------------------------- |
+| Keep the current look | A custom theme from the old tokens (Path A)                          |
+| Adopt a matix theme   | The bundled theme, plus optional seeds, radius, density (Path B)     |
+| Configure             | Swiss with the user's seeds, radius, density, dark strategy (Path C) |
 
 Read `00-matix-api.md` § Tokens first.
 
@@ -234,11 +234,12 @@ system ignores these variables.
 
 ## Path B — adopt a matix theme
 
-### Modern
+### Swiss
 
-Nothing to do. Optional seeds, radius, and density as in Path C.
+Nothing to do: the base tokens are the Swiss theme. Optional seeds, radius, and
+density as in Path C.
 
-### Liquid Glass, Skeuomorphic, Claymorphic
+### Modern, Liquid Glass, Skeuomorphic, Claymorphic
 
 ```tsx
 import '@matix/tokens/themes/skeuomorphic.css';
@@ -252,7 +253,7 @@ Both halves are required: the stylesheet sets the `--mtx-*` hooks, the token tup
 the StyleX variables. Import the `.theme` module by its exact path. Liquid Glass needs
 `backdrop-filter`; it degrades to a flat surface where that is missing.
 
-## Path C — configure Modern
+## Path C — configure Swiss
 
 Create `src/theme/matix-theme.stylex.ts` with only the groups the user asked for:
 

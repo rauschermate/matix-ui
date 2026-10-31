@@ -39,7 +39,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const themesDir = join(root, 'packages/tokens/src/themes');
 
 /** Theme modules to scan. A theme without `hooks` is skipped. */
-const THEME_MODULES = ['modern', 'liquid-glass', 'skeuomorphic', 'claymorphic'];
+const THEME_MODULES = ['swiss', 'modern', 'liquid-glass', 'skeuomorphic', 'claymorphic'];
 
 const BANNER = `/**
  * GENERATED FILE — DO NOT EDIT.
@@ -176,6 +176,33 @@ function renderTheme(theme, moduleName) {
 
   const tupleType = used.map((g) => `Theme<typeof ${g}>`).join(', ');
 
+  // A theme with no `hooks` map ships no stylesheet, so telling the reader to
+  // import one hands them a module that was never written. Swiss is the case:
+  // it leaves every component hook at its default, and these token overrides
+  // ARE the whole theme.
+  const usage = theme.hooks
+    ? ` * Apply it alongside the stylesheet, on the same element or an ancestor —
+ * both are needed, and the values here reference variables the stylesheet
+ * defines:
+ *
+ *   import '@matix/tokens/themes/${theme.id}.css';
+ *   import { ${name}Tokens } from '@matix/tokens/themes/${theme.id}.theme';
+ *
+ *   <div data-theme="${theme.id}" {...stylex.props(...${name}Tokens)}>
+ *
+ * The \`data-theme\` attribute activates the stylesheet's \`--mtx-*\` hooks;
+ * the class activates these token overrides. Dark mode follows
+ * \`prefers-color-scheme\`, as the base tokens do.`
+    : ` * This theme sets no \`--mtx-*\` component hooks, so it ships no stylesheet
+ * and there is nothing to import alongside — these token overrides are the
+ * whole theme. Apply them on the element or an ancestor:
+ *
+ *   import { ${name}Tokens } from '@matix/tokens/themes/${theme.id}.theme';
+ *
+ *   <div {...stylex.props(...${name}Tokens)}>
+ *
+ * Dark mode follows \`prefers-color-scheme\`, as the base tokens do.`;
+
   return `/**
  * GENERATED FILE — DO NOT EDIT.
  *
@@ -187,18 +214,7 @@ function renderTheme(theme, moduleName) {
  * compile time. Surface components (Card, Dialog, Popover, Menu, Toast,
  * Drawer, Select) read those tokens, so without this they stay unthemed.
  *
- * Apply it alongside the stylesheet, on the same element or an ancestor —
- * both are needed, and the values here reference variables the stylesheet
- * defines:
- *
- *   import '@matix/tokens/themes/${theme.id}.css';
- *   import { ${name}Tokens } from '@matix/tokens/themes/${theme.id}.theme';
- *
- *   <div data-theme="${theme.id}" {...stylex.props(...${name}Tokens)}>
- *
- * The \`data-theme\` attribute activates the stylesheet's \`--mtx-*\` hooks;
- * the class activates these token overrides. Dark mode follows
- * \`prefers-color-scheme\`, as the base tokens do.
+${usage}
  *
  * Note: createTheme has strict static analysis — import this module directly,
  * never through a barrel, or the compiler won't resolve it.
