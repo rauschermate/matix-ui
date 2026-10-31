@@ -8,12 +8,22 @@ import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
 import { ColorScales } from './color-scales';
 import { useIsDark } from '@/lib/use-is-dark';
-import { SITE_THEMES, DEFAULT_THEME_ID, mirrorSurfacePins } from '@/lib/site-themes';
+import {
+  SITE_THEMES,
+  DEFAULT_THEME_ID,
+  mirrorSurfacePins,
+  normalizeThemeId,
+} from '@/lib/site-themes';
 
 // ── Available themes ────────────────────────────────────────────────────────
 
 const themes = SITE_THEMES;
 const DEFAULT_THEME = themes.find((t) => t.id === DEFAULT_THEME_ID) ?? themes[0];
+
+const hookNames = (theme: ThemeDefinition) =>
+  theme.hooks ? [...Object.keys(theme.hooks.base), ...Object.keys(theme.hooks.dark ?? {})] : [];
+
+const ALL_HOOKS = new Set(themes.flatMap(hookNames));
 
 // ── Web fonts ───────────────────────────────────────────────────────────────
 
@@ -191,6 +201,11 @@ export function CustomizePage() {
 
   const theme = themes.find((t) => t.id === state.themeId) ?? DEFAULT_THEME;
 
+  useEffect(() => {
+    const siteThemeId = normalizeThemeId(document.documentElement.dataset.theme);
+    if (siteThemeId !== DEFAULT_THEME_ID) handleThemeChange(siteThemeId);
+  }, []);
+
   // Keep the color pickers showing the active preset's colors. Token values
   // themselves are applied in previewStyle straight from the preset, so this
   // only syncs what the panel displays — and only for controls the user hasn't
@@ -254,6 +269,13 @@ export function CustomizePage() {
     if (baseTokens['colors.fgBase']) resolved['--fg-base'] = baseTokens['colors.fgBase'];
     if (baseTokens['colors.fgMuted']) resolved['--fg-muted'] = baseTokens['colors.fgMuted'];
     if (baseTokens['colors.border']) resolved['--border'] = baseTokens['colors.border'];
+
+    // Custom properties inherit, so the site theme's hooks on <html> reach into
+    // the preview. `initial` drops a hook back to the component's fallback.
+    const owned = new Set(hookNames(theme));
+    for (const hook of ALL_HOOKS) {
+      if (!owned.has(hook)) resolved[hook] = 'initial';
+    }
 
     return resolved;
   }, [theme, state.values, state.presetId, state.touched, state.fontSans, state.fontMono, isDark]);
