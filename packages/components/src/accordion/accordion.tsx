@@ -56,10 +56,19 @@ function AccordionTrigger({ sx: overrideSx, children, ...props }: AccordionTrigg
           overrideSx,
         ).className
       }
+      render={(renderProps, state) => (
+        <button {...renderProps}>
+          {renderProps.children}
+          <ChevronDownIcon
+            size={16}
+            data-accordion-icon
+            {...stylex.props(styles.icon, state.open && styles.iconOpen)}
+          />
+        </button>
+      )}
       {...props}
     >
       {children}
-      <ChevronDownIcon size={16} data-accordion-icon {...stylex.props(styles.icon)} />
     </AccordionPrimitive.Trigger>
   );
 }
