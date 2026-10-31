@@ -52,6 +52,9 @@ export const styles = stylex.create({
   },
 
   // ── Variants ──
+  // Solid states fall back to the solid rest hook BEFORE the base state hook: a
+  // theme that styles solid on its own (Clay, Skeuomorphic) keeps its states in
+  // that family, and a theme that only sets base hooks (Modern) still gets them.
   solid: {
     backgroundColor: {
       default: colors.primary,
@@ -61,13 +64,13 @@ export const styles = stylex.create({
     color: colors.onPrimary,
     backgroundImage: {
       default: `var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none))`,
-      ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
-      ':active': `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
+      ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none))))`,
+      ':active': `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImageActive}, var(${hooks.btnImage}, none))))`,
     },
     boxShadow: {
       default: `var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none))`,
-      ':hover': `var(${hooks.btnSolidShadowHover}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
-      ':active': `var(${hooks.btnSolidShadowActive}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
+      ':hover': `var(${hooks.btnSolidShadowHover}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none))))`,
+      ':active': `var(${hooks.btnSolidShadowActive}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadowActive}, var(${hooks.btnShadow}, none))))`,
     },
   },
   // Variants expose per-variant `--mtx-btn-<variant>-*` hooks. Each hook falls
