@@ -1,4 +1,6 @@
 import { CodeBlock } from '@/components/code-block';
+import { Table } from '@matix/components/table';
+import { Separator } from '@matix/components/separator';
 
 export const metadata = {
   title: 'For Platform Teams — matix/ui',
@@ -45,7 +47,7 @@ export default function ForPlatformTeamsPage() {
           </li>
         </ol>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">
           1. Constraining the <code className="md-inline-code">sx</code> Prop
@@ -158,7 +160,7 @@ interface DSCardProps {
           fit their layout, but cannot touch any visual property.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">2. Token Lockdown</h2>
         <p className="md-p">
@@ -241,7 +243,7 @@ module.exports = {
 };
 `}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">3. Variant Restriction</h2>
         <p className="md-p">
@@ -311,7 +313,7 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
           they get a TypeScript error immediately — before any code review, before any CI run.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">
           4. TypeScript <code className="md-inline-code">satisfies</code> Audit Pattern
@@ -408,7 +410,7 @@ tsc --noEmit --project packages/design-system/tsconfig.json
 # No runtime cost. No test runner overhead.
 `}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Full Example: A Complete Platform Button Wrapper</h2>
         <p className="md-p">
@@ -495,51 +497,51 @@ export function Button({
 }
 `}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Summary</h2>
         <div className="md-table-wrap">
-          <table className="md-table">
-            <thead>
-              <tr>
-                <th className="md-th">Pattern</th>
-                <th className="md-th">What it prevents</th>
-                <th className="md-th">How it's enforced</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="md-td">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Pattern</Table.Header>
+                <Table.Header>What it prevents</Table.Header>
+                <Table.Header>How it's enforced</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>
                   <code className="md-inline-code">StyleXStylesWithout&lt;&gt;</code>
-                </td>
-                <td className="md-td">Overriding locked visual properties</td>
-                <td className="md-td">TypeScript compile error</td>
-              </tr>
-              <tr>
-                <td className="md-td">Token lockdown</td>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>Overriding locked visual properties</Table.Cell>
+                <Table.Cell>TypeScript compile error</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Token lockdown</Table.Cell>
+                <Table.Cell>
                   Ad-hoc <code className="md-inline-code">createTheme()</code> calls
-                </td>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>
                   ESLint <code className="md-inline-code">no-restricted-imports</code>
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Variant restriction</td>
-                <td className="md-td">Using unsanctioned component variants</td>
-                <td className="md-td">TypeScript compile error</td>
-              </tr>
-              <tr>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Variant restriction</Table.Cell>
+                <Table.Cell>Using unsanctioned component variants</Table.Cell>
+                <Table.Cell>TypeScript compile error</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
                   <code className="md-inline-code">satisfies</code> audit
-                </td>
-                <td className="md-td">API surface drift over time</td>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>API surface drift over time</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">tsc --noEmit</code> in CI
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
         <p className="md-p">
           All four patterns enforce at compile time. No runtime checks, no custom ESLint plugins to

@@ -22,8 +22,12 @@
 
 import { highlight } from '@/lib/highlight';
 import { demoRegistry, type Demo } from '@/demos/registry';
+import { Code } from '@matix/components/code';
+import { Separator } from '@matix/components/separator';
+import { Table } from '@matix/components/table';
 import { ComponentPreview } from './component-preview';
 import { CopyButton } from './copy-button';
+import { styles as codeBlockStyles } from './code-block.styles';
 
 // ── Inline + block helpers ──────────────────────────────────────────────────
 
@@ -86,6 +90,8 @@ function isTableSeparator(line: string | undefined): boolean {
 
 type Block =
   | { kind: 'html'; html: string }
+  | { kind: 'hr' }
+  | { kind: 'table'; head: string[]; rows: string[][] }
   | { kind: 'code'; code: string; lang: string }
   | { kind: 'demo'; demo: Demo };
 
@@ -173,7 +179,7 @@ function parseBlocks(source: string, slug: string): ParsedBlocks {
 
     // Horizontal rule.
     if (/^---+$/.test(line.trim())) {
-      blocks.push({ kind: 'html', html: '<hr class="md-hr" />' });
+      blocks.push({ kind: 'hr' });
       i++;
       continue;
     }
@@ -201,16 +207,10 @@ function parseBlocks(source: string, slug: string): ParsedBlocks {
         rows.push(splitTableRow(lines[i]));
         i++;
       }
-      const head = headerCells.map((c) => `<th class="md-th">${parseInline(c)}</th>`).join('');
-      const body = rows
-        .map(
-          (row) =>
-            `<tr>${row.map((c) => `<td class="md-td">${parseInline(c)}</td>`).join('')}</tr>`,
-        )
-        .join('');
       blocks.push({
-        kind: 'html',
-        html: `<div class="md-table-wrap"><table class="md-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`,
+        kind: 'table',
+        head: headerCells.map(parseInline),
+        rows: rows.map((row) => row.map(parseInline)),
       });
       continue;
     }
@@ -287,9 +287,9 @@ function StaticCode({ code, lang }: { code: string; lang: string }) {
   const html = highlight(code, lang);
   return (
     <div className="md-code-block">
-      <pre className="md-pre">
-        <code dangerouslySetInnerHTML={{ __html: html }} />
-      </pre>
+      <Code.Block sx={codeBlockStyles.block}>
+        <span dangerouslySetInnerHTML={{ __html: html }} />
+      </Code.Block>
       <CopyButton text={code} />
     </div>
   );
@@ -298,6 +298,31 @@ function StaticCode({ code, lang }: { code: string; lang: string }) {
 interface MdxContentProps {
   source: string;
   slug: string;
+}
+
+function MdTable({ head, rows }: { head: string[]; rows: string[][] }) {
+  return (
+    <div className="md-table-wrap">
+      <Table>
+        <Table.Head>
+          <Table.Row>
+            {head.map((html, i) => (
+              <Table.Header key={i} dangerouslySetInnerHTML={{ __html: html }} />
+            ))}
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {rows.map((row, r) => (
+            <Table.Row key={r}>
+              {row.map((html, c) => (
+                <Table.Cell key={c} dangerouslySetInnerHTML={{ __html: html }} />
+              ))}
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </div>
+  );
 }
 
 export function MdxContent({ source, slug }: MdxContentProps) {
@@ -324,6 +349,8 @@ export function MdxContent({ source, slug }: MdxContentProps) {
         if (block.kind === 'demo') return <DemoBlock key={i} demo={block.demo} />;
         if (block.kind === 'code')
           return <StaticCode key={i} code={block.code} lang={block.lang} />;
+        if (block.kind === 'hr') return <Separator key={i} spacing="xl" />;
+        if (block.kind === 'table') return <MdTable key={i} head={block.head} rows={block.rows} />;
         return <div key={i} dangerouslySetInnerHTML={{ __html: block.html }} />;
       })}
 

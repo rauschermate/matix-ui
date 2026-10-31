@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CodeBlock } from '@/components/code-block';
 import { LiveScales } from './live-scales';
+import { Table } from '@matix/components/table';
 
 export const metadata: Metadata = {
   title: 'Color — matix/ui',
@@ -61,38 +62,38 @@ export default function ColorPage() {
           wasted. So the seed anchors at the end it already occupies.
         </p>
         <div className="md-table-wrap">
-          <table className="md-table">
-            <thead>
-              <tr>
-                <th className="md-th">Seed</th>
-                <th className="md-th">Anchors at</th>
-                <th className="md-th">Ramp runs</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="md-td">Mid-tone</td>
-                <td className="md-td">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Seed</Table.Header>
+                <Table.Header>Anchors at</Table.Header>
+                <Table.Header>Ramp runs</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>Mid-tone</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">500</code>
-                </td>
-                <td className="md-td">Both ways from the seed</td>
-              </tr>
-              <tr>
-                <td className="md-td">Near-black (L &lt; 0.3)</td>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>Both ways from the seed</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Near-black (L &lt; 0.3)</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">950</code>
-                </td>
-                <td className="md-td">Lightens away from the seed</td>
-              </tr>
-              <tr>
-                <td className="md-td">Near-white (L &gt; 0.9, low chroma)</td>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>Lightens away from the seed</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Near-white (L &gt; 0.9, low chroma)</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">50</code>
-                </td>
-                <td className="md-td">Darkens away from the seed</td>
-              </tr>
-            </tbody>
-          </table>
+                </Table.Cell>
+                <Table.Cell>Darkens away from the seed</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
         <p className="md-p">
           Chroma gates the light end deliberately. A vivid yellow sits around L 0.90 but is nowhere
@@ -107,42 +108,42 @@ export default function ColorPage() {
           deeper and more reliable to put text on. Interactive states continue along the ramp.
         </p>
         <div className="md-table-wrap">
-          <table className="md-table">
-            <thead>
-              <tr>
-                <th className="md-th">Token</th>
-                <th className="md-th">Light</th>
-                <th className="md-th">Dark</th>
-                <th className="md-th">Painted by</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="md-td">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Token</Table.Header>
+                <Table.Header>Light</Table.Header>
+                <Table.Header>Dark</Table.Header>
+                <Table.Header>Painted by</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>
                   <code className="md-inline-code">primary</code>
-                </td>
-                <td className="md-td">600</td>
-                <td className="md-td">400</td>
-                <td className="md-td">Solid button and badge fill, checked control, focus ring</td>
-              </tr>
-              <tr>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>600</Table.Cell>
+                <Table.Cell>400</Table.Cell>
+                <Table.Cell>Solid button and badge fill, checked control, focus ring</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
                   <code className="md-inline-code">primaryHover</code>
-                </td>
-                <td className="md-td">700</td>
-                <td className="md-td">300</td>
-                <td className="md-td">Solid button on hover</td>
-              </tr>
-              <tr>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>700</Table.Cell>
+                <Table.Cell>300</Table.Cell>
+                <Table.Cell>Solid button on hover</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
                   <code className="md-inline-code">primaryActive</code>
-                </td>
-                <td className="md-td">800</td>
-                <td className="md-td">200</td>
-                <td className="md-td">Solid button while pressed</td>
-              </tr>
-            </tbody>
-          </table>
+                </Table.Cell>
+                <Table.Cell>800</Table.Cell>
+                <Table.Cell>200</Table.Cell>
+                <Table.Cell>Solid button while pressed</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
         <p className="md-p">
           In dark appearance the button sits <em>lighter</em> than the seed rather than darker,
