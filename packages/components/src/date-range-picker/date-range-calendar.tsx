@@ -1,11 +1,21 @@
 'use client';
 
-import { forwardRef, useCallback, useMemo, useState, type KeyboardEvent } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {
   addDays,
   addMonths,
   buildMonthGrid,
+  clampToMonth,
+  findEnabledDate,
   formatLongDate,
   formatMonthYear,
   getWeekdayLabels,
@@ -62,10 +72,6 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
     const selected = isControlled ? (value ?? EMPTY_RANGE) : internalValue;
 
     const today = useMemo(() => startOfDay(new Date()), []);
-    const anchorDate = selected.from ?? today;
-    const [viewMonth, setViewMonth] = useState<Date>(() => startOfMonth(anchorDate));
-    const [focusedDate, setFocusedDate] = useState<Date>(() => selected.from ?? today);
-
     const isDisabled = useCallback(
       (date: Date): boolean => {
         if (minDate && isBefore(date, minDate)) return true;
@@ -75,6 +81,21 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
       },
       [minDate, maxDate, isDateDisabled],
     );
+
+    const [focusedDate, setFocusedDate] = useState<Date>(() =>
+      findEnabledDate(selected.from ?? today, isDisabled),
+    );
+    const [viewMonth, setViewMonth] = useState<Date>(() =>
+      startOfMonth(selected.from ?? focusedDate),
+    );
+    const shouldFocusRef = useRef(false);
+    const gridRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+      if (!shouldFocusRef.current) return;
+      shouldFocusRef.current = false;
+      gridRef.current?.querySelector<HTMLButtonElement>('[tabindex="0"]')?.focus();
+    }, [focusedDate]);
 
     const commit = useCallback(
       (next: DateRange) => {
@@ -132,11 +153,18 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
             return;
         }
         event.preventDefault();
+        shouldFocusRef.current = true;
         setFocusedDate(next);
         if (!isSameMonth(next, viewMonth)) setViewMonth(startOfMonth(next));
       },
       [focusedDate, viewMonth, pick],
     );
+
+    const changeMonth = (delta: number) => {
+      const month = addMonths(viewMonth, delta);
+      setViewMonth(month);
+      setFocusedDate(findEnabledDate(clampToMonth(focusedDate, month), isDisabled, month));
+    };
 
     const wso = weekStartsOn;
     const weekdayLabels = useMemo(() => getWeekdayLabels(wso), [wso]);
@@ -157,7 +185,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
           <button
             type="button"
             aria-label="Previous month"
-            onClick={() => setViewMonth(addMonths(viewMonth, -1))}
+            onClick={() => changeMonth(-1)}
             {...stylex.props(styles.navButton)}
           >
             <ChevronLeftIcon size={14} />
@@ -168,7 +196,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
           <button
             type="button"
             aria-label="Next month"
-            onClick={() => setViewMonth(addMonths(viewMonth, 1))}
+            onClick={() => changeMonth(1)}
             {...stylex.props(styles.navButton)}
           >
             <ChevronRightIcon size={14} />
@@ -176,62 +204,72 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
         </div>
 
         <div
+          ref={gridRef}
           role="grid"
           aria-label={ariaLabel}
           onKeyDown={handleKeyDown}
           {...stylex.props(styles.grid)}
         >
-          {weekdayLabels.map((label) => (
-            <div
-              key={label}
-              role="columnheader"
-              aria-label={label}
-              {...stylex.props(styles.weekday)}
-            >
-              {label.slice(0, 2)}
+          <div role="row" {...stylex.props(styles.row)}>
+            {weekdayLabels.map((label) => (
+              <div
+                key={label}
+                role="columnheader"
+                aria-label={label}
+                {...stylex.props(styles.weekday)}
+              >
+                {label.slice(0, 2)}
+              </div>
+            ))}
+          </div>
+
+          {Array.from({ length: Math.ceil(cells.length / 7) }, (_, w) => (
+            <div role="row" key={w} {...stylex.props(styles.row)}>
+              {cells.slice(w * 7, w * 7 + 7).map((date) => {
+                const outside = !isSameMonth(date, viewMonth);
+                const isToday = isSameDay(date, today);
+                const disabled = isDisabled(date);
+                const focused = isSameDay(date, focusedDate);
+                const isStart = rangeStart != null && isSameDay(date, rangeStart);
+                const isEnd = rangeEnd != null && isSameDay(date, rangeEnd);
+                const inRange = isInRange(date, rangeStart, rangeEnd) && !isStart && !isEnd;
+                const singleEndpoint =
+                  rangeStart != null &&
+                  rangeEnd != null &&
+                  isSameDay(rangeStart, rangeEnd) &&
+                  isStart;
+
+                return (
+                  <button
+                    key={date.toISOString()}
+                    type="button"
+                    role="gridcell"
+                    tabIndex={focused ? 0 : -1}
+                    aria-label={formatLongDate(date)}
+                    aria-selected={isStart || isEnd}
+                    aria-disabled={disabled || undefined}
+                    disabled={disabled}
+                    onClick={() => pick(date)}
+                    onMouseEnter={() => setHover(date)}
+                    onMouseLeave={() => setHover(null)}
+                    onFocus={() => setFocusedDate(date)}
+                    {...stylex.props(
+                      styles.cell,
+                      outside && styles.cellOutside,
+                      isToday && !isStart && !isEnd && styles.cellToday,
+                      inRange && styles.cellInRange,
+                      isStart && !singleEndpoint && styles.cellRangeStart,
+                      isEnd && !singleEndpoint && styles.cellRangeEnd,
+                      singleEndpoint && styles.cellRangeSingle,
+                      disabled && styles.cellDisabled,
+                    )}
+                  >
+                    {date.getDate()}
+                  </button>
+                );
+              })}
             </div>
           ))}
-
-          {cells.map((date) => {
-            const outside = !isSameMonth(date, viewMonth);
-            const isToday = isSameDay(date, today);
-            const disabled = isDisabled(date);
-            const focused = isSameDay(date, focusedDate);
-            const isStart = rangeStart != null && isSameDay(date, rangeStart);
-            const isEnd = rangeEnd != null && isSameDay(date, rangeEnd);
-            const inRange = isInRange(date, rangeStart, rangeEnd) && !isStart && !isEnd;
-            const singleEndpoint =
-              rangeStart != null && rangeEnd != null && isSameDay(rangeStart, rangeEnd) && isStart;
-
-            return (
-              <button
-                key={date.toISOString()}
-                type="button"
-                role="gridcell"
-                tabIndex={focused ? 0 : -1}
-                aria-label={formatLongDate(date)}
-                aria-selected={isStart || isEnd}
-                aria-disabled={disabled || undefined}
-                disabled={disabled}
-                onClick={() => pick(date)}
-                onMouseEnter={() => setHover(date)}
-                onMouseLeave={() => setHover(null)}
-                onFocus={() => setFocusedDate(date)}
-                {...stylex.props(
-                  styles.cell,
-                  outside && styles.cellOutside,
-                  isToday && !isStart && !isEnd && styles.cellToday,
-                  inRange && styles.cellInRange,
-                  isStart && !singleEndpoint && styles.cellRangeStart,
-                  isEnd && !singleEndpoint && styles.cellRangeEnd,
-                  singleEndpoint && styles.cellRangeSingle,
-                  disabled && styles.cellDisabled,
-                )}
-              >
-                {date.getDate()}
-              </button>
-            );
-          })}
         </div>
       </div>
     );

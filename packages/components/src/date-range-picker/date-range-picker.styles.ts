@@ -113,9 +113,14 @@ export const styles = stylex.create({
   },
 
   grid: {
+    display: 'flex',
+    flexDirection: 'column',
+    rowGap: '2px',
+  },
+
+  row: {
     display: 'grid',
     gridTemplateColumns: 'repeat(7, 32px)',
-    rowGap: '2px',
   },
 
   weekday: {
