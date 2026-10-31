@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import Link from 'next/link';
 import { Button } from '@matix/components/button';
 import { AppearanceSwitcher } from './appearance-switcher';
@@ -50,9 +49,7 @@ export function SiteHeader() {
           <span className="site-header-appearance">
             <AppearanceSwitcher />
           </span>
-          <Suspense>
-            <GitHubStars />
-          </Suspense>
+          <GitHubStars />
           <span className="site-header-customize">
             <Button size="sm" nativeButton={false} render={<Link href="/customize" />}>
               Customize

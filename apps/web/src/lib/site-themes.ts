@@ -4,15 +4,21 @@ import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
 import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
 import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
+import { visibleThemes } from '@/lib/feature-flags';
 
-/** The themes the picker and the customize page both offer. */
-export const SITE_THEMES: ThemeDefinition[] = [
+/**
+ * The themes this build offers: the picker, the customize page and the
+ * layout's pre-paint allowlist all read this one list. The experimental-theme
+ * flag is applied here, once, so a production build cannot offer a theme in
+ * one place and hide it in another.
+ */
+export const SITE_THEMES: ThemeDefinition[] = visibleThemes([
   swissTheme,
   modernTheme,
   liquidGlassTheme,
   skeuomorphicTheme,
   claymorphicTheme,
-];
+]);
 
 export const DEFAULT_THEME_ID = swissTheme.id;
 

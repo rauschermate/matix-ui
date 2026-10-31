@@ -132,6 +132,21 @@ export function LoginCard() {
 }
 ```
 
+## Migrate to matix
+
+Moving from shadcn/ui, Material UI, Ant Design, Chakra, Mantine, Radix Themes, HeroUI,
+Bootstrap, Tailwind, Emotion, or styled-components? The `matix-migrate` agent skill in
+[`skills/`](skills/) does the work: it detects the current system, asks whether to keep the
+look or adopt a matix theme and how much to migrate, sets up StyleX, maps tokens, converts
+components one by one, and reports the bundle before and after.
+
+```bash
+npx skills add rauschermate/matix-ui --skill matix-migrate
+```
+
+Then tell your agent "Migrate this app to matix/ui". The docs page **Getting Started →
+Migrate to matix** has copy-and-paste prompts per source system.
+
 ## Theming
 
 All visual tokens are defined with StyleX `defineVars` and can be overridden with `stylex.createTheme()`.
@@ -173,6 +188,26 @@ Token categories: `seeds`, `colors`, `spacing`, `radii`, `typography`, `motion`,
 
 Use the interactive [Customize](http://localhost:3001/customize) page in the docs to
 preview matix themes and token changes.
+
+### Experimental themes
+
+The Liquid Glass, Skeuomorphic and Claymorphic themes are not ready yet. A feature
+flag keeps these three experimental themes out of production. The docs site offers
+all five themes in development and only Swiss and Modern in a production build. The
+theme picker hides itself when one theme remains.
+
+To show the experimental themes in a production build, set the environment variable
+before `turbo build`:
+
+```bash
+NEXT_PUBLIC_MATIX_EXPERIMENTAL_THEMES=1
+```
+
+Next.js inlines the value at build time, so a bundle keeps the setting it was built
+with.
+
+The flag lives in `apps/web/src/lib/feature-flags.ts` and controls the docs site
+only. `@matix/tokens` still exports every theme.
 
 ## Architecture
 

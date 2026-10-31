@@ -1,5 +1,3 @@
-'use client';
-
 import { Button } from '@matix/components/button';
 import { Logo } from '@/components/logo';
 

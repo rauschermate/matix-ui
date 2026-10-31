@@ -3,6 +3,7 @@
 import { Dialog } from '@matix/components/dialog';
 import { Button } from '@matix/components/button';
 import { Input } from '@matix/components/input';
+import { Form } from '@matix/components/form';
 
 export function DialogDefault() {
   return (
@@ -45,17 +46,15 @@ export function DialogWithForm() {
           <Dialog.Close />
           <Dialog.Title>Edit Profile</Dialog.Title>
           <Dialog.Description>Make changes to your profile here.</Dialog.Description>
-          <form onSubmit={(e) => e.preventDefault()} style={{ marginTop: 16 }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <Input placeholder="Name" />
-              <Input placeholder="Email" type="email" />
-            </div>
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 16 }}>
+          <Form onSubmit={(e) => e.preventDefault()}>
+            <Input placeholder="Name" />
+            <Input placeholder="Email" type="email" />
+            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
               <Button type="submit" variant="solid" size="sm">
                 Save
               </Button>
             </div>
-          </form>
+          </Form>
         </Dialog.Popup>
       </Dialog.Portal>
     </Dialog.Root>
@@ -68,11 +67,11 @@ export const DialogWithFormCode = `<Dialog.Root>
     <Dialog.Popup>
       <Dialog.Title>Edit Profile</Dialog.Title>
       <Dialog.Description>Make changes to your profile here.</Dialog.Description>
-      <form>
+      <Form onSubmit={(e) => e.preventDefault()}>
         <Input placeholder="Name" />
         <Input placeholder="Email" type="email" />
         <Button type="submit">Save</Button>
-      </form>
+      </Form>
     </Dialog.Popup>
   </Dialog.Portal>
 </Dialog.Root>`;

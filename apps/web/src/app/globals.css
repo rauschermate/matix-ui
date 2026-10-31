@@ -1135,52 +1135,6 @@ h4 {
   --mtx-table-code-border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* Hand-rolled <button> chrome inside a block demo (nav rails, which deliberately
-   are not matix Buttons) consumes the base button hooks a theme sets, so it
-   picks up the theme's surface treatment without a per-theme selector. Inert
-   (none) when a theme sets no hooks.
-
-   Scoped to the demo frame ON PURPOSE. Unscoped, this painted every bare
-   <button> on the site — and Base UI renders component internals as bare
-   buttons, so Tabs triggers and the Select trigger were wearing the raised
-   button material in every theme that defines one. A tab is not a button; it
-   has no background of its own and must not inherit one. Themed matix Buttons
-   carry [data-variant] and were already excluded. */
-.block-preview-frame button:not([data-variant]) {
-  background-image: var(--mtx-btn-image, none);
-  box-shadow: var(--mtx-btn-shadow, none);
-  backdrop-filter: var(--mtx-btn-backdrop-filter, none);
-  -webkit-backdrop-filter: var(--mtx-btn-backdrop-filter, none);
-  transform: var(--mtx-btn-transform, none);
-}
-
-/* Only themes that define --mtx-btn-border restyle such a button's border;
-   Swiss/Liquid Glass leave the element's own border intact. (Applying it in the
-   base rule with a `revert` fallback reverted to the UA button border instead.) */
-:root[data-theme='skeuomorphic'] .block-preview-frame button:not([data-variant]),
-.customize-preview-skeuomorphic .block-preview-frame button:not([data-variant]),
-:root[data-theme='claymorphic'] .block-preview-frame button:not([data-variant]),
-.customize-preview-clay .block-preview-frame button:not([data-variant]) {
-  border: var(--mtx-btn-border);
-}
-
-.block-preview-frame button:not([data-variant]):hover {
-  background-image: var(--mtx-btn-image-hover, var(--mtx-btn-image, none));
-  box-shadow: var(--mtx-btn-shadow-hover, var(--mtx-btn-shadow, none));
-  backdrop-filter: var(--mtx-btn-backdrop-filter-hover, var(--mtx-btn-backdrop-filter, none));
-  -webkit-backdrop-filter: var(
-    --mtx-btn-backdrop-filter-hover,
-    var(--mtx-btn-backdrop-filter, none)
-  );
-  transform: var(--mtx-btn-transform-hover, var(--mtx-btn-transform, none));
-}
-
-.block-preview-frame button:not([data-variant]):active {
-  background-image: var(--mtx-btn-image-active, var(--mtx-btn-image, none));
-  box-shadow: var(--mtx-btn-shadow-active, var(--mtx-btn-shadow, none));
-  transform: var(--mtx-btn-transform-active, var(--mtx-btn-transform, none));
-}
-
 /* ── Skeuomorphic Theme ───────────────────────────────────────────────────────── */
 
 .customize-preview-skeuomorphic,
@@ -1231,14 +1185,6 @@ h4 {
 }
 
 /* ── Customize: colour scales ──────────────────────────────────────────────── */
-
-/* Sits outside .customize-preview-grid, so it has to repeat the grid's width
-   constraint to line up with the sections below it. The bottom margin stands
-   in for the gap it would have inherited as a grid child. */
-.customize-scales {
-  max-width: 720px;
-  margin: 0 auto 24px;
-}
 
 .customize-scale + .customize-scale {
   margin-top: 20px;
@@ -1905,114 +1851,6 @@ h4 {
   border: var(--mtx-table-code-border, none);
   padding: 2px 6px;
   border-radius: 4px;
-}
-
-/* ── Landing Page ──────────────────────────────────────────────────────────── */
-
-.hero {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 100px 24px 80px;
-  text-align: center;
-}
-
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 9999px;
-  border: 1px solid var(--border);
-  font-size: 13px;
-  color: var(--fg-subtle);
-  margin-bottom: 24px;
-}
-
-.hero-title {
-  font-size: clamp(36px, 6vw, 60px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1.1;
-  margin-bottom: 20px;
-}
-
-.hero-subtitle {
-  font-size: 18px;
-  color: var(--fg-subtle);
-  line-height: 1.6;
-  max-width: 560px;
-  margin: 0 auto 36px;
-}
-
-.hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.hero-btn-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  background: var(--primary);
-  color: var(--primary-fg);
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-
-.hero-btn-primary:hover {
-  opacity: 0.9;
-  text-decoration: none;
-}
-
-.hero-btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 10px 20px;
-  background: transparent;
-  color: var(--fg-base);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    border-color 0.15s;
-}
-
-.hero-btn-secondary:hover {
-  background: var(--bg-muted);
-  border-color: var(--fg-muted);
-  text-decoration: none;
-}
-
-.hero-install {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 18px;
-  background: var(--bg-muted);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 13px;
-  font-family: var(--font-mono);
-  color: var(--fg-subtle);
-  margin-bottom: 80px;
-}
-
-.hero-install code {
-  color: var(--fg-base);
 }
 
 /* ── Feature Grid ──────────────────────────────────────────────────────────── */

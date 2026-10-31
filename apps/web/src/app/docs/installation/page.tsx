@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { CopyButton } from '@/components/copy-button';
+// Imported straight from the .styles.ts file: StyleX only compiles those, and
+// re-exporting the object through copy-button.tsx breaks its static analysis.
+import { styles as copyButtonStyles } from '@/components/copy-button.styles';
 import { CopyPageButton } from '@/components/copy-page-button';
 import { CodeBlock } from '@/components/code-block';
 
@@ -112,34 +115,12 @@ export default function InstallationPage() {
         <h2 className="docs-section-title">1. Install dependencies</h2>
         <div className="docs-import">
           <code>{installCmd}</code>
-          <CopyButton text={installCmd} />
+          <CopyButton text={installCmd} sx={copyButtonStyles.centered} />
         </div>
-        <p className="docs-section-description">
-          matix/ui has peer dependencies on{' '}
-          <code
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 12,
-              background: 'var(--bg-muted)',
-              padding: '2px 4px',
-              borderRadius: 3,
-            }}
-          >
-            @stylexjs/stylex
-          </code>{' '}
-          and{' '}
-          <code
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 12,
-              background: 'var(--bg-muted)',
-              padding: '2px 4px',
-              borderRadius: 3,
-            }}
-          >
-            @base-ui-components/react
-          </code>
-          . You also need React 18+ and React DOM.
+        <p className="docs-section-description md-content">
+          matix/ui has peer dependencies on <code className="md-inline-code">@stylexjs/stylex</code>{' '}
+          and <code className="md-inline-code">@base-ui-components/react</code>. You also need React
+          18+ and React DOM.
         </p>
       </section>
 
@@ -150,22 +131,7 @@ export default function InstallationPage() {
           CSS classes the components need.
         </p>
         <div style={{ position: 'relative' }}>
-          <CodeBlock
-            style={{
-              background: 'var(--bg-muted)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius)',
-              padding: '16px 20px',
-              fontSize: 13,
-              fontFamily: 'var(--font-mono)',
-              lineHeight: 1.6,
-              overflow: 'auto',
-              marginBottom: 24,
-            }}
-            className=""
-          >
-            {importExample}
-          </CodeBlock>
+          <CodeBlock>{importExample}</CodeBlock>
           <CopyButton text={importExample} />
         </div>
       </section>
@@ -176,22 +142,7 @@ export default function InstallationPage() {
           Import components from their individual entry points for optimal tree-shaking.
         </p>
         <div style={{ position: 'relative' }}>
-          <CodeBlock
-            style={{
-              background: 'var(--bg-muted)',
-              border: '1px solid var(--border)',
-              borderRadius: 'var(--radius)',
-              padding: '16px 20px',
-              fontSize: 13,
-              fontFamily: 'var(--font-mono)',
-              lineHeight: 1.6,
-              overflow: 'auto',
-              marginBottom: 24,
-            }}
-            className=""
-          >
-            {usageExample}
-          </CodeBlock>
+          <CodeBlock>{usageExample}</CodeBlock>
           <CopyButton text={usageExample} />
         </div>
       </section>

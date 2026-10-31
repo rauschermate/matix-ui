@@ -206,7 +206,7 @@ export function ColorScales({ theme, isDark }: { theme: ThemeDefinition; isDark:
   if (colorControls.length === 0) return null;
 
   return (
-    <section className="customize-preview-section customize-scales">
+    <section className="customize-preview-section">
       <h3>Color scales</h3>
       {colorControls.map((control) => (
         <Scale key={control.key} label={control.label} control={control} isDark={isDark} />

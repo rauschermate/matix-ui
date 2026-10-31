@@ -6,6 +6,7 @@ import { Textarea } from '@matix/components/textarea';
 import { Switch } from '@matix/components/switch';
 import { Checkbox } from '@matix/components/checkbox';
 import { Slider } from '@matix/components/slider';
+import { Field } from '@matix/components/field';
 import { Badge } from '@matix/components/badge';
 import { Card } from '@matix/components/card';
 import { Separator } from '@matix/components/separator';
@@ -14,11 +15,25 @@ import { Avatar } from '@matix/components/avatar';
 import { Progress } from '@matix/components/progress';
 import { Table } from '@matix/components/table';
 import { Kbd } from '@matix/components/kbd';
+import { BarChart } from '@matix/charts/bar-chart';
 import { previewSx } from './component-preview.styles';
+
+const revenueCategories = ['Jan', 'Feb', 'Mar', 'Apr', 'May'];
+
+const revenueSeries = [
+  { id: 'direct', label: 'Direct', data: [18_200, 21_400, 19_800, 26_100, 24_500] },
+  { id: 'organic', label: 'Organic', data: [12_600, 14_100, 17_300, 16_900, 20_400] },
+  { id: 'referral', label: 'Referral', data: [6_400, 7_900, 7_100, 9_600, 11_200] },
+];
+
+const revenueFormatters = {
+  value: (value: number) =>
+    value === 0 ? '$0' : `$${(value / 1000).toFixed(1).replace(/\.0$/, '')}k`,
+};
 
 export function ComponentPreview() {
   return (
-    <div className="customize-preview-grid">
+    <>
       {/* Buttons */}
       <section className="customize-preview-section">
         <h3>Buttons</h3>
@@ -54,27 +69,20 @@ export function ComponentPreview() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
               <div style={{ display: 'flex', gap: 12 }}>
                 <div style={{ flex: 1 }}>
-                  <label
-                    style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}
-                  >
-                    First name
-                  </label>
-                  <Input placeholder="John" />
+                  <Field label="First name">
+                    <Input placeholder="John" />
+                  </Field>
                 </div>
                 <div style={{ flex: 1 }}>
-                  <label
-                    style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}
-                  >
-                    Last name
-                  </label>
-                  <Input placeholder="Doe" />
+                  <Field label="Last name">
+                    <Input placeholder="Doe" />
+                  </Field>
                 </div>
               </div>
               <div>
-                <label style={{ fontSize: 13, fontWeight: 500, marginBottom: 4, display: 'block' }}>
-                  Bio
-                </label>
-                <Textarea placeholder="Tell us about yourself..." />
+                <Field label="Bio">
+                  <Textarea placeholder="Tell us about yourself..." />
+                </Field>
               </div>
               <Switch label="Email notifications" defaultChecked />
               <Checkbox label="I agree to the terms of service" defaultChecked />
@@ -149,6 +157,27 @@ export function ComponentPreview() {
 
       <Separator />
 
+      {/* Chart */}
+      <section className="customize-preview-section">
+        <h3>Chart</h3>
+        <Card>
+          <Card.Header>
+            <Card.Title>Revenue by channel</Card.Title>
+            <Card.Description>The last five months, in thousands of dollars.</Card.Description>
+          </Card.Header>
+          <Card.Body>
+            <BarChart
+              categories={revenueCategories}
+              series={revenueSeries}
+              formatters={revenueFormatters}
+              label="Revenue by channel"
+            />
+          </Card.Body>
+        </Card>
+      </section>
+
+      <Separator />
+
       {/* Table */}
       <section className="customize-preview-section">
         <h3>Table</h3>
@@ -201,6 +230,6 @@ export function ComponentPreview() {
           </Table.Body>
         </Table>
       </section>
-    </div>
+    </>
   );
 }

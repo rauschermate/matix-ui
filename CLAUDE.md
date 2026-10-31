@@ -68,3 +68,7 @@ The following Claude Code skills are available in `.claude/skills/`:
 - **emilkowal-animations** — animation best practices (easing, transitions, gestures)
 - **next-best-practices** — Next.js patterns (RSC, data fetching, metadata, error handling)
 - **vercel-react-best-practices** — React/Next.js performance optimization
+
+Public skills that ship with the library live in `skills/` (not `.claude/skills/`):
+
+- **matix-migrate** (`skills/matix-migrate/`) — guides a consumer's coding agent through a migration from shadcn/ui, MUI, Ant Design, Chakra, Mantine, Radix Themes, HeroUI, Bootstrap, Tailwind, Emotion, or styled-components to matix/ui. Its `references/00-matix-api.md` mirrors the public component and token API — update it in the same PR as any API change. The docs page `apps/web/src/app/docs/migrate` links to it.

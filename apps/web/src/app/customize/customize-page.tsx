@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
+import { Separator } from '@matix/components/separator';
 import { ControlsPanel } from './controls-panel';
 import { ComponentPreview } from './component-preview';
 import { ColorScales } from './color-scales';
@@ -306,8 +307,11 @@ export function CustomizePage() {
           themes whose hooks still live in globals.css under `:root[data-theme]`
           are unaffected and keep using their `customize-preview-*` class. */}
       <main className={previewClasses} style={previewStyle} data-theme={theme.id}>
-        <ColorScales theme={theme} isDark={isDark} />
-        <ComponentPreview />
+        <div className="customize-preview-grid">
+          <ColorScales theme={theme} isDark={isDark} />
+          <Separator />
+          <ComponentPreview />
+        </div>
       </main>
     </div>
   );

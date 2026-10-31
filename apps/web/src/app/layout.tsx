@@ -27,8 +27,10 @@ import './globals.css';
 // (MIT). use-site-theme.ts appends the url() to opted-in themes' surface.blur
 // only when this flag is set.
 //
-// The allowlist is interpolated from site-themes.ts so a new theme only has to
-// be declared once.
+// The allowlist is SITE_THEMES, which already applies the experimental-theme
+// flag. So the bootstrap only honours a stored theme this build still shows,
+// and a production build does not restore an experimental theme somebody
+// picked in development. A new theme only has to be declared once.
 const THEME_IDS = JSON.stringify(SITE_THEMES.map((t) => t.id));
 
 const themeInit = `(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');if(${THEME_IDS}.indexOf(t)>-1)d.setAttribute('data-theme',t);try{var ua=navigator.userAgent;var blink=navigator.userAgentData!=null||(/\\b(?:Chrome|Chromium|Edg)\\//.test(ua)&&!/\\b(?:CriOS|EdgiOS|FxiOS|OPiOS)\\b/.test(ua)&&!/iPhone|iPad|iPod/.test(ua));if(blink)d.setAttribute('data-bfurl','1')}catch(e){}})()`;
