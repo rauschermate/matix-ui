@@ -18,6 +18,10 @@ const tooltipOut = stylex.keyframes({
 });
 
 export const styles = stylex.create({
+  positioner: {
+    zIndex: 60,
+  },
+
   popup: {
     zIndex: 60,
     backgroundColor: colors.bgInverse,

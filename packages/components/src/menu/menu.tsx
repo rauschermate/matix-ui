@@ -61,7 +61,9 @@ function MenuPortal(props: MenuPrimitive.Portal.Props) {
 }
 
 function MenuPositioner(props: MenuPrimitive.Positioner.Props) {
-  return <MenuPrimitive.Positioner {...props} />;
+  return (
+    <MenuPrimitive.Positioner className={stylex.props(styles.positioner).className} {...props} />
+  );
 }
 
 function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {

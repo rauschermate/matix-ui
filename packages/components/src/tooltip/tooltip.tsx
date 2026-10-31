@@ -33,7 +33,9 @@ function TooltipPortal(props: TooltipPrimitive.Portal.Props) {
 }
 
 function TooltipPositioner(props: TooltipPrimitive.Positioner.Props) {
-  return <TooltipPrimitive.Positioner {...props} />;
+  return (
+    <TooltipPrimitive.Positioner className={stylex.props(styles.positioner).className} {...props} />
+  );
 }
 
 function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: TooltipPopupProps) {
