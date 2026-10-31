@@ -1,6 +1,7 @@
 'use client';
 
 import { forwardRef, type TextareaHTMLAttributes } from 'react';
+import { Input as InputPrimitive } from '@base-ui-components/react/input';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
@@ -27,16 +28,20 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   ref,
 ) {
   return (
-    <textarea
-      ref={ref}
-      {...stylex.props(
-        styles.base,
-        autoResize && styles.autoResize,
-        invalid && styles.invalid,
-        animationStyles.transition,
-        overrideSx,
-      )}
-      {...props}
+    <InputPrimitive
+      ref={ref as React.Ref<HTMLInputElement>}
+      render={<textarea />}
+      {...(invalid ? { 'aria-invalid': true } : {})}
+      {...(props as Omit<InputPrimitive.Props, 'className' | 'style'>)}
+      className={(state) =>
+        stylex.props(
+          styles.base,
+          autoResize && styles.autoResize,
+          (invalid || state.valid === false) && styles.invalid,
+          animationStyles.transition,
+          overrideSx,
+        ).className
+      }
     />
   );
 });
