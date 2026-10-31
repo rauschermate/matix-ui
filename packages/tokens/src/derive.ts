@@ -25,15 +25,34 @@ export function mix(seed: string, keepPct: number, anchor: string): string {
   return `color-mix(${SPACE}, ${seed} ${keepPct}%, ${anchor})`;
 }
 
+const OKLAB_MIX = /^color-mix\(in oklab,\s*(.+?)\s+([\d.]+)%,\s*(.+)\)$/;
+
+type Lab = [number, number, number];
+
 /**
- * OKLab/OKLCH lightness of a `#rgb`/`#rrggbb` color, in [0, 1].
- * Non-hex input (named colors, color functions from the free-text field)
- * returns 0.5 so downstream direction choices stay sane.
+ * OKLab coordinates of a `#rgb`/`#rrggbb` color, or of a `mix()` of two such
+ * colors. The ramp steps are `mix()` strings, and `contrastText` reads the
+ * FILL step, so the mix must resolve: OKLab interpolation is linear, so the
+ * mix is the weighted sum of its endpoints.
+ * Other input (named colors, `var()`, other color functions from the
+ * free-text field) returns 0.5 so downstream direction choices stay sane.
  */
-function oklab(hex: string): [number, number, number] {
-  let h = hex.trim().replace(/^#/, '');
+function oklab(color: string): Lab {
+  return parseOklab(color) ?? [0.5, 0, 0];
+}
+
+function parseOklab(color: string): Lab | null {
+  const mixed = color.trim().match(OKLAB_MIX);
+  if (mixed) {
+    const a = parseOklab(mixed[1]);
+    const b = parseOklab(mixed[3]);
+    if (!a || !b) return null;
+    const p = Number(mixed[2]) / 100;
+    return [a[0] * p + b[0] * (1 - p), a[1] * p + b[1] * (1 - p), a[2] * p + b[2] * (1 - p)];
+  }
+  let h = color.trim().replace(/^#/, '');
   if (h.length === 3) h = h.replace(/./g, (c) => c + c);
-  if (!/^[0-9a-fA-F]{6}$/.test(h)) return [0.5, 0, 0];
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
   const lin = (i: number) => {
     const c = parseInt(h.slice(i, i + 2), 16) / 255;
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
