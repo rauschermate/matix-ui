@@ -111,12 +111,14 @@
       "default": "./dist/themes/types.js"
     },
     "./themes/swiss": {
-      "development": "./src/themes/swiss.ts",
-      "default": "./src/themes/swiss.ts"
+      "types": "./dist/themes/swiss.d.ts",
+      "import": "./dist/themes/swiss.js",
+      "default": "./dist/themes/swiss.js"
     },
     "./themes/swiss.theme": {
-      "development": "./src/themes/swiss.theme.ts",
-      "default": "./src/themes/swiss.theme.ts"
+      "types": "./dist/themes/swiss.theme.d.ts",
+      "import": "./dist/themes/swiss.theme.js",
+      "default": "./dist/themes/swiss.theme.js"
     },
     "./themes/modern": {
       "types": "./dist/themes/modern.d.ts",
@@ -128,7 +130,7 @@
       "import": "./dist/themes/modern.theme.js",
       "default": "./dist/themes/modern.theme.js"
     },
-    "./themes/modern.css": "./src/themes/modern.css",
+    "./themes/modern.css": "./dist/themes/modern.css",
     "./themes/liquid-glass": {
       "types": "./dist/themes/liquid-glass.d.ts",
       "import": "./dist/themes/liquid-glass.js",
