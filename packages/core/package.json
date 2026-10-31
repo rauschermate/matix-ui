@@ -28,7 +28,8 @@
   },
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "cd ../.. && vitest run packages/core/src"
   },
   "dependencies": {
     "@matix/tokens": "workspace:*"
