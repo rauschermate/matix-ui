@@ -318,38 +318,6 @@ h4 {
   }
 }
 
-.theme-picker-list {
-  list-style: none;
-  margin: 0;
-  padding: 4px;
-  min-width: 180px;
-}
-
-.theme-picker-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: 8px 10px;
-  border: none;
-  border-radius: 4px;
-  background: none;
-  color: var(--fg-base);
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  text-align: start;
-}
-
-.theme-picker-item:hover {
-  background: var(--bg-subtle);
-}
-
-.theme-picker-item[aria-selected='true'] {
-  color: var(--primary);
-  font-weight: 500;
-}
-
 /* ── Tokens Page ───────────────────────────────────────────────────────────── */
 
 .tokens-page {
@@ -834,25 +802,6 @@ h4 {
   letter-spacing: -0.02em;
 }
 
-.customize-copy-btn {
-  font-size: 12px;
-  font-weight: 500;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--bg-base);
-  color: var(--fg-subtle);
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    color 0.15s;
-}
-
-.customize-copy-btn:hover {
-  background: var(--bg-muted);
-  color: var(--fg-base);
-}
-
 .customize-section {
   margin-bottom: 24px;
 }
@@ -870,32 +819,6 @@ h4 {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-}
-
-.customize-preset-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  font-size: 12px;
-  font-weight: 500;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg-base);
-  color: var(--fg-base);
-  cursor: pointer;
-  transition:
-    background 0.15s,
-    border-color 0.15s;
-}
-
-.customize-preset-btn:hover {
-  background: var(--bg-muted);
-}
-
-.customize-preset-btn[aria-pressed='true'] {
-  border-color: var(--primary);
-  background: var(--bg-muted);
 }
 
 .customize-preset-swatch {
@@ -1072,7 +995,7 @@ h4 {
 
 /* ── Liquid Glass Theme ───────────────────────────────────────────────────── */
 
-/* Site-chrome hooks only — the page surface, headings, and docs tables. The
+/* Site-chrome hooks only — the page surface and headings. The
    component hooks (`--mtx-btn-*`, `--mtx-field-*`, `--mtx-switch-*`,
    `--mtx-slider-*`, `--mtx-progress-*`) now ship with the package, generated
    from the theme's `hooks` map into `@matix/tokens/themes/liquid-glass.css` and
@@ -1085,22 +1008,6 @@ h4 {
 :root[data-theme='liquid-glass'] {
   --mtx-page-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=3540&auto=format&fit=crop');
   --mtx-heading-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
-  --mtx-table-th-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.25) 100%
-  );
-  --mtx-table-th-bg: transparent;
-  --mtx-table-th-color: #0b0d10;
-  --mtx-table-th-border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  --mtx-table-th-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
-  --mtx-table-row-bg: rgba(255, 255, 255, 0.55);
-  --mtx-table-row-alt-bg: rgba(255, 255, 255, 0.42);
-  --mtx-table-td-border: rgba(255, 255, 255, 0.4);
-  --mtx-table-td-color: #1a1d22;
-  --mtx-table-code-bg: rgba(255, 255, 255, 0.55);
-  --mtx-table-code-color: #0b0d10;
-  --mtx-table-code-border: 1px solid rgba(255, 255, 255, 0.55);
 }
 
 /* Dark mode — var overrides for the same hooks. */
@@ -1117,22 +1024,6 @@ h4 {
   --mtx-chrome-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
     0 10px 40px rgba(0, 0, 0, 0.35);
-  --mtx-table-th-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  --mtx-table-th-bg: transparent;
-  --mtx-table-th-color: #ffffff;
-  --mtx-table-th-border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  --mtx-table-th-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
-  --mtx-table-row-bg: rgba(28, 28, 30, 0.55);
-  --mtx-table-row-alt-bg: rgba(28, 28, 30, 0.4);
-  --mtx-table-td-border: rgba(255, 255, 255, 0.06);
-  --mtx-table-td-color: #e3e7ec;
-  --mtx-table-code-bg: rgba(0, 0, 0, 0.28);
-  --mtx-table-code-color: #f5f7fa;
-  --mtx-table-code-border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* ── Skeuomorphic Theme ───────────────────────────────────────────────────────── */
@@ -1391,15 +1282,6 @@ h4 {
   text-decoration: none;
 }
 
-.mobile-nav-row-button {
-  border: none;
-  background: none;
-  font: inherit;
-  font-size: 14px;
-  cursor: pointer;
-  text-align: start;
-}
-
 .mobile-nav-row-label {
   display: inline-flex;
   align-items: center;
@@ -1453,16 +1335,6 @@ h4 {
   font-weight: 500;
   color: var(--fg-muted);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.mobile-nav-badge {
-  font-size: 10px;
-  font-weight: 500;
-  padding: 2px 6px;
-  border-radius: 4px;
-  background: var(--bg-muted);
-  color: var(--fg-muted);
   letter-spacing: 0.04em;
 }
 
@@ -1534,17 +1406,6 @@ h4 {
 .sidebar-link[data-active='true'] {
   color: var(--fg-base);
   font-weight: 500;
-}
-
-.sidebar-badge {
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--bg-muted);
-  color: var(--fg-muted);
-  flex-shrink: 0;
 }
 
 /* ── Charts Playground ─────────────────────────────────────────────────────── */
@@ -1627,38 +1488,6 @@ h4 {
   margin-bottom: 24px;
 }
 
-.preview-tabs {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 12px;
-}
-
-.preview-tab {
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--fg-muted);
-  background: none;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    color 0.1s,
-    background-color 0.1s,
-    border-color 0.1s;
-  font-family: inherit;
-}
-
-.preview-tab:hover {
-  color: var(--fg-base);
-}
-
-.preview-tab[data-active='true'] {
-  color: var(--fg-base);
-  background: var(--bg-subtle);
-  border-color: var(--border);
-}
-
 .preview-code-wrapper {
   position: relative;
   border: 1px solid var(--border);
@@ -1683,38 +1512,6 @@ h4 {
   margin: 0;
 }
 
-.copy-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: var(--bg-base);
-  color: var(--fg-muted);
-  cursor: pointer;
-  transition:
-    color 0.1s,
-    border-color 0.1s,
-    background 0.1s;
-  font-size: 14px;
-  padding: 0;
-}
-
-.copy-btn:hover {
-  color: var(--fg-base);
-  border-color: var(--fg-muted);
-}
-
-.docs-import > .copy-btn {
-  top: 50%;
-  transform: translateY(-50%);
-}
-
 /* ── Docs Content ──────────────────────────────────────────────────────────── */
 
 .docs-header {
@@ -1735,24 +1532,6 @@ h4 {
   font-size: 16px;
   color: var(--fg-subtle);
   line-height: 1.6;
-}
-
-.docs-badges {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.docs-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  font-weight: 500;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: var(--bg-muted);
-  color: var(--fg-muted);
 }
 
 .docs-section {
@@ -1793,64 +1572,6 @@ h4 {
   margin-bottom: 32px;
   overflow-x: auto;
   position: relative;
-}
-
-/* ── API Reference Table ───────────────────────────────────────────────────── */
-
-.api-table-wrap {
-  overflow-x: auto;
-  margin-bottom: 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background-color: var(--mtx-chrome-bg, transparent);
-  background-image: var(--mtx-chrome-image, none);
-  box-shadow: var(--mtx-chrome-shadow, none);
-}
-
-.api-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.api-table th {
-  text-align: left;
-  padding: 10px 14px;
-  font-weight: 600;
-  font-size: 12px;
-  color: var(--mtx-table-th-color, var(--fg-muted));
-  background-color: var(--mtx-table-th-bg, var(--bg-muted));
-  background-image: var(--mtx-table-th-image, none);
-  border-bottom: var(--mtx-table-th-border-bottom, none);
-  box-shadow: var(--mtx-table-th-shadow, none);
-  white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.api-table tbody tr {
-  background-color: var(--mtx-table-row-bg, transparent);
-}
-
-.api-table tbody tr:nth-child(even) {
-  background-color: var(--mtx-table-row-alt-bg, var(--mtx-table-row-bg, transparent));
-}
-
-.api-table td {
-  padding: 10px 14px;
-  border-top: 1px solid var(--mtx-table-td-border, var(--border));
-  color: var(--mtx-table-td-color, inherit);
-  vertical-align: top;
-}
-
-.api-table code {
-  font-size: 12px;
-  font-family: var(--font-mono);
-  background-color: var(--mtx-table-code-bg, var(--bg-muted));
-  color: var(--mtx-table-code-color, inherit);
-  border: var(--mtx-table-code-border, none);
-  padding: 2px 6px;
-  border-radius: 4px;
 }
 
 /* ── Feature Grid ──────────────────────────────────────────────────────────── */
@@ -2186,18 +1907,6 @@ h4 {
   margin-bottom: 16px;
 }
 
-.md-content .md-pre {
-  background: var(--bg-muted);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 16px;
-  font-size: 13px;
-  line-height: 1.6;
-  overflow-x: auto;
-  margin-bottom: 24px;
-  font-family: var(--font-mono);
-}
-
 .md-content .md-inline-code {
   background: var(--bg-muted);
   border: 1px solid var(--border);
@@ -2207,31 +1916,8 @@ h4 {
   font-family: var(--font-mono);
 }
 
-.md-content .md-table-wrap {
-  overflow-x: auto;
+.md-table-wrap {
   margin-bottom: 24px;
-}
-
-.md-content .md-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-
-.md-content .md-th {
-  text-align: left;
-  padding: 12px 8px;
-  border-bottom: 1px solid var(--border);
-  font-weight: 600;
-  font-size: 12px;
-  color: var(--fg-muted);
-  white-space: nowrap;
-}
-
-.md-content .md-td {
-  padding: 12px 8px;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
 }
 
 .md-content .md-ul,
@@ -2245,12 +1931,6 @@ h4 {
 
 .md-content .md-li {
   margin-bottom: 4px;
-}
-
-.md-content .md-hr {
-  border: none;
-  border-top: 1px solid var(--border);
-  margin: 32px 0;
 }
 
 .md-content .md-blockquote {
@@ -2267,67 +1947,6 @@ h4 {
 /* Static code block (non-interactive fences) with copy affordance. */
 .md-content .md-code-block {
   position: relative;
-}
-
-.md-content .md-code-block .copy-btn {
-  opacity: 0;
-  transition: opacity 0.1s;
-}
-
-.md-content .md-code-block:hover .copy-btn {
-  opacity: 1;
-}
-
-/* ── Keyboard Shortcut Table ───────────────────────────────────────────────── */
-
-.kbd-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-  background-color: var(--mtx-chrome-bg, transparent);
-  background-image: var(--mtx-chrome-image, none);
-  box-shadow: var(--mtx-chrome-shadow, none);
-}
-
-.kbd-table th {
-  text-align: left;
-  padding: 10px 14px;
-  font-weight: 600;
-  font-size: 12px;
-  color: var(--mtx-table-th-color, var(--fg-muted));
-  background-color: var(--mtx-table-th-bg, var(--bg-muted));
-  background-image: var(--mtx-table-th-image, none);
-  border-bottom: var(--mtx-table-th-border-bottom, none);
-  box-shadow: var(--mtx-table-th-shadow, none);
-  white-space: nowrap;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.kbd-table tbody tr {
-  background-color: var(--mtx-table-row-bg, transparent);
-}
-
-.kbd-table tbody tr:nth-child(even) {
-  background-color: var(--mtx-table-row-alt-bg, var(--mtx-table-row-bg, transparent));
-}
-
-.kbd-table td {
-  padding: 10px 14px;
-  border-top: 1px solid var(--mtx-table-td-border, var(--border));
-  color: var(--mtx-table-td-color, inherit);
-  vertical-align: top;
-}
-
-.kbd-table kbd {
-  display: inline-block;
-  padding: 2px 6px;
-  font-size: 12px;
-  font-family: var(--font-mono);
-  background: var(--bg-muted);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  box-shadow: 0 1px 0 var(--border);
 }
 
 /* ── Utility ───────────────────────────────────────────────────────────────── */

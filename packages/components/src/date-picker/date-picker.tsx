@@ -91,7 +91,11 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
       </PopoverPrimitive.Trigger>
 
       <PopoverPrimitive.Portal>
-        <PopoverPrimitive.Positioner sideOffset={6} align="start">
+        <PopoverPrimitive.Positioner
+          sideOffset={6}
+          align="start"
+          className={stylex.props(popoverStyles.positioner).className}
+        >
           <PopoverPrimitive.Popup
             {...stylex.props(popoverStyles.popup, shouldAnimate && overlayAnimations.popup)}
           >

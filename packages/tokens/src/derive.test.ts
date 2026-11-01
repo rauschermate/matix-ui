@@ -149,6 +149,16 @@ describe('contrastText', () => {
     // Tailwind green-500 — white text on it fails AA
     expect(contrastText('#22c55e', false)).toBe('var(--colors-fg-base, #09090b)');
   });
+  it('reads the lightness of a ramp step, not a placeholder', () => {
+    // Dark appearance lifts the fill toward white, to L ≈ 0.79 for green-500.
+    const fill = primaryStates('#22c55e', true).fill;
+    expect(fill).toMatch(/^color-mix\(/);
+    expect(oklabLightness(fill)).toBeGreaterThan(0.75);
+    expect(contrastText(fill, true)).toBe('var(--colors-fg-inverse, #09090b)');
+  });
+  it('falls back when a mix endpoint is not a hex colour', () => {
+    expect(oklabLightness('color-mix(in oklab, var(--x) 76%, #ffffff)')).toBe(0.5);
+  });
 });
 
 describe('primaryScale', () => {

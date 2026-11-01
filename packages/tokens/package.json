@@ -131,7 +131,8 @@
   },
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "cd ../.. && vitest run packages/tokens/src"
   },
   "peerDependencies": {
     "@stylexjs/stylex": ">=0.10.0"

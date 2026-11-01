@@ -19,6 +19,10 @@ const popupOut = stylex.keyframes({
 });
 
 export const styles = stylex.create({
+  positioner: {
+    zIndex: 50,
+  },
+
   popup: {
     zIndex: 50,
     backgroundColor: surface.bg,

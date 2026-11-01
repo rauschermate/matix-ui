@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { CopyButton } from '@/components/copy-button';
+import { Code } from '@matix/components/code';
+import { Table } from '@matix/components/table';
 // Imported straight from the .styles.ts file: StyleX only compiles those, and
 // re-exporting the object through copy-button.tsx breaks its static analysis.
 import { styles as copyButtonStyles } from '@/components/copy-button.styles';
@@ -153,57 +155,57 @@ export default function InstallationPage() {
           Always use per-component imports for the best tree-shaking. The barrel export is available
           for convenience but ships more code.
         </p>
-        <div className="api-table-wrap">
-          <table className="api-table">
-            <thead>
-              <tr>
-                <th>Recommended</th>
-                <th>Barrel (larger bundle)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>
-                  <code>{`import { Button } from '@matix/components/button'`}</code>
-                </td>
-                <td>
-                  <code>{`import { Button } from '@matix/components'`}</code>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <code>{`import { Dialog } from '@matix/components/dialog'`}</code>
-                </td>
-                <td>
-                  <code>{`import { Dialog } from '@matix/components'`}</code>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+        <div className="md-table-wrap">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Recommended</Table.Header>
+                <Table.Header>Barrel (larger bundle)</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>
+                  <Code>{`import { Button } from '@matix/components/button'`}</Code>
+                </Table.Cell>
+                <Table.Cell>
+                  <Code>{`import { Button } from '@matix/components'`}</Code>
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
+                  <Code>{`import { Dialog } from '@matix/components/dialog'`}</Code>
+                </Table.Cell>
+                <Table.Cell>
+                  <Code>{`import { Dialog } from '@matix/components'`}</Code>
+                </Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
       </section>
 
       <section className="docs-section">
         <h2 className="docs-section-title">Requirements</h2>
-        <div className="api-table-wrap">
-          <table className="api-table">
-            <thead>
-              <tr>
-                <th>Dependency</th>
-                <th>Version</th>
-              </tr>
-            </thead>
-            <tbody>
+        <div className="md-table-wrap">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Dependency</Table.Header>
+                <Table.Header>Version</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
               {REQUIREMENTS.map((r) => (
-                <tr key={r.name}>
-                  <td>{r.name}</td>
-                  <td>
-                    <code>{r.version}</code>
-                  </td>
-                </tr>
+                <Table.Row key={r.name}>
+                  <Table.Cell>{r.name}</Table.Cell>
+                  <Table.Cell>
+                    <Code>{r.version}</Code>
+                  </Table.Cell>
+                </Table.Row>
               ))}
-            </tbody>
-          </table>
+            </Table.Body>
+          </Table>
         </div>
       </section>
     </article>
