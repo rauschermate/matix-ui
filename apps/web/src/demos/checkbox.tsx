@@ -6,37 +6,17 @@ import { Checkbox } from '@matix/components/checkbox';
 export function CheckboxDefault() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14 }}>
-        <Checkbox defaultChecked /> Accept terms and conditions
-      </label>
-      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14 }}>
-        <Checkbox /> Send me marketing emails
-      </label>
-      <label
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          fontSize: 14,
-          color: 'var(--fg-muted)',
-        }}
-      >
-        <Checkbox disabled /> Disabled option
-      </label>
+      <Checkbox defaultChecked label="Accept terms and conditions" />
+      <Checkbox label="Send me marketing emails" />
+      <Checkbox disabled label="Disabled option" />
     </div>
   );
 }
 export const CheckboxDefaultCode = `import { Checkbox } from '@matix/components/checkbox';
 
-<label>
-  <Checkbox defaultChecked /> Accept terms and conditions
-</label>
-<label>
-  <Checkbox /> Send me marketing emails
-</label>
-<label>
-  <Checkbox disabled /> Disabled option
-</label>`;
+<Checkbox defaultChecked label="Accept terms and conditions" />
+<Checkbox label="Send me marketing emails" />
+<Checkbox disabled label="Disabled option" />`;
 
 export function CheckboxIndeterminate() {
   const [items, setItems] = useState([true, false, true]);
@@ -46,30 +26,22 @@ export function CheckboxIndeterminate() {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-      <label
-        style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, fontWeight: 500 }}
-      >
-        <Checkbox
-          checked={allChecked}
-          indeterminate={indeterminate}
-          onCheckedChange={(checked) => setItems(items.map(() => checked === true))}
-        />
-        Select all
-      </label>
+      <Checkbox
+        checked={allChecked}
+        indeterminate={indeterminate}
+        onCheckedChange={(checked) => setItems(items.map(() => checked === true))}
+        label="Select all"
+      />
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingInlineStart: 24 }}>
         {['Apples', 'Bananas', 'Cherries'].map((label, i) => (
-          <label
+          <Checkbox
             key={label}
-            style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14 }}
-          >
-            <Checkbox
-              checked={items[i]}
-              onCheckedChange={(checked) =>
-                setItems(items.map((v, idx) => (idx === i ? checked === true : v)))
-              }
-            />
-            {label}
-          </label>
+            checked={items[i]}
+            onCheckedChange={(checked) =>
+              setItems(items.map((v, idx) => (idx === i ? checked === true : v)))
+            }
+            label={label}
+          />
         ))}
       </div>
     </div>
@@ -84,4 +56,5 @@ const indeterminate = checkedCount > 0 && !allChecked;
   checked={allChecked}
   indeterminate={indeterminate}
   onCheckedChange={(checked) => setItems(items.map(() => checked === true))}
+  label="Select all"
 />`;

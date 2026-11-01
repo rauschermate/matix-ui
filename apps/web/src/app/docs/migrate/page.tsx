@@ -3,6 +3,8 @@ import type { CSSProperties } from 'react';
 import { Card } from '@matix/components/card';
 import { CopyButton } from '@/components/copy-button';
 import { CopyPageButton } from '@/components/copy-page-button';
+import { Code } from '@matix/components/code';
+import { Table } from '@matix/components/table';
 
 export const metadata: Metadata = {
   title: 'Migrate to matix — matix/ui',
@@ -260,37 +262,39 @@ export default function MigratePage() {
 
       <section className="docs-section">
         <h2 className="docs-section-title">3. Answer the two questions</h2>
-        <div className="api-table-wrap">
-          <table className="api-table">
-            <thead>
-              <tr>
-                <th>Question</th>
-                <th>Options</th>
-                <th>What the agent does</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Look and feel</td>
-                <td>
+        <div className="md-table-wrap">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Question</Table.Header>
+                <Table.Header>Options</Table.Header>
+                <Table.Header>What the agent does</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>Look and feel</Table.Cell>
+                <Table.Cell>
                   Keep my current look · Adopt a matix theme (Swiss, Modern, Liquid Glass,
                   Skeuomorphic, Claymorphic) · Configure Swiss (primary, radius, density)
-                </td>
-                <td>
-                  Extracts your tokens and writes a <code>stylex.createTheme()</code> file so matix
+                </Table.Cell>
+                <Table.Cell>
+                  Extracts your tokens and writes a <Code>stylex.createTheme()</Code> file so matix
                   matches your palette, radii, fonts, and shadows — or applies the theme you picked.
-                </td>
-              </tr>
-              <tr>
-                <td>Scope</td>
-                <td>Whole codebase · A part (folders or features) · One component first</td>
-                <td>
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Scope</Table.Cell>
+                <Table.Cell>
+                  Whole codebase · A part (folders or features) · One component first
+                </Table.Cell>
+                <Table.Cell>
                   Whole: migrates everything and removes the old system. Part: both systems coexist,
                   with import boundaries. One component: the smallest possible trial.
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
       </section>
 
@@ -340,33 +344,33 @@ export default function MigratePage() {
 
       <section className="docs-section">
         <h2 className="docs-section-title">Supported source systems</h2>
-        <div className="api-table-wrap">
-          <table className="api-table">
-            <thead>
-              <tr>
-                <th>System</th>
-                <th>Guide</th>
-                <th>Notes</th>
-              </tr>
-            </thead>
-            <tbody>
+        <div className="md-table-wrap">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>System</Table.Header>
+                <Table.Header>Guide</Table.Header>
+                <Table.Header>Notes</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
               {SOURCE_SYSTEMS.map((system) => (
-                <tr key={system.guide}>
-                  <td>{system.name}</td>
-                  <td>
+                <Table.Row key={system.guide}>
+                  <Table.Cell>{system.name}</Table.Cell>
+                  <Table.Cell>
                     <a
                       href={`${SKILL_DIR}/references/${system.guide}`}
                       target="_blank"
                       rel="noreferrer"
                     >
-                      <code>{system.guide}</code>
+                      <Code>{system.guide}</Code>
                     </a>
-                  </td>
-                  <td>{system.blurb}</td>
-                </tr>
+                  </Table.Cell>
+                  <Table.Cell>{system.blurb}</Table.Cell>
+                </Table.Row>
               ))}
-            </tbody>
-          </table>
+            </Table.Body>
+          </Table>
         </div>
         <p className="docs-section-description">
           Each guide maps the system&rsquo;s tokens and every component to matix, names the gaps,
