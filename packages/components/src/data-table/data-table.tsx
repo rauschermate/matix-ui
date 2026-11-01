@@ -58,9 +58,6 @@ function DataTableInner<TData extends RowData>(
                   key={header.id}
                   colSpan={header.colSpan}
                   sortable={header.column.getCanSort()}
-                  onClick={
-                    header.column.getCanSort() ? header.column.getToggleSortingHandler() : undefined
-                  }
                   aria-sort={
                     header.column.getIsSorted() === 'asc'
                       ? 'ascending'
@@ -69,15 +66,19 @@ function DataTableInner<TData extends RowData>(
                         : undefined
                   }
                 >
-                  {header.isPlaceholder ? null : (
-                    <>
+                  {header.isPlaceholder ? null : header.column.getCanSort() ? (
+                    <button
+                      type="button"
+                      onClick={header.column.getToggleSortingHandler()}
+                      {...stylex.props(styles.sortButton)}
+                    >
                       {flexRender(header.column.columnDef.header, header.getContext())}
-                      {header.column.getCanSort() && (
-                        <span {...stylex.props(styles.sortIcon)}>
-                          <SortIcon direction={header.column.getIsSorted()} />
-                        </span>
-                      )}
-                    </>
+                      <span {...stylex.props(styles.sortIcon)}>
+                        <SortIcon direction={header.column.getIsSorted()} />
+                      </span>
+                    </button>
+                  ) : (
+                    flexRender(header.column.columnDef.header, header.getContext())
                   )}
                 </Table.Header>
               ))}

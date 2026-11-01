@@ -51,4 +51,25 @@ describe('Pagination', () => {
     const { container } = render(<BasicPagination />);
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it('removes disabled Previous and Next from the tab order', () => {
+    render(
+      <Pagination>
+        <Pagination.List>
+          <Pagination.Item>
+            <Pagination.Previous href="#prev" disabled />
+          </Pagination.Item>
+          <Pagination.Item>
+            <Pagination.Next href="#next" disabled />
+          </Pagination.Item>
+        </Pagination.List>
+      </Pagination>,
+    );
+    for (const name of ['Go to previous page', 'Go to next page']) {
+      const el = screen.getByLabelText(name);
+      expect(el).not.toHaveAttribute('href');
+      expect(el).toHaveAttribute('aria-disabled', 'true');
+      expect(el).toHaveAttribute('tabindex', '-1');
+    }
+  });
 });

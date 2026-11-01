@@ -37,6 +37,28 @@ export const styles = stylex.create({
     gap: spacing['1'],
   },
 
+  sortButton: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    width: '100%',
+    padding: 0,
+    margin: 0,
+    borderStyle: 'none',
+    backgroundColor: 'transparent',
+    fontFamily: 'inherit',
+    fontSize: 'inherit',
+    fontWeight: 'inherit',
+    letterSpacing: 'inherit',
+    textTransform: 'inherit',
+    color: 'inherit',
+    textAlign: 'inherit',
+    cursor: 'pointer',
+    outline: 'none',
+    ':focus-visible': {
+      boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
+  },
+
   sortIcon: {
     display: 'inline-flex',
     marginInlineStart: spacing['1'],

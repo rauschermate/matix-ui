@@ -78,4 +78,16 @@ describe('Accordion', () => {
     const buttons = screen.getAllByRole('button');
     expect(buttons.length).toBe(3);
   });
+
+  it('rotates the chevron when the item is open', async () => {
+    const user = userEvent.setup();
+    render(<BasicAccordion />);
+    const trigger = screen.getByText('Section 1').closest('button') as HTMLButtonElement;
+    const icon = trigger.querySelector('[data-accordion-icon]') as Element;
+    expect(icon.getAttribute('class')).not.toContain('iconOpen');
+    await user.click(trigger);
+    await waitFor(() => {
+      expect(icon.getAttribute('class')).toContain('iconOpen');
+    });
+  });
 });

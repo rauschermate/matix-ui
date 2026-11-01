@@ -1,6 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { axe } from 'vitest-axe';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { Breadcrumb } from './breadcrumb';
 
 function BasicBreadcrumb() {
@@ -43,5 +43,21 @@ describe('Breadcrumb', () => {
   it('passes axe accessibility audit', async () => {
     const { container } = render(<BasicBreadcrumb />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('forwards props to the asChild child and composes click handlers', () => {
+    const childClick = vi.fn();
+    const linkClick = vi.fn();
+    render(
+      <Breadcrumb.Link asChild aria-label="Go home" onClick={linkClick}>
+        <a href="/" onClick={childClick}>
+          Home
+        </a>
+      </Breadcrumb.Link>,
+    );
+    const link = screen.getByRole('link', { name: 'Go home' });
+    fireEvent.click(link);
+    expect(childClick).toHaveBeenCalledTimes(1);
+    expect(linkClick).toHaveBeenCalledTimes(1);
   });
 });

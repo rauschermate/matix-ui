@@ -98,6 +98,8 @@ function PaginationPrevious({
       aria-disabled={disabled || undefined}
       {...stylex.props(styles.link, styles.stepLink, disabled && styles.linkDisabled, overrideSx)}
       {...props}
+      href={disabled ? undefined : props.href}
+      tabIndex={disabled ? -1 : props.tabIndex}
     >
       <ChevronLeftIcon size={14} />
       {children ?? 'Previous'}
@@ -117,6 +119,8 @@ function PaginationNext({
       aria-disabled={disabled || undefined}
       {...stylex.props(styles.link, styles.stepLink, disabled && styles.linkDisabled, overrideSx)}
       {...props}
+      href={disabled ? undefined : props.href}
+      tabIndex={disabled ? -1 : props.tabIndex}
     >
       {children ?? 'Next'}
       <ChevronRightIcon size={14} />

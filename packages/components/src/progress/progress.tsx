@@ -23,17 +23,20 @@ interface ProgressProps extends Omit<ProgressPrimitive.Root.Props, 'className' |
 // ── Component ──────────────────────────────────────────────────────
 
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
-  { size = 'md', label, showValue = false, sx: overrideSx, value, max = 100, ...props },
+  { size = 'md', label, showValue = false, sx: overrideSx, value, min = 0, max = 100, ...props },
   ref,
 ) {
   const isIndeterminate = value == null;
   const percentage =
-    !isIndeterminate && max > 0 ? Math.round((Number(value) / Number(max)) * 100) : null;
+    !isIndeterminate && max > min
+      ? Math.round(((Number(value) - Number(min)) / (Number(max) - Number(min))) * 100)
+      : null;
 
   return (
     <ProgressPrimitive.Root
       ref={ref}
       value={value ?? null}
+      min={min}
       max={max}
       {...props}
       className={stylex.props(styles.root, overrideSx).className}

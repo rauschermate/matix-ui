@@ -74,9 +74,24 @@ interface BreadcrumbLinkProps
 function BreadcrumbLink({ sx: overrideSx, asChild, children, ...props }: BreadcrumbLinkProps) {
   const { className } = stylex.props(styles.link, overrideSx);
   if (asChild && isValidElement(children)) {
-    const child = children as ReactElement<{ className?: string }>;
-    const existing = child.props.className;
+    const child = children as ReactElement<Record<string, unknown> & { className?: string }>;
+    const childProps = child.props;
+    const merged: Record<string, unknown> = { ...props };
+    for (const key of Object.keys(childProps)) {
+      const ours = merged[key];
+      const theirs = childProps[key];
+      if (/^on[A-Z]/.test(key) && typeof ours === 'function' && typeof theirs === 'function') {
+        merged[key] = (...args: unknown[]) => {
+          (theirs as (...a: unknown[]) => void)(...args);
+          (ours as (...a: unknown[]) => void)(...args);
+        };
+      } else {
+        delete merged[key];
+      }
+    }
+    const existing = childProps.className;
     return cloneElement(child, {
+      ...merged,
       className: existing ? `${existing} ${className}` : className,
     });
   }

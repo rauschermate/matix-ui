@@ -20,14 +20,14 @@ interface FieldProps extends Omit<FieldPrimitive.Root.Props, 'className'> {
 // ── Component ──────────────────────────────────────────────────────
 
 export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
-  { label, description, error, required, sx: overrideSx, children, ...props },
+  { label, description, error, required, invalid, sx: overrideSx, children, ...props },
   ref,
 ) {
   return (
     <FieldPrimitive.Root
       ref={ref}
       {...props}
-      invalid={!!error}
+      invalid={invalid || error != null}
       className={stylex.props(styles.root, overrideSx).className}
     >
       {label != null && (

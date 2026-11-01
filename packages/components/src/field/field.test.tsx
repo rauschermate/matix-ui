@@ -3,6 +3,7 @@ import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import { Field } from './field';
 import { Input } from '../input';
+import { Textarea } from '../textarea';
 
 describe('Field', () => {
   it('renders without crashing', () => {
@@ -74,5 +75,32 @@ describe('Field', () => {
       </Field>,
     );
     expect(ref).toBeInstanceOf(HTMLDivElement);
+  });
+
+  it('wires Textarea to the Field label', () => {
+    render(
+      <Field label="Notes">
+        <Textarea />
+      </Field>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Notes' })).toBeInTheDocument();
+  });
+
+  it('marks Textarea invalid when Field has an error', () => {
+    render(
+      <Field label="Notes" error="Required">
+        <Textarea />
+      </Field>,
+    );
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('keeps a consumer invalid prop when there is no error', () => {
+    render(
+      <Field label="Email" invalid>
+        <Input type="email" />
+      </Field>,
+    );
+    expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
   });
 });

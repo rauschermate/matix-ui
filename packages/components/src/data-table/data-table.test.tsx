@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import {
@@ -150,5 +150,14 @@ describe('DataTable', () => {
     expect(body).toHaveStyle({ height: `${200 * ROW_HEIGHT}px` });
     const firstRow = body.querySelector('tr');
     expect(firstRow).toHaveStyle({ transform: `translateY(${20 * ROW_HEIGHT}px)` });
+  });
+
+  it('sorts from a keyboard-focusable header button', async () => {
+    const { user } = render(<TestDataTable sorting />);
+    const button = screen.getByRole('button', { name: 'Name' });
+    await user.tab();
+    expect(button).toHaveFocus();
+    await user.keyboard('{Enter}');
+    expect(button.closest('th')).toHaveAttribute('aria-sort', 'ascending');
   });
 });

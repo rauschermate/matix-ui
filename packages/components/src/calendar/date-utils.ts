@@ -10,7 +10,26 @@ export function startOfMonth(d: Date): Date {
 }
 
 export function addMonths(d: Date, n: number): Date {
-  return new Date(d.getFullYear(), d.getMonth() + n, d.getDate());
+  const lastDay = new Date(d.getFullYear(), d.getMonth() + n + 1, 0).getDate();
+  return new Date(d.getFullYear(), d.getMonth() + n, Math.min(d.getDate(), lastDay));
+}
+
+export function clampToMonth(d: Date, month: Date): Date {
+  const lastDay = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
+  return new Date(month.getFullYear(), month.getMonth(), Math.min(d.getDate(), lastDay));
+}
+
+// Nearest enabled date at or after `from`, then before it. When `month` is
+// given, the search stays inside that month. Falls back to `from`.
+export function findEnabledDate(from: Date, isDisabled: (d: Date) => boolean, month?: Date): Date {
+  for (const step of [1, -1]) {
+    for (let i = 0; i < 366; i++) {
+      const d = addDays(from, i * step);
+      if (month && !isSameMonth(d, month)) break;
+      if (!isDisabled(d)) return d;
+    }
+  }
+  return from;
 }
 
 export function addDays(d: Date, n: number): Date {
