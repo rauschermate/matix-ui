@@ -763,62 +763,14 @@ h4 {
 /* ── Customize Layout ──────────────────────────────────────────────────────── */
 
 .customize-layout {
-  display: flex;
   min-height: calc(100vh - var(--header-height));
 }
 
-.customize-panel {
-  width: 300px;
-  flex-shrink: 0;
-  border-right: 1px solid var(--border);
-  overflow-y: auto;
-  position: sticky;
-  top: var(--header-height);
-  height: calc(100vh - var(--header-height));
-}
-
 .customize-preview {
-  flex: 1;
+  min-height: calc(100vh - var(--header-height));
   padding: 32px;
-  overflow-y: auto;
   background: var(--bg-base);
   color: var(--fg-base);
-}
-
-.customize-controls {
-  padding: 20px;
-}
-
-.customize-controls-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 20px;
-}
-
-.customize-controls-header h2 {
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-.customize-section {
-  margin-bottom: 24px;
-}
-
-.customize-section h3 {
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--fg-muted);
-  margin-bottom: 12px;
-}
-
-.customize-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 
 .customize-preset-swatch {
@@ -827,22 +779,6 @@ h4 {
   height: 14px;
   border-radius: 50%;
   border: 2px solid rgba(0, 0, 0, 0.1);
-}
-
-.customize-color-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 13px;
-  cursor: default;
-}
-
-.customize-control-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
 }
 
 /* Reset only: the tooltip trigger is an icon, and it must stay focusable. */
@@ -861,15 +797,9 @@ h4 {
   border-radius: 2px;
 }
 
-.customize-color-input-wrap {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
 .customize-color-input {
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 6px;
@@ -878,86 +808,11 @@ h4 {
 }
 
 .customize-color-input::-webkit-color-swatch-wrapper {
-  padding: 2px;
+  padding: 3px;
 }
 .customize-color-input::-webkit-color-swatch {
   border: none;
   border-radius: 4px;
-}
-
-.customize-color-hex {
-  width: 72px;
-  font-size: 12px;
-  font-family: var(--font-mono);
-  padding: 4px 6px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg-base);
-  color: var(--fg-base);
-}
-
-.customize-slider-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.customize-slider {
-  flex: 1;
-  accent-color: var(--primary);
-}
-
-.customize-slider-value {
-  font-size: 12px;
-  font-family: var(--font-mono);
-  color: var(--fg-muted);
-  min-width: 36px;
-  text-align: right;
-}
-
-.customize-select-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 13px;
-}
-
-.customize-select-label > span {
-  flex: 0 0 auto;
-}
-
-.customize-select-label > :not(span) {
-  flex: 1;
-  min-width: 0;
-  max-width: 180px;
-  margin-left: auto;
-}
-
-.customize-select {
-  width: 140px;
-  font-size: 12px;
-  padding: 5px 8px;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--bg-base);
-  color: var(--fg-base);
-}
-
-.customize-theme-select {
-  width: 100%;
-}
-
-.customize-theme-select > * {
-  width: 100%;
-}
-
-.customize-theme-desc {
-  margin: 6px 0 0;
-  font-size: 12px;
-  color: var(--fg-muted);
-  line-height: 1.4;
 }
 
 .customize-preview-glass {

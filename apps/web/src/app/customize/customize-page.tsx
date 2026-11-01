@@ -1,10 +1,12 @@
 'use client';
 
 import { useState, useMemo, useEffect } from 'react';
+import * as stylex from '@stylexjs/stylex';
 import type { ThemeDefinition } from '@matix/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { Separator } from '@matix/components/separator';
 import { ControlsPanel } from './controls-panel';
+import { styles as dockStyles } from './controls-panel.styles';
 import { ComponentPreview } from './component-preview';
 import { ColorScales } from './color-scales';
 import { useIsDark } from '@/lib/use-is-dark';
@@ -314,27 +316,29 @@ export function CustomizePage() {
 
   return (
     <div className="customize-layout">
-      <aside className="customize-panel">
-        <ControlsPanel
-          themes={themes}
-          theme={theme}
-          state={state}
-          isDark={isDark}
-          onChange={setState}
-          onThemeChange={handleThemeChange}
-          onCopyCss={handleCopyCss}
-        />
-      </aside>
       {/* `data-theme` scopes any package-shipped theme CSS to the preview pane;
           themes whose hooks still live in globals.css under `:root[data-theme]`
           are unaffected and keep using their `customize-preview-*` class. */}
-      <main className={previewClasses} style={previewStyle} data-theme={theme.id}>
+      <main
+        className={`${previewClasses} ${stylex.props(dockStyles.previewInset).className}`}
+        style={previewStyle}
+        data-theme={theme.id}
+      >
         <div className="customize-preview-grid">
           <ColorScales theme={theme} isDark={isDark} />
           <Separator />
           <ComponentPreview />
         </div>
       </main>
+      <ControlsPanel
+        themes={themes}
+        theme={theme}
+        state={state}
+        isDark={isDark}
+        onChange={setState}
+        onThemeChange={handleThemeChange}
+        onCopyCss={handleCopyCss}
+      />
     </div>
   );
 }
