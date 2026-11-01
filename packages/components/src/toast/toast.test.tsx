@@ -1,4 +1,4 @@
-import { render, screen, act, waitFor } from '../test-utils';
+import { render, screen, act, waitFor, fireEvent } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { ToastProvider, useToast } from './toast';
@@ -71,6 +71,51 @@ describe('Toast', () => {
       vi.advanceTimersByTime(5001);
     });
     expect(screen.queryByText('Auto-dismiss')).not.toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('pauses auto-dismiss while hovered', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const { user } = render(
+      <Wrapper>
+        <ToastTrigger title="Hovered" />
+      </Wrapper>,
+    );
+    await user.click(screen.getByText('Show toast'));
+    const toast = (await screen.findByText('Hovered')).closest('[role="status"]')!;
+    fireEvent.pointerEnter(toast);
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(screen.getByText('Hovered')).toBeInTheDocument();
+    fireEvent.pointerLeave(toast);
+    act(() => {
+      vi.advanceTimersByTime(5001);
+    });
+    expect(screen.queryByText('Hovered')).not.toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('pauses auto-dismiss while focus is inside', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const { user } = render(
+      <Wrapper>
+        <ToastTrigger title="Focused" />
+      </Wrapper>,
+    );
+    await user.click(screen.getByText('Show toast'));
+    await screen.findByText('Focused');
+    const close = screen.getByLabelText('Dismiss notification');
+    act(() => close.focus());
+    act(() => {
+      vi.advanceTimersByTime(10000);
+    });
+    expect(screen.getByText('Focused')).toBeInTheDocument();
+    act(() => close.blur());
+    act(() => {
+      vi.advanceTimersByTime(5001);
+    });
+    expect(screen.queryByText('Focused')).not.toBeInTheDocument();
     vi.useRealTimers();
   });
 

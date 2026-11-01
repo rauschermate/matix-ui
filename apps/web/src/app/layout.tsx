@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Agentation } from 'agentation';
 import { SiteHeader } from '@/components/site-header';
 import { GlassRefractDefs } from '@/components/glass-refract-defs';
 import { LogoShadowDefs } from '@/components/logo-shadow-defs';
@@ -52,7 +51,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <LogoShadowDefs />
         <SiteHeader />
         {children}
-        {process.env.NODE_ENV === 'development' && <Agentation endpoint="http://localhost:4747" />}
       </body>
     </html>
   );

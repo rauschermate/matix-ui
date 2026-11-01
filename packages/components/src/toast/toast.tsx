@@ -7,6 +7,7 @@ import {
   useRef,
   createContext,
   useContext,
+  type FocusEvent,
   type ReactNode,
 } from 'react';
 import * as stylex from '@stylexjs/stylex';
@@ -75,14 +76,50 @@ interface ToastProps {
 function Toast({ item, onDismiss, shouldAnimate }: ToastProps) {
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const duration = item.duration ?? 5000;
+  const remainingRef = useRef(duration);
+  const startedAtRef = useRef(0);
+  const hoveredRef = useRef(false);
+  const focusedRef = useRef(false);
+
+  const pause = useCallback(() => {
+    if (timerRef.current == null) return;
+    clearTimeout(timerRef.current);
+    timerRef.current = null;
+    remainingRef.current -= Date.now() - startedAtRef.current;
+  }, []);
+
+  const resume = useCallback(() => {
+    if (duration === Infinity || timerRef.current != null) return;
+    if (hoveredRef.current || focusedRef.current) return;
+    startedAtRef.current = Date.now();
+    timerRef.current = setTimeout(() => onDismiss(item.id), Math.max(remainingRef.current, 0));
+  }, [item.id, duration, onDismiss]);
 
   useEffect(() => {
-    if (duration === Infinity) return;
-    timerRef.current = setTimeout(() => onDismiss(item.id), duration);
+    resume();
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
+      timerRef.current = null;
     };
-  }, [item.id, duration, onDismiss]);
+  }, [resume]);
+
+  const handlePointerEnter = () => {
+    hoveredRef.current = true;
+    pause();
+  };
+  const handlePointerLeave = () => {
+    hoveredRef.current = false;
+    resume();
+  };
+  const handleFocus = () => {
+    focusedRef.current = true;
+    pause();
+  };
+  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
+    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+    focusedRef.current = false;
+    resume();
+  };
 
   const variantStyleMap: Record<ToastVariant, StyleXStyles | false> = {
     default: false,
@@ -107,6 +144,10 @@ function Toast({ item, onDismiss, shouldAnimate }: ToastProps) {
       role="status"
       aria-live="polite"
       aria-atomic="true"
+      onPointerEnter={handlePointerEnter}
+      onPointerLeave={handlePointerLeave}
+      onFocus={handleFocus}
+      onBlur={handleBlur}
       {...stylex.props(styles.toast, variantStyleMap[variant], shouldAnimate && styles.toastEnter)}
     >
       {variant !== 'default' && (

@@ -157,6 +157,6 @@ Each `toast()` call accepts a `ToastItem`:
 ## Accessibility
 
 - Each toast is rendered inside a `role="status"` live region so screen readers announce it without interrupting the current task.
-- Toasts auto-dismiss after the configured duration. Users can dismiss early by pressing `Escape` or clicking the close button.
+- Toasts auto-dismiss after the configured duration. The timer pauses while the pointer is over a toast or focus is inside it. Users can dismiss early with the close button.
 - Enter/exit animations respect `prefers-reduced-motion` via CSS media query.
 - Focus is never stolen from the current element when a toast appears.
