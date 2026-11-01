@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { Select } from '@matix/components/select';
 import { Copy } from 'lucide-react';
@@ -92,12 +92,12 @@ export function ControlsPanel({
           <div {...stylex.props(styles.track)}>
             {themes.length > 1 && (
               <Tile label="Theme" info={theme.description}>
-                {(labelId) => (
+                {(label) => (
                   <Select
                     value={state.themeId}
                     options={themes.map((t) => ({ value: t.id, label: t.name }))}
                     onValueChange={(v) => v != null && onThemeChange(v)}
-                    aria-labelledby={labelId}
+                    aria-label={label}
                     sx={styles.themeSelect}
                   />
                 )}
@@ -138,23 +138,23 @@ export function ControlsPanel({
                 "System Default" is an intentionally empty value, which would
                 otherwise render as a blank trigger. */}
             <Tile label="Sans font">
-              {(labelId) => (
+              {(label) => (
                 <Select
                   value={state.fontSans}
                   options={fontOptions.sans}
                   onValueChange={(v) => v != null && onChange({ ...state, fontSans: v })}
-                  aria-labelledby={labelId}
+                  aria-label={label}
                   sx={styles.fontSelect}
                 />
               )}
             </Tile>
             <Tile label="Mono font">
-              {(labelId) => (
+              {(label) => (
                 <Select
                   value={state.fontMono}
                   options={fontOptions.mono}
                   onValueChange={(v) => v != null && onChange({ ...state, fontMono: v })}
-                  aria-labelledby={labelId}
+                  aria-label={label}
                   sx={styles.fontSelect}
                 />
               )}
@@ -195,17 +195,16 @@ function Tile({
   label: string;
   info?: string;
   value?: string;
-  children: (labelId: string) => ReactNode;
+  children: (label: string) => ReactNode;
 }) {
-  const labelId = useId();
   return (
     <div {...stylex.props(styles.tile)}>
       <div {...stylex.props(styles.tileLabel)}>
-        <span id={labelId}>{label}</span>
+        <span>{label}</span>
         {info && <InfoTip label={label} text={info} />}
         {value != null && <span {...stylex.props(styles.tileValue)}>{value}</span>}
       </div>
-      <div {...stylex.props(styles.tileControl)}>{children(labelId)}</div>
+      <div {...stylex.props(styles.tileControl)}>{children(label)}</div>
     </div>
   );
 }
@@ -229,13 +228,13 @@ function DynamicControl({
     const colorValue = typeof value === 'string' ? value : '';
     return (
       <Tile label={control.label} info={control.info}>
-        {(labelId) => (
+        {(label) => (
           <>
             <input
               type="color"
               value={colorValue}
               onChange={(e) => onChange(e.target.value)}
-              aria-labelledby={labelId}
+              aria-label={label}
               className="customize-color-input"
             />
             <Input
@@ -258,7 +257,7 @@ function DynamicControl({
     const digits = fractionDigits(control.step);
     return (
       <Tile label={control.label} value={displayValue}>
-        {(labelId) => (
+        {(label) => (
           <NumberField
             min={control.min}
             max={control.max}
@@ -266,7 +265,7 @@ function DynamicControl({
             value={numValue}
             format={{ minimumFractionDigits: digits, maximumFractionDigits: digits }}
             onValueChange={(v) => v != null && onChange(v)}
-            aria-labelledby={labelId}
+            aria-label={label}
             sx={styles.stepper}
           />
         )}
@@ -278,9 +277,7 @@ function DynamicControl({
     const boolValue = typeof value === 'boolean' ? value : control.defaultValue;
     return (
       <Tile label={control.label}>
-        {(labelId) => (
-          <Switch checked={boolValue} onCheckedChange={onChange} aria-labelledby={labelId} />
-        )}
+        {(label) => <Switch checked={boolValue} onCheckedChange={onChange} aria-label={label} />}
       </Tile>
     );
   }
@@ -289,12 +286,12 @@ function DynamicControl({
     const selectValue = typeof value === 'string' ? value : control.defaultValue;
     return (
       <Tile label={control.label}>
-        {(labelId) => (
+        {(label) => (
           <Select
             value={selectValue}
             options={control.options}
             onValueChange={(v) => v != null && onChange(v)}
-            aria-labelledby={labelId}
+            aria-label={label}
             sx={styles.fontSelect}
           />
         )}
