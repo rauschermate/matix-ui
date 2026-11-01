@@ -69,7 +69,8 @@
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
     "bench": "cd ../.. && vitest bench --run packages/charts/src",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "cd ../.. && vitest run packages/charts/src"
   },
   "dependencies": {
     "@matix/core": "workspace:*",

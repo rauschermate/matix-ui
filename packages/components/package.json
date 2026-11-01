@@ -235,7 +235,7 @@
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "cd ../.. && vitest run packages/components/src"
   },
   "dependencies": {
     "@matix/core": "workspace:*",

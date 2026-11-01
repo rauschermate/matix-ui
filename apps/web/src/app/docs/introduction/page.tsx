@@ -76,10 +76,7 @@ export default function IntroductionPage() {
         <p className="docs-section-description">
           The library is structured as a monorepo with clear dependency layers:
         </p>
-        <CodeBlock
-          className="docs-import"
-          style={{ lineHeight: 1.8 }}
-        >{`@matix/tokens    → Design tokens (colors, spacing, motion, typography)
+        <CodeBlock>{`@matix/tokens    → Design tokens (colors, spacing, motion, typography)
 @matix/core      → Shared hooks, animations, utilities
 @matix/components → 36 UI components built on Base UI + StyleX`}</CodeBlock>
       </section>

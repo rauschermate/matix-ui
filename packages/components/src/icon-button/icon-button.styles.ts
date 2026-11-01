@@ -56,13 +56,13 @@ export const styles = stylex.create({
     color: colors.onPrimary,
     backgroundImage: {
       default: `var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none))`,
-      ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
-      ':active': `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none)))`,
+      ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none))))`,
+      ':active': `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImageActive}, var(${hooks.btnImage}, none))))`,
     },
     boxShadow: {
       default: `var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none))`,
-      ':hover': `var(${hooks.btnSolidShadowHover}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
-      ':active': `var(${hooks.btnSolidShadowActive}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none)))`,
+      ':hover': `var(${hooks.btnSolidShadowHover}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none))))`,
+      ':active': `var(${hooks.btnSolidShadowActive}, var(${hooks.btnSolidShadow}, var(${hooks.btnShadowActive}, var(${hooks.btnShadow}, none))))`,
     },
   },
   // Per-variant `--mtx-btn-<variant>-*` hooks mirror the Button component so a

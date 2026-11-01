@@ -48,7 +48,9 @@ function PopoverPortal(props: PopoverPrimitive.Portal.Props) {
 }
 
 function PopoverPositioner(props: PopoverPrimitive.Positioner.Props) {
-  return <PopoverPrimitive.Positioner {...props} />;
+  return (
+    <PopoverPrimitive.Positioner className={stylex.props(styles.positioner).className} {...props} />
+  );
 }
 
 function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: PopoverPopupProps) {

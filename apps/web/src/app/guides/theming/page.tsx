@@ -1,4 +1,6 @@
 import { CodeBlock } from '@/components/code-block';
+import { Table } from '@matix/components/table';
+import { Separator } from '@matix/components/separator';
 
 export const metadata = {
   title: 'Theming — matix/ui',
@@ -24,7 +26,7 @@ export default function ThemingPage() {
           context, no hydration mismatch. The browser resolves the correct theme before first paint.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Supported Styling Model</h2>
         <p className="md-p">
@@ -46,7 +48,7 @@ export default function ThemingPage() {
           a wrapper or an <code className="md-inline-code">sx</code> layout rule on the component.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">How It Works</h2>
         <p className="md-p">
@@ -101,7 +103,7 @@ export const colors = stylex.defineVars({
           time — they compile away entirely and add zero CSS variables.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Seeds and Derived Tokens</h2>
         <p className="md-p">
@@ -191,7 +193,7 @@ primaryHover: {
           the stock ramp rather than a broken one.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Creating a Custom Theme</h2>
         <p className="md-p">
@@ -254,7 +256,7 @@ export function MarketingSection({ children }: { children: React.ReactNode }) {
 }
 `}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Manual Dark Mode Toggle</h2>
         <p className="md-p">
@@ -364,7 +366,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 }
 `}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Brand Token Customization</h2>
         <p className="md-p">
@@ -415,7 +417,7 @@ export const roseTheme = stylex.createTheme(colors, {
 </div>
 `}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">High-Contrast Mode</h2>
         <p className="md-p">
@@ -425,58 +427,58 @@ export const roseTheme = stylex.createTheme(colors, {
         </p>
 
         <div className="md-table-wrap">
-          <table className="md-table">
-            <thead>
-              <tr>
-                <th className="md-th">Token category</th>
-                <th className="md-th">System color used</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="md-td">Backgrounds</td>
-                <td className="md-td">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Token category</Table.Header>
+                <Table.Header>System color used</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>Backgrounds</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">Canvas</code>
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Text / foregrounds</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Text / foregrounds</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">CanvasText</code>
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Muted text</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Muted text</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">GrayText</code>
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Focus rings / primary</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Focus rings / primary</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">Highlight</code>
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Primary text</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Primary text</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">HighlightText</code>
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Borders</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Borders</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">CanvasText</code>
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Semantic: destructive, success, warning, info</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Semantic: destructive, success, warning, info</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">LinkText</code>
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
 
         <p className="md-p">
@@ -513,7 +515,7 @@ export const brandTheme = stylex.createTheme(colors, {
           mappings ensures your theme is intentional rather than letting the browser guess.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Important Constraints</h2>
         <ul className="md-ul">
@@ -545,48 +547,48 @@ export const brandTheme = stylex.createTheme(colors, {
           </li>
         </ul>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Summary</h2>
         <div className="md-table-wrap">
-          <table className="md-table">
-            <thead>
-              <tr>
-                <th className="md-th">Use case</th>
-                <th className="md-th">Solution</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="md-td">Follow OS dark mode</td>
-                <td className="md-td">Nothing — works automatically</td>
-              </tr>
-              <tr>
-                <td className="md-td">Custom brand colors</td>
-                <td className="md-td">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Use case</Table.Header>
+                <Table.Header>Solution</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>Follow OS dark mode</Table.Cell>
+                <Table.Cell>Nothing — works automatically</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Custom brand colors</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">
                     stylex.createTheme(colors, &#123; primary: '...' &#125;)
                   </code>
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Manual dark mode toggle</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Manual dark mode toggle</Table.Cell>
+                <Table.Cell>
                   <code className="md-inline-code">forceDark</code> theme applied conditionally
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Scoped theme (one section)</td>
-                <td className="md-td">Apply theme to a wrapper element, not the root</td>
-              </tr>
-              <tr>
-                <td className="md-td">High-contrast mode</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Scoped theme (one section)</Table.Cell>
+                <Table.Cell>Apply theme to a wrapper element, not the root</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>High-contrast mode</Table.Cell>
+                <Table.Cell>
                   Automatic via <code className="md-inline-code">forced-colors</code> token values
-                </td>
-              </tr>
-            </tbody>
-          </table>
+                </Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
       </div>
     </article>

@@ -1,4 +1,6 @@
 import { CodeBlock } from '@/components/code-block';
+import { Table } from '@matix/components/table';
+import { Separator } from '@matix/components/separator';
 
 export const metadata = {
   title: 'Performance — matix/ui',
@@ -25,7 +27,7 @@ export default function PerformancePage() {
           budgets.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Bundle Budgets</h2>
         <p className="md-p">
@@ -35,42 +37,42 @@ export default function PerformancePage() {
         </p>
 
         <div className="md-table-wrap">
-          <table className="md-table">
-            <thead>
-              <tr>
-                <th className="md-th">Package</th>
-                <th className="md-th">Budget (minified + gzipped)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="md-td">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Package</Table.Header>
+                <Table.Header>Budget (minified + gzipped)</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>
                   <code className="md-inline-code">@matix/tokens</code>
-                </td>
-                <td className="md-td">0 KB (compiles away entirely)</td>
-              </tr>
-              <tr>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>0 KB (compiles away entirely)</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
                   <code className="md-inline-code">@matix/core</code>
-                </td>
-                <td className="md-td">&lt; 2 KB</td>
-              </tr>
-              <tr>
-                <td className="md-td">Any single component</td>
-                <td className="md-td">&lt; 5 KB</td>
-              </tr>
-              <tr>
-                <td className="md-td">
+                </Table.Cell>
+                <Table.Cell>&lt; 2 KB</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Any single component</Table.Cell>
+                <Table.Cell>&lt; 5 KB</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
                   <code className="md-inline-code">@matix/charts</code> (per chart)
-                </td>
-                <td className="md-td">&lt; 2 KB wrapper + 15 KB uPlot (shared)</td>
-              </tr>
-              <tr>
-                <td className="md-td">Full library (all components)</td>
-                <td className="md-td">&lt; 45 KB</td>
-              </tr>
-            </tbody>
-          </table>
+                </Table.Cell>
+                <Table.Cell>&lt; 2 KB wrapper + 15 KB uPlot (shared)</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Full library (all components)</Table.Cell>
+                <Table.Cell>&lt; 45 KB</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
 
         <p className="md-p">
@@ -99,7 +101,7 @@ export default function PerformancePage() {
           already there).
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Tree-Shaking: Per-Component Imports</h2>
         <p className="md-p">
@@ -149,7 +151,7 @@ export default defineConfig({
   "sideEffects": ["*.css"]
 }`}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">SSR Performance: Server vs Client Components</h2>
         <p className="md-p">
@@ -229,7 +231,7 @@ export function AddToCartButton({ productId }: { productId: string }) {
           0ms.
         </p>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Virtualization for Large Collections</h2>
         <p className="md-p">
@@ -498,7 +500,7 @@ function VirtualizedDataTable({ data }: { data: Row[] }) {
   );
 }`}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Profiling with React DevTools</h2>
         <p className="md-p">
@@ -578,7 +580,7 @@ describe('Button performance', () => {
   });
 });`}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Bundle Analysis</h2>
         <p className="md-p">
@@ -620,52 +622,52 @@ ls -lh packages/components/dist/button/index.js
 gzip -c packages/components/dist/button/index.js | wc -c
 # Output is bytes — divide by 1024 for KB`}</CodeBlock>
 
-        <hr className="md-hr" />
+        <Separator spacing="xl" />
 
         <h2 className="md-h2">Summary</h2>
         <div className="md-table-wrap">
-          <table className="md-table">
-            <thead>
-              <tr>
-                <th className="md-th">Concern</th>
-                <th className="md-th">Recommendation</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td className="md-td">Large collections (&gt;100 items)</td>
-                <td className="md-td">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Concern</Table.Header>
+                <Table.Header>Recommendation</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>Large collections (&gt;100 items)</Table.Cell>
+                <Table.Cell>
                   Use <code className="md-inline-code">@tanstack/react-virtual</code> with Select,
                   Combobox, Menu, DataTable
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Bundle size</td>
-                <td className="md-td">Import from component entry points, not the barrel</td>
-              </tr>
-              <tr>
-                <td className="md-td">SSR performance</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Bundle size</Table.Cell>
+                <Table.Cell>Import from component entry points, not the barrel</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>SSR performance</Table.Cell>
+                <Table.Cell>
                   Use server components (Badge, Skeleton, Separator, etc.) where possible
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">Re-render prevention</td>
-                <td className="md-td">
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Re-render prevention</Table.Cell>
+                <Table.Cell>
                   Stabilize object/array props with <code className="md-inline-code">useMemo</code>{' '}
                   or module-level constants
-                </td>
-              </tr>
-              <tr>
-                <td className="md-td">CI enforcement</td>
-                <td className="md-td">5 KB per-component budget blocks merge if exceeded</td>
-              </tr>
-              <tr>
-                <td className="md-td">Profiling</td>
-                <td className="md-td">React DevTools Profiler + Vitest benchmarks in CI</td>
-              </tr>
-            </tbody>
-          </table>
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>CI enforcement</Table.Cell>
+                <Table.Cell>5 KB per-component budget blocks merge if exceeded</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>Profiling</Table.Cell>
+                <Table.Cell>React DevTools Profiler + Vitest benchmarks in CI</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
         </div>
       </div>
     </article>

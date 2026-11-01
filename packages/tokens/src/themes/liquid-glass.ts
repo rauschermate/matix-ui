@@ -11,7 +11,7 @@ import { chartPaletteLight, chartPaletteDark } from './chart-palette';
  * is the one thing glass must not look like.
  *
  * Page-level hooks (`--mtx-page-image`, `--mtx-heading-text-shadow`,
- * `--mtx-table-*`, `--mtx-chrome-*`) stay in the docs app: they style site
+ * `--mtx-chrome-*`) stay in the docs app: they style site
  * chrome, not library components.
  */
 const baseHooks: Record<string, string> = {
