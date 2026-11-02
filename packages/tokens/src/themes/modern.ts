@@ -1,6 +1,6 @@
 import type { ThemeDefinition } from './types';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
-import { neutralDeriveMap, primaryDeriveMap } from '../derive';
+import { neutralDeriveMap, primaryDeriveMap, primaryStates } from '../derive';
 
 /**
  * Modern — soft depth, after Cloudflare's Kumo.
@@ -118,7 +118,10 @@ const baseHooks: Record<string, string> = {
   // and both paint a saturated background-color for the gloss to sit on.
   // Neutral variants opt out below.
   '--mtx-btn-image': gloss(1),
-  '--mtx-btn-image-hover': gloss(1.7),
+  // The fill colour holds still on hover and press, so the gloss carries both
+  // states. The heavier shade at the bottom is what reads on a near-white
+  // fill, where the white sheen has no headroom.
+  '--mtx-btn-image-hover': ramp(sheen(1.35), shade(0.9)),
   '--mtx-btn-image-active': ramp(shade(0.5), sheen(0.4)),
   '--mtx-btn-shadow': [`inset 0 1px 0 ${sheen(1.6)}`, rim, drop(1, 2)].join(', '),
   '--mtx-btn-shadow-hover': [`inset 0 1px 0 ${sheen(2)}`, rim, drop(2, 5)].join(', '),
@@ -139,12 +142,12 @@ const baseHooks: Record<string, string> = {
   '--mtx-btn-ghost-shadow': 'none',
   '--mtx-btn-ghost-shadow-hover': 'none',
 
-  // Soft sits between the two: a tinted fill earns a hairline and a whisper of
-  // gloss, but not the emphasis ring.
+  // Soft sits between the two: the tinted fill is its own edge, so it gets a
+  // whisper of gloss but no hairline and no emphasis ring.
   '--mtx-btn-soft-image': gloss(0.45),
   '--mtx-btn-soft-image-hover': gloss(0.7),
-  '--mtx-btn-soft-shadow': edge,
-  '--mtx-btn-soft-shadow-hover': [edge, drop(1, 2)].join(', '),
+  '--mtx-btn-soft-shadow': 'none',
+  '--mtx-btn-soft-shadow-hover': drop(1, 2),
 
   '--mtx-btn-link-image': 'none',
   '--mtx-btn-link-shadow': 'none',
@@ -241,8 +244,8 @@ export const modernTheme: ThemeDefinition = {
       ...lightNeutrals,
       'colors.primary': '#18181b',
       'colors.onPrimary': '#fafafa',
-      'colors.primaryHover': '#3f3f46',
-      'colors.primaryActive': '#52525c',
+      'colors.primaryHover': '#18181b',
+      'colors.primaryActive': '#18181b',
       'surface.bg': '#ffffff',
       // Not #fafafa: that is the page colour, and recessed surfaces (the pill
       // tab trough) read this token — at #fafafa they vanish into the page.
@@ -264,8 +267,8 @@ export const modernTheme: ThemeDefinition = {
       ...darkNeutrals,
       'colors.primary': '#fafafa',
       'colors.onPrimary': '#09090b',
-      'colors.primaryHover': '#e4e4e7',
-      'colors.primaryActive': '#d4d4d8',
+      'colors.primaryHover': '#fafafa',
+      'colors.primaryActive': '#fafafa',
       'surface.bg': '#18181b',
       'surface.bgSubtle': '#111114',
       'surface.blur': 'none',
@@ -298,7 +301,11 @@ export const modernTheme: ThemeDefinition = {
       label: 'Primary',
       info: 'Becomes primary — the gloss, ring and drop on every filled control derive from it.',
       token: 'colors.primary',
-      derive: primaryDeriveMap(),
+      derive: {
+        ...primaryDeriveMap(),
+        'colors.primaryHover': (v, isDark) => primaryStates(v, isDark).fill,
+        'colors.primaryActive': (v, isDark) => primaryStates(v, isDark).fill,
+      },
     },
     {
       type: 'slider',
@@ -343,32 +350,33 @@ export const modernTheme: ThemeDefinition = {
   // primary-tinted bgSubtle would leak the primary into ghost and outline
   // hovers, which are contractually neutral.
   //
-  // Hover, active and the on-color derive from the seed; pinning them would
-  // freeze a light-appearance choice into dark.
+  // The fill and the on-color derive from the seed; pinning them would freeze
+  // a light-appearance choice into dark. Hover and active repeat the fill. Dark seeds sit lighter than
+  // light ones, as in Swiss: the Tailwind 500 of the same hue.
   // Zinc leads, and `tokens` above carries the same pair — a preset is only
   // reachable from the customize page, so the theme picker needs the default
   // spelled out in the tokens too.
   presets: {
     zinc: { label: 'Zinc', swatch: '#18181b', light: PRIMARY('#18181b'), dark: PRIMARY('#fafafa') },
-    blue: { label: 'Blue', swatch: '#056dff', light: PRIMARY('#056dff'), dark: PRIMARY('#045ede') },
+    blue: { label: 'Blue', swatch: '#056dff', light: PRIMARY('#056dff'), dark: PRIMARY('#3b82f6') },
     orange: {
       label: 'Orange',
-      swatch: '#f07900',
-      light: PRIMARY('#f07900'),
-      dark: PRIMARY('#d16800'),
+      swatch: '#ea580c',
+      light: PRIMARY('#ea580c'),
+      dark: PRIMARY('#f97316'),
     },
     violet: {
       label: 'Violet',
       swatch: '#6d45f9',
       light: PRIMARY('#6d45f9'),
-      dark: PRIMARY('#5e3ad9'),
+      dark: PRIMARY('#8b5cf6'),
     },
     emerald: {
       label: 'Emerald',
       swatch: '#009a66',
       light: PRIMARY('#009a66'),
-      dark: PRIMARY('#008558'),
+      dark: PRIMARY('#10b981'),
     },
-    rose: { label: 'Rose', swatch: '#ec305a', light: PRIMARY('#ec305a'), dark: PRIMARY('#cd294d') },
+    rose: { label: 'Rose', swatch: '#ec305a', light: PRIMARY('#ec305a'), dark: PRIMARY('#f43f5e') },
   },
 };

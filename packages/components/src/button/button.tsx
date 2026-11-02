@@ -37,6 +37,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={(state) =>
         stylex.props(
           styles.base,
+          size === 'xs' && styles.xsRadius,
           styles[variant],
           styles[size],
           animationStyles.transition, // CSS handles reduced-motion natively
