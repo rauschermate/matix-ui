@@ -1,11 +1,15 @@
 'use client';
 
+import type { ReactNode } from 'react';
+import * as stylex from '@stylexjs/stylex';
 import { Select } from '@matix/components/select';
+import { Copy } from 'lucide-react';
 import { Button } from '@matix/components/button';
+import { IconButton } from '@matix/components/icon-button';
 import { Input } from '@matix/components/input';
-import { Slider } from '@matix/components/slider';
+import { NumberField } from '@matix/components/number-field';
+import { ScrollArea } from '@matix/components/scroll-area';
 import { Switch } from '@matix/components/switch';
-import { Toggle } from '@matix/components/toggle';
 import { InfoTip } from './info-tip';
 import { styles } from './controls-panel.styles';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
@@ -81,88 +85,138 @@ export function ControlsPanel({
   }
 
   return (
-    <div className="customize-controls">
-      <div className="customize-controls-header">
-        <h2>Customize</h2>
-        <Button variant="outline" size="sm" onClick={onCopyCss} title="Copy CSS variables">
-          Copy CSS
-        </Button>
-      </div>
+    <aside aria-label="Theme controls" {...stylex.props(styles.dock)}>
+      <ScrollArea.Root orientation="horizontal" sx={styles.scroll}>
+        <ScrollArea.Viewport sx={styles.viewport}>
+          <div {...stylex.props(styles.track)}>
+            {themes.length > 1 && (
+              <Tile label="Theme" info={theme.description}>
+                {(label) => (
+                  <Select
+                    value={state.themeId}
+                    options={themes.map((t) => ({ value: t.id, label: t.name }))}
+                    onValueChange={(v) => v != null && onThemeChange(v)}
+                    aria-label={label}
+                    sx={styles.themeSelect}
+                  />
+                )}
+              </Tile>
+            )}
 
-      {/* Theme Selector */}
-      <section className="customize-section">
-        <h3>Theme</h3>
-        {themes.length > 1 && (
-          <div className="customize-theme-select">
-            <Select
-              value={state.themeId}
-              options={themes.map((t) => ({ value: t.id, label: t.name }))}
-              onValueChange={(v) => v != null && onThemeChange(v)}
-            />
-          </div>
-        )}
-        <p className="customize-theme-desc">{theme.description}</p>
-      </section>
+            {theme.presets && Object.keys(theme.presets).length > 0 && (
+              <Tile label="Preset">
+                {(label) => (
+                  <Select
+                    value={state.presetId ?? undefined}
+                    options={Object.entries(theme.presets!).map(([id, preset]) => ({
+                      value: id,
+                      label: (
+                        <span {...stylex.props(styles.presetLabel)}>
+                          <span
+                            {...stylex.props(styles.presetSwatch)}
+                            style={{ backgroundColor: preset.swatch }}
+                          />
+                          {preset.label}
+                        </span>
+                      ),
+                    }))}
+                    onValueChange={(v) => v != null && setPreset(v)}
+                    aria-label={label}
+                    sx={styles.presetSelect}
+                  />
+                )}
+              </Tile>
+            )}
 
-      {/* Presets */}
-      {theme.presets && Object.keys(theme.presets).length > 0 && (
-        <section className="customize-section">
-          <h3>Presets</h3>
-          <div className="customize-presets">
-            {Object.entries(theme.presets).map(([id, preset]) => (
-              <Toggle
-                key={id}
-                size="sm"
-                pressed={state.presetId === id}
-                onPressedChange={() => setPreset(id)}
-                title={preset.label}
-              >
-                <span className="customize-preset-swatch" style={{ background: preset.swatch }} />
-                <span>{preset.label}</span>
-              </Toggle>
+            {theme.controls.map((control) => (
+              <DynamicControl
+                key={control.key}
+                control={control}
+                value={state.values[control.key]}
+                onChange={(v) => setValue(control.key, v)}
+              />
             ))}
+
+            {/* `options` rather than children so the trigger can resolve a label:
+                "System Default" is an intentionally empty value, which would
+                otherwise render as a blank trigger. */}
+            <Tile label="Sans font">
+              {(label) => (
+                <Select
+                  value={state.fontSans}
+                  options={fontOptions.sans}
+                  onValueChange={(v) => v != null && onChange({ ...state, fontSans: v })}
+                  aria-label={label}
+                  sx={styles.fontSelect}
+                />
+              )}
+            </Tile>
+            <Tile label="Mono font">
+              {(label) => (
+                <Select
+                  value={state.fontMono}
+                  options={fontOptions.mono}
+                  onValueChange={(v) => v != null && onChange({ ...state, fontMono: v })}
+                  aria-label={label}
+                  sx={styles.fontSelect}
+                />
+              )}
+            </Tile>
           </div>
-        </section>
-      )}
+        </ScrollArea.Viewport>
+        <ScrollArea.Scrollbar orientation="horizontal">
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+      </ScrollArea.Root>
 
-      {/* Dynamic Controls */}
-      {theme.controls.map((control) => (
-        <DynamicControl
-          key={control.key}
-          control={control}
-          value={state.values[control.key]}
-          onChange={(v) => setValue(control.key, v)}
-        />
-      ))}
+      <div {...stylex.props(styles.actions)}>
+        <div {...stylex.props(styles.exportWide)}>
+          <Tile label="Export">
+            {() => (
+              <Button variant="outline" size="sm" onClick={onCopyCss} title="Copy CSS variables">
+                Copy CSS
+              </Button>
+            )}
+          </Tile>
+        </div>
+        <div {...stylex.props(styles.exportNarrow)}>
+          <IconButton variant="outline" size="sm" onClick={onCopyCss} aria-label="Copy CSS">
+            <Copy size={16} aria-hidden="true" />
+          </IconButton>
+        </div>
+      </div>
+    </aside>
+  );
+}
 
-      {/* Typography (shared across all themes) */}
-      <section className="customize-section">
-        <h3>Typography</h3>
-        {/* `options` rather than children so the trigger can resolve a label:
-            "System Default" is an intentionally empty value, which would
-            otherwise render as a blank trigger. */}
-        <div className="customize-select-label">
-          <span>Sans font</span>
-          <Select
-            value={state.fontSans}
-            options={fontOptions.sans}
-            onValueChange={(v) => v != null && onChange({ ...state, fontSans: v })}
-          />
-        </div>
-        <div className="customize-select-label">
-          <span>Mono font</span>
-          <Select
-            value={state.fontMono}
-            options={fontOptions.mono}
-            onValueChange={(v) => v != null && onChange({ ...state, fontMono: v })}
-          />
-        </div>
-      </section>
+function Tile({
+  label,
+  info,
+  value,
+  children,
+}: {
+  label: string;
+  info?: string;
+  value?: string;
+  children: (label: string) => ReactNode;
+}) {
+  return (
+    <div {...stylex.props(styles.tile)}>
+      <div {...stylex.props(styles.tileLabel)}>
+        <span>{label}</span>
+        {info && <InfoTip label={label} text={info} />}
+        {value != null && <span {...stylex.props(styles.tileValue)}>{value}</span>}
+      </div>
+      <div {...stylex.props(styles.tileControl)}>{children(label)}</div>
     </div>
   );
 }
 
-// ── Dynamic Control Renderer ────────────────────────────────────────────────
+// Steps like 0.05 would otherwise show float noise such as 0.30000000000000004.
+function fractionDigits(step: number) {
+  const [, decimals = ''] = String(step).split('.');
+  return decimals.length;
+}
 
 function DynamicControl({
   control,
@@ -175,20 +229,15 @@ function DynamicControl({
 }) {
   if (control.type === 'color') {
     const colorValue = typeof value === 'string' ? value : '';
-    const swatchId = `customize-color-${control.key}`;
     return (
-      <section className="customize-section">
-        <div className="customize-color-row">
-          <span className="customize-control-label">
-            <label htmlFor={swatchId}>{control.label}</label>
-            {control.info && <InfoTip label={control.label} text={control.info} />}
-          </span>
-          <div className="customize-color-input-wrap">
+      <Tile label={control.label} info={control.info}>
+        {(label) => (
+          <>
             <input
-              id={swatchId}
               type="color"
               value={colorValue}
               onChange={(e) => onChange(e.target.value)}
+              aria-label={label}
               className="customize-color-input"
             />
             <Input
@@ -199,55 +248,57 @@ function DynamicControl({
               spellCheck={false}
               sx={styles.hexField}
             />
-          </div>
-        </div>
-      </section>
+          </>
+        )}
+      </Tile>
     );
   }
 
   if (control.type === 'slider') {
     const numValue = typeof value === 'number' ? value : control.defaultValue;
     const displayValue = control.format ? control.format(numValue) : `${numValue}${control.unit}`;
+    const digits = fractionDigits(control.step);
     return (
-      <section className="customize-section">
-        <h3>{control.label}</h3>
-        <div className="customize-slider-row">
-          <Slider
+      <Tile label={control.label} value={displayValue}>
+        {(label) => (
+          <NumberField
             min={control.min}
             max={control.max}
             step={control.step}
             value={numValue}
-            onValueChange={(v) => onChange(typeof v === 'number' ? v : v[0])}
-            sx={styles.sliderField}
+            format={{ minimumFractionDigits: digits, maximumFractionDigits: digits }}
+            onValueChange={(v) => v != null && onChange(v)}
+            aria-label={label}
+            sx={styles.stepper}
           />
-          <span className="customize-slider-value">{displayValue}</span>
-        </div>
-      </section>
+        )}
+      </Tile>
     );
   }
 
   if (control.type === 'toggle') {
     const boolValue = typeof value === 'boolean' ? value : control.defaultValue;
     return (
-      <section className="customize-section">
-        <Switch label={control.label} checked={boolValue} onCheckedChange={onChange} />
-      </section>
+      <Tile label={control.label}>
+        {(label) => <Switch checked={boolValue} onCheckedChange={onChange} aria-label={label} />}
+      </Tile>
     );
   }
 
   if (control.type === 'select') {
     const selectValue = typeof value === 'string' ? value : control.defaultValue;
     return (
-      <section className="customize-section">
-        <div className="customize-select-label">
-          <span>{control.label}</span>
+      <Tile label={control.label}>
+        {(label) => (
           <Select
             value={selectValue}
             options={control.options}
             onValueChange={(v) => v != null && onChange(v)}
+            aria-label={label}
+            sx={styles.fontSelect}
           />
-        </div>
-      </section>
+        )}
+      </Tile>
     );
   }
 
