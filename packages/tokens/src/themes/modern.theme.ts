@@ -54,8 +54,8 @@ export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
   border: { default: '#e4e4e7', [DARK]: '#27272a' },
   primary: { default: '#18181b', [DARK]: '#fafafa' },
   onPrimary: { default: '#fafafa', [DARK]: '#09090b' },
-  primaryHover: { default: '#3f3f46', [DARK]: '#e4e4e7' },
-  primaryActive: { default: '#52525c', [DARK]: '#d4d4d8' },
+  primaryHover: { default: '#18181b', [DARK]: '#fafafa' },
+  primaryActive: { default: '#18181b', [DARK]: '#fafafa' },
 });
 
 export const modernRadii: Theme<typeof radii> = stylex.createTheme(radii, {

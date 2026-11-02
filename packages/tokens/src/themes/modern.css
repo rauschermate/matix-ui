@@ -27,7 +27,7 @@
   --mtx-btn-image-hover: linear-gradient(
     180deg,
     color-mix(in srgb, #ffffff calc(var(--mtx-mod-gloss) * 1.35%), transparent) 0%,
-    color-mix(in srgb, #000000 calc(var(--mtx-mod-gloss) * 0.473%), transparent) 100%
+    color-mix(in srgb, #000000 calc(var(--mtx-mod-gloss) * 0.9%), transparent) 100%
   );
   --mtx-btn-image-active: linear-gradient(
     180deg,

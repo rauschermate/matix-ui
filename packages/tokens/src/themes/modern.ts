@@ -1,6 +1,6 @@
 import type { ThemeDefinition } from './types';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
-import { neutralDeriveMap, primaryDeriveMap } from '../derive';
+import { neutralDeriveMap, primaryDeriveMap, primaryStates } from '../derive';
 
 /**
  * Modern — soft depth, after Cloudflare's Kumo.
@@ -118,7 +118,10 @@ const baseHooks: Record<string, string> = {
   // and both paint a saturated background-color for the gloss to sit on.
   // Neutral variants opt out below.
   '--mtx-btn-image': gloss(1),
-  '--mtx-btn-image-hover': gloss(1.35),
+  // The fill colour holds still on hover and press, so the gloss carries both
+  // states. The heavier shade at the bottom is what reads on a near-white
+  // fill, where the white sheen has no headroom.
+  '--mtx-btn-image-hover': ramp(sheen(1.35), shade(0.9)),
   '--mtx-btn-image-active': ramp(shade(0.5), sheen(0.4)),
   '--mtx-btn-shadow': [`inset 0 1px 0 ${sheen(1.6)}`, rim, drop(1, 2)].join(', '),
   '--mtx-btn-shadow-hover': [`inset 0 1px 0 ${sheen(2)}`, rim, drop(2, 5)].join(', '),
@@ -241,8 +244,8 @@ export const modernTheme: ThemeDefinition = {
       ...lightNeutrals,
       'colors.primary': '#18181b',
       'colors.onPrimary': '#fafafa',
-      'colors.primaryHover': '#3f3f46',
-      'colors.primaryActive': '#52525c',
+      'colors.primaryHover': '#18181b',
+      'colors.primaryActive': '#18181b',
       'surface.bg': '#ffffff',
       // Not #fafafa: that is the page colour, and recessed surfaces (the pill
       // tab trough) read this token — at #fafafa they vanish into the page.
@@ -264,8 +267,8 @@ export const modernTheme: ThemeDefinition = {
       ...darkNeutrals,
       'colors.primary': '#fafafa',
       'colors.onPrimary': '#09090b',
-      'colors.primaryHover': '#e4e4e7',
-      'colors.primaryActive': '#d4d4d8',
+      'colors.primaryHover': '#fafafa',
+      'colors.primaryActive': '#fafafa',
       'surface.bg': '#18181b',
       'surface.bgSubtle': '#111114',
       'surface.blur': 'none',
@@ -298,7 +301,11 @@ export const modernTheme: ThemeDefinition = {
       label: 'Primary',
       info: 'Becomes primary — the gloss, ring and drop on every filled control derive from it.',
       token: 'colors.primary',
-      derive: primaryDeriveMap(),
+      derive: {
+        ...primaryDeriveMap(),
+        'colors.primaryHover': (v, isDark) => primaryStates(v, isDark).fill,
+        'colors.primaryActive': (v, isDark) => primaryStates(v, isDark).fill,
+      },
     },
     {
       type: 'slider',
@@ -343,8 +350,8 @@ export const modernTheme: ThemeDefinition = {
   // primary-tinted bgSubtle would leak the primary into ghost and outline
   // hovers, which are contractually neutral.
   //
-  // Hover, active and the on-color derive from the seed; pinning them would
-  // freeze a light-appearance choice into dark. Dark seeds sit lighter than
+  // The fill and the on-color derive from the seed; pinning them would freeze
+  // a light-appearance choice into dark. Hover and active repeat the fill. Dark seeds sit lighter than
   // light ones, as in Swiss: the Tailwind 500 of the same hue.
   // Zinc leads, and `tokens` above carries the same pair — a preset is only
   // reachable from the customize page, so the theme picker needs the default
