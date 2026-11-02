@@ -114,7 +114,11 @@ export function ComponentPreview() {
           <Badge variant="soft">Soft</Badge>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 12 }}>
-          <Avatar fallback="MX" />
+          <Avatar
+            src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+            alt="Mate Rauscher"
+            fallback="MR"
+          />
           <Avatar fallback="JD" />
           <Avatar fallback="AB" />
           <Kbd>Ctrl+K</Kbd>
