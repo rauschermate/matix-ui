@@ -121,6 +121,7 @@ export const claymorphicTheme: ThemeDefinition = {
       'shadows.lg': '0 12px 24px rgba(168, 110, 78, 0.38), 0 4px 8px rgba(168, 110, 78, 0.22)',
       'shadows.xl': '0 20px 36px rgba(168, 110, 78, 0.42), 0 8px 14px rgba(168, 110, 78, 0.24)',
       // Radii — chunky and molded
+      'radii.sm': '8px',
       'radii.md': '14px',
       'radii.lg': '18px',
       'radii.xl': '22px',
@@ -151,6 +152,7 @@ export const claymorphicTheme: ThemeDefinition = {
       'shadows.md': '0 6px 14px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4)',
       'shadows.lg': '0 12px 24px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.45)',
       'shadows.xl': '0 20px 36px rgba(0, 0, 0, 0.65), 0 8px 14px rgba(0, 0, 0, 0.45)',
+      'radii.sm': '8px',
       'radii.md': '14px',
       'radii.lg': '18px',
       'radii.xl': '22px',

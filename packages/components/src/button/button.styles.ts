@@ -184,6 +184,10 @@ export const styles = stylex.create({
   // ── Sizes ──
   // Inline padding tightens by one step on the side that holds an icon:
   // visual centering reads better since icons carry their own optical padding.
+  // Applied before the variant, so link keeps its square corners.
+  xsRadius: {
+    borderRadius: radii.sm,
+  },
   xs: {
     paddingBlock: spacing['1'],
     paddingInlineStart: { default: spacing['2'], ':has(> svg:first-child)': spacing['1.5'] },
