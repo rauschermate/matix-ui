@@ -344,31 +344,32 @@ export const modernTheme: ThemeDefinition = {
   // hovers, which are contractually neutral.
   //
   // Hover, active and the on-color derive from the seed; pinning them would
-  // freeze a light-appearance choice into dark.
+  // freeze a light-appearance choice into dark. Dark seeds sit lighter than
+  // light ones, as in Swiss: the Tailwind 500 of the same hue.
   // Zinc leads, and `tokens` above carries the same pair — a preset is only
   // reachable from the customize page, so the theme picker needs the default
   // spelled out in the tokens too.
   presets: {
     zinc: { label: 'Zinc', swatch: '#18181b', light: PRIMARY('#18181b'), dark: PRIMARY('#fafafa') },
-    blue: { label: 'Blue', swatch: '#056dff', light: PRIMARY('#056dff'), dark: PRIMARY('#045ede') },
+    blue: { label: 'Blue', swatch: '#056dff', light: PRIMARY('#056dff'), dark: PRIMARY('#3b82f6') },
     orange: {
       label: 'Orange',
-      swatch: '#f07900',
-      light: PRIMARY('#f07900'),
-      dark: PRIMARY('#d16800'),
+      swatch: '#ea580c',
+      light: PRIMARY('#ea580c'),
+      dark: PRIMARY('#f97316'),
     },
     violet: {
       label: 'Violet',
       swatch: '#6d45f9',
       light: PRIMARY('#6d45f9'),
-      dark: PRIMARY('#5e3ad9'),
+      dark: PRIMARY('#8b5cf6'),
     },
     emerald: {
       label: 'Emerald',
       swatch: '#009a66',
       light: PRIMARY('#009a66'),
-      dark: PRIMARY('#008558'),
+      dark: PRIMARY('#10b981'),
     },
-    rose: { label: 'Rose', swatch: '#ec305a', light: PRIMARY('#ec305a'), dark: PRIMARY('#cd294d') },
+    rose: { label: 'Rose', swatch: '#ec305a', light: PRIMARY('#ec305a'), dark: PRIMARY('#f43f5e') },
   },
 };
