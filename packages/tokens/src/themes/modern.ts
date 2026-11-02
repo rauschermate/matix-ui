@@ -139,12 +139,12 @@ const baseHooks: Record<string, string> = {
   '--mtx-btn-ghost-shadow': 'none',
   '--mtx-btn-ghost-shadow-hover': 'none',
 
-  // Soft sits between the two: a tinted fill earns a hairline and a whisper of
-  // gloss, but not the emphasis ring.
+  // Soft sits between the two: the tinted fill is its own edge, so it gets a
+  // whisper of gloss but no hairline and no emphasis ring.
   '--mtx-btn-soft-image': gloss(0.45),
   '--mtx-btn-soft-image-hover': gloss(0.7),
-  '--mtx-btn-soft-shadow': edge,
-  '--mtx-btn-soft-shadow-hover': [edge, drop(1, 2)].join(', '),
+  '--mtx-btn-soft-shadow': 'none',
+  '--mtx-btn-soft-shadow-hover': drop(1, 2),
 
   '--mtx-btn-link-image': 'none',
   '--mtx-btn-link-shadow': 'none',
