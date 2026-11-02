@@ -10,7 +10,6 @@ import { Input } from '@matix/components/input';
 import { NumberField } from '@matix/components/number-field';
 import { ScrollArea } from '@matix/components/scroll-area';
 import { Switch } from '@matix/components/switch';
-import { Toggle } from '@matix/components/toggle';
 import { InfoTip } from './info-tip';
 import { styles } from './controls-panel.styles';
 import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
@@ -106,22 +105,26 @@ export function ControlsPanel({
 
             {theme.presets && Object.keys(theme.presets).length > 0 && (
               <Tile label="Preset">
-                {() =>
-                  Object.entries(theme.presets!).map(([id, preset]) => (
-                    <Toggle
-                      key={id}
-                      size="sm"
-                      pressed={state.presetId === id}
-                      onPressedChange={() => setPreset(id)}
-                    >
-                      <span
-                        className="customize-preset-swatch"
-                        style={{ background: preset.swatch }}
-                      />
-                      <span>{preset.label}</span>
-                    </Toggle>
-                  ))
-                }
+                {(label) => (
+                  <Select
+                    value={state.presetId ?? undefined}
+                    options={Object.entries(theme.presets!).map(([id, preset]) => ({
+                      value: id,
+                      label: (
+                        <span {...stylex.props(styles.presetLabel)}>
+                          <span
+                            {...stylex.props(styles.presetSwatch)}
+                            style={{ backgroundColor: preset.swatch }}
+                          />
+                          {preset.label}
+                        </span>
+                      ),
+                    }))}
+                    onValueChange={(v) => v != null && setPreset(v)}
+                    aria-label={label}
+                    sx={styles.presetSelect}
+                  />
+                )}
               </Tile>
             )}
 

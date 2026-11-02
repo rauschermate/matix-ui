@@ -105,6 +105,22 @@ export const styles = stylex.create({
   themeSelect: {
     width: 168,
   },
+  presetSelect: {
+    width: 148,
+  },
+  presetLabel: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 8,
+  },
+  presetSwatch: {
+    flexShrink: 0,
+    width: 12,
+    height: 12,
+    borderRadius: '50%',
+    // A ring from the text color keeps a dark swatch visible on a dark surface.
+    boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--fg-base) 25%, transparent)',
+  },
   fontSelect: {
     width: 176,
   },
