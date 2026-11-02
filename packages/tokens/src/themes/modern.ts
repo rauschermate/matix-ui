@@ -118,7 +118,7 @@ const baseHooks: Record<string, string> = {
   // and both paint a saturated background-color for the gloss to sit on.
   // Neutral variants opt out below.
   '--mtx-btn-image': gloss(1),
-  '--mtx-btn-image-hover': gloss(1.7),
+  '--mtx-btn-image-hover': gloss(1.35),
   '--mtx-btn-image-active': ramp(shade(0.5), sheen(0.4)),
   '--mtx-btn-shadow': [`inset 0 1px 0 ${sheen(1.6)}`, rim, drop(1, 2)].join(', '),
   '--mtx-btn-shadow-hover': [`inset 0 1px 0 ${sheen(2)}`, rim, drop(2, 5)].join(', '),
