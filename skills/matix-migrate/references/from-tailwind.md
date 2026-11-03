@@ -32,7 +32,7 @@ Tailwind's default scale and matix's scale line up closely.
 | `.900` / `.950`                                               | `colors.fgBase`                                                                           |
 | `white` / `gray.950` (dark)                                   | `colors.bgBase`, `surface.bg`                                                             |
 | `red.600`, `green.600`, `amber.600`, `blue.600`               | `seeds.destructive/success/warning/info`                                                  |
-| `rounded-sm/md/lg/xl/2xl/full` (2/6/8/12/16 px)               | `radii.sm` (4) ≈ `rounded`, `md` = `rounded-md`, `lg` = `rounded-lg`, `xl`, `2xl`, `full` |
+| `rounded-sm/md/lg/xl/2xl/full` (2/6/8/12/16 px)               | `radii.xs` (2) = `rounded-sm`, `radii.sm` (4) ≈ `rounded`, `md` = `rounded-md`, `lg` = `rounded-lg`, `xl`, `2xl`, `full` |
 | spacing scale (`p-4` = 16px)                                  | `spacing['4']` — identical keys                                                           |
 | `text-xs/sm/base/lg/xl/2xl/3xl/4xl` (12/14/16/18/20/24/30/36) | `fontSize.xs/base/lg/xl/2xl/3xl/4xl/5xl` — shifted names; Tailwind body is 16px           |
 | `font-normal/medium/semibold/bold`                            | `fontWeight.*`                                                                            |

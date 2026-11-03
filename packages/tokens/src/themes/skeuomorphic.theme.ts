@@ -69,6 +69,7 @@ export const skeuomorphicColors: Theme<typeof colors> = stylex.createTheme(color
 });
 
 export const skeuomorphicRadii: Theme<typeof radii> = stylex.createTheme(radii, {
+  xs: '2px',
   sm: '4px',
   md: '8px',
   lg: '10px',

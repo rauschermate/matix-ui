@@ -210,8 +210,8 @@ Chakra.
 
 ### Radii (`radii`, themeable)
 
-`none` 0, `sm` 4, `md` 6, `lg` 8, `xl` 12, `2xl` 16, `full` 9999 px. Buttons and inputs
-use `md`, cards `lg`, dialogs `xl`.
+`none` 0, `xs` 2, `sm` 4, `md` 6, `lg` 8, `xl` 12, `2xl` 16, `full` 9999 px. Buttons and
+inputs use `md` (extra-small buttons `sm`), cards `lg`, dialogs `xl`.
 
 ### Typography (themeable)
 

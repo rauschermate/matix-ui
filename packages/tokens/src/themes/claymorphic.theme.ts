@@ -60,6 +60,7 @@ export const claymorphicColors: Theme<typeof colors> = stylex.createTheme(colors
 });
 
 export const claymorphicRadii: Theme<typeof radii> = stylex.createTheme(radii, {
+  xs: '4px',
   sm: '8px',
   md: '14px',
   lg: '18px',

@@ -289,7 +289,7 @@ function SpacingVisual({ cssVar }: { cssVar: string }) {
 
 // ─── Radii ─────────────────────────────────────────────────────────────────
 
-const RADII_KEYS = ['none', 'sm', 'md', 'lg', 'xl', '2xl', 'full'] as const;
+const RADII_KEYS = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'] as const;
 
 function RadiiVisual({ cssVar }: { cssVar: string }) {
   return <div className="token-radii-corner" style={{ borderTopLeftRadius: cssVar }} />;
