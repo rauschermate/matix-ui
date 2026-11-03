@@ -94,4 +94,64 @@ describe('Menu', () => {
     // Just verify no crash from keyboard navigation
     expect(screen.getByRole('menu')).toBeDefined();
   });
+
+  it('draws a default check in a checkbox item indicator', async () => {
+    const user = userEvent.setup();
+    render(
+      <Menu.Root>
+        <Menu.Trigger>Open Menu</Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.CheckboxItem defaultChecked>
+                <Menu.CheckboxItemIndicator />
+                Grid
+              </Menu.CheckboxItem>
+              <Menu.CheckboxItem>
+                <Menu.CheckboxItemIndicator>
+                  <span data-testid="custom" />
+                </Menu.CheckboxItemIndicator>
+                Rulers
+              </Menu.CheckboxItem>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    const grid = await screen.findByRole('menuitemcheckbox', { name: 'Grid' });
+    expect(grid.querySelector('svg')).not.toBeNull();
+    // Unchecked indicators stay mounted so the labels line up.
+    const rulers = screen.getByRole('menuitemcheckbox', { name: 'Rulers' });
+    expect(rulers.querySelector('[data-testid="custom"]')).not.toBeNull();
+    expect(rulers.querySelector('svg')).toBeNull();
+  });
+
+  it('draws a default dot in a radio item indicator', async () => {
+    const user = userEvent.setup();
+    render(
+      <Menu.Root>
+        <Menu.Trigger>Open Menu</Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.RadioGroup defaultValue="a">
+                <Menu.RadioItem value="a">
+                  <Menu.RadioItemIndicator />A
+                </Menu.RadioItem>
+                <Menu.RadioItem value="b">
+                  <Menu.RadioItemIndicator />B
+                </Menu.RadioItem>
+              </Menu.RadioGroup>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    const a = await screen.findByRole('menuitemradio', { name: 'A' });
+    const b = screen.getByRole('menuitemradio', { name: 'B' });
+    expect(a.querySelector('[aria-hidden="true"] > span')).not.toBeNull();
+    expect(b.querySelector('[aria-hidden="true"] > span')).not.toBeNull();
+  });
 });

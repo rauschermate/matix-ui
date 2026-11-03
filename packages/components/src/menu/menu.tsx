@@ -4,6 +4,7 @@ import { Menu as MenuPrimitive } from '@base-ui-components/react/menu';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
+import { CheckIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './menu.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -40,9 +41,23 @@ interface MenuCheckboxItemProps extends Omit<MenuPrimitive.CheckboxItem.Props, '
   sx?: StyleXStyles;
 }
 
+interface MenuCheckboxItemIndicatorProps extends Omit<
+  MenuPrimitive.CheckboxItemIndicator.Props,
+  'className'
+> {
+  sx?: StyleXStyles;
+}
+
 interface MenuRadioGroupProps extends MenuPrimitive.RadioGroup.Props {}
 
 interface MenuRadioItemProps extends Omit<MenuPrimitive.RadioItem.Props, 'className'> {
+  sx?: StyleXStyles;
+}
+
+interface MenuRadioItemIndicatorProps extends Omit<
+  MenuPrimitive.RadioItemIndicator.Props,
+  'className'
+> {
   sx?: StyleXStyles;
 }
 
@@ -142,8 +157,27 @@ function MenuCheckboxItem({ sx: overrideSx, ...props }: MenuCheckboxItemProps) {
   );
 }
 
-function MenuCheckboxItemIndicator(props: MenuPrimitive.CheckboxItemIndicator.Props) {
-  return <MenuPrimitive.CheckboxItemIndicator {...props} />;
+// Indicators stay mounted and hide when unchecked, so labels in checked and
+// unchecked rows line up.
+function MenuCheckboxItemIndicator({
+  sx: overrideSx,
+  keepMounted = true,
+  children,
+  ...props
+}: MenuCheckboxItemIndicatorProps) {
+  return (
+    <MenuPrimitive.CheckboxItemIndicator
+      keepMounted={keepMounted}
+      aria-hidden="true"
+      className={(state) =>
+        stylex.props(styles.indicator, !state.checked && styles.indicatorHidden, overrideSx)
+          .className
+      }
+      {...props}
+    >
+      {children ?? <CheckIcon size={14} />}
+    </MenuPrimitive.CheckboxItemIndicator>
+  );
 }
 
 function MenuRadioGroup(props: MenuRadioGroupProps) {
@@ -166,8 +200,25 @@ function MenuRadioItem({ sx: overrideSx, ...props }: MenuRadioItemProps) {
   );
 }
 
-function MenuRadioItemIndicator(props: MenuPrimitive.RadioItemIndicator.Props) {
-  return <MenuPrimitive.RadioItemIndicator {...props} />;
+function MenuRadioItemIndicator({
+  sx: overrideSx,
+  keepMounted = true,
+  children,
+  ...props
+}: MenuRadioItemIndicatorProps) {
+  return (
+    <MenuPrimitive.RadioItemIndicator
+      keepMounted={keepMounted}
+      aria-hidden="true"
+      className={(state) =>
+        stylex.props(styles.indicator, !state.checked && styles.indicatorHidden, overrideSx)
+          .className
+      }
+      {...props}
+    >
+      {children ?? <span {...stylex.props(styles.radioDot)} />}
+    </MenuPrimitive.RadioItemIndicator>
+  );
 }
 
 // ── Compound export ─────────────────────────────────────────────────

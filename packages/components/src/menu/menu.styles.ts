@@ -170,6 +170,26 @@ export const styles = stylex.create({
   destructiveItem: {
     color: colors.destructive,
   },
+
+  indicator: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+    width: 14,
+    height: 14,
+  },
+
+  indicatorHidden: {
+    visibility: 'hidden',
+  },
+
+  radioDot: {
+    width: 6,
+    height: 6,
+    borderRadius: '50%',
+    backgroundColor: 'currentColor',
+  },
 });
 
 export const overlayAnimations = stylex.create({

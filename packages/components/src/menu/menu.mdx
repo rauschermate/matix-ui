@@ -79,7 +79,7 @@ Set `destructive` on `Menu.Item` to render it in a danger style.
 
 ## Checkbox Items
 
-Use `Menu.CheckboxItem` for togglable options.
+Use `Menu.CheckboxItem` for togglable options. Put a `Menu.CheckboxItemIndicator` in each item to show a check when the item is on. To replace the check, pass your own icon as children.
 
 ```tsx live
 function CheckboxMenu() {
@@ -110,7 +110,7 @@ function CheckboxMenu() {
 
 ## Radio Items
 
-Use `Menu.RadioGroup` with `Menu.RadioItem` for mutually exclusive options.
+Use `Menu.RadioGroup` with `Menu.RadioItem` for mutually exclusive options. `Menu.RadioItemIndicator` shows a dot on the selected item.
 
 ```tsx live
 function RadioMenu() {
