@@ -19,30 +19,30 @@ shadcn/ui has its own guide (`from-shadcn.md`) and reuses the utility table belo
 
 Tailwind's default scale and matix's scale line up closely.
 
-| Tailwind                                                      | matix                                                                                     |
-| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `theme.extend.colors.brand.500/600` / `--color-brand-500`     | `seeds.primary` (600 is often the button fill; pick the one buttons use)                  |
-| `brand.50/100`                                                | `--mtx-btn-soft-bg` / hover                                                               |
-| `gray/slate/zinc/neutral.50`                                  | `colors.bgSubtle`                                                                         |
-| `.100`                                                        | `colors.bgMuted`                                                                          |
-| `.200`                                                        | `colors.border`                                                                           |
-| `.300`                                                        | `colors.borderStrong`                                                                     |
-| `.500`                                                        | `colors.fgMuted`                                                                          |
-| `.700`                                                        | `colors.fgSubtle`                                                                         |
-| `.900` / `.950`                                               | `colors.fgBase`                                                                           |
-| `white` / `gray.950` (dark)                                   | `colors.bgBase`, `surface.bg`                                                             |
-| `red.600`, `green.600`, `amber.600`, `blue.600`               | `seeds.destructive/success/warning/info`                                                  |
+| Tailwind                                                      | matix                                                                                                                    |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `theme.extend.colors.brand.500/600` / `--color-brand-500`     | `seeds.primary` (600 is often the button fill; pick the one buttons use)                                                 |
+| `brand.50/100`                                                | `--mtx-btn-soft-bg` / hover                                                                                              |
+| `gray/slate/zinc/neutral.50`                                  | `colors.bgSubtle`                                                                                                        |
+| `.100`                                                        | `colors.bgMuted`                                                                                                         |
+| `.200`                                                        | `colors.border`                                                                                                          |
+| `.300`                                                        | `colors.borderStrong`                                                                                                    |
+| `.500`                                                        | `colors.fgMuted`                                                                                                         |
+| `.700`                                                        | `colors.fgSubtle`                                                                                                        |
+| `.900` / `.950`                                               | `colors.fgBase`                                                                                                          |
+| `white` / `gray.950` (dark)                                   | `colors.bgBase`, `surface.bg`                                                                                            |
+| `red.600`, `green.600`, `amber.600`, `blue.600`               | `seeds.destructive/success/warning/info`                                                                                 |
 | `rounded-sm/md/lg/xl/2xl/full` (2/6/8/12/16 px)               | `radii.xs` (2) = `rounded-sm`, `radii.sm` (4) ≈ `rounded`, `md` = `rounded-md`, `lg` = `rounded-lg`, `xl`, `2xl`, `full` |
-| spacing scale (`p-4` = 16px)                                  | `spacing['4']` — identical keys                                                           |
-| `text-xs/sm/base/lg/xl/2xl/3xl/4xl` (12/14/16/18/20/24/30/36) | `fontSize.xs/base/lg/xl/2xl/3xl/4xl/5xl` — shifted names; Tailwind body is 16px           |
-| `font-normal/medium/semibold/bold`                            | `fontWeight.*`                                                                            |
-| `leading-tight/snug/normal/relaxed`                           | `lineHeight.*` (same values)                                                              |
-| `tracking-tight/normal/wide`                                  | `letterSpacing.*`                                                                         |
-| `shadow-sm/md/lg/xl`                                          | `shadows.xs/md/lg/xl` (`shadow` → `sm`)                                                   |
-| `ring-2 ring-brand-500` (focus)                               | `colors.borderFocus`, `shadows.ring`                                                      |
-| `font-sans` / `--font-sans`                                   | `fontFamily.sans`                                                                         |
-| `z-10…z-50`                                                   | not themeable                                                                             |
-| `screens` (640/768/1024/1280/1536)                            | media queries in styles                                                                   |
+| spacing scale (`p-4` = 16px)                                  | `spacing['4']` — identical keys                                                                                          |
+| `text-xs/sm/base/lg/xl/2xl/3xl/4xl` (12/14/16/18/20/24/30/36) | `fontSize.xs/base/lg/xl/2xl/3xl/4xl/5xl` — shifted names; Tailwind body is 16px                                          |
+| `font-normal/medium/semibold/bold`                            | `fontWeight.*`                                                                                                           |
+| `leading-tight/snug/normal/relaxed`                           | `lineHeight.*` (same values)                                                                                             |
+| `tracking-tight/normal/wide`                                  | `letterSpacing.*`                                                                                                        |
+| `shadow-sm/md/lg/xl`                                          | `shadows.xs/md/lg/xl` (`shadow` → `sm`)                                                                                  |
+| `ring-2 ring-brand-500` (focus)                               | `colors.borderFocus`, `shadows.ring`                                                                                     |
+| `font-sans` / `--font-sans`                                   | `fontFamily.sans`                                                                                                        |
+| `z-10…z-50`                                                   | not themeable                                                                                                            |
+| `screens` (640/768/1024/1280/1536)                            | media queries in styles                                                                                                  |
 
 Dark mode: class strategy → keep the toggle and apply `forceDark`; media strategy →
 matix default.
