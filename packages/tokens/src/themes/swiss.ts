@@ -96,6 +96,7 @@ export const swissTheme: ThemeDefinition = {
       unit: 'px',
       defaultValue: 6,
       tokens: {
+        'radii.xs': (v) => `${Math.round(v * 0.33)}px`,
         'radii.sm': (v) => `${Math.round(v * 0.67)}px`,
         'radii.md': (v) => `${v}px`,
         'radii.lg': (v) => `${Math.round(v * 1.33)}px`,

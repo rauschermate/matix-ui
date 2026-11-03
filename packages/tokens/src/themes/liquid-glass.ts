@@ -292,6 +292,7 @@ export const liquidGlassTheme: ThemeDefinition = {
       unit: 'px',
       defaultValue: 16,
       tokens: {
+        'radii.xs': (v) => `${Math.round(v * 0.25)}px`,
         'radii.sm': (v) => `${Math.round(v * 0.5)}px`,
         'radii.md': (v) => `${Math.round(v * 0.67)}px`,
         'radii.lg': (v) => `${v}px`,

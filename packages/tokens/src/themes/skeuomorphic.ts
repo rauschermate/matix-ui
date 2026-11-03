@@ -39,6 +39,7 @@ const sink = (v: number) => `${Math.round(v * 0.67)}%`;
 
 /** The radius scale, as ratios of the base. Shared by the slider and the tokens. */
 const radiusScale: Record<string, (v: number) => string> = {
+  'radii.xs': (v) => `${Math.round(v * 0.25)}px`,
   'radii.sm': (v) => `${Math.round(v * 0.5)}px`,
   'radii.md': (v) => `${v}px`,
   'radii.lg': (v) => `${Math.round(v * 1.3)}px`,

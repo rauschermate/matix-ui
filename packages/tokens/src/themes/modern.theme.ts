@@ -59,6 +59,7 @@ export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
 });
 
 export const modernRadii: Theme<typeof radii> = stylex.createTheme(radii, {
+  xs: '2px',
   sm: '5px',
   md: '8px',
   lg: '12px',

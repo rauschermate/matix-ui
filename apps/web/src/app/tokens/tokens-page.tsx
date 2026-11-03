@@ -23,12 +23,38 @@ function varName(token: string): string {
   return s.startsWith('var(') ? s.slice(4, -1) : s;
 }
 
-function useResolved(cssRef: string): string {
+let canvasContext: CanvasRenderingContext2D | null | undefined;
+
+// A token's declared value can be a formula — color-mix(), oklch(from …) — and
+// the computed color is whatever space the browser keeps it in (oklab, rgb).
+// Painting one pixel turns any of them into sRGB bytes.
+function colorHex(cssRef: string): string {
+  const probe = document.createElement('span');
+  probe.style.color = cssRef;
+  document.body.append(probe);
+  const computed = getComputedStyle(probe).color;
+  probe.remove();
+
+  canvasContext ??= document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  if (!canvasContext) return computed;
+  canvasContext.clearRect(0, 0, 1, 1);
+  canvasContext.fillStyle = computed;
+  canvasContext.fillRect(0, 0, 1, 1);
+  const [r, g, b, a] = canvasContext.getImageData(0, 0, 1, 1).data;
+  const bytes = a === 255 ? [r, g, b] : [r, g, b, a];
+  return '#' + bytes.map((n) => n.toString(16).padStart(2, '0')).join('');
+}
+
+function useResolved(cssRef: string, format: 'raw' | 'hex' = 'raw'): string {
   const [value, setValue] = useState('');
   useEffect(() => {
     const name = varName(cssRef);
     const read = () =>
-      setValue(getComputedStyle(document.documentElement).getPropertyValue(name).trim());
+      setValue(
+        format === 'hex'
+          ? colorHex(cssRef)
+          : getComputedStyle(document.documentElement).getPropertyValue(name).trim(),
+      );
     read();
     const observer = new MutationObserver(read);
     observer.observe(document.documentElement, {
@@ -41,7 +67,7 @@ function useResolved(cssRef: string): string {
       observer.disconnect();
       mql.removeEventListener('change', read);
     };
-  }, [cssRef]);
+  }, [cssRef, format]);
   return value;
 }
 
@@ -75,7 +101,7 @@ interface ColorItem {
 }
 
 function ColorSwatch({ item }: { item: ColorItem }) {
-  const value = useResolved(item.cssVar);
+  const value = useResolved(item.cssVar, 'hex');
   const text = isLightColor(value) ? '#09090b' : '#fafafa';
   return (
     <Card>
@@ -234,10 +260,11 @@ interface TokenCardProps {
   reference: string;
   cssVar: string;
   visual: ReactNode;
+  isColor?: boolean;
 }
 
-function TokenCard({ name, reference, cssVar, visual }: TokenCardProps) {
-  const value = useResolved(cssVar);
+function TokenCard({ name, reference, cssVar, visual, isColor }: TokenCardProps) {
+  const value = useResolved(cssVar, isColor ? 'hex' : 'raw');
   return (
     <Card>
       <div className="token-card-visual">{visual}</div>
@@ -289,7 +316,7 @@ function SpacingVisual({ cssVar }: { cssVar: string }) {
 
 // ─── Radii ─────────────────────────────────────────────────────────────────
 
-const RADII_KEYS = ['none', 'sm', 'md', 'lg', 'xl', '2xl', 'full'] as const;
+const RADII_KEYS = ['none', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', 'full'] as const;
 
 function RadiiVisual({ cssVar }: { cssVar: string }) {
   return <div className="token-radii-corner" style={{ borderTopLeftRadius: cssVar }} />;
@@ -661,12 +688,14 @@ export function TokensPage() {
                   name="bg"
                   reference="surface.bg"
                   cssVar={surface.bg as unknown as string}
+                  isColor
                   visual={<SurfaceColorVisual cssVar={surface.bg as unknown as string} />}
                 />
                 <TokenCard
                   name="bgSubtle"
                   reference="surface.bgSubtle"
                   cssVar={surface.bgSubtle as unknown as string}
+                  isColor
                   visual={<SurfaceColorVisual cssVar={surface.bgSubtle as unknown as string} />}
                 />
                 <TokenCard

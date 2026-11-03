@@ -9,6 +9,7 @@ import type { VarGroup } from '@stylexjs/stylex';
  * Cards use `lg`. Dialogs use `xl`.
  * Avatars and Pills use `full`.
  *
+ * xs (2px): Barely rounded — small tags, inline marks, tiny controls
  * sm (4px): Tight — checkboxes, badges, code inline
  * md (6px): Default — buttons, inputs, selects
  * lg (8px): Comfortable — cards, panels, dropdowns
@@ -18,6 +19,7 @@ import type { VarGroup } from '@stylexjs/stylex';
  */
 export const radii: VarGroup<{
   none: string;
+  xs: string;
   sm: string;
   md: string;
   lg: string;
@@ -26,6 +28,7 @@ export const radii: VarGroup<{
   full: string;
 }> = stylex.defineVars({
   none: '0px',
+  xs: '2px',
   sm: '4px',
   md: '6px',
   lg: '8px',
