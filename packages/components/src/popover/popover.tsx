@@ -79,16 +79,21 @@ function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProp
   );
 }
 
-function PopoverClose({ sx: overrideSx, ...props }: PopoverCloseProps) {
+// The built-in styles make Close a corner icon button. A `render` element, such
+// as a Button, brings its own styles, so Close stays out of its way.
+function PopoverClose({ sx: overrideSx, render, ...props }: PopoverCloseProps) {
   return (
     <PopoverPrimitive.Close
+      render={render}
       className={() =>
-        stylex.props(
-          styles.closeButton,
-          animationStyles.transition,
-          styles.closeButtonFocusVisible,
-          overrideSx,
-        ).className
+        render
+          ? (stylex.props(overrideSx).className ?? '')
+          : stylex.props(
+              styles.closeButton,
+              animationStyles.transition,
+              styles.closeButtonFocusVisible,
+              overrideSx,
+            ).className
       }
       {...props}
     />

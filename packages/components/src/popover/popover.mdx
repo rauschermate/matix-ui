@@ -21,7 +21,7 @@ import { Popover } from '@matix/components/popover';
       <Popover.Popup>
         <Popover.Title>Popover Title</Popover.Title>
         <Popover.Description>This is a popover with some descriptive content.</Popover.Description>
-        <Popover.Close>Close</Popover.Close>
+        <Popover.Close aria-label="Close">✕</Popover.Close>
       </Popover.Popup>
     </Popover.Positioner>
   </Popover.Portal>
@@ -50,7 +50,7 @@ Set `arrow` on `Popover.Popup` to render a pointer arrow toward the trigger.
 
 ## With Form Content
 
-Popovers can contain interactive form elements.
+Popovers can contain interactive form elements. By default, `Popover.Close` is an icon button in the top-right corner. To close from your own button, pass it as `render`, and `Popover.Close` drops its corner styles.
 
 ```tsx live=form
 <Popover.Root>
@@ -62,8 +62,8 @@ Popovers can contain interactive form elements.
         <form onSubmit={(e) => e.preventDefault()}>
           <Input placeholder="Display name" />
           <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 12 }}>
-            <Popover.Close>Cancel</Popover.Close>
-            <Button type="submit" variant="solid">
+            <Popover.Close render={<Button variant="ghost" size="sm" />}>Cancel</Popover.Close>
+            <Button type="submit" size="sm">
               Save
             </Button>
           </div>

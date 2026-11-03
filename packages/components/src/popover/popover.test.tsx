@@ -96,4 +96,28 @@ describe('Popover', () => {
     expect(arrow).not.toBeNull();
     expect(arrow!.querySelector('span')).not.toBeNull();
   });
+
+  it('leaves a render element to style itself', async () => {
+    const user = userEvent.setup();
+    render(
+      <Popover.Root>
+        <Popover.Trigger>Open Popover</Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Positioner>
+            <Popover.Popup>
+              <Popover.Close aria-label="Dismiss">x</Popover.Close>
+              <Popover.Close render={<button className="own-button" />}>Save</Popover.Close>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open Popover' }));
+    const corner = await screen.findByRole('button', { name: 'Dismiss' });
+    const save = screen.getByRole('button', { name: 'Save' });
+    expect(save.classList.contains('own-button')).toBe(true);
+    for (const cls of corner.classList) {
+      expect(save.classList.contains(cls)).toBe(false);
+    }
+  });
 });
