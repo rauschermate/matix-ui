@@ -9,6 +9,7 @@ export const styles = stylex.create({
   navRow: {
     width: '100%',
     justifyContent: 'flex-start',
+    textAlign: 'start',
     gap: spacing['2.5'],
     paddingInlineEnd: spacing['2'],
   },
