@@ -99,12 +99,15 @@ export function MenuCheckboxes() {
             <Menu.Group>
               <Menu.GroupLabel>Show</Menu.GroupLabel>
               <Menu.CheckboxItem checked={bookmarks} onCheckedChange={setBookmarks}>
+                <Menu.CheckboxItemIndicator />
                 Bookmarks
               </Menu.CheckboxItem>
               <Menu.CheckboxItem checked={fullUrls} onCheckedChange={setFullUrls}>
+                <Menu.CheckboxItemIndicator />
                 Full URLs
               </Menu.CheckboxItem>
               <Menu.CheckboxItem checked={activity} onCheckedChange={setActivity}>
+                <Menu.CheckboxItemIndicator />
                 Activity log
               </Menu.CheckboxItem>
             </Menu.Group>
@@ -124,6 +127,7 @@ export const MenuCheckboxesCode = `const [bookmarks, setBookmarks] = useState(tr
         <Menu.Group>
           <Menu.GroupLabel>Show</Menu.GroupLabel>
           <Menu.CheckboxItem checked={bookmarks} onCheckedChange={setBookmarks}>
+            <Menu.CheckboxItemIndicator />
             Bookmarks
           </Menu.CheckboxItem>
         </Menu.Group>
@@ -144,10 +148,22 @@ export function MenuRadios() {
             <Menu.Group>
               <Menu.GroupLabel>Position</Menu.GroupLabel>
               <Menu.RadioGroup value={position} onValueChange={setPosition}>
-                <Menu.RadioItem value="top">Top</Menu.RadioItem>
-                <Menu.RadioItem value="right">Right</Menu.RadioItem>
-                <Menu.RadioItem value="bottom">Bottom</Menu.RadioItem>
-                <Menu.RadioItem value="left">Left</Menu.RadioItem>
+                <Menu.RadioItem value="top">
+                  <Menu.RadioItemIndicator />
+                  Top
+                </Menu.RadioItem>
+                <Menu.RadioItem value="right">
+                  <Menu.RadioItemIndicator />
+                  Right
+                </Menu.RadioItem>
+                <Menu.RadioItem value="bottom">
+                  <Menu.RadioItemIndicator />
+                  Bottom
+                </Menu.RadioItem>
+                <Menu.RadioItem value="left">
+                  <Menu.RadioItemIndicator />
+                  Left
+                </Menu.RadioItem>
               </Menu.RadioGroup>
             </Menu.Group>
           </Menu.Popup>
@@ -166,8 +182,14 @@ export const MenuRadiosCode = `const [position, setPosition] = useState('bottom'
         <Menu.Group>
           <Menu.GroupLabel>Position</Menu.GroupLabel>
           <Menu.RadioGroup value={position} onValueChange={setPosition}>
-            <Menu.RadioItem value="top">Top</Menu.RadioItem>
-            <Menu.RadioItem value="bottom">Bottom</Menu.RadioItem>
+            <Menu.RadioItem value="top">
+              <Menu.RadioItemIndicator />
+              Top
+            </Menu.RadioItem>
+            <Menu.RadioItem value="bottom">
+              <Menu.RadioItemIndicator />
+              Bottom
+            </Menu.RadioItem>
           </Menu.RadioGroup>
         </Menu.Group>
       </Menu.Popup>
