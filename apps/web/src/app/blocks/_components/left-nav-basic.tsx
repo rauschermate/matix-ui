@@ -266,7 +266,7 @@ function NavButton({
       variant={active ? 'soft' : 'ghost'}
       size="sm"
       sx={styles.navRow}
-      style={{ paddingInlineStart: 8 + depth * 20 }}
+      style={{ paddingInlineStart: 8 + depth * 26 }}
     >
       {Icon && (
         <span style={{ display: 'grid', placeItems: 'center', color: 'inherit', flexShrink: 0 }}>
