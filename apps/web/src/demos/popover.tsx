@@ -24,9 +24,7 @@ export const PopoverDefaultCode = `import { Popover } from '@matix/components/po
 import { Button } from '@matix/components/button';
 
 <Popover.Root>
-  <Popover.Trigger>
-    <Button variant="outline">Open popover</Button>
-  </Popover.Trigger>
+  <Popover.Trigger render={<Button variant="outline" />}>Open popover</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner sideOffset={8}>
       <Popover.Popup>
@@ -55,9 +53,7 @@ export function PopoverWithArrow() {
   );
 }
 export const PopoverWithArrowCode = `<Popover.Root>
-  <Popover.Trigger>
-    <Button variant="outline">With arrow</Button>
-  </Popover.Trigger>
+  <Popover.Trigger render={<Button variant="outline" />}>With arrow</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner sideOffset={8}>
       <Popover.Popup arrow>
@@ -106,9 +102,7 @@ export function PopoverPositions() {
   );
 }
 export const PopoverPositionsCode = `<Popover.Root>
-  <Popover.Trigger>
-    <Button variant="outline">top</Button>
-  </Popover.Trigger>
+  <Popover.Trigger render={<Button variant="outline" />}>top</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner side="top" sideOffset={8}>
       <Popover.Popup>
@@ -148,21 +142,19 @@ export function PopoverWithForm() {
   );
 }
 export const PopoverWithFormCode = `<Popover.Root>
-  <Popover.Trigger>
-    <Button variant="outline">Edit profile</Button>
-  </Popover.Trigger>
+  <Popover.Trigger render={<Button variant="outline" />}>Edit profile</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner sideOffset={8}>
       <Popover.Popup>
         <Popover.Title>Profile</Popover.Title>
         <Popover.Description>Update your display details.</Popover.Description>
-        <Field.Root>
-          <Field.Label>Name</Field.Label>
+        <Field label="Name">
           <Input defaultValue="Ada Lovelace" />
-        </Field.Root>
-        <Popover.Close>
-          <Button size="sm">Save</Button>
-        </Popover.Close>
+        </Field>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+          <Popover.Close render={<Button variant="ghost" size="sm" />}>Cancel</Popover.Close>
+          <Popover.Close render={<Button size="sm" />}>Save</Popover.Close>
+        </div>
       </Popover.Popup>
     </Popover.Positioner>
   </Popover.Portal>

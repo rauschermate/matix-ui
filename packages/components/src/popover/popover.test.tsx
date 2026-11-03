@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen, waitFor, runAxe } from '../test-utils';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
+import { Button } from '../button/button';
 import { Popover } from './popover';
 
 function BasicPopover() {
@@ -74,5 +75,50 @@ describe('Popover', () => {
     await waitFor(() => {
       expect(screen.queryByText('Popover Title')).toBeNull();
     });
+  });
+
+  it('draws an arrow tip when arrow is set', async () => {
+    const user = userEvent.setup();
+    render(
+      <Popover.Root>
+        <Popover.Trigger>Open Popover</Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Positioner>
+            <Popover.Popup arrow>
+              <Popover.Title>Title</Popover.Title>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open Popover' }));
+    const dialog = await screen.findByRole('dialog');
+    const arrow = dialog.querySelector('[aria-hidden="true"]');
+    expect(arrow).not.toBeNull();
+    expect(arrow!.querySelector('span')).not.toBeNull();
+  });
+
+  it('leaves a render element to style itself', async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Button size="sm">Reference</Button>
+        <Popover.Root>
+          <Popover.Trigger>Open Popover</Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Positioner>
+              <Popover.Popup>
+                <Popover.Close render={<Button size="sm" />}>Save</Popover.Close>
+              </Popover.Popup>
+            </Popover.Positioner>
+          </Popover.Portal>
+        </Popover.Root>
+      </>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open Popover' }));
+    const save = await screen.findByRole('button', { name: 'Save' });
+    const reference = screen.getByRole('button', { name: 'Reference' });
+    expect(reference.className).not.toBe('');
+    expect(save.className).toBe(reference.className);
   });
 });

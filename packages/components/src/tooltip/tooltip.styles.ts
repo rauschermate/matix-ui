@@ -36,12 +36,12 @@ export const styles = stylex.create({
     pointerEvents: 'none',
     userSelect: 'none',
     boxShadow: `0 4px 12px rgba(0,0,0,0.15)`,
+    position: 'relative',
+    '--mtx-arrow-size': '5px',
   },
 
-  arrow: {
-    fill: colors.bgInverse,
-    width: '10px',
-    height: '5px',
+  arrowTip: {
+    backgroundColor: colors.bgInverse,
   },
 });
 

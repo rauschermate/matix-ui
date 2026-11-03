@@ -5,6 +5,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { animationStyles } from '@matix/core/animation/styles';
+import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { styles, overlayAnimations } from './popover.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -62,7 +63,7 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
       {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
     >
-      {arrow && <PopoverPrimitive.Arrow {...stylex.props(styles.arrow)} />}
+      {arrow && <PopoverPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}
     </PopoverPrimitive.Popup>
   );
@@ -78,7 +79,19 @@ function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProp
   );
 }
 
-function PopoverClose({ sx: overrideSx, ...props }: PopoverCloseProps) {
+// The built-in styles make Close a corner icon button. A `render` element, such
+// as a Button, brings its own styles. Any className, even an empty one, would
+// replace them, so Close passes none.
+function PopoverClose({ sx: overrideSx, render, ...props }: PopoverCloseProps) {
+  if (render) {
+    return (
+      <PopoverPrimitive.Close
+        render={render}
+        {...(overrideSx ? stylex.props(overrideSx) : {})}
+        {...props}
+      />
+    );
+  }
   return (
     <PopoverPrimitive.Close
       className={() =>
