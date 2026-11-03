@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { render, screen, waitFor, runAxe } from '../test-utils';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
+import { Button } from '../button/button';
 import { Popover } from './popover';
 
 function BasicPopover() {
@@ -100,24 +101,24 @@ describe('Popover', () => {
   it('leaves a render element to style itself', async () => {
     const user = userEvent.setup();
     render(
-      <Popover.Root>
-        <Popover.Trigger>Open Popover</Popover.Trigger>
-        <Popover.Portal>
-          <Popover.Positioner>
-            <Popover.Popup>
-              <Popover.Close aria-label="Dismiss">x</Popover.Close>
-              <Popover.Close render={<button className="own-button" />}>Save</Popover.Close>
-            </Popover.Popup>
-          </Popover.Positioner>
-        </Popover.Portal>
-      </Popover.Root>,
+      <>
+        <Button size="sm">Reference</Button>
+        <Popover.Root>
+          <Popover.Trigger>Open Popover</Popover.Trigger>
+          <Popover.Portal>
+            <Popover.Positioner>
+              <Popover.Popup>
+                <Popover.Close render={<Button size="sm" />}>Save</Popover.Close>
+              </Popover.Popup>
+            </Popover.Positioner>
+          </Popover.Portal>
+        </Popover.Root>
+      </>,
     );
     await user.click(screen.getByRole('button', { name: 'Open Popover' }));
-    const corner = await screen.findByRole('button', { name: 'Dismiss' });
-    const save = screen.getByRole('button', { name: 'Save' });
-    expect(save.classList.contains('own-button')).toBe(true);
-    for (const cls of corner.classList) {
-      expect(save.classList.contains(cls)).toBe(false);
-    }
+    const save = await screen.findByRole('button', { name: 'Save' });
+    const reference = screen.getByRole('button', { name: 'Reference' });
+    expect(reference.className).not.toBe('');
+    expect(save.className).toBe(reference.className);
   });
 });
