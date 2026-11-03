@@ -5,6 +5,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { animationStyles } from '@matix/core/animation/styles';
+import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { styles, overlayAnimations } from './popover.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -62,7 +63,7 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
       {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
     >
-      {arrow && <PopoverPrimitive.Arrow {...stylex.props(styles.arrow)} />}
+      {arrow && <PopoverPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}
     </PopoverPrimitive.Popup>
   );

@@ -37,13 +37,19 @@ export const styles = stylex.create({
     padding: spacing['3'],
     maxWidth: '360px',
     outline: 'none',
+    // The arrow sits outside the popup box and measures from it.
+    position: 'relative',
+    '--mtx-arrow-border': surface.borderWidth,
   },
 
-  arrow: {
-    fill: colors.bgBase,
-    filter: `drop-shadow(0 -1px 0 ${String(colors.border)})`,
-    width: '12px',
-    height: '6px',
+  arrowTip: {
+    backgroundColor: surface.bg,
+    backgroundImage: surface.bg,
+    backdropFilter: surface.blur,
+    WebkitBackdropFilter: surface.blur,
+    borderWidth: surface.borderWidth,
+    borderStyle: 'solid',
+    borderColor: surface.borderColor,
   },
 
   title: {

@@ -75,4 +75,25 @@ describe('Popover', () => {
       expect(screen.queryByText('Popover Title')).toBeNull();
     });
   });
+
+  it('draws an arrow tip when arrow is set', async () => {
+    const user = userEvent.setup();
+    render(
+      <Popover.Root>
+        <Popover.Trigger>Open Popover</Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Positioner>
+            <Popover.Popup arrow>
+              <Popover.Title>Title</Popover.Title>
+            </Popover.Popup>
+          </Popover.Positioner>
+        </Popover.Portal>
+      </Popover.Root>,
+    );
+    await user.click(screen.getByRole('button', { name: 'Open Popover' }));
+    const dialog = await screen.findByRole('dialog');
+    const arrow = dialog.querySelector('[aria-hidden="true"]');
+    expect(arrow).not.toBeNull();
+    expect(arrow!.querySelector('span')).not.toBeNull();
+  });
 });

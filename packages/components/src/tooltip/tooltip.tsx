@@ -4,6 +4,7 @@ import { Tooltip as TooltipPrimitive } from '@base-ui-components/react/tooltip';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
+import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { styles, overlayAnimations } from './tooltip.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -47,7 +48,7 @@ function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: Tool
       {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
     >
-      {arrow && <TooltipPrimitive.Arrow {...stylex.props(styles.arrow)} />}
+      {arrow && <TooltipPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}
     </TooltipPrimitive.Popup>
   );
