@@ -90,39 +90,39 @@ StyleX rules that differ from CSS-in-JS habits:
 
 Map by behavior. Typical bespoke names and their matix targets:
 
-| Bespoke                                               | matix                                     | Watch for                                            |
-| ----------------------------------------------------- | ----------------------------------------- | ---------------------------------------------------- |
-| `Button primary/secondary/tertiary/danger`            | `solid/soft or outline/ghost/destructive` | `isLoading`, `fullWidth`, `iconLeft`, `href`         |
-| `IconButton`, `IconBtn`                               | `IconButton`                              | require `aria-label`                                 |
-| `TextInput`, `TextField`, `Input` with `label`        | `Field` + `Input`                         | `error`, `hint`, `helperText`, `leftIcon` → `prefix` |
-| `Textarea`                                            | `Textarea`                                |                                                      |
-| `Checkbox`, `Toggle`, `Switch`                        | `Checkbox`, `Switch`                      | `onChange(e)` vs `onCheckedChange(checked)`          |
-| `Radio`, `RadioGroup`                                 | `RadioGroup`                              |                                                      |
-| `Select`, `Dropdown` (form)                           | `Select`                                  | native `<select>` bespoke → `Select options`         |
-| `Autocomplete`, `Typeahead`                           | `Combobox`                                |                                                      |
-| `Modal`, `Dialog`                                     | `Dialog`                                  | `isOpen/onClose` → `open/onOpenChange`; portals      |
-| `ConfirmDialog`                                       | `AlertDialog`                             |                                                      |
-| `Sheet`, `SidePanel`, `Drawer`                        | `Drawer`                                  |                                                      |
-| `Dropdown` (actions), `ContextMenu`                   | `Menu`                                    |                                                      |
-| `Popover`, `Flyout`                                   | `Popover`                                 |                                                      |
-| `Tooltip`                                             | `Tooltip`                                 |                                                      |
-| `Toast`, `Notification`, `Snackbar`                   | `ToastProvider` + `useToast`              | imperative APIs → bridge (see `from-antd.md`)        |
-| `Alert`, `Banner`, `Callout`                          | `AlertBanner`                             |                                                      |
-| `ProgressBar`                                         | `Progress`                                |                                                      |
-| `Spinner`, `Loader`                                   | `Spinner`                                 |                                                      |
-| `Skeleton`, `Placeholder`                             | `Skeleton`                                |                                                      |
-| `Tabs`                                                | `Tabs`                                    | index vs string values                               |
-| `Accordion`, `Expander`, `Disclosure`                 | `Accordion`, `Collapsible`                |                                                      |
-| `Table`, `DataGrid`                                   | `Table`, `DataTable`                      |                                                      |
-| `Tag`, `Chip`, `Pill`, `Badge` (label)                | `Badge`                                   |                                                      |
-| `Avatar`                                              | `Avatar`                                  |                                                      |
-| `Card`, `Panel`, `Paper`, `Surface`                   | `Card`                                    |                                                      |
-| `Divider`, `Hr`                                       | `Separator`                               |                                                      |
-| `Breadcrumbs`                                         | `Breadcrumb`                              |                                                      |
-| `Pagination`, `Pager`                                 | `Pagination`                              |                                                      |
-| `Kbd`, `Code`                                         | `Kbd`, `Code`                             |                                                      |
-| `Box`, `Stack`, `Flex`, `Grid`, `Container`, `Spacer` | semantic HTML + `stylex.create`           | `04-component-playbook.md` § Layout                  |
-| `Text`, `Heading`, `Title`, `Label`, `Caption`        | semantic elements + `sx`                  |                                                      |
+| Bespoke                                               | matix                                     | Watch for                                                |
+| ----------------------------------------------------- | ----------------------------------------- | -------------------------------------------------------- |
+| `Button primary/secondary/tertiary/danger`            | `solid/soft or outline/ghost/destructive` | `isLoading`, `fullWidth`, `iconLeft`, `href`             |
+| `IconButton`, `IconBtn`                               | `IconButton`                              | require `aria-label`                                     |
+| `TextInput`, `TextField`, `Input` with `label`        | `Field` + `Input`                         | `error`, `hint`, `helperText`, `leftIcon` → `prefix`     |
+| `Textarea`                                            | `Textarea`                                |                                                          |
+| `Checkbox`, `Toggle`, `Switch`                        | `Checkbox`, `Switch`                      | `onChange(e)` vs `onCheckedChange(checked)`              |
+| `Radio`, `RadioGroup`                                 | `RadioGroup`                              |                                                          |
+| `Select`, `Dropdown` (form)                           | `Select`                                  | native `<select>` bespoke → `Select options`             |
+| `Autocomplete`, `Typeahead`                           | `Combobox`                                |                                                          |
+| `Modal`, `Dialog`                                     | `Dialog`                                  | `isOpen/onClose` → `open/onOpenChange`; portals          |
+| `ConfirmDialog`                                       | `AlertDialog`                             |                                                          |
+| `Sheet`, `SidePanel`, `Drawer`                        | `Drawer`                                  |                                                          |
+| `Dropdown` (actions), `ContextMenu`                   | `Menu`                                    |                                                          |
+| `Popover`, `Flyout`                                   | `Popover`                                 |                                                          |
+| `Tooltip`                                             | `Tooltip`                                 |                                                          |
+| `Toast`, `Notification`, `Snackbar`                   | `ToastProvider` + `useToast`              | imperative APIs → `createToaster()` (see `from-antd.md`) |
+| `Alert`, `Banner`, `Callout`                          | `AlertBanner`                             |                                                          |
+| `ProgressBar`                                         | `Progress`                                |                                                          |
+| `Spinner`, `Loader`                                   | `Spinner`                                 |                                                          |
+| `Skeleton`, `Placeholder`                             | `Skeleton`                                |                                                          |
+| `Tabs`                                                | `Tabs`                                    | index vs string values                                   |
+| `Accordion`, `Expander`, `Disclosure`                 | `Accordion`, `Collapsible`                |                                                          |
+| `Table`, `DataGrid`                                   | `Table`, `DataTable`                      |                                                          |
+| `Tag`, `Chip`, `Pill`, `Badge` (label)                | `Badge`                                   |                                                          |
+| `Avatar`                                              | `Avatar`                                  |                                                          |
+| `Card`, `Panel`, `Paper`, `Surface`                   | `Card`                                    |                                                          |
+| `Divider`, `Hr`                                       | `Separator`                               |                                                          |
+| `Breadcrumbs`                                         | `Breadcrumb`                              |                                                          |
+| `Pagination`, `Pager`                                 | `Pagination`                              |                                                          |
+| `Kbd`, `Code`                                         | `Kbd`, `Code`                             |                                                          |
+| `Box`, `Stack`, `Flex`, `Grid`, `Container`, `Spacer` | semantic HTML + `stylex.create`           | `04-component-playbook.md` § Layout                      |
+| `Text`, `Heading`, `Title`, `Label`, `Caption`        | semantic elements + `sx`                  |                                                          |
 
 ## SSR and runtime
 

@@ -87,7 +87,7 @@ Dark mode: `algorithm: theme.darkAlgorithm` toggled by app state → `forceDark`
 | `Popover`                                                                                                                  | `Popover.*`                                                   | `content/title` → `Popup` children / `Title`; `trigger="hover"` → small wrapper or `Tooltip`                                                                                                                                 |
 | `Popconfirm`                                                                                                               | `AlertDialog` or `Popover` with two `Button`s                 |                                                                                                                                                                                                                              |
 | `Tooltip title`                                                                                                            | `Tooltip.*`                                                   | `placement` → `Positioner side/align`                                                                                                                                                                                        |
-| `message.success/error/info/warning/loading`                                                                               | `useToast().toast({ title, variant })`                        | static API → hook. Create `src/lib/toast.ts` that stores the `toast` function from a mounted bridge component, so non-component code can still call it                                                                       |
+| `message.success/error/info/warning/loading`                                                                               | `useToast().toast({ title, variant })`                        | static API → `createToaster()` in `src/lib/toast.ts`, passed to `ToastProvider toaster`; `message.loading` + result → `toaster.promise`                                                                                      |
 | `notification.open`                                                                                                        | `useToast().toast({ title, description, variant, duration })` | `placement` → `ToastProvider position`                                                                                                                                                                                       |
 | `Alert type`                                                                                                               | `AlertBanner variant`                                         | `success/info/warning/error` same words; `message` → `title`; `description` same; `closable` → close button in children; `banner` → `sx`                                                                                     |
 | `Progress` (line)                                                                                                          | `Progress`                                                    | `percent` → `value`; circle/dashboard → none                                                                                                                                                                                 |
@@ -115,36 +115,21 @@ Dark mode: `algorithm: theme.darkAlgorithm` toggled by app state → `forceDark`
 
 ## Imperative APIs
 
-Ant relies on static calls (`message`, `notification`, `Modal.confirm`). matix is
-declarative. Pattern for toasts:
+Ant relies on static calls (`message`, `notification`, `Modal.confirm`). For toasts,
+matix has `createToaster()`, which works outside React:
 
 ```tsx
-// src/lib/toast-bridge.tsx
-'use client';
-import { useEffect } from 'react';
-import { useToast } from '@matix/components/toast';
+// src/lib/toast.ts
+import { createToaster } from '@matix/components/toast';
 
-type Toast = ReturnType<typeof useToast>['toast'];
-let impl: Toast | null = null;
-export const toast: Toast = (item) => {
-  if (!impl) throw new Error('ToastBridge is not mounted');
-  return impl(item);
-};
-export function ToastBridge() {
-  const { toast: t } = useToast();
-  useEffect(() => {
-    impl = t;
-    return () => {
-      impl = null;
-    };
-  }, [t]);
-  return null;
-}
+export const toaster = createToaster();
+
+// app root
+<ToastProvider toaster={toaster}>{children}</ToastProvider>;
 ```
 
-Mount `<ToastBridge />` inside `<ToastProvider>` once. Replace `message.success(text)`
-with `toast({ title: text, variant: 'success' })`. Confirms become state-driven
-`AlertDialog`s in the component that triggered them.
+Replace `message.success(text)` with `toaster.toast({ title: text, variant: 'success' })`.
+Confirms become state-driven `AlertDialog`s in the component that triggered them.
 
 ## Styles
 
