@@ -3,6 +3,7 @@ import { SiteHeader } from '@/components/site-header';
 import { GlassRefractDefs } from '@/components/glass-refract-defs';
 import { LogoShadowDefs } from '@/components/logo-shadow-defs';
 import { SITE_THEMES } from '@/lib/site-themes';
+import { ToastProvider } from '@matix/components/toast';
 // Theme component hooks, generated from each theme's `hooks` map. Attribute-
 // scoped, so the customize preview picks them up from its own `data-theme`.
 import '@matix/tokens/themes/modern.css';
@@ -49,8 +50,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <GlassRefractDefs />
         <LogoShadowDefs />
-        <SiteHeader />
-        {children}
+        <ToastProvider>
+          <SiteHeader />
+          {children}
+        </ToastProvider>
       </body>
     </html>
   );
