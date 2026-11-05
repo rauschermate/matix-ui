@@ -22,10 +22,10 @@ export default function HomePage() {
         <Badge variant="outline" size="lg" icon={<StyleXIcon />} sx={styles.heroBadge}>
           The StyleX design system
         </Badge>
-        <h1 {...stylex.props(styles.heroTitle)}>Build your typed, themable design system</h1>
+        <h1 {...stylex.props(styles.heroTitle)}>The design system your AI agents can’t fuck up</h1>
         <p {...stylex.props(styles.heroSubtitle)}>
-          A high-performance React component library built on Base UI and StyleX. Accessible,
-          composable, and fast. Every component ships under 5KB gzipped.
+          A type-safe, high-performance React component library that keeps your design system
+          consistent, no matter who’s writing the code.
         </p>
         <div {...stylex.props(styles.heroActions)}>
           <Button
