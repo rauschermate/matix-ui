@@ -1,12 +1,41 @@
 import { defineConfig } from 'tsdown';
+import { readFileSync } from 'node:fs';
+import {
+  copyThemeStylesheets,
+  extractStylexCss,
+  stylexCompilePlugin,
+} from '../../tooling/build/stylex.ts';
+
+type ExportTarget = string | { import?: string };
+const manifest = JSON.parse(readFileSync('package.json', 'utf8')) as {
+  exports: Record<string, ExportTarget>;
+};
+
+// The export map is the single source of entry points: every JavaScript export
+// builds from the matching source file, so a subpath cannot ship without an
+// artifact and an artifact cannot exist without a public subpath.
+const entry: Record<string, string> = {};
+for (const target of Object.values(manifest.exports)) {
+  const file = typeof target === 'string' ? undefined : target.import;
+  const match = file?.match(/^\.\/dist\/(.+)\.js$/);
+  if (match) entry[match[1]] = `src/${match[1]}.ts`;
+}
 
 export default defineConfig({
-  entry: {
-    'index.stylex': 'src/index.stylex.ts',
-  },
+  entry,
   format: 'esm',
+  platform: 'neutral',
   outputOptions: { entryFileNames: '[name].js', chunkFileNames: '[name]-[hash].js' },
-  dts: false,
+  dts: true,
   clean: true,
-  external: ['@stylexjs/stylex'],
+  plugins: [stylexCompilePlugin()],
+  // The generated `<id>.css` hook stylesheets are hand-authored CSS, not StyleX
+  // output, so extraction never sees them — they need copying into dist.
+  onSuccess: async () => {
+    await extractStylexCss('tokens')();
+    await copyThemeStylesheets();
+  },
+  deps: {
+    neverBundle: ['@stylexjs/stylex'],
+  },
 });

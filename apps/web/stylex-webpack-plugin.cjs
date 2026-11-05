@@ -1,5 +1,5 @@
 const path = require('path');
-const stylexAliases = require('./stylex-aliases.cjs');
+const { aliases: stylexAliases, moduleResolution } = require('./stylex-aliases.cjs');
 
 const monoRoot = path.resolve(__dirname, '../..');
 const STYLEX_FILE_RE = /(\.styles|\.stylex|\/styles|\/keyframes\.stylex)\.tsx?$/;
@@ -40,10 +40,7 @@ class StyleXCompilePlugin {
                   // the two passes MUST resolve token imports identically or
                   // JS class names and extracted CSS drift apart.
                   aliases: stylexAliases,
-                  unstable_moduleResolution: {
-                    type: 'commonJS',
-                    rootDir: monoRoot,
-                  },
+                  unstable_moduleResolution: moduleResolution,
                 },
               ],
             ],

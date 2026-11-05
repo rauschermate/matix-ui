@@ -1,5 +1,5 @@
 const path = require('path');
-const stylexAliases = require('./stylex-aliases.cjs');
+const { aliases: stylexAliases, moduleResolution } = require('./stylex-aliases.cjs');
 
 module.exports = {
   plugins: {
@@ -19,10 +19,7 @@ module.exports = {
             {
               dev: process.env.NODE_ENV !== 'production',
               aliases: stylexAliases,
-              unstable_moduleResolution: {
-                type: 'commonJS',
-                rootDir: path.join(__dirname, '../..'),
-              },
+              unstable_moduleResolution: moduleResolution,
             },
           ],
         ],

@@ -77,7 +77,7 @@ Put this at the end of `MIGRATION.md` and post it in chat.
 ### Dependencies
 
 Removed: <list with sizes>. Added: `@matix/components`, `@matix/tokens`, `@matix/core`,
-`@stylexjs/stylex`, `@base-ui-components/react` (+ `@matix/charts`, `@tanstack/react-table`).
+`@stylexjs/stylex`, `@base-ui/react` (+ `@matix/charts`, `@tanstack/react-table`).
 
 ### Components
 

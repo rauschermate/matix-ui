@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef } from 'react';
-import { ScrollArea as ScrollAreaPrimitive } from '@base-ui-components/react/scroll-area';
+import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './scroll-area.styles';

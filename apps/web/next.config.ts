@@ -13,8 +13,15 @@ const nextConfig: NextConfig = {
     root: monoRoot,
   },
   webpack(config) {
-    // Use "development" export condition so workspace packages resolve to source .ts files
-    config.resolve.conditionNames = ['development', 'import', 'require', 'default'];
+    // Keep workspace HMR on source files without adding source-only conditions
+    // to the package export maps that npm consumers receive.
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@matix/charts': path.join(monoRoot, 'packages/charts/src'),
+      '@matix/components': path.join(monoRoot, 'packages/components/src'),
+      '@matix/core': path.join(monoRoot, 'packages/core/src'),
+      '@matix/tokens': path.join(monoRoot, 'packages/tokens/src'),
+    };
 
     // Plugin that injects the StyleX Babel plugin into the loader chain for
     // .styles.ts / .stylex.ts files — runs BEFORE Next.js's SWC loader so

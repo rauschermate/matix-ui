@@ -7,39 +7,37 @@ not a reason to add surface area.
 
 ## P0.1 — npm distribution and compatibility
 
-**Status:** deferred — needs supervised build/release design before implementation.
+**Status:** implemented.
 
-The current dist is not consumable as a conventional npm package:
+The package build now produces conventional npm artifacts:
 
-- `packages/components/dist/*.js` ships raw `stylex.create(...)` calls (minified since
-  PR #13, but still uncompiled) instead of compiled class references.
-- No `dist/globals.css` is extracted although `package.json` exports
-  `./globals.css`; `import '@matix/components/globals.css'` does not work.
-- `dts: false` for components/core/tokens means no declarations ship in `dist`; types
-  currently resolve from packaged source through conditional exports.
-- There is no release/publish workflow. Changesets is configured but nothing
-  publishes.
-- `@matix/components` declares Base UI `>=1.0.0`, while the workspace installs
-  `1.0.0-rc.0`; the package does not satisfy its own tested dependency state.
-- The packages advertise React >=18 but CI only exercises React 19. StyleX is declared
-  as the very broad `>=0.10.0` while the workspace uses `0.18.x`; compatibility across
-  that pre-1.0 range is unverified.
+- StyleX is compiled at build time and each public package exports deterministic
+  `dist/globals.css` output with no runtime style injection.
+- All public entry points resolve to compiled ESM and generated declarations. Workspace
+  aliases preserve source development while npm tarballs contain only `dist/` artifacts.
+- Artifact validation and `are-the-types-wrong` are blocking CI checks.
+- CI packs the real tarballs and builds strict Vite consumers on React 18 and 19 plus
+  an unconfigured Next.js Turbopack consumer on React 19.
+- Base UI uses the stable `@base-ui/react` package and a `1.x` peer contract. React is
+  constrained to `>=18.2 <20`, and StyleX is constrained to the tested `0.18.x` line.
+- Changesets creates version PRs and publishes public packages with npm provenance
+  after rebuilding and revalidating their artifacts.
 
-**Scope:**
+Before the first release can run, the repository needs:
 
-- Run the StyleX Babel transform in the package build and extract production CSS.
-- Emit declarations, validate every export, and make `are-the-types-wrong` blocking.
-- Add a Changesets release workflow with npm provenance.
-- Pack the real artifact and smoke-test it in minimal Next.js and Vite consumers.
-- Resolve the Base UI range mismatch; constrain or test the StyleX range.
-- Add a React 18/19 compatibility matrix or narrow the advertised React peer range.
+- an `NPM_TOKEN` secret with publish access to the `@matix` scope;
+- public visibility — npm provenance only attests packages published from a public
+  repository, so publishing must wait for the open-source release (or provenance must be
+  turned off in `publishConfig` and `release.yml`);
+- the "Allow GitHub Actions to create and approve pull requests" setting, which the
+  Changesets action needs to open the version PR.
 
 Design doc §6 (CSS Extraction) remains the architectural starting point, but the
 packed-consumer tests are the acceptance contract.
 
 ## P0.2 — delivered-performance validation
 
-**Status:** not started — depends on the valid npm artifacts produced by P0.1.
+**Status:** not started — builds on the compiled CSS artifact delivered in P0.1.
 
 Matix deliberately keeps visual customization inside component props, themes, and
 typed StyleX `sx` overrides. A framework-neutral cascade contract, root `className`,

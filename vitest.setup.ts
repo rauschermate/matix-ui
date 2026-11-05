@@ -24,3 +24,13 @@ window.getComputedStyle = ((elt: Element) =>
 // back when getContext returns null instead of throwing.
 HTMLCanvasElement.prototype.getContext = (() =>
   null) as typeof HTMLCanvasElement.prototype.getContext;
+
+// Base UI dispatches a synthetic pointer click through hidden form controls.
+// jsdom 25 has MouseEvent but no PointerEvent constructor; the properties used
+// by this path are all inherited from MouseEvent.
+if (!window.PointerEvent) {
+  Object.defineProperty(window, 'PointerEvent', {
+    configurable: true,
+    value: MouseEvent,
+  });
+}

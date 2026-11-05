@@ -4,7 +4,7 @@
     "build": {
       "dependsOn": ["^build"],
       "outputs": ["dist/**", ".next/**"],
-      "inputs": ["src/**", "tsdown.config.ts", "package.json"]
+      "inputs": ["src/**", "tsdown.config.ts", "package.json", "$TURBO_ROOT$/tooling/build/**"]
     },
     "typecheck": {
       "dependsOn": ["^build"]

@@ -32,7 +32,10 @@ const CHART_MARGINAL_BUDGET = 5 * 1024;
 // Treemap secondary-value channel. The marginal and cold-import numbers are
 // the primary consumer costs; this tight ceiling caps importing every chart
 // and its shared engine together.
-const CHARTS_TOTAL_BUDGET = 34 * 1024;
+// P0.1 rebaselined this from 34 KB: that limit measured raw StyleX calls in an
+// artifact consumers could not execute. The compiled artifact is 35.04 KB;
+// 35.5 KB keeps less than 0.5 KB of deterministic growth headroom.
+const CHARTS_TOTAL_BUDGET = 35.5 * 1024;
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 

@@ -5,13 +5,13 @@ whenever you need a prop name or a token.
 
 ## Packages
 
-| Package                 | Role                                                             | Peer of                                                               |
-| ----------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `@matix/components`     | 44 styled components on Base UI                                  | `@base-ui-components/react`, `@stylexjs/stylex`, `react`, `react-dom` |
-| `@matix/tokens`         | Design tokens (`defineVars` / `defineConsts`) and bundled themes | `@stylexjs/stylex`                                                    |
-| `@matix/core`           | `sx()` helper, `MatixProvider`, animation presets, hooks         | `@stylexjs/stylex`, `react`                                           |
-| `@matix/charts`         | 10 SVG charts, zero dependencies                                 | `@stylexjs/stylex`, `react`                                           |
-| `@tanstack/react-table` | Optional peer, only for `DataTable`                              |                                                                       |
+| Package                 | Role                                                             | Peer of                                                    |
+| ----------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------- |
+| `@matix/components`     | 44 styled components on Base UI                                  | `@base-ui/react`, `@stylexjs/stylex`, `react`, `react-dom` |
+| `@matix/tokens`         | Design tokens (`defineVars` / `defineConsts`) and bundled themes | `@stylexjs/stylex`                                         |
+| `@matix/core`           | `sx()` helper, `MatixProvider`, animation presets, hooks         | `@stylexjs/stylex`, `react`                                |
+| `@matix/charts`         | 10 SVG charts, zero dependencies                                 | `@stylexjs/stylex`, `react`                                |
+| `@tanstack/react-table` | Optional peer, only for `DataTable`                              |                                                            |
 
 Versions the library is built and tested against: React 19 (18 declared), StyleX 0.18,
 Base UI 1.0.0-rc.
@@ -29,7 +29,13 @@ packages (see `01-setup-stylex.md`).
   `@matix/tokens/shadows.stylex`, `@matix/tokens/surface.stylex`,
   `@matix/tokens/motion.stylex`, `@matix/tokens/z-index.stylex`,
   `@matix/tokens/charts.stylex`. The barrel `@matix/tokens` also exports them, but
-  `createTheme` calls resolve reliably only through the exact path.
+  StyleX cannot follow a re-export: a token imported through the barrel compiles to a
+  variable name that nothing defines. Always import from the exact path.
+- **Compile-time constants stay in the library.** `motion`, `zIndex` and `hooks` are
+  `defineConsts`. The published package ships their plain string values, so they work
+  at runtime (`style={{ transitionDuration: motion.durationNormal }}`) and in theme CSS,
+  but not inside your own `stylex.create()` — the StyleX compiler cannot inline a
+  constant it did not compile. Write the literal value there instead.
 - **`sx` prop.** Every styled component (and every styled sub-part) accepts
   `sx?: StyleXStyles`. It is composed after the internal styles, so it wins. Pass one
   style or an array: `sx={[styles.a, cond && styles.b]}`.

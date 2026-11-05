@@ -1,7 +1,7 @@
 'use client';
 
 import { forwardRef, type ReactNode } from 'react';
-import { Field as FieldPrimitive } from '@base-ui-components/react/field';
+import { Field as FieldPrimitive } from '@base-ui/react/field';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './field.styles';

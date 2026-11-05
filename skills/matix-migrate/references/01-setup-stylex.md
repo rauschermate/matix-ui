@@ -15,7 +15,7 @@ Use the package manager the repo already uses (lockfile tells you). Examples use
 swap for `npm install`, `pnpm add`, or `yarn add`.
 
 ```bash
-bun add @matix/components @matix/tokens @matix/core @stylexjs/stylex @base-ui-components/react
+bun add @matix/components @matix/tokens @matix/core @stylexjs/stylex @base-ui/react
 # optional
 bun add @matix/charts            # only if the app has charts
 bun add @tanstack/react-table    # only for DataTable
