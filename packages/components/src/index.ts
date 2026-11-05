@@ -27,7 +27,7 @@ export { Field } from './field';
 export { Form } from './form';
 
 // Priority 4 — Feedback & Data Display
-export { ToastProvider, useToast } from './toast';
+export { ToastProvider, useToast, createToaster } from './toast';
 export { Progress } from './progress';
 export { AlertBanner } from './alert-banner';
 export { Card } from './card';

@@ -1,2 +1,11 @@
-export { ToastProvider, useToast } from './toast';
-export type { ToastItem, ToastVariant, ToastPosition } from './toast';
+export { ToastProvider, useToast, createToaster } from './toast';
+export type {
+  ToastOptions,
+  ToastAction,
+  ToastMessage,
+  ToastPromiseOptions,
+  Toaster,
+  ToastVariant,
+  ToastPosition,
+  ToastProviderProps,
+} from './toast';
