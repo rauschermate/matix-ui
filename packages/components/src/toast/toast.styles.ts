@@ -19,6 +19,10 @@ const SWIPE_X = 'var(--toast-swipe-movement-x, 0px)';
 const SWIPE_Y = 'var(--toast-swipe-movement-y, 0px)';
 const EXPANDED_Y = `calc(${SWIPE_Y} + ${DIR} * (var(--toast-offset-y) + var(--toast-index) * var(--mtx-toast-gap)))`;
 
+const spin = stylex.keyframes({
+  to: { transform: 'rotate(360deg)' },
+});
+
 const EDGE = spacing['6'];
 const EDGE_NARROW = spacing['4'];
 
@@ -57,6 +61,7 @@ export const styles = stylex.create({
     '--mtx-toast-shrink': 'calc(1 - var(--mtx-toast-scale))',
     // Toasts behind the front one take its height, so they peek out evenly.
     '--mtx-toast-height': 'var(--toast-frontmost-height, var(--toast-height))',
+    '--mtx-toast-expanded-y': EXPANDED_Y,
     position: 'absolute',
     insetInline: 0,
     boxSizing: 'border-box',
@@ -108,7 +113,7 @@ export const styles = stylex.create({
 
   expanded: {
     height: 'var(--toast-height)',
-    transform: `translateX(${SWIPE_X}) translateY(${EXPANDED_Y})`,
+    transform: `translateX(${SWIPE_X}) translateY(var(--mtx-toast-expanded-y))`,
   },
 
   swiping: {
@@ -131,10 +136,10 @@ export const styles = stylex.create({
     transform: `translateY(calc(${SWIPE_Y} + 150%))`,
   },
   swipeLeft: {
-    transform: `translateX(calc(${SWIPE_X} - 150%)) translateY(${EXPANDED_Y})`,
+    transform: `translateX(calc(${SWIPE_X} - 150%)) translateY(var(--mtx-toast-expanded-y))`,
   },
   swipeRight: {
-    transform: `translateX(calc(${SWIPE_X} + 150%)) translateY(${EXPANDED_Y})`,
+    transform: `translateX(calc(${SWIPE_X} + 150%)) translateY(var(--mtx-toast-expanded-y))`,
   },
 
   noMotion: {
@@ -160,11 +165,17 @@ export const styles = stylex.create({
     // Centers the 16px icon on the 20px first line of the title.
     marginBlockStart: '2px',
   },
-  iconInfo: { color: colors.info },
-  iconSuccess: { color: colors.success },
-  iconWarning: { color: colors.warning },
-  iconError: { color: colors.destructive },
-  iconLoading: { color: colors.fgMuted },
+  info: { color: colors.info },
+  success: { color: colors.success },
+  warning: { color: colors.warning },
+  error: { color: colors.destructive },
+  loading: {
+    color: colors.fgMuted,
+    animationName: spin,
+    animationDuration: { default: '0.8s', [NO_MOTION]: '2s' },
+    animationTimingFunction: 'linear',
+    animationIterationCount: 'infinite',
+  },
 
   text: {
     display: 'flex',
@@ -187,5 +198,33 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
     lineHeight: lineHeight.normal,
     color: colors.fgMuted,
+  },
+
+  close: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+    alignSelf: 'flex-start',
+    width: '24px',
+    height: '24px',
+    padding: 0,
+    borderWidth: 0,
+    borderStyle: 'none',
+    borderRadius: radii.sm,
+    backgroundColor: {
+      default: 'transparent',
+      ':hover': colors.bgSubtle,
+    },
+    color: {
+      default: colors.fgMuted,
+      ':hover': colors.fgBase,
+    },
+    cursor: 'pointer',
+    outline: 'none',
+    boxShadow: {
+      default: null,
+      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
   },
 });

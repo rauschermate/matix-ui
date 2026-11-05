@@ -116,6 +116,12 @@ export const CircleCheckIcon = (props: IconProps): ReactElement => (
   </Svg>
 );
 
+export const LoaderCircleIcon = (props: IconProps): ReactElement => (
+  <Svg {...props}>
+    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+  </Svg>
+);
+
 export const CalendarIcon = (props: IconProps): ReactElement => (
   <Svg {...props}>
     <path d="M8 2v4M16 2v4M3 10h18" />

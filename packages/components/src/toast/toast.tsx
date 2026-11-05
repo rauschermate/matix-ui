@@ -3,17 +3,15 @@
 import { useMemo, type MouseEvent, type ReactNode } from 'react';
 import { Toast as ToastPrimitive } from '@base-ui-components/react/toast';
 import * as stylex from '@stylexjs/stylex';
-import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { Button } from '../button';
-import { IconButton } from '../icon-button';
-import { Spinner } from '../spinner';
 import {
   XIcon,
   CircleCheckIcon,
   CircleAlertIcon,
   TriangleAlertIcon,
   InfoIcon,
+  LoaderCircleIcon,
 } from '../_icons/icons';
 import { styles } from './toast.styles';
 
@@ -134,29 +132,13 @@ export function useToast(): Toaster {
 
 // ── Toast ──────────────────────────────────────────────────────────
 
-const iconStyles: Partial<Record<string, StyleXStyles>> = {
-  info: styles.iconInfo,
-  success: styles.iconSuccess,
-  warning: styles.iconWarning,
-  error: styles.iconError,
-  loading: styles.iconLoading,
+const icons: Record<string, (props: { size: number }) => ReactNode> = {
+  info: InfoIcon,
+  success: CircleCheckIcon,
+  warning: TriangleAlertIcon,
+  error: CircleAlertIcon,
+  loading: LoaderCircleIcon,
 };
-
-function VariantIcon({ variant }: { variant: string | undefined }) {
-  let icon: ReactNode = null;
-  if (variant === 'success') icon = <CircleCheckIcon size={16} />;
-  else if (variant === 'error') icon = <CircleAlertIcon size={16} />;
-  else if (variant === 'warning') icon = <TriangleAlertIcon size={16} />;
-  else if (variant === 'info') icon = <InfoIcon size={16} />;
-  else if (variant === 'loading') icon = <Spinner size="sm" />;
-  if (!icon) return null;
-  // The title already tells screen readers what happened.
-  return (
-    <span aria-hidden="true" {...stylex.props(styles.icon, iconStyles[variant ?? ''])}>
-      {icon}
-    </span>
-  );
-}
 
 const swipeOut = {
   up: styles.swipeUp,
@@ -165,85 +147,67 @@ const swipeOut = {
   right: styles.swipeRight,
 };
 
-type ToastObject = ReturnType<typeof ToastPrimitive.useToastManager>['toasts'][number];
+type Edge = 'top' | 'bottom';
+type Side = 'left' | 'center' | 'right';
 
-function ToastCard({
-  toast,
-  edge,
-  side,
-  animate,
-  onAction,
-}: {
-  toast: ToastObject;
-  edge: 'top' | 'bottom';
-  side: 'left' | 'center' | 'right';
-  animate: boolean;
-  onAction: (event: MouseEvent<HTMLButtonElement>) => void;
-}) {
-  const swipeDirection: Array<'up' | 'down' | 'left' | 'right'> = [
-    edge === 'top' ? 'up' : 'down',
-    ...(side === 'left' ? (['left'] as const) : side === 'right' ? (['right'] as const) : []),
-  ];
+function ToastList({ edge, side }: { edge: Edge; side: Side }) {
+  const { toasts, close } = ToastPrimitive.useToastManager();
+  const animate = useMatixConfig().animate !== false;
+  const swipeDirection: Array<'up' | 'down' | 'left' | 'right'> =
+    side === 'center' ? [edge === 'top' ? 'up' : 'down'] : [edge === 'top' ? 'up' : 'down', side];
 
-  return (
-    <ToastPrimitive.Root
-      toast={toast}
-      swipeDirection={swipeDirection}
-      className={(state) =>
-        stylex.props(
-          styles.toast,
-          edge === 'top' ? styles.fromTop : styles.fromBottom,
-          state.expanded && styles.expanded,
-          state.swiping && styles.swiping,
-          state.limited && styles.hidden,
-          state.transitionStatus !== undefined && styles.enterExit,
-          state.transitionStatus === 'ending' &&
-            state.swipeDirection !== undefined &&
-            swipeOut[state.swipeDirection],
-          !animate && styles.noMotion,
-        ).className ?? ''
-      }
-    >
-      <ToastPrimitive.Content
+  return toasts.map((toast) => {
+    const Icon = icons[toast.type ?? ''];
+    return (
+      <ToastPrimitive.Root
+        key={toast.id}
+        toast={toast}
+        swipeDirection={swipeDirection}
         className={(state) =>
-          stylex.props(styles.content, state.behind && !state.expanded && styles.hidden)
-            .className ?? ''
+          stylex.props(
+            styles.toast,
+            edge === 'top' ? styles.fromTop : styles.fromBottom,
+            state.expanded && styles.expanded,
+            state.swiping && styles.swiping,
+            state.limited && styles.hidden,
+            state.transitionStatus !== undefined && styles.enterExit,
+            state.transitionStatus === 'ending' &&
+              state.swipeDirection !== undefined &&
+              swipeOut[state.swipeDirection],
+            !animate && styles.noMotion,
+          ).className ?? ''
         }
       >
-        <VariantIcon variant={toast.type} />
-        <div {...stylex.props(styles.text)}>
-          <ToastPrimitive.Title {...stylex.props(styles.title)} />
-          <ToastPrimitive.Description {...stylex.props(styles.description)} />
-        </div>
-        <ToastPrimitive.Action render={<Button size="xs" />} onClick={onAction} />
-        <ToastPrimitive.Close
-          render={<IconButton variant="ghost" size="xs" aria-label="Dismiss notification" />}
+        <ToastPrimitive.Content
+          className={(state) =>
+            stylex.props(styles.content, state.behind && !state.expanded && styles.hidden)
+              .className ?? ''
+          }
         >
-          <XIcon size={14} />
-        </ToastPrimitive.Close>
-      </ToastPrimitive.Content>
-    </ToastPrimitive.Root>
-  );
-}
-
-function ToastList({ position }: { position: ToastPosition }) {
-  const { toasts, close } = ToastPrimitive.useToastManager();
-  const { animate } = useMatixConfig();
-  const [edge, side] = position.split('-') as ['top' | 'bottom', 'left' | 'center' | 'right'];
-
-  return toasts.map((toast) => (
-    <ToastCard
-      key={toast.id}
-      toast={toast}
-      edge={edge}
-      side={side}
-      animate={animate !== false}
-      // Base UI runs the caller's onClick first, so it can call preventDefault() to keep the toast open.
-      onAction={(event) => {
-        if (!event.defaultPrevented) close(toast.id);
-      }}
-    />
-  ));
+          {Icon && (
+            // The title already tells screen readers what happened.
+            <span aria-hidden="true" {...stylex.props(styles.icon, styles[toast.type as 'info'])}>
+              <Icon size={16} />
+            </span>
+          )}
+          <div {...stylex.props(styles.text)}>
+            <ToastPrimitive.Title {...stylex.props(styles.title)} />
+            <ToastPrimitive.Description {...stylex.props(styles.description)} />
+          </div>
+          <ToastPrimitive.Action
+            render={<Button size="xs" />}
+            // Base UI runs the caller's onClick first, so it can call preventDefault() to keep the toast open.
+            onClick={(event) => {
+              if (!event.defaultPrevented) close(toast.id);
+            }}
+          />
+          <ToastPrimitive.Close aria-label="Dismiss notification" {...stylex.props(styles.close)}>
+            <XIcon size={14} />
+          </ToastPrimitive.Close>
+        </ToastPrimitive.Content>
+      </ToastPrimitive.Root>
+    );
+  });
 }
 
 // ── ToastProvider ──────────────────────────────────────────────────
@@ -267,7 +231,7 @@ export function ToastProvider({
   duration = 5000,
   toaster: external,
 }: ToastProviderProps) {
-  const [edge, side] = position.split('-') as ['top' | 'bottom', 'left' | 'center' | 'right'];
+  const [edge, side] = position.split('-') as [Edge, Side];
 
   return (
     <ToastPrimitive.Provider
@@ -281,7 +245,7 @@ export function ToastProvider({
           aria-label="Notifications"
           {...stylex.props(styles.viewport, styles[edge], styles[side])}
         >
-          <ToastList position={position} />
+          <ToastList edge={edge} side={side} />
         </ToastPrimitive.Viewport>
       </ToastPrimitive.Portal>
     </ToastPrimitive.Provider>
