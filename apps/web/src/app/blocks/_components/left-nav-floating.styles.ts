@@ -38,6 +38,7 @@ export const styles = stylex.create({
   navRow: {
     width: '100%',
     justifyContent: 'flex-start',
+    textAlign: 'start',
     gap: spacing['2.5'],
     paddingBlock: spacing['2'],
     paddingInline: spacing['2.5'],
