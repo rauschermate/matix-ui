@@ -5,6 +5,7 @@ import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
+import { shadows } from '@matix/tokens/shadows.stylex';
 import { zIndex } from '@matix/tokens/z-index.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -76,7 +77,7 @@ export const styles = stylex.create({
     borderStyle: 'solid',
     borderColor: surface.borderColor,
     borderRadius: radii.lg,
-    boxShadow: surface.shadow,
+    boxShadow: shadows.lg,
     color: colors.fgBase,
     cursor: 'default',
     userSelect: 'none',
