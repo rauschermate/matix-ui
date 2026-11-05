@@ -314,7 +314,18 @@ import {
 } from './data-table';
 
 // ── Toast ───────────────────────────────────────────────────────────────────
-import { ToastDefault, ToastDefaultCode } from './toast';
+import {
+  ToastDefault,
+  ToastDefaultCode,
+  ToastVariants,
+  ToastVariantsCode,
+  ToastAction,
+  ToastActionCode,
+  ToastPromise,
+  ToastPromiseCode,
+  ToastPositions,
+  ToastPositionsCode,
+} from './toast';
 
 // ── Field ───────────────────────────────────────────────────────────────────
 import { FieldDefault, FieldDefaultCode, FieldWithError, FieldWithErrorCode } from './field';
@@ -690,7 +701,13 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: DataTableWithToolbarCode,
     },
   ],
-  toast: [{ name: 'default', title: 'Usage', component: ToastDefault, code: ToastDefaultCode }],
+  toast: [
+    { name: 'default', title: 'Usage', component: ToastDefault, code: ToastDefaultCode },
+    { name: 'variants', title: 'Variants', component: ToastVariants, code: ToastVariantsCode },
+    { name: 'action', title: 'Action', component: ToastAction, code: ToastActionCode },
+    { name: 'promise', title: 'Promise', component: ToastPromise, code: ToastPromiseCode },
+    { name: 'positions', title: 'Positions', component: ToastPositions, code: ToastPositionsCode },
+  ],
   field: [
     { name: 'default', title: 'Usage', component: FieldDefault, code: FieldDefaultCode },
     { name: 'error', title: 'With Error', component: FieldWithError, code: FieldWithErrorCode },

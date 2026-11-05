@@ -1,234 +1,254 @@
 'use client';
 
-import {
-  useState,
-  useCallback,
-  useEffect,
-  useRef,
-  createContext,
-  useContext,
-  type FocusEvent,
-  type ReactNode,
-} from 'react';
+import { useMemo, type MouseEvent, type ReactNode } from 'react';
+import { Toast as ToastPrimitive } from '@base-ui/react/toast';
 import * as stylex from '@stylexjs/stylex';
-import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
-import { IconButton } from '../icon-button';
+import { Button } from '../button';
 import {
   XIcon,
   CircleCheckIcon,
   CircleAlertIcon,
   TriangleAlertIcon,
   InfoIcon,
+  LoaderCircleIcon,
 } from '../_icons/icons';
 import { styles } from './toast.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export type ToastVariant = 'default' | 'info' | 'success' | 'warning' | 'error';
-export type ToastPosition = 'bottom-right' | 'top-right' | 'top-center' | 'bottom-center';
+export type ToastVariant = 'default' | 'info' | 'success' | 'warning' | 'error' | 'loading';
+export type ToastPosition =
+  | 'top-left'
+  | 'top-center'
+  | 'top-right'
+  | 'bottom-left'
+  | 'bottom-center'
+  | 'bottom-right';
 
-export interface ToastItem {
-  id: string;
-  title: ReactNode;
+export interface ToastAction {
+  label: ReactNode;
+  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+}
+
+export interface ToastOptions {
+  /** Reuse an id to replace a toast that is still open. */
+  id?: string;
+  title?: ReactNode;
   description?: ReactNode;
   variant?: ToastVariant;
+  /** Time in ms before the toast closes. `Infinity` or `0` keeps it open. */
   duration?: number;
+  /** One button that runs an action, for example "Undo". */
+  action?: ToastAction;
+  /** `high` announces the toast to screen readers at once. Default: `low` */
+  priority?: 'low' | 'high';
+  onClose?: () => void;
 }
 
-interface ToastContextValue {
-  toast: (item: Omit<ToastItem, 'id'>) => string;
+export type ToastMessage = string | Omit<ToastOptions, 'id' | 'variant'>;
+
+export interface ToastPromiseOptions<Value> {
+  loading: ToastMessage;
+  success: ToastMessage | ((value: Value) => ToastMessage);
+  error: ToastMessage | ((error: unknown) => ToastMessage);
+}
+
+export interface Toaster {
+  /** Opens a toast and returns its id. */
+  toast: (options: ToastOptions) => string;
   dismiss: (id: string) => void;
+  /** Changes an open toast. A new `duration` restarts its close timer. */
+  update: (id: string, options: Omit<ToastOptions, 'id'>) => void;
+  /** Shows a loading toast, then a success or error toast when the promise settles. */
+  promise: <Value>(promise: Promise<Value>, options: ToastPromiseOptions<Value>) => Promise<Value>;
 }
 
-// ── Context (Toast is an overlay component — context allowed) ──────
+type ToastManager = ReturnType<typeof ToastPrimitive.createToastManager>;
+type Manager = Pick<ToastManager, 'add' | 'close' | 'update' | 'promise'>;
 
-const ToastContext = createContext<ToastContextValue | null>(null);
+// ── Option mapping ─────────────────────────────────────────────────
 
-// ── useToast hook ──────────────────────────────────────────────────
+function toPrimitive({ variant, duration, action, ...rest }: ToastOptions) {
+  return {
+    ...rest,
+    ...(variant !== undefined && { type: variant }),
+    ...(duration !== undefined && { timeout: duration === Infinity ? 0 : duration }),
+    ...(action !== undefined && {
+      actionProps: { children: action.label, onClick: action.onClick },
+    }),
+  };
+}
 
-export function useToast(): ToastContextValue {
-  const ctx = useContext(ToastContext);
-  if (!ctx) {
+function toMessage(message: ToastMessage, variant: ToastVariant) {
+  return toPrimitive({
+    ...(typeof message === 'string' ? { title: message } : message),
+    variant,
+  });
+}
+
+function toaster(manager: Manager): Toaster {
+  return {
+    toast: (options) => manager.add(toPrimitive(options)),
+    dismiss: (id) => manager.close(id),
+    update: (id, options) => manager.update(id, toPrimitive(options)),
+    promise: (promise, { loading, success, error }) =>
+      manager.promise(promise, {
+        loading: toMessage(loading, 'loading'),
+        success: (value) =>
+          toMessage(typeof success === 'function' ? success(value) : success, 'success'),
+        error: (reason) => toMessage(typeof error === 'function' ? error(reason) : error, 'error'),
+      }),
+  };
+}
+
+const managers = new WeakMap<Toaster, ToastManager>();
+
+/**
+ * Creates a toaster you can call outside React, for example from a fetch
+ * helper. Pass it to `<ToastProvider toaster={…}>`.
+ */
+export function createToaster(): Toaster {
+  const manager = ToastPrimitive.createToastManager();
+  const result = toaster(manager);
+  managers.set(result, manager);
+  return result;
+}
+
+// ── useToast ───────────────────────────────────────────────────────
+
+function useManager() {
+  try {
+    return ToastPrimitive.useToastManager();
+  } catch {
+    // Base UI names its own hook, which a matix user never calls.
     throw new Error('useToast must be used within a ToastProvider');
   }
-  return ctx;
 }
 
-// ── Variant icon ───────────────────────────────────────────────────
-
-function VariantIcon({ variant }: { variant: ToastVariant }) {
-  if (variant === 'success') return <CircleCheckIcon size={18} />;
-  if (variant === 'error') return <CircleAlertIcon size={18} />;
-  if (variant === 'warning') return <TriangleAlertIcon size={18} />;
-  if (variant === 'info') return <InfoIcon size={18} />;
-  return null;
+export function useToast(): Toaster {
+  const { add, close, update, promise } = useManager();
+  return useMemo(() => toaster({ add, close, update, promise }), [add, close, update, promise]);
 }
 
-// ── Individual Toast ───────────────────────────────────────────────
+// ── Toast ──────────────────────────────────────────────────────────
 
-interface ToastProps {
-  item: ToastItem;
-  onDismiss: (id: string) => void;
-  shouldAnimate: boolean;
-}
+const icons: Record<string, (props: { size: number }) => ReactNode> = {
+  info: InfoIcon,
+  success: CircleCheckIcon,
+  warning: TriangleAlertIcon,
+  error: CircleAlertIcon,
+  loading: LoaderCircleIcon,
+};
 
-function Toast({ item, onDismiss, shouldAnimate }: ToastProps) {
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const duration = item.duration ?? 5000;
-  const remainingRef = useRef(duration);
-  const startedAtRef = useRef(0);
-  const hoveredRef = useRef(false);
-  const focusedRef = useRef(false);
+const swipeOut = {
+  up: styles.swipeUp,
+  down: styles.swipeDown,
+  left: styles.swipeLeft,
+  right: styles.swipeRight,
+};
 
-  const pause = useCallback(() => {
-    if (timerRef.current == null) return;
-    clearTimeout(timerRef.current);
-    timerRef.current = null;
-    remainingRef.current -= Date.now() - startedAtRef.current;
-  }, []);
+type Edge = 'top' | 'bottom';
+type Side = 'left' | 'center' | 'right';
 
-  const resume = useCallback(() => {
-    if (duration === Infinity || timerRef.current != null) return;
-    if (hoveredRef.current || focusedRef.current) return;
-    startedAtRef.current = Date.now();
-    timerRef.current = setTimeout(() => onDismiss(item.id), Math.max(remainingRef.current, 0));
-  }, [item.id, duration, onDismiss]);
+function ToastList({ edge, side }: { edge: Edge; side: Side }) {
+  const { toasts, close } = ToastPrimitive.useToastManager();
+  const animate = useMatixConfig().animate !== false;
+  const swipeDirection: Array<'up' | 'down' | 'left' | 'right'> =
+    side === 'center' ? [edge === 'top' ? 'up' : 'down'] : [edge === 'top' ? 'up' : 'down', side];
 
-  useEffect(() => {
-    resume();
-    return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
-      timerRef.current = null;
-    };
-  }, [resume]);
-
-  const handlePointerEnter = () => {
-    hoveredRef.current = true;
-    pause();
-  };
-  const handlePointerLeave = () => {
-    hoveredRef.current = false;
-    resume();
-  };
-  const handleFocus = () => {
-    focusedRef.current = true;
-    pause();
-  };
-  const handleBlur = (event: FocusEvent<HTMLDivElement>) => {
-    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
-    focusedRef.current = false;
-    resume();
-  };
-
-  const variantStyleMap: Record<ToastVariant, StyleXStyles | false> = {
-    default: false,
-    info: styles.toastInfo,
-    success: styles.toastSuccess,
-    warning: styles.toastWarning,
-    error: styles.toastError,
-  };
-
-  const variantIconStyleMap: Record<ToastVariant, StyleXStyles | false> = {
-    default: false,
-    info: styles.iconInfo,
-    success: styles.iconSuccess,
-    warning: styles.iconWarning,
-    error: styles.iconError,
-  };
-
-  const variant = item.variant ?? 'default';
-
-  return (
-    <div
-      role="status"
-      aria-live="polite"
-      aria-atomic="true"
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      onFocus={handleFocus}
-      onBlur={handleBlur}
-      {...stylex.props(styles.toast, variantStyleMap[variant], shouldAnimate && styles.toastEnter)}
-    >
-      {variant !== 'default' && (
-        <span {...stylex.props(styles.iconWrapper, variantIconStyleMap[variant])}>
-          <VariantIcon variant={variant} />
-        </span>
-      )}
-      <div {...stylex.props(styles.content)}>
-        <div {...stylex.props(styles.title)}>{item.title}</div>
-        {item.description != null && (
-          <div {...stylex.props(styles.description)}>{item.description}</div>
-        )}
-      </div>
-      <IconButton
-        variant="ghost"
-        size="xs"
-        aria-label="Dismiss notification"
-        onClick={() => onDismiss(item.id)}
+  return toasts.map((toast) => {
+    const Icon = icons[toast.type ?? ''];
+    return (
+      <ToastPrimitive.Root
+        key={toast.id}
+        toast={toast}
+        swipeDirection={swipeDirection}
+        className={(state) =>
+          stylex.props(
+            styles.toast,
+            edge === 'top' ? styles.fromTop : styles.fromBottom,
+            state.expanded && styles.expanded,
+            state.swiping && styles.swiping,
+            state.limited && styles.hidden,
+            state.transitionStatus !== undefined && styles.enterExit,
+            state.transitionStatus === 'ending' &&
+              state.swipeDirection !== undefined &&
+              swipeOut[state.swipeDirection],
+            !animate && styles.noMotion,
+          ).className ?? ''
+        }
       >
-        <XIcon size={14} />
-      </IconButton>
-    </div>
-  );
+        <ToastPrimitive.Content
+          className={(state) =>
+            stylex.props(styles.content, state.behind && !state.expanded && styles.hidden)
+              .className ?? ''
+          }
+        >
+          {Icon && (
+            // The title already tells screen readers what happened.
+            <span aria-hidden="true" {...stylex.props(styles.icon, styles[toast.type as 'info'])}>
+              <Icon size={16} />
+            </span>
+          )}
+          <div {...stylex.props(styles.text)}>
+            <ToastPrimitive.Title {...stylex.props(styles.title)} />
+            <ToastPrimitive.Description {...stylex.props(styles.description)} />
+          </div>
+          <ToastPrimitive.Action
+            render={<Button size="xs" />}
+            // Base UI runs the caller's onClick first, so it can call preventDefault() to keep the toast open.
+            onClick={(event) => {
+              if (!event.defaultPrevented) close(toast.id);
+            }}
+          />
+          <ToastPrimitive.Close aria-label="Dismiss notification" {...stylex.props(styles.close)}>
+            <XIcon size={14} />
+          </ToastPrimitive.Close>
+        </ToastPrimitive.Content>
+      </ToastPrimitive.Root>
+    );
+  });
 }
 
 // ── ToastProvider ──────────────────────────────────────────────────
 
-interface ToastProviderProps {
-  children: ReactNode;
+export interface ToastProviderProps {
+  children?: ReactNode;
+  /** Default: `bottom-right` */
   position?: ToastPosition;
+  /** Number of toasts in the stack. Older toasts close when a new one opens. Default: 3 */
   maxToasts?: number;
+  /** Default time in ms before a toast closes. Default: 5000 */
+  duration?: number;
+  /** A toaster from `createToaster()`, to open toasts from outside React. */
+  toaster?: Toaster;
 }
-
-let counter = 0;
-function generateId() {
-  return `toast-${++counter}`;
-}
-
-const positionStyleMap = {
-  'bottom-right': false,
-  'top-right': styles.viewportTop,
-  'top-center': styles.viewportTopCenter,
-  'bottom-center': styles.viewportBottomCenter,
-} as const;
 
 export function ToastProvider({
   children,
   position = 'bottom-right',
-  maxToasts = 5,
+  maxToasts = 3,
+  duration = 5000,
+  toaster: external,
 }: ToastProviderProps) {
-  const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const { animate } = useMatixConfig();
-  const shouldAnimate = animate !== false;
-
-  const toast = useCallback(
-    (item: Omit<ToastItem, 'id'>): string => {
-      const id = generateId();
-      setToasts((prev) => {
-        const next = [...prev, { ...item, id }];
-        return next.slice(-maxToasts);
-      });
-      return id;
-    },
-    [maxToasts],
-  );
-
-  const dismiss = useCallback((id: string) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  }, []);
+  const [edge, side] = position.split('-') as [Edge, Side];
 
   return (
-    <ToastContext.Provider value={{ toast, dismiss }}>
+    <ToastPrimitive.Provider
+      limit={maxToasts}
+      timeout={duration === Infinity ? 0 : duration}
+      toastManager={external ? managers.get(external) : undefined}
+    >
       {children}
-      <div
-        aria-label="Notifications"
-        {...stylex.props(styles.viewport, positionStyleMap[position])}
-      >
-        {toasts.map((item) => (
-          <Toast key={item.id} item={item} onDismiss={dismiss} shouldAnimate={shouldAnimate} />
-        ))}
-      </div>
-    </ToastContext.Provider>
+      <ToastPrimitive.Portal>
+        <ToastPrimitive.Viewport
+          aria-label="Notifications"
+          {...stylex.props(styles.viewport, styles[edge], styles[side])}
+        >
+          <ToastList edge={edge} side={side} />
+        </ToastPrimitive.Viewport>
+      </ToastPrimitive.Portal>
+    </ToastPrimitive.Provider>
   );
 }

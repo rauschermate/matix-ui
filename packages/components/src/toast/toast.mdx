@@ -1,6 +1,6 @@
 ---
 title: Toast
-description: A non-blocking notification that appears temporarily.
+description: A short message that appears for a few seconds and does not block the page.
 source: packages/components/src/toast
 rsc: false
 ---
@@ -8,76 +8,28 @@ rsc: false
 ## Import
 
 ```tsx
-import { ToastProvider, useToast } from '@matix/components/toast';
+import { ToastProvider, useToast, createToaster } from '@matix/components/toast';
 ```
 
 ## Usage
 
-Wrap your app (or a subtree) with `ToastProvider`, then call `useToast()` anywhere inside.
+Render `ToastProvider` once, near the root of your app. Call `useToast()` in any component inside it.
 
-```tsx live
+```tsx live=default
 function Demo() {
-  const toast = useToast();
-
-  return <Button onClick={() => toast({ title: 'Changes saved' })}>Show toast</Button>;
-}
-
-<ToastProvider>
-  <Demo />
-</ToastProvider>;
-```
-
-## Variants
-
-Toasts support five semantic variants.
-
-```tsx live
-function Demo() {
-  const toast = useToast();
-
-  return (
-    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-      <Button variant="ghost" onClick={() => toast({ title: 'Default toast' })}>
-        Default
-      </Button>
-      <Button variant="ghost" onClick={() => toast({ title: 'Info', variant: 'info' })}>
-        Info
-      </Button>
-      <Button variant="ghost" onClick={() => toast({ title: 'Success', variant: 'success' })}>
-        Success
-      </Button>
-      <Button variant="ghost" onClick={() => toast({ title: 'Warning', variant: 'warning' })}>
-        Warning
-      </Button>
-      <Button variant="ghost" onClick={() => toast({ title: 'Error', variant: 'error' })}>
-        Error
-      </Button>
-    </div>
-  );
-}
-
-<ToastProvider>
-  <Demo />
-</ToastProvider>;
-```
-
-## With Description
-
-```tsx live
-function Demo() {
-  const toast = useToast();
+  const { toast } = useToast();
 
   return (
     <Button
+      variant="outline"
       onClick={() =>
         toast({
-          title: 'File uploaded',
-          description: 'report-q4.pdf was uploaded successfully.',
-          variant: 'success',
+          title: 'Event has been created',
+          description: 'Sunday, December 3, 2026 at 9:00 AM',
         })
       }
     >
-      Upload file
+      Show toast
     </Button>
   );
 }
@@ -87,76 +39,140 @@ function Demo() {
 </ToastProvider>;
 ```
 
-## Custom Duration
+The newest toast is at the front. Older toasts stack behind it. If you move the pointer over the stack or focus a toast, the stack expands and the timers stop.
 
-Set `duration` in milliseconds. Defaults to 5000ms.
+## Variants
 
-```tsx live
-function Demo() {
-  const toast = useToast();
+`variant` adds an icon in the semantic color. The toast surface stays the same.
 
-  return (
-    <div style={{ display: 'flex', gap: 8 }}>
-      <Button variant="ghost" onClick={() => toast({ title: 'Quick flash', duration: 1500 })}>
-        1.5s
-      </Button>
-      <Button variant="ghost" onClick={() => toast({ title: 'Stays longer', duration: 10000 })}>
-        10s
-      </Button>
-    </div>
-  );
-}
+```tsx live=variants
+const { toast } = useToast();
 
-<ToastProvider>
-  <Demo />
-</ToastProvider>;
+toast({ title: 'Event has been created' });
+toast({ title: 'Be at the area 10 minutes early', variant: 'info' });
+toast({ title: 'Event has been created', variant: 'success' });
+toast({ title: 'Event start time cannot be earlier than 8am', variant: 'warning' });
+toast({ title: 'Event has not been created', variant: 'error' });
+```
+
+## Action
+
+`action` adds one button. The toast closes after the button runs `onClick`. To keep the toast open, call `event.preventDefault()` in `onClick`.
+
+```tsx live=action
+const { toast } = useToast();
+
+toast({
+  title: 'Message archived',
+  description: 'You can find it in the Archive folder.',
+  action: {
+    label: 'Undo',
+    onClick: () => toast({ title: 'Message restored' }),
+  },
+});
+```
+
+## Promise
+
+`promise()` shows a loading toast. When the promise settles, the same toast changes to a success or error toast. `promise()` returns the promise you pass in.
+
+```tsx live=promise
+const { promise } = useToast();
+
+promise(saveReport(), {
+  loading: 'Saving…',
+  success: (data) => ({ title: `${data.name} saved` }),
+  error: (error) => ({ title: 'Could not save', description: error.message }),
+});
+```
+
+## Update and dismiss
+
+`toast()` returns an id. Use the id to change or close the toast. If `update()` sets a new `duration`, the close timer starts again.
+
+```tsx
+const { toast, update, dismiss } = useToast();
+
+const id = toast({ title: 'Uploading…', variant: 'loading', duration: Infinity });
+update(id, { title: 'Upload complete', variant: 'success', duration: 5000 });
+dismiss(id);
+```
+
+## Duration
+
+A toast closes after 5 seconds. Set `duration` on `ToastProvider` to change the default for all toasts. Set `duration` on one toast to override it. `Infinity` keeps the toast open until the user closes it.
+
+```tsx
+<ToastProvider duration={8000}>…</ToastProvider>;
+
+toast({ title: 'Connection lost', variant: 'error', duration: Infinity });
 ```
 
 ## Positions
 
-Control where toasts appear via the `position` prop on `ToastProvider`.
-
-```tsx live
-function Demo() {
-  const toast = useToast();
-
-  return <Button onClick={() => toast({ title: 'Top center toast' })}>Show toast</Button>;
-}
-
+```tsx live=positions
 <ToastProvider position="top-center">
-  <Demo />
+  <App />
+</ToastProvider>
+```
+
+## Outside React
+
+`createToaster()` returns the same methods as `useToast()`. Use it in code that is not a component, for example a fetch helper. Pass it to `ToastProvider`.
+
+```tsx
+// toaster.ts
+export const toaster = createToaster();
+
+// app.tsx
+<ToastProvider toaster={toaster}>
+  <App />
 </ToastProvider>;
+
+// api.ts
+toaster.toast({ title: 'Session expired', variant: 'warning' });
 ```
 
 ## API Reference
 
 ### ToastProvider
 
-| Prop        | Type                                                               | Default          | Description                    |
-| ----------- | ------------------------------------------------------------------ | ---------------- | ------------------------------ |
-| `position`  | `'bottom-right' \| 'top-right' \| 'top-center' \| 'bottom-center'` | `'bottom-right'` | Where toasts appear on screen  |
-| `maxToasts` | `number`                                                           | `5`              | Maximum visible toasts at once |
-| `children`  | `ReactNode`                                                        | —                | App content                    |
+| Prop        | Type            | Default          | Description                                                    |
+| ----------- | --------------- | ---------------- | -------------------------------------------------------------- |
+| `position`  | `ToastPosition` | `'bottom-right'` | `top-left`, `top-center`, `top-right`, or the same on `bottom` |
+| `maxToasts` | `number`        | `3`              | Toasts in the stack. A new toast closes the oldest one.        |
+| `duration`  | `number`        | `5000`           | Default time in ms before a toast closes                       |
+| `toaster`   | `Toaster`       | —                | A toaster from `createToaster()`                               |
+| `children`  | `ReactNode`     | —                | App content                                                    |
 
-### useToast
+### useToast and createToaster
 
-Returns `{ toast, dismiss }`:
+Both return a `Toaster`:
 
-- `toast(item)` — show a toast, returns its `id`
-- `dismiss(id)` — dismiss a toast by id
+| Method                     | Description                                                 |
+| -------------------------- | ----------------------------------------------------------- |
+| `toast(options)`           | Opens a toast and returns its id                            |
+| `update(id, options)`      | Changes an open toast                                       |
+| `dismiss(id)`              | Closes a toast                                              |
+| `promise(promise, states)` | Shows `loading`, then `success` or `error` from the promise |
 
-Each `toast()` call accepts a `ToastItem`:
+### ToastOptions
 
-| Prop          | Type                                                       | Default     | Description                       |
-| ------------- | ---------------------------------------------------------- | ----------- | --------------------------------- |
-| `title`       | `ReactNode`                                                | —           | Toast heading (required)          |
-| `description` | `ReactNode`                                                | —           | Optional body text                |
-| `variant`     | `'default' \| 'info' \| 'success' \| 'warning' \| 'error'` | `'default'` | Semantic variant                  |
-| `duration`    | `number`                                                   | `5000`      | Auto-dismiss time in milliseconds |
+| Prop          | Type                                                                    | Default     | Description                                 |
+| ------------- | ----------------------------------------------------------------------- | ----------- | ------------------------------------------- |
+| `title`       | `ReactNode`                                                             | —           | The main message                            |
+| `description` | `ReactNode`                                                             | —           | More detail, in muted text                  |
+| `variant`     | `'default' \| 'info' \| 'success' \| 'warning' \| 'error' \| 'loading'` | `'default'` | Sets the icon                               |
+| `duration`    | `number`                                                                | `5000`      | Time in ms before the toast closes          |
+| `action`      | `{ label: ReactNode; onClick: (event) => void }`                        | —           | One button, for example "Undo"              |
+| `priority`    | `'low' \| 'high'`                                                       | `'low'`     | `high` interrupts the screen reader         |
+| `id`          | `string`                                                                | —           | Reuse an id to replace a toast that is open |
+| `onClose`     | `() => void`                                                            | —           | Runs when the toast starts to close         |
 
 ## Accessibility
 
-- Each toast is rendered inside a `role="status"` live region so screen readers announce it without interrupting the current task.
-- Toasts auto-dismiss after the configured duration. The timer pauses while the pointer is over a toast or focus is inside it. Users can dismiss early with the close button.
-- Enter/exit animations respect `prefers-reduced-motion` via CSS media query.
-- Focus is never stolen from the current element when a toast appears.
+- The toasts sit in a region named "Notifications". Screen readers announce the title and description of each new toast. With `priority: 'high'`, the announcement interrupts the screen reader.
+- A new toast does not move focus. Press `F6` to move focus to the toasts. Press `F6` again to go back.
+- The timers stop while the pointer is on the stack or focus is in a toast.
+- Press `Esc` to close the focused toast. You can also swipe a toast toward the nearest edge, or use the close button.
+- If the user sets `prefers-reduced-motion`, toasts fade in and out and do not slide.

@@ -137,7 +137,7 @@ mapping notes that differ from that guide. Use the master token table in
 
 ## Semi Design (`@douyinfe/semi-ui`), Arco Design (`@arco-design/web-react`), TDesign (`tdesign-react`)
 
-- Ant-Design-shaped catalogs from ByteDance and Tencent. Follow `from-antd.md`; component names and props match Ant's closely (`type="primary"`, `Form.Item`/`Form.Input`, `Modal.confirm`, `Toast`/`Message`/`Notification` static APIs → bridge, `Table columns/dataSource` → `DataTable`). Theme: Semi `--semi-color-primary`, Arco `--primary-6`, TDesign `--td-brand-color` → `seeds.primary`; body text `--semi-color-text-0`, `--color-text-1`, `--td-text-color-primary` → `fgBase`; radius 3px/2px/3px → `radii.md` for keep-look. Dark: `body[theme-mode=dark]`, `body[arco-theme=dark]`, `theme-mode="dark"` → `forceDark`. Global unlayered CSS → `useCSSLayers: false`.
+- Ant-Design-shaped catalogs from ByteDance and Tencent. Follow `from-antd.md`; component names and props match Ant's closely (`type="primary"`, `Form.Item`/`Form.Input`, `Modal.confirm`, `Toast`/`Message`/`Notification` static APIs → `createToaster()`, `Table columns/dataSource` → `DataTable`). Theme: Semi `--semi-color-primary`, Arco `--primary-6`, TDesign `--td-brand-color` → `seeds.primary`; body text `--semi-color-text-0`, `--color-text-1`, `--td-text-color-primary` → `fgBase`; radius 3px/2px/3px → `radii.md` for keep-look. Dark: `body[theme-mode=dark]`, `body[arco-theme=dark]`, `theme-mode="dark"` → `forceDark`. Global unlayered CSS → `useCSSLayers: false`.
 
 ## Reshaped, Geist UI, Gestalt, Once UI, Kuma UI, Yamada UI, Saas UI, Tremor
 
