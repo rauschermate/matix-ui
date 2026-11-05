@@ -28,6 +28,21 @@ const nextConfig: NextConfig = {
     // stylex.create() and stylex.keyframes() are compiled away.
     config.plugins.push(new StyleXCompilePlugin());
 
+    // Webpack only follows require() from .js/.cjs build dependencies, so it
+    // never sees what this .ts config loads. Without these, a change to how
+    // StyleX resolves tokens keeps serving CSS hashed under the old names.
+    if (config.cache && typeof config.cache === 'object' && config.cache.type === 'filesystem') {
+      config.cache.buildDependencies = {
+        ...config.cache.buildDependencies,
+        stylex: [
+          path.join(__dirname, 'postcss.config.cjs'),
+          path.join(__dirname, 'stylex-webpack-plugin.cjs'),
+          path.join(__dirname, 'stylex-aliases.cjs'),
+          path.join(monoRoot, 'tooling/build/stylex-resolution.cjs'),
+        ],
+      };
+    }
+
     return config;
   },
 };
