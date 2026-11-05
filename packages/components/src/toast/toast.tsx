@@ -58,8 +58,8 @@ export interface Toaster {
   /** Opens a toast and returns its id. */
   toast: (options: ToastOptions) => string;
   dismiss: (id: string) => void;
-  /** Changes the content of an open toast. It does not restart the close timer. */
-  update: (id: string, options: Omit<ToastOptions, 'id' | 'duration'>) => void;
+  /** Changes an open toast. A new `duration` restarts its close timer. */
+  update: (id: string, options: Omit<ToastOptions, 'id'>) => void;
   /** Shows a loading toast, then a success or error toast when the promise settles. */
   promise: <Value>(promise: Promise<Value>, options: ToastPromiseOptions<Value>) => Promise<Value>;
 }

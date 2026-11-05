@@ -306,3 +306,23 @@ it('keeps the toast open when the action calls preventDefault', async () => {
   await new Promise((r) => setTimeout(r, 50));
   expect(screen.getByText('Kept')).toBeInTheDocument();
 });
+
+it('restarts the close timer when update sets a duration', async () => {
+  vi.useFakeTimers({ shouldAdvanceTime: true });
+  const toaster = createToaster();
+  render(<ToastProvider toaster={toaster} />);
+  let id = '';
+  act(() => {
+    id = toaster.toast({ title: 'Uploading', variant: 'loading', duration: Infinity });
+  });
+  await screen.findByText('Uploading');
+  act(() => {
+    toaster.update(id, { title: 'Uploaded', variant: 'success', duration: 1000 });
+  });
+  expect(await screen.findByText('Uploaded')).toBeInTheDocument();
+  act(() => {
+    vi.advanceTimersByTime(1500);
+  });
+  await waitFor(() => expect(screen.queryByText('Uploaded')).not.toBeInTheDocument());
+  vi.useRealTimers();
+});

@@ -88,13 +88,13 @@ promise(saveReport(), {
 
 ## Update and dismiss
 
-`toast()` returns an id. Use the id to change the text or variant of an open toast, or to close it. `update()` does not restart the close timer. For async work, use `promise()`.
+`toast()` returns an id. Use the id to change or close the toast. If `update()` sets a new `duration`, the close timer starts again.
 
 ```tsx
 const { toast, update, dismiss } = useToast();
 
-const id = toast({ title: 'Connecting…', duration: Infinity });
-update(id, { title: 'Connected to printer', variant: 'success' });
+const id = toast({ title: 'Uploading…', variant: 'loading', duration: Infinity });
+update(id, { title: 'Upload complete', variant: 'success', duration: 5000 });
 dismiss(id);
 ```
 
@@ -152,7 +152,7 @@ Both return a `Toaster`:
 | Method                     | Description                                                 |
 | -------------------------- | ----------------------------------------------------------- |
 | `toast(options)`           | Opens a toast and returns its id                            |
-| `update(id, options)`      | Changes the content of an open toast                        |
+| `update(id, options)`      | Changes an open toast                                       |
 | `dismiss(id)`              | Closes a toast                                              |
 | `promise(promise, states)` | Shows `loading`, then `success` or `error` from the promise |
 
