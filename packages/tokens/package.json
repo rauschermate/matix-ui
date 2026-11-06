@@ -2,6 +2,7 @@
   "name": "@matix/tokens",
   "version": "0.1.0",
   "description": "Design tokens and themes for matix/ui.",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rauschermate/matix-ui.git",
