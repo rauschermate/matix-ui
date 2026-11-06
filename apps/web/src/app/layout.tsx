@@ -38,7 +38,7 @@ const themeInit = `(function(){var d=document.documentElement;var a=localStorage
 export const metadata: Metadata = {
   title: 'matix/ui — High-Performance React Components',
   description:
-    'Zero-runtime component library built on Base UI and StyleX. Accessible, composable, fast.',
+    "A type-safe, high-performance React component library that keeps your design system consistent, no matter who's writing the code.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
