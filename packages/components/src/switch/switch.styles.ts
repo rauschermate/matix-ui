@@ -93,4 +93,22 @@ export const styles = stylex.create({
     lineHeight: lineHeight.normal,
     color: colors.fgBase,
   },
+
+  // With a description, the track lines up with the label, not the middle of
+  // the two-line text block.
+  rootWithDescription: {
+    alignItems: 'flex-start',
+  },
+
+  text: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: spacing['0.5'],
+  },
+
+  description: {
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.normal,
+    color: colors.fgMuted,
+  },
 });
