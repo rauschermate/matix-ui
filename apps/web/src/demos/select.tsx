@@ -1,6 +1,10 @@
 'use client';
 
+import * as stylex from '@stylexjs/stylex';
+import { Button } from '@matix/components/button';
+import { Input } from '@matix/components/input';
 import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/components/select';
+import { toolbar } from './select.styles';
 
 export function SelectDefault() {
   return (
@@ -79,3 +83,66 @@ export function SelectPosition() {
 }
 export const SelectPositionCode = `<Select position="align-item">…</Select>
 <Select position="below">…</Select>`;
+
+const sizeOptions = [
+  { value: 'day', label: 'Today' },
+  { value: 'week', label: 'This week' },
+  { value: 'month', label: 'This month' },
+];
+
+export function SelectSizes() {
+  return (
+    <div
+      style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 420 }}
+    >
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <div key={size} style={{ display: 'flex', gap: 8 }}>
+          <Input size={size} placeholder={`Input ${size}`} aria-label={`Input ${size}`} />
+          <Select
+            size={size}
+            options={sizeOptions}
+            defaultValue="week"
+            aria-label={`Select ${size}`}
+          />
+        </div>
+      ))}
+    </div>
+  );
+}
+export const SelectSizesCode = `<Select size="sm" options={options} aria-label="Range" />
+<Select size="md" options={options} aria-label="Range" />
+<Select size="lg" options={options} aria-label="Range" />`;
+
+export function SelectWidth() {
+  return (
+    <div {...stylex.props(toolbar.row)}>
+      <Select
+        size="sm"
+        options={[
+          { value: 'all', label: 'All statuses' },
+          { value: 'paid', label: 'Paid' },
+          { value: 'pending', label: 'Pending' },
+        ]}
+        defaultValue="all"
+        aria-label="Status"
+        sx={toolbar.status}
+      />
+      <Button size="sm" variant="outline">
+        Export
+      </Button>
+      <Button size="sm">New order</Button>
+    </div>
+  );
+}
+export const SelectWidthCode = `import * as stylex from '@stylexjs/stylex';
+
+const toolbar = stylex.create({
+  row: { display: 'flex', alignItems: 'center', gap: 8 },
+  status: { width: 160 },
+});
+
+<div {...stylex.props(toolbar.row)}>
+  <Select size="sm" options={statuses} aria-label="Status" sx={toolbar.status} />
+  <Button size="sm" variant="outline">Export</Button>
+  <Button size="sm">New order</Button>
+</div>`;
