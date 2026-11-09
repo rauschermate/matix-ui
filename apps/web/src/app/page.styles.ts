@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
-import { lineHeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   hero: {
@@ -50,5 +50,21 @@ export const styles = stylex.create({
     paddingBlock: spacing['2.5'],
     paddingInline: `${spacing['4']} ${spacing['14']}`,
     textAlign: 'left',
+  },
+  footer: {
+    borderTopWidth: '1px',
+    borderTopStyle: 'solid',
+    borderTopColor: colors.borderSubtle,
+    paddingBlock: spacing['8'],
+    paddingInline: spacing['6'],
+    textAlign: 'center',
+    fontSize: fontSize.sm,
+    color: colors.fgMuted,
+  },
+  footerLink: {
+    color: colors.fgBase,
+    fontWeight: fontWeight.medium,
+    textDecorationLine: { default: 'none', ':hover': 'underline' },
+    textUnderlineOffset: '4px',
   },
 });

@@ -51,6 +51,18 @@ export default function HomePage() {
       </section>
 
       <HomeShowcase />
+
+      <footer {...stylex.props(styles.footer)}>
+        Built with ❤️ by{' '}
+        <a
+          href="https://x.com/rauschermate"
+          target="_blank"
+          rel="noreferrer"
+          {...stylex.props(styles.footerLink)}
+        >
+          rauschermate
+        </a>
+      </footer>
     </main>
   );
 }
