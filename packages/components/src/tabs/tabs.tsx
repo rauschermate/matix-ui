@@ -4,7 +4,7 @@
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { styles } from './tabs.styles';
+import { listMarker, styles } from './tabs.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -20,6 +20,7 @@ interface TabsListProps extends Omit<TabsPrimitive.List.Props, 'className'> {
 }
 
 interface TabProps extends Omit<TabsPrimitive.Tab.Props, 'className'> {
+  /** Overrides the variant that the Tab takes from its Tabs.List. */
   variant?: TabsVariant;
   sx?: StyleXStyles;
 }
@@ -34,23 +35,37 @@ function TabsRoot({ sx: overrideSx, ...props }: TabsRootProps) {
   return <TabsPrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props} />;
 }
 
-function TabsList({ variant = 'line', sx: overrideSx, ...props }: TabsListProps) {
+function TabsList({
+  variant = 'line',
+  activateOnFocus = true,
+  sx: overrideSx,
+  ...props
+}: TabsListProps) {
   return (
     <TabsPrimitive.List
-      {...stylex.props(styles.list, variant === 'pill' && styles.listPill, overrideSx)}
+      data-variant={variant}
+      activateOnFocus={activateOnFocus}
+      {...stylex.props(listMarker, styles.list, variant === 'pill' && styles.listPill, overrideSx)}
       {...props}
     />
   );
 }
 
-function Tab({ variant = 'line', sx: overrideSx, ...props }: TabProps) {
+const selectedStyles = {
+  line: styles.tabSelected,
+  pill: styles.tabPillSelected,
+  inherit: styles.tabSelectedInherited,
+};
+
+function Tab({ variant, sx: overrideSx, ...props }: TabProps) {
   return (
     <TabsPrimitive.Tab
       className={(state) =>
         stylex.props(
           styles.tab,
+          variant === 'line' && styles.tabLine,
           variant === 'pill' && styles.tabPill,
-          state.active && (variant === 'pill' ? styles.tabPillSelected : styles.tabSelected),
+          state.active && selectedStyles[variant ?? 'inherit'],
           state.disabled && styles.tabDisabled,
           overrideSx,
         ).className
