@@ -19,7 +19,9 @@ function declarations(firstSelector: string, insideSupports = false): Map<string
     const inSupports =
       rule.parent?.type === 'atrule' && (rule.parent as postcss.AtRule).name === 'supports';
     if (inSupports !== insideSupports) return;
-    rule.walkDecls((decl) => out.set(decl.prop, decl.value));
+    rule.walkDecls((decl) => {
+      out.set(decl.prop, decl.value);
+    });
   });
   return out;
 }
