@@ -71,31 +71,84 @@ export const styles = stylex.create({
     fontSize: fontSize.md,
   },
 
-  // Adornment padding adjustments
-  withPrefix: {
-    paddingInlineStart: spacing['7'],
+  // With a prefix or suffix, the wrapper draws the field box and the adornments
+  // sit in its flex row. The text then starts after the real adornment width,
+  // and the input inside is a bare text area.
+  group: {
+    boxSizing: 'border-box',
+    gap: spacing['2'],
+    color: colors.fgMuted,
+    backgroundColor: {
+      default: colors.bgBase,
+      ':has(:disabled)': colors.bgSubtle,
+    },
+    backgroundImage: `var(${hooks.fieldImage}, none)`,
+    backdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
+    WebkitBackdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
+    borderWidth: `var(${hooks.fieldBorderWidth}, 1px)`,
+    borderStyle: 'solid',
+    borderColor: {
+      default: `var(${hooks.fieldBorderColor}, ${String(colors.border)})`,
+      ':hover': colors.borderFocus,
+      ':focus-within': colors.borderFocus,
+      ':has([aria-invalid="true"])': colors.destructive,
+    },
+    borderRadius: radii.md,
+    opacity: {
+      default: 1,
+      ':has(:disabled)': 0.5,
+    },
+    boxShadow: {
+      default: `var(${hooks.fieldShadow}, none)`,
+      ':has(:focus-visible)': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px var(${hooks.fieldRing}, ${String(colors.borderFocus)})`,
+    },
+    [hooks.fieldRing]: {
+      default: null,
+      ':has([aria-invalid="true"])': colors.destructive,
+    },
   },
-  withSuffix: {
-    paddingInlineEnd: spacing['8'],
+  groupSm: {
+    fontSize: fontSize.sm,
+    paddingInline: spacing['2.5'],
+    boxShadow: {
+      default: `var(${hooks.fieldShadow}, none)`,
+      ':has(:focus-visible)': `0 0 0 1px ${String(colors.bgBase)}, 0 0 0 2px var(${hooks.fieldRing}, ${String(colors.borderFocus)})`,
+    },
+  },
+  groupMd: {
+    fontSize: fontSize.base,
+    paddingInline: spacing['3'],
+  },
+  groupLg: {
+    fontSize: fontSize.md,
+    paddingInline: spacing['4'],
+  },
+  groupInput: {
+    flex: 1,
+    minWidth: 0,
+    paddingInline: 0,
+    borderWidth: 0,
+    backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    backdropFilter: 'none',
+    WebkitBackdropFilter: 'none',
+    borderRadius: 0,
+    boxShadow: 'none',
+    ':disabled': {
+      opacity: 1,
+      backgroundColor: 'transparent',
+    },
+    ':focus-visible': {
+      boxShadow: 'none',
+    },
   },
 
-  // Adornment containers
   adornment: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
     display: 'flex',
+    flexShrink: 0,
     alignItems: 'center',
-    justifyContent: 'center',
-    color: colors.fgMuted,
     pointerEvents: 'none',
     userSelect: 'none',
-  },
-  prefixAdornment: {
-    insetInlineStart: spacing['2.5'],
-  },
-  suffixAdornment: {
-    insetInlineEnd: spacing['2'],
   },
 
   // Invalid state — red border, and a red focus ring via the ring-color hook.

@@ -1,7 +1,15 @@
-import { render, screen } from '../test-utils';
+import * as stylex from '@stylexjs/stylex';
+import { atomicClass, render, screen } from '../test-utils';
+import { Field } from '../field';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import { Input } from './input';
+
+const probe = stylex.create({
+  noInlinePadding: { paddingInline: 0 },
+  noBorder: { borderWidth: 0 },
+  absolute: { position: 'absolute' },
+});
 
 describe('Input', () => {
   it('renders without crashing', () => {
@@ -62,5 +70,38 @@ describe('Input', () => {
     const input = screen.getByRole('textbox');
     await user.type(input, 'hello');
     expect(input).toHaveValue('hello');
+  });
+
+  it('puts a long prefix in the flow, so the text starts after it', () => {
+    render(<Input aria-label="workspace" prefix="northwind.app/" suffix=".com" />);
+    const input = screen.getByRole('textbox');
+    const prefix = screen.getByText('northwind.app/');
+    const suffix = screen.getByText('.com');
+    expect(prefix.nextElementSibling).toBe(input);
+    expect(input.nextElementSibling).toBe(suffix);
+    expect(prefix).not.toHaveClass(atomicClass(probe.absolute));
+    expect(suffix).not.toHaveClass(atomicClass(probe.absolute));
+    // The wrapper draws the box, so the input has no own border or inline padding.
+    expect(input).toHaveClass(atomicClass(probe.noInlinePadding));
+    expect(input).toHaveClass(atomicClass(probe.noBorder));
+  });
+
+  it('keeps its own box when it has no adornment', () => {
+    render(<Input aria-label="plain" />);
+    const input = screen.getByRole('textbox');
+    expect(input).not.toHaveClass(atomicClass(probe.noInlinePadding));
+    expect(input).not.toHaveClass(atomicClass(probe.noBorder));
+  });
+
+  it('marks an adorned input invalid inside an invalid Field', () => {
+    render(
+      <Field label="Workspace" error="Required">
+        <Input prefix="northwind.app/" />
+      </Field>,
+    );
+    expect(screen.getByRole('textbox', { name: 'Workspace' })).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    );
   });
 });
