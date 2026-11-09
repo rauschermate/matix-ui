@@ -31,6 +31,20 @@ import { Breadcrumb } from '@matix/components/breadcrumb';
 </Breadcrumb>
 ```
 
+## Router Links
+
+Pass your router link to `render`. `Breadcrumb.Link` puts its styles and props on that element, so the page gets one `<a>`, not two nested anchors. This is the same `render` prop that the Base UI components use.
+
+```tsx
+import Link from 'next/link';
+
+<Breadcrumb.Item>
+  <Breadcrumb.Link render={<Link href="/components" />}>Components</Breadcrumb.Link>
+</Breadcrumb.Item>;
+```
+
+`asChild` still works, but it is deprecated. Use `render`.
+
 ## Custom Separator
 
 Pass any node as children of `Breadcrumb.Separator` to replace the default chevron.
@@ -101,19 +115,20 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Component              | Prop       | Type           | Default | Description                                                                               |
-| ---------------------- | ---------- | -------------- | ------- | ----------------------------------------------------------------------------------------- |
-| `Breadcrumb`           | `sx`       | `StyleXStyles` | —       | StyleX override for the root `<nav>`                                                      |
-| `Breadcrumb.List`      | `sx`       | `StyleXStyles` | —       | StyleX override for the `<ol>`                                                            |
-| `Breadcrumb.Item`      | `sx`       | `StyleXStyles` | —       | StyleX override for the `<li>`                                                            |
-| `Breadcrumb.Link`      | `href`     | `string`       | —       | Href for the anchor                                                                       |
-| `Breadcrumb.Link`      | `asChild`  | `boolean`      | `false` | Merge styles onto the single child element (e.g. Next.js `<Link>`) instead of wrapping it |
-| `Breadcrumb.Link`      | `sx`       | `StyleXStyles` | —       | StyleX override                                                                           |
-| `Breadcrumb.Page`      | `sx`       | `StyleXStyles` | —       | StyleX override for the current-page `<span>`                                             |
-| `Breadcrumb.Separator` | `children` | `ReactNode`    | —       | Custom separator (defaults to chevron)                                                    |
-| `Breadcrumb.Separator` | `sx`       | `StyleXStyles` | —       | StyleX override                                                                           |
-| `Breadcrumb.Ellipsis`  | `children` | `ReactNode`    | —       | Custom content (defaults to three dots)                                                   |
-| `Breadcrumb.Ellipsis`  | `sx`       | `StyleXStyles` | —       | StyleX override                                                                           |
+| Component              | Prop       | Type                                      | Default | Description                                                                |
+| ---------------------- | ---------- | ----------------------------------------- | ------- | -------------------------------------------------------------------------- |
+| `Breadcrumb`           | `sx`       | `StyleXStyles`                            | —       | StyleX override for the root `<nav>`                                       |
+| `Breadcrumb.List`      | `sx`       | `StyleXStyles`                            | —       | StyleX override for the `<ol>`                                             |
+| `Breadcrumb.Item`      | `sx`       | `StyleXStyles`                            | —       | StyleX override for the `<li>`                                             |
+| `Breadcrumb.Link`      | `href`     | `string`                                  | —       | Href for the anchor                                                        |
+| `Breadcrumb.Link`      | `render`   | `ReactElement \| (props) => ReactElement` | —       | Element to render in place of the `<a>`, e.g. Next.js `<Link href="/x" />` |
+| `Breadcrumb.Link`      | `asChild`  | `boolean`                                 | `false` | **Deprecated.** Use `render`. Merges styles onto the single child element  |
+| `Breadcrumb.Link`      | `sx`       | `StyleXStyles`                            | —       | StyleX override                                                            |
+| `Breadcrumb.Page`      | `sx`       | `StyleXStyles`                            | —       | StyleX override for the current-page `<span>`                              |
+| `Breadcrumb.Separator` | `children` | `ReactNode`                               | —       | Custom separator (defaults to chevron)                                     |
+| `Breadcrumb.Separator` | `sx`       | `StyleXStyles`                            | —       | StyleX override                                                            |
+| `Breadcrumb.Ellipsis`  | `children` | `ReactNode`                               | —       | Custom content (defaults to three dots)                                    |
+| `Breadcrumb.Ellipsis`  | `sx`       | `StyleXStyles`                            | —       | StyleX override                                                            |
 
 All other HTML attributes on each sub-component are forwarded.
 
