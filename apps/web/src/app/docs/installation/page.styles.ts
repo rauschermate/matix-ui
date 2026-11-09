@@ -1,0 +1,17 @@
+import * as stylex from '@stylexjs/stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+
+export const styles = stylex.create({
+  headerRow: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: spacing['4'],
+  },
+  firstSection: {
+    marginTop: 0,
+  },
+  snippet: {
+    position: 'relative',
+  },
+});

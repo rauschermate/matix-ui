@@ -1,13 +1,15 @@
-# Phase 2: install and configure StyleX
+# Phase 2: install matix and configure StyleX
 
-matix ships StyleX source: its packages contain `stylex.create`, `stylex.defineVars`,
-and `stylex.createTheme` calls. The StyleX compiler in the consuming app turns them into
-atomic class names and one static stylesheet. That compiler must therefore process two
-sets of files: the app source and `node_modules/@matix/**`. Every setup below does both.
+The matix packages ship compiled JavaScript and precompiled CSS. Each package has a
+`dist/globals.css` file with its atomic classes and the token variables. The setup has
+two parts:
 
-When a matix release ships precompiled CSS (`@matix/components/globals.css`), the app
-only needs the compiler for its own `sx` styles and custom themes. Until then, treat the
-compiler as required.
+1. **The matix CSS imports make the components work.** You do not need a compiler for
+   them.
+2. **The StyleX compiler is for the app's own styles:** `stylex.create`,
+   `stylex.createTheme`, `stylex.defineVars`, and the styles that you pass to `sx`. A
+   migration writes such styles in every phase (the theme, the layout, the `sx`
+   overrides), so set up both parts.
 
 ## 1. Install packages
 
@@ -21,11 +23,15 @@ bun add @matix/charts            # only if the app has charts
 bun add @tanstack/react-table    # only for DataTable
 ```
 
+`@matix/components` already depends on `@matix/tokens` and `@matix/core`. Add them
+directly anyway: app code imports the tokens (`@matix/tokens/colors.stylex`), and strict
+package managers (pnpm) do not let an app import a package that it does not declare.
+
 Compiler packages depend on the bundler:
 
 | Bundler                                  | Dev dependencies                                                                                   |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| Next.js (webpack or Turbopack)           | `@stylexjs/babel-plugin @stylexjs/postcss-plugin postcss`                                          |
+| Next.js (webpack or Turbopack)           | `@stylexjs/babel-plugin @stylexjs/postcss-plugin postcss autoprefixer`                             |
 | Vite, Remix / React Router v7, Astro     | `@stylexjs/unplugin`                                                                               |
 | Webpack, Rspack, Rollup, esbuild (plain) | `@stylexjs/unplugin` (or `@stylexjs/babel-plugin` + `@stylexjs/postcss-plugin`)                    |
 | Vitest                                   | `@babel/core @babel/preset-typescript @stylexjs/babel-plugin`                                      |
@@ -34,31 +40,58 @@ Compiler packages depend on the bundler:
 Pin the compiler packages to the same minor as `@stylexjs/stylex` (0.18.x today). Mixed
 minors produce class names the stylesheet does not define.
 
-## 2. Configure the compiler
+## 2. Import the matix CSS
+
+Import the precompiled CSS once, in the root layout or the app entry, before the app's
+own stylesheets:
+
+```tsx
+// app/layout.tsx (Next.js) or src/main.tsx (Vite)
+import '@matix/components/globals.css';
+import '@matix/charts/globals.css'; // only with @matix/charts
+import './globals.css'; // the app's own CSS, which holds `@stylex;` (§ 3)
+```
+
+If you forget these imports, the components render unstyled, and you get no error. If
+app code uses `animationStyles` or `overlayAnimations` from `@matix/core`, also import
+`@matix/core/globals.css`.
+
+## 3. Configure the compiler
+
+### The `dev` option
+
+Set the StyleX compiler option `dev` to `false` in every bundler config, also for
+`next dev` and `vite dev`. `dev: true` turns on debug keys (`height-kZKoxP`), which do not
+match the precompiled matix keys (`kZKoxP`). Then `stylex.props` cannot merge an `sx`
+style with the matix style for the same property. Both classes apply, and the matix
+class can win, so an `sx` override works in the production build but not in development.
+This is the only place that explains the option; the configs below refer to it.
 
 ### Next.js (App Router or Pages Router)
 
-Next.js picks up `babel.config.js` and `postcss.config.js` automatically. Adding a Babel
+Next.js picks up `babel.config.js` and `postcss.config.mjs` automatically. Adding a Babel
 config switches app compilation from SWC to Babel; Next prints a warning about it. That
 is expected. Works with webpack and with Turbopack on Next.js 16.0.3 and later.
+
+The two files pass `eslint-config-next` as they are. They do not use `require()`, which
+the rule `@typescript-eslint/no-require-imports` forbids. The Babel config must stay a
+CommonJS `babel.config.js`: the Next.js Babel loader rejects `.mjs` and `.cjs` Babel
+configs. The PostCSS config is ESM and imports the Babel config.
 
 `babel.config.js`
 
 ```js
-const path = require('path');
-const dev = process.env.NODE_ENV !== 'production';
-
 module.exports = {
   presets: ['next/babel'],
   plugins: [
     [
       '@stylexjs/babel-plugin',
       {
-        dev,
+        dev: false, // see § The `dev` option
         runtimeInjection: false,
         enableInlinedConditionalMerge: true,
         treeshakeCompensation: true,
-        aliases: { '@/*': [path.join(__dirname, 'src', '*')] },
+        aliases: { '@/*': [`${__dirname}/src/*`] },
         unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname },
       },
     ],
@@ -66,12 +99,13 @@ module.exports = {
 };
 ```
 
-`postcss.config.js`
+`postcss.config.mjs` (replace the `postcss.config.js` or `postcss.config.mjs` that the
+app has; keep its other plugins in the `plugins` object)
 
 ```js
-const babelConfig = require('./babel.config');
+import babelConfig from './babel.config.js';
 
-module.exports = {
+const config = {
   plugins: {
     '@stylexjs/postcss-plugin': {
       include: [
@@ -93,6 +127,8 @@ module.exports = {
     autoprefixer: {},
   },
 };
+
+export default config;
 ```
 
 `next.config.ts` — make sure `@matix/*` is transpiled so the Babel plugin sees it:
@@ -104,17 +140,26 @@ const nextConfig = {
 export default nextConfig;
 ```
 
-`app/globals.css` (imported once in `app/layout.tsx`):
+`app/globals.css` (imported in `app/layout.tsx` after the matix CSS):
 
 ```css
 @stylex;
 ```
 
-Put `@stylex;` after any reset or old-system stylesheet import so matix rules come later
-in the cascade.
+The PostCSS plugin replaces `@stylex;` with the CSS of the app's own StyleX styles. Put
+it after any reset or old-system stylesheet import so the app rules come later in the
+cascade.
+
+**Tailwind v4 with Turbopack (shadcn Next.js 16 template).** If `next.config.ts` has
+`turbopack.rules['*.css']` with the `@tailwindcss/turbopack` loader, that loader runs
+before PostCSS and removes `@stylex;` from a file that also has `@import "tailwindcss"`.
+The app's StyleX classes then get names but no CSS, and you get no error. Put `@stylex;`
+in its own file and keep the Tailwind loader off it. See `03-coexistence.md` § 1b.
 
 If the repo already has a Babel config (Emotion, styled-components plugins), add the
-StyleX plugin to the existing `plugins` array and keep the others until Phase 7.
+StyleX plugin to the existing `plugins` array and keep the others until Phase 7. If that
+config is a `.babelrc` or a `babel.config.json`, keep its format and write absolute
+paths for `aliases` and `rootDir`.
 
 **Alternative that keeps SWC:** the matix docs site uses a small webpack rule that runs
 `babel-loader` with the StyleX plugin only on `*.stylex.ts` / `*.styles.ts` files and on
@@ -134,7 +179,7 @@ import stylex from '@stylexjs/unplugin';
 export default defineConfig({
   plugins: [
     stylex.vite({
-      dev: process.env.NODE_ENV === 'development',
+      dev: false, // see § The `dev` option
       runtimeInjection: false,
       useCSSLayers: false, // see 03-coexistence.md
       unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname },
@@ -152,9 +197,9 @@ export default defineConfig({
 });
 ```
 
-Import one CSS entry from the root component (Vite appends the generated StyleX CSS to
-its CSS assets). Keep the app's existing `index.css`; no `@stylex;` directive is needed
-with the unplugin.
+Import the matix CSS (§ 2) and one CSS entry from the root component. Vite appends the
+generated StyleX CSS to its CSS assets. Keep the app's existing `index.css`; the
+unplugin needs no `@stylex;` directive.
 
 Astro: add the same `stylex.vite(...)` under `vite.plugins` in `astro.config.mjs`.
 
@@ -171,7 +216,37 @@ the app is on CRA, and ask before doing it.
 Vite builder: add `stylex.vite(...)` to `viteFinal`. Webpack builder: reuse the Babel and
 PostCSS config from the Next.js section.
 
-## 3. Test runners
+## 4. Base page styles
+
+matix components inherit the font from the page, and the browser default is a serif
+font with an 8px `body` margin. Set the font, the text color, and the background on
+`<body>` with the tokens. If the app already sets them in its CSS (an old system or a
+reset), keep that CSS until Phase 7, and then move it here.
+
+```tsx
+// app/layout.tsx
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { fontFamily, fontSize, lineHeight } from '@matix/tokens/typography.stylex';
+
+const styles = stylex.create({
+  body: {
+    margin: 0,
+    fontFamily: fontFamily.sans,
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.normal,
+    color: colors.fgBase,
+    backgroundColor: colors.bgBase,
+  },
+});
+
+// <body {...stylex.props(styles.body)}>{children}</body>
+```
+
+The token values follow the theme and dark mode, so the page changes with the
+components.
+
+## 5. Test runners
 
 ### Vitest
 
@@ -271,20 +346,35 @@ module.exports = {
 };
 ```
 
-## 4. TypeScript and lint
+## 6. TypeScript and lint
 
 - No extra TypeScript config. Type declarations resolve from the packages.
 - Optional: `@stylexjs/eslint-plugin` validates style objects at lint time.
 - Add `.matix-migrate/` to `.gitignore`.
 
-## 5. Smoke test
+## 7. Smoke test
 
-1. Add a scratch route (`/matix-smoke`) or a story that renders:
+1. Add a scratch route (`/matix-smoke`) or a story that renders matix components and
+   one app style:
 
 ```tsx
+import * as stylex from '@stylexjs/stylex';
 import { Button } from '@matix/components/button';
 import { Input } from '@matix/components/input';
 import { Card } from '@matix/components/card';
+import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+
+const styles = stylex.create({
+  probe: {
+    display: 'flex',
+    gap: spacing['2'],
+    paddingBlock: spacing['4'],
+    borderStyle: 'dashed',
+    borderWidth: '1px',
+    borderColor: colors.border,
+  },
+});
 
 export default function Smoke() {
   return (
@@ -294,20 +384,27 @@ export default function Smoke() {
       </Card.Header>
       <Card.Body>
         <Input placeholder="Type here" />
-        <Button>Solid</Button>
-        <Button variant="outline">Outline</Button>
-        <Button variant="soft">Soft</Button>
-        <Button variant="ghost">Ghost</Button>
-        <Button variant="destructive">Delete</Button>
+        <div {...stylex.props(styles.probe)}>
+          <Button>Solid</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="soft">Soft</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="destructive">Delete</Button>
+        </div>
       </Card.Body>
     </Card>
   );
 }
 ```
 
-2. Run the dev server. The buttons must be styled (solid dark button, bordered input).
-   Unstyled output means the compiler did not process `@matix/*` or the CSS entry is
-   missing — see `07-troubleshooting.md`.
+2. Run the dev server. Check two things:
+   - The components are styled (a solid dark button, a bordered input). If not, the
+     matix CSS import (§ 2) is missing.
+   - The buttons sit in a row inside a dashed border. If not, the compiler did not
+     process the app file, or `@stylex;` does not reach PostCSS (§ 3).
+
+   See `07-troubleshooting.md` for each failure.
+
 3. Run the production build and open the built app or `next start`. Check the same.
 4. Toggle the OS to dark mode (or emulate `prefers-color-scheme: dark` in DevTools).
    Colors must flip without a reload.
