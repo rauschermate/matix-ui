@@ -81,29 +81,53 @@ labels or ranked lists.
 Grouped, stacked, and all fill/animation behavior work the same in either
 orientation.
 
+## Value labels and bar shape
+
+`showValueLabels` writes each value at the end of its bar. Stacked bars show
+the total of the stack. The chart keeps space for the labels, and
+`formatters.value` formats them with `location: 'label'`. `barRadius` sets the
+corner radius of the value end. `maxBarSize` caps the bar thickness, so that
+few bars do not fill a wide band.
+
+```tsx live=value-labels
+<BarChart
+  orientation="horizontal"
+  showValueLabels
+  showXAxis={false}
+  showGrid={false}
+  barRadius={6}
+  maxBarSize={32}
+  categories={['Direct', 'Search', 'Social', 'Referral', 'Email']}
+  series={[{ id: 'visitors', label: 'Visitors', data: [12840, 18420, 9630, 5210, 2970] }]}
+/>
+```
+
 ## API Reference
 
-| Prop           | Type                               | Default      | Description                                                                       |
-| -------------- | ---------------------------------- | ------------ | --------------------------------------------------------------------------------- |
-| `categories`   | `readonly string[]`                | —            | Category labels; dense axes thin and truncate ticks deterministically             |
-| `series`       | `readonly BarSeries[]`             | —            | Bar series; `data` aligns index-by-index with categories                          |
-| `width`        | `number`                           | —            | Controlled layout width; enables deterministic SSR                                |
-| `initialWidth` | `number`                           | —            | SSR width hint replaced by client measurement                                     |
-| `height`       | `number`                           | `280`        | SVG height in px — width is measured from the container                           |
-| `stacked`      | `boolean`                          | `false`      | Stack series per category instead of grouping them                                |
-| `orientation`  | `'vertical' \| 'horizontal'`       | `'vertical'` | Grow bars rightward from a left category axis instead of upward from a bottom one |
-| `fill`         | `'solid' \| 'light' \| 'gradient'` | `'solid'`    | Bar paint: plain color, outlined light fill, or subtle diagonal gradient          |
-| `showXAxis`    | `boolean`                          | `true`       | Show the bottom axis                                                              |
-| `showYAxis`    | `boolean`                          | `true`       | Show the left axis                                                                |
-| `showGrid`     | `boolean`                          | `true`       | Show gridlines along the value axis                                               |
-| `showTooltip`  | `boolean`                          | `true`       | Show the hover tooltip                                                            |
-| `showLegend`   | `boolean`                          | `true`       | Show the legend when there are 2+ series                                          |
-| `animate`      | `boolean`                          | `true`       | Bars grow from the zero baseline, staggered by category                           |
-| `yDomain`      | `readonly [number, number]`        | —            | Override the computed value-axis extent (x when `orientation` is `'horizontal'`)  |
-| `formatters`   | `ChartFormatters`                  | —            | Format values, category ticks, legends, tooltips, and accessible data             |
-| `label`        | `string`                           | —            | Accessible name; defaults to the joined series labels                             |
-| `showLabel`    | `boolean`                          | `false`      | Render `label` as a visible title above the plot                                  |
-| `sx`           | `StyleXStyles`                     | —            | StyleX style override                                                             |
+| Prop              | Type                               | Default      | Description                                                                       |
+| ----------------- | ---------------------------------- | ------------ | --------------------------------------------------------------------------------- |
+| `categories`      | `readonly string[]`                | —            | Category labels; dense axes thin and truncate ticks deterministically             |
+| `series`          | `readonly BarSeries[]`             | —            | Bar series; `data` aligns index-by-index with categories                          |
+| `width`           | `number`                           | —            | Controlled layout width; enables deterministic SSR                                |
+| `initialWidth`    | `number`                           | —            | SSR width hint replaced by client measurement                                     |
+| `height`          | `number`                           | `280`        | SVG height in px — width is measured from the container                           |
+| `stacked`         | `boolean`                          | `false`      | Stack series per category instead of grouping them                                |
+| `orientation`     | `'vertical' \| 'horizontal'`       | `'vertical'` | Grow bars rightward from a left category axis instead of upward from a bottom one |
+| `fill`            | `'solid' \| 'light' \| 'gradient'` | `'solid'`    | Bar paint: plain color, outlined light fill, or subtle diagonal gradient          |
+| `showXAxis`       | `boolean`                          | `true`       | Show the bottom axis                                                              |
+| `showYAxis`       | `boolean`                          | `true`       | Show the left axis                                                                |
+| `showGrid`        | `boolean`                          | `true`       | Show gridlines along the value axis                                               |
+| `showTooltip`     | `boolean`                          | `true`       | Show the hover tooltip                                                            |
+| `showLegend`      | `boolean`                          | `true`       | Show the legend when there are 2+ series                                          |
+| `animate`         | `boolean`                          | `true`       | Bars grow from the zero baseline, staggered by category                           |
+| `barRadius`       | `number`                           | `3`          | Corner radius in px of the value end of each bar                                  |
+| `maxBarSize`      | `number`                           | —            | Largest bar thickness in px; a thinner bar stays centred in its band              |
+| `showValueLabels` | `boolean`                          | `false`      | Write each value (or stack total) at the end of its bar                           |
+| `yDomain`         | `readonly [number, number]`        | —            | Override the computed value-axis extent (x when `orientation` is `'horizontal'`)  |
+| `formatters`      | `ChartFormatters`                  | —            | Format values, category ticks, legends, tooltips, and accessible data             |
+| `label`           | `string`                           | —            | Accessible name; defaults to the joined series labels                             |
+| `showLabel`       | `boolean`                          | `false`      | Render `label` as a visible title above the plot                                  |
+| `sx`              | `StyleXStyles`                     | —            | StyleX style override                                                             |
 
 ### `BarSeries`
 

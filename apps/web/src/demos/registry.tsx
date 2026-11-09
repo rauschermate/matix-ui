@@ -15,8 +15,12 @@ import {
   LineChartTimeCode,
 } from './line-chart';
 import {
+  AreaChartCategories,
+  AreaChartCategoriesCode,
   AreaChartDefault,
   AreaChartDefaultCode,
+  AreaChartFillOpacity,
+  AreaChartFillOpacityCode,
   AreaChartFills,
   AreaChartFillsCode,
   AreaChartStacked,
@@ -33,6 +37,8 @@ import {
   BarChartHorizontalCode,
   BarChartStacked,
   BarChartStackedCode,
+  BarChartValueLabels,
+  BarChartValueLabelsCode,
 } from './bar-chart';
 import {
   SparklineDefault,
@@ -754,6 +760,18 @@ export const demoRegistry: Record<string, Demo[]> = {
   'area-chart': [
     { name: 'default', title: 'Usage', component: AreaChartDefault, code: AreaChartDefaultCode },
     { name: 'fills', title: 'Fills', component: AreaChartFills, code: AreaChartFillsCode },
+    {
+      name: 'categories',
+      title: 'Category x values',
+      component: AreaChartCategories,
+      code: AreaChartCategoriesCode,
+    },
+    {
+      name: 'fill-opacity',
+      title: 'Fill opacity',
+      component: AreaChartFillOpacity,
+      code: AreaChartFillOpacityCode,
+    },
     { name: 'stacked', title: 'Stacked', component: AreaChartStacked, code: AreaChartStackedCode },
   ],
   'bar-chart': [
@@ -771,6 +789,12 @@ export const demoRegistry: Record<string, Demo[]> = {
       title: 'Horizontal orientation',
       component: BarChartHorizontal,
       code: BarChartHorizontalCode,
+    },
+    {
+      name: 'value-labels',
+      title: 'Value labels and bar shape',
+      component: BarChartValueLabels,
+      code: BarChartValueLabelsCode,
     },
   ],
   sparkline: [

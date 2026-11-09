@@ -84,3 +84,28 @@ export const BarChartHorizontalCode = `<BarChart
   categories={['Support', 'Sales', 'Engineering', 'Marketing']}
   series={[{ id: 'headcount', label: 'Headcount', data: [12, 18, 34, 9] }]}
 />`;
+
+export function BarChartValueLabels() {
+  return (
+    <BarChart
+      orientation="horizontal"
+      showValueLabels
+      showXAxis={false}
+      showGrid={false}
+      barRadius={6}
+      maxBarSize={32}
+      categories={['Direct', 'Search', 'Social', 'Referral', 'Email']}
+      series={[{ id: 'visitors', label: 'Visitors', data: [12_840, 18_420, 9_630, 5_210, 2_970] }]}
+    />
+  );
+}
+export const BarChartValueLabelsCode = `<BarChart
+  orientation="horizontal"
+  showValueLabels
+  showXAxis={false}
+  showGrid={false}
+  barRadius={6}
+  maxBarSize={32}
+  categories={['Direct', 'Search', 'Social', 'Referral', 'Email']}
+  series={[{ id: 'visitors', label: 'Visitors', data: [12_840, 18_420, 9_630, 5_210, 2_970] }]}
+/>`;
