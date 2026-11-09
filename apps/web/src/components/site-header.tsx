@@ -6,6 +6,7 @@ import { GitHubStars } from './github-stars';
 import { TopNavSearch } from './top-nav-search';
 import { MobileNav } from './mobile-nav';
 import { Logo } from './logo';
+import { SiteNav } from './site-nav';
 import { getSearchIndex } from '@/lib/search-index';
 import { getDocsByCategory } from '@/lib/get-docs';
 
@@ -24,20 +25,7 @@ export function SiteHeader() {
             <Logo size={22} />
             matix<span>/ui</span>
           </Link>
-          <nav className="site-nav">
-            <Link href="/docs/button" className="site-nav-link">
-              Components
-            </Link>
-            <Link href="/tokens" className="site-nav-link">
-              Tokens
-            </Link>
-            <Link href="/charts" className="site-nav-link">
-              Charts
-            </Link>
-            <Link href="/blocks" className="site-nav-link">
-              Blocks
-            </Link>
-          </nav>
+          <SiteNav />
         </div>
         <div className="site-header-right">
           <span className="site-header-search">

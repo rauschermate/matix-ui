@@ -194,7 +194,7 @@ h4 {
   align-items: center;
   padding: 6px 12px;
   font-size: 14px;
-  color: var(--fg-subtle);
+  color: var(--fg-muted);
   text-decoration: none;
   border-radius: 6px;
   transition:
@@ -210,7 +210,6 @@ h4 {
 
 .site-nav-link[data-active='true'] {
   color: var(--fg-base);
-  font-weight: 500;
 }
 
 /* ── Top Nav Search ────────────────────────────────────────────────────────── */
@@ -1076,6 +1075,7 @@ h4 {
   flex: 1;
   min-width: 0;
   max-width: 800px;
+  margin-inline: auto;
   padding: 40px 48px 120px;
 }
 

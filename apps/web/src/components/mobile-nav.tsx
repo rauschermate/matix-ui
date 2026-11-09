@@ -6,7 +6,6 @@ import { usePathname } from 'next/navigation';
 import { Menu, ChevronRight, ChevronLeft, Sun, Moon, Check } from 'lucide-react';
 import { IconButton } from '@matix/components/icon-button';
 import { Button } from '@matix/components/button';
-import { Badge } from '@matix/components/badge';
 import { Drawer } from '@matix/components/drawer';
 import { useSiteTheme } from '@/lib/use-site-theme';
 import { CHARTS } from './charts-playground/chart-nav';
@@ -214,11 +213,6 @@ export function MobileNav({
                         <li key={doc.slug}>
                           <Link href={`/docs/${doc.slug}`} className="mobile-nav-row">
                             <span>{doc.title}</span>
-                            {doc.rsc && (
-                              <Badge size="sm" variant="soft">
-                                RSC
-                              </Badge>
-                            )}
                           </Link>
                         </li>
                       ))}

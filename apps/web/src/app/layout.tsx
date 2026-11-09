@@ -36,7 +36,7 @@ const THEME_IDS = JSON.stringify(SITE_THEMES.map((t) => t.id));
 const themeInit = `(function(){var d=document.documentElement;var a=localStorage.getItem('appearance');if(a==='dark'||a==='light')d.setAttribute('data-appearance',a);var t=localStorage.getItem('theme');if(${THEME_IDS}.indexOf(t)>-1)d.setAttribute('data-theme',t);try{var ua=navigator.userAgent;var blink=navigator.userAgentData!=null||(/\\b(?:Chrome|Chromium|Edg)\\//.test(ua)&&!/\\b(?:CriOS|EdgiOS|FxiOS|OPiOS)\\b/.test(ua)&&!/iPhone|iPad|iPod/.test(ua));if(blink)d.setAttribute('data-bfurl','1')}catch(e){}})()`;
 
 export const metadata: Metadata = {
-  title: 'matix/ui — High-Performance React Components',
+  title: 'matix/ui — The design system built for the agentic era',
   description:
     "A type-safe, high-performance React component library that keeps your design system consistent, no matter who's writing the code.",
 };

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Heart } from 'lucide-react';
 import * as stylex from '@stylexjs/stylex';
 import { Button } from '@matix/components/button';
 import { Badge } from '@matix/components/badge';
@@ -51,6 +52,19 @@ export default function HomePage() {
       </section>
 
       <HomeShowcase />
+
+      <footer {...stylex.props(styles.footer)}>
+        Built with{' '}
+        <Heart size={14} role="img" aria-label="love" {...stylex.props(styles.footerHeart)} /> by{' '}
+        <a
+          href="https://x.com/rauschermate"
+          target="_blank"
+          rel="noreferrer"
+          {...stylex.props(styles.footerLink)}
+        >
+          rauschermate
+        </a>
+      </footer>
     </main>
   );
 }
