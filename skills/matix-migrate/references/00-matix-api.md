@@ -11,7 +11,7 @@ whenever you need a prop name or a token.
 | `@matix/tokens`         | Design tokens (`defineVars` / `defineConsts`) and bundled themes | `@stylexjs/stylex`                                         |
 | `@matix/core`           | `sx()` helper, `MatixProvider`, animation presets, hooks         | `@stylexjs/stylex`, `react`                                |
 | `@matix/charts`         | 10 SVG charts, zero dependencies                                 | `@stylexjs/stylex`, `react`                                |
-| `@tanstack/react-table` | Optional peer, only for `DataTable`                              |                                                            |
+| `@tanstack/react-table` | Optional peer v8 (`@^8.21.3`), only for `DataTable`              |                                                            |
 
 Versions the library is built and tested against: React 19 (18 declared), StyleX 0.18,
 Base UI 1.0.0-rc.
@@ -138,15 +138,15 @@ There is no context menu, hover card, menubar, command palette, or non-modal
 
 ### Feedback and display
 
-| Component     | Import                           | Props and parts                                                                                                                                       |
-| ------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AlertBanner` | `@matix/components/alert-banner` | `variant`: `info` (default) `warning` `error` `success`; `title`, `description`; children = action slot                                               |
-| `Progress`    | `@matix/components/progress`     | `value` (omit for indeterminate), `max`, `size`: `sm` `md` `lg`; `label`, `showValue`. Linear only                                                    |
-| `Card`        | `@matix/components/card`         | `variant`: `default` `elevated` `ghost`; parts `Header`, `Title` (h3), `Description`, `Body`, `Footer`                                                |
-| `Table`       | `@matix/components/table`        | `contained` (bordered wrapper, default true), `caption`; parts `Head`, `Body`, `Foot`, `Row` (`hoverable`, `selected`), `Header` (`sortable`), `Cell` |
-| `DataTable`   | `@matix/components/data-table`   | `table` (TanStack instance), `toolbar`, `pagination`, `renderBody`                                                                                    |
-| `Kbd`         | `@matix/components/kbd`          | `Kbd`; `Kbd.Group` (`keys`, `separator`)                                                                                                              |
-| `Code`        | `@matix/components/code`         | inline `Code` (`size`); `Code.Block`                                                                                                                  |
+| Component     | Import                           | Props and parts                                                                                                                                                    |
+| ------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AlertBanner` | `@matix/components/alert-banner` | `variant`: `info` (default) `warning` `error` `success`; `title`, `description`; children = action slot                                                            |
+| `Progress`    | `@matix/components/progress`     | `value` (omit for indeterminate), `max`, `size`: `sm` `md` `lg`; `label`, `showValue`. Linear only                                                                 |
+| `Card`        | `@matix/components/card`         | `variant`: `default` `elevated` `ghost`; parts `Header`, `Title` (h3), `Description`, `Body`, `Footer`                                                             |
+| `Table`       | `@matix/components/table`        | `contained` (bordered wrapper, default true), `caption`; parts `Head`, `Body`, `Foot`, `Row` (`hoverable`, `selected`), `Header` (`sortable`), `Cell`              |
+| `DataTable`   | `@matix/components/data-table`   | `table` (TanStack instance), `toolbar`, `pagination`, `renderBody`, `emptyState`, `tableProps`, `sortLabel`; column `meta`: `align`, `headerSx`, `cellSx`, `label` |
+| `Kbd`         | `@matix/components/kbd`          | `Kbd`; `Kbd.Group` (`keys`, `separator`)                                                                                                                           |
+| `Code`        | `@matix/components/code`         | inline `Code` (`size`); `Code.Block`                                                                                                                               |
 
 ### Charts (`@matix/charts`)
 

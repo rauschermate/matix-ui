@@ -67,4 +67,15 @@ export const styles = stylex.create({
     height: '14px',
     verticalAlign: 'middle',
   },
+
+  alignCenter: { textAlign: 'center' },
+  alignEnd: { textAlign: 'end' },
+  sortCenter: { justifyContent: 'center' },
+  sortEnd: { justifyContent: 'flex-end' },
+
+  empty: {
+    textAlign: 'center',
+    color: colors.fgMuted,
+    paddingBlock: spacing['6'],
+  },
 });

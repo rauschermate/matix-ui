@@ -18,7 +18,7 @@ swap for `npm install`, `pnpm add`, or `yarn add`.
 bun add @matix/components @matix/tokens @matix/core @stylexjs/stylex @base-ui/react
 # optional
 bun add @matix/charts            # only if the app has charts
-bun add @tanstack/react-table    # only for DataTable
+bun add @tanstack/react-table@^8.21.3    # only for DataTable. Do not use v9.
 ```
 
 Compiler packages depend on the bundler:

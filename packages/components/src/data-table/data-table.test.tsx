@@ -154,10 +154,102 @@ describe('DataTable', () => {
 
   it('sorts from a keyboard-focusable header button', async () => {
     const { user } = render(<TestDataTable sorting />);
-    const button = screen.getByRole('button', { name: 'Name' });
+    const button = screen.getByRole('button', { name: 'Sort by Name, ascending' });
     await user.tab();
     expect(button).toHaveFocus();
     await user.keyboard('{Enter}');
     expect(button.closest('th')).toHaveAttribute('aria-sort', 'ascending');
+  });
+});
+
+describe('DataTable options', () => {
+  it('renders emptyState in one full-width row', () => {
+    function Empty() {
+      const t = useReactTable({ data: [], columns, getCoreRowModel: getCoreRowModel() });
+      return <DataTable table={t} emptyState="No orders match" />;
+    }
+    render(<Empty />);
+    const cell = screen.getByText('No orders match');
+    expect(cell).toHaveAttribute('colspan', '3');
+    expect(screen.getAllByRole('row')).toHaveLength(2);
+  });
+
+  it('falls back to the default body when renderBody returns undefined', () => {
+    function Fallback() {
+      const t = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+      return <DataTable table={t} renderBody={() => undefined} />;
+    }
+    render(<Fallback />);
+    expect(screen.getByText('Alice')).toBeInTheDocument();
+  });
+
+  it('aligns header and body cells from column meta', () => {
+    const alignColumns: ColumnDef<Person>[] = [
+      { accessorKey: 'name', header: 'Name' },
+      { accessorKey: 'role', header: 'Role', meta: { align: 'end' } },
+    ];
+    function Aligned() {
+      const t = useReactTable({ data, columns: alignColumns, getCoreRowModel: getCoreRowModel() });
+      return <DataTable table={t} />;
+    }
+    render(<Aligned />);
+    const th = (name: string) => screen.getByText(name).closest('th')!;
+    expect(th('Role').className).not.toBe(th('Name').className);
+    const alice = screen.getByText('Alice').closest('td')!;
+    expect(screen.getByText('Engineer').closest('td')!.className).not.toBe(alice.className);
+  });
+
+  it('passes tableProps to the Table', () => {
+    function Plain() {
+      const t = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+      return <DataTable table={t} tableProps={{ contained: false, 'aria-label': 'People' }} />;
+    }
+    render(<Plain />);
+    const table = screen.getByRole('table', { name: 'People' });
+    expect(table.parentElement?.children).toHaveLength(1);
+  });
+
+  it('sets aria-sort none on unsorted sortable columns only', () => {
+    const mixed: ColumnDef<Person>[] = [
+      { accessorKey: 'name', header: 'Name' },
+      { accessorKey: 'role', header: 'Role', enableSorting: false },
+    ];
+    function Mixed() {
+      const t = useReactTable({
+        data,
+        columns: mixed,
+        getCoreRowModel: getCoreRowModel(),
+        getSortedRowModel: getSortedRowModel(),
+      });
+      return <DataTable table={t} />;
+    }
+    render(<Mixed />);
+    expect(screen.getByText('Name').closest('th')).toHaveAttribute('aria-sort', 'none');
+    expect(screen.getByText('Role').closest('th')).not.toHaveAttribute('aria-sort');
+  });
+
+  it('labels the sort button with the column and next direction', async () => {
+    const { user } = render(<TestDataTable sorting />);
+    await user.click(screen.getByRole('button', { name: 'Sort by Name, ascending' }));
+    expect(screen.getByRole('button', { name: 'Sort by Name, descending' })).toBeInTheDocument();
+  });
+
+  it('lets the app override the sort label', () => {
+    function Custom() {
+      const t = useReactTable({
+        data,
+        columns,
+        getCoreRowModel: getCoreRowModel(),
+        getSortedRowModel: getSortedRowModel(),
+      });
+      return (
+        <DataTable
+          table={t}
+          sortLabel={({ label, nextDirection }) => `${label}: ${nextDirection}`}
+        />
+      );
+    }
+    render(<Custom />);
+    expect(screen.getByRole('button', { name: 'Name: asc' })).toBeInTheDocument();
   });
 });
