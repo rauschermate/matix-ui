@@ -124,3 +124,15 @@ export const Dialog = {
   Description: DialogDescription,
   Close: DialogClose,
 };
+
+// Named parts: React Server Components cannot read `Dialog.Root` from a client reference.
+export {
+  DialogRoot,
+  DialogTrigger,
+  DialogPortal,
+  DialogBackdrop,
+  DialogPopup,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+};

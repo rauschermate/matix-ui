@@ -48,6 +48,27 @@ import { NavigationMenu } from '@matix/components/navigation-menu';
 
 The `Root`, `List`, `Item`, `Trigger`, and `Content` parts live inline in the page. The `Portal`, `Positioner`, `Popup`, and `Viewport` parts live in a portal — the viewport animates its size between items so dropdowns feel connected.
 
+## Server Components
+
+`NavigationMenu` is a client component. A Server Component cannot read a property of a client component, so `NavigationMenu.Root` is `undefined` there. In a Server Component, import the named parts. Each `NavigationMenu.<Part>` is also exported as `NavigationMenu<Part>`.
+
+```tsx
+import {
+  NavigationMenuRoot,
+  NavigationMenuList,
+  NavigationMenuItem,
+  NavigationMenuTrigger,
+  NavigationMenuContent,
+  NavigationMenuLink,
+  NavigationMenuPortal,
+  NavigationMenuPositioner,
+  NavigationMenuPopup,
+  NavigationMenuViewport,
+} from '@matix/components/navigation-menu';
+```
+
+In a client component, both forms work.
+
 ## API Reference
 
 | Component                   | Prop            | Type                      | Default | Description                         |

@@ -223,6 +223,32 @@ export function AddToCartButton({ productId }: { productId: string }) {
   );
 }`}</CodeBlock>
 
+        <h3 className="md-h3">Compound client components in a Server Component</h3>
+        <p className="md-p">
+          A Server Component cannot read a property of a client component. Thus{' '}
+          <code className="md-inline-code">{'<Tabs.Root>'}</code> is{' '}
+          <code className="md-inline-code">undefined</code> in a Server Component. Each part of a
+          client compound (Accordion, AlertDialog, Collapsible, Dialog, Drawer, Menu,
+          NavigationMenu, Popover, ScrollArea, Tabs, Tooltip) is also a named export. Use the named
+          parts in a Server Component:
+        </p>
+
+        <CodeBlock>{`// app/settings/page.tsx (server component)
+import { TabsRoot, TabsList, TabsTab, TabsPanel } from '@matix/components/tabs';
+
+export default function SettingsPage() {
+  return (
+    <TabsRoot defaultValue="profile">
+      <TabsList>
+        <TabsTab value="profile">Profile</TabsTab>
+        <TabsTab value="billing">Billing</TabsTab>
+      </TabsList>
+      <TabsPanel value="profile">…</TabsPanel>
+      <TabsPanel value="billing">…</TabsPanel>
+    </TabsRoot>
+  );
+}`}</CodeBlock>
+
         <h3 className="md-h3">Lighthouse targets for the docs site</h3>
         <p className="md-p">
           matix/ui's own documentation site targets a Lighthouse Performance score of 100, with FCP

@@ -1,1 +1,1 @@
-export { Tabs } from './tabs';
+export { Tabs, TabsRoot, TabsList, TabsTab, TabsPanel } from './tabs';
