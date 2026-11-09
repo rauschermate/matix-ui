@@ -116,6 +116,13 @@ function DrawerDescription({ sx: overrideSx, ...props }: DrawerDescriptionProps)
 }
 
 function DrawerClose({ sx: overrideSx, children, ...props }: DrawerCloseProps) {
+  if (props.render !== undefined) {
+    return (
+      <DialogPrimitive.Close {...(overrideSx ? stylex.props(overrideSx) : {})} {...props}>
+        {children}
+      </DialogPrimitive.Close>
+    );
+  }
   return (
     <DialogPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close drawer' : undefined)}

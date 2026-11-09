@@ -87,6 +87,13 @@ function DialogDescription({ sx: overrideSx, ...props }: DialogDescriptionProps)
 }
 
 function DialogClose({ sx: overrideSx, children, ...props }: DialogCloseProps) {
+  if (props.render !== undefined) {
+    return (
+      <DialogPrimitive.Close {...(overrideSx ? stylex.props(overrideSx) : {})} {...props}>
+        {children}
+      </DialogPrimitive.Close>
+    );
+  }
   return (
     <DialogPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close dialog' : undefined)}

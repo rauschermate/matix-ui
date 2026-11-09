@@ -1,6 +1,8 @@
 import { render, screen, waitFor, runAxe } from '../test-utils';
 import { describe, it, expect } from 'vitest';
 import { Drawer } from './drawer';
+import { Button } from '../button';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 function BasicDrawer() {
   return (
@@ -67,4 +69,55 @@ describe('Drawer sides', () => {
       expect(await screen.findByText(`${side} drawer`)).toBeInTheDocument();
     });
   }
+
+  it('keeps the corner X styles on a Close without `render`', async () => {
+    const rules = await stylexRules(require.resolve('./drawer.styles.ts'));
+    render(
+      <Drawer.Root defaultOpen>
+        <Drawer.Portal>
+          <Drawer.Popup>
+            <Drawer.Title>Title</Drawer.Title>
+            <Drawer.Close />
+          </Drawer.Popup>
+        </Drawer.Portal>
+      </Drawer.Root>,
+    );
+    const close = screen.getByRole('button', { name: 'Close drawer' });
+    expect(rulesFor(close, rules)).toContain('position:absolute');
+  });
+
+  it('renders a footer Close through `render` without the corner X styles', async () => {
+    const rules = await stylexRules(require.resolve('./drawer.styles.ts'));
+    const { user } = render(
+      <Drawer.Root defaultOpen>
+        <Drawer.Portal>
+          <Drawer.Popup>
+            <Drawer.Title>Title</Drawer.Title>
+            <Drawer.Close render={<Button variant="outline" />}>Done</Drawer.Close>
+          </Drawer.Popup>
+        </Drawer.Portal>
+      </Drawer.Root>,
+    );
+    const done = screen.getByRole('button', { name: 'Done' });
+    expect(rulesFor(done, rules)).not.toContain('position:absolute');
+    await user.click(done);
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('blurs the backdrop through the --mtx-overlay-backdrop-filter hook', async () => {
+    const rules = await stylexRules(require.resolve('./drawer.styles.ts'));
+    render(
+      <Drawer.Root defaultOpen>
+        <Drawer.Portal>
+          <Drawer.Backdrop data-testid="backdrop" />
+          <Drawer.Popup>
+            <Drawer.Title>Title</Drawer.Title>
+          </Drawer.Popup>
+        </Drawer.Portal>
+      </Drawer.Root>,
+    );
+    expect(rulesFor(screen.getByTestId('backdrop'), rules)).toContain(
+      'backdrop-filter:var(--mtx-overlay-backdrop-filter,none)',
+    );
+  });
 });

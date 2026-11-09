@@ -94,7 +94,7 @@ function AlertDialogDescription({ sx: overrideSx, ...props }: AlertDialogDescrip
 }
 
 function AlertDialogClose({ sx: overrideSx, children, ...props }: AlertDialogCloseProps) {
-  if (children !== undefined) {
+  if (children !== undefined || props.render !== undefined) {
     return (
       <AlertDialogPrimitive.Close {...(overrideSx ? stylex.props(overrideSx) : {})} {...props}>
         {children}

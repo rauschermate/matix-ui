@@ -3,6 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Dialog } from './dialog';
+import { Button } from '../button';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 function BasicDialog() {
   return (
@@ -83,5 +85,60 @@ describe('Dialog', () => {
   it('has accessible closed state', async () => {
     const { container } = render(<BasicDialog />);
     expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('centres the popup with `translate`, which the enter animation cannot replace', async () => {
+    const rules = await stylexRules(require.resolve('./dialog.styles.ts'));
+    render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Portal>
+          <Dialog.Backdrop data-testid="backdrop" />
+          <Dialog.Popup>
+            <Dialog.Title>Title</Dialog.Title>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>,
+    );
+    const popup = rulesFor(screen.getByRole('dialog'), rules);
+    expect(popup).toContain('translate:-50% -50%');
+    expect(popup).not.toMatch(/[{;]transform:/);
+    const backdrop = rulesFor(screen.getByTestId('backdrop'), rules);
+    expect(backdrop).toContain('backdrop-filter:var(--mtx-overlay-backdrop-filter,none)');
+  });
+
+  it('keeps the corner X styles on a Close without `render`', async () => {
+    const rules = await stylexRules(require.resolve('./dialog.styles.ts'));
+    render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Portal>
+          <Dialog.Popup>
+            <Dialog.Title>Title</Dialog.Title>
+            <Dialog.Close />
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>,
+    );
+    const close = screen.getByRole('button', { name: 'Close dialog' });
+    expect(rulesFor(close, rules)).toContain('position:absolute');
+  });
+
+  it('renders a footer Close through `render` without the corner X styles', async () => {
+    const rules = await stylexRules(require.resolve('./dialog.styles.ts'));
+    const user = userEvent.setup();
+    render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Portal>
+          <Dialog.Popup>
+            <Dialog.Title>Title</Dialog.Title>
+            <Dialog.Close render={<Button variant="outline" />}>Cancel</Dialog.Close>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>,
+    );
+    const cancel = screen.getByRole('button', { name: 'Cancel' });
+    expect(rulesFor(cancel, rules)).not.toContain('position:absolute');
+    expect(rulesFor(cancel, rules)).not.toContain('width:28px');
+    await user.click(cancel);
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 });
