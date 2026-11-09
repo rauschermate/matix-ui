@@ -35,6 +35,7 @@ export const styles = stylex.create({
   },
 
   navButton: {
+    padding: 0,
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',

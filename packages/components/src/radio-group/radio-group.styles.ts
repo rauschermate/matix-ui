@@ -25,6 +25,7 @@ export const styles = stylex.create({
   },
 
   radio: {
+    boxSizing: 'border-box',
     position: 'relative',
     display: 'inline-flex',
     alignItems: 'center',

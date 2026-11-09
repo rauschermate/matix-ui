@@ -90,6 +90,7 @@ export const styles = stylex.create({
   },
 
   popup: {
+    boxSizing: 'border-box',
     width: 'var(--anchor-width)',
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,

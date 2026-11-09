@@ -26,6 +26,7 @@ export const styles = stylex.create({
   },
 
   description: {
+    margin: 0,
     fontSize: fontSize.xs,
     lineHeight: lineHeight.normal,
     color: colors.fgMuted,

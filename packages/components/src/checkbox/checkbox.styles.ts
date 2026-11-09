@@ -19,6 +19,7 @@ export const styles = stylex.create({
   },
 
   checkbox: {
+    boxSizing: 'border-box',
     position: 'relative',
     display: 'inline-flex',
     alignItems: 'center',
