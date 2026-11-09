@@ -4,15 +4,9 @@ Symptoms first, then the cause and the fix.
 
 ## Components render unstyled
 
-- **The compiler did not process `@matix/*`.** Next.js: add the packages to
-  `transpilePackages` and `node_modules/@matix/**` to the PostCSS `include`. Vite: add
-  them to `optimizeDeps.exclude` (and `ssr.noExternal` for SSR). Jest: fix
-  `transformIgnorePatterns`.
 - **No CSS entry.** Next.js/PostCSS: `@stylex;` is missing from the global stylesheet,
   or that stylesheet is not imported in the root layout. Vite: no CSS file is imported
   from the root component.
-- **Wrong extension list.** The `include` globs must cover `.js` (matix `dist`) and
-  `.ts`/`.tsx` (matix `src` through the `development` export condition).
 
 ## `stylex.create should never be called at runtime` / `stylex.props is not a function`
 
@@ -22,9 +16,8 @@ The file that contains the call was not transformed. Check the loader `exclude`,
 
 ## Styles exist but the wrong ones win (old reset overrides matix)
 
-Unlayered old CSS beats layered StyleX output. Set `useCSSLayers: false` while the old
-stylesheet is loaded, and import the StyleX output after the old stylesheet. See
-`03-coexistence.md` § 1.
+Unlayered CSS beats layered StyleX output. Set `useCSSLayers: false`, and import the
+StyleX output after the old stylesheet. See `03-coexistence.md` § 1.
 
 ## Theme does not apply
 
