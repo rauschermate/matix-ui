@@ -105,3 +105,61 @@ export const CardStructuredCode = `<Card>
     <Button variant="solid" size="sm">Save</Button>
   </Card.Footer>
 </Card>`;
+
+export function CardWithAction() {
+  return (
+    <div style={{ maxWidth: 400 }}>
+      <Card>
+        <Card.Header>
+          <Card.Title as="h2">Billing</Card.Title>
+          <Card.Description>Your plan renews on 1 December.</Card.Description>
+          <Card.Action>
+            <Button variant="outline" size="sm">
+              Manage
+            </Button>
+          </Card.Action>
+        </Card.Header>
+        <Card.Body>Pro plan, 5 seats.</Card.Body>
+      </Card>
+    </div>
+  );
+}
+export const CardWithActionCode = `<Card>
+  <Card.Header>
+    <Card.Title as="h2">Billing</Card.Title>
+    <Card.Description>Your plan renews on 1 December.</Card.Description>
+    <Card.Action>
+      <Button variant="outline" size="sm">Manage</Button>
+    </Card.Action>
+  </Card.Header>
+  <Card.Body>Pro plan, 5 seats.</Card.Body>
+</Card>`;
+
+export function CardNoDividers() {
+  return (
+    <div style={{ maxWidth: 400 }}>
+      <Card>
+        <Card.Header divider={false}>
+          <Card.Title>Invite a teammate</Card.Title>
+          <Card.Description>They get access to every project.</Card.Description>
+        </Card.Header>
+        <Card.Body>Send the invite to a work address.</Card.Body>
+        <Card.Footer divider={false}>
+          <Button variant="solid" size="sm">
+            Send invite
+          </Button>
+        </Card.Footer>
+      </Card>
+    </div>
+  );
+}
+export const CardNoDividersCode = `<Card>
+  <Card.Header divider={false}>
+    <Card.Title>Invite a teammate</Card.Title>
+    <Card.Description>They get access to every project.</Card.Description>
+  </Card.Header>
+  <Card.Body>Send the invite to a work address.</Card.Body>
+  <Card.Footer divider={false}>
+    <Button variant="solid" size="sm">Send invite</Button>
+  </Card.Footer>
+</Card>`;
