@@ -1,7 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
+import * as stylex from '@stylexjs/stylex';
 import { Field } from './field';
+import { atomicClass } from '../test-utils';
+
+const partSx = stylex.create({
+  label: { fontSize: '14px' },
+  description: { fontSize: '13px' },
+  error: { fontWeight: 700 },
+});
 import { Input } from '../input';
 import { Textarea } from '../textarea';
 
@@ -102,5 +110,23 @@ describe('Field', () => {
       </Field>,
     );
     expect(screen.getByRole('textbox')).toHaveAttribute('aria-invalid', 'true');
+  });
+
+  it('applies part sx to the label, description, and error', () => {
+    render(
+      <Field
+        label="Email"
+        description="Work address"
+        error="Required"
+        labelSx={partSx.label}
+        descriptionSx={partSx.description}
+        errorSx={partSx.error}
+      >
+        <Input />
+      </Field>,
+    );
+    expect(screen.getByText('Email')).toHaveClass(atomicClass(partSx.label));
+    expect(screen.getByText('Work address')).toHaveClass(atomicClass(partSx.description));
+    expect(screen.getByText('Required')).toHaveClass(atomicClass(partSx.error));
   });
 });
