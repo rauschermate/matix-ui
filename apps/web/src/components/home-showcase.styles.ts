@@ -5,6 +5,7 @@ import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.style
 
 const TABLET = '@media (min-width: 720px)';
 const DESKTOP = '@media (min-width: 1080px)';
+const TABLET_ONLY = '@media (min-width: 720px) and (max-width: 1079.98px)';
 
 export const styles = stylex.create({
   section: {
@@ -34,11 +35,13 @@ export const styles = stylex.create({
 
   // On tablets the third column runs full width under the first two and
   // splits its cards side by side, so no column ends far below the others.
+  // A bounded query, because StyleX turns overlapping TABLET/DESKTOP values
+  // into ranges that both match at exactly 1080px.
   columnWide: {
-    display: { default: 'flex', [TABLET]: 'grid', [DESKTOP]: 'flex' },
-    gridTemplateColumns: { default: null, [TABLET]: 'repeat(2, minmax(0, 1fr))' },
-    alignItems: { default: null, [TABLET]: 'start', [DESKTOP]: null },
-    gridColumn: { default: null, [TABLET]: '1 / -1', [DESKTOP]: 'auto' },
+    display: { default: 'flex', [TABLET_ONLY]: 'grid' },
+    gridTemplateColumns: { default: null, [TABLET_ONLY]: 'repeat(2, minmax(0, 1fr))' },
+    alignItems: { default: null, [TABLET_ONLY]: 'start' },
+    gridColumn: { default: null, [TABLET_ONLY]: '1 / -1' },
   },
 
   stack: {
