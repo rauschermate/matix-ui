@@ -61,6 +61,12 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
     color: colors.fgMuted,
   },
+  footerHeart: {
+    display: 'inline-block',
+    verticalAlign: '-2px',
+    color: colors.destructive,
+    fill: 'currentColor',
+  },
   footerLink: {
     color: colors.fgBase,
     fontWeight: fontWeight.medium,
