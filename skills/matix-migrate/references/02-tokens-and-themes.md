@@ -278,61 +278,81 @@ Pick the strategy with the user (Question 1). Implement one of:
 1. **Follow the OS** (default). Nothing to do; every token carries a `[DARK]` value.
 2. **Manual toggle.** The old system usually has one (`class="dark"` from next-themes,
    MUI `mode`, Chakra color mode, Mantine `data-mantine-color-scheme`, Bootstrap
-   `data-bs-theme`). Keep that state as the single signal and apply a forcing theme when
-   it says dark:
+   `data-bs-theme`). Keep that state as the single signal. In this guide, **forceDark**
+   and **forceLight** mean: the `dark` or `light` class on `<html>`, with the matix
+   appearance stylesheet imported once.
+3. **Both.** Follow the OS by default and let the toggle set `dark` or `light`. With
+   neither class, matix follows the OS.
 
 ```ts
-// src/theme/appearance.stylex.ts
-import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { seeds } from '@matix/tokens/seeds.stylex';
-import { surface } from '@matix/tokens/surface.stylex';
-
-// Every value here is the DARK value, applied regardless of the OS setting.
-export const forceDarkSeeds = stylex.createTheme(seeds, {
-  primary: '#fafafa',
-  destructive: '#f87171',
-  success: '#4ade80',
-  warning: '#fbbf24',
-  info: '#60a5fa',
-});
-export const forceDarkColors = stylex.createTheme(colors, {
-  bgBase: '#09090b',
-  bgSubtle: '#18181b',
-  bgMuted: '#27272a',
-  bgInverse: '#fafafa',
-  fgBase: '#fafafa',
-  fgSubtle: '#d4d4d8',
-  fgMuted: '#a1a1aa',
-  fgInverse: '#09090b',
-  border: '#27272a',
-  borderSubtle: '#18181b',
-  borderStrong: '#52525b',
-  borderFocus: '#fafafa',
-  overlay: 'rgba(0,0,0,0.75)',
-});
-export const forceDarkSurface = stylex.createTheme(surface, {
-  bg: '#09090b',
-  bgSubtle: '#18181b',
-  borderColor: '#27272a',
-});
-export const forceDark = [forceDarkSeeds, forceDarkColors, forceDarkSurface] as const;
-// Build forceLight the same way with the light values when the OS may be dark
-// but the user picked light.
+// app/layout.tsx (or main.tsx)
+import '@matix/components/globals.css';
+import '@matix/tokens/appearance.css';
 ```
+
+The stylesheet pins every token that has a dark branch: all `seeds`, all `colors`,
+`surface.bg` / `bgSubtle` / `borderColor`, all `shadows`, all `charts` series, and the
+token half of the bundled themes. A script compiles it from the token sources, so it
+cannot drift. `data-appearance="dark"` / `"light"` works the same as the class. Use the
+attribute with a bundled material theme: its `--mtx-*` hooks switch on
+`data-appearance` only.
+
+The marker must be on `<html>` before first paint, or the page flashes. Portalled
+overlays (Dialog, Popover, Menu, Toast, Tooltip) render in `<body>` and follow it.
+
+- **next-themes** (shadcn, HeroUI, Chakra v3): `<ThemeProvider attribute="class">`
+  already sets `class="dark"` / `"light"` on `<html>` from an inline script. Import the
+  stylesheet and you are done. You need no client wrapper and no `resolvedTheme`.
+- **Another attribute or class** (`data-bs-theme`, `data-mantine-color-scheme`,
+  `.bp5-dark`): add `dark` / `light` next to it in the same inline script or toggle
+  handler that sets the old marker.
+- **State only** (MUI `mode`, Ant `darkAlgorithm`): write the class from the same state,
+  and restore it from storage in an inline `<head>` script:
 
 ```tsx
-<body {...stylex.props(...brandTheme, isDark && forceDark, isLight && forceLight)}>
+const appearanceScript = `try {
+  var a = localStorage.getItem('appearance');
+  if (a === 'dark' || a === 'light') document.documentElement.classList.add(a);
+} catch (e) {}`;
+
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
+  </head>
 ```
 
-Read `isDark` from the existing toggle (for example `useTheme().resolvedTheme` from
-next-themes). The root must be a client component for that, or set a `data-*`
-attribute in an inline script before hydration and read it in a client wrapper, the
-way the matix docs site does. 3. **Both.** Follow the OS by default and let the toggle override with `forceDark` /
-`forceLight`.
+**Your own theme under a manual toggle.** A `[DARK]` branch in your own `createTheme`
+follows the OS, not the class. So for a manual toggle, write the Path A theme without
+`[DARK]` branches. Point each appearance-dependent value at an app CSS variable, and set
+that variable per appearance in plain CSS:
 
-Use the same dark values in the forcing theme as in the `[DARK]` branch of the main
-theme. Generate one from the other to avoid drift.
+```ts
+// src/theme/matix-theme.stylex.ts
+export const brandSeeds = stylex.createTheme(seeds, { primary: 'var(--brand-primary)' });
+export const brandColors = stylex.createTheme(colors, { bgBase: 'var(--brand-bg)' });
+```
+
+```css
+/* src/theme/brand.css */
+:root,
+.light {
+  --brand-primary: #2563eb;
+  --brand-bg: #ffffff;
+}
+.dark {
+  --brand-primary: #60a5fa;
+  --brand-bg: #0b0f19;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --brand-primary: #60a5fa;
+    --brand-bg: #0b0f19;
+  }
+}
+```
+
+Tokens that your theme does not set come from the appearance stylesheet. Do not copy
+matix's own dark values into the theme.
 
 ## Record the result
 

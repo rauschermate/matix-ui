@@ -171,10 +171,12 @@ Every shadcn call site carries Tailwind classes. Use the utility table in
 
 ## Dark mode
 
-`next-themes` with `attribute="class"`: keep it as the signal and apply `forceDark` /
-`forceLight` (see `02-tokens-and-themes.md` § Dark mode) from `resolvedTheme` in the
-root client wrapper. Alternatively drop `next-themes` and let matix follow the OS, if
-the user agrees.
+`next-themes` with `attribute="class"`: keep it as the signal and import
+`@matix/tokens/appearance.css` (see `02-tokens-and-themes.md` § Dark mode). The `dark` /
+`light` class that next-themes sets on `<html>` then drives every matix token, with no
+flash and no client wrapper. shadcn's own `.dark { --background: … }` variables keep
+working for the parts that are not migrated yet. Alternatively drop `next-themes` and let
+matix follow the OS, if the user agrees.
 
 ## Cascade
 

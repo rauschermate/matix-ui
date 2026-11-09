@@ -166,6 +166,16 @@ forced-colors values map to system keywords. Themeable tokens are `defineVars`
 (overridable with `stylex.createTheme`). `motion` and `zIndex` are `defineConsts`:
 inlined at compile time and not themeable.
 
+### Appearance (`@matix/tokens/appearance.css`)
+
+Import it once to force light or dark, whatever the OS setting. Then put `class="dark"`
+or `class="light"` (or `data-appearance="dark"` / `"light"`) on `<html>` before first
+paint. With neither marker, the tokens follow `prefers-color-scheme`. Every token with a
+dark branch follows the marker: `seeds`, `colors`, `surface.bg` / `bgSubtle` /
+`borderColor`, `shadows`, `charts`, and the token half of the bundled themes. Portalled
+overlays follow it too. Forced-colors mode still wins. A `[DARK]` branch in your own
+`createTheme` follows the OS, not the marker (see `02-tokens-and-themes.md` § Dark mode).
+
 ### Seeds (`seeds`, themeable)
 
 One seed per color family. Override a seed and the whole family follows (hover, active,

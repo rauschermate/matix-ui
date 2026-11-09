@@ -1,6 +1,7 @@
 import { CodeBlock } from '@/components/code-block';
 import { Table } from '@matix/components/table';
 import { Separator } from '@matix/components/separator';
+import { AppearanceDemo } from './appearance-demo';
 
 export const metadata = {
   title: 'Theming — matix/ui',
@@ -81,12 +82,10 @@ const DARK = '@media (prefers-color-scheme: dark)';
 const HC   = '@media (forced-colors: active)';
 
 export const colors = stylex.defineVars({
-  bgBase:       { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas'      },
-  fgBase:       { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText'  },
-  primary:       { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight'   },
-  onPrimary:     { default: '#fafafa', [DARK]: '#18181b', [HC]: 'HighlightText'},
-  border:       { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText'  },
-  destructive:  { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText'    },
+  bgBase:       { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas'     },
+  fgBase:       { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
+  border:       { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
+  borderStrong: { default: '#71717a', [DARK]: '#71717a', [HC]: 'CanvasText' },
   // ... all color tokens follow this shape
 });
 `}</CodeBlock>
@@ -98,9 +97,11 @@ export const colors = stylex.defineVars({
         </p>
 
         <p className="md-p">
-          Non-color tokens (spacing, radii, typography, motion, z-index) use{' '}
-          <code className="md-inline-code">stylex.defineConsts()</code> and are inlined at compile
-          time — they compile away entirely and add zero CSS variables.
+          Spacing, radii, typography, shadows, surface, and the chart palette are{' '}
+          <code className="md-inline-code">defineVars</code> CSS variables too, so a theme can
+          override them. Only motion and z-index use{' '}
+          <code className="md-inline-code">stylex.defineConsts()</code>. The compiler inlines them,
+          and you cannot theme them.
         </p>
 
         <Separator spacing="xl" />
@@ -212,7 +213,6 @@ export const brandTheme = stylex.createTheme(colors, {
   onPrimary:      '#ffffff',
   primaryHover:   '#4f46e5',  // Indigo 600
   primaryActive:  '#4338ca',  // Indigo 700
-  primaryActive:  '#4338ca',
   bgSubtle:      '#f5f3ff',  // Indigo 50
   bgMuted:       '#ede9fe',  // Indigo 100
   borderFocus:   '#6366f1',
@@ -260,109 +260,223 @@ export function MarketingSection({ children }: { children: React.ReactNode }) {
 
         <h2 className="md-h2">Manual Dark Mode Toggle</h2>
         <p className="md-p">
-          By default, matix/ui follows the OS{' '}
-          <code className="md-inline-code">prefers-color-scheme</code> setting automatically via
-          CSS. If your product needs a manual dark mode toggle (e.g., a button in the UI that lets
-          users override the OS setting), create a theme that replaces the light-mode values with
-          the dark-mode values:
+          By default, the tokens follow the OS{' '}
+          <code className="md-inline-code">prefers-color-scheme</code> setting. For a manual toggle,
+          import the appearance stylesheet once, next to the component styles:
         </p>
 
-        <CodeBlock>{`// tokens/force-dark.stylex.ts
-import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-
-/**
- * Applies dark mode regardless of OS preference.
- * Apply this theme when the user has manually selected dark mode.
- */
-export const forceDark = stylex.createTheme(colors, {
-  bgBase:       '#09090b',
-  bgSubtle:     '#18181b',
-  bgMuted:      '#27272a',
-  bgInverse:    '#fafafa',
-  fgBase:       '#fafafa',
-  fgSubtle:     '#a1a1aa',
-  fgMuted:      '#71717a',
-  fgInverse:    '#09090b',
-  primary:       '#fafafa',
-  onPrimary:     '#18181b',
-  primaryHover:  '#e4e4e7',
-  primaryActive: '#d4d4d8',
-  border:       '#27272a',
-  borderSubtle: '#18181b',
-  borderFocus:  '#fafafa',
-  overlay:      'rgba(0,0,0,0.7)',
-});
+        <CodeBlock>{`import '@matix/components/globals.css';
+import '@matix/tokens/appearance.css';
 `}</CodeBlock>
 
-        <CodeBlock>{`// components/theme-provider.tsx
+        <p className="md-p">
+          Then put one class on <code className="md-inline-code">&lt;html&gt;</code>.{' '}
+          <code className="md-inline-code">dark</code> forces dark and{' '}
+          <code className="md-inline-code">light</code> forces light. With neither class, the tokens
+          follow the OS. The attribute{' '}
+          <code className="md-inline-code">data-appearance=&quot;dark&quot;</code> or{' '}
+          <code className="md-inline-code">&quot;light&quot;</code> works the same way.
+        </p>
+        <p className="md-p">
+          Every token with a dark branch follows the class. Dialogs, popovers, menus, toasts, and
+          tooltips render in a portal inside <code className="md-inline-code">&lt;body&gt;</code>,
+          so they follow the class on <code className="md-inline-code">&lt;html&gt;</code> too. A
+          script compiles the stylesheet from the token sources, so its values cannot drift from the
+          tokens. Forced-colors mode still wins over the class.
+        </p>
+        <p className="md-p">
+          The class also works on a subtree. The preview below puts{' '}
+          <code className="md-inline-code">light</code> on one wrapper and{' '}
+          <code className="md-inline-code">dark</code> on the other:
+        </p>
+
+        <AppearanceDemo />
+
+        <h3 className="md-h3">Tokens with a dark branch</h3>
+        <div className="md-table-wrap">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Group</Table.Header>
+                <Table.Header>Dark branch</Table.Header>
+                <Table.Header>Same in light and dark</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              <Table.Row>
+                <Table.Cell>
+                  <code className="md-inline-code">seeds</code>
+                </Table.Cell>
+                <Table.Cell>All five</Table.Cell>
+                <Table.Cell>—</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
+                  <code className="md-inline-code">colors</code>
+                </Table.Cell>
+                <Table.Cell>
+                  All tokens. <code className="md-inline-code">destructive</code>,{' '}
+                  <code className="md-inline-code">success</code>,{' '}
+                  <code className="md-inline-code">warning</code>, and{' '}
+                  <code className="md-inline-code">info</code> read their seed, so they follow it.
+                </Table.Cell>
+                <Table.Cell>—</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
+                  <code className="md-inline-code">surface</code>
+                </Table.Cell>
+                <Table.Cell>
+                  <code className="md-inline-code">bg</code>,{' '}
+                  <code className="md-inline-code">bgSubtle</code>,{' '}
+                  <code className="md-inline-code">borderColor</code>
+                </Table.Cell>
+                <Table.Cell>
+                  <code className="md-inline-code">blur</code>,{' '}
+                  <code className="md-inline-code">borderWidth</code>,{' '}
+                  <code className="md-inline-code">shadow</code>,{' '}
+                  <code className="md-inline-code">innerGlow</code>
+                </Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
+                  <code className="md-inline-code">shadows</code>
+                </Table.Cell>
+                <Table.Cell>
+                  All seven, including the <code className="md-inline-code">ring</code> offset
+                  colour
+                </Table.Cell>
+                <Table.Cell>—</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
+                  <code className="md-inline-code">charts</code>
+                </Table.Cell>
+                <Table.Cell>All eight series</Table.Cell>
+                <Table.Cell>—</Table.Cell>
+              </Table.Row>
+              <Table.Row>
+                <Table.Cell>
+                  <code className="md-inline-code">spacing</code>,{' '}
+                  <code className="md-inline-code">radii</code>, typography
+                </Table.Cell>
+                <Table.Cell>—</Table.Cell>
+                <Table.Cell>All tokens</Table.Cell>
+              </Table.Row>
+            </Table.Body>
+          </Table>
+        </div>
+
+        <h3 className="md-h3">No flash in Next.js</h3>
+        <p className="md-p">
+          The class must be on <code className="md-inline-code">&lt;html&gt;</code> before first
+          paint. <code className="md-inline-code">next-themes</code> does this: it adds an inline
+          script that reads the stored choice, or the OS setting, and sets the class before the page
+          renders. You need no client wrapper around the app.
+        </p>
+
+        <CodeBlock>{`// app/layout.tsx
+import '@matix/components/globals.css';
+import '@matix/tokens/appearance.css';
+import { ThemeProvider } from 'next-themes';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    // The server HTML has no class. The script adds it before hydration.
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          {children}
+        </ThemeProvider>
+      </body>
+    </html>
+  );
+}
+`}</CodeBlock>
+
+        <CodeBlock>{`// components/appearance-toggle.tsx
 'use client';
 
-import { useState } from 'react';
-import * as stylex from '@stylexjs/stylex';
-import { forceDark } from '../tokens/force-dark.stylex';
+import { useTheme } from 'next-themes';
+import { Button } from '@matix/components/button';
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [isDark, setIsDark] = useState(false);
-
+export function AppearanceToggle() {
+  const { resolvedTheme, setTheme } = useTheme();
   return (
-    <div {...stylex.props(isDark && forceDark)}>
-      <button onClick={() => setIsDark((d) => !d)}>
-        Toggle {isDark ? 'light' : 'dark'} mode
-      </button>
-      {children}
-    </div>
+    <Button variant="ghost" onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}>
+      Toggle appearance
+    </Button>
   );
 }
 `}</CodeBlock>
 
         <p className="md-p">
-          When <code className="md-inline-code">isDark</code> is{' '}
-          <code className="md-inline-code">false</code>, the element has no theme applied and CSS
-          media queries determine the color scheme as usual. When{' '}
-          <code className="md-inline-code">isDark</code> is{' '}
-          <code className="md-inline-code">true</code>, the{' '}
-          <code className="md-inline-code">forceDark</code> theme overrides all color tokens to dark
-          values — even on a light-mode OS.
+          Without <code className="md-inline-code">next-themes</code>, write the same script
+          yourself. Keep it inline in <code className="md-inline-code">&lt;head&gt;</code>, so it
+          runs before first paint:
         </p>
 
+        <CodeBlock>{`// app/layout.tsx
+const appearanceScript = \`try {
+  var a = localStorage.getItem('appearance');
+  if (a === 'dark' || a === 'light') document.documentElement.classList.add(a);
+} catch (e) {}\`;
+
+<html lang="en" suppressHydrationWarning>
+  <head>
+    <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
+  </head>
+  ...
+</html>
+
+// The toggle
+function setAppearance(next: 'light' | 'dark') {
+  document.documentElement.classList.remove('light', 'dark');
+  document.documentElement.classList.add(next);
+  localStorage.setItem('appearance', next);
+}
+`}</CodeBlock>
+
+        <h3 className="md-h3">Themes and a manual toggle</h3>
         <p className="md-p">
-          To persist the user's preference, write it to{' '}
-          <code className="md-inline-code">localStorage</code> and initialize from it:
+          The token half of the bundled themes (Swiss, Modern, Liquid Glass, Skeuomorphic,
+          Claymorphic) follows the class. Their <code className="md-inline-code">--mtx-*</code> hook
+          stylesheets switch on{' '}
+          <code className="md-inline-code">data-appearance=&quot;dark&quot;</code> only. With one of
+          these themes, use the attribute:{' '}
+          <code className="md-inline-code">
+            &lt;ThemeProvider attribute=&quot;data-appearance&quot;&gt;
+          </code>
+          .
+        </p>
+        <p className="md-p">
+          A <code className="md-inline-code">[DARK]</code> branch in your own{' '}
+          <code className="md-inline-code">createTheme()</code> follows the OS, not the class. For a
+          manual toggle, keep the appearance out of the theme. Point the theme at your own CSS
+          variables, and set those variables for each appearance in plain CSS:
         </p>
 
-        <CodeBlock>{`// components/theme-provider.tsx (with persistence)
-'use client';
-
-import { useState, useEffect } from 'react';
+        <CodeBlock>{`// brand-theme.stylex.ts
 import * as stylex from '@stylexjs/stylex';
-import { forceDark } from '../tokens/force-dark.stylex';
+import { seeds } from '@matix/tokens/seeds.stylex';
 
-type ColorScheme = 'system' | 'dark' | 'light';
+export const brandSeeds = stylex.createTheme(seeds, {
+  primary: 'var(--brand-primary)',
+});
+`}</CodeBlock>
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [scheme, setScheme] = useState<ColorScheme>('system');
-
-  useEffect(() => {
-    const saved = localStorage.getItem('color-scheme') as ColorScheme | null;
-    if (saved) setScheme(saved);
-  }, []);
-
-  function toggle() {
-    const next: ColorScheme =
-      scheme === 'system' ? 'dark' : scheme === 'dark' ? 'light' : 'system';
-    setScheme(next);
-    localStorage.setItem('color-scheme', next);
+        <CodeBlock>{`/* brand.css */
+:root,
+.light {
+  --brand-primary: #4f46e5;
+}
+.dark {
+  --brand-primary: #818cf8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --brand-primary: #818cf8;
   }
-
-  return (
-    <div {...stylex.props(scheme === 'dark' && forceDark)}>
-      <button onClick={toggle}>
-        Mode: {scheme}
-      </button>
-      {children}
-    </div>
-  );
 }
 `}</CodeBlock>
 
@@ -541,7 +655,8 @@ export const brandTheme = stylex.createTheme(colors, {
             <strong>
               Only <code className="md-inline-code">defineVars</code> tokens are themeable.
             </strong>{' '}
-            Spacing, radii, typography, motion, and z-index use{' '}
+            Seeds, colors, surface, spacing, radii, typography, shadows, and charts are{' '}
+            <code className="md-inline-code">defineVars</code>. Motion and z-index use{' '}
             <code className="md-inline-code">defineConsts</code> and are inlined at compile time.
             You cannot override them with <code className="md-inline-code">createTheme()</code>.
           </li>
@@ -574,7 +689,10 @@ export const brandTheme = stylex.createTheme(colors, {
               <Table.Row>
                 <Table.Cell>Manual dark mode toggle</Table.Cell>
                 <Table.Cell>
-                  <code className="md-inline-code">forceDark</code> theme applied conditionally
+                  <code className="md-inline-code">@matix/tokens/appearance.css</code>, then{' '}
+                  <code className="md-inline-code">class=&quot;dark&quot;</code> or{' '}
+                  <code className="md-inline-code">class=&quot;light&quot;</code> on{' '}
+                  <code className="md-inline-code">&lt;html&gt;</code>
                 </Table.Cell>
               </Table.Row>
               <Table.Row>
