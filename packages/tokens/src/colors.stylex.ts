@@ -209,9 +209,15 @@ export const colors: VarGroup<{
 
   // ─── Borders ───────────────────────────────────────────────────────────────
   // borderFocus uses a 2px outline — 3:1 against bgBase meets WCAG 1.4.11.
+  // border and borderSubtle are decorative dividers, well under 3:1.
+  // borderStrong is the boundary of a control: the unchecked Checkbox and
+  // Radio ring and the off Switch track. WCAG 1.4.11 needs 3:1 there, against
+  // every background a control sits on. zinc-500 gives, light / dark:
+  //   on bgBase / surface.bg   4.8:1 / 4.1:1
+  //   on bgSubtle              4.4:1 / 3.7:1
   border: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
   borderSubtle: { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'CanvasText' },
-  borderStrong: { default: '#a1a1aa', [DARK]: '#52525b', [HC]: 'CanvasText' },
+  borderStrong: { default: '#71717a', [DARK]: '#71717a', [HC]: 'CanvasText' },
   borderFocus: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
 
   // ─── Overlays ──────────────────────────────────────────────────────────────

@@ -187,8 +187,12 @@ tinted background, on-color) through `color-mix()` at paint time.
 | Foreground | `fgBase`, `fgSubtle`, `fgMuted`, `fgInverse`                                                                                                               | `#09090b`, `#3f3f46`, `#71717a`, `#fafafa` |
 | Primary    | `primary`, `onPrimary`, `primaryHover`, `primaryActive`                                                                                                    | derived from `seeds.primary`               |
 | Semantic   | `destructive`, `destructiveHover`, `destructiveActive`, `onDestructive`, `destructiveBg`, `success`, `successBg`, `warning`, `warningBg`, `info`, `infoBg` | derived from seeds; `*Bg` is an 8% tint    |
-| Border     | `border`, `borderSubtle`, `borderStrong`, `borderFocus`                                                                                                    | `#e4e4e7`, `#f4f4f5`, `#a1a1aa`, `#18181b` |
+| Border     | `border`, `borderSubtle`, `borderStrong`, `borderFocus`                                                                                                    | `#e4e4e7`, `#f4f4f5`, `#71717a`, `#18181b` |
 | Overlay    | `overlay`                                                                                                                                                  | `rgba(0,0,0,0.5)` (dark `0.75`)            |
+
+`borderStrong` is the boundary of a control: the unchecked Checkbox and Radio ring and the
+off Switch track. It keeps 3:1 against `bgBase`, `bgSubtle`, and `surface.bg` in both
+modes (WCAG 1.4.11). Keep that ratio when you override it.
 
 Pin a derived token (for example `primaryHover`) only when the design needs a value the
 derivation does not produce.
