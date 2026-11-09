@@ -155,9 +155,12 @@ Entries: `line-chart`, `area-chart`, `bar-chart`, `sparkline`, `pie-chart`,
 
 Shared props: `width`, `initialWidth`, `height` (280), `showTooltip`, `showLegend`,
 `animate`, `formatters`, `label`, `showLabel`, `sx`. Cartesian charts take
-`series: { id, label, data }[]` (line/area: `data: { x, y }[]`; bar: `categories` plus
-`data: number[]`). Pie takes `data: { id, label, value }[]` with `innerRadius` for a
-donut. Colors come from `charts.series1..8` tokens through `colorIndex`.
+`series: { id, label, data }[]` (line/area: `data: { x, y }[]`, where `x` is a number, a
+`Date`, or a string category such as a month name; bar: `categories` plus `data: number[]`).
+Area adds `fillOpacity` (a number, or a `[top, bottom]` gradient pair). Bar adds
+`showValueLabels`, `barRadius` (3), and `maxBarSize`. Pie takes
+`data: { id, label, value }[]` with `innerRadius` for a donut. Colors come from
+`charts.series1..8` tokens through `colorIndex`.
 
 ## Tokens
 
@@ -246,7 +249,9 @@ inputs use `md` (extra-small buttons `sm`), cards `lg`, dialogs `xl`.
 
 ### Charts (`charts`, themeable)
 
-`series1` … `series8` plus axis and grid colors.
+`series1` … `series8` only. Chart chrome uses the `colors` tokens: tick labels
+`fgMuted`, the axis line `border`, grid lines `borderSubtle`, and the hover crosshair
+`borderStrong`.
 
 ### Component hooks (`--mtx-*` CSS custom properties)
 
