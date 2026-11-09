@@ -148,6 +148,33 @@ Use the `selected` prop to highlight rows.
 </Table>
 ```
 
+## Plain Headers
+
+By default, headers are small uppercase labels on a tinted band. Set `headerVariant="plain"` for headers in the body font size and color, with no band.
+
+```tsx live=plain-headers
+<Table headerVariant="plain" contained={false}>
+  <Table.Head>
+    <Table.Row hoverable={false}>
+      <Table.Header>Invoice</Table.Header>
+      <Table.Header>Status</Table.Header>
+      <Table.Header>Method</Table.Header>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>INV001</Table.Cell>
+      <Table.Cell>Paid</Table.Cell>
+      <Table.Cell>Credit Card</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
+## Scrolling
+
+Table always renders inside a horizontal scroll container, so a wide table scrolls inside its own box and does not widen the page. `contained={false}` removes only the border and the surface. The scroll container is positioned, so absolutely positioned content in a cell, such as `VisuallyHidden`, stays inside it.
+
 ## Custom Styles
 
 ```tsx live
@@ -177,12 +204,13 @@ const custom = stylex.create({
 
 ### Table
 
-| Prop        | Type           | Default | Description                                                  |
-| ----------- | -------------- | ------- | ------------------------------------------------------------ |
-| `contained` | `boolean`      | `true`  | Wraps the table in a bordered container with rounded corners |
-| `caption`   | `ReactNode`    | —       | Table caption for accessibility                              |
-| `sx`        | `StyleXStyles` | —       | StyleX style override                                        |
-| `children`  | `ReactNode`    | —       | Table sections (Head, Body, Foot)                            |
+| Prop            | Type                   | Default     | Description                                                                         |
+| --------------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------- |
+| `contained`     | `boolean`              | `true`      | Draws a border, a surface, and rounded corners around the scroll container          |
+| `headerVariant` | `'default' \| 'plain'` | `'default'` | `plain` removes the uppercase, the letter spacing, and the tinted band from headers |
+| `caption`       | `ReactNode`            | —           | Table caption for accessibility                                                     |
+| `sx`            | `StyleXStyles`         | —           | StyleX style override                                                               |
+| `children`      | `ReactNode`            | —           | Table sections (Head, Body, Foot)                                                   |
 
 ### Table.Row
 
