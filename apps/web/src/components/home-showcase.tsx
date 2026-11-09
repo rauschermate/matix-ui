@@ -1,6 +1,14 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
+import { useState } from 'react';
+import {
+  createColumnHelper,
+  getCoreRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type SortingState,
+} from '@tanstack/react-table';
 import { KeyRound } from 'lucide-react';
 import { AreaChart } from '@matix/charts/area-chart';
 import { Avatar } from '@matix/components/avatar';
@@ -8,26 +16,19 @@ import { Badge } from '@matix/components/badge';
 import { Button } from '@matix/components/button';
 import { Calendar } from '@matix/components/calendar';
 import { Card } from '@matix/components/card';
+import { DataTable } from '@matix/components/data-table';
 import { Field } from '@matix/components/field';
 import { Input } from '@matix/components/input';
 import { RadioGroup } from '@matix/components/radio-group';
 import { Select } from '@matix/components/select';
 import { Separator } from '@matix/components/separator';
 import { Switch } from '@matix/components/switch';
-import { useToast } from '@matix/components/toast';
 import { styles } from './home-showcase.styles';
-
-const SHARE_URL = 'https://matix.dev/d/q4-roadmap';
 
 const ROLES = [
   { value: 'owner', label: 'Owner' },
   { value: 'editor', label: 'Editor' },
   { value: 'viewer', label: 'Viewer' },
-];
-
-const ACCESS = [
-  { value: 'edit', label: 'Can edit' },
-  { value: 'view', label: 'Can view' },
 ];
 
 const revenue = [
@@ -224,53 +225,68 @@ function Schedule() {
   );
 }
 
-const PEOPLE = [
-  { name: 'Olivia Martin', email: 'olivia@matix.dev', access: 'edit', initials: 'OM' },
-  { name: 'Isabella Nguyen', email: 'isabella@matix.dev', access: 'view', initials: 'IN' },
+interface Payment {
+  id: string;
+  customer: string;
+  status: 'Paid' | 'Pending' | 'Failed';
+  amount: number;
+}
+
+const PAYMENTS: Payment[] = [
+  { id: 'p1', customer: 'Ava Lee', status: 'Paid', amount: 1999 },
+  { id: 'p2', customer: 'Noah Kim', status: 'Pending', amount: 39 },
+  { id: 'p3', customer: 'Mia Chen', status: 'Paid', amount: 299 },
+  { id: 'p4', customer: 'Leo Park', status: 'Failed', amount: 99 },
+  { id: 'p5', customer: 'Zoe Diaz', status: 'Paid', amount: 450 },
 ];
 
-function Share() {
-  const { toast } = useToast();
+const STATUS_VARIANT = { Paid: 'success', Pending: 'info', Failed: 'destructive' } as const;
+
+const currency = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+
+const paymentColumn = createColumnHelper<Payment>();
+
+const PAYMENT_COLUMNS = [
+  paymentColumn.accessor('customer', { header: 'Name' }),
+  paymentColumn.accessor('status', {
+    header: 'Status',
+    enableSorting: false,
+    cell: (info) => (
+      <Badge variant={STATUS_VARIANT[info.getValue()]} size="sm">
+        {info.getValue()}
+      </Badge>
+    ),
+  }),
+  paymentColumn.accessor('amount', {
+    header: () => <div {...stylex.props(styles.numeric)}>Amount</div>,
+    enableSorting: false,
+    cell: (info) => <div {...stylex.props(styles.numeric)}>{currency.format(info.getValue())}</div>,
+  }),
+];
+
+function Payments() {
+  const [sorting, setSorting] = useState<SortingState>([]);
+  const table = useReactTable({
+    data: PAYMENTS,
+    columns: PAYMENT_COLUMNS,
+    state: { sorting },
+    onSortingChange: setSorting,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+  });
+
   return (
     <Card>
       <Card.Header>
-        <Card.Title>Share this document</Card.Title>
-        <Card.Description>Anyone with the link can view it.</Card.Description>
+        <Card.Title>Recent payments</Card.Title>
+        <Card.Description>You received 5 payments this week.</Card.Description>
       </Card.Header>
-      <Card.Body sx={styles.stack}>
-        <div {...stylex.props(styles.copyRow)}>
-          <div {...stylex.props(styles.copyInput)}>
-            <Input readOnly value={SHARE_URL} aria-label="Share link" />
-          </div>
-          <Button
-            variant="outline"
-            onClick={() => {
-              void navigator.clipboard?.writeText(SHARE_URL);
-              toast({ title: 'Link copied', variant: 'success' });
-            }}
-          >
-            Copy
-          </Button>
-        </div>
-        <Separator />
-        <div {...stylex.props(styles.stackTight)}>
-          <span {...stylex.props(styles.rowTitle)}>People with access</span>
-          {PEOPLE.map((person) => (
-            <div key={person.email} {...stylex.props(styles.row)}>
-              <Avatar fallback={person.initials} alt={person.name} />
-              <div {...stylex.props(styles.rowText)}>
-                <span {...stylex.props(styles.rowTitle)}>{person.name}</span>
-                <span {...stylex.props(styles.rowMeta)}>{person.email}</span>
-              </div>
-              <Select
-                options={ACCESS}
-                defaultValue={person.access}
-                aria-label={`Access for ${person.name}`}
-                sx={styles.roleSelect}
-              />
-            </div>
-          ))}
-        </div>
+      <Card.Body>
+        <DataTable table={table} />
       </Card.Body>
     </Card>
   );
@@ -291,7 +307,7 @@ export function HomeShowcase() {
         </div>
         <div {...stylex.props(styles.column, styles.columnWide)}>
           <Schedule />
-          <Share />
+          <Payments />
         </div>
       </div>
     </section>

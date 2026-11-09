@@ -50,12 +50,6 @@ export const styles = stylex.create({
     gap: spacing['4'],
   },
 
-  stackTight: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: spacing['3'],
-  },
-
   pair: {
     display: 'grid',
     gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
@@ -148,14 +142,9 @@ export const styles = stylex.create({
     backgroundColor: 'transparent',
   },
 
-  copyRow: {
-    display: 'flex',
-    gap: spacing['2'],
-  },
-
-  copyInput: {
-    flex: 1,
-    minWidth: 0,
+  numeric: {
+    textAlign: 'end',
+    fontVariantNumeric: 'tabular-nums',
   },
 
   footerEnd: {
