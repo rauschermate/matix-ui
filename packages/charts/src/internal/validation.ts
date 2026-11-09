@@ -1,4 +1,4 @@
-import type { ChartDatum, ChartSeries } from '../core/types';
+import type { ChartDatum, ChartSeries, ChartX } from '../core/types';
 import type { SankeyLinkInput, SankeyNodeInput } from '../core/sankey';
 
 type MatrixSeries = { id: string; data: readonly (number | null)[] };
@@ -29,20 +29,21 @@ export function validateCartesianData(
 
   const ids = new Set<string>();
   const firstSeries = series[0];
-  let expectedKind: 'number' | 'date' | undefined;
+  let expectedKind: XKind | undefined;
   for (const item of series) {
     if (ids.has(item.id)) warn(chart, `series id "${item.id}" is duplicated.`);
     ids.add(item.id);
 
     let previousX = -Infinity;
-    let seriesKind: 'number' | 'date' | undefined;
+    let seriesKind: XKind | undefined;
+    const categories = new Set<string>();
     let warnedKind = false;
     let warnedOrder = false;
     let warnedX = false;
     let warnedY = false;
     for (let index = 0; index < item.data.length; index++) {
       const point = item.data[index];
-      const kind = point.x instanceof Date ? 'date' : 'number';
+      const kind = xKind(point.x);
       seriesKind ??= kind;
       expectedKind ??= kind;
       if (!warnedKind && (kind !== seriesKind || kind !== expectedKind)) {
@@ -50,16 +51,24 @@ export function validateCartesianData(
         warnedKind = true;
       }
 
-      const x = point.x instanceof Date ? point.x.getTime() : point.x;
-      if (!Number.isFinite(x)) {
-        if (!warnedX) warn(chart, `series "${item.id}" has a non-finite x at index ${index}.`);
-        warnedX = true;
-      } else {
-        if (!warnedOrder && x < previousX) {
-          warn(chart, `series "${item.id}" is not sorted by ascending x at index ${index}.`);
+      if (typeof point.x === 'string') {
+        if (categories.has(point.x) && !warnedOrder) {
+          warn(chart, `series "${item.id}" repeats the x category "${point.x}" at index ${index}.`);
           warnedOrder = true;
         }
-        previousX = x;
+        categories.add(point.x);
+      } else {
+        const x = point.x instanceof Date ? point.x.getTime() : point.x;
+        if (!Number.isFinite(x)) {
+          if (!warnedX) warn(chart, `series "${item.id}" has a non-finite x at index ${index}.`);
+          warnedX = true;
+        } else {
+          if (!warnedOrder && x < previousX) {
+            warn(chart, `series "${item.id}" is not sorted by ascending x at index ${index}.`);
+            warnedOrder = true;
+          }
+          previousX = x;
+        }
       }
 
       if (point.y != null && !Number.isFinite(point.y) && !warnedY) {
@@ -76,8 +85,8 @@ export function validateCartesianData(
         );
       } else {
         for (let index = 0; index < item.data.length; index++) {
-          const expected = numericX(firstSeries.data[index].x);
-          if (numericX(item.data[index].x) !== expected) {
+          const expected = comparableX(firstSeries.data[index].x);
+          if (comparableX(item.data[index].x) !== expected) {
             warn(chart, `series "${item.id}" is not x-aligned at index ${index}.`);
             break;
           }
@@ -180,6 +189,13 @@ export function validateSankeyData(
   }
 }
 
-function numericX(value: number | Date): number {
+type XKind = 'number' | 'date' | 'category';
+
+function xKind(value: ChartX): XKind {
+  if (value instanceof Date) return 'date';
+  return typeof value === 'string' ? 'category' : 'number';
+}
+
+function comparableX(value: ChartX): number | string {
   return value instanceof Date ? value.getTime() : value;
 }

@@ -181,12 +181,19 @@ export function seriesAccessibleData(
             seriesId: item.id,
             index,
           })}:`,
-          formatChartX(
-            point.x,
-            formatters,
-            { location: 'accessibility', axis: 'x', seriesId: item.id, index },
-            (value) => (value instanceof Date ? value.toLocaleString() : formatValue(value)),
-          ),
+          typeof point.x === 'string'
+            ? formatChartCategory(point.x, formatters, {
+                location: 'accessibility',
+                axis: 'x',
+                seriesId: item.id,
+                index,
+              })
+            : formatChartX(
+                point.x,
+                formatters,
+                { location: 'accessibility', axis: 'x', seriesId: item.id, index },
+                (value) => (value instanceof Date ? value.toLocaleString() : formatValue(value)),
+              ),
           point.y == null
             ? 'No value'
             : `${formatChartValue(point.y, formatters, {

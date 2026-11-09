@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { estimateTextWidth } from './layout';
 import type { PlotRect } from './layout';
 import { styles } from './chart.styles';
 
@@ -8,8 +9,22 @@ export interface TickLabel {
   label: string;
 }
 
-/** Bottom axis: baseline + tick labels. Pure SVG output, server-safe. */
-export function XAxis({ plot, ticks }: { plot: PlotRect; ticks: readonly TickLabel[] }) {
+/**
+ * Bottom axis: baseline + tick labels. Pure SVG output, server-safe.
+ *
+ * A label centred on a tick near the svg edge would cross the edge, and
+ * the svg clips it. Such a label anchors to the edge instead. `width` is
+ * the svg width.
+ */
+export function XAxis({
+  plot,
+  ticks,
+  width,
+}: {
+  plot: PlotRect;
+  ticks: readonly TickLabel[];
+  width: number;
+}) {
   const y = plot.top + plot.height;
   return (
     <g aria-hidden="true">
@@ -20,19 +35,33 @@ export function XAxis({ plot, ticks }: { plot: PlotRect; ticks: readonly TickLab
         y2={y}
         {...stylex.props(styles.axisLine)}
       />
-      {ticks.map((tick) => (
-        <text
-          key={tick.position}
-          x={tick.position}
-          y={y + 16}
-          textAnchor="middle"
-          {...stylex.props(styles.axisTick)}
-        >
-          {tick.label}
-        </text>
-      ))}
+      {ticks.map((tick) => {
+        const { x, anchor } = edgeAnchor(tick, width);
+        return (
+          <text
+            key={tick.position}
+            x={x}
+            y={y + 16}
+            textAnchor={anchor}
+            {...stylex.props(styles.axisTick)}
+          >
+            {tick.label}
+          </text>
+        );
+      })}
     </g>
   );
+}
+
+/** Where to draw a centred x tick label so that it stays inside `[0, width]`. */
+export function edgeAnchor(
+  tick: TickLabel,
+  width: number,
+): { x: number; anchor: 'start' | 'middle' | 'end' } {
+  const half = estimateTextWidth(tick.label) / 2;
+  if (tick.position + half > width) return { x: width, anchor: 'end' };
+  if (tick.position - half < 0) return { x: 0, anchor: 'start' };
+  return { x: tick.position, anchor: 'middle' };
 }
 
 /** Left axis: right-aligned tick labels, no axis line (grid carries it). */

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   bisectNearest,
+  categoryXs,
   downsampleIndices,
   downsampleSharedIndices,
   hasDateX,
@@ -33,7 +34,50 @@ describe('hasDateX', () => {
   it('detects Date x values', () => {
     expect(hasDateX([{ id: 'a', data: [{ x: new Date(), y: 1 }] }])).toBe(true);
     expect(hasDateX([{ id: 'a', data: [{ x: 1, y: 1 }] }])).toBe(false);
+    expect(hasDateX([{ id: 'a', data: [{ x: 'Jan', y: 1 }] }])).toBe(false);
     expect(hasDateX([{ id: 'a', data: [] }])).toBe(false);
+  });
+});
+
+describe('category x values', () => {
+  it('collects string x values in order of first use across series', () => {
+    expect(
+      categoryXs([
+        {
+          id: 'a',
+          data: [
+            { x: 'Jan', y: 1 },
+            { x: 'Feb', y: 2 },
+          ],
+        },
+        {
+          id: 'b',
+          data: [
+            { x: 'Jan', y: 3 },
+            { x: 'Mar', y: 4 },
+          ],
+        },
+      ]),
+    ).toEqual(['Jan', 'Feb', 'Mar']);
+  });
+
+  it('returns null for numeric and Date x values', () => {
+    expect(categoryXs([{ id: 'a', data: [{ x: 1, y: 1 }] }])).toBeNull();
+    expect(categoryXs([{ id: 'a', data: [{ x: new Date(0), y: 1 }] }])).toBeNull();
+  });
+
+  it('maps string x values to their category position', () => {
+    const categories = new Map([
+      ['Jan', 0],
+      ['Feb', 1],
+      ['Mar', 2],
+    ]);
+    const data = [
+      { x: 'Jan', y: 1 },
+      { x: 'Mar', y: 3 },
+    ];
+    expect(toColumnar(data, categories).xs).toEqual([0, 2]);
+    expect(toColumnar(data).xs).toEqual([0, 1]);
   });
 });
 

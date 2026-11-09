@@ -323,7 +323,7 @@ function BarChartInner({
           {showGrid && (
             <Grid plot={plot} ticks={horizontal ? xTicks : yTicks} axis={horizontal ? 'x' : 'y'} />
           )}
-          {showXAxis && <XAxis plot={plot} ticks={xTicks} />}
+          {showXAxis && <XAxis plot={plot} ticks={xTicks} width={width} />}
           {showYAxis && <YAxis plot={plot} ticks={yTicks} />}
           {showTooltip && hoverIndex != null && (
             <rect

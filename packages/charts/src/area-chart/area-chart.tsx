@@ -245,7 +245,7 @@ function AreaChartInner({
           {...(showTooltip ? handlers : {})}
         >
           {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
-          {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
+          {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} width={width} />}
           {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
           <defs>
