@@ -1,9 +1,19 @@
 'use client';
 
+import * as stylex from '@stylexjs/stylex';
 import { Dialog } from '@matix/components/dialog';
 import { Button } from '@matix/components/button';
 import { Input } from '@matix/components/input';
 import { Form } from '@matix/components/form';
+import { Field } from '@matix/components/field';
+import { Select } from '@matix/components/select';
+import { styles } from './dialog.styles';
+
+const roles = [
+  { value: 'viewer', label: 'Viewer' },
+  { value: 'editor', label: 'Editor' },
+  { value: 'admin', label: 'Admin' },
+];
 
 export function DialogDefault() {
   return (
@@ -47,10 +57,15 @@ export function DialogWithForm() {
           <Dialog.Title>Edit Profile</Dialog.Title>
           <Dialog.Description>Make changes to your profile here.</Dialog.Description>
           <Form onSubmit={(e) => e.preventDefault()}>
-            <Input placeholder="Name" />
-            <Input placeholder="Email" type="email" />
-            <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
-              <Button type="submit" variant="solid" size="sm">
+            <Field label="Name">
+              <Input placeholder="Ada Lovelace" />
+            </Field>
+            <Field label="Role">
+              <Select options={roles} defaultValue="editor" />
+            </Field>
+            <div {...stylex.props(styles.footer)}>
+              <Dialog.Close render={<Button variant="outline" size="sm" />}>Cancel</Dialog.Close>
+              <Button type="submit" size="sm">
                 Save
               </Button>
             </div>
@@ -61,16 +76,25 @@ export function DialogWithForm() {
   );
 }
 export const DialogWithFormCode = `<Dialog.Root>
-  <Dialog.Trigger>Edit Profile</Dialog.Trigger>
+  <Dialog.Trigger render={<Button variant="outline" />}>Edit Profile</Dialog.Trigger>
   <Dialog.Portal>
     <Dialog.Backdrop />
     <Dialog.Popup>
+      <Dialog.Close />
       <Dialog.Title>Edit Profile</Dialog.Title>
       <Dialog.Description>Make changes to your profile here.</Dialog.Description>
       <Form onSubmit={(e) => e.preventDefault()}>
-        <Input placeholder="Name" />
-        <Input placeholder="Email" type="email" />
-        <Button type="submit">Save</Button>
+        <Field label="Name">
+          <Input placeholder="Ada Lovelace" />
+        </Field>
+        <Field label="Role">
+          <Select options={roles} defaultValue="editor" />
+        </Field>
+        <div {...stylex.props(styles.footer)}>
+          {/* With render, Close drops the corner X styles */}
+          <Dialog.Close render={<Button variant="outline" size="sm" />}>Cancel</Dialog.Close>
+          <Button type="submit" size="sm">Save</Button>
+        </div>
       </Form>
     </Dialog.Popup>
   </Dialog.Portal>
