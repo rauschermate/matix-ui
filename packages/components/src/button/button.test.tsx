@@ -125,4 +125,40 @@ describe('Button', () => {
     );
     expect(ref).not.toBeNull();
   });
+
+  it('keeps the link role when it renders a link', async () => {
+    const { container } = render(
+      <Button nativeButton={false} render={<a href="/docs" />}>
+        Docs
+      </Button>,
+    );
+    const link = screen.getByRole('link', { name: 'Docs' });
+    expect(link.tagName).toBe('A');
+    expect(link.hasAttribute('role')).toBe(false);
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('infers nativeButton={false} from a link render', () => {
+    render(<Button render={<a href="/docs" />}>Docs</Button>);
+    expect(screen.getByRole('link', { name: 'Docs' }).hasAttribute('role')).toBe(false);
+  });
+
+  it('keeps an explicit role on a link render', () => {
+    render(
+      <Button role="menuitem" render={<a href="/docs" />}>
+        Docs
+      </Button>,
+    );
+    expect(screen.getByRole('menuitem', { name: 'Docs' })).toBeDefined();
+  });
+
+  it('keeps role="button" on a non-link render', () => {
+    render(
+      <Button nativeButton={false} render={<span />}>
+        Span
+      </Button>,
+    );
+    expect(screen.getByRole('button', { name: 'Span' }).tagName).toBe('SPAN');
+  });
 });
