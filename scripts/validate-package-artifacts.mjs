@@ -172,6 +172,27 @@ for (const packageName of packageNames) {
     `${manifest.name} CSS references StyleX variables it never defines`,
   );
 
+  // The appearance stylesheet is generated from a separate compile. If its
+  // names drift from globals.css, the toggle sets variables nothing reads.
+  if (packageName === 'tokens') {
+    const appearance = readFileSync(path.join(packageRoot, 'dist/appearance.css'), 'utf8');
+    const strayVariables = [...cssVariableDefinitions(appearance)].filter(
+      (variable) => !definedVariables.has(variable),
+    );
+    assert.deepEqual(
+      strayVariables,
+      [],
+      `${manifest.name} appearance.css sets StyleX variables that globals.css never defines`,
+    );
+    const definedClasses = cssClassNames(css);
+    const strayClasses = [...cssClassNames(appearance)].filter((name) => !definedClasses.has(name));
+    assert.deepEqual(
+      strayClasses,
+      [],
+      `${manifest.name} appearance.css targets theme classes that globals.css never defines`,
+    );
+  }
+
   const classNames = cssClassNames(css);
   for (const file of distFiles.filter((candidate) => candidate.endsWith('.js'))) {
     const js = readFileSync(file, 'utf8');
