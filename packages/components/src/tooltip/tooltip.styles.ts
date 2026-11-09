@@ -4,6 +4,7 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
+import { zIndex } from '@matix/tokens/z-index.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -19,11 +20,11 @@ const tooltipOut = stylex.keyframes({
 
 export const styles = stylex.create({
   positioner: {
-    zIndex: 60,
+    zIndex: zIndex.tooltip,
   },
 
   popup: {
-    zIndex: 60,
+    zIndex: zIndex.tooltip,
     backgroundColor: colors.bgInverse,
     color: colors.fgInverse,
     fontSize: fontSize.xs,

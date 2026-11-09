@@ -96,6 +96,7 @@ export const hooks: {
   progressBackdropFilter: string;
   progressImage: string;
   progressShadow: string;
+  overlayBackdropFilter: string;
 } = stylex.defineConsts({
   // ── Button ──
   btnBackdropFilter: '--mtx-btn-backdrop-filter',
@@ -179,4 +180,6 @@ export const hooks: {
   progressBackdropFilter: '--mtx-progress-backdrop-filter',
   progressImage: '--mtx-progress-image',
   progressShadow: '--mtx-progress-shadow',
+  // ── Modal backdrop (Dialog, AlertDialog, Drawer) ──
+  overlayBackdropFilter: '--mtx-overlay-backdrop-filter',
 });

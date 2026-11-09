@@ -5,6 +5,7 @@ import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
+import { zIndex } from '@matix/tokens/z-index.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -20,11 +21,11 @@ const menuOut = stylex.keyframes({
 
 export const styles = stylex.create({
   positioner: {
-    zIndex: 50,
+    zIndex: zIndex.popover,
   },
 
   popup: {
-    zIndex: 50,
+    zIndex: zIndex.popover,
     minWidth: '160px',
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
