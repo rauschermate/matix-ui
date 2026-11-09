@@ -1076,6 +1076,7 @@ h4 {
   flex: 1;
   min-width: 0;
   max-width: 800px;
+  margin-inline: auto;
   padding: 40px 48px 120px;
 }
 
