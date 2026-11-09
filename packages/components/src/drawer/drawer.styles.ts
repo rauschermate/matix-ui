@@ -73,6 +73,7 @@ export const styles = stylex.create({
 
   popupBase: {
     position: 'fixed',
+    boxSizing: 'border-box',
     zIndex: zIndex.modal,
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,

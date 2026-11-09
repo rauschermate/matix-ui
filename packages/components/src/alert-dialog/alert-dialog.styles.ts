@@ -41,6 +41,7 @@ export const styles = stylex.create({
 
   popup: {
     position: 'fixed',
+    boxSizing: 'border-box',
     top: '50%',
     left: '50%',
     translate: '-50% -50%',

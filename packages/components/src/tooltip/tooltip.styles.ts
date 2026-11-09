@@ -25,6 +25,7 @@ export const styles = stylex.create({
 
   popup: {
     zIndex: zIndex.tooltip,
+    boxSizing: 'border-box',
     backgroundColor: colors.bgInverse,
     color: colors.fgInverse,
     fontSize: fontSize.xs,

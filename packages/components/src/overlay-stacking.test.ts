@@ -86,4 +86,25 @@ describe('overlay stacking', () => {
       await zIndexOf('./tooltip/tooltip.styles.ts', stylex.props(tooltip.popup).className),
     ).toBe(TOOLTIP);
   });
+
+  // Without an app CSS reset, width limits plus padding would make the popups wider.
+  it.each([
+    ['dialog', './dialog/dialog.styles.ts', stylex.props(dialog.popup).className],
+    [
+      'alert-dialog',
+      './alert-dialog/alert-dialog.styles.ts',
+      stylex.props(alertDialog.popup).className,
+    ],
+    ['drawer', './drawer/drawer.styles.ts', stylex.props(drawer.popupBase).className],
+    ['popover', './popover/popover.styles.ts', stylex.props(popover.popup).className],
+    ['menu', './menu/menu.styles.ts', stylex.props(menu.popup).className],
+    ['tooltip', './tooltip/tooltip.styles.ts', stylex.props(tooltip.popup).className],
+  ])('%s popup uses border-box sizing', async (_, file, className = '') => {
+    const rules = await stylexRules(require.resolve(file));
+    const css = className
+      .split(' ')
+      .map((name) => rules.get(name) ?? '')
+      .join('\n');
+    expect(css).toContain('box-sizing:border-box');
+  });
 });

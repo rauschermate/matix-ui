@@ -26,6 +26,7 @@ export const styles = stylex.create({
 
   popup: {
     zIndex: zIndex.popover,
+    boxSizing: 'border-box',
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
     backdropFilter: surface.blur,
