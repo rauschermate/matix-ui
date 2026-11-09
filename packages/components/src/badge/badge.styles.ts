@@ -51,6 +51,11 @@ export const styles = stylex.create({
     color: colors.success,
     borderColor: colors.successBg,
   },
+  warning: {
+    backgroundColor: colors.warningBg,
+    color: colors.warning,
+    borderColor: colors.warningBg,
+  },
   info: {
     backgroundColor: colors.infoBg,
     color: colors.info,

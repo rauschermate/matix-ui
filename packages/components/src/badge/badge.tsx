@@ -1,23 +1,24 @@
 // No "use client" directive — this is a server component
 
+import type { HTMLAttributes, ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './badge.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-type BadgeVariant = 'solid' | 'outline' | 'soft' | 'success' | 'info' | 'destructive';
+type BadgeVariant = 'solid' | 'outline' | 'soft' | 'success' | 'warning' | 'info' | 'destructive';
 type BadgeSize = 'sm' | 'md' | 'lg';
 
-interface BadgeProps {
+interface BadgeProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'style'> {
   variant?: BadgeVariant;
   size?: BadgeSize;
   /**
    * Leading icon. Pair with children for an icon + text badge, or omit children
    * for an icon-only badge (pass `aria-label` so it stays accessible).
    */
-  icon?: React.ReactNode;
-  children?: React.ReactNode;
+  icon?: ReactNode;
+  children?: ReactNode;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
   /** Accessible label — required when rendering an icon-only badge. */
