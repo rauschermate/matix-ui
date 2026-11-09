@@ -55,27 +55,27 @@ with the master table in `02-tokens-and-themes.md` § A2. Common shapes:
 
 ## Authoring model → StyleX
 
-| Emotion / styled-components                       | StyleX                                                                                                           |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `const Box = styled.div\`padding: 8px;\``         | `const styles = stylex.create({ box: { padding: spacing['2'] } })` and `<div {...stylex.props(styles.box)}>`     |
-| `styled(Button)` around a bespoke button          | matix `Button` with `sx`                                                                                         |
-| `styled(MatixButton)`                             | never; use `sx`                                                                                                  |
-| `${(p) => p.primary && css\`…\`}`                 | separate keys (`base`, `primary`) composed conditionally: `stylex.props(styles.base, primary && styles.primary)` |
-| `${(p) => p.width}px` (dynamic values)            | dynamic style: `stylex.create({ w: (px: number) => ({ width: px }) })`                                           |
-| `css` prop / `css\`…\``                           | `stylex.props(...)` on your elements; `sx` on matix components                                                   |
-| `keyframes\`…\``                                  | `stylex.keyframes({ from: {…}, to: {…} })`                                                                       |
-| `Global` / `createGlobalStyle`                    | a static `global.css` file (StyleX has no global API). Keep only resets and `@font-face`                         |
-| `useTheme()` / `${({ theme }) => theme.colors.x}` | import tokens: `colors.x`                                                                                        |
-| `& > span`, `&:hover .icon`, `${Other}:hover &`   | not supported. Style the child element itself; for hover-parent effects use `:hover` on the child or restructure |
-| `&:hover`, `&:focus-visible`, `&:disabled`        | per-property conditions: `{ color: { default: a, ':hover': b } }`                                                |
-| `@media (min-width: 768px) { … }`                 | per-property: `{ padding: { default: x, '@media (min-width: 768px)': y } }`                                      |
-| `attrs({ type: 'button' })`                       | plain props                                                                                                      |
-| `as="a"` / `forwardedAs`                          | render the right element yourself; matix parts use `render`                                                      |
-| `shouldForwardProp`, transient `$props`           | not needed                                                                                                       |
-| `withComponent`                                   | not needed                                                                                                       |
-| Stitches `variants: { size: { sm: {…} } }`        | one key per variant value, composed by prop                                                                      |
-| styled-system props (`<Box p={2} bg="primary">`)  | `stylex.create` per usage; no prop-driven styling                                                                |
-| Theme UI `sx={{ p: 2 }}`                          | `stylex.create`; matix `sx` is compiled, not a runtime object                                                    |
+| Emotion / styled-components                       | StyleX                                                                                                                                         |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `const Box = styled.div\`padding: 8px;\``         | `const styles = stylex.create({ box: { paddingBlock: spacing['2'], paddingInline: spacing['2'] } })` and `<div {...stylex.props(styles.box)}>` |
+| `styled(Button)` around a bespoke button          | matix `Button` with `sx`                                                                                                                       |
+| `styled(MatixButton)`                             | never; use `sx`                                                                                                                                |
+| `${(p) => p.primary && css\`…\`}`                 | separate keys (`base`, `primary`) composed conditionally: `stylex.props(styles.base, primary && styles.primary)`                               |
+| `${(p) => p.width}px` (dynamic values)            | dynamic style: `stylex.create({ w: (px: number) => ({ width: px }) })`                                                                         |
+| `css` prop / `css\`…\``                           | `stylex.props(...)` on your elements; `sx` on matix components                                                                                 |
+| `keyframes\`…\``                                  | `stylex.keyframes({ from: {…}, to: {…} })`                                                                                                     |
+| `Global` / `createGlobalStyle`                    | a static `global.css` file (StyleX has no global API). Keep only resets and `@font-face`                                                       |
+| `useTheme()` / `${({ theme }) => theme.colors.x}` | import tokens: `colors.x`                                                                                                                      |
+| `& > span`, `&:hover .icon`, `${Other}:hover &`   | not supported. Style the child element itself; for hover-parent effects use `:hover` on the child or restructure                               |
+| `&:hover`, `&:focus-visible`, `&:disabled`        | per-property conditions: `{ color: { default: a, ':hover': b } }`                                                                              |
+| `@media (min-width: 768px) { … }`                 | per-property: `{ paddingInline: { default: x, '@media (min-width: 768px)': y } }`                                                              |
+| `attrs({ type: 'button' })`                       | plain props                                                                                                                                    |
+| `as="a"` / `forwardedAs`                          | render the right element yourself; matix parts use `render`                                                                                    |
+| `shouldForwardProp`, transient `$props`           | not needed                                                                                                                                     |
+| `withComponent`                                   | not needed                                                                                                                                     |
+| Stitches `variants: { size: { sm: {…} } }`        | one key per variant value, composed by prop                                                                                                    |
+| styled-system props (`<Box p={2} bg="primary">`)  | `stylex.create` per usage; no prop-driven styling                                                                                              |
+| Theme UI `sx={{ p: 2 }}`                          | `stylex.create`; matix `sx` is compiled, not a runtime object                                                                                  |
 
 StyleX rules that differ from CSS-in-JS habits:
 

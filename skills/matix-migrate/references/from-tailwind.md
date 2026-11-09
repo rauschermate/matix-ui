@@ -116,34 +116,41 @@ DaisyUI / Flowbite class kits: `btn btn-primary` → `Button`, `btn-outline` →
 Translate each class string to a `stylex.create` block. Keep the tokens; drop the
 utilities.
 
-| Tailwind                                                                       | StyleX                                                                                                                                       |
-| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `flex items-center justify-between gap-2`                                      | `{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: spacing['2'] }`                                              |
-| `flex-col`, `flex-1`, `shrink-0`                                               | `flexDirection: 'column'`, `flex: 1`, `flexShrink: 0`                                                                                        |
-| `grid grid-cols-3 gap-4`                                                       | `{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: spacing['4'] }`                                                   |
-| `p-4`, `px-3`, `py-2`, `pt-1`                                                  | `padding: spacing['4']`, `paddingInline: spacing['3']`, `paddingBlock: spacing['2']`, `paddingTop: spacing['1']`                             |
-| `m-2`, `mx-auto`, `-mt-1`                                                      | `margin: spacing['2']`, `marginInline: 'auto'`, `marginTop: \`calc(-1 * ${spacing['1']})\``                                                  |
-| `w-full`, `max-w-md`, `h-10`, `size-6`                                         | `width: '100%'`, `maxWidth: '28rem'`, `height: spacing['10']`, `width/height: spacing['6']`                                                  |
-| `text-sm font-medium leading-6`                                                | `fontSize: fontSize.base, fontWeight: fontWeight.medium, lineHeight: lineHeight.normal`                                                      |
-| `text-gray-500`, `text-red-600`                                                | `color: colors.fgMuted`, `color: colors.destructive`                                                                                         |
-| `bg-white`, `bg-gray-50`, `bg-brand-600`                                       | `backgroundColor: colors.bgBase / colors.bgSubtle / colors.primary`                                                                          |
-| `border border-gray-200`                                                       | `borderWidth: '1px', borderStyle: 'solid', borderColor: colors.border`                                                                       |
-| `border-b`, `divide-y`                                                         | `borderBottomWidth: '1px' …`; `divide-y` → border on each child                                                                              |
-| `rounded-md`, `rounded-full`                                                   | `borderRadius: radii.md`, `borderRadius: radii.full`                                                                                         |
-| `shadow-sm`, `shadow-lg`                                                       | `boxShadow: shadows.xs`, `boxShadow: shadows.lg`                                                                                             |
-| `hover:bg-gray-100`                                                            | `backgroundColor: { default: …, ':hover': colors.bgMuted }`                                                                                  |
-| `focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none` | `boxShadow: { default: 'none', ':focus-visible': shadows.ring }, outline: 'none'`                                                            |
-| `disabled:opacity-50 disabled:pointer-events-none`                             | `opacity: { default: 1, ':disabled': 0.5 }, pointerEvents: { default: 'auto', ':disabled': 'none' }`                                         |
-| `md:flex-row`, `lg:grid-cols-4`                                                | `flexDirection: { default: 'column', '@media (min-width: 768px)': 'row' }`                                                                   |
-| `dark:bg-gray-900`                                                             | delete; tokens flip. Custom colors: `[DARK]` branch in a custom token                                                                        |
-| `truncate`                                                                     | `overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'`                                                                         |
-| `sr-only`                                                                      | `VisuallyHidden`                                                                                                                             |
-| `transition-colors duration-150`                                               | `transitionProperty: 'color, background-color, border-color', transitionDuration: '150ms'` (`motion.*` are constants; see `00-matix-api.md`) |
-| `animate-spin`                                                                 | `Spinner` or `stylex.keyframes`                                                                                                              |
-| `group-hover:*`, `peer-*`                                                      | not supported; restructure or use `:hover` on the element itself                                                                             |
-| arbitrary values `w-[320px]`                                                   | literal `width: '320px'`                                                                                                                     |
-| `@apply` in CSS                                                                | a `stylex.create` key                                                                                                                        |
-| `cn(base, cond && 'x')`, `twMerge`, `cva`                                      | `stylex.props(styles.base, cond && styles.x)`; `cva` variants → one key per variant                                                          |
+Write padding and margin as longhands (`paddingBlock`, `paddingInline`, `marginBlock`,
+`marginInline`, or single sides), as the table does. matix components set these
+longhands. StyleX treats `padding` and `margin` as different properties with a lower
+priority, so an `sx` style with `padding` loses to the matix longhand, and the change
+does not show. On the app's own elements a shorthand works, but longhands everywhere
+keep one rule.
+
+| Tailwind                                                                       | StyleX                                                                                                                                             |
+| ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `flex items-center justify-between gap-2`                                      | `{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: spacing['2'] }`                                                    |
+| `flex-col`, `flex-1`, `shrink-0`                                               | `flexDirection: 'column'`, `flex: 1`, `flexShrink: 0`                                                                                              |
+| `grid grid-cols-3 gap-4`                                                       | `{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: spacing['4'] }`                                                         |
+| `p-4`, `px-3`, `py-2`, `pt-1`                                                  | `paddingBlock: spacing['4'], paddingInline: spacing['4']`, `paddingInline: spacing['3']`, `paddingBlock: spacing['2']`, `paddingTop: spacing['1']` |
+| `m-2`, `mx-auto`, `-mt-1`                                                      | `marginBlock: spacing['2'], marginInline: spacing['2']`, `marginInline: 'auto'`, `marginTop: \`calc(-1 * ${spacing['1']})\``                       |
+| `w-full`, `max-w-md`, `h-10`, `size-6`                                         | `width: '100%'`, `maxWidth: '28rem'`, `height: spacing['10']`, `width/height: spacing['6']`                                                        |
+| `text-sm font-medium leading-6`                                                | `fontSize: fontSize.base, fontWeight: fontWeight.medium, lineHeight: lineHeight.normal`                                                            |
+| `text-gray-500`, `text-red-600`                                                | `color: colors.fgMuted`, `color: colors.destructive`                                                                                               |
+| `bg-white`, `bg-gray-50`, `bg-brand-600`                                       | `backgroundColor: colors.bgBase / colors.bgSubtle / colors.primary`                                                                                |
+| `border border-gray-200`                                                       | `borderWidth: '1px', borderStyle: 'solid', borderColor: colors.border`                                                                             |
+| `border-b`, `divide-y`                                                         | `borderBottomWidth: '1px' …`; `divide-y` → border on each child                                                                                    |
+| `rounded-md`, `rounded-full`                                                   | `borderRadius: radii.md`, `borderRadius: radii.full`                                                                                               |
+| `shadow-sm`, `shadow-lg`                                                       | `boxShadow: shadows.xs`, `boxShadow: shadows.lg`                                                                                                   |
+| `hover:bg-gray-100`                                                            | `backgroundColor: { default: …, ':hover': colors.bgMuted }`                                                                                        |
+| `focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:outline-none` | `boxShadow: { default: 'none', ':focus-visible': shadows.ring }, outline: 'none'`                                                                  |
+| `disabled:opacity-50 disabled:pointer-events-none`                             | `opacity: { default: 1, ':disabled': 0.5 }, pointerEvents: { default: 'auto', ':disabled': 'none' }`                                               |
+| `md:flex-row`, `lg:grid-cols-4`                                                | `flexDirection: { default: 'column', '@media (min-width: 768px)': 'row' }`                                                                         |
+| `dark:bg-gray-900`                                                             | delete; tokens flip. Custom colors: `[DARK]` branch in a custom token                                                                              |
+| `truncate`                                                                     | `overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'`                                                                               |
+| `sr-only`                                                                      | `VisuallyHidden`                                                                                                                                   |
+| `transition-colors duration-150`                                               | `transitionProperty: 'color, background-color, border-color', transitionDuration: '150ms'` (`motion.*` are constants; see `00-matix-api.md`)       |
+| `animate-spin`                                                                 | `Spinner` or `stylex.keyframes`                                                                                                                    |
+| `group-hover:*`, `peer-*`                                                      | not supported; restructure or use `:hover` on the element itself                                                                                   |
+| arbitrary values `w-[320px]`                                                   | literal `width: '320px'`                                                                                                                           |
+| `@apply` in CSS                                                                | a `stylex.create` key                                                                                                                              |
+| `cn(base, cond && 'x')`, `twMerge`, `cva`                                      | `stylex.props(styles.base, cond && styles.x)`; `cva` variants → one key per variant                                                                |
 
 ## Cascade
 
