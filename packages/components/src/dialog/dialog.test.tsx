@@ -120,6 +120,8 @@ describe('Dialog', () => {
     );
     const close = screen.getByRole('button', { name: 'Close dialog' });
     expect(rulesFor(close, rules)).toContain('position:absolute');
+    // Without a CSS reset, the UA button padding would shrink the 28px icon box.
+    expect(rulesFor(close, rules)).toMatch(/\{padding:0(px)?\}/);
   });
 
   it('renders a footer Close through `render` without the corner X styles', async () => {

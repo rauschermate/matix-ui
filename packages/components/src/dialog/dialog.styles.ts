@@ -90,6 +90,7 @@ export const styles = stylex.create({
     justifyContent: 'center',
     width: '28px',
     height: '28px',
+    padding: '0px',
     borderRadius: radii.md,
     cursor: 'pointer',
     outline: 'none',
