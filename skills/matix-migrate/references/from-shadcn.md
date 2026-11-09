@@ -101,7 +101,19 @@ export { buttonVariants } from './button-variants'; // keep only if app code imp
 ```
 
 `asChild` has no matix equivalent: convert `<Button asChild><Link/></Button>` call sites
-to `<Button render={<Link href="…" />} nativeButton={false}>`.
+to `<Button render={<Link href="…" />}>`. The link keeps its link role, and Button infers
+`nativeButton={false}`.
+
+shadcn's `destructive` button is a 10% tint with red text. matix's is a solid fill. To
+keep the shadcn look, set the destructive hooks once in `globals.css`:
+
+```css
+:root {
+  --mtx-btn-destructive-bg: color-mix(in oklab, #dc2626 10%, transparent);
+  --mtx-btn-destructive-bg-hover: color-mix(in oklab, #dc2626 16%, transparent);
+  --mtx-btn-destructive-color: #b91c1c;
+}
+```
 
 Any `className` passed by app code to a shadcn component is Tailwind. matix components
 have no `className`. The adapter must not forward it. Grep the call sites, translate
@@ -117,8 +129,8 @@ prop.
 | `alert-dialog`                 | `AlertDialog.Root/Trigger/Portal/Backdrop/Popup/Title/Description/Actions/Close`                                             | `AlertDialogContent` → `Popup`; `AlertDialogFooter` → `Actions`; `AlertDialogAction` → `Button`; `AlertDialogCancel` → `Close`                                                                        |
 | `aspect-ratio`                 | none                                                                                                                         | `sx` with `aspectRatio: '16 / 9'` on a `div`                                                                                                                                                          |
 | `avatar`                       | `Avatar`                                                                                                                     | `AvatarImage src` / `AvatarFallback` → `src` / `fallback` props                                                                                                                                       |
-| `badge`                        | `Badge`                                                                                                                      | `default` → `solid`; `secondary` → `soft`; `destructive` → `destructive`; `outline` → `outline`                                                                                                       |
-| `breadcrumb`                   | `Breadcrumb` + `List/Item/Link/Page/Separator/Ellipsis`                                                                      | same part names                                                                                                                                                                                       |
+| `badge`                        | `Badge`                                                                                                                      | `default` → `solid`; `secondary` → `soft`; `destructive` → `destructive`; `outline` → `outline`; status colours → `success` `warning` `info`                                                          |
+| `breadcrumb`                   | `Breadcrumb` + `List/Item/Link/Page/Separator/Ellipsis`                                                                      | same part names; `BreadcrumbLink asChild` → `Breadcrumb.Link render={<Link href />}`                                                                                                                  |
 | `button`                       | `Button` / `IconButton`                                                                                                      | map above                                                                                                                                                                                             |
 | `calendar` (react-day-picker)  | `Calendar` / `DateRangeCalendar`                                                                                             | `mode="single" selected onSelect` → `value onValueChange`; `mode="range"` → `DateRangeCalendar`; multiple selection not supported                                                                     |
 | `card`                         | `Card` + `Header/Title/Description/Body/Footer`                                                                              | `CardContent` → `Card.Body`; `CardAction` slot → put the button inside `Card.Header` with `sx`                                                                                                        |
@@ -156,7 +168,7 @@ prop.
 | `sonner` / `toast`             | `ToastProvider` + `useToast`                                                                                                 | `toast.success('…')` → `toast({ title, variant: 'success' })`; `<Toaster />` → `<ToastProvider>` around the app                                                                                       |
 | `switch`                       | `Switch`                                                                                                                     |                                                                                                                                                                                                       |
 | `table`                        | `Table` + `Head/Body/Foot/Row/Header/Cell`                                                                                   | `TableHeader` → `Table.Head`; `TableHead` → `Table.Header`; `TableCaption` → `caption` prop                                                                                                           |
-| `tabs`                         | `Tabs.Root/List/Tab/Panel`                                                                                                   | `TabsTrigger` → `Tab`; `TabsContent` → `Panel`                                                                                                                                                        |
+| `tabs`                         | `Tabs.Root/List/Tab/Panel`                                                                                                   | `TabsTrigger` → `Tab`; `TabsContent` → `Panel`; `variant` goes on `Tabs.List` only. Arrow keys select the tab, as in Radix (matix sets `activateOnFocus` to `true`; Base UI's default is `false`).    |
 | `textarea`                     | `Textarea`                                                                                                                   |                                                                                                                                                                                                       |
 | `toggle`                       | `Toggle`                                                                                                                     |                                                                                                                                                                                                       |
 | `toggle-group`                 | none                                                                                                                         | compose `Toggle`s in a `div role="group"`; exclusive selection in app state                                                                                                                           |
