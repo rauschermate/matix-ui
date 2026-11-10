@@ -106,6 +106,22 @@ describe('Dialog', () => {
     expect(backdrop).toContain('backdrop-filter:var(--mtx-overlay-backdrop-filter,none)');
   });
 
+  it('keeps a margin to the viewport edges on a narrow screen', async () => {
+    const rules = await stylexRules(require.resolve('./dialog.styles.ts'));
+    render(
+      <Dialog.Root defaultOpen>
+        <Dialog.Portal>
+          <Dialog.Popup>
+            <Dialog.Title>Title</Dialog.Title>
+          </Dialog.Popup>
+        </Dialog.Portal>
+      </Dialog.Root>,
+    );
+    const popup = rulesFor(screen.getByRole('dialog'), rules);
+    expect(popup).toMatch(/width:calc\(100% - 2 \* var\(--[\w-]+\)\)/);
+    expect(popup).toContain('max-width:480px');
+  });
+
   it('keeps the corner X styles on a Close without `render`', async () => {
     const rules = await stylexRules(require.resolve('./dialog.styles.ts'));
     render(

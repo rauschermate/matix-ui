@@ -58,7 +58,7 @@ export const styles = stylex.create({
     borderRadius: radii.xl,
     boxShadow: surface.shadow,
     padding: spacing['6'],
-    width: '100%',
+    width: `calc(100% - 2 * ${String(spacing['4'])})`,
     maxWidth: '480px',
     maxHeight: '85vh',
     overflowY: 'auto',
