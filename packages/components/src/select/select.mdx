@@ -107,12 +107,14 @@ Control where the popup opens relative to the trigger. `align-item` (the default
 
 ## Sizes
 
-Set `size` to `sm`, `md` (the default), or `lg`. Each size has the same height as the [Input](/docs/input) and the `outline` [Button](/docs/button) of the same size, in any font, so they line up in a row.
+Set `size` to `sm`, `md` (the default), or `lg`. Each size has the same height as the [Input](/docs/input), [DatePicker](/docs/date-picker), and [Button](/docs/button) of the same size, in any font, so they line up in a row.
 
 ```tsx live=sizes
 <Input size="md" placeholder="Input md" aria-label="Input md" />
 <Select size="md" options={options} aria-label="Range" />
-<Button size="md" variant="outline">Apply</Button>
+<DatePicker size="md" aria-label="Date" />
+<Button size="md">Apply</Button>
+<Button size="md" variant="outline">Reset</Button>
 ```
 
 ## Width

@@ -99,21 +99,19 @@ Base UI props.
 
 Control heights, measured in the browser with the default tokens:
 
-| Size | Button (`solid`, `soft`, `ghost`, `destructive`) | Button `outline` | Input, Select | IconButton |
-| ---- | ------------------------------------------------ | ---------------- | ------------- | ---------- |
-| `xs` | 20px                                             | 22px             | —             | 24px       |
-| `sm` | 25px                                             | 27px             | 27px          | 28px       |
-| `md` | 30px                                             | 32px             | 32px          | 32px       |
-| `lg` | 35px                                             | 37px             | 37px          | 40px       |
+| Size | Button (every variant), IconButton (square), Toggle | Input, Select, DatePicker, DateRangePicker |
+| ---- | --------------------------------------------------- | ------------------------------------------ |
+| `xs` | 22px                                                | —                                          |
+| `sm` | 27px                                                | 27px                                       |
+| `md` | 32px                                                | 32px                                       |
+| `lg` | 37px                                                | 37px                                       |
 
-- Button height is `line-height: 1` × font size plus the block padding. Only `outline`
-  has a 1px border, so it is 2px taller. In a flex row (`align-items: stretch`, the
-  default), the other buttons stretch to the tallest one; that is why a row with an
-  outline button shows 32px buttons.
-- Input, Select, Combobox, and NumberField use `line-height: 1`, and Input sets an
-  explicit `height`, so the height does not change with the font. Combobox and
-  NumberField are 32px, the same as an `md` Input. To match another system's control
-  height, set `height` in `sx` or change `spacing` in the theme.
+- Each size sets an explicit `height`: font size × `lineHeight.none` + 2 × block padding
+  \+ a 1px border on each side. Every Button variant has this height, with a border or
+  without one. The height does not change with the font.
+- Combobox, NumberField, and Pagination links are 32px, the same as `md`.
+- To match another system's control height, set `height` in `sx` or change `spacing`
+  in the theme.
 
 ### Forms
 
@@ -131,8 +129,8 @@ Control heights, measured in the browser with the default tokens:
 | `Field`             | `@matix/components/field`             | `label`, `description`, `error` (sets the child invalid), `required`; `labelSx`, `descriptionSx`, `errorSx` part overrides; wraps one control                                                                                                                                                                                                                                        |
 | `Form`              | `@matix/components/form`              | native `<form noValidate>` with a vertical stack; `onSubmit`                                                                                                                                                                                                                                                                                                                         |
 | `Calendar`          | `@matix/components/calendar`          | `value` / `defaultValue` / `onValueChange(Date \| null)`; `minDate`, `maxDate`, `isDateDisabled`, `weekStartsOn`                                                                                                                                                                                                                                                                     |
-| `DatePicker`        | `@matix/components/date-picker`       | Calendar props plus `placeholder`, `disabled`, `formatValue`, `aria-label`                                                                                                                                                                                                                                                                                                           |
-| `DateRangePicker`   | `@matix/components/date-range-picker` | `value` / `defaultValue` / `onValueChange({ from, to })`; Calendar constraints; `placeholder`, `formatValue`                                                                                                                                                                                                                                                                         |
+| `DatePicker`        | `@matix/components/date-picker`       | Calendar props plus `placeholder`, `disabled`, `formatValue`, `aria-label`; `size`: `sm` `md` (default) `lg` (same heights as Input)                                                                                                                                                                                                                                                 |
+| `DateRangePicker`   | `@matix/components/date-range-picker` | `value` / `defaultValue` / `onValueChange({ from, to })`; Calendar constraints; `placeholder`, `formatValue`; `size`: `sm` `md` (default) `lg` (same heights as Input)                                                                                                                                                                                                               |
 | `DateRangeCalendar` | `@matix/components/date-range-picker` | inline range calendar (same entry as `DateRangePicker`)                                                                                                                                                                                                                                                                                                                              |
 
 Dates are plain `Date` objects. There is no time picker, multi-select, tag input,

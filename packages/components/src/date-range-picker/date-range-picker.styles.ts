@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   calendarBare: {
@@ -17,11 +17,10 @@ export const styles = stylex.create({
     gap: spacing['2'],
     width: '100%',
     minWidth: '260px',
-    height: '36px',
+    boxSizing: 'border-box',
     paddingBlock: 0,
-    paddingInline: spacing['3'],
-    fontSize: fontSize.sm,
     fontWeight: fontWeight.normal,
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     backgroundColor: {
       default: colors.bgBase,
@@ -45,6 +44,23 @@ export const styles = stylex.create({
       opacity: 0.5,
       cursor: 'not-allowed',
     },
+  },
+
+  // The same height, padding, and font size as an Input of the same size.
+  sm: {
+    height: `calc(${String(fontSize.sm)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1.5'])} + 2px)`,
+    paddingInline: spacing['2.5'],
+    fontSize: fontSize.sm,
+  },
+  md: {
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
+    paddingInline: spacing['3'],
+    fontSize: fontSize.base,
+  },
+  lg: {
+    height: `calc(${String(fontSize.md)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2.5'])} + 2px)`,
+    paddingInline: spacing['4'],
+    fontSize: fontSize.md,
   },
 
   placeholder: {

@@ -17,6 +17,9 @@ export const styles = stylex.create({
     fontFamily: 'inherit',
     fontWeight: fontWeight.medium,
     lineHeight: lineHeight.none,
+    // Each size sets a height with room for a 1px border, so every variant is
+    // as tall as the outline Button, an Input, and a Select of that size.
+    boxSizing: 'border-box',
     borderWidth: 0,
     borderStyle: 'none',
     borderRadius: radii.md,
@@ -206,24 +209,28 @@ export const styles = stylex.create({
     borderRadius: radii.sm,
   },
   xs: {
+    height: `calc(${String(fontSize.xs)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1'])} + 2px)`,
     paddingBlock: spacing['1'],
     paddingInlineStart: { default: spacing['2'], ':has(> svg:first-child)': spacing['1.5'] },
     paddingInlineEnd: { default: spacing['2'], ':has(> svg:last-child)': spacing['1.5'] },
     fontSize: fontSize.xs,
   },
   sm: {
+    height: `calc(${String(fontSize.sm)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1.5'])} + 2px)`,
     paddingBlock: spacing['1.5'],
     paddingInlineStart: { default: spacing['3'], ':has(> svg:first-child)': spacing['2.5'] },
     paddingInlineEnd: { default: spacing['3'], ':has(> svg:last-child)': spacing['2.5'] },
     fontSize: fontSize.sm,
   },
   md: {
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
     paddingBlock: spacing['2'],
     paddingInlineStart: { default: spacing['4'], ':has(> svg:first-child)': spacing['3'] },
     paddingInlineEnd: { default: spacing['4'], ':has(> svg:last-child)': spacing['3'] },
     fontSize: fontSize.base,
   },
   lg: {
+    height: `calc(${String(fontSize.md)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2.5'])} + 2px)`,
     paddingBlock: spacing['2.5'],
     paddingInlineStart: { default: spacing['5'], ':has(> svg:first-child)': spacing['4'] },
     paddingInlineEnd: { default: spacing['5'], ':has(> svg:last-child)': spacing['4'] },

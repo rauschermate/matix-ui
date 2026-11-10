@@ -13,6 +13,7 @@ export const styles = stylex.create({
     fontFamily: 'inherit',
     fontWeight: fontWeight.medium,
     lineHeight: lineHeight.none,
+    boxSizing: 'border-box',
     borderRadius: radii.md,
     cursor: 'pointer',
     userSelect: 'none',
@@ -29,9 +30,26 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
-  sm: { paddingBlock: spacing['1.5'], paddingInline: spacing['2.5'], fontSize: fontSize.sm },
-  md: { paddingBlock: spacing['2'], paddingInline: spacing['3'], fontSize: fontSize.base },
-  lg: { paddingBlock: spacing['2.5'], paddingInline: spacing['3.5'], fontSize: fontSize.md },
+  // An explicit height, so an icon inside does not make the Toggle taller
+  // than a Button of the same size.
+  sm: {
+    height: `calc(${String(fontSize.sm)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1.5'])} + 2px)`,
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['2.5'],
+    fontSize: fontSize.sm,
+  },
+  md: {
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
+    paddingBlock: spacing['2'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.base,
+  },
+  lg: {
+    height: `calc(${String(fontSize.md)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2.5'])} + 2px)`,
+    paddingBlock: spacing['2.5'],
+    paddingInline: spacing['3.5'],
+    fontSize: fontSize.md,
+  },
 
   // ── States ──
   pressed: {
