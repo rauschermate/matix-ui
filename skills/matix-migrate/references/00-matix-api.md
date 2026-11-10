@@ -188,6 +188,16 @@ forced-colors values map to system keywords. Themeable tokens are `defineVars`
 (overridable with `stylex.createTheme`). `motion` and `zIndex` are `defineConsts`:
 inlined at compile time and not themeable.
 
+### Appearance (`@matix/tokens/appearance.css`)
+
+Import it once to force light or dark, whatever the OS setting. Then put `class="dark"`
+or `class="light"` (or `data-appearance="dark"` / `"light"`) on `<html>` before first
+paint. With neither marker, the tokens follow `prefers-color-scheme`. Every token with a
+dark branch follows the marker: `seeds`, `colors`, `surface.bg` / `bgSubtle` /
+`borderColor`, `shadows`, `charts`, and the token half of the bundled themes. Portalled
+overlays follow it too. Forced-colors mode still wins. A `[DARK]` branch in your own
+`createTheme` follows the OS, not the marker (see `02-tokens-and-themes.md` § Dark mode).
+
 ### Seeds (`seeds`, themeable)
 
 One seed per color family. Override a seed and the whole family follows (hover, active,
@@ -209,8 +219,12 @@ tinted background, on-color) through `color-mix()` at paint time.
 | Foreground | `fgBase`, `fgSubtle`, `fgMuted`, `fgInverse`                                                                                                               | `#09090b`, `#3f3f46`, `#71717a`, `#fafafa` |
 | Primary    | `primary`, `onPrimary`, `primaryHover`, `primaryActive`                                                                                                    | derived from `seeds.primary`               |
 | Semantic   | `destructive`, `destructiveHover`, `destructiveActive`, `onDestructive`, `destructiveBg`, `success`, `successBg`, `warning`, `warningBg`, `info`, `infoBg` | derived from seeds; `*Bg` is an 8% tint    |
-| Border     | `border`, `borderSubtle`, `borderStrong`, `borderFocus`                                                                                                    | `#e4e4e7`, `#f4f4f5`, `#a1a1aa`, `#18181b` |
+| Border     | `border`, `borderSubtle`, `borderStrong`, `borderFocus`                                                                                                    | `#e4e4e7`, `#f4f4f5`, `#71717a`, `#18181b` |
 | Overlay    | `overlay`                                                                                                                                                  | `rgba(0,0,0,0.5)` (dark `0.75`)            |
+
+`borderStrong` is the boundary of a control: the unchecked Checkbox and Radio ring and the
+off Switch track. It keeps 3:1 against `bgBase`, `bgSubtle`, and `surface.bg` in both
+modes (WCAG 1.4.11). Keep that ratio when you override it.
 
 Pin a derived token (for example `primaryHover`) only when the design needs a value the
 derivation does not produce.

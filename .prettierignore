@@ -1,6 +1,7 @@
 # Generated files — not subject to oxfmt
 next-env.d.ts
 apps/web/src/components/glass-refract-map.ts
+packages/tokens/src/appearance.css
 .next/
 dist/
 coverage/

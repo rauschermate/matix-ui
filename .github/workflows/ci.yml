@@ -49,6 +49,12 @@ jobs:
       - name: Base palette up to date
         run: bun run gen:base-palette:check
 
+      # The force-light and force-dark stylesheet is compiled from the token
+      # sources. A token change without regenerating would leave the toggle on
+      # the old values.
+      - name: Appearance CSS up to date
+        run: bun run gen:appearance-css:check
+
   test:
     name: Test
     runs-on: ubuntu-latest

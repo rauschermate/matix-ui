@@ -12,7 +12,7 @@ const clientDirective = /^\s*(['"])use client\1;?/;
 
 // Shared by the JS transform and the CSS extraction. The two passes must
 // resolve token imports identically or class names and stylesheet drift apart.
-const stylexOptions = {
+export const stylexOptions = {
   dev: false,
   runtimeInjection: false,
   genConditionalClasses: true,
