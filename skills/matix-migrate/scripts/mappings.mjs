@@ -175,7 +175,7 @@ export const MAPPINGS = {
     select: 'Select',
     separator: 'Separator',
     sheet: 'Drawer',
-    sidebar: 'app shell (gap): from-shadcn.md § Sidebar',
+    sidebar: 'App Shell block, /blocks/app-shell (gap): from-shadcn.md § Sidebar',
     spinner: 'Spinner',
     skeleton: 'Skeleton',
     slider: 'Slider',

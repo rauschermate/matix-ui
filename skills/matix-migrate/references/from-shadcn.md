@@ -206,7 +206,7 @@ prop.
 | `select`                       | `Select` (+ `SelectItem/SelectGroup/SelectSeparator`)                                                                        | `SelectTrigger/SelectValue/SelectContent` collapse into `<Select placeholder>`; `SelectLabel` → `SelectGroup label`                                                                                                                        |
 | `separator`                    | `Separator`                                                                                                                  |                                                                                                                                                                                                                                            |
 | `sheet`                        | `Drawer` with `side`                                                                                                         | `SheetContent side` → `Drawer.Popup side`                                                                                                                                                                                                  |
-| `sidebar`                      | none (gap)                                                                                                                   | an app shell from `aside`, `nav`, `Tooltip`, `Drawer`, and `Menu`; see § Sidebar                                                                                                                                                           |
+| `sidebar`                      | App Shell block (`/blocks/app-shell`)                                                                                        | no library component; copy the block, see § Sidebar                                                                                                                                                                                        |
 | `skeleton`                     | `Skeleton`                                                                                                                   |                                                                                                                                                                                                                                            |
 | `slider`                       | `Slider`                                                                                                                     | `value={[50]}` arrays → `value={50}`; range sliders not supported                                                                                                                                                                          |
 | `sonner` / `toast`             | `ToastProvider` + `useToast`                                                                                                 | `toast.success('…')` → `toast({ title, variant: 'success' })`; `<Toaster />` → `<ToastProvider>` around the app                                                                                                                            |
@@ -276,27 +276,30 @@ app has a reset.
 ### Sidebar
 
 The shadcn sidebar is a large component (provider, collapse to an icon rail, Cmd+B,
-a mobile sheet, a tooltip on each collapsed item). matix has no sidebar. Build a small
-app shell with the same behavior:
+a mobile sheet, a tooltip on each collapsed item). matix has no sidebar component.
+Start from the **App Shell** block on the docs site (`/blocks/app-shell`). It is one
+component file and one `.styles.ts` file, composed from matix parts. Copy both files,
+then replace the demo `active` state with the router (`usePathname()`) and the `<a>`
+with the app's `Link`.
 
-| shadcn                                      | matix                                                                                                                         |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `SidebarProvider`, `useSidebar`             | a client provider in app code that holds `collapsed` and `openMobile`, and listens for Cmd+B / Ctrl+B on `window`             |
-| `Sidebar` (desktop)                         | `<aside>` with a width style and a narrower collapsed style (`3rem`); a `transition` on `width` with `prefers-reduced-motion` |
-| `Sidebar` (mobile, `Sheet`)                 | `Drawer.Root` with `side="left"`, controlled by `openMobile`                                                                  |
-| `SidebarContent`, `SidebarGroup`            | `div`s with flex column styles; one `<nav aria-label="…">` per group                                                          |
-| `SidebarGroupLabel`                         | a small heading or a `div`; hide it in the collapsed rail                                                                     |
-| `SidebarMenu`, `SidebarMenuItem`            | `ul` / `li`, or the links directly in the `nav`                                                                               |
-| `SidebarMenuButton` with `asChild` + `Link` | the app's `Link` styled with `stylex.create` and tokens, with `aria-current="page"` on the active route                       |
-| `SidebarMenuButton tooltip="…"`             | `Tooltip.Root disabled={!collapsed}` with `Tooltip.Trigger render={<Link … />}` and `Tooltip.Positioner side="right"`         |
-| `SidebarFooter` user menu                   | `Menu.Root` with a trigger `Button variant="ghost"`                                                                           |
-| `SidebarTrigger`, `SidebarRail`             | `IconButton` with `aria-label="Toggle sidebar"` that calls the provider's toggle                                              |
-| `SidebarInset`                              | `<main>` beside the `aside` in a flex row                                                                                     |
-| `SidebarSeparator`                          | `Separator`                                                                                                                   |
-| `--sidebar-*` variables                     | the matching `colors` tokens, or a scoped `createTheme` on the `aside`                                                        |
+| shadcn                                      | in the App Shell block                                                                                       |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `SidebarProvider`, `useSidebar`             | `collapsed` and `drawerOpen` state in the shell component; add a provider only if other files must toggle it |
+| `Sidebar` (desktop)                         | `<aside>`, `240px` wide, `64px` when collapsed; a `width` transition that `prefers-reduced-motion` turns off |
+| `Sidebar` (mobile, `Sheet`)                 | `Drawer.Root` + `Drawer.Popup side="left"`; a media query hides the `aside` below 768px                      |
+| `SidebarContent`, `SidebarGroup`            | one `<nav aria-label="Main">`; each group is an `h2` and a `ul` that the `h2` labels                         |
+| `SidebarGroupLabel`                         | the `h2`; in the rail, a `Separator` replaces it and the `ul` gets `aria-label`                              |
+| `SidebarMenuButton` with `asChild` + `Link` | `Button variant={active ? 'soft' : 'ghost'} render={<Link href aria-current />}`; the link keeps its role    |
+| `SidebarMenuButton tooltip="…"`             | `Tooltip.Root disabled={!collapsed}` with `Tooltip.Trigger render={<Button … />}`                            |
+| collapsed item labels                       | `VisuallyHidden` around the label, so each link keeps its accessible name                                    |
+| `SidebarFooter` user menu                   | `Menu.Trigger render={<Button variant="ghost" />}` with `Avatar`, name, and email                            |
+| `SidebarTrigger`                            | `IconButton` with `aria-expanded` and `aria-controls`; `Drawer.Trigger render={<IconButton />}` on mobile    |
+| `SidebarInset`                              | a flex column beside the `aside`: a sticky top bar and `<main>`                                              |
+| `SidebarSeparator`                          | `Separator`                                                                                                  |
+| `--sidebar-*` variables                     | the matching `colors` tokens, or a scoped `createTheme` on the `aside`                                       |
 
-Keep the label text in the DOM for collapsed items (a visually hidden `span`), so the
-links keep their accessible names.
+The block has no Cmd+B shortcut. To add one, listen for `keydown` on `window` in the
+shell component.
 
 ## Class strings → `sx`
 
