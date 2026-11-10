@@ -3,6 +3,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { AlertDialog } from './alert-dialog';
+import { Button } from '../button';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 function BasicAlertDialog({ onConfirm = () => {} }: { onConfirm?: () => void }) {
   return (
@@ -95,5 +97,58 @@ describe('AlertDialog', () => {
     // AlertDialog stays open (Base UI default behavior for alertdialog role)
     // This assertion may depend on Base UI version — adjust if needed
     // expect(screen.getByRole('alertdialog')).toBeDefined();
+  });
+
+  it('centres the popup with `translate`, which the enter animation cannot replace', async () => {
+    const rules = await stylexRules(require.resolve('./alert-dialog.styles.ts'));
+    render(
+      <AlertDialog.Root defaultOpen>
+        <AlertDialog.Portal>
+          <AlertDialog.Backdrop data-testid="backdrop" />
+          <AlertDialog.Popup>
+            <AlertDialog.Title>Title</AlertDialog.Title>
+          </AlertDialog.Popup>
+        </AlertDialog.Portal>
+      </AlertDialog.Root>,
+    );
+    const popup = rulesFor(screen.getByRole('alertdialog'), rules);
+    expect(popup).toContain('translate:-50% -50%');
+    expect(popup).not.toMatch(/[{;]transform:/);
+    expect(rulesFor(screen.getByTestId('backdrop'), rules)).toContain(
+      'backdrop-filter:var(--mtx-overlay-backdrop-filter,none)',
+    );
+  });
+
+  it('renders a Close with `render` and no children without the corner X styles', async () => {
+    const rules = await stylexRules(require.resolve('./alert-dialog.styles.ts'));
+    render(
+      <AlertDialog.Root defaultOpen>
+        <AlertDialog.Portal>
+          <AlertDialog.Popup>
+            <AlertDialog.Title>Title</AlertDialog.Title>
+            <AlertDialog.Close render={<Button variant="outline">Cancel</Button>} />
+          </AlertDialog.Popup>
+        </AlertDialog.Portal>
+      </AlertDialog.Root>,
+    );
+    const cancel = screen.getByRole('button', { name: 'Cancel' });
+    expect(rulesFor(cancel, rules)).not.toContain('position:absolute');
+  });
+
+  it('renders the corner X without the UA button padding', async () => {
+    const rules = await stylexRules(require.resolve('./alert-dialog.styles.ts'));
+    render(
+      <AlertDialog.Root defaultOpen>
+        <AlertDialog.Portal>
+          <AlertDialog.Popup>
+            <AlertDialog.Title>Title</AlertDialog.Title>
+            <AlertDialog.Close />
+          </AlertDialog.Popup>
+        </AlertDialog.Portal>
+      </AlertDialog.Root>,
+    );
+    const close = screen.getByRole('button', { name: 'Close dialog' });
+    expect(rulesFor(close, rules)).toContain('position:absolute');
+    expect(rulesFor(close, rules)).toMatch(/\{padding:0(px)?\}/);
   });
 });

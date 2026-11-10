@@ -61,6 +61,13 @@ for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-style
   docs). Pass `size="1em"` so the icon follows the component font size.
 - **Server components.** These have no `"use client"` and ship no JS: Badge, Card,
   Separator, Skeleton, Spinner, Kbd, Code, Avatar, AlertBanner, Table, VisuallyHidden.
+- **Compound client components in a Server Component.** A Server Component cannot read
+  a property of a client component, so `<Tabs.Root>` is `undefined` there. Each part of
+  a client compound (Accordion, AlertDialog, Collapsible, Dialog, Drawer, Menu,
+  NavigationMenu, Popover, ScrollArea, Tabs, Tooltip) is also a named export:
+  `Tabs.Root` → `TabsRoot`, `Dialog.Close` → `DialogClose`, `Menu.CheckboxItem` →
+  `MenuCheckboxItem`. Use the named parts in a Server Component. Both forms work in a
+  client component. The entries and the `@matix/components` barrel export both.
 - **Layout and typography.** matix has no Box, Stack, Flex, Grid, Container, Text, or
   Heading. Use semantic HTML plus `stylex.create` with tokens (see
   `04-component-playbook.md`).
@@ -131,13 +138,21 @@ range slider, OTP input, file upload, or rating component.
 
 Every overlay is a compound component with Base UI parts. `Portal` renders in
 `document.body` by default. Enter and exit animations are built in and respect
-`prefers-reduced-motion`; `MatixProvider animate={false}` turns them off.
+`prefers-reduced-motion`; `MatixProvider animate={false}` turns them off. Overlays stack
+on the `zIndex` scale (see Tokens), so a Select, Menu, Popover, or Combobox that opens
+inside a Dialog or Drawer shows above it.
+
+`Close` on Dialog, AlertDialog, and Drawer has two forms. With `render`, it applies no
+styles of its own: `<Dialog.Close render={<Button variant="outline" />}>Cancel</Dialog.Close>`
+is a footer button. Without `render`, `Dialog.Close` and `Drawer.Close` are the corner X
+icon button (`<Dialog.Close />`; children replace the icon). `AlertDialog.Close` is the
+corner X only with no `render` and no children.
 
 | Component     | Import                           | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Dialog`      | `@matix/components/dialog`       | `Root` (`open`, `onOpenChange`, `modal`), `Trigger`, `Portal`, `Backdrop`, `Popup`, `Title`, `Description`, `Close`                                                                                                                                                                                                                                                                                                                                                             |
+| `Dialog`      | `@matix/components/dialog`       | `Root` (`open`, `onOpenChange`, `modal`), `Trigger`, `Portal`, `Backdrop`, `Popup`, `Title`, `Description`, `Close` (`render`)                                                                                                                                                                                                                                                                                                                                                  |
 | `AlertDialog` | `@matix/components/alert-dialog` | same as Dialog plus `Actions` (flex row for buttons)                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `Drawer`      | `@matix/components/drawer`       | `Root` (`open`, `defaultOpen`, `onOpenChange`, `modal`), `Trigger` (`render`), `Portal`, `Backdrop`, `Popup` (`side`: `left` `right` (default) `top` `bottom`), `Title`, `Description`, `Close`                                                                                                                                                                                                                                                                                 |
+| `Drawer`      | `@matix/components/drawer`       | `Root` (`open`, `defaultOpen`, `onOpenChange`, `modal`), `Trigger` (`render`), `Portal`, `Backdrop`, `Popup` (`side`: `left` `right` (default) `top` `bottom`), `Title`, `Description`, `Close` (`render`)                                                                                                                                                                                                                                                                      |
 | `Popover`     | `@matix/components/popover`      | `Root`, `Trigger`, `Portal`, `Positioner` (`side`, `align`), `Popup` (`arrow`), `Title`, `Description`, `Close`                                                                                                                                                                                                                                                                                                                                                                 |
 | `Tooltip`     | `@matix/components/tooltip`      | `Root` (`delay` 200, `closeDelay`), `Trigger`, `Portal`, `Positioner` (`side` default `top`, `align`), `Popup` (`arrow` default true)                                                                                                                                                                                                                                                                                                                                           |
 | `Menu`        | `@matix/components/menu`         | `Root`, `Trigger`, `Portal`, `Positioner` (`side`, `align`), `Popup`, `Item` (`destructive`, `disabled`), `Separator`, `Group`, `GroupLabel`, `CheckboxItem` (+`CheckboxItemIndicator`), `RadioGroup`, `RadioItem` (+`RadioItemIndicator`), `SubmenuTrigger`                                                                                                                                                                                                                    |
@@ -280,6 +295,11 @@ inputs use `md` (extra-small buttons `sm`), cards `lg`, dialogs `xl`.
 `base` 0, `raised` 1, `dropdown` 1000, `sticky` 1100, `overlay` 1300, `modal` 1400,
 `popover` 1500, `tooltip` 1600, `toast` 1700.
 
+The components use the scale: Dialog, AlertDialog, and Drawer backdrops `overlay`; their
+popups `modal`; Popover, Menu, Select, Combobox, NavigationMenu, and DatePicker
+popups `popover`; Tooltip `tooltip`; the Toast viewport `toast`. `dropdown` and `sticky`
+are for your own app elements.
+
 ### Charts (`charts`, themeable)
 
 `series1` … `series8` plus axis and grid colors.
@@ -304,6 +324,10 @@ theme can set them in a stylesheet scoped to `[data-theme='<id>']`. The full man
 | `--mtx-progress-image`                                                                                                      | progress bar fill                               |
 | `--mtx-tabs-pill-list-image`, `--mtx-tabs-pill-list-shadow`, `--mtx-tabs-pill-list-backdrop`                                | the `pill` tabs trough                          |
 | `--mtx-tabs-pill-image`, `--mtx-tabs-pill-shadow`                                                                           | the selected `pill` tab                         |
+| `--mtx-overlay-backdrop-filter`                                                                                             | Dialog, AlertDialog, Drawer backdrop blur       |
+
+Set `--mtx-overlay-backdrop-filter` (for example `blur(4px)`) on `:root` to blur the page
+behind modal backdrops. The default is `none`. `colors.overlay` sets the backdrop color.
 
 ## Themes
 

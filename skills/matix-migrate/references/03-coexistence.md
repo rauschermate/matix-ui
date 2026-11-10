@@ -114,6 +114,14 @@ Both systems render overlays into `document.body`. Stacking follows z-index and 
 order. matix constants: dropdown 1000, sticky 1100, overlay 1300, modal 1400, popover
 1500, tooltip 1600, toast 1700. They are not themeable.
 
+| matix layer | z-index | Components                                                  |
+| ----------- | ------- | ----------------------------------------------------------- |
+| `overlay`   | 1300    | Dialog, AlertDialog, Drawer backdrops                       |
+| `modal`     | 1400    | Dialog, AlertDialog, Drawer popups                          |
+| `popover`   | 1500    | Popover, Menu, Select, Combobox, NavigationMenu, DatePicker |
+| `tooltip`   | 1600    | Tooltip                                                     |
+| `toast`     | 1700    | Toast viewport                                              |
+
 | Old system   | Modal            | Popover / menu | Tooltip | Toast |
 | ------------ | ---------------- | -------------- | ------- | ----- |
 | MUI          | 1300             | 1300 (Popover) | 1500    | 1400  |

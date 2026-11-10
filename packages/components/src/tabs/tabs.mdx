@@ -124,6 +124,16 @@ const custom = stylex.create({
 </Tabs.Root>;
 ```
 
+## Server Components
+
+`Tabs` is a client component. A Server Component cannot read a property of a client component, so `Tabs.Root` is `undefined` there. In a Server Component, import the named parts. Each `Tabs.<Part>` is also exported as `Tabs<Part>`.
+
+```tsx
+import { TabsRoot, TabsList, TabsTab, TabsPanel } from '@matix/components/tabs';
+```
+
+In a client component, both forms work.
+
 ## API Reference
 
 | Component    | Prop            | Type                      | Default | Description                                |

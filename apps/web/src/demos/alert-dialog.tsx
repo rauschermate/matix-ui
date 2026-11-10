@@ -17,14 +17,14 @@ export function AlertDialogDefault() {
           <AlertDialog.Description>
             This action cannot be undone. This will permanently delete your account.
           </AlertDialog.Description>
-          <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', marginTop: 16 }}>
+          <AlertDialog.Actions>
             <AlertDialog.Close render={<Button variant="ghost" size="sm" />}>
               Cancel
             </AlertDialog.Close>
             <AlertDialog.Close render={<Button variant="destructive" size="sm" />}>
               Yes, delete
             </AlertDialog.Close>
-          </div>
+          </AlertDialog.Actions>
         </AlertDialog.Popup>
       </AlertDialog.Portal>
     </AlertDialog.Root>
@@ -33,7 +33,9 @@ export function AlertDialogDefault() {
 export const AlertDialogDefaultCode = `import { AlertDialog } from '@matix/components/alert-dialog';
 
 <AlertDialog.Root>
-  <AlertDialog.Trigger>Delete Account</AlertDialog.Trigger>
+  <AlertDialog.Trigger render={<Button variant="outline" />}>
+    Delete Account
+  </AlertDialog.Trigger>
   <AlertDialog.Portal>
     <AlertDialog.Backdrop />
     <AlertDialog.Popup>
@@ -42,10 +44,12 @@ export const AlertDialogDefaultCode = `import { AlertDialog } from '@matix/compo
       <AlertDialog.Description>
         This action cannot be undone.
       </AlertDialog.Description>
-      <AlertDialog.Close>Cancel</AlertDialog.Close>
-      <AlertDialog.Close render={<Button variant="destructive" />}>
-        Yes, delete
-      </AlertDialog.Close>
+      <AlertDialog.Actions>
+        <AlertDialog.Close render={<Button variant="ghost" />}>Cancel</AlertDialog.Close>
+        <AlertDialog.Close render={<Button variant="destructive" />}>
+          Yes, delete
+        </AlertDialog.Close>
+      </AlertDialog.Actions>
     </AlertDialog.Popup>
   </AlertDialog.Portal>
 </AlertDialog.Root>`;

@@ -1,0 +1,53 @@
+import { describe, expect, it } from 'vitest';
+import * as barrel from './index';
+import * as accordion from './accordion';
+import * as alertDialog from './alert-dialog';
+import * as collapsible from './collapsible';
+import * as dialog from './dialog';
+import * as drawer from './drawer';
+import * as menu from './menu';
+import * as navigationMenu from './navigation-menu';
+import * as popover from './popover';
+import * as scrollArea from './scroll-area';
+import * as tabs from './tabs';
+import * as tooltip from './tooltip';
+
+// RSC cannot dot into a client reference, so every part of a "use client"
+// compound needs its own export in both the component entry and the barrel.
+const entries: [string, Record<string, unknown>][] = [
+  ['Accordion', accordion],
+  ['AlertDialog', alertDialog],
+  ['Collapsible', collapsible],
+  ['Dialog', dialog],
+  ['Drawer', drawer],
+  ['Menu', menu],
+  ['NavigationMenu', navigationMenu],
+  ['Popover', popover],
+  ['ScrollArea', scrollArea],
+  ['Tabs', tabs],
+  ['Tooltip', tooltip],
+];
+
+describe('named part exports', () => {
+  it.each(entries)('%s exports each part by name', (name, entry) => {
+    const compound = entry[name] as Record<string, unknown>;
+    const parts = Object.keys(compound);
+    expect(parts.length).toBeGreaterThan(0);
+    for (const part of parts) {
+      expect(entry[`${name}${part}`], `${name}${part}`).toBe(compound[part]);
+      expect((barrel as Record<string, unknown>)[`${name}${part}`], `barrel ${name}${part}`).toBe(
+        compound[part],
+      );
+    }
+  });
+
+  it('names the Tabs parts TabsRoot, TabsList, TabsTab, and TabsPanel', () => {
+    expect(Object.keys(tabs).sort()).toEqual([
+      'Tabs',
+      'TabsList',
+      'TabsPanel',
+      'TabsRoot',
+      'TabsTab',
+    ]);
+  });
+});

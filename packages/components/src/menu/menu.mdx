@@ -201,6 +201,32 @@ const custom = stylex.create({
 </Menu.Root>;
 ```
 
+## Server Components
+
+`Menu` is a client component. A Server Component cannot read a property of a client component, so `Menu.Root` is `undefined` there. In a Server Component, import the named parts. Each `Menu.<Part>` is also exported as `Menu<Part>`.
+
+```tsx
+import {
+  MenuRoot,
+  MenuTrigger,
+  MenuPortal,
+  MenuPositioner,
+  MenuPopup,
+  MenuItem,
+  MenuSeparator,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuSubmenuTrigger,
+  MenuCheckboxItem,
+  MenuCheckboxItemIndicator,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuRadioItemIndicator,
+} from '@matix/components/menu';
+```
+
+In a client component, both forms work.
+
 ## API Reference
 
 | Component                    | Prop              | Type                                     | Default         | Description                        |

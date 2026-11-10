@@ -1,1 +1,8 @@
-export { ScrollArea } from './scroll-area';
+export {
+  ScrollArea,
+  ScrollAreaRoot,
+  ScrollAreaViewport,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaCorner,
+} from './scroll-area';

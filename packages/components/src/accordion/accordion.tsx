@@ -96,3 +96,6 @@ export const Accordion = {
   Trigger: AccordionTrigger,
   Panel: AccordionPanel,
 };
+
+// Named parts: React Server Components cannot read `Accordion.Root` from a client reference.
+export { AccordionRoot, AccordionItem, AccordionHeader, AccordionTrigger, AccordionPanel };

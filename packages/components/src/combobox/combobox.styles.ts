@@ -5,6 +5,7 @@ import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
+import { zIndex } from '@matix/tokens/z-index.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -86,7 +87,7 @@ export const styles = stylex.create({
   },
 
   positioner: {
-    zIndex: 50,
+    zIndex: zIndex.popover,
   },
 
   popup: {
