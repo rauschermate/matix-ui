@@ -26,10 +26,12 @@ export function InputAdornments() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 320, width: '100%' }}>
       <Input prefix={<span>$</span>} suffix={<span>USD</span>} placeholder="0.00" />
+      <Input prefix="northwind.app/" placeholder="workspace" aria-label="Workspace URL" />
     </div>
   );
 }
-export const InputAdornmentsCode = `<Input prefix={<span>$</span>} suffix={<span>USD</span>} placeholder="0.00" />`;
+export const InputAdornmentsCode = `<Input prefix={<span>$</span>} suffix={<span>USD</span>} placeholder="0.00" />
+<Input prefix="northwind.app/" placeholder="workspace" aria-label="Workspace URL" />`;
 
 export function InputDisabled() {
   return (

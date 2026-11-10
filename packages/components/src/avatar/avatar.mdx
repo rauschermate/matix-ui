@@ -74,15 +74,34 @@ const custom = stylex.create({
 <Avatar fallback="SQ" sx={custom.square} />;
 ```
 
+## Custom Fallback
+
+The fallback inherits the shape of the root, so `sx` with a `borderRadius` changes both. Use `fallbackSx` to change the fallback colors.
+
+```tsx live=custom-fallback
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+
+const styles = stylex.create({
+  square: { borderRadius: radii.md },
+  muted: { backgroundColor: colors.bgMuted, color: colors.fgBase },
+});
+
+<Avatar fallback="JD" fallbackSx={styles.muted} />
+<Avatar fallback="MX" sx={styles.square} fallbackSx={styles.muted} />
+```
+
 ## API Reference
 
-| Prop       | Type                   | Default | Description                                                   |
-| ---------- | ---------------------- | ------- | ------------------------------------------------------------- |
-| `src`      | `string`               | —       | Image source URL                                              |
-| `alt`      | `string`               | —       | Alt text for the image                                        |
-| `fallback` | `ReactNode`            | —       | Content shown when the image fails to load (usually initials) |
-| `size`     | `'sm' \| 'md' \| 'lg'` | `'md'`  | Avatar size                                                   |
-| `sx`       | `StyleXStyles`         | —       | StyleX style override                                         |
+| Prop         | Type                   | Default | Description                                                   |
+| ------------ | ---------------------- | ------- | ------------------------------------------------------------- |
+| `src`        | `string`               | —       | Image source URL                                              |
+| `alt`        | `string`               | —       | Alt text for the image                                        |
+| `fallback`   | `ReactNode`            | —       | Content shown when the image fails to load (usually initials) |
+| `size`       | `'sm' \| 'md' \| 'lg'` | `'md'`  | Avatar size                                                   |
+| `sx`         | `StyleXStyles`         | —       | StyleX style override                                         |
+| `fallbackSx` | `StyleXStyles`         | —       | StyleX style override for the fallback layer (colors, font)   |
 
 ## Accessibility
 

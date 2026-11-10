@@ -13,6 +13,7 @@ export const styles = stylex.create({
   },
 
   group: {
+    boxSizing: 'border-box',
     display: 'flex',
     alignItems: 'stretch',
     borderWidth: '1px',
@@ -29,6 +30,7 @@ export const styles = stylex.create({
   },
 
   input: {
+    boxSizing: 'border-box',
     flex: 1,
     paddingBlock: spacing['2'],
     paddingInline: spacing['3'],
