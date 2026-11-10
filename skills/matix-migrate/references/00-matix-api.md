@@ -376,8 +376,8 @@ a class name to a third-party element. Prefer `stylex.props(...)` on your own el
 ## What matix does not have (v0.1)
 
 Context menu, menubar, toggle group, toolbar, hover card, command palette, aspect ratio,
-standalone Label, sidebar shell, stepper, OTP input, checkbox group, meter, chip with
-delete, carousel, resizable panels, rating, tree view, timeline, transfer, upload,
+standalone Label, sidebar shell (copy the App Shell block at `/blocks/app-shell`),
+stepper, OTP input, checkbox group, meter, chip with delete, carousel, resizable panels, rating, tree view, timeline, transfer, upload,
 image, list, stat, typography components, layout primitives, time picker,
 multi-select, tag input, range slider, circular progress, notification badge (count
 dot), FAB, speed dial.
