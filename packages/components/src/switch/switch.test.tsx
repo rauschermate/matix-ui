@@ -10,6 +10,34 @@ import { colors } from '@matix/tokens/colors.stylex';
 const boundary = stylex.create({ ref: { backgroundColor: colors.borderStrong } });
 const boundaryClass = String(stylex.props(boundary.ref).className).split(' ').pop();
 
+describe('Switch description', () => {
+  it('names the switch by its label and describes it by its description', async () => {
+    const { container } = render(
+      <Switch label="Email alerts" description="Get an email for each new order." />,
+    );
+    const control = screen.getByRole('switch', { name: 'Email alerts' });
+    expect(control).toHaveAccessibleDescription('Get an email for each new order.');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('keeps a caller aria-describedby next to the description', () => {
+    render(
+      <>
+        <p id="extra">Applies to all workspaces.</p>
+        <Switch label="Digest" description="Once a day." aria-describedby="extra" />
+      </>,
+    );
+    expect(screen.getByRole('switch')).toHaveAccessibleDescription(
+      'Once a day. Applies to all workspaces.',
+    );
+  });
+
+  it('sets no aria-describedby without a description', () => {
+    render(<Switch label="Plain" />);
+    expect(screen.getByRole('switch')).not.toHaveAttribute('aria-describedby');
+  });
+});
+
 describe('Switch', () => {
   it('renders without crashing', () => {
     render(<Switch label="Enable notifications" />);

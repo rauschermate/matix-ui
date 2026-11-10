@@ -22,6 +22,16 @@ import * as stylex from '@stylexjs/stylex';
 export const hooks: {
   btnBackdropFilter: string;
   btnBackdropFilterHover: string;
+  btnDestructiveBg: string;
+  btnDestructiveBgActive: string;
+  btnDestructiveBgHover: string;
+  btnDestructiveBorder: string;
+  btnDestructiveBorderWidth: string;
+  btnDestructiveColor: string;
+  btnDestructiveImage: string;
+  btnDestructiveImageHover: string;
+  btnDestructiveShadow: string;
+  btnDestructiveShadowHover: string;
   btnGhostBackdrop: string;
   btnGhostBackdropHover: string;
   btnGhostColor: string;
@@ -101,6 +111,16 @@ export const hooks: {
   // ── Button ──
   btnBackdropFilter: '--mtx-btn-backdrop-filter',
   btnBackdropFilterHover: '--mtx-btn-backdrop-filter-hover',
+  btnDestructiveBg: '--mtx-btn-destructive-bg',
+  btnDestructiveBgActive: '--mtx-btn-destructive-bg-active',
+  btnDestructiveBgHover: '--mtx-btn-destructive-bg-hover',
+  btnDestructiveBorder: '--mtx-btn-destructive-border',
+  btnDestructiveBorderWidth: '--mtx-btn-destructive-border-width',
+  btnDestructiveColor: '--mtx-btn-destructive-color',
+  btnDestructiveImage: '--mtx-btn-destructive-image',
+  btnDestructiveImageHover: '--mtx-btn-destructive-image-hover',
+  btnDestructiveShadow: '--mtx-btn-destructive-shadow',
+  btnDestructiveShadowHover: '--mtx-btn-destructive-shadow-hover',
   btnGhostBackdrop: '--mtx-btn-ghost-backdrop',
   btnGhostBackdropHover: '--mtx-btn-ghost-backdrop-hover',
   btnGhostColor: '--mtx-btn-ghost-color',

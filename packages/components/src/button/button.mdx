@@ -19,7 +19,7 @@ import { Button } from '@matix/components/button';
 
 ## Variants
 
-Buttons come in five visual variants.
+Buttons come in six visual variants.
 
 ```tsx live
 <div style={{ display: 'flex', gap: 8 }}>
@@ -28,6 +28,7 @@ Buttons come in five visual variants.
   <Button variant="ghost">Ghost</Button>
   <Button variant="soft">Soft</Button>
   <Button variant="link">Link</Button>
+  <Button variant="destructive">Destructive</Button>
 </div>
 ```
 
@@ -83,6 +84,32 @@ For a button with no visible label, use the dedicated [IconButton](/docs/icon-bu
 component — it renders a square target, scales the icon automatically, and requires an
 `aria-label` for accessibility.
 
+## As a Link
+
+Pass a link element to `render`. The button styles go on the link, and the link keeps its own role. Screen readers announce a link, and `Enter` follows it.
+
+```tsx live=as-link
+import Link from 'next/link';
+
+<Button render={<Link href="/docs/introduction" />}>Read the guide</Button>;
+```
+
+If the `render` element has an `href`, Button sets `nativeButton={false}` for you and removes Base UI's `role="button"`. If you give a `role` yourself, Button keeps it.
+
+## Tinted Destructive
+
+The `destructive` variant is a solid fill by default. To get a tinted look, such as shadcn's, set the `--mtx-btn-destructive-*` hooks in your CSS. If you set only `--mtx-btn-destructive-bg`, the hover and active states keep that colour.
+
+```css
+:root {
+  --mtx-btn-destructive-bg: color-mix(in oklab, #dc2626 10%, transparent);
+  --mtx-btn-destructive-bg-hover: color-mix(in oklab, #dc2626 16%, transparent);
+  --mtx-btn-destructive-color: #b91c1c;
+}
+```
+
+The hooks are `-bg`, `-bg-hover`, `-bg-active`, `-color`, `-border`, `-border-width`, `-image`, `-image-hover`, `-shadow`, and `-shadow-hover`. They follow the `--mtx-btn-soft-*` hooks.
+
 ## Custom Styles
 
 Use the `sx` prop to override styles. Your styles always win over internal styles.
@@ -99,18 +126,21 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop       | Type                                                  | Default   | Description           |
-| ---------- | ----------------------------------------------------- | --------- | --------------------- |
-| `variant`  | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link'` | `'solid'` | Visual style          |
-| `size`     | `'xs' \| 'sm' \| 'md' \| 'lg'`                        | `'md'`    | Size preset           |
-| `disabled` | `boolean`                                             | —         | Disables the button   |
-| `sx`       | `StyleXStyles`                                        | —         | StyleX style override |
+| Prop           | Type                                                                   | Default   | Description                                               |
+| -------------- | ---------------------------------------------------------------------- | --------- | --------------------------------------------------------- |
+| `variant`      | `'solid' \| 'outline' \| 'ghost' \| 'soft' \| 'link' \| 'destructive'` | `'solid'` | Visual style                                              |
+| `size`         | `'xs' \| 'sm' \| 'md' \| 'lg'`                                         | `'md'`    | Size preset                                               |
+| `disabled`     | `boolean`                                                              | —         | Disables the button                                       |
+| `render`       | `ReactElement`                                                         | —         | Element to render in place of the `<button>`, e.g. a link |
+| `nativeButton` | `boolean`                                                              | `true`    | `false` for a non-`<button>` element. Inferred for a link |
+| `sx`           | `StyleXStyles`                                                         | —         | StyleX style override                                     |
 
 All other props are forwarded to the underlying `<button>` element.
 
 ## Accessibility
 
 - Renders a native `<button>` element by default.
+- With a link in `render`, it renders that link with no `role`, so assistive tech announces a link, not a button.
 - Disabled state applies `aria-disabled` and prevents all pointer and keyboard interaction.
 - Focus ring is visible only on keyboard navigation (`:focus-visible`) — never on mouse click.
 - Inherits all Base UI Button accessibility behaviors, including ARIA role and keyboard handling.
