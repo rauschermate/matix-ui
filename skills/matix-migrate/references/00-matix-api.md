@@ -11,7 +11,7 @@ whenever you need a prop name or a token.
 | `@matix/tokens`         | Design tokens (`defineVars` / `defineConsts`) and bundled themes | `@stylexjs/stylex`                                         |
 | `@matix/core`           | `sx()` helper, `MatixProvider`, animation presets, hooks         | `@stylexjs/stylex`, `react`                                |
 | `@matix/charts`         | 10 SVG charts, zero dependencies                                 | `@stylexjs/stylex`, `react`                                |
-| `@tanstack/react-table` | Optional peer, only for `DataTable`                              |                                                            |
+| `@tanstack/react-table` | Optional peer v8 (`@^8.21.3`), only for `DataTable`              |                                                            |
 
 Peer ranges: React and React DOM `>=18.2.0 <20.0.0`, `@stylexjs/stylex`
 `>=0.18.0 <0.19.0`, `@base-ui/react` `>=1.6.0 <2.0.0`, `@tanstack/react-table`
@@ -183,7 +183,7 @@ There is no context menu, hover card, menubar, command palette, or non-modal
 | `Progress`    | `@matix/components/progress`     | `value` (omit for indeterminate), `max`, `size`: `sm` `md` `lg`; `label`, `showValue`. Linear only                                                                                                                      |
 | `Card`        | `@matix/components/card`         | `variant`: `default` `elevated` `ghost`; parts `Header` (`divider`), `Title` (`as`, default h3), `Description`, `Action` (top-right header slot), `Body`, `Footer` (`divider`)                                          |
 | `Table`       | `@matix/components/table`        | `contained` (border and surface, default true; the scroll container stays), `headerVariant`: `default` `plain`, `caption`; parts `Head`, `Body`, `Foot`, `Row` (`hoverable`, `selected`), `Header` (`sortable`), `Cell` |
-| `DataTable`   | `@matix/components/data-table`   | `table` (TanStack instance), `toolbar`, `pagination`, `renderBody`                                                                                                                                                      |
+| `DataTable`   | `@matix/components/data-table`   | `table` (TanStack instance), `toolbar`, `pagination`, `renderBody`, `emptyState`, `tableProps`, `sortLabel`; column `meta`: `align`, `headerSx`, `cellSx`, `label`                                                      |
 | `Kbd`         | `@matix/components/kbd`          | `Kbd`; `Kbd.Group` (`keys`, `separator`)                                                                                                                                                                                |
 | `Code`        | `@matix/components/code`         | inline `Code` (`size`); `Code.Block`                                                                                                                                                                                    |
 
@@ -194,9 +194,12 @@ Entries: `line-chart`, `area-chart`, `bar-chart`, `sparkline`, `pie-chart`,
 
 Shared props: `width`, `initialWidth`, `height` (280), `showTooltip`, `showLegend`,
 `animate`, `formatters`, `label`, `showLabel`, `sx`. Cartesian charts take
-`series: { id, label, data }[]` (line/area: `data: { x, y }[]`; bar: `categories` plus
-`data: number[]`). Pie takes `data: { id, label, value }[]` with `innerRadius` for a
-donut. Colors come from `charts.series1..8` tokens through `colorIndex`.
+`series: { id, label, data }[]` (line/area: `data: { x, y }[]`, where `x` is a number, a
+`Date`, or a string category such as a month name; bar: `categories` plus `data: number[]`).
+Area adds `fillOpacity` (a number, or a `[top, bottom]` gradient pair). Bar adds
+`showValueLabels`, `barRadius` (3), and `maxBarSize`. Pie takes
+`data: { id, label, value }[]` with `innerRadius` for a donut. Colors come from
+`charts.series1..8` tokens through `colorIndex`.
 
 ## Tokens
 
@@ -305,7 +308,9 @@ are for your own app elements.
 
 ### Charts (`charts`, themeable)
 
-`series1` … `series8` plus axis and grid colors.
+`series1` … `series8` only. Chart chrome uses the `colors` tokens: tick labels
+`fgMuted`, the axis line `border`, grid lines `borderSubtle`, and the hover crosshair
+`borderStrong`.
 
 ### Component hooks (`--mtx-*` CSS custom properties)
 

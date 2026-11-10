@@ -56,6 +56,56 @@ wash, and `solid` is a step lighter than the line with no transparency.
 />
 ```
 
+## Category x values
+
+Give `x` as a string to plot categories, such as month names. The chart puts
+the categories at equal intervals, in the order that the data first uses them.
+`formatters.category` formats them on the axis and in the tooltip.
+
+```tsx live=categories
+<AreaChart
+  series={[
+    {
+      id: 'revenue',
+      label: 'Revenue',
+      data: [
+        { x: 'Jun', y: 156 },
+        { x: 'Jul', y: 163 },
+        { x: 'Aug', y: 158 },
+        { x: 'Sep', y: 171 },
+        { x: 'Oct', y: 185 },
+        { x: 'Nov', y: 192 },
+      ],
+    },
+  ]}
+/>
+```
+
+## Fill opacity
+
+`fillOpacity` sets how strong the fill is. A number sets the `opaque` fill and
+the top of the `gradient` fill. A `[top, bottom]` pair sets both ends of the
+gradient. This example matches the lighter shadcn/ui gradient.
+
+```tsx live=fill-opacity
+<AreaChart
+  fillOpacity={[0.3, 0.02]}
+  series={[
+    {
+      id: 'visitors',
+      label: 'Visitors',
+      data: [
+        { x: 'Mon', y: 186 },
+        { x: 'Tue', y: 305 },
+        { x: 'Wed', y: 237 },
+        { x: 'Thu', y: 273 },
+        { x: 'Fri', y: 209 },
+      ],
+    },
+  ]}
+/>
+```
+
 ## Stacked
 
 Set `stacked` to accumulate series into bands. All series must share the same x values, aligned by index.
@@ -90,26 +140,28 @@ Set `stacked` to accumulate series into bands. All series must share the same x 
 
 ## API Reference
 
-| Prop           | Type                     | Default    | Description                                                     |
-| -------------- | ------------------------ | ---------- | --------------------------------------------------------------- |
-| `series`       | `ChartSeries[]`          | —          | One or more series to plot                                      |
-| `stacked`      | `boolean`                | `false`    | Stack series into bands (shared x)                              |
-| `width`        | `number`                 | —          | Controlled layout width; enables deterministic SSR              |
-| `initialWidth` | `number`                 | —          | SSR width hint replaced by client measurement                   |
-| `height`       | `number`                 | `280`      | Plot height in px                                               |
-| `curve`        | `'straight' \| 'curved'` | `'curved'` | Interpolation between points                                    |
-| `showXAxis`    | `boolean`                | `true`     | Show the bottom axis                                            |
-| `showYAxis`    | `boolean`                | `true`     | Show the left axis                                              |
-| `showGrid`     | `boolean`                | `true`     | Show horizontal grid lines                                      |
-| `showTooltip`  | `boolean`                | `true`     | Hover crosshair + tooltip                                       |
-| `showLegend`   | `boolean`                | `true`     | Legend (renders only with ≥ 2 series)                           |
-| `animate`      | `boolean`                | `true`     | Fill and edge reveal together on mount; respects reduced-motion |
-| `maxPoints`    | `number`                 | —          | LTTB downsampling budget override                               |
-| `yDomain`      | `[number, number]`       | —          | Force the y domain; out-of-range marks are clipped              |
-| `formatters`   | `ChartFormatters`        | —          | Format values, x values, and series/category labels             |
-| `label`        | `string`                 | —          | Accessible description (defaults to series labels)              |
-| `showLabel`    | `boolean`                | `false`    | Render `label` as a visible title above the plot                |
-| `sx`           | `StyleXStyles`           | —          | StyleX style override                                           |
+| Prop           | Type                                | Default                             | Description                                                     |
+| -------------- | ----------------------------------- | ----------------------------------- | --------------------------------------------------------------- |
+| `series`       | `ChartSeries[]`                     | —                                   | One or more series to plot                                      |
+| `stacked`      | `boolean`                           | `false`                             | Stack series into bands (shared x)                              |
+| `width`        | `number`                            | —                                   | Controlled layout width; enables deterministic SSR              |
+| `initialWidth` | `number`                            | —                                   | SSR width hint replaced by client measurement                   |
+| `height`       | `number`                            | `280`                               | Plot height in px                                               |
+| `curve`        | `'straight' \| 'curved'`            | `'curved'`                          | Interpolation between points                                    |
+| `fill`         | `'solid' \| 'opaque' \| 'gradient'` | `'gradient'`                        | Fill treatment for the bands                                    |
+| `fillOpacity`  | `number \| [top, bottom]`           | `0.15` opaque, `[0.35, 0]` gradient | Fill opacity, 0–1; a pair sets both gradient stops              |
+| `showXAxis`    | `boolean`                           | `true`                              | Show the bottom axis                                            |
+| `showYAxis`    | `boolean`                           | `true`                              | Show the left axis                                              |
+| `showGrid`     | `boolean`                           | `true`                              | Show horizontal grid lines                                      |
+| `showTooltip`  | `boolean`                           | `true`                              | Hover crosshair + tooltip                                       |
+| `showLegend`   | `boolean`                           | `true`                              | Legend (renders only with ≥ 2 series)                           |
+| `animate`      | `boolean`                           | `true`                              | Fill and edge reveal together on mount; respects reduced-motion |
+| `maxPoints`    | `number`                            | —                                   | LTTB downsampling budget override                               |
+| `yDomain`      | `[number, number]`                  | —                                   | Force the y domain; out-of-range marks are clipped              |
+| `formatters`   | `ChartFormatters`                   | —                                   | Format values, x values, and series/category labels             |
+| `label`        | `string`                            | —                                   | Accessible description (defaults to series labels)              |
+| `showLabel`    | `boolean`                           | `false`                             | Render `label` as a visible title above the plot                |
+| `sx`           | `StyleXStyles`                      | —                                   | StyleX style override                                           |
 
 ## Accessibility
 
@@ -124,7 +176,7 @@ Series palette slots follow input order by default. Set `colorIndex` (0–7) on 
 
 ## Data contract
 
-Each series must use one x-value type (`number` or `Date`), sorted in ascending order, with finite x and non-null y values. Stacked series must have equal lengths and matching x values at every index. Development builds warn on violations; non-finite y values normalize to gaps.
+Each series must use one x-value type (`number`, `Date`, or `string`). Numbers and Dates must be finite and sorted in ascending order. Strings are categories in display order; a series must not repeat a category. Give every series the same categories in the same order: a category that only a later series uses goes after the others. Stacked series must have equal lengths and matching x values at every index. Development builds warn on violations; non-finite y values normalize to gaps.
 
 ## Server rendering
 

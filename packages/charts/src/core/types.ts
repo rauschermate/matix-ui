@@ -35,6 +35,7 @@ export interface ChartFormatters {
   /** Optional formatter for a second quantitative channel, such as change. */
   secondaryValue?: (value: number, context: ChartFormatterContext) => string;
   x?: (value: number | Date, context: ChartFormatterContext) => string;
+  /** Formats category names, series names, and string x values. */
   category?: (value: string, context: ChartFormatterContext) => string;
 }
 
@@ -46,9 +47,18 @@ export interface ChartFormattingProps {
 /** Shared paint treatment for categorical chart marks. */
 export type ChartFill = 'solid' | 'light' | 'gradient';
 
-/** A finite datum. X values must be homogeneous and ascending; `y: null` renders a gap. */
+/**
+ * A cartesian x value. Numbers and Dates sit on a continuous axis. Strings
+ * are categories: they sit at equal intervals in the order of first use.
+ */
+export type ChartX = number | Date | string;
+
+/**
+ * A finite datum. X values must be of one kind; numbers and Dates must
+ * ascend. `y: null` renders a gap.
+ */
 export interface ChartPoint {
-  x: number | Date;
+  x: ChartX;
   y: number | null;
 }
 
@@ -60,7 +70,10 @@ export interface ChartSeries {
   label?: string;
   /** Palette slot (0-7). Defaults to input order; set it to preserve color across reordering. */
   colorIndex?: number;
-  /** Points sorted by ascending x. Stacked series must align by index and x value. */
+  /**
+   * Points sorted by ascending x, or in category order for string x.
+   * Stacked series must align by index and x value.
+   */
   data: readonly ChartPoint[];
 }
 

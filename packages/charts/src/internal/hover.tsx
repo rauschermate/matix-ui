@@ -69,15 +69,21 @@ export function useChartHover(
         }),
       });
     });
-    const title = formatChartX(
-      cart.isTime ? new Date(targetX) : targetX,
-      formatters,
-      { location: 'tooltip', axis: 'x', index: hoverIndex },
-      (value) =>
-        cart.isTime && cart.timeUnit
-          ? formatTimeValue(value instanceof Date ? value.getTime() : value, cart.timeUnit)
-          : formatValue(Number(value)),
-    );
+    const title = cart.categories
+      ? formatChartCategory(cart.categories[targetX] ?? '', formatters, {
+          location: 'tooltip',
+          axis: 'x',
+          index: targetX,
+        })
+      : formatChartX(
+          cart.isTime ? new Date(targetX) : targetX,
+          formatters,
+          { location: 'tooltip', axis: 'x', index: hoverIndex },
+          (value) =>
+            cart.isTime && cart.timeUnit
+              ? formatTimeValue(value instanceof Date ? value.getTime() : value, cart.timeUnit)
+              : formatValue(Number(value)),
+        );
     return { x: cart.xScale(targetX), rows, dots, title };
   }, [hoverIndex, cart, series, stacked, formatters]);
 }

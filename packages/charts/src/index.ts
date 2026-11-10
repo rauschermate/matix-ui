@@ -32,6 +32,7 @@ export type {
   ChartFill,
   ChartFormattingProps,
   ChartPoint,
+  ChartX,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from './core/types';

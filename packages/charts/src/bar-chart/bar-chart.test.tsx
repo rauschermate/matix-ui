@@ -399,3 +399,121 @@ describe('BarChart — accessibility', () => {
     expect(results).toHaveNoViolations();
   });
 });
+
+describe('BarChart — value labels and bar shape', () => {
+  function valueLabels(container: Element): string[] {
+    return Array.from(
+      container.querySelectorAll('svg > g[aria-hidden="true"]:last-of-type text'),
+    ).map((t) => t.textContent ?? '');
+  }
+
+  it('renders no value labels by default', () => {
+    const { container } = render(
+      <BarChart categories={categories} series={seriesTwo} showXAxis={false} showYAxis={false} />,
+    );
+    expect(container.querySelectorAll('text')).toHaveLength(0);
+  });
+
+  it('writes each grouped value at its bar end', () => {
+    const { container } = render(
+      <BarChart
+        categories={categories}
+        series={seriesTwo}
+        showValueLabels
+        showXAxis={false}
+        showYAxis={false}
+        formatters={{ value: (v, ctx) => (ctx.location === 'label' ? `${v}!` : String(v)) }}
+      />,
+    );
+    expect(valueLabels(container).sort()).toEqual(['-8!', '10!', '12!', '20!', '5!'].sort());
+
+    const negative = Array.from(container.querySelectorAll('text')).find(
+      (t) => t.textContent === '-8!',
+    );
+    expect(negative).toHaveAttribute('dy', '0.71em');
+  });
+
+  it('labels the total of each stack side', () => {
+    const { container } = render(
+      <BarChart
+        categories={['A', 'B']}
+        series={[
+          { id: 'a', data: [10, 4] },
+          { id: 'b', data: [5, -3] },
+        ]}
+        stacked
+        showValueLabels
+        showXAxis={false}
+        showYAxis={false}
+      />,
+    );
+    expect(valueLabels(container).sort()).toEqual(['-3', '15', '4'].sort());
+  });
+
+  it('keeps room for the labels inside the svg', () => {
+    const { container } = render(
+      <BarChart
+        categories={['A']}
+        series={[{ id: 'a', data: [100] }]}
+        yDomain={[0, 100]}
+        showValueLabels
+        showXAxis={false}
+        showYAxis={false}
+      />,
+    );
+    const label = Array.from(container.querySelectorAll('text')).find(
+      (t) => t.textContent === '100',
+    );
+    expect(Number(label?.getAttribute('y'))).toBeGreaterThan(12);
+  });
+
+  it('puts horizontal labels after the bar end', () => {
+    const { container } = render(
+      <BarChart
+        orientation="horizontal"
+        categories={['A']}
+        series={[{ id: 'a', data: [100] }]}
+        showValueLabels
+        showXAxis={false}
+        showYAxis={false}
+      />,
+    );
+    const bar = markPaths(container)[0].getAttribute('d') ?? '';
+    const label = Array.from(container.querySelectorAll('text')).find(
+      (t) => t.textContent === '100',
+    );
+    expect(label).toHaveAttribute('text-anchor', 'start');
+    expect(Number(label?.getAttribute('x'))).toBeGreaterThan(Math.max(...xCoords(bar)));
+    expect(Number(label?.getAttribute('x'))).toBeLessThan(600);
+  });
+
+  it('caps the bar thickness and centres the bar in its band', () => {
+    const { container } = render(
+      <BarChart
+        categories={['A']}
+        series={[{ id: 'a', data: [10] }]}
+        maxBarSize={20}
+        barRadius={0}
+        showXAxis={false}
+        showYAxis={false}
+      />,
+    );
+    const xs = xCoords(markPaths(container)[0].getAttribute('d') ?? '');
+    const left = Math.min(...xs);
+    const right = Math.max(...xs);
+    expect(right - left).toBeCloseTo(20, 1);
+    expect((left + right) / 2).toBeCloseTo(296, 0);
+  });
+
+  it('sets the corner radius', () => {
+    const { container, rerender } = render(
+      <BarChart categories={['A']} series={[{ id: 'a', data: [10] }]} barRadius={0} />,
+    );
+    expect(markPaths(container)[0].getAttribute('d')).not.toContain('Q');
+    rerender(<BarChart categories={['A']} series={[{ id: 'a', data: [10] }]} barRadius={8} />);
+    const d = markPaths(container)[0].getAttribute('d') ?? '';
+    const ys = yCoords(d);
+    expect(d).toContain('Q');
+    expect(ys[1] - ys[2]).toBeCloseTo(8, 1);
+  });
+});

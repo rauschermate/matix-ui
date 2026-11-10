@@ -12,6 +12,7 @@ import { DataTable } from '@matix/components/data-table';
 import { Badge } from '@matix/components/badge';
 import { Input } from '@matix/components/input';
 import { Button } from '@matix/components/button';
+import * as stylex from '@stylexjs/stylex';
 import { styles } from './data-table.styles';
 
 interface User {
@@ -148,8 +149,8 @@ export function DataTableWithToolbar() {
         />
       }
       pagination={
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', alignItems: 'center' }}>
-          <span style={{ fontSize: 13, color: 'var(--fg-muted)' }}>
+        <div {...stylex.props(styles.pager)}>
+          <span {...stylex.props(styles.pagerCount)}>
             {filtered.length} of {USERS.length}
           </span>
           <Button variant="outline" size="sm">
@@ -178,3 +179,72 @@ import { styles } from './data-table.styles';
     </div>
   }
 />`;
+
+interface Order {
+  id: string;
+  customer: string;
+  total: number;
+}
+
+const ORDERS: Order[] = [
+  { id: '#1042', customer: 'Alice Chen', total: 129.5 },
+  { id: '#1043', customer: 'Bob Martinez', total: 18 },
+  { id: '#1044', customer: 'Carol Singh', total: 74.25 },
+];
+
+const orderHelper = createColumnHelper<Order>();
+
+export function DataTableAlignment() {
+  const [query, setQuery] = useState('');
+  const columns = useMemo(
+    () => [
+      orderHelper.accessor('id', { header: 'Order' }),
+      orderHelper.accessor('customer', { header: 'Customer' }),
+      orderHelper.accessor('total', {
+        header: 'Total',
+        sortDescFirst: false,
+        meta: { align: 'end' },
+        cell: (info) => `$${info.getValue().toFixed(2)}`,
+      }),
+    ],
+    [],
+  );
+  const data = useMemo(
+    () => ORDERS.filter((o) => o.customer.toLowerCase().includes(query.toLowerCase())),
+    [query],
+  );
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+  });
+
+  return (
+    <DataTable
+      table={table}
+      toolbar={
+        <Input
+          placeholder="Filter customers…"
+          value={query}
+          onChange={(e) => setQuery(e.currentTarget.value)}
+          sx={styles.narrowInput}
+        />
+      }
+      emptyState={`No orders match "${query}".`}
+    />
+  );
+}
+
+export const DataTableAlignmentCode = `const columns = [
+  orderHelper.accessor('id', { header: 'Order' }),
+  orderHelper.accessor('customer', { header: 'Customer' }),
+  orderHelper.accessor('total', {
+    header: 'Total',
+    sortDescFirst: false,
+    meta: { align: 'end' },
+    cell: (info) => \`$\${info.getValue().toFixed(2)}\`,
+  }),
+];
+
+<DataTable table={table} toolbar={<Input placeholder="Filter customers…" />} emptyState="No orders match." />`;

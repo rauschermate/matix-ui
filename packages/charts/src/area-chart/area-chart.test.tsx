@@ -189,4 +189,73 @@ describe('AreaChart', () => {
     const { container } = render(<AreaChart series={[teamA, teamB]} stacked label="A and B" />);
     expect(await runAxe(container)).toHaveNoViolations();
   });
+
+  it('plots string x values as categories', () => {
+    const months: ChartSeries = {
+      id: 'revenue',
+      label: 'Revenue',
+      data: [
+        { x: 'Sep', y: 171 },
+        { x: 'Oct', y: 185 },
+        { x: 'Nov', y: 192 },
+      ],
+    };
+    const { container } = render(
+      <AreaChart
+        series={[months]}
+        accessibleData={null}
+        formatters={{ category: (value) => value.toUpperCase() }}
+      />,
+    );
+    const ticks = Array.from(container.querySelectorAll('svg text')).map((t) => t.textContent);
+    expect(ticks).toEqual(expect.arrayContaining(['SEP', 'OCT', 'NOV']));
+
+    const svg = screen.getByRole('img');
+    mockSvgRect(svg);
+    pointerMoveAt(svg, 590);
+    expect(screen.getByText('192')).toBeInTheDocument();
+    expect(screen.getAllByText('NOV')).toHaveLength(2);
+  });
+
+  it('keeps the last x label inside the svg', () => {
+    const months: ChartSeries = {
+      id: 'revenue',
+      data: [
+        { x: 'Oct', y: 185 },
+        { x: 'Nov', y: 192 },
+      ],
+    };
+    const { container } = render(<AreaChart series={[months]} animate={false} />);
+    const last = Array.from(container.querySelectorAll('svg text')).find(
+      (t) => t.textContent === 'Nov',
+    );
+    expect(last).toHaveAttribute('text-anchor', 'end');
+    expect(last).toHaveAttribute('x', '600');
+  });
+
+  it('sets the gradient stops from fillOpacity', () => {
+    const stopOpacities = (container: Element) =>
+      Array.from(container.querySelectorAll('stop')).map(
+        (stop) => /--x-stopOpacity:\s*([\d.]+)/.exec(stop.getAttribute('style') ?? '')?.[1],
+      );
+
+    const { container, rerender } = render(
+      <AreaChart series={[traffic]} fillOpacity={[0.3, 0.02]} animate={false} />,
+    );
+    expect(stopOpacities(container)).toEqual(['0.3', '0.02']);
+
+    rerender(<AreaChart series={[traffic]} fillOpacity={0.5} animate={false} />);
+    expect(stopOpacities(container)).toEqual(['0.5', undefined]);
+
+    rerender(<AreaChart series={[traffic]} animate={false} />);
+    expect(stopOpacities(container)).toEqual([undefined, undefined]);
+  });
+
+  it('sets the opaque fill from fillOpacity', () => {
+    const { container } = render(
+      <AreaChart series={[traffic]} fill="opaque" fillOpacity={0.3} animate={false} />,
+    );
+    const fill = container.querySelector('svg g[clip-path] path');
+    expect(fill?.getAttribute('style')).toMatch(/--x-fillOpacity:\s*0\.3/);
+  });
 });

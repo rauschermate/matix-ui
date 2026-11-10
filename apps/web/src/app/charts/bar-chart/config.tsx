@@ -2,7 +2,10 @@
 
 import type { BarFill } from '@matix/charts/bar-chart';
 import { BarChart } from '@matix/charts/bar-chart';
-import { cartesianControls } from '@/components/charts-playground/cartesian-controls';
+import {
+  barShapeControls,
+  cartesianControls,
+} from '@/components/charts-playground/cartesian-controls';
 import { buildChartCode, renderSeriesJsx } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -30,6 +33,7 @@ const controls: ControlSpec[] = [
     defaultValue: 'solid',
   },
   { type: 'boolean', prop: 'stacked', label: 'Stacked', defaultValue: false },
+  ...barShapeControls(),
   ...cartesianControls('Visits by device'),
 ];
 
@@ -41,6 +45,9 @@ function renderChart(values: ControlValues) {
       series={series}
       fill={values.fill as BarFill}
       stacked={values.stacked as boolean}
+      showValueLabels={values.showValueLabels as boolean}
+      barRadius={values.barRadius as number}
+      maxBarSize={(values.maxBarSize as number) || undefined}
       height={values.height as number}
       showXAxis={values.showXAxis as boolean}
       showYAxis={values.showYAxis as boolean}
