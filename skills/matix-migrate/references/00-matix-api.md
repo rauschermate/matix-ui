@@ -99,20 +99,21 @@ Base UI props.
 
 Control heights, measured in the browser with the default tokens:
 
-| Size | Button (`solid`, `soft`, `ghost`, `destructive`) | Button `outline` | Input (system font) | IconButton |
-| ---- | ------------------------------------------------ | ---------------- | ------------------- | ---------- |
-| `xs` | 20px                                             | 22px             | —                   | 24px       |
-| `sm` | 25px                                             | 27px             | 30px                | 28px       |
-| `md` | 30px                                             | 32px             | 35px                | 32px       |
-| `lg` | 35px                                             | 37px             | 40px                | 40px       |
+| Size | Button (`solid`, `soft`, `ghost`, `destructive`) | Button `outline` | Input, Select | IconButton |
+| ---- | ------------------------------------------------ | ---------------- | ------------- | ---------- |
+| `xs` | 20px                                             | 22px             | —             | 24px       |
+| `sm` | 25px                                             | 27px             | 27px          | 28px       |
+| `md` | 30px                                             | 32px             | 32px          | 32px       |
+| `lg` | 35px                                             | 37px             | 37px          | 40px       |
 
 - Button height is `line-height: 1` × font size plus the block padding. Only `outline`
   has a 1px border, so it is 2px taller. In a flex row (`align-items: stretch`, the
   default), the other buttons stretch to the tallest one; that is why a row with an
   outline button shows 32px buttons.
-- Input uses `line-height: normal`, so its height depends on the font: 35px with the
-  system font stack, 39px with Geist. To match another system's control height, set
-  `height` in `sx` or change `spacing` in the theme.
+- Input, Select, Combobox, and NumberField use `line-height: 1`, and Input sets an
+  explicit `height`, so the height does not change with the font. Combobox and
+  NumberField are 32px, the same as an `md` Input. To match another system's control
+  height, set `height` in `sx` or change `spacing` in the theme.
 
 ### Forms
 

@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 import { zIndex } from '@matix/tokens/z-index.stylex';
@@ -18,11 +18,14 @@ export const styles = stylex.create({
   input: {
     display: 'block',
     width: '100%',
+    // An explicit height, as on Input: Chrome ignores a line height below the font's normal one.
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
     paddingBlock: spacing['2'],
     paddingInline: spacing['3'],
     paddingInlineEnd: spacing['8'],
     fontSize: fontSize.base,
     fontFamily: 'inherit',
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     backgroundColor: {
       default: colors.bgBase,

@@ -43,7 +43,7 @@ Resolve the values from the SCSS overrides and the Bootstrap defaults (or read
 | `$box-shadow-sm/-/lg`                                                           | `shadows.sm/md/lg`                                                                        |                                                                      |
 | `$spacer` (1rem) and `.m-1…5` (.25/.5/1/1.5/3rem)                               | `spacing['1','2','4','6','12']`                                                           |                                                                      |
 | `$zindex-*` (dropdown 1000, modal 1055, popover 1070, tooltip 1080, toast 1090) | not themeable                                                                             | see `03-coexistence.md` § 4                                          |
-| `$btn-padding-y/x`, `$input-height` (38px)                                      | Button/Input `md` (~36px)                                                                 | close enough; `lg` (48px) → `lg` (40px)                              |
+| `$btn-padding-y/x`, `$input-height` (38px)                                      | Button/Input `md` (32px)                                                                  | close enough; `lg` (48px) → `lg` (37px)                              |
 
 Dark mode: `data-bs-theme="dark"` → keep the attribute as the signal, apply `forceDark`.
 

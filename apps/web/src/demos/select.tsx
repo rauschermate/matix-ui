@@ -96,7 +96,7 @@ export function SelectSizes() {
       style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 420 }}
     >
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <div key={size} style={{ display: 'flex', gap: 8 }}>
+        <div key={size} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Input size={size} placeholder={`Input ${size}`} aria-label={`Input ${size}`} />
           <Select
             size={size}
@@ -104,14 +104,17 @@ export function SelectSizes() {
             defaultValue="week"
             aria-label={`Select ${size}`}
           />
+          <Button size={size} variant="outline">
+            Apply
+          </Button>
         </div>
       ))}
     </div>
   );
 }
-export const SelectSizesCode = `<Select size="sm" options={options} aria-label="Range" />
+export const SelectSizesCode = `<Input size="md" placeholder="Input md" aria-label="Input md" />
 <Select size="md" options={options} aria-label="Range" />
-<Select size="lg" options={options} aria-label="Range" />`;
+<Button size="md" variant="outline">Apply</Button>`;
 
 export function SelectWidth() {
   return (

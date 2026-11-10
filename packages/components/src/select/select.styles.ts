@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 import { zIndex } from '@matix/tokens/z-index.stylex';
 
@@ -15,6 +15,7 @@ export const styles = stylex.create({
     width: '100%',
     fontFamily: 'inherit',
     fontWeight: fontWeight.normal,
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     backgroundColor: {
       default: colors.bgBase,

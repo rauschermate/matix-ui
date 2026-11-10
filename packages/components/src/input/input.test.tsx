@@ -4,6 +4,8 @@ import { Field } from '../field';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import { Input } from './input';
+import { lineHeight } from '@matix/tokens/typography.stylex';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 const probe = stylex.create({
   noInlinePadding: { paddingInline: 0 },
@@ -103,5 +105,26 @@ describe('Input', () => {
       'aria-invalid',
       'true',
     );
+  });
+
+  it('has a height that does not depend on the font', async () => {
+    const rules = await stylexRules(require.resolve('./input.styles.ts'));
+    const height =
+      /height:calc\(var\(--\w+\) \* var\(--\w+\) \+ 2 \* var\(--\w+\) \+ 2 \* var\(--mtx-field-border-width, ?1px\)\)/;
+    for (const size of ['sm', 'md', 'lg'] as const) {
+      const { unmount } = render(<Input size={size} aria-label={size} />);
+      const css = rulesFor(screen.getByRole('textbox'), rules);
+      expect(css).toContain(`line-height:${String(lineHeight.none)}`);
+      expect(css).toMatch(height);
+      unmount();
+    }
+  });
+
+  it('puts the height on the wrapper when the input has an adornment', async () => {
+    const rules = await stylexRules(require.resolve('./input.styles.ts'));
+    render(<Input prefix="$" aria-label="Price" />);
+    const input = screen.getByRole('textbox');
+    expect(rulesFor(input.parentElement!, rules)).toMatch(/height:calc\(/);
+    expect(rulesFor(input, rules)).toMatch(/\{height:auto\}/);
   });
 });
