@@ -212,7 +212,8 @@ Import it once to force light or dark, whatever the OS setting. Then put `class=
 or `class="light"` (or `data-appearance="dark"` / `"light"`) on `<html>` before first
 paint. With neither marker, the tokens follow `prefers-color-scheme`. Every token with a
 dark branch follows the marker: `seeds`, `colors`, `surface.bg` / `bgSubtle` /
-`borderColor`, `shadows`, `charts`, and the token half of the bundled themes. Portalled
+`borderColor`, `shadows`, `charts`, the token half of the bundled themes, and their
+`--mtx-*` hook stylesheets. Portalled
 overlays follow it too. Forced-colors mode still wins. A `[DARK]` branch in your own
 `createTheme` follows the OS, not the marker (see `02-tokens-and-themes.md` § Dark mode).
 

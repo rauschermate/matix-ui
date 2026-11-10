@@ -293,9 +293,8 @@ import '@matix/tokens/appearance.css';
 The stylesheet pins every token that has a dark branch: all `seeds`, all `colors`,
 `surface.bg` / `bgSubtle` / `borderColor`, all `shadows`, all `charts` series, and the
 token half of the bundled themes. A script compiles it from the token sources, so it
-cannot drift. `data-appearance="dark"` / `"light"` works the same as the class. Use the
-attribute with a bundled material theme: its `--mtx-*` hooks switch on
-`data-appearance` only.
+cannot drift. `data-appearance="dark"` / `"light"` works the same as the class. The
+`--mtx-*` hook stylesheets of the bundled material themes follow the same markers.
 
 The marker must be on `<html>` before first paint, or the page flashes. Portalled
 overlays (Dialog, Popover, Menu, Toast, Tooltip) render in `<body>` and follow it.

@@ -11,6 +11,9 @@
  *
  * The theme object alone leaves every control flat — the hooks below are what
  * Button, Field, Switch, Slider and Progress actually read.
+ *
+ * The dark hooks follow the OS, and `class="dark"` / `class="light"` or
+ * `data-appearance` override it, the same as @matix/tokens/appearance.css.
  */
 
 [data-theme='claymorphic'] {
@@ -117,6 +120,23 @@
     inset 0 -1px 0 rgba(var(--clay-highlight-rgb), 0.4);
 }
 
+@media (prefers-color-scheme: dark) {
+  [data-theme='claymorphic'] {
+    --clay-surface-top: #3d2a20;
+    --clay-surface-bottom: #261810;
+    --clay-track-top: #1a0e07;
+    --clay-track-bottom: #2c1d14;
+    --clay-thumb-top: #5a3e2c;
+    --clay-thumb-bottom: #2c1d14;
+    --clay-edge-rgb: 0, 0, 0;
+    --clay-shadow-rgb: 0, 0, 0;
+    --clay-highlight-rgb: 255, 200, 160;
+    --clay-glow-rgb: 255, 200, 160;
+  }
+}
+
+.dark [data-theme='claymorphic'],
+.dark[data-theme='claymorphic'],
 [data-appearance='dark'] [data-theme='claymorphic'],
 [data-appearance='dark'][data-theme='claymorphic'] {
   --clay-surface-top: #3d2a20;
@@ -129,4 +149,20 @@
   --clay-shadow-rgb: 0, 0, 0;
   --clay-highlight-rgb: 255, 200, 160;
   --clay-glow-rgb: 255, 200, 160;
+}
+
+.light [data-theme='claymorphic'],
+.light[data-theme='claymorphic'],
+[data-appearance='light'] [data-theme='claymorphic'],
+[data-appearance='light'][data-theme='claymorphic'] {
+  --clay-surface-top: #fbf3e9;
+  --clay-surface-bottom: #efe2d1;
+  --clay-track-top: #d8c5af;
+  --clay-track-bottom: #ebdcc6;
+  --clay-thumb-top: #ffffff;
+  --clay-thumb-bottom: #e8d8c4;
+  --clay-edge-rgb: 120, 70, 45;
+  --clay-shadow-rgb: 168, 110, 78;
+  --clay-highlight-rgb: 255, 255, 255;
+  --clay-glow-rgb: 255, 240, 220;
 }

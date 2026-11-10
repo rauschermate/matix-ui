@@ -11,6 +11,9 @@
  *
  * The theme object alone leaves every control flat — the hooks below are what
  * Button, Field, Switch, Slider and Progress actually read.
+ *
+ * The dark hooks follow the OS, and `class="dark"` / `class="light"` or
+ * `data-appearance` override it, the same as @matix/tokens/appearance.css.
  */
 
 [data-theme='liquid-glass'] {
@@ -149,6 +152,129 @@
   --mtx-btn-link-underline-offset: 3px;
 }
 
+@media (prefers-color-scheme: dark) {
+  [data-theme='liquid-glass'] {
+    --mtx-btn-image:
+      radial-gradient(
+        140% 100% at 18% -20%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0) 55%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.02) 45%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    --mtx-btn-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 2px 18px rgba(0, 0, 0, 0.35);
+    --mtx-btn-shadow-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 4px 24px rgba(0, 0, 0, 0.45);
+    --mtx-btn-backdrop-filter: blur(12px) saturate(1.2);
+    --mtx-btn-backdrop-filter-hover: blur(14px) saturate(1.3);
+    --mtx-field-image:
+      radial-gradient(
+        140% 100% at 18% -20%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0) 55%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.02) 45%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    --mtx-field-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 2px 18px rgba(0, 0, 0, 0.35);
+    --mtx-field-backdrop-filter: blur(12px) saturate(1.2);
+    --mtx-switch-image:
+      radial-gradient(
+        140% 100% at 18% -20%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0) 55%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.02) 45%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    --mtx-switch-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+      0 2px 18px rgba(0, 0, 0, 0.35);
+    --mtx-switch-shadow-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+      0 4px 24px rgba(0, 0, 0, 0.45);
+    --mtx-switch-backdrop-filter: blur(12px) saturate(1.2);
+    --mtx-switch-backdrop-filter-hover: blur(14px) saturate(1.3);
+    --mtx-tabs-pill-list-backdrop: blur(14px) saturate(1.25);
+    --mtx-tabs-pill-list-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      rgba(255, 255, 255, 0.015) 100%
+    );
+    --mtx-tabs-pill-list-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+    --mtx-tabs-pill-image:
+      radial-gradient(
+        140% 100% at 18% -20%,
+        rgba(255, 255, 255, 0.14) 0%,
+        rgba(255, 255, 255, 0) 55%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.1) 0%,
+        rgba(255, 255, 255, 0.02) 45%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    --mtx-tabs-pill-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 2px 14px rgba(0, 0, 0, 0.35);
+    --mtx-btn-outline-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    --mtx-btn-outline-image-hover: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.1) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    --mtx-btn-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
+    --mtx-btn-outline-shadow-hover:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
+    --mtx-btn-outline-color: #f5f7fa;
+    --mtx-btn-outline-border: rgba(255, 255, 255, 0.22);
+    --mtx-btn-ghost-image-hover: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.02) 100%
+    );
+    --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --mtx-btn-ghost-color: #f5f7fa;
+    --mtx-btn-soft-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    --mtx-btn-soft-image-hover: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.04) 100%
+    );
+    --mtx-btn-soft-border: rgba(255, 255, 255, 0.14);
+    --mtx-btn-soft-color: #f5f7fa;
+    --mtx-btn-link-color: #f5f7fa;
+    --mtx-btn-link-decoration-color: rgba(245, 247, 250, 0.35);
+    --mtx-btn-link-decoration-color-hover: rgba(245, 247, 250, 0.9);
+  }
+}
+
+.dark [data-theme='liquid-glass'],
+.dark[data-theme='liquid-glass'],
 [data-appearance='dark'] [data-theme='liquid-glass'],
 [data-appearance='dark'][data-theme='liquid-glass'] {
   --mtx-btn-image:
@@ -267,4 +393,113 @@
   --mtx-btn-link-color: #f5f7fa;
   --mtx-btn-link-decoration-color: rgba(245, 247, 250, 0.35);
   --mtx-btn-link-decoration-color-hover: rgba(245, 247, 250, 0.9);
+}
+
+.light [data-theme='liquid-glass'],
+.light[data-theme='liquid-glass'],
+[data-appearance='light'] [data-theme='liquid-glass'],
+[data-appearance='light'][data-theme='liquid-glass'] {
+  --mtx-btn-image:
+    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  --mtx-btn-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2px 14px rgba(0, 0, 0, 0.08);
+  --mtx-btn-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 4px 20px rgba(0, 0, 0, 0.12);
+  --mtx-btn-backdrop-filter: blur(8px) saturate(1.2);
+  --mtx-btn-backdrop-filter-hover: blur(10px) saturate(1.3);
+  --mtx-field-image:
+    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  --mtx-field-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2px 14px rgba(0, 0, 0, 0.08);
+  --mtx-field-backdrop-filter: blur(8px) saturate(1.2);
+  --mtx-switch-image:
+    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  --mtx-switch-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 2px 14px rgba(0, 0, 0, 0.08);
+  --mtx-switch-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 4px 20px rgba(0, 0, 0, 0.12);
+  --mtx-switch-backdrop-filter: blur(8px) saturate(1.2);
+  --mtx-switch-backdrop-filter-hover: blur(10px) saturate(1.3);
+  --mtx-tabs-pill-list-backdrop: blur(10px) saturate(1.25);
+  --mtx-tabs-pill-list-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  --mtx-tabs-pill-list-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  --mtx-tabs-pill-image:
+    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.05) 45%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  --mtx-tabs-pill-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 2px 10px rgba(0, 0, 0, 0.1);
+  --mtx-btn-outline-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  --mtx-btn-outline-image-hover: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.18) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  --mtx-btn-outline-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+  --mtx-btn-outline-shadow-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 1px 4px rgba(0, 0, 0, 0.06);
+  --mtx-btn-outline-color: #0b0d10;
+  --mtx-btn-outline-border: rgba(255, 255, 255, 0.55);
+  --mtx-btn-ghost-image-hover: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.32) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --mtx-btn-ghost-color: #0b0d10;
+  --mtx-btn-soft-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --mtx-btn-soft-image-hover: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  --mtx-btn-soft-border: rgba(255, 255, 255, 0.35);
+  --mtx-btn-soft-color: #0b0d10;
+  --mtx-btn-link-color: #0b0d10;
+  --mtx-btn-link-decoration-color: rgba(11, 13, 16, 0.35);
+  --mtx-btn-link-decoration-color-hover: rgba(11, 13, 16, 0.85);
 }
