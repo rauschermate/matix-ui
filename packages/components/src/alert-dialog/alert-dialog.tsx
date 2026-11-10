@@ -94,7 +94,7 @@ function AlertDialogDescription({ sx: overrideSx, ...props }: AlertDialogDescrip
 }
 
 function AlertDialogClose({ sx: overrideSx, children, ...props }: AlertDialogCloseProps) {
-  if (children !== undefined) {
+  if (children !== undefined || props.render !== undefined) {
     return (
       <AlertDialogPrimitive.Close {...(overrideSx ? stylex.props(overrideSx) : {})} {...props}>
         {children}
@@ -135,4 +135,17 @@ export const AlertDialog = {
   Description: AlertDialogDescription,
   Close: AlertDialogClose,
   Actions: AlertDialogActions,
+};
+
+// Named parts: React Server Components cannot read `AlertDialog.Root` from a client reference.
+export {
+  AlertDialogRoot,
+  AlertDialogTrigger,
+  AlertDialogPortal,
+  AlertDialogBackdrop,
+  AlertDialogPopup,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogClose,
+  AlertDialogActions,
 };

@@ -53,9 +53,11 @@ Do not change application code in this phase.
 5. Find the theme sources and note their paths in `MIGRATION.md`: theme provider files,
    token files, global CSS, Tailwind config, `components.json`, SCSS variables.
 6. Record the baseline before any change. Run the production build and measure it:
-   `node <skill-dir>/scripts/bundle-size.mjs <build-output-dir> --json .matix-migrate/before.json`
-   See `references/05-performance-report.md` for the output directory per framework
-   and the other numbers to capture (route sizes, runtime style tags, dependency count).
+   `node <skill-dir>/scripts/bundle-size.mjs <build-output-dir> --routes <html-dir> --json .matix-migrate/before.json`
+   (Next.js: `.next/static` and `.next/server/app`). Also save `du -sh` of every package
+   that the migration will remove, now, while they are still installed. See
+   `references/05-performance-report.md` for the output directory per framework and the
+   other numbers to capture (route sizes, runtime style tags, dependency sizes).
 
 ## Phase 1 — Ask the two questions
 
@@ -90,13 +92,17 @@ Follow `references/01-setup-stylex.md`.
 
 1. Install `@matix/components`, `@matix/tokens`, `@matix/core`, `@stylexjs/stylex`,
    and `@base-ui/react`. Add `@matix/charts` when the app has charts and
-   `@tanstack/react-table@^8.21.3` when it needs `DataTable`. Always give the version. A bare install gets v9, which does not match the peer range.
-2. Install the compiler for the bundler in use and configure it. The compiler must
-   process the app source and `node_modules/@matix/**`.
-3. Add the CSS entry point.
-4. Configure the test runner so matix components render in tests.
-5. Smoke test: render a `<Button>` on a scratch route or story, run the dev server, and
-   run a production build. Fix every problem before you continue. See
+   `@tanstack/react-table@^8.21.3` when it needs `DataTable`. Always give the version.
+   A bare install gets v9, which does not match the peer range.
+2. Import `@matix/components/globals.css` (and `@matix/charts/globals.css`) once in the
+   app entry. These precompiled stylesheets style the components.
+3. Install the StyleX compiler for the bundler in use and configure it, with `dev: false`.
+   The compiler is for the app's own styles: the theme, the layout, and `sx`. Add the
+   `@stylex;` CSS entry point.
+4. Set the font, the text color, and the background on `<body>` with the tokens.
+5. Configure the test runner so matix components render in tests.
+6. Smoke test: render a `<Button>` and one app style on a scratch route or story, run the
+   dev server, and run a production build. Fix every problem before you continue. See
    `references/07-troubleshooting.md`.
 
 ## Phase 3 — Tokens and theme
@@ -153,8 +159,8 @@ packages. Remove adapters that only re-export matix components. Run Phase 6 agai
 
 Follow `references/05-performance-report.md`.
 
-1. Build again and measure:
-   `node <skill-dir>/scripts/bundle-size.mjs <build-output-dir> --json .matix-migrate/after.json`
+1. Build again and measure with the same `--routes` folder as in Phase 0:
+   `node <skill-dir>/scripts/bundle-size.mjs <build-output-dir> --routes <html-dir> --json .matix-migrate/after.json`
 2. Compare:
    `node <skill-dir>/scripts/bundle-size.mjs --compare .matix-migrate/before.json .matix-migrate/after.json`
 3. Write the report into `MIGRATION.md` with the template, and post it in chat. State

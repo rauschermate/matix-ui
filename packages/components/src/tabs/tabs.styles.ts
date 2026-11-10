@@ -7,6 +7,8 @@ import { surface } from '@matix/tokens/surface.stylex';
 import { hooks } from '@matix/tokens/hooks.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
+export const listMarker = stylex.defaultMarker();
+
 export const styles = stylex.create({
   root: {
     display: 'flex',
@@ -28,13 +30,25 @@ export const styles = stylex.create({
     borderRight: `1px solid ${String(colors.border)}`,
   },
 
+  // Tabs.List carries the default marker and `data-variant`. A Tab reads the
+  // List variant through `when.ancestor`, so it needs no React Context.
+  // StyleX resolves `when` only inline in `create`, hence the repetition.
   tab: {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingBlock: spacing['2.5'],
-    paddingInline: spacing['4'],
-    fontSize: fontSize.base,
+    paddingBlock: {
+      default: spacing['2.5'],
+      [stylex.when.ancestor('[data-variant="pill"]')]: spacing['1.5'],
+    },
+    paddingInline: {
+      default: spacing['4'],
+      [stylex.when.ancestor('[data-variant="pill"]')]: spacing['3'],
+    },
+    fontSize: {
+      default: fontSize.base,
+      [stylex.when.ancestor('[data-variant="pill"]')]: fontSize.sm,
+    },
     fontWeight: fontWeight.medium,
     lineHeight: lineHeight.none,
     // Conditional color with explicit default — a second style (tabHover) using
@@ -48,20 +62,62 @@ export const styles = stylex.create({
     outline: 'none',
     userSelect: 'none',
     backgroundColor: 'transparent',
+    borderRadius: { default: null, [stylex.when.ancestor('[data-variant="pill"]')]: radii.sm },
     borderTopWidth: 0,
     borderLeftWidth: 0,
     borderRightWidth: 0,
+    borderBottomWidth: { default: '2px', [stylex.when.ancestor('[data-variant="pill"]')]: 0 },
+    borderBottomStyle: {
+      default: 'solid',
+      [stylex.when.ancestor('[data-variant="pill"]')]: 'none',
+    },
+    borderBottomColor: 'transparent',
+    marginBottom: { default: '-1px', [stylex.when.ancestor('[data-variant="pill"]')]: 0 },
+    whiteSpace: 'nowrap',
+    transition: {
+      default: 'color 100ms ease, border-color 100ms ease',
+      [stylex.when.ancestor('[data-variant="pill"]')]:
+        'color 100ms ease, background-color 100ms ease, box-shadow 100ms ease',
+    },
+  },
+
+  // An explicit `variant="line"` on a Tab wins over a pill List.
+  tabLine: {
+    paddingBlock: spacing['2.5'],
+    paddingInline: spacing['4'],
+    fontSize: fontSize.base,
+    borderRadius: null,
     borderBottomWidth: '2px',
     borderBottomStyle: 'solid',
-    borderBottomColor: 'transparent',
     marginBottom: '-1px',
-    whiteSpace: 'nowrap',
     transition: 'color 100ms ease, border-color 100ms ease',
   },
 
   tabSelected: {
     color: colors.fgBase,
     borderBottomColor: colors.primary,
+  },
+
+  tabSelectedInherited: {
+    color: colors.fgBase,
+    borderBottomColor: {
+      default: colors.primary,
+      [stylex.when.ancestor('[data-variant="pill"]')]: 'transparent',
+    },
+    backgroundColor: {
+      default: 'transparent',
+      [stylex.when.ancestor('[data-variant="pill"]')]: surface.bg,
+    },
+    backgroundImage: {
+      default: null,
+      [stylex.when.ancestor('[data-variant="pill"]')]:
+        `var(${hooks.tabsPillImage}, ${String(surface.bg)})`,
+    },
+    boxShadow: {
+      default: null,
+      [stylex.when.ancestor('[data-variant="pill"]')]:
+        `var(${hooks.tabsPillShadow}, ${String(shadows.sm)})`,
+    },
   },
 
   tabDisabled: {

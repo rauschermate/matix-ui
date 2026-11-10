@@ -140,6 +140,22 @@ const custom = stylex.create({
 </ScrollArea.Root>;
 ```
 
+## Server Components
+
+`ScrollArea` is a client component. A Server Component cannot read a property of a client component, so `ScrollArea.Root` is `undefined` there. In a Server Component, import the named parts. Each `ScrollArea.<Part>` is also exported as `ScrollArea<Part>`.
+
+```tsx
+import {
+  ScrollAreaRoot,
+  ScrollAreaViewport,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaCorner,
+} from '@matix/components/scroll-area';
+```
+
+In a client component, both forms work.
+
 ## API Reference
 
 | Component              | Prop          | Type                         | Default      | Description           |

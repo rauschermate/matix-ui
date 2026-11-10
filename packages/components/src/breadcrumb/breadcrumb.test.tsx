@@ -1,7 +1,9 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
+import * as stylex from '@stylexjs/stylex';
 import { Breadcrumb } from './breadcrumb';
+import { styles } from './breadcrumb.styles';
 
 function BasicBreadcrumb() {
   return (
@@ -59,5 +61,37 @@ describe('Breadcrumb', () => {
     fireEvent.click(link);
     expect(childClick).toHaveBeenCalledTimes(1);
     expect(linkClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('renders the render element with the link styles and children', () => {
+    const renderClick = vi.fn();
+    const linkClick = vi.fn();
+    render(
+      <Breadcrumb.Link
+        render={<a href="/docs" data-router="next" onClick={renderClick} />}
+        onClick={linkClick}
+      >
+        Docs
+      </Breadcrumb.Link>,
+    );
+    const link = screen.getByRole('link', { name: 'Docs' });
+    expect(link).toHaveAttribute('href', '/docs');
+    expect(link).toHaveAttribute('data-router', 'next');
+    expect(link.className).toBe(stylex.props(styles.link).className);
+    fireEvent.click(link);
+    expect(renderClick).toHaveBeenCalledTimes(1);
+    expect(linkClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('passes the link props to a render function', () => {
+    render(
+      <Breadcrumb.Link href="/guides" render={(props) => <a {...props} data-fn="yes" />}>
+        Guides
+      </Breadcrumb.Link>,
+    );
+    const link = screen.getByRole('link', { name: 'Guides' });
+    expect(link).toHaveAttribute('href', '/guides');
+    expect(link).toHaveAttribute('data-fn', 'yes');
+    expect(link.className).toBe(stylex.props(styles.link).className);
   });
 });

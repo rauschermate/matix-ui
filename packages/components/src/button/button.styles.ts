@@ -172,13 +172,30 @@ export const styles = stylex.create({
     },
     textUnderlineOffset: `var(${hooks.btnLinkUnderlineOffset}, auto)`,
   },
+  // Destructive follows the soft hook pattern, so an app can swap the solid
+  // fill for a tint (shadcn's look). Hover and active fall back through the
+  // rest hook: a theme that sets only --mtx-btn-destructive-bg must not flip
+  // to the solid token on hover.
   destructive: {
     backgroundColor: {
-      default: colors.destructive,
-      ':hover': colors.destructiveHover,
-      ':active': colors.destructiveActive,
+      default: `var(${hooks.btnDestructiveBg}, ${String(colors.destructive)})`,
+      ':hover': `var(${hooks.btnDestructiveBgHover}, var(${hooks.btnDestructiveBg}, ${String(colors.destructiveHover)}))`,
+      ':active': `var(${hooks.btnDestructiveBgActive}, var(${hooks.btnDestructiveBg}, ${String(colors.destructiveActive)}))`,
     },
-    color: colors.onDestructive,
+    backgroundImage: {
+      default: `var(${hooks.btnDestructiveImage}, var(${hooks.btnImage}, none))`,
+      ':hover': `var(${hooks.btnDestructiveImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
+      ':active': `var(${hooks.btnDestructiveImage}, var(${hooks.btnImageActive}, var(${hooks.btnImage}, none)))`,
+    },
+    boxShadow: {
+      default: `var(${hooks.btnDestructiveShadow}, var(${hooks.btnShadow}, none))`,
+      ':hover': `var(${hooks.btnDestructiveShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
+      ':active': `var(${hooks.btnDestructiveShadow}, var(${hooks.btnShadowActive}, var(${hooks.btnShadow}, none)))`,
+    },
+    color: `var(${hooks.btnDestructiveColor}, ${String(colors.onDestructive)})`,
+    borderWidth: `var(${hooks.btnDestructiveBorderWidth}, 0)`,
+    borderStyle: 'solid',
+    borderColor: `var(${hooks.btnDestructiveBorder}, transparent)`,
   },
 
   // ── Sizes ──

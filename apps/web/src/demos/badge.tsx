@@ -23,6 +23,21 @@ export const BadgeVariantsCode = `<Badge variant="solid">Solid</Badge>
 <Badge variant="outline">Outline</Badge>
 <Badge variant="soft">Soft</Badge>`;
 
+export function BadgeStatus() {
+  return (
+    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+      <Badge variant="success">Active</Badge>
+      <Badge variant="warning">Pending</Badge>
+      <Badge variant="destructive">Failed</Badge>
+      <Badge variant="info">Draft</Badge>
+    </div>
+  );
+}
+export const BadgeStatusCode = `<Badge variant="success">Active</Badge>
+<Badge variant="warning">Pending</Badge>
+<Badge variant="destructive">Failed</Badge>
+<Badge variant="info">Draft</Badge>`;
+
 export function BadgeSizes() {
   return (
     <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>

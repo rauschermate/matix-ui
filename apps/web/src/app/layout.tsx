@@ -10,6 +10,9 @@ import '@matix/tokens/themes/modern.css';
 import '@matix/tokens/themes/liquid-glass.css';
 import '@matix/tokens/themes/skeuomorphic.css';
 import '@matix/tokens/themes/claymorphic.css';
+// Pins every token to the data-appearance toggle, including the chart and
+// shadow tokens that the inline base palette leaves on the OS setting.
+import '@matix/tokens/appearance.css';
 import './globals.css';
 
 // Inline, render-blocking theme bootstrap to avoid a flash of the wrong theme.

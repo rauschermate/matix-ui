@@ -39,16 +39,107 @@ export { Code } from './code';
 // Priority 3 — Overlay & Navigation
 export { Calendar } from './calendar';
 export { DatePicker } from './date-picker';
-export { Dialog } from './dialog';
-export { AlertDialog } from './alert-dialog';
-export { Drawer } from './drawer';
-export { Popover } from './popover';
-export { Tooltip } from './tooltip';
-export { Menu } from './menu';
-export { Tabs } from './tabs';
-export { Accordion } from './accordion';
+export {
+  Dialog,
+  DialogRoot,
+  DialogTrigger,
+  DialogPortal,
+  DialogBackdrop,
+  DialogPopup,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
+} from './dialog';
+export {
+  AlertDialog,
+  AlertDialogRoot,
+  AlertDialogTrigger,
+  AlertDialogPortal,
+  AlertDialogBackdrop,
+  AlertDialogPopup,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogClose,
+  AlertDialogActions,
+} from './alert-dialog';
+export {
+  Drawer,
+  DrawerRoot,
+  DrawerTrigger,
+  DrawerPortal,
+  DrawerBackdrop,
+  DrawerPopup,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerClose,
+} from './drawer';
+export {
+  Popover,
+  PopoverRoot,
+  PopoverTrigger,
+  PopoverPortal,
+  PopoverPositioner,
+  PopoverPopup,
+  PopoverTitle,
+  PopoverDescription,
+  PopoverClose,
+} from './popover';
+export {
+  Tooltip,
+  TooltipRoot,
+  TooltipTrigger,
+  TooltipPortal,
+  TooltipPositioner,
+  TooltipPopup,
+} from './tooltip';
+export {
+  Menu,
+  MenuRoot,
+  MenuTrigger,
+  MenuPortal,
+  MenuPositioner,
+  MenuPopup,
+  MenuItem,
+  MenuSeparator,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuSubmenuTrigger,
+  MenuCheckboxItem,
+  MenuCheckboxItemIndicator,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuRadioItemIndicator,
+} from './menu';
+export { Tabs, TabsRoot, TabsList, TabsTab, TabsPanel } from './tabs';
+export {
+  Accordion,
+  AccordionRoot,
+  AccordionItem,
+  AccordionHeader,
+  AccordionTrigger,
+  AccordionPanel,
+} from './accordion';
 export { Breadcrumb } from './breadcrumb';
-export { NavigationMenu } from './navigation-menu';
+export {
+  NavigationMenu,
+  NavigationMenuRoot,
+  NavigationMenuList,
+  NavigationMenuItem,
+  NavigationMenuTrigger,
+  NavigationMenuContent,
+  NavigationMenuLink,
+  NavigationMenuPortal,
+  NavigationMenuPositioner,
+  NavigationMenuPopup,
+  NavigationMenuViewport,
+} from './navigation-menu';
 export { Pagination } from './pagination';
-export { Collapsible } from './collapsible';
-export { ScrollArea } from './scroll-area';
+export { Collapsible, CollapsibleRoot, CollapsibleTrigger, CollapsiblePanel } from './collapsible';
+export {
+  ScrollArea,
+  ScrollAreaRoot,
+  ScrollAreaViewport,
+  ScrollAreaScrollbar,
+  ScrollAreaThumb,
+  ScrollAreaCorner,
+} from './scroll-area';

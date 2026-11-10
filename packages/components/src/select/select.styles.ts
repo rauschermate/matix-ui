@@ -4,6 +4,7 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
+import { zIndex } from '@matix/tokens/z-index.stylex';
 
 export const styles = stylex.create({
   trigger: {
@@ -12,9 +13,6 @@ export const styles = stylex.create({
     justifyContent: 'space-between',
     gap: spacing['2'],
     width: '100%',
-    paddingBlock: spacing['2'],
-    paddingInline: spacing['3'],
-    fontSize: fontSize.base,
     fontFamily: 'inherit',
     fontWeight: fontWeight.normal,
     color: colors.fgBase,
@@ -32,12 +30,29 @@ export const styles = stylex.create({
     outline: 'none',
     cursor: 'pointer',
     userSelect: 'none',
-    minHeight: spacing['9'],
     boxSizing: 'border-box',
     ':disabled': {
       opacity: 0.5,
       cursor: 'not-allowed',
     },
+  },
+
+  // The same padding and font size as Input, so a Select and an Input of one
+  // size stand at the same height in a row.
+  sm: {
+    paddingBlock: spacing['1.5'],
+    paddingInline: spacing['2.5'],
+    fontSize: fontSize.sm,
+  },
+  md: {
+    paddingBlock: spacing['2'],
+    paddingInline: spacing['3'],
+    fontSize: fontSize.base,
+  },
+  lg: {
+    paddingBlock: spacing['2.5'],
+    paddingInline: spacing['4'],
+    fontSize: fontSize.md,
   },
 
   triggerFocusVisible: {
@@ -55,15 +70,19 @@ export const styles = stylex.create({
     color: colors.fgMuted,
   },
 
+  // Zero height: the 16px chevron must not make the trigger taller than the
+  // text line, or a small Select stands taller than a small Input.
   icon: {
+    display: 'inline-flex',
+    alignItems: 'center',
     color: colors.fgMuted,
     flexShrink: 0,
     width: '16px',
-    height: '16px',
+    height: 0,
   },
 
   positioner: {
-    zIndex: 50,
+    zIndex: zIndex.popover,
   },
 
   popup: {

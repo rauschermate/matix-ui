@@ -112,6 +112,22 @@ const custom = stylex.create({
 </Tooltip.Root>;
 ```
 
+## Server Components
+
+`Tooltip` is a client component. A Server Component cannot read a property of a client component, so `Tooltip.Root` is `undefined` there. In a Server Component, import the named parts. Each `Tooltip.<Part>` is also exported as `Tooltip<Part>`.
+
+```tsx
+import {
+  TooltipRoot,
+  TooltipTrigger,
+  TooltipPortal,
+  TooltipPositioner,
+  TooltipPopup,
+} from '@matix/components/tooltip';
+```
+
+In a client component, both forms work.
+
 ## API Reference
 
 | Component            | Prop           | Type                                     | Default         | Description                                          |

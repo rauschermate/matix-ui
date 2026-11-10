@@ -129,6 +129,25 @@ const custom = stylex.create({
 </Popover.Root>;
 ```
 
+## Server Components
+
+`Popover` is a client component. A Server Component cannot read a property of a client component, so `Popover.Root` is `undefined` there. In a Server Component, import the named parts. Each `Popover.<Part>` is also exported as `Popover<Part>`.
+
+```tsx
+import {
+  PopoverRoot,
+  PopoverTrigger,
+  PopoverPortal,
+  PopoverPositioner,
+  PopoverPopup,
+  PopoverTitle,
+  PopoverDescription,
+  PopoverClose,
+} from '@matix/components/popover';
+```
+
+In a client component, both forms work.
+
 ## API Reference
 
 | Component             | Prop           | Type                                     | Default         | Description                           |

@@ -25,6 +25,8 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props<string>, 'classNam
    * - `below`: popup appears below the trigger.
    */
   position?: 'align-item' | 'below';
+  /** Trigger size. Each size matches the height of the Input of the same size. */
+  size?: 'sm' | 'md' | 'lg';
   /** StyleX style override for the trigger — always wins over internal styles */
   sx?: StyleXStyles;
   /** Accessible name, applied to the trigger button */
@@ -39,6 +41,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     placeholder = 'Select…',
     options,
     position = 'align-item',
+    size = 'md',
     sx: overrideSx,
     children,
     items,
@@ -73,9 +76,11 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         ref={ref}
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
+        data-size={size}
         className={(state) =>
           stylex.props(
             styles.trigger,
+            styles[size],
             state.open && styles.triggerOpen,
             styles.triggerFocusVisible,
             animationStyles.transition,

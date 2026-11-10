@@ -11,6 +11,8 @@ import { styles } from './switch.styles';
 interface SwitchProps extends Omit<SwitchPrimitive.Root.Props, 'className'> {
   /** Label content rendered next to the switch */
   label?: ReactNode;
+  /** Helper text under the label. The switch gets it as its accessible description. */
+  description?: ReactNode;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -18,17 +20,24 @@ interface SwitchProps extends Omit<SwitchPrimitive.Root.Props, 'className'> {
 // ── Component ──────────────────────────────────────────────────────
 
 export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
-  { label, sx: overrideSx, ...props },
+  { label, description, sx: overrideSx, 'aria-describedby': ariaDescribedBy, ...props },
   ref,
 ) {
   // role="switch" sits on a non-labelable element — the <label> wrapper
   // alone gives it no accessible name, so associate explicitly.
   const labelId = useId();
+  const descriptionId = useId();
+  const describedBy =
+    [description != null ? descriptionId : null, ariaDescribedBy].filter(Boolean).join(' ') ||
+    undefined;
+  const hasText = label != null || description != null;
+
   return (
-    <label {...stylex.props(styles.root)}>
+    <label {...stylex.props(styles.root, description != null && styles.rootWithDescription)}>
       <SwitchPrimitive.Root
         ref={ref}
         aria-labelledby={label != null ? labelId : undefined}
+        aria-describedby={describedBy}
         {...props}
         className={(state) =>
           stylex.props(
@@ -45,9 +54,18 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
           }
         />
       </SwitchPrimitive.Root>
-      {label != null && (
-        <span id={labelId} {...stylex.props(styles.label)}>
-          {label}
+      {hasText && (
+        <span {...stylex.props(styles.text)}>
+          {label != null && (
+            <span id={labelId} {...stylex.props(styles.label)}>
+              {label}
+            </span>
+          )}
+          {description != null && (
+            <span id={descriptionId} {...stylex.props(styles.description)}>
+              {description}
+            </span>
+          )}
         </span>
       )}
     </label>
