@@ -63,6 +63,19 @@ async function assertBundledCss(directory, label) {
   const css = (await Promise.all(files.map((file) => readFile(file, 'utf8')))).join('\n');
   assert(css.includes(':root'), `${label} dropped the Matix token CSS`);
   assert(css.length > 10_000, `${label} CSS is unexpectedly small`);
+
+  // The components and charts sheets both import the token sheet. The bundler
+  // must load it once, not once per importer.
+  const tokensCss = await readFile(
+    path.join(consumer, 'node_modules/@matix/tokens/dist/globals.css'),
+    'utf8',
+  );
+  const variable = tokensCss.match(/(--x[0-9a-z]+):/)[1];
+  const occurrences = (text) => text.split(`${variable}:`).length - 1;
+  assert(
+    occurrences(css) < 2 * occurrences(tokensCss),
+    `${label} bundled the Matix token CSS more than once`,
+  );
 }
 
 const tempRoot = await mkdtemp(path.join(os.tmpdir(), `matix-packages-react-${reactMajor}-`));

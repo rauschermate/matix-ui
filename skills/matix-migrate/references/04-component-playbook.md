@@ -80,7 +80,9 @@ guide describes).
 width: px }) })` then `sx={styles.w(width)}`. `Table.Row`/`Cell`/`Body` also accept
   `style` for virtualizer output.
 - Old `sx` (MUI, Chakra, Theme UI: runtime objects with shorthands and responsive arrays)
-  → StyleX objects: `p: 2` → `padding: spacing['4']` (MUI) or `spacing['2']` (Chakra);
+  → StyleX objects: `p: 2` → `paddingBlock` and `paddingInline` of `spacing['4']` (MUI)
+  or `spacing['2']` (Chakra). Use longhands, because an `sx` `padding` or `margin` loses
+  to the matix longhands;
   `bgcolor: 'primary.main'` → `backgroundColor: colors.primary`; `{ xs: 1, md: 2 }` →
   `{ default: spacing['1'], '@media (min-width: 900px)': spacing['2'] }`.
 - Pseudo-classes: `{ color: { default: colors.fgBase, ':hover': colors.primary } }`.

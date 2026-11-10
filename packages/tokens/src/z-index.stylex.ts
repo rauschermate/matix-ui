@@ -9,15 +9,16 @@ import * as stylex from '@stylexjs/stylex';
  *
  * base (0):       Normal document flow
  * raised (1):     Slightly elevated (e.g., focused card, sticky header within a panel)
- * dropdown (1000): Dropdown menus — above all normal content
+ * dropdown (1000): In-flow dropdowns of your own — above all normal content
  * sticky (1100):  Sticky headers, persistent toolbars
- * overlay (1300): Backdrop/scrim behind modals
- * modal (1400):   Dialog, AlertDialog, Drawer content
- * popover (1500): Popover, command palette (above modal for stacked patterns)
+ * overlay (1300): Dialog, AlertDialog, Drawer backdrops
+ * modal (1400):   Dialog, AlertDialog, Drawer popups
+ * popover (1500): Popover, Menu, Select, Combobox, NavigationMenu, DatePicker
  * tooltip (1600): Tooltips — always visible above everything else except toasts
  * toast (1700):   Toast notifications — highest app-level layer
  *
- * Note: overlay < modal ensures the backdrop renders behind the dialog content.
+ * Every portalled floating popup uses `popover`, not `dropdown`: a Select or
+ * Menu inside a Dialog must stack above the modal (overlay < modal < popover).
  */
 export const zIndex: {
   base: string;

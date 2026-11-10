@@ -1,1 +1,8 @@
-export { Accordion } from './accordion';
+export {
+  Accordion,
+  AccordionRoot,
+  AccordionItem,
+  AccordionHeader,
+  AccordionTrigger,
+  AccordionPanel,
+} from './accordion';

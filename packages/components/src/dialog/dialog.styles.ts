@@ -4,6 +4,8 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 import { motion } from '@matix/tokens/motion.stylex';
+import { zIndex } from '@matix/tokens/z-index.stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
@@ -34,15 +36,18 @@ export const styles = stylex.create({
     position: 'fixed',
     inset: '0px',
     backgroundColor: colors.overlay,
-    zIndex: 50,
+    backdropFilter: `var(${hooks.overlayBackdropFilter}, none)`,
+    WebkitBackdropFilter: `var(${hooks.overlayBackdropFilter}, none)`,
+    zIndex: zIndex.overlay,
   },
 
   popup: {
     position: 'fixed',
+    boxSizing: 'border-box',
     top: '50%',
     left: '50%',
-    transform: 'translate(-50%, -50%)',
-    zIndex: 51,
+    translate: '-50% -50%',
+    zIndex: zIndex.modal,
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
     backdropFilter: surface.blur,
@@ -86,6 +91,7 @@ export const styles = stylex.create({
     justifyContent: 'center',
     width: '28px',
     height: '28px',
+    padding: '0px',
     borderRadius: radii.md,
     cursor: 'pointer',
     outline: 'none',

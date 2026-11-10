@@ -44,4 +44,5 @@ a utility vocabulary, and a CSS-in-JS runtime at the same time.
   `00-matix-api.md`; the playbook composes or keeps the old component.
 - Browser floor: Chrome 119, Safari 16.4, Firefox 128 (relative color syntax with
   fallbacks for the derived tokens).
-- The consumer app runs the StyleX compiler.
+- The components need only the precompiled CSS, but the app's own styles (theme,
+  layout, `sx`) need the StyleX compiler in the build.

@@ -13,11 +13,14 @@ whenever you need a prop name or a token.
 | `@matix/charts`         | 10 SVG charts, zero dependencies                                 | `@stylexjs/stylex`, `react`                                |
 | `@tanstack/react-table` | Optional peer, only for `DataTable`                              |                                                            |
 
-Versions the library is built and tested against: React 19 (18 declared), StyleX 0.18,
-Base UI 1.0.0-rc.
+Peer ranges: React and React DOM `>=18.2.0 <20.0.0`, `@stylexjs/stylex`
+`>=0.18.0 <0.19.0`, `@base-ui/react` `>=1.6.0 <2.0.0`, `@tanstack/react-table`
+`>=8.21.3 <9.0.0` (optional). The repo builds and tests against React 19.
 
-matix ships StyleX source. The consumer's StyleX compiler must process `@matix/*`
-packages (see `01-setup-stylex.md`).
+The packages ship compiled JavaScript and a precompiled `dist/globals.css` each. Import
+`@matix/components/globals.css` (and `@matix/charts/globals.css` with charts) once in
+the app entry; that alone styles the components. The app needs the StyleX compiler only
+for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-stylex.md`).
 
 ## Conventions
 
@@ -37,8 +40,13 @@ packages (see `01-setup-stylex.md`).
   but not inside your own `stylex.create()` — the StyleX compiler cannot inline a
   constant it did not compile. Write the literal value there instead.
 - **`sx` prop.** Every styled component (and every styled sub-part) accepts
-  `sx?: StyleXStyles`. It is composed after the internal styles, so it wins. Pass one
-  style or an array: `sx={[styles.a, cond && styles.b]}`.
+  `sx?: StyleXStyles`. It is composed after the internal styles, so it wins for the same
+  property. Pass one style or an array: `sx={[styles.a, cond && styles.b]}`.
+- **`sx` uses longhands.** matix styles set longhands (`paddingBlock`,
+  `paddingInline`, `marginBottom`, `borderTopWidth`). StyleX treats a shorthand as a
+  different property and gives longhands a higher priority, so `sx={{ padding }}` or
+  `{ margin }` loses to the matix longhand. Write `paddingBlock` and `paddingInline`,
+  `marginBlock` and `marginInline` (or the single sides) in `sx` styles.
 - **No `className`, no `style`** on styled matix surfaces. Exceptions: `Table.Row`,
   `Table.Cell`, `Table.Body` accept `style` for computed values (virtualizers); `Skeleton`
   docs use `style` for width/height. Unstyled composition parts (`Dialog.Trigger`,
@@ -53,6 +61,13 @@ packages (see `01-setup-stylex.md`).
   docs). Pass `size="1em"` so the icon follows the component font size.
 - **Server components.** These have no `"use client"` and ship no JS: Badge, Card,
   Separator, Skeleton, Spinner, Kbd, Code, Avatar, AlertBanner, Table, VisuallyHidden.
+- **Compound client components in a Server Component.** A Server Component cannot read
+  a property of a client component, so `<Tabs.Root>` is `undefined` there. Each part of
+  a client compound (Accordion, AlertDialog, Collapsible, Dialog, Drawer, Menu,
+  NavigationMenu, Popover, ScrollArea, Tabs, Tooltip) is also a named export:
+  `Tabs.Root` → `TabsRoot`, `Dialog.Close` → `DialogClose`, `Menu.CheckboxItem` →
+  `MenuCheckboxItem`. Use the named parts in a Server Component. Both forms work in a
+  client component. The entries and the `@matix/components` barrel export both.
 - **Layout and typography.** matix has no Box, Stack, Flex, Grid, Container, Text, or
   Heading. Use semantic HTML plus `stylex.create` with tokens (see
   `04-component-playbook.md`).
@@ -79,8 +94,22 @@ Base UI props.
 | `Spinner`        | `@matix/components/spinner`         | `size`: `sm` `md` `lg` `xl`; `label` (screen-reader text)                                                                                                                                |
 | `VisuallyHidden` | `@matix/components/visually-hidden` | children hidden visually, readable by assistive tech                                                                                                                                     |
 
-Button sizes (approximate control height with the default 14px base): `xs` 28px, `sm`
-32px, `md` 36px, `lg` 40px. Input sizes: `sm` 32px, `md` 36px, `lg` 40px.
+Control heights, measured in the browser with the default tokens:
+
+| Size | Button (`solid`, `soft`, `ghost`, `destructive`) | Button `outline` | Input (system font) | IconButton |
+| ---- | ------------------------------------------------ | ---------------- | ------------------- | ---------- |
+| `xs` | 20px                                             | 22px             | —                   | 24px       |
+| `sm` | 25px                                             | 27px             | 30px                | 28px       |
+| `md` | 30px                                             | 32px             | 35px                | 32px       |
+| `lg` | 35px                                             | 37px             | 40px                | 40px       |
+
+- Button height is `line-height: 1` × font size plus the block padding. Only `outline`
+  has a 1px border, so it is 2px taller. In a flex row (`align-items: stretch`, the
+  default), the other buttons stretch to the tallest one; that is why a row with an
+  outline button shows 32px buttons.
+- Input uses `line-height: normal`, so its height depends on the font: 35px with the
+  system font stack, 39px with Geist. To match another system's control height, set
+  `height` in `sx` or change `spacing` in the theme.
 
 ### Forms
 
@@ -109,13 +138,21 @@ range slider, OTP input, file upload, or rating component.
 
 Every overlay is a compound component with Base UI parts. `Portal` renders in
 `document.body` by default. Enter and exit animations are built in and respect
-`prefers-reduced-motion`; `MatixProvider animate={false}` turns them off.
+`prefers-reduced-motion`; `MatixProvider animate={false}` turns them off. Overlays stack
+on the `zIndex` scale (see Tokens), so a Select, Menu, Popover, or Combobox that opens
+inside a Dialog or Drawer shows above it.
+
+`Close` on Dialog, AlertDialog, and Drawer has two forms. With `render`, it applies no
+styles of its own: `<Dialog.Close render={<Button variant="outline" />}>Cancel</Dialog.Close>`
+is a footer button. Without `render`, `Dialog.Close` and `Drawer.Close` are the corner X
+icon button (`<Dialog.Close />`; children replace the icon). `AlertDialog.Close` is the
+corner X only with no `render` and no children.
 
 | Component     | Import                           | Parts                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
 | ------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Dialog`      | `@matix/components/dialog`       | `Root` (`open`, `onOpenChange`, `modal`), `Trigger`, `Portal`, `Backdrop`, `Popup`, `Title`, `Description`, `Close`                                                                                                                                                                                                                                                                                                                                                             |
+| `Dialog`      | `@matix/components/dialog`       | `Root` (`open`, `onOpenChange`, `modal`), `Trigger`, `Portal`, `Backdrop`, `Popup`, `Title`, `Description`, `Close` (`render`)                                                                                                                                                                                                                                                                                                                                                  |
 | `AlertDialog` | `@matix/components/alert-dialog` | same as Dialog plus `Actions` (flex row for buttons)                                                                                                                                                                                                                                                                                                                                                                                                                            |
-| `Drawer`      | `@matix/components/drawer`       | `Root` (`open`, `defaultOpen`, `onOpenChange`, `modal`), `Trigger` (`render`), `Portal`, `Backdrop`, `Popup` (`side`: `left` `right` (default) `top` `bottom`), `Title`, `Description`, `Close`                                                                                                                                                                                                                                                                                 |
+| `Drawer`      | `@matix/components/drawer`       | `Root` (`open`, `defaultOpen`, `onOpenChange`, `modal`), `Trigger` (`render`), `Portal`, `Backdrop`, `Popup` (`side`: `left` `right` (default) `top` `bottom`), `Title`, `Description`, `Close` (`render`)                                                                                                                                                                                                                                                                      |
 | `Popover`     | `@matix/components/popover`      | `Root`, `Trigger`, `Portal`, `Positioner` (`side`, `align`), `Popup` (`arrow`), `Title`, `Description`, `Close`                                                                                                                                                                                                                                                                                                                                                                 |
 | `Tooltip`     | `@matix/components/tooltip`      | `Root` (`delay` 200, `closeDelay`), `Trigger`, `Portal`, `Positioner` (`side` default `top`, `align`), `Popup` (`arrow` default true)                                                                                                                                                                                                                                                                                                                                           |
 | `Menu`        | `@matix/components/menu`         | `Root`, `Trigger`, `Portal`, `Positioner` (`side`, `align`), `Popup`, `Item` (`destructive`, `disabled`), `Separator`, `Group`, `GroupLabel`, `CheckboxItem` (+`CheckboxItemIndicator`), `RadioGroup`, `RadioItem` (+`RadioItemIndicator`), `SubmenuTrigger`                                                                                                                                                                                                                    |
@@ -166,6 +203,16 @@ forced-colors values map to system keywords. Themeable tokens are `defineVars`
 (overridable with `stylex.createTheme`). `motion` and `zIndex` are `defineConsts`:
 inlined at compile time and not themeable.
 
+### Appearance (`@matix/tokens/appearance.css`)
+
+Import it once to force light or dark, whatever the OS setting. Then put `class="dark"`
+or `class="light"` (or `data-appearance="dark"` / `"light"`) on `<html>` before first
+paint. With neither marker, the tokens follow `prefers-color-scheme`. Every token with a
+dark branch follows the marker: `seeds`, `colors`, `surface.bg` / `bgSubtle` /
+`borderColor`, `shadows`, `charts`, and the token half of the bundled themes. Portalled
+overlays follow it too. Forced-colors mode still wins. A `[DARK]` branch in your own
+`createTheme` follows the OS, not the marker (see `02-tokens-and-themes.md` § Dark mode).
+
 ### Seeds (`seeds`, themeable)
 
 One seed per color family. Override a seed and the whole family follows (hover, active,
@@ -187,8 +234,12 @@ tinted background, on-color) through `color-mix()` at paint time.
 | Foreground | `fgBase`, `fgSubtle`, `fgMuted`, `fgInverse`                                                                                                               | `#09090b`, `#3f3f46`, `#71717a`, `#fafafa` |
 | Primary    | `primary`, `onPrimary`, `primaryHover`, `primaryActive`                                                                                                    | derived from `seeds.primary`               |
 | Semantic   | `destructive`, `destructiveHover`, `destructiveActive`, `onDestructive`, `destructiveBg`, `success`, `successBg`, `warning`, `warningBg`, `info`, `infoBg` | derived from seeds; `*Bg` is an 8% tint    |
-| Border     | `border`, `borderSubtle`, `borderStrong`, `borderFocus`                                                                                                    | `#e4e4e7`, `#f4f4f5`, `#a1a1aa`, `#18181b` |
+| Border     | `border`, `borderSubtle`, `borderStrong`, `borderFocus`                                                                                                    | `#e4e4e7`, `#f4f4f5`, `#71717a`, `#18181b` |
 | Overlay    | `overlay`                                                                                                                                                  | `rgba(0,0,0,0.5)` (dark `0.75`)            |
+
+`borderStrong` is the boundary of a control: the unchecked Checkbox and Radio ring and the
+off Switch track. It keeps 3:1 against `bgBase`, `bgSubtle`, and `surface.bg` in both
+modes (WCAG 1.4.11). Keep that ratio when you override it.
 
 Pin a derived token (for example `primaryHover`) only when the design needs a value the
 derivation does not produce.
@@ -244,6 +295,11 @@ inputs use `md` (extra-small buttons `sm`), cards `lg`, dialogs `xl`.
 `base` 0, `raised` 1, `dropdown` 1000, `sticky` 1100, `overlay` 1300, `modal` 1400,
 `popover` 1500, `tooltip` 1600, `toast` 1700.
 
+The components use the scale: Dialog, AlertDialog, and Drawer backdrops `overlay`; their
+popups `modal`; Popover, Menu, Select, Combobox, NavigationMenu, and DatePicker
+popups `popover`; Tooltip `tooltip`; the Toast viewport `toast`. `dropdown` and `sticky`
+are for your own app elements.
+
 ### Charts (`charts`, themeable)
 
 `series1` … `series8` plus axis and grid colors.
@@ -268,6 +324,10 @@ theme can set them in a stylesheet scoped to `[data-theme='<id>']`. The full man
 | `--mtx-progress-image`                                                                                                      | progress bar fill                               |
 | `--mtx-tabs-pill-list-image`, `--mtx-tabs-pill-list-shadow`, `--mtx-tabs-pill-list-backdrop`                                | the `pill` tabs trough                          |
 | `--mtx-tabs-pill-image`, `--mtx-tabs-pill-shadow`                                                                           | the selected `pill` tab                         |
+| `--mtx-overlay-backdrop-filter`                                                                                             | Dialog, AlertDialog, Drawer backdrop blur       |
+
+Set `--mtx-overlay-backdrop-filter` (for example `blur(4px)`) on `:root` to blur the page
+behind modal backdrops. The default is `none`. `colors.overlay` sets the backdrop color.
 
 ## Themes
 

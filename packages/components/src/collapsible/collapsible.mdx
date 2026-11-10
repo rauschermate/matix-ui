@@ -74,6 +74,20 @@ const custom = stylex.create({
 </Collapsible.Root>;
 ```
 
+## Server Components
+
+`Collapsible` is a client component. A Server Component cannot read a property of a client component, so `Collapsible.Root` is `undefined` there. In a Server Component, import the named parts. Each `Collapsible.<Part>` is also exported as `Collapsible<Part>`.
+
+```tsx
+import {
+  CollapsibleRoot,
+  CollapsibleTrigger,
+  CollapsiblePanel,
+} from '@matix/components/collapsible';
+```
+
+In a client component, both forms work.
+
 ## API Reference
 
 | Component             | Prop           | Type                      | Default | Description                                        |

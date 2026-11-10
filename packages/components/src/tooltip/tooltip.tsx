@@ -63,3 +63,6 @@ export const Tooltip = {
   Positioner: TooltipPositioner,
   Popup: TooltipPopup,
 };
+
+// Named parts: React Server Components cannot read `Tooltip.Root` from a client reference.
+export { TooltipRoot, TooltipTrigger, TooltipPortal, TooltipPositioner, TooltipPopup };

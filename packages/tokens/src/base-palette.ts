@@ -59,7 +59,7 @@ export const baseColorPalette: AppearancePalette = {
     'colors.infoBg': `color-mix(in oklab, ${seeds.info} 8%, #ffffff)`,
     'colors.border': '#e4e4e7',
     'colors.borderSubtle': '#f4f4f5',
-    'colors.borderStrong': '#a1a1aa',
+    'colors.borderStrong': '#71717a',
     'colors.borderFocus': '#18181b',
     'colors.overlay': 'rgba(0,0,0,0.5)',
     // Surface (appearance-varying subset)
@@ -100,7 +100,7 @@ export const baseColorPalette: AppearancePalette = {
     'colors.infoBg': `color-mix(in oklab, ${seeds.info} 32%, #000000)`,
     'colors.border': '#27272a',
     'colors.borderSubtle': '#18181b',
-    'colors.borderStrong': '#52525b',
+    'colors.borderStrong': '#71717a',
     'colors.borderFocus': '#fafafa',
     'colors.overlay': 'rgba(0,0,0,0.75)',
     // Surface (appearance-varying subset)
