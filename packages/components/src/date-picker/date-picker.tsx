@@ -36,6 +36,8 @@ export interface DatePickerProps {
   formatValue?: (date: Date) => string;
   /** Accessible label for the trigger */
   'aria-label'?: string;
+  /** Trigger size. Each size has the same height as an Input of that size. */
+  size?: 'sm' | 'md' | 'lg';
   /** StyleX override for the trigger */
   sx?: StyleXStyles;
 }
@@ -55,6 +57,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     weekStartsOn = 0,
     formatValue = formatShortDate,
     'aria-label': ariaLabel,
+    size = 'md',
     sx: overrideSx,
   },
   ref,
@@ -82,7 +85,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
         ref={ref}
         disabled={disabled}
         aria-label={ariaLabel}
-        {...stylex.props(styles.trigger, overrideSx)}
+        {...stylex.props(styles.trigger, styles[size], overrideSx)}
       >
         <span {...stylex.props(selected ? undefined : styles.placeholder)}>
           {selected ? formatValue(selected) : placeholder}

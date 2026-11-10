@@ -4,6 +4,8 @@ import { describe, it, expect, vi } from 'vitest';
 import * as stylex from '@stylexjs/stylex';
 import { Select, SelectItem } from './select';
 import { styles } from './select.styles';
+import { lineHeight } from '@matix/tokens/typography.stylex';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 const options = [
   { value: 'apple', label: 'Apple' },
@@ -138,5 +140,15 @@ describe('Select composition', () => {
     await user.keyboard('{Enter}');
     await screen.findByRole('listbox');
     expect(screen.getByRole('option', { name: 'Kiwi' })).toHaveAttribute('aria-disabled', 'true');
+  });
+});
+
+describe('Select height', () => {
+  it('has a line height that does not depend on the font', async () => {
+    const rules = await stylexRules(require.resolve('./select.styles.ts'));
+    render(<Select options={options} aria-label="Fruit" />);
+    expect(rulesFor(screen.getByRole('combobox'), rules)).toContain(
+      `line-height:${String(lineHeight.none)}`,
+    );
   });
 });

@@ -2,7 +2,8 @@ import * as stylex from '@stylexjs/stylex';
 import { hooks } from '@matix/tokens/hooks.stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontWeight } from '@matix/tokens/typography.stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   // Theme-driven visual hooks. Themes set the `--mtx-btn-*` custom properties on
@@ -13,6 +14,7 @@ export const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
+    boxSizing: 'border-box',
     fontFamily: 'inherit',
     borderWidth: 0,
     borderStyle: 'none',
@@ -135,10 +137,27 @@ export const styles = stylex.create({
   },
 
   // ── Sizes — square aspect ratio. fontSize drives child icon size via 1em. ──
-  xs: { width: '24px', height: '24px', fontSize: '14px' },
-  sm: { width: '28px', height: '28px', fontSize: '16px' },
-  md: { width: '32px', height: '32px', fontSize: '18px' },
-  lg: { width: '40px', height: '40px', fontSize: '20px' },
+  // Square, and as tall as a Button of the same size.
+  xs: {
+    width: `calc(${String(fontSize.xs)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1'])} + 2px)`,
+    height: `calc(${String(fontSize.xs)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1'])} + 2px)`,
+    fontSize: '14px',
+  },
+  sm: {
+    width: `calc(${String(fontSize.sm)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1.5'])} + 2px)`,
+    height: `calc(${String(fontSize.sm)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1.5'])} + 2px)`,
+    fontSize: '16px',
+  },
+  md: {
+    width: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
+    fontSize: '18px',
+  },
+  lg: {
+    width: `calc(${String(fontSize.md)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2.5'])} + 2px)`,
+    height: `calc(${String(fontSize.md)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2.5'])} + 2px)`,
+    fontSize: '20px',
+  },
 
   withCount: {
     position: 'relative',

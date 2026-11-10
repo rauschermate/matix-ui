@@ -441,13 +441,7 @@ function setAppearance(next: 'light' | 'dark') {
         <p className="md-p">
           The token half of the bundled themes (Swiss, Modern, Liquid Glass, Skeuomorphic,
           Claymorphic) follows the class. Their <code className="md-inline-code">--mtx-*</code> hook
-          stylesheets switch on{' '}
-          <code className="md-inline-code">data-appearance=&quot;dark&quot;</code> only. With one of
-          these themes, use the attribute:{' '}
-          <code className="md-inline-code">
-            &lt;ThemeProvider attribute=&quot;data-appearance&quot;&gt;
-          </code>
-          .
+          stylesheets follow it too.
         </p>
         <p className="md-p">
           A <code className="md-inline-code">[DARK]</code> branch in your own{' '}

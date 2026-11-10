@@ -2,6 +2,8 @@ import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { NumberField } from './number-field';
+import { lineHeight } from '@matix/tokens/typography.stylex';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 describe('NumberField', () => {
   it('renders without crashing', () => {
@@ -68,5 +70,17 @@ describe('NumberField', () => {
       />,
     );
     expect(ref).toBeInstanceOf(HTMLDivElement);
+  });
+});
+
+describe('NumberField height', () => {
+  it('has the md Input height in any font', async () => {
+    const rules = await stylexRules(require.resolve('./number-field.styles.ts'));
+    render(<NumberField aria-label="Quantity" />);
+    const input = screen.getByRole('textbox');
+    expect(rulesFor(input, rules)).toContain(`line-height:${String(lineHeight.none)}`);
+    expect(rulesFor(input.parentElement!, rules)).toMatch(
+      /height:calc\(var\(--\w+\) \* var\(--\w+\) \+ 2 \* var\(--\w+\) \+ 2px\)/,
+    );
   });
 });

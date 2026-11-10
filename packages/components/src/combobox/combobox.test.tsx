@@ -2,6 +2,8 @@ import { render, screen, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Combobox } from './combobox';
+import { lineHeight } from '@matix/tokens/typography.stylex';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 const options = [
   { value: 'apple', label: 'Apple' },
@@ -129,5 +131,15 @@ describe('Combobox variants', () => {
   it('supports controlled value', () => {
     render(<Combobox options={options} aria-label="Fruit" value="cherry" />);
     expect(screen.getByRole('combobox')).toHaveValue('Cherry');
+  });
+});
+
+describe('Combobox height', () => {
+  it('has the md Input height in any font', async () => {
+    const rules = await stylexRules(require.resolve('./combobox.styles.ts'));
+    render(<Combobox options={options} aria-label="Fruit" />);
+    const css = rulesFor(screen.getByRole('combobox'), rules);
+    expect(css).toContain(`line-height:${String(lineHeight.none)}`);
+    expect(css).toMatch(/height:calc\(var\(--\w+\) \* var\(--\w+\) \+ 2 \* var\(--\w+\) \+ 2px\)/);
   });
 });

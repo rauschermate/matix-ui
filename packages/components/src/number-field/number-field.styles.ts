@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { fontSize, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   root: {
@@ -26,7 +26,8 @@ export const styles = stylex.create({
     borderRadius: radii.md,
     overflow: 'hidden',
     backgroundColor: colors.bgBase,
-    height: spacing['9'],
+    // The same height as an md Input.
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
   },
 
   input: {
@@ -36,6 +37,7 @@ export const styles = stylex.create({
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
     fontFamily: 'inherit',
+    lineHeight: lineHeight.none,
     color: colors.fgBase,
     backgroundColor: 'transparent',
     borderWidth: 0,

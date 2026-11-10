@@ -25,6 +25,8 @@ export interface DateRangePickerProps {
   weekStartsOn?: 0 | 1;
   formatValue?: (date: Date) => string;
   'aria-label'?: string;
+  /** Trigger size. Each size has the same height as an Input of that size. */
+  size?: 'sm' | 'md' | 'lg';
   sx?: StyleXStyles;
 }
 
@@ -44,6 +46,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
       weekStartsOn = 0,
       formatValue = formatShortDate,
       'aria-label': ariaLabel,
+      size = 'md',
       sx: overrideSx,
     },
     ref,
@@ -78,7 +81,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
           ref={ref}
           disabled={disabled}
           aria-label={ariaLabel}
-          {...stylex.props(styles.trigger, overrideSx)}
+          {...stylex.props(styles.trigger, styles[size], overrideSx)}
         >
           <span {...stylex.props(label ? undefined : styles.placeholder)}>
             {label ?? placeholder}

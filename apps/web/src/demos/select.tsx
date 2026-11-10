@@ -2,6 +2,7 @@
 
 import * as stylex from '@stylexjs/stylex';
 import { Button } from '@matix/components/button';
+import { DatePicker } from '@matix/components/date-picker';
 import { Input } from '@matix/components/input';
 import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/components/select';
 import { toolbar } from './select.styles';
@@ -93,10 +94,10 @@ const sizeOptions = [
 export function SelectSizes() {
   return (
     <div
-      style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 420 }}
+      style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 680 }}
     >
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <div key={size} style={{ display: 'flex', gap: 8 }}>
+        <div key={size} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
           <Input size={size} placeholder={`Input ${size}`} aria-label={`Input ${size}`} />
           <Select
             size={size}
@@ -104,14 +105,21 @@ export function SelectSizes() {
             defaultValue="week"
             aria-label={`Select ${size}`}
           />
+          <DatePicker size={size} aria-label={`Date ${size}`} />
+          <Button size={size}>Apply</Button>
+          <Button size={size} variant="outline">
+            Reset
+          </Button>
         </div>
       ))}
     </div>
   );
 }
-export const SelectSizesCode = `<Select size="sm" options={options} aria-label="Range" />
+export const SelectSizesCode = `<Input size="md" placeholder="Input md" aria-label="Input md" />
 <Select size="md" options={options} aria-label="Range" />
-<Select size="lg" options={options} aria-label="Range" />`;
+<DatePicker size="md" aria-label="Date" />
+<Button size="md">Apply</Button>
+<Button size="md" variant="outline">Reset</Button>`;
 
 export function SelectWidth() {
   return (

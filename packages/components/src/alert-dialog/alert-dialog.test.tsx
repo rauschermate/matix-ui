@@ -119,6 +119,22 @@ describe('AlertDialog', () => {
     );
   });
 
+  it('keeps a margin to the viewport edges on a narrow screen', async () => {
+    const rules = await stylexRules(require.resolve('./alert-dialog.styles.ts'));
+    render(
+      <AlertDialog.Root defaultOpen>
+        <AlertDialog.Portal>
+          <AlertDialog.Popup>
+            <AlertDialog.Title>Title</AlertDialog.Title>
+          </AlertDialog.Popup>
+        </AlertDialog.Portal>
+      </AlertDialog.Root>,
+    );
+    const popup = rulesFor(screen.getByRole('alertdialog'), rules);
+    expect(popup).toMatch(/width:calc\(100% - 2 \* var\(--[\w-]+\)\)/);
+    expect(popup).toContain('max-width:440px');
+  });
+
   it('renders a Close with `render` and no children without the corner X styles', async () => {
     const rules = await stylexRules(require.resolve('./alert-dialog.styles.ts'));
     render(

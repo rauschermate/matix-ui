@@ -54,6 +54,9 @@ const BANNER = `/**
  *
  * The theme object alone leaves every control flat — the hooks below are what
  * Button, Field, Switch, Slider and Progress actually read.
+ *
+ * The dark hooks follow the OS, and \`class="dark"\` / \`class="light"\` or
+ * \`data-appearance\` override it, the same as @matix/tokens/appearance.css.
  */`;
 
 /** Wrap a long declaration across lines at top-level commas, for readability. */
@@ -94,20 +97,45 @@ function render(theme, sourceFile, exportName) {
     .replaceAll('%ID%', theme.id)
     .replace('%EXPORT%', exportName);
 
-  const parts = [banner, '', block(`[data-theme='${theme.id}']`, theme.hooks.base)];
+  const themeSelector = `[data-theme='${theme.id}']`;
+  const parts = [banner, '', block(themeSelector, theme.hooks.base)];
 
-  if (theme.hooks.dark && Object.keys(theme.hooks.dark).length > 0) {
-    // Both forms are needed: the second matches when the theme sits on the same
-    // element as the appearance flag (the page root), the first when it sits on
-    // a descendant (a themed preview pane).
-    const selector = [
-      `[data-appearance='dark'] [data-theme='${theme.id}']`,
-      `[data-appearance='dark'][data-theme='${theme.id}']`,
-    ].join(',\n');
-    parts.push('', block(selector, theme.hooks.dark));
+  const dark = theme.hooks.dark ?? {};
+  if (Object.keys(dark).length > 0) {
+    const light = Object.fromEntries(
+      Object.keys(dark).map((prop) => {
+        const value = theme.hooks.base[prop];
+        if (value === undefined) throw new Error(`${theme.id}: no base value for ${prop}.`);
+        return [prop, value];
+      }),
+    );
+    parts.push(
+      '',
+      `@media (prefers-color-scheme: dark) {\n${block(themeSelector, dark)}\n}`,
+      '',
+      block(appearanceSelector(theme.id, APPEARANCES.dark), dark),
+      '',
+      block(appearanceSelector(theme.id, APPEARANCES.light), light),
+    );
   }
 
   return `${parts.join('\n')}\n`;
+}
+
+/** The same markers as `@matix/tokens/appearance.css`. */
+const APPEARANCES = {
+  dark: { cls: 'dark', attr: "[data-appearance='dark']" },
+  light: { cls: 'light', attr: "[data-appearance='light']" },
+};
+
+/**
+ * The descendant form matches a theme on a subtree (a preview pane); the
+ * compound form matches a theme on the same element as the marker (`<html>`).
+ * Each outranks the bare theme rule under the OS media query.
+ */
+function appearanceSelector(id, { cls, attr }) {
+  const t = `[data-theme='${id}']`;
+  return [`.${cls} ${t}`, `.${cls}${t}`, `${attr} ${t}`, `${attr}${t}`].join(',\n');
 }
 
 /** Semantic token group → the module its VarGroup lives in. */

@@ -3,7 +3,7 @@ import { hooks } from '@matix/tokens/hooks.stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   wrapper: {
@@ -18,6 +18,10 @@ export const styles = stylex.create({
     width: '100%',
     fontFamily: 'inherit',
     fontWeight: fontWeight.normal,
+    // Chrome keeps the line box of a text input at least as tall as the
+    // font's normal line height, so only an explicit height is the same in
+    // every font. The size styles use the same tokens that size Button.
+    lineHeight: lineHeight.none,
     backgroundColor: colors.bgBase,
     // Theme-driven hooks — themes set --mtx-field-* on :root[data-theme="..."].
     backgroundImage: `var(${hooks.fieldImage}, none)`,
@@ -53,6 +57,7 @@ export const styles = stylex.create({
 
   // Sizes
   sm: {
+    height: `calc(${String(fontSize.sm)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1.5'])} + 2 * var(${hooks.fieldBorderWidth}, 1px))`,
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['2.5'],
     fontSize: fontSize.sm,
@@ -61,11 +66,13 @@ export const styles = stylex.create({
     },
   },
   md: {
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2 * var(${hooks.fieldBorderWidth}, 1px))`,
     paddingBlock: spacing['2'],
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
   },
   lg: {
+    height: `calc(${String(fontSize.md)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2.5'])} + 2 * var(${hooks.fieldBorderWidth}, 1px))`,
     paddingBlock: spacing['2.5'],
     paddingInline: spacing['4'],
     fontSize: fontSize.md,
@@ -108,6 +115,7 @@ export const styles = stylex.create({
     },
   },
   groupSm: {
+    height: `calc(${String(fontSize.sm)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1.5'])} + 2 * var(${hooks.fieldBorderWidth}, 1px))`,
     fontSize: fontSize.sm,
     paddingInline: spacing['2.5'],
     boxShadow: {
@@ -116,15 +124,19 @@ export const styles = stylex.create({
     },
   },
   groupMd: {
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2 * var(${hooks.fieldBorderWidth}, 1px))`,
     fontSize: fontSize.base,
     paddingInline: spacing['3'],
   },
   groupLg: {
+    height: `calc(${String(fontSize.md)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2.5'])} + 2 * var(${hooks.fieldBorderWidth}, 1px))`,
     fontSize: fontSize.md,
     paddingInline: spacing['4'],
   },
   groupInput: {
     flex: 1,
+    alignSelf: 'stretch',
+    height: 'auto',
     minWidth: 0,
     paddingInline: 0,
     borderWidth: 0,
