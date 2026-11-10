@@ -63,3 +63,6 @@ export const Collapsible = {
   Trigger: CollapsibleTrigger,
   Panel: CollapsiblePanel,
 };
+
+// Named parts: React Server Components cannot read `Collapsible.Root` from a client reference.
+export { CollapsibleRoot, CollapsibleTrigger, CollapsiblePanel };

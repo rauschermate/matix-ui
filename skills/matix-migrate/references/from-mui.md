@@ -121,20 +121,22 @@ Dark mode: `palette.mode: 'dark'` from a toggle, or `CssVarsProvider` + `useColo
 
 ## `sx` and `styled` → StyleX
 
-MUI `sx` is a runtime object with shorthands. Translate to `stylex.create`:
+MUI `sx` is a runtime object with shorthands. Translate to `stylex.create`. Write padding
+and margin as longhands: an `sx` `padding` loses to the matix `paddingBlock` and
+`paddingInline` (`00-matix-api.md` § Conventions).
 
-| MUI `sx`                               | StyleX                                                                            |
-| -------------------------------------- | --------------------------------------------------------------------------------- |
-| `p: 2`, `px: 1`, `mt: 3`               | `padding: spacing['4']`, `paddingInline: spacing['2']`, `marginTop: spacing['6']` |
-| `bgcolor: 'primary.main'`              | `backgroundColor: colors.primary`                                                 |
-| `color: 'text.secondary'`              | `color: colors.fgSubtle`                                                          |
-| `borderColor: 'divider'`               | `borderColor: colors.border`                                                      |
-| `borderRadius: 1` (× 4px)              | `borderRadius: radii.sm`                                                          |
-| `boxShadow: 3`                         | `boxShadow: shadows.md`                                                           |
-| `typography: 'body2'`                  | `fontSize: fontSize.base, lineHeight: lineHeight.normal`                          |
-| `display: { xs: 'none', md: 'block' }` | `display: { default: 'none', '@media (min-width: 900px)': 'block' }`              |
-| `'&:hover': { … }`                     | per-property `{ default, ':hover' }`                                              |
-| `'& .child': { … }`                    | not supported; style the child directly                                           |
+| MUI `sx`                               | StyleX                                                                                                              |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `p: 2`, `px: 1`, `mt: 3`               | `paddingBlock: spacing['4'], paddingInline: spacing['4']`, `paddingInline: spacing['2']`, `marginTop: spacing['6']` |
+| `bgcolor: 'primary.main'`              | `backgroundColor: colors.primary`                                                                                   |
+| `color: 'text.secondary'`              | `color: colors.fgSubtle`                                                                                            |
+| `borderColor: 'divider'`               | `borderColor: colors.border`                                                                                        |
+| `borderRadius: 1` (× 4px)              | `borderRadius: radii.sm`                                                                                            |
+| `boxShadow: 3`                         | `boxShadow: shadows.md`                                                                                             |
+| `typography: 'body2'`                  | `fontSize: fontSize.base, lineHeight: lineHeight.normal`                                                            |
+| `display: { xs: 'none', md: 'block' }` | `display: { default: 'none', '@media (min-width: 900px)': 'block' }`                                                |
+| `'&:hover': { … }`                     | per-property `{ default, ':hover' }`                                                                                |
+| `'& .child': { … }`                    | not supported; style the child directly                                                                             |
 
 `styled(Box)(({ theme }) => ({ … }))` → a `stylex.create` block; `theme.palette.x` →
 tokens. `useTheme()` reads → tokens or, for JS logic, the shared `tokens.ts` constants.

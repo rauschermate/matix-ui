@@ -87,6 +87,13 @@ function DialogDescription({ sx: overrideSx, ...props }: DialogDescriptionProps)
 }
 
 function DialogClose({ sx: overrideSx, children, ...props }: DialogCloseProps) {
+  if (props.render !== undefined) {
+    return (
+      <DialogPrimitive.Close {...(overrideSx ? stylex.props(overrideSx) : {})} {...props}>
+        {children}
+      </DialogPrimitive.Close>
+    );
+  }
   return (
     <DialogPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close dialog' : undefined)}
@@ -116,4 +123,16 @@ export const Dialog = {
   Title: DialogTitle,
   Description: DialogDescription,
   Close: DialogClose,
+};
+
+// Named parts: React Server Components cannot read `Dialog.Root` from a client reference.
+export {
+  DialogRoot,
+  DialogTrigger,
+  DialogPortal,
+  DialogBackdrop,
+  DialogPopup,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
 };

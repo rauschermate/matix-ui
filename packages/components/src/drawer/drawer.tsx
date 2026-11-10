@@ -116,6 +116,13 @@ function DrawerDescription({ sx: overrideSx, ...props }: DrawerDescriptionProps)
 }
 
 function DrawerClose({ sx: overrideSx, children, ...props }: DrawerCloseProps) {
+  if (props.render !== undefined) {
+    return (
+      <DialogPrimitive.Close {...(overrideSx ? stylex.props(overrideSx) : {})} {...props}>
+        {children}
+      </DialogPrimitive.Close>
+    );
+  }
   return (
     <DialogPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close drawer' : undefined)}
@@ -138,4 +145,16 @@ export const Drawer = {
   Title: DrawerTitle,
   Description: DrawerDescription,
   Close: DrawerClose,
+};
+
+// Named parts: React Server Components cannot read `Drawer.Root` from a client reference.
+export {
+  DrawerRoot,
+  DrawerTrigger,
+  DrawerPortal,
+  DrawerBackdrop,
+  DrawerPopup,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerClose,
 };

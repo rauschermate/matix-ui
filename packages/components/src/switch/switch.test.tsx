@@ -2,6 +2,13 @@ import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Switch } from './switch';
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+
+// WCAG 1.4.11 needs 3:1 for the boundary of an unchecked control. `border`
+// and `bgMuted` sit near 1.3:1 on the page; `borderStrong` meets it.
+const boundary = stylex.create({ ref: { backgroundColor: colors.borderStrong } });
+const boundaryClass = String(stylex.props(boundary.ref).className).split(' ').pop();
 
 describe('Switch description', () => {
   it('names the switch by its label and describes it by its description', async () => {
@@ -86,5 +93,9 @@ describe('Switch', () => {
       />,
     );
     expect(ref).toBeInstanceOf(HTMLElement);
+  });
+  it('paints the unchecked track with the 3:1 control boundary token', () => {
+    render(<Switch label="Toggle" />);
+    expect(screen.getByRole('switch').className).toContain(boundaryClass);
   });
 });

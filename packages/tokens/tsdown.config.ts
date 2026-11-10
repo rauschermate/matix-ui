@@ -1,5 +1,5 @@
 import { defineConfig } from 'tsdown';
-import { readFileSync } from 'node:fs';
+import { copyFileSync, readFileSync } from 'node:fs';
 import {
   copyThemeStylesheets,
   extractStylexCss,
@@ -34,6 +34,7 @@ export default defineConfig({
   onSuccess: async () => {
     await extractStylexCss('tokens')();
     await copyThemeStylesheets();
+    copyFileSync('src/appearance.css', 'dist/appearance.css');
   },
   deps: {
     neverBundle: ['@stylexjs/stylex'],

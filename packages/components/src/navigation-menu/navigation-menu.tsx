@@ -138,3 +138,17 @@ export const NavigationMenu = {
   Popup,
   Viewport,
 };
+
+// Named parts: React Server Components cannot read `NavigationMenu.Root` from a client reference.
+export {
+  Root as NavigationMenuRoot,
+  List as NavigationMenuList,
+  Item as NavigationMenuItem,
+  Trigger as NavigationMenuTrigger,
+  Content as NavigationMenuContent,
+  Link as NavigationMenuLink,
+  Portal as NavigationMenuPortal,
+  Positioner as NavigationMenuPositioner,
+  Popup as NavigationMenuPopup,
+  Viewport as NavigationMenuViewport,
+};

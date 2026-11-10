@@ -165,7 +165,8 @@
       "default": "./dist/themes/claymorphic.theme.js"
     },
     "./themes/claymorphic.css": "./dist/themes/claymorphic.css",
-    "./globals.css": "./dist/globals.css"
+    "./globals.css": "./dist/globals.css",
+    "./appearance.css": "./dist/appearance.css"
   },
   "publishConfig": {
     "access": "public",

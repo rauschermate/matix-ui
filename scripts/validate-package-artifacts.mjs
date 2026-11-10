@@ -34,7 +34,35 @@ function cssVariableReferences(css) {
 }
 
 function cssClassNames(css) {
-  return new Set([...css.matchAll(/\.(x[0-9a-z]+)(?![0-9a-z-])/g)].map((match) => match[1]));
+  return new Set([...css.matchAll(/\.([mx][0-9a-z]+)(?![0-9a-z-])/g)].map((match) => match[1]));
+}
+
+const sheetImport = /^@import "@matix\/([a-z]+)\/globals\.css";\n/;
+
+// Each sheet holds its own rules and imports the sheet below it; a consumer
+// bundler follows the imports, so the checks must too.
+function resolvedSheet(packageName) {
+  const css = readFileSync(
+    path.join(repoRoot, 'packages', packageName, 'dist/globals.css'),
+    'utf8',
+  );
+  const dependency = css.match(sheetImport)?.[1];
+  return dependency ? `${resolvedSheet(dependency)}\n${css.replace(sheetImport, '')}` : css;
+}
+
+function specificitySteps(rule) {
+  return rule.split(':not(#\\#)').length - 1;
+}
+
+// The same property must rank the same in every package sheet, or a rule in
+// one sheet beats its override in another.
+function plainWidthSteps(css) {
+  return new Set(
+    css
+      .split('\n')
+      .filter((rule) => /^\.[mx][0-9a-z]+(:not\(#\\#\))*\{width:/.test(rule))
+      .map(specificitySteps),
+  );
 }
 
 // Compiled StyleX style objects are flat literals ending in `$$css:!0`; every
@@ -42,10 +70,10 @@ function cssClassNames(css) {
 // stylesheet must define.
 function compiledClassNames(js) {
   const names = new Set();
-  for (const object of js.matchAll(/\{([^{}]*)\$\$css:(?:!0|true)[^{}]*\}/g)) {
+  for (const object of js.matchAll(/\{([^{}]*)\$\$css:\s*(?:!0|true)[^{}]*\}/g)) {
     for (const value of object[1].matchAll(/:[`"']([^`"']*)[`"']/g)) {
       for (const name of value[1].split(/\s+/)) {
-        if (/^x[0-9a-z]+$/.test(name)) names.add(name);
+        if (/^[mx][0-9a-z]+$/.test(name)) names.add(name);
       }
     }
   }
@@ -158,9 +186,17 @@ for (const packageName of packageNames) {
   const declarations = distFiles.filter((file) => file.endsWith('.d.ts'));
   assert(declarations.length > 0, `${manifest.name} emitted no declarations`);
 
-  const css = readFileSync(path.join(packageRoot, 'dist/globals.css'), 'utf8');
+  const ownCss = readFileSync(path.join(packageRoot, 'dist/globals.css'), 'utf8');
+  const css = resolvedSheet(packageName);
   assert(css.includes(':root'), `${manifest.name} CSS is missing token variables`);
-  assert(css.length > 1_000, `${manifest.name} CSS is unexpectedly small`);
+  assert(ownCss.length > 1_000, `${manifest.name} CSS is unexpectedly small`);
+  if (packageName !== 'tokens') {
+    assert(!ownCss.includes(':root'), `${manifest.name} CSS repeats the token variables`);
+    assert(
+      !/^\.x[0-9a-z]+:not\(#/m.test(ownCss),
+      `${manifest.name} CSS ships atomic classes with the app's \`x\` prefix`,
+    );
+  }
 
   const definedVariables = cssVariableDefinitions(css);
   const undefinedVariables = [...cssVariableReferences(css)].filter(
@@ -172,11 +208,40 @@ for (const packageName of packageNames) {
     `${manifest.name} CSS references StyleX variables it never defines`,
   );
 
+  // The appearance stylesheet is generated from a separate compile. If its
+  // names drift from globals.css, the toggle sets variables nothing reads.
+  if (packageName === 'tokens') {
+    const appearance = readFileSync(path.join(packageRoot, 'dist/appearance.css'), 'utf8');
+    const strayVariables = [...cssVariableDefinitions(appearance)].filter(
+      (variable) => !definedVariables.has(variable),
+    );
+    assert.deepEqual(
+      strayVariables,
+      [],
+      `${manifest.name} appearance.css sets StyleX variables that globals.css never defines`,
+    );
+    const definedClasses = cssClassNames(css);
+    const strayClasses = [...cssClassNames(appearance)].filter((name) => !definedClasses.has(name));
+    assert.deepEqual(
+      strayClasses,
+      [],
+      `${manifest.name} appearance.css targets theme classes that globals.css never defines`,
+    );
+  }
+
   const classNames = cssClassNames(css);
   for (const file of distFiles.filter((candidate) => candidate.endsWith('.js'))) {
     const js = readFileSync(file, 'utf8');
     assert(!compilerCall.test(js), `${file} contains uncompiled StyleX`);
-    const missingClasses = [...compiledClassNames(js)].filter((name) => !classNames.has(name));
+    const compiled = [...compiledClassNames(js)];
+    if (packageName !== 'tokens') {
+      assert.deepEqual(
+        compiled.filter((name) => name.startsWith('x')),
+        [],
+        `${path.relative(repoRoot, file)} uses atomic classes with the app's \`x\` prefix`,
+      );
+    }
+    const missingClasses = compiled.filter((name) => !classNames.has(name));
     assert.deepEqual(
       missingClasses,
       [],
@@ -184,5 +249,14 @@ for (const packageName of packageNames) {
     );
   }
 }
+
+const widthSteps = new Set(
+  ['core', 'components', 'charts'].flatMap((packageName) => [
+    ...plainWidthSteps(
+      readFileSync(path.join(repoRoot, 'packages', packageName, 'dist/globals.css'), 'utf8'),
+    ),
+  ]),
+);
+assert.equal(widthSteps.size, 1, `Package sheets rank \`width\` differently: ${[...widthSteps]}`);
 
 console.log(`Validated compiled artifacts and exports for ${packageNames.length} packages.`);

@@ -5,7 +5,8 @@
 //   node inventory.mjs --root . [--json] [--progress] [--component Button]
 //                      [--system mui] [--packages @acme/ui,@acme/forms]
 
-import { relative, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { join, relative, resolve } from 'node:path';
 import {
   SYSTEMS,
   collectDependencies,
@@ -27,6 +28,10 @@ const deps = collectDependencies(root);
 
 const INVENTORY_KINDS = new Set(['components', 'headless', 'charts']);
 const SHADCN_PATH_RE = /(?:^|\/)components\/ui\/([a-z0-9-]+)(?:\.[jt]sx?)?$/;
+const SHADCN_FILE_RE = /(?:^|\/)components\/ui\/([a-z0-9-]+)\.[jt]sx?$/;
+// Packages that shadcn's copied components are built on.
+const SHADCN_IMPL_RE =
+  /^(?:radix-ui|@radix-ui\/|class-variance-authority$|cmdk$|vaul$|input-otp$|react-day-picker$|embla-carousel|react-resizable-panels$|sonner$|recharts$)/;
 
 const customPackages = args.packages
   ? String(args.packages)
@@ -64,10 +69,25 @@ function attributesAt(source, start) {
   for (; i < source.length; i += 1) {
     const ch = source[i];
     if (quote) {
-      if (ch === quote) quote = null;
+      if (ch === '\\' && depth > 0) i += 1;
+      else if (ch === quote) quote = null;
       continue;
     }
-    if (ch === '"' || ch === "'") {
+    // Comments may sit between JSX attributes; their words are not props, and an
+    // apostrophe in them must not open a string.
+    if (ch === '/' && source[i + 1] === '/') {
+      const end = source.indexOf('\n', i);
+      i = end === -1 ? source.length : end;
+      if (depth === 0) text += ' ';
+      continue;
+    }
+    if (ch === '/' && source[i + 1] === '*') {
+      const end = source.indexOf('*/', i + 2);
+      i = end === -1 ? source.length : end + 1;
+      if (depth === 0) text += ' ';
+      continue;
+    }
+    if (ch === '"' || ch === "'" || (ch === '`' && depth > 0)) {
       quote = ch;
       continue;
     }
@@ -104,13 +124,39 @@ function record(key, meta, file, count, propNames) {
   for (const p of propNames) entry.props.set(p, (entry.props.get(p) ?? 0) + 1);
 }
 
+const sources = [];
 for (const file of walkSourceFiles(root)) {
   const source = readSource(file);
   if (source == null) continue;
-  const rel = toPosix(relative(root, file));
-  for (const { specifier, bindings } of parseImports(source)) {
+  sources.push({ rel: toPosix(relative(root, file)), source, imports: parseImports(source) });
+}
+
+// shadcn copies its components into components/ui. Their imports (radix-ui, cva, …) are
+// the implementation, not app usage, so the files are listed once and skipped below.
+// A file there that imports @matix and no implementation package is a migrated adapter:
+// app imports of it count as matix imports.
+const uiFiles = new Map(); // slug → { rel, adapter }
+if (!customPackages && (!onlySystem || onlySystem === 'shadcn')) {
+  const hasComponentsJson = existsSync(join(root, 'components.json'));
+  for (const { rel, source, imports } of sources) {
+    const slug = rel.match(SHADCN_FILE_RE)?.[1];
+    if (!slug) continue;
+    const pkgs = imports.map(({ specifier }) => packageOf(specifier) ?? '');
+    const usesMatix =
+      pkgs.some((p) => p.startsWith('@matix/')) || /\bfrom\s+['"]@matix\//.test(source);
+    const usesImpl = pkgs.some((p) => SHADCN_IMPL_RE.test(p));
+    if (!hasComponentsJson && !usesMatix && !usesImpl) continue;
+    uiFiles.set(slug, { rel, adapter: usesMatix && !usesImpl });
+  }
+}
+const uiRels = new Set([...uiFiles.values()].map((f) => f.rel));
+
+for (const { rel, source, imports } of sources) {
+  if (uiRels.has(rel)) continue;
+  for (const { specifier, bindings } of imports) {
     const pkg = packageOf(specifier);
-    if (pkg && pkg.startsWith('@matix/')) {
+    const uiSlug = specifier.match(SHADCN_PATH_RE)?.[1];
+    if ((pkg && pkg.startsWith('@matix/')) || (uiSlug && uiFiles.get(uiSlug)?.adapter)) {
       matixBindings += bindings.length;
       if (bindings.length > 0) matixFiles.add(rel);
       for (const b of bindings)
@@ -157,11 +203,7 @@ for (const file of walkSourceFiles(root)) {
         count = [...source.matchAll(callRe)].length;
         if (count === 0) count = 1; // imported but only referenced (e.g. passed as a prop)
       }
-      const subject = system.id === 'shadcn' ? system.slug : name;
-      const target =
-        targetFor(system.id, subject) === 'see guide' && system.id === 'shadcn'
-          ? targetFor('shadcn', system.slug)
-          : targetFor(system.id, subject);
+      const target = targetFor(system.id, system.slug ?? name);
       record(
         `${system.pkg}::${name}`,
         { system: system.id, systemName: system.name, pkg: system.pkg, name, target },
@@ -174,6 +216,11 @@ for (const file of walkSourceFiles(root)) {
 }
 
 const rows = [...usage.values()].sort((a, b) => b.usages - a.usages);
+const uiAdapters = [...uiFiles.values()].filter((f) => f.adapter).length;
+const uiNote =
+  uiFiles.size > 0
+    ? `components/ui: ${uiFiles.size} shadcn source file(s), ${uiAdapters} of them adapters over matix. Their own imports are not counted.\n`
+    : '';
 const topProps = (entry, n = 8) =>
   [...entry.props.entries()]
     .sort((a, b) => b[1] - a[1])
@@ -215,6 +262,8 @@ if (args.progress) {
     oldImports: oldBindings,
     oldFiles: oldFiles.size,
     percentMigrated: percent,
+    shadcnUiFiles: uiFiles.size,
+    shadcnUiAdapters: uiAdapters,
     remaining: remaining.map((r) => ({
       name: r.name,
       pkg: r.pkg,
@@ -227,7 +276,7 @@ if (args.progress) {
     process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   } else {
     process.stdout.write(
-      `matix imports: ${matixBindings} in ${matixFiles.size} file(s) · old-system imports remaining: ${oldBindings} in ${oldFiles.size} file(s) · ${percent}% migrated (by import count)\n\n`,
+      `matix imports: ${matixBindings} in ${matixFiles.size} file(s) · old-system imports remaining: ${oldBindings} in ${oldFiles.size} file(s) · ${percent}% migrated (by import count)\n${uiNote}\n`,
     );
     if (remaining.length > 0) {
       process.stdout.write(
@@ -248,6 +297,7 @@ if (args.json) {
     root,
     systems: [...new Set(rows.map((r) => r.system))],
     totalUsages: rows.reduce((n, r) => n + r.usages, 0),
+    shadcnUiFiles: [...uiFiles.values()].map((f) => ({ file: f.rel, adapter: f.adapter })),
     components: rows.map((r) => ({
       name: r.name,
       package: r.pkg,
@@ -268,7 +318,7 @@ if (args.json) {
     `Systems considered: ${customPackages ? customPackages.join(', ') : inventoried.join(', ') || 'none from package.json (shadcn-style components/ui still scanned)'}\n`,
   );
   process.stdout.write(
-    `Components found: ${rows.length} · usages: ${rows.reduce((n, r) => n + r.usages, 0)} · files touched: ${oldFiles.size}\n\n`,
+    `Components found: ${rows.length} · usages: ${rows.reduce((n, r) => n + r.usages, 0)} · files touched: ${oldFiles.size}\n${uiNote}\n`,
   );
   if (rows.length === 0) {
     process.stdout.write(
