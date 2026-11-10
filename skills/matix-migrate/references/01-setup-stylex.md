@@ -113,15 +113,14 @@ const config = {
         'app/**/*.{js,jsx,ts,tsx}',
         'pages/**/*.{js,jsx,ts,tsx}',
         'components/**/*.{js,jsx,ts,tsx}',
-        'node_modules/@matix/**/*.{js,ts,tsx}',
       ],
       babelConfig: {
         babelrc: false,
         parserOpts: { plugins: ['typescript', 'jsx'] },
         plugins: babelConfig.plugins,
       },
-      // false while an unlayered global stylesheet from the old system is still
-      // loaded (see 03-coexistence.md); true once matix is the only system.
+      // Always false: the matix CSS is unlayered, so layered app rules would lose
+      // every conflict with it (see 03-coexistence.md).
       useCSSLayers: false,
     },
     autoprefixer: {},
@@ -131,14 +130,9 @@ const config = {
 export default config;
 ```
 
-`next.config.ts` — make sure `@matix/*` is transpiled so the Babel plugin sees it:
-
-```ts
-const nextConfig = {
-  transpilePackages: ['@matix/components', '@matix/core', '@matix/tokens', '@matix/charts'],
-};
-export default nextConfig;
-```
+Do not add `@matix/*` to `transpilePackages` or `node_modules/@matix/**` to the
+`include`. The packages ship compiled JavaScript and CSS, so the compiler finds nothing
+to extract there.
 
 `app/globals.css` (imported in `app/layout.tsx` after the matix CSS):
 

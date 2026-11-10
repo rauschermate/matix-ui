@@ -16,18 +16,15 @@ preflight, Chakra `CSSReset`, Mantine `styles.css`) until Phase 7. matix needs o
 `box-sizing: border-box`, which every reset provides.
 
 The cascade rule that bites: **unlayered CSS beats layered CSS**, whatever the
-specificity. StyleX can emit its rules inside `@layer` (`useCSSLayers: true`). If the
-old reset is unlayered (Bootstrap, Tailwind v3 `@tailwind base`, most hand-written
-`globals.css`), a rule like `button { background: transparent }` overrides a matix
-button.
+specificity. The precompiled matix CSS (`@matix/*/globals.css`) is unlayered. Its rules
+use ID-level specificity (`:not(#\#)`), so they also beat unlayered old resets such as
+`button { background: transparent }`.
 
-Decision:
-
-| Old global CSS                                   | StyleX `useCSSLayers` |
-| ------------------------------------------------ | --------------------- |
-| Unlayered (Bootstrap, Tailwind v3, plain resets) | `false`               |
-| Layered (Tailwind v4, `@layer` in your own CSS)  | `true` is fine        |
-| Old system gone (after Phase 7)                  | `true`                |
+Decision: set StyleX `useCSSLayers: false` in the app, always. Do not change it in
+Phase 7. With `true`, the app's StyleX rules go into `@layer`, and every unlayered matix
+rule beats them. For example, an `sx` `paddingTop` loses to the `padding` of the matix
+component. With `false`, the app rules use the same specificity scheme as the matix
+rules.
 
 Load order: import the old stylesheet first and the StyleX output (`@stylex;` or the
 Vite CSS entry) after it.
@@ -221,5 +218,4 @@ Keep this list in `MIGRATION.md` so the team can finish later:
 3. Global stylesheets and resets to remove; the minimal reset to keep.
 4. Packages to uninstall (library, styling runtime, plugins, icon sets).
 5. Config to delete (Tailwind config, Emotion Babel plugin, PostCSS plugins).
-6. `useCSSLayers` to flip to `true`.
-7. Lint boundary rules to remove.
+6. Lint boundary rules to remove.

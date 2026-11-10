@@ -104,8 +104,8 @@ Dark mode: `next-themes` `class="dark"` → `forceDark` from `resolvedTheme`.
 
 ## Cascade
 
-HeroUI is Tailwind-based; the version of Tailwind decides: v3 → `useCSSLayers: false`,
-v4 → `true`. See `from-tailwind.md`.
+HeroUI is Tailwind-based. Keep `useCSSLayers: false` for Tailwind v3 and v4. See
+`from-tailwind.md`.
 
 ## Clean up (Phase 7)
 
