@@ -6,12 +6,14 @@
 import { existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import {
+  STYLESHEET_EXTENSIONS,
   SYSTEMS,
   collectDependencies,
   formatTable,
   packageOf,
   parseArgs,
   parseImports,
+  parseStylesheetImports,
   readJson,
   readSource,
   systemFor,
@@ -157,6 +159,20 @@ for (const file of files) {
   }
 }
 
+// Tailwind v4 and many CSS-first libraries are imported from CSS, not from JS.
+let stylesheets = 0;
+for (const file of walkSourceFiles(root, { extensions: STYLESHEET_EXTENSIONS })) {
+  const source = readSource(file);
+  if (source == null) continue;
+  stylesheets += 1;
+  const rel = toPosix(relative(root, file));
+  for (const pkg of parseStylesheetImports(source)) {
+    importCounts.set(pkg, (importCounts.get(pkg) ?? 0) + 1);
+    if (!importFiles.has(pkg)) importFiles.set(pkg, new Set());
+    importFiles.get(pkg).add(rel);
+  }
+}
+
 const systems = [];
 for (const system of SYSTEMS) {
   const packages = [];
@@ -219,6 +235,7 @@ const report = {
   storybook: [...deps.keys()].some((d) => d.startsWith('@storybook/') || d === 'storybook'),
   react: deps.get('react')?.version ?? null,
   filesScanned: scanned,
+  stylesheetsScanned: stylesheets,
   shadcnUiFiles,
   systems,
   patterns: Object.fromEntries(
@@ -244,7 +261,7 @@ if (args.json) {
     `Framework: ${framework}${version ? ` ${version}` : ''} (${bundler}) · package manager: ${report.packageManager} · React ${report.react ?? '?'} · TypeScript: ${report.typescript ? 'yes' : 'no'}`,
   );
   lines.push(
-    `Tests: ${report.testRunners.join(', ') || 'none found'} · Storybook: ${report.storybook ? 'yes' : 'no'} · files scanned: ${scanned}`,
+    `Tests: ${report.testRunners.join(', ') || 'none found'} · Storybook: ${report.storybook ? 'yes' : 'no'} · files scanned: ${scanned} (+ ${stylesheets} stylesheet(s))`,
   );
   lines.push('');
   if (systems.length === 0) {

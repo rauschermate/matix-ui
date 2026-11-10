@@ -13,11 +13,14 @@ whenever you need a prop name or a token.
 | `@matix/charts`         | 10 SVG charts, zero dependencies                                 | `@stylexjs/stylex`, `react`                                |
 | `@tanstack/react-table` | Optional peer, only for `DataTable`                              |                                                            |
 
-Versions the library is built and tested against: React 19 (18 declared), StyleX 0.18,
-Base UI 1.0.0-rc.
+Peer ranges: React and React DOM `>=18.2.0 <20.0.0`, `@stylexjs/stylex`
+`>=0.18.0 <0.19.0`, `@base-ui/react` `>=1.6.0 <2.0.0`, `@tanstack/react-table`
+`>=8.21.3 <9.0.0` (optional). The repo builds and tests against React 19.
 
-matix ships StyleX source. The consumer's StyleX compiler must process `@matix/*`
-packages (see `01-setup-stylex.md`).
+The packages ship compiled JavaScript and a precompiled `dist/globals.css` each. Import
+`@matix/components/globals.css` (and `@matix/charts/globals.css` with charts) once in
+the app entry; that alone styles the components. The app needs the StyleX compiler only
+for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-stylex.md`).
 
 ## Conventions
 
@@ -37,8 +40,13 @@ packages (see `01-setup-stylex.md`).
   but not inside your own `stylex.create()` — the StyleX compiler cannot inline a
   constant it did not compile. Write the literal value there instead.
 - **`sx` prop.** Every styled component (and every styled sub-part) accepts
-  `sx?: StyleXStyles`. It is composed after the internal styles, so it wins. Pass one
-  style or an array: `sx={[styles.a, cond && styles.b]}`.
+  `sx?: StyleXStyles`. It is composed after the internal styles, so it wins for the same
+  property. Pass one style or an array: `sx={[styles.a, cond && styles.b]}`.
+- **`sx` uses longhands.** matix styles set longhands (`paddingBlock`,
+  `paddingInline`, `marginBottom`, `borderTopWidth`). StyleX treats a shorthand as a
+  different property and gives longhands a higher priority, so `sx={{ padding }}` or
+  `{ margin }` loses to the matix longhand. Write `paddingBlock` and `paddingInline`,
+  `marginBlock` and `marginInline` (or the single sides) in `sx` styles.
 - **No `className`, no `style`** on styled matix surfaces. Exceptions: `Table.Row`,
   `Table.Cell`, `Table.Body` accept `style` for computed values (virtualizers); `Skeleton`
   docs use `style` for width/height. Unstyled composition parts (`Dialog.Trigger`,
@@ -79,8 +87,22 @@ Base UI props.
 | `Spinner`        | `@matix/components/spinner`         | `size`: `sm` `md` `lg` `xl`; `label` (screen-reader text)                                                                                                                                |
 | `VisuallyHidden` | `@matix/components/visually-hidden` | children hidden visually, readable by assistive tech                                                                                                                                     |
 
-Button sizes (approximate control height with the default 14px base): `xs` 28px, `sm`
-32px, `md` 36px, `lg` 40px. Input sizes: `sm` 32px, `md` 36px, `lg` 40px.
+Control heights, measured in the browser with the default tokens:
+
+| Size | Button (`solid`, `soft`, `ghost`, `destructive`) | Button `outline` | Input (system font) | IconButton |
+| ---- | ------------------------------------------------ | ---------------- | ------------------- | ---------- |
+| `xs` | 20px                                             | 22px             | —                   | 24px       |
+| `sm` | 25px                                             | 27px             | 30px                | 28px       |
+| `md` | 30px                                             | 32px             | 35px                | 32px       |
+| `lg` | 35px                                             | 37px             | 40px                | 40px       |
+
+- Button height is `line-height: 1` × font size plus the block padding. Only `outline`
+  has a 1px border, so it is 2px taller. In a flex row (`align-items: stretch`, the
+  default), the other buttons stretch to the tallest one; that is why a row with an
+  outline button shows 32px buttons.
+- Input uses `line-height: normal`, so its height depends on the font: 35px with the
+  system font stack, 39px with Geist. To match another system's control height, set
+  `height` in `sx` or change `spacing` in the theme.
 
 ### Forms
 
