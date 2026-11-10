@@ -1596,6 +1596,7 @@ h4 {
 }
 
 .block-preview-frame {
+  --shell-height: 640px;
   position: relative;
   height: 640px;
   overflow: auto;

@@ -8,6 +8,11 @@ export const metadata: Metadata = {
 
 const blocks = [
   {
+    slug: 'app-shell',
+    title: 'App Shell',
+    description: 'Collapsible sidebar with a top bar, user menu, and mobile drawer.',
+  },
+  {
     slug: 'left-nav',
     title: 'Left Navigation',
     description: 'Sidebar layouts — sectioned, icon rail, and floating variants.',

@@ -86,6 +86,13 @@ const STATIC_ENTRIES: SearchEntry[] = [
     keywords: 'header navigation navbar',
   },
   {
+    title: 'App Shell Blocks',
+    description: 'Collapsible sidebar with a top bar and a mobile drawer',
+    url: '/blocks/app-shell',
+    section: 'Blocks',
+    keywords: 'sidebar app shell layout rail drawer',
+  },
+  {
     title: 'Left Nav Blocks',
     description: 'Sidebar and left rail navigation patterns',
     url: '/blocks/left-nav',
