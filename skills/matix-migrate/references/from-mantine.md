@@ -114,17 +114,20 @@ Color scheme: `data-mantine-color-scheme="dark"` on `<html>` (set by
 
 ## Style props and APIs → StyleX
 
-| Mantine                                              | StyleX                                                                            |
-| ---------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `p="md"`, `px="sm"`, `mt="xl"`                       | `padding: spacing['4']`, `paddingInline: spacing['3']`, `marginTop: spacing['8']` |
-| `c="dimmed"`, `c="red"`                              | `color: colors.fgMuted`, `color: colors.destructive`                              |
-| `bg="gray.0"`                                        | `backgroundColor: colors.bgSubtle`                                                |
-| `fz="sm"`, `fw={500}`                                | `fontSize: fontSize.base`, `fontWeight: fontWeight.medium`                        |
-| `hiddenFrom="sm"`, `visibleFrom="md"`                | `display: { default: 'block', '@media (min-width: 48em)': 'none' }`               |
-| `classNames={{ root, label }}` / `styles`            | `sx` on the matching matix part                                                   |
-| `vars={(theme) => ({ root: { '--button-bg': … } })}` | theme tokens or hooks                                                             |
-| CSS modules with `var(--mantine-*)`                  | `stylex.create` with tokens                                                       |
-| `rem()`                                              | plain px values (tokens are px)                                                   |
+Write padding and margin as longhands: an `sx` `padding` loses to the matix
+`paddingBlock` and `paddingInline` (`00-matix-api.md` § Conventions).
+
+| Mantine                                              | StyleX                                                                                                              |
+| ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `p="md"`, `px="sm"`, `mt="xl"`                       | `paddingBlock: spacing['4'], paddingInline: spacing['4']`, `paddingInline: spacing['3']`, `marginTop: spacing['8']` |
+| `c="dimmed"`, `c="red"`                              | `color: colors.fgMuted`, `color: colors.destructive`                                                                |
+| `bg="gray.0"`                                        | `backgroundColor: colors.bgSubtle`                                                                                  |
+| `fz="sm"`, `fw={500}`                                | `fontSize: fontSize.base`, `fontWeight: fontWeight.medium`                                                          |
+| `hiddenFrom="sm"`, `visibleFrom="md"`                | `display: { default: 'block', '@media (min-width: 48em)': 'none' }`                                                 |
+| `classNames={{ root, label }}` / `styles`            | `sx` on the matching matix part                                                                                     |
+| `vars={(theme) => ({ root: { '--button-bg': … } })}` | theme tokens or hooks                                                                                               |
+| CSS modules with `var(--mantine-*)`                  | `stylex.create` with tokens                                                                                         |
+| `rem()`                                              | plain px values (tokens are px)                                                                                     |
 
 ## Cascade and runtime
 

@@ -4,9 +4,51 @@ Symptoms first, then the cause and the fix.
 
 ## Components render unstyled
 
+- **The matix CSS is not imported.** Import `@matix/components/globals.css` (and
+  `@matix/charts/globals.css` with charts) once in the root layout or the app entry.
+  The precompiled classes live only in these files. `01-setup-stylex.md` § 2.
 - **No CSS entry.** Next.js/PostCSS: `@stylex;` is missing from the global stylesheet,
   or that stylesheet is not imported in the root layout. Vite: no CSS file is imported
   from the root component.
+
+## App styles get class names but no CSS
+
+The components look right, but `stylex.create` styles in app code do nothing. The
+elements have the class names, and the stylesheet has no rules for them.
+
+- **Tailwind v4 under Turbopack removes `@stylex;`.** The shadcn Next.js 16 template
+  sends `*.css` through `@tailwindcss/turbopack` (`turbopack.rules` in
+  `next.config.ts`). That loader runs before PostCSS and drops the directive from a
+  file with `@import "tailwindcss"`. Put `@stylex;` in its own `stylex.css` and add a
+  `condition` to the Tailwind rule. `03-coexistence.md` § 1b.
+- **`@stylex;` is missing**, or the file that holds it is not imported in the root
+  layout.
+- **The PostCSS `include` globs miss the file.** Add the folder of the app file.
+
+## Page text is serif, or the page has an 8px margin
+
+The app sets no font on `<body>`, and matix components inherit the font from the page.
+Add the body style from `01-setup-stylex.md` § 4.
+
+## An `sx` override works in the build but not in `next dev`
+
+The StyleX option `dev` is `true` for development. See `01-setup-stylex.md` § The `dev`
+option. Set `dev: false` in every config, then restart the dev server. If the old
+classes stay, delete `.next` and restart again.
+
+## An `sx` `padding` or `margin` has no effect
+
+matix sets longhands (`paddingBlock`, `paddingInline`, `marginBottom`). StyleX treats a
+shorthand as a different property with a lower priority, so the matix longhand wins.
+Write longhands in `sx` styles: `paddingBlock` and `paddingInline` instead of
+`padding`, `marginBlock` and `marginInline` instead of `margin`.
+
+## Lint: `A require() style import is forbidden` in `babel.config.js` or `postcss.config.js`
+
+`eslint-config-next` forbids `require()`. Use the config files from
+`01-setup-stylex.md` § 3: a `babel.config.js` without `require()` and an ESM
+`postcss.config.mjs`. Do not rename the Babel config to `.mjs` or `.cjs`: the Next.js
+Babel loader rejects those names.
 
 ## `stylex.create should never be called at runtime` / `stylex.props is not a function`
 
@@ -94,6 +136,16 @@ The old CSS-in-JS SSR registry is still active and injects styles that differ be
 server and client, or the root element gets theme classes only on the client. Apply
 matix theme classes in the server-rendered root, and remove the old registry in
 Phase 7.
+
+## Hydration mismatch on `data-style-src` (development only)
+
+React reports a hydration mismatch, and the difference is the line number in a
+`data-style-src` attribute (`app:src/components/top-nav.tsx:12`). StyleX adds this
+attribute only when `dev` is `true`. After an edit, the dev server sometimes serves a
+stale server module whose line numbers differ from the client module. It happened once
+in a test app and did not happen again. Restart the dev server. With `dev: false`
+(`01-setup-stylex.md` § The `dev` option) StyleX does not add the attribute, so the
+mismatch cannot occur.
 
 ## Fonts or sizes look different
 

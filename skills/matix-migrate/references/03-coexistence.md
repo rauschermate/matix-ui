@@ -29,6 +29,63 @@ rules.
 Load order: import the old stylesheet first and the StyleX output (`@stylex;` or the
 Vite CSS entry) after it.
 
+## 1b. Tailwind v4 loader under Turbopack
+
+The shadcn Next.js 16 template sends every CSS file through the Tailwind loader:
+
+```ts
+// next.config.ts (template)
+turbopack: {
+  rules: {
+    '*.css': { loaders: ['@tailwindcss/turbopack'], as: '*.css' },
+  },
+},
+```
+
+That loader runs before PostCSS. In a file with `@import "tailwindcss"`, it removes the
+`@stylex;` directive. The app's `stylex.create` classes then get names but no CSS rules,
+and nothing reports an error. The matix components still look right, because their CSS
+comes from the precompiled `globals.css`.
+
+The fix has two parts:
+
+1. Put `@stylex;` in its own file, and import it after `globals.css`:
+
+   ```css
+   /* app/stylex.css */
+   @stylex;
+   ```
+
+   ```tsx
+   // app/layout.tsx
+   import '@matix/components/globals.css';
+   import './globals.css'; // @import "tailwindcss"; and the old tokens
+   import './stylex.css';
+   ```
+
+2. Keep the Tailwind loader off that file with a `condition` on the rule:
+
+   ```ts
+   // next.config.ts
+   turbopack: {
+     rules: {
+       '*.css': {
+         condition: { all: [{ not: 'foreign' }, { not: { path: /stylex\.css$/ } }] },
+         loaders: ['@tailwindcss/turbopack'],
+         as: '*.css',
+       },
+     },
+   },
+   ```
+
+   `{ not: 'foreign' }` also keeps the loader off CSS from `node_modules`, such as the
+   matix `globals.css`.
+
+Check: add a style with a unique value (`outlineOffset: '7px'`) to a page, run
+`next build`, and search `.next/static/chunks/*.css` for `outline-offset:7px`. In
+Phase 7, when Tailwind leaves, remove the rule and move `@stylex;` back into
+`globals.css` if you like.
+
 ## 2. Runtime CSS-in-JS
 
 Emotion and styled-components inject `<style>` tags at runtime. They come later in the
@@ -48,6 +105,8 @@ matix `fontFamily.sans` defaults to the system stack. Set it to the old font in 
 (Path A and C) so both systems look identical. Keep the old font loading
 (`next/font`, `@font-face`, `<link>`) untouched. Body font size: matix components use
 14px; if the old body is 16px, set `fontSize.base` in the theme or accept the change.
+When the old reset and body styles leave in Phase 7, add the token body style from
+`01-setup-stylex.md` § 4, or the page falls back to the browser serif font.
 
 ## 4. z-index and portals
 
@@ -146,9 +205,9 @@ boundary.
 ## 11. Bundle size while both systems live
 
 The bundle grows during coexistence: both runtimes ship. Say this in the report. For a
-partial scope, measure the migrated route(s) with the route table (`next build` output)
-or a per-route bundle analysis, and present total size as "expected to drop after
-cleanup".
+partial scope, measure the migrated route(s) with `bundle-size.mjs --routes`
+(`05-performance-report.md` § Per-route first load), and present total size as
+"expected to drop after cleanup".
 
 ## 12. Removal plan (for later)
 
