@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import { resetClass } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import { Card } from './card';
@@ -68,5 +69,71 @@ describe('Card', () => {
     );
     expect(screen.getByText('Body')).toBeInTheDocument();
     expect(screen.getByText('Footer')).toBeInTheDocument();
+  });
+
+  it('resets the browser margins on Card.Title and Card.Description', () => {
+    render(
+      <Card>
+        <Card.Header>
+          <Card.Title>Title</Card.Title>
+          <Card.Description>Description</Card.Description>
+        </Card.Header>
+      </Card>,
+    );
+    expect(screen.getByText('Title')).toHaveClass(resetClass.margin);
+    expect(screen.getByText('Description')).toHaveClass(resetClass.margin);
+  });
+
+  it('renders Card.Title as an h3 by default', () => {
+    render(<Card.Title>Default level</Card.Title>);
+    expect(screen.getByRole('heading', { level: 3, name: 'Default level' })).toBeInTheDocument();
+  });
+
+  it('renders Card.Title as the element given in `as`', () => {
+    const { rerender } = render(<Card.Title as="h2">Section</Card.Title>);
+    expect(screen.getByRole('heading', { level: 2, name: 'Section' })).toBeInTheDocument();
+    rerender(<Card.Title as="div">Plain</Card.Title>);
+    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    expect(screen.getByText('Plain').tagName).toBe('DIV');
+  });
+
+  it('renders Card.Action inside the header', () => {
+    render(
+      <Card>
+        <Card.Header data-testid="header">
+          <Card.Title>Title</Card.Title>
+          <Card.Action>
+            <button type="button">Edit</button>
+          </Card.Action>
+        </Card.Header>
+      </Card>,
+    );
+    const header = screen.getByTestId('header');
+    expect(header).toContainElement(screen.getByRole('button', { name: 'Edit' }));
+  });
+
+  it('drops the header and footer dividers when `divider` is false', () => {
+    const { rerender } = render(
+      <Card>
+        <Card.Header data-testid="header">Header</Card.Header>
+        <Card.Footer data-testid="footer">Footer</Card.Footer>
+      </Card>,
+    );
+    const withDivider = {
+      header: screen.getByTestId('header').className,
+      footer: screen.getByTestId('footer').className,
+    };
+    rerender(
+      <Card>
+        <Card.Header data-testid="header" divider={false}>
+          Header
+        </Card.Header>
+        <Card.Footer data-testid="footer" divider={false}>
+          Footer
+        </Card.Footer>
+      </Card>,
+    );
+    expect(screen.getByTestId('header').className).not.toBe(withDivider.header);
+    expect(screen.getByTestId('footer').className).not.toBe(withDivider.footer);
   });
 });

@@ -2,9 +2,14 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { Avatar } from './avatar';
+import { atomicClass } from '../test-utils';
 import * as stylex from '@stylexjs/stylex';
 
-const testSx = stylex.create({ custom: { opacity: 0.8 } });
+const testSx = stylex.create({
+  custom: { opacity: 0.8 },
+  mutedFallback: { backgroundColor: 'gray', color: 'black' },
+  square: { borderRadius: '6px' },
+});
 
 describe('Avatar', () => {
   it('renders without crashing with fallback only', () => {
@@ -49,5 +54,18 @@ describe('Avatar', () => {
   it('accepts sx override prop', () => {
     render(<Avatar fallback="AB" alt="Test" sx={testSx.custom} />);
     expect(screen.getByRole('img', { name: 'Test' })).toBeDefined();
+  });
+
+  it('applies fallbackSx to the fallback layer', () => {
+    render(<Avatar fallback="AB" alt="Alice Brown" fallbackSx={testSx.mutedFallback} />);
+    const fallback = screen.getByText('AB');
+    expect(fallback).toHaveClass(atomicClass(testSx.mutedFallback));
+  });
+
+  it('reshapes the fallback through sx on the root', () => {
+    render(<Avatar fallback="AB" alt="Alice Brown" sx={testSx.square} />);
+    expect(screen.getByRole('img', { name: 'Alice Brown' })).toHaveClass(
+      atomicClass(testSx.square),
+    );
   });
 });

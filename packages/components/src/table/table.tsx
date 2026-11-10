@@ -13,31 +13,43 @@ interface SxProps {
 
 // ── Table ──────────────────────────────────────────────────────────
 
+type TableHeaderVariant = 'default' | 'plain';
+
 interface TableProps
   extends Omit<HTMLAttributes<HTMLTableElement>, 'className' | 'style'>, SxProps {
-  /** Wrap in a scroll container with border */
+  /** Draw a border and surface around the scroll container. Defaults to `true`. */
   contained?: boolean;
+  /**
+   * `default`: small uppercase headers on a tinted band.
+   * `plain`: headers in the body font size and color, with no band.
+   */
+  headerVariant?: TableHeaderVariant;
   caption?: ReactNode;
 }
 
 export function Table({
   contained = true,
+  headerVariant = 'default',
   caption,
   sx: overrideSx,
   children,
   ...props
 }: TableProps) {
-  const table = (
-    <table {...stylex.props(styles.table, overrideSx)} {...props}>
-      {caption != null && <caption {...stylex.props(styles.caption)}>{caption}</caption>}
-      {children}
-    </table>
+  return (
+    <div {...stylex.props(styles.scroll, contained && styles.contained)}>
+      <table
+        {...stylex.props(
+          styles.table,
+          headerVariant === 'plain' && styles.plainHeaders,
+          overrideSx,
+        )}
+        {...props}
+      >
+        {caption != null && <caption {...stylex.props(styles.caption)}>{caption}</caption>}
+        {children}
+      </table>
+    </div>
   );
-
-  if (contained) {
-    return <div {...stylex.props(styles.wrapper)}>{table}</div>;
-  }
-  return table;
 }
 
 // ── Table.Head ─────────────────────────────────────────────────────

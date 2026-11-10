@@ -38,10 +38,14 @@ export const styles = stylex.create({
     // Applied to sub-sections — root has no padding for flexibility
   },
 
+  // A one-column grid. Card.Action places itself in a second, implicit column,
+  // so a header without an action keeps the full width.
   header: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: spacing['1'],
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    alignItems: 'start',
+    columnGap: spacing['4'],
+    rowGap: spacing['1'],
     paddingBlock: spacing['5'],
     paddingInline: spacing['6'],
   },
@@ -76,7 +80,18 @@ export const styles = stylex.create({
     borderBlockStartColor: colors.border,
   },
 
+  action: {
+    gridColumn: '2',
+    gridRow: '1 / span 2',
+    alignSelf: 'start',
+    justifySelf: 'end',
+    display: 'flex',
+    alignItems: 'center',
+    gap: spacing['2'],
+  },
+
   title: {
+    margin: 0,
     fontSize: fontSize.lg,
     fontWeight: fontWeight.semibold,
     lineHeight: lineHeight.tight,
@@ -84,6 +99,7 @@ export const styles = stylex.create({
   },
 
   description: {
+    margin: 0,
     fontSize: fontSize.sm,
     color: colors.fgMuted,
     lineHeight: lineHeight.normal,

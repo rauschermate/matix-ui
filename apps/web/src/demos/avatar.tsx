@@ -1,6 +1,7 @@
 'use client';
 
 import { Avatar } from '@matix/components/avatar';
+import { avatarStyles } from './avatar.styles';
 
 export function AvatarDefault() {
   return (
@@ -53,3 +54,23 @@ export const AvatarSizesCode = `import { Avatar } from '@matix/components/avatar
 <Avatar size="sm" src="..." alt="Mate Rauscher" fallback="MR" />
 <Avatar size="md" src="..." alt="Alex Kim" fallback="AK" />
 <Avatar size="lg" src="..." alt="Maya Patel" fallback="MP" />`;
+
+export function AvatarCustomFallback() {
+  return (
+    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+      <Avatar fallback="JD" fallbackSx={avatarStyles.muted} />
+      <Avatar fallback="MX" sx={avatarStyles.square} fallbackSx={avatarStyles.muted} />
+    </div>
+  );
+}
+export const AvatarCustomFallbackCode = `import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { radii } from '@matix/tokens/radii.stylex';
+
+const styles = stylex.create({
+  square: { borderRadius: radii.md },
+  muted: { backgroundColor: colors.bgMuted, color: colors.fgBase },
+});
+
+<Avatar fallback="JD" fallbackSx={styles.muted} />
+<Avatar fallback="MX" sx={styles.square} fallbackSx={styles.muted} />`;

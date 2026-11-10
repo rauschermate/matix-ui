@@ -15,6 +15,7 @@ export const styles = stylex.create({
   },
 
   track: {
+    boxSizing: 'border-box',
     position: 'relative',
     display: 'inline-flex',
     alignItems: 'center',

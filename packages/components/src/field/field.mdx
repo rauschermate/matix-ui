@@ -83,16 +83,34 @@ const custom = stylex.create({
 </Field>;
 ```
 
+`sx` styles the root. To style one part, use `labelSx`, `descriptionSx`, or `errorSx`.
+
+```tsx
+import * as stylex from '@stylexjs/stylex';
+import { fontSize } from '@matix/tokens/typography.stylex';
+
+const custom = stylex.create({
+  label: { fontSize: fontSize.base },
+});
+
+<Field label="Email" labelSx={custom.label}>
+  <Input type="email" />
+</Field>;
+```
+
 ## API Reference
 
-| Prop          | Type           | Default | Description                                          |
-| ------------- | -------------- | ------- | ---------------------------------------------------- |
-| `label`       | `ReactNode`    | —       | Field label text                                     |
-| `description` | `ReactNode`    | —       | Helper text below the control                        |
-| `error`       | `ReactNode`    | —       | Error message — sets control to invalid when present |
-| `required`    | `boolean`      | `false` | Show required indicator on label                     |
-| `children`    | `ReactNode`    | —       | The form control (Input, Textarea, Select, etc.)     |
-| `sx`          | `StyleXStyles` | —       | StyleX style override                                |
+| Prop            | Type           | Default | Description                                          |
+| --------------- | -------------- | ------- | ---------------------------------------------------- |
+| `label`         | `ReactNode`    | —       | Field label text                                     |
+| `description`   | `ReactNode`    | —       | Helper text below the control                        |
+| `error`         | `ReactNode`    | —       | Error message — sets control to invalid when present |
+| `required`      | `boolean`      | `false` | Show required indicator on label                     |
+| `children`      | `ReactNode`    | —       | The form control (Input, Textarea, Select, etc.)     |
+| `sx`            | `StyleXStyles` | —       | StyleX style override for the root                   |
+| `labelSx`       | `StyleXStyles` | —       | StyleX style override for the label                  |
+| `descriptionSx` | `StyleXStyles` | —       | StyleX style override for the description            |
+| `errorSx`       | `StyleXStyles` | —       | StyleX style override for the error message          |
 
 All other props are forwarded to the underlying Base UI Field.
 

@@ -1,7 +1,15 @@
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
+import * as stylex from '@stylexjs/stylex';
 import { Table } from './table';
+import { atomicClass } from '../test-utils';
+
+const probe = stylex.create({
+  relative: { position: 'relative' },
+  scrollX: { overflowX: 'auto' },
+  plainCase: { '--mtx-table-header-case': 'none' },
+});
 
 function SampleTable() {
   return (
@@ -121,5 +129,53 @@ describe('Table', () => {
       </Table>,
     );
     expect(screen.getByText('Total: 2')).toBeInTheDocument();
+  });
+
+  it('keeps the scroll container when contained is false', () => {
+    const { rerender } = render(<SampleTable />);
+    const containedClass = screen.getByRole('table').parentElement?.className;
+    rerender(
+      <Table contained={false}>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Data</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
+    const scroll = screen.getByRole('table').parentElement;
+    expect(scroll?.tagName).toBe('DIV');
+    expect(scroll).toHaveClass(atomicClass(probe.scrollX));
+    expect(scroll?.className).not.toBe(containedClass);
+  });
+
+  it('positions the scroll container so absolute content stays inside it', () => {
+    render(
+      <Table contained={false}>
+        <Table.Head>
+          <Table.Row>
+            <Table.Header>
+              <span>Actions</span>
+            </Table.Header>
+          </Table.Row>
+        </Table.Head>
+      </Table>,
+    );
+    expect(screen.getByRole('table').parentElement).toHaveClass(atomicClass(probe.relative));
+  });
+
+  it('uses the default header style unless headerVariant is plain', () => {
+    const { rerender } = render(<SampleTable />);
+    expect(screen.getByRole('table')).not.toHaveClass(atomicClass(probe.plainCase));
+    rerender(
+      <Table headerVariant="plain">
+        <Table.Head>
+          <Table.Row>
+            <Table.Header>Name</Table.Header>
+          </Table.Row>
+        </Table.Head>
+      </Table>,
+    );
+    expect(screen.getByRole('table')).toHaveClass(atomicClass(probe.plainCase));
   });
 });

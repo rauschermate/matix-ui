@@ -78,6 +78,48 @@ import { Button } from '@matix/components/button';
 </Card>;
 ```
 
+## Header Action
+
+Put a button or menu in `Card.Action`. It sits at the top right of the header, next to the title and the description.
+
+```tsx live=action
+import { Button } from '@matix/components/button';
+
+<Card>
+  <Card.Header>
+    <Card.Title as="h2">Billing</Card.Title>
+    <Card.Description>Your plan renews on 1 December.</Card.Description>
+    <Card.Action>
+      <Button variant="outline" size="sm">
+        Manage
+      </Button>
+    </Card.Action>
+  </Card.Header>
+  <Card.Body>Pro plan, 5 seats.</Card.Body>
+</Card>;
+```
+
+## Without Dividers
+
+`Card.Header` and `Card.Footer` draw a divider by default. Set `divider={false}` to remove it.
+
+```tsx live=no-dividers
+import { Button } from '@matix/components/button';
+
+<Card>
+  <Card.Header divider={false}>
+    <Card.Title>Invite a teammate</Card.Title>
+    <Card.Description>They get access to every project.</Card.Description>
+  </Card.Header>
+  <Card.Body>Send the invite to a work address.</Card.Body>
+  <Card.Footer divider={false}>
+    <Button variant="solid" size="sm">
+      Send invite
+    </Button>
+  </Card.Footer>
+</Card>;
+```
+
 ## Custom Styles
 
 ```tsx live
@@ -108,26 +150,41 @@ const custom = stylex.create({
 
 ### Card.Header
 
-| Prop       | Type           | Default | Description           |
-| ---------- | -------------- | ------- | --------------------- |
-| `children` | `ReactNode`    | —       | Header content        |
-| `sx`       | `StyleXStyles` | —       | StyleX style override |
+A grid. `Card.Action` takes a second column at the top right.
+
+| Prop       | Type           | Default | Description                             |
+| ---------- | -------------- | ------- | --------------------------------------- |
+| `divider`  | `boolean`      | `true`  | Draws a divider between header and body |
+| `children` | `ReactNode`    | —       | Header content                          |
+| `sx`       | `StyleXStyles` | —       | StyleX style override                   |
 
 ### Card.Title
 
-Renders an `<h3>` element.
+Renders an `<h3>` element by default.
 
-| Prop       | Type        | Default | Description |
-| ---------- | ----------- | ------- | ----------- |
-| `children` | `ReactNode` | —       | Title text  |
+| Prop       | Type                                                           | Default | Description           |
+| ---------- | -------------------------------------------------------------- | ------- | --------------------- |
+| `as`       | `'h1' \| 'h2' \| 'h3' \| 'h4' \| 'h5' \| 'h6' \| 'p' \| 'div'` | `'h3'`  | The element to render |
+| `children` | `ReactNode`                                                    | —       | Title text            |
+| `sx`       | `StyleXStyles`                                                 | —       | StyleX style override |
 
 ### Card.Description
 
 Renders a `<p>` element with muted styling.
 
-| Prop       | Type        | Default | Description      |
-| ---------- | ----------- | ------- | ---------------- |
-| `children` | `ReactNode` | —       | Description text |
+| Prop       | Type           | Default | Description           |
+| ---------- | -------------- | ------- | --------------------- |
+| `children` | `ReactNode`    | —       | Description text      |
+| `sx`       | `StyleXStyles` | —       | StyleX style override |
+
+### Card.Action
+
+Place it inside `Card.Header`. It aligns to the top right and spans the title and description rows.
+
+| Prop       | Type           | Default | Description           |
+| ---------- | -------------- | ------- | --------------------- |
+| `children` | `ReactNode`    | —       | Buttons or a menu     |
+| `sx`       | `StyleXStyles` | —       | StyleX style override |
 
 ### Card.Body
 
@@ -138,15 +195,16 @@ Renders a `<p>` element with muted styling.
 
 ### Card.Footer
 
-| Prop       | Type           | Default | Description           |
-| ---------- | -------------- | ------- | --------------------- |
-| `children` | `ReactNode`    | —       | Footer content        |
-| `sx`       | `StyleXStyles` | —       | StyleX style override |
+| Prop       | Type           | Default | Description                             |
+| ---------- | -------------- | ------- | --------------------------------------- |
+| `divider`  | `boolean`      | `true`  | Draws a divider between body and footer |
+| `children` | `ReactNode`    | —       | Footer content                          |
+| `sx`       | `StyleXStyles` | —       | StyleX style override                   |
 
 ## Accessibility
 
 - Card renders a plain `<div>` with no implicit ARIA role. If the card represents a distinct landmark, add `role="region"` and `aria-label` manually.
-- `Card.Title` renders an `<h3>` — ensure it fits your heading hierarchy. If a different level is needed, override with `as` or use a custom element.
+- `Card.Title` renders an `<h3>` by default. Set `as` to the level that fits your page outline, for example `as="h2"` directly under the page `<h1>`.
 - Interactive elements inside Card (buttons, links) are reachable via normal tab order.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

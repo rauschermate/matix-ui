@@ -5,10 +5,24 @@ import { radii } from '@matix/tokens/radii.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
+// Table.Head and Table.Header read these, so one prop on Table restyles every header.
+const HEAD_BG = '--mtx-table-head-bg';
+const HEADER_COLOR = '--mtx-table-header-color';
+const HEADER_SIZE = '--mtx-table-header-size';
+const HEADER_CASE = '--mtx-table-header-case';
+const HEADER_TRACKING = '--mtx-table-header-tracking';
+
 export const styles = stylex.create({
-  wrapper: {
+  // `position: relative` makes the scroll container the containing block of
+  // absolutely positioned content, such as VisuallyHidden. Without it, that
+  // content escapes the overflow clip and widens the page.
+  scroll: {
+    position: 'relative',
     width: '100%',
     overflowX: 'auto',
+  },
+
+  contained: {
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
     backdropFilter: surface.blur,
@@ -27,8 +41,16 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
   },
 
+  plainHeaders: {
+    [HEAD_BG]: 'transparent',
+    [HEADER_COLOR]: colors.fgBase,
+    [HEADER_SIZE]: fontSize.sm,
+    [HEADER_CASE]: 'none',
+    [HEADER_TRACKING]: 'normal',
+  },
+
   thead: {
-    backgroundColor: colors.bgSubtle,
+    backgroundColor: `var(${HEAD_BG}, ${String(colors.bgSubtle)})`,
   },
 
   th: {
@@ -36,10 +58,10 @@ export const styles = stylex.create({
     paddingInline: spacing['4'],
     textAlign: 'start',
     fontWeight: fontWeight.medium,
-    fontSize: fontSize.xs,
-    color: colors.fgMuted,
-    textTransform: 'uppercase',
-    letterSpacing: '0.05em',
+    fontSize: `var(${HEADER_SIZE}, ${String(fontSize.xs)})`,
+    color: `var(${HEADER_COLOR}, ${String(colors.fgMuted)})`,
+    textTransform: `var(${HEADER_CASE}, uppercase)`,
+    letterSpacing: `var(${HEADER_TRACKING}, 0.05em)`,
     lineHeight: lineHeight.tight,
     whiteSpace: 'nowrap',
     borderBlockEndWidth: '1px',

@@ -61,6 +61,7 @@ export const styles = stylex.create({
   },
 
   thumb: {
+    boxSizing: 'border-box',
     position: 'absolute',
     display: 'block',
     width: '18px',
