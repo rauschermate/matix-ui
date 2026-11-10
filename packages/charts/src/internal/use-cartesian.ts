@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import {
   bisectNearest,
+  categoryXs,
   downsampleIndices,
   downsampleSharedIndices,
   hasDateX,
@@ -10,14 +11,20 @@ import {
   toColumnar,
 } from '../core/data';
 import type { ColumnarSeries } from '../core/data';
-import { formatChartValue, formatChartX, formatTickValue, formatTimeTick } from '../core/format';
+import {
+  formatChartCategory,
+  formatChartValue,
+  formatChartX,
+  formatTickValue,
+  formatTimeTick,
+} from '../core/format';
 import { linearScale } from '../core/linear-scale';
 import type { LinearScale } from '../core/linear-scale';
 import { nice, ticks } from '../core/ticks';
 import { timeTicks } from '../core/time';
 import type { TimeTickUnit } from '../core/time';
 import type { ChartFormatters, ChartSeries } from '../core/types';
-import { plotRect } from './layout';
+import { estimateTextWidth, plotRect } from './layout';
 import type { PlotRect } from './layout';
 import type { TickLabel } from './axes';
 import { validateCartesianData } from './validation';
@@ -58,6 +65,11 @@ export interface CartesianState {
   xTicks: TickLabel[];
   yTicks: TickLabel[];
   isTime: boolean;
+  /**
+   * The x categories in axis order when the series use string x values,
+   * otherwise null. Column xs then hold category positions.
+   */
+  categories: string[] | null;
   /** Set when the x axis is time — drives tooltip title formatting. */
   timeUnit: TimeTickUnit | null;
   /** SVG-space pixel x → nearest sampled index in the primary series. */
@@ -88,8 +100,10 @@ export function useCartesian(options: CartesianOptions): CartesianState {
 
   return useMemo(() => {
     validateCartesianData(chartName, series, Boolean(sharedSampling));
-    const fullColumns = series.map((s) => toColumnar(s.data));
-    const isTime = hasDateX(series);
+    const categories = categoryXs(series);
+    const categoryIndex = categories ? new Map(categories.map((c, i) => [c, i])) : undefined;
+    const fullColumns = series.map((s) => toColumnar(s.data, categoryIndex));
+    const isTime = !categories && hasDateX(series);
 
     const xExtent = seriesExtent(fullColumns, 'x');
     let [y0, y1] = yDomain ?? seriesExtent(fullColumns, 'y');
@@ -131,7 +145,9 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     const xTickCount = Math.max(3, Math.min(10, Math.floor(plot.width / 80)));
     let xTicks: TickLabel[];
     let timeUnit: TimeTickUnit | null = null;
-    if (isTime) {
+    if (categories) {
+      xTicks = categoryTicks(categories, xScale, plot.width, formatters);
+    } else if (isTime) {
       const t = timeTicks(xExtent[0], xExtent[1], xTickCount);
       timeUnit = t.unit;
       xTicks = t.values.map((v) => ({
@@ -164,6 +180,7 @@ export function useCartesian(options: CartesianOptions): CartesianState {
       xTicks,
       yTicks,
       isTime,
+      categories,
       timeUnit,
       snap,
     };
@@ -180,4 +197,28 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     formatters,
     chartName,
   ]);
+}
+
+/**
+ * One tick per category, thinned to a stride at which the widest label
+ * fits between its neighbours.
+ */
+function categoryTicks(
+  categories: readonly string[],
+  xScale: LinearScale,
+  plotWidth: number,
+  formatters: ChartFormatters | undefined,
+): TickLabel[] {
+  const labels = categories.map((category, index) =>
+    formatChartCategory(category, formatters, { location: 'axis', axis: 'x', index }),
+  );
+  let widest = 0;
+  for (const label of labels) widest = Math.max(widest, estimateTextWidth(label));
+  const step = plotWidth / Math.max(1, categories.length - 1);
+  const stride = Math.max(1, Math.ceil((widest + 12) / Math.max(1, step)));
+  const result: TickLabel[] = [];
+  for (let index = 0; index < categories.length; index += stride) {
+    result.push({ position: xScale(index), label: labels[index] });
+  }
+  return result;
 }

@@ -2,20 +2,29 @@
 import { lttbIndices } from './lttb';
 import type { ChartPoint, ChartSeries } from './types';
 
-/** Columnar view of one series — Dates normalized to epoch ms. */
+/** Columnar view of one series — Dates normalized to epoch ms, categories to positions. */
 export interface ColumnarSeries {
   xs: number[];
   ys: (number | null)[];
 }
 
-/** Convert to columnar arrays once; every downstream pass is index-based. */
-export function toColumnar(data: readonly ChartPoint[]): ColumnarSeries {
+/**
+ * Convert to columnar arrays once; every downstream pass is index-based.
+ * String x values map through `categories` to their position. Without a
+ * map, a string x takes its point index.
+ */
+export function toColumnar(
+  data: readonly ChartPoint[],
+  categories?: ReadonlyMap<string, number>,
+): ColumnarSeries {
   const n = data.length;
   const xs = new Array<number>(n);
   const ys = new Array<number | null>(n);
   for (let i = 0; i < n; i++) {
     const p = data[i];
-    xs[i] = typeof p.x === 'number' ? p.x : p.x.getTime();
+    const x = p.x;
+    xs[i] =
+      typeof x === 'number' ? x : typeof x === 'string' ? (categories?.get(x) ?? i) : x.getTime();
     ys[i] = p.y != null && Number.isFinite(p.y) ? p.y : null;
   }
   return { xs, ys };
@@ -24,9 +33,27 @@ export function toColumnar(data: readonly ChartPoint[]): ColumnarSeries {
 /** True when any series x is a Date — switches the x axis to time ticks. */
 export function hasDateX(series: readonly ChartSeries[]): boolean {
   for (const s of series) {
-    if (s.data.length > 0 && typeof s.data[0].x !== 'number') return true;
+    if (s.data.length > 0 && s.data[0].x instanceof Date) return true;
   }
   return false;
+}
+
+/**
+ * The string x values across all series, in order of first use, or null
+ * when the x axis is not categorical. A category that only a later series
+ * uses goes after the ones before it.
+ */
+export function categoryXs(series: readonly ChartSeries[]): string[] | null {
+  let categorical = false;
+  const seen = new Set<string>();
+  for (const s of series) {
+    if (s.data.length === 0 || typeof s.data[0].x !== 'string') continue;
+    categorical = true;
+    for (const point of s.data) {
+      if (typeof point.x === 'string') seen.add(point.x);
+    }
+  }
+  return categorical ? Array.from(seen) : null;
 }
 
 /**

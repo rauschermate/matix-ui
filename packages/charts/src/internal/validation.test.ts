@@ -73,4 +73,43 @@ describe('chart data validation', () => {
     validateSecondaryValues('Treemap', [{ id: 'invalid', secondaryValue: Number.NaN }]);
     expect(warning).toHaveBeenCalledWith(expect.stringContaining('non-finite secondary value'));
   });
+
+  it('accepts category x values and reports repeats and mixed kinds', () => {
+    const warning = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    validateCartesianData(
+      'LineChart',
+      [
+        {
+          id: 'months',
+          data: [
+            { x: 'Mar', y: 1 },
+            { x: 'Jan', y: 2 },
+          ],
+        },
+      ],
+      false,
+    );
+    expect(warning).not.toHaveBeenCalled();
+
+    validateCartesianData(
+      'LineChart',
+      [
+        {
+          id: 'repeated',
+          data: [
+            { x: 'Jan', y: 1 },
+            { x: 'Jan', y: 2 },
+          ],
+        },
+        { id: 'numeric', data: [{ x: 0, y: 1 }] },
+      ],
+      false,
+    );
+    expect(warning).toHaveBeenCalledWith(
+      '[Matix LineChart] series "repeated" repeats the x category "Jan" at index 1.',
+    );
+    expect(warning).toHaveBeenCalledWith(
+      '[Matix LineChart] series "numeric" mixes x-value types at index 0.',
+    );
+  });
 });

@@ -127,7 +127,7 @@ Series palette slots follow input order by default. Set `colorIndex` (0–7) on 
 
 ## Data contract
 
-Each series must use one x-value type (`number` or `Date`), sorted in ascending order. X and non-null y values must be finite. Use `null` for a gap. Development builds warn with the series id and first invalid index; production does not sort or allocate validation copies.
+Each series must use one x-value type (`number`, `Date`, or `string`). Numbers and Dates must be finite and sorted in ascending order. Strings are categories, such as month names: the chart puts them at equal intervals in the order that the data first uses them, and `formatters.category` formats them. A series must not repeat a category. Non-null y values must be finite. Use `null` for a gap. Development builds warn with the series id and first invalid index; production does not sort or allocate validation copies.
 
 ## Server rendering
 

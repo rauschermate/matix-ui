@@ -37,7 +37,7 @@ working.
 | `--input`                                     | `--mtx-field-border-color`                                 |                                                                                                                      |
 | `--ring`                                      | `colors.borderFocus`                                       |                                                                                                                      |
 | `--radius` and `--radius-sm` … `--radius-4xl` | `radii.sm`, `md`, `lg`, `xl` by role                       | the derivation differs per shadcn style; see § Radius below                                                          |
-| `--chart-1` … `--chart-5`                     | `charts.series1` … `series5`                               |                                                                                                                      |
+| `--chart-1` … `--chart-5`                     | see § Chart colors                                         | shadcn charts take color from `ChartConfig`, not from `--chart-N`                                                    |
 | `--sidebar-*`                                 | app-level styles with tokens                               | no matix sidebar                                                                                                     |
 | `--font-sans`, `--font-mono`                  | `fontFamily.sans`, `fontFamily.mono`                       |                                                                                                                      |
 
@@ -81,6 +81,21 @@ With the default `--radius: 0.625rem` (10px):
 No matix component uses `radii.xs` or `radii['2xl']`. Set them only if app code uses
 them, for example `2xl` = r × 1.8 for `radix-nova`. Check the classes in the app's own
 `components/ui` files: a project can edit them after `shadcn add`.
+
+### Chart colors
+
+A shadcn chart takes each series color from its `ChartConfig` (`config[key].color`), not
+from `--chart-N` directly. The config can point at `var(--chart-2)`, at `var(--primary)`,
+or at a literal color. Some theme presets also make `--chart-*` gray. A plain
+`--chart-N` → `seriesN` map can therefore change the look.
+
+1. For each chart, read the `ChartConfig` and note the color of each `dataKey`.
+2. Give each matix series a `colorIndex` (0–7). Use one slot per distinct color.
+3. In the `charts` theme, set slot `series<colorIndex + 1>` to the color from step 1.
+   Resolve `var(--x)` to the value of `--x` in each appearance.
+4. If two charts give different colors to the same slot, use different slots.
+5. If no chart is in the app, skip the `charts` theme. The matix default palette is
+   ordered for color-vision safety.
 
 ## Strategy: adapters in `components/ui/`
 
@@ -174,7 +189,7 @@ prop.
 | `calendar` (react-day-picker)  | `Calendar` / `DateRangeCalendar`                                                                                             | `mode="single" selected onSelect` → `value onValueChange`; `mode="range"` → `DateRangeCalendar`; multiple selection not supported                                                                                                          |
 | `card`                         | `Card` + `Header/Title/Description/Action/Body/Footer`                                                                       | `CardContent` → `Card.Body`; `CardAction` → `Card.Action`; pick the title level with `Card.Title as`                                                                                                                                       |
 | `carousel` (embla)             | keep                                                                                                                         | log as a gap                                                                                                                                                                                                                               |
-| `chart` (Recharts)             | `@matix/charts`                                                                                                              | rebuild per chart; see `from-other-systems.md` § Charts                                                                                                                                                                                    |
+| `chart` (Recharts)             | `@matix/charts`                                                                                                              | rebuild per chart; see `from-other-systems.md` § Charts; colors: § Chart colors above                                                                                                                                                      |
 | `checkbox`                     | `Checkbox`                                                                                                                   | `checked`/`onCheckedChange` same; the separate `<Label>` becomes the `label` prop                                                                                                                                                          |
 | `collapsible`                  | `Collapsible.Root/Trigger/Panel`                                                                                             | `CollapsibleContent` → `Panel`                                                                                                                                                                                                             |
 | `combobox` (Popover + Command) | `Combobox`                                                                                                                   | `options`, `value`, `onValueChange`                                                                                                                                                                                                        |

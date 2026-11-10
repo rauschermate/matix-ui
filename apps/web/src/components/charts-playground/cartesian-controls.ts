@@ -35,3 +35,28 @@ export function cartesianControls(labelPlaceholder: string): ControlSpec[] {
     },
   ];
 }
+
+/** BarChart value labels and bar shape, shared by both bar orientations. */
+export function barShapeControls(): ControlSpec[] {
+  return [
+    { type: 'boolean', prop: 'showValueLabels', label: 'Value labels', defaultValue: false },
+    {
+      type: 'number',
+      prop: 'barRadius',
+      label: 'Bar radius',
+      defaultValue: 3,
+      min: 0,
+      max: 16,
+      step: 1,
+    },
+    {
+      type: 'number',
+      prop: 'maxBarSize',
+      label: 'Max bar size (0 = none)',
+      defaultValue: 0,
+      min: 0,
+      max: 80,
+      step: 4,
+    },
+  ];
+}

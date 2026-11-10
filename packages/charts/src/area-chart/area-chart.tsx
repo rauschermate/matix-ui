@@ -31,6 +31,7 @@ import { PlotFrame } from '../internal/plot-frame';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { styles as localStyles } from './area-chart.styles';
 
 /**
  * How the filled band under each series looks.
@@ -52,6 +53,13 @@ export interface AreaChartProps
   curve?: CurveType;
   /** Fill treatment for the bands, stacked or not. Default `'gradient'`. */
   fill?: AreaFill;
+  /**
+   * Opacity of the fill, from 0 to 1. A number sets the `'opaque'` fill
+   * and the top of the `'gradient'` fill. A `[top, bottom]` pair sets both
+   * ends of the gradient. The `'solid'` fill ignores it. Default: 0.15 for
+   * `'opaque'`, `[0.35, 0]` for `'gradient'`.
+   */
+  fillOpacity?: number | readonly [top: number, bottom: number];
   /**
    * Stack series on top of one another instead of overlaying them. All
    * series must share the same x values, aligned by index. A null value in
@@ -137,6 +145,7 @@ function AreaChartInner({
   height = 280,
   curve = 'curved',
   fill = 'gradient',
+  fillOpacity,
   stacked = false,
   showXAxis = true,
   showYAxis = true,
@@ -230,6 +239,8 @@ function AreaChartInner({
   const plot = cart.plot;
   const colorSlots = series.map((item, index) => resolveColorSlot(item, index));
   const gradientSlots = Array.from(new Set(colorSlots));
+  const [topOpacity, bottomOpacity] =
+    typeof fillOpacity === 'number' ? [fillOpacity, undefined] : (fillOpacity ?? []);
 
   return (
     <>
@@ -245,7 +256,7 @@ function AreaChartInner({
           {...(showTooltip ? handlers : {})}
         >
           {showGrid && <Grid plot={plot} ticks={cart.yTicks} />}
-          {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} />}
+          {showXAxis && <XAxis plot={plot} ticks={cart.xTicks} width={width} />}
           {showYAxis && <YAxis plot={plot} ticks={cart.yTicks} />}
 
           <defs>
@@ -274,8 +285,22 @@ function AreaChartInner({
                     x2="0"
                     y2="1"
                   >
-                    <stop offset="0" {...stylex.props(stopSlot(slot), styles.gradientStopTop)} />
-                    <stop offset="1" {...stylex.props(stopSlot(slot), styles.gradientStopBottom)} />
+                    <stop
+                      offset="0"
+                      {...stylex.props(
+                        stopSlot(slot),
+                        styles.gradientStopTop,
+                        topOpacity != null && localStyles.stopOpacity(topOpacity),
+                      )}
+                    />
+                    <stop
+                      offset="1"
+                      {...stylex.props(
+                        stopSlot(slot),
+                        styles.gradientStopBottom,
+                        bottomOpacity != null && localStyles.stopOpacity(bottomOpacity),
+                      )}
+                    />
                   </linearGradient>
                 ))}
               </>
@@ -298,6 +323,9 @@ function AreaChartInner({
                     {...stylex.props(
                       fill === 'solid' ? lightSlot(colorSlots[i]) : fillSlot(colorSlots[i]),
                       fill === 'solid' ? styles.areaNoStroke : styles.areaFill,
+                      fill === 'opaque' &&
+                        topOpacity != null &&
+                        localStyles.fillOpacity(topOpacity),
                     )}
                   />
                 )}

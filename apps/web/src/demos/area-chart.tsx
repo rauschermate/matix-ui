@@ -89,3 +89,51 @@ export function AreaChartFills() {
 export const AreaChartFillsCode = `<AreaChart fill="solid" series={[/* … */]} />
 
 // fill: 'gradient' (default) | 'opaque' | 'solid'`;
+
+const revenue = [
+  { x: 'Jun', y: 156 },
+  { x: 'Jul', y: 163 },
+  { x: 'Aug', y: 158 },
+  { x: 'Sep', y: 171 },
+  { x: 'Oct', y: 185 },
+  { x: 'Nov', y: 192 },
+];
+
+export function AreaChartCategories() {
+  return <AreaChart series={[{ id: 'revenue', label: 'Revenue', data: revenue }]} />;
+}
+export const AreaChartCategoriesCode = `<AreaChart
+  series={[
+    {
+      id: 'revenue',
+      label: 'Revenue',
+      data: [
+        { x: 'Jun', y: 156 },
+        { x: 'Jul', y: 163 },
+        // …
+        { x: 'Nov', y: 192 },
+      ],
+    },
+  ]}
+/>`;
+
+const visitors = [
+  { x: 'Mon', y: 186 },
+  { x: 'Tue', y: 305 },
+  { x: 'Wed', y: 237 },
+  { x: 'Thu', y: 273 },
+  { x: 'Fri', y: 209 },
+];
+
+export function AreaChartFillOpacity() {
+  return (
+    <AreaChart
+      fillOpacity={[0.3, 0.02]}
+      series={[{ id: 'visitors', label: 'Visitors', data: visitors }]}
+    />
+  );
+}
+export const AreaChartFillOpacityCode = `<AreaChart fillOpacity={[0.3, 0.02]} series={[/* … */]} />
+
+// number: the 'opaque' fill, or the top of the 'gradient' fill
+// [top, bottom]: both ends of the gradient`;
