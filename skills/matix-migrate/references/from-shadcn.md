@@ -178,8 +178,8 @@ the user agrees.
 
 ## Cascade
 
-Tailwind v3 (`@tailwind base`) is unlayered → `useCSSLayers: false`. Tailwind v4
-(`@import "tailwindcss"`) is layered → `useCSSLayers: true` works.
+Keep `useCSSLayers: false` for Tailwind v3 and v4. The matix CSS is unlayered and beats
+the Tailwind layers. See `03-coexistence.md` § 1.
 
 ## Clean up (Phase 7)
 

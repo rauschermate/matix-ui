@@ -147,10 +147,9 @@ utilities.
 
 ## Cascade
 
-Tailwind v3 `@tailwind base` (preflight) is **unlayered** → `useCSSLayers: false`.
-Tailwind v4 wraps everything in `@layer theme, base, components, utilities` → StyleX
-`useCSSLayers: true` is fine, and StyleX's layer must come after Tailwind's in the
-stylesheet order (import the StyleX output after `@import "tailwindcss"`).
+Keep `useCSSLayers: false` for Tailwind v3 and v4. The matix CSS is unlayered, so it
+beats the v4 layers (`@layer theme, base, components, utilities`) and the v3 preflight.
+Import the StyleX output after `@import "tailwindcss"`. See `03-coexistence.md` § 1.
 
 Keep preflight until Phase 7; matix needs `box-sizing: border-box` and no default
 margins on `body`.
