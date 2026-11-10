@@ -313,8 +313,9 @@ with the app's `Link`.
 | `SidebarSeparator`                          | `Separator`                                                                                                  |
 | `--sidebar-*` variables                     | the matching `colors` tokens, or a scoped `createTheme` on the `aside`                                       |
 
-The block has no Cmd+B shortcut. To add one, listen for `keydown` on `window` in the
-shell component.
+Cmd+B (Ctrl+B on Windows and Linux) toggles the rail, as in shadcn. The block listens
+for `keydown` on `window` and skips rich-text editors, where Cmd+B means bold. The
+toggle button sets `aria-keyshortcuts` so screen readers announce the shortcut.
 
 ## Class strings → `sx`
 
