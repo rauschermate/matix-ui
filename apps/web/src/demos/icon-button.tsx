@@ -1,6 +1,6 @@
 'use client';
 
-import { Plus, ArrowRight, Trash2, Star } from 'lucide-react';
+import { Plus, ArrowRight, Trash2, Star, Bell, Inbox } from 'lucide-react';
 import { IconButton } from '@matix/components/icon-button';
 
 export function IconButtonUsage() {
@@ -98,3 +98,24 @@ export const IconButtonDisabledCode = `<IconButton variant="solid" disabled aria
 </IconButton>
 <IconButton variant="outline" disabled aria-label="Favorite">…</IconButton>
 <IconButton variant="ghost" disabled aria-label="Favorite">…</IconButton>`;
+
+export function IconButtonCount() {
+  return (
+    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+      <IconButton aria-label="Notifications, 3 unread" count={3}>
+        <Bell size="1em" aria-hidden="true" />
+      </IconButton>
+      <IconButton variant="outline" aria-label="Inbox, more than 99 unread" count={128}>
+        <Inbox size="1em" aria-hidden="true" />
+      </IconButton>
+    </div>
+  );
+}
+export const IconButtonCountCode = `import { Bell, Inbox } from 'lucide-react';
+
+<IconButton aria-label="Notifications, 3 unread" count={3}>
+  <Bell size="1em" aria-hidden="true" />
+</IconButton>
+<IconButton variant="outline" aria-label="Inbox, more than 99 unread" count={128}>
+  <Inbox size="1em" aria-hidden="true" />
+</IconButton>`;

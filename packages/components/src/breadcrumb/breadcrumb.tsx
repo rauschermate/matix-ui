@@ -61,39 +61,65 @@ function BreadcrumbItem({ sx: overrideSx, children, ...props }: BreadcrumbItemPr
 
 // ── Breadcrumb.Link ────────────────────────────────────────────────
 //
-// Defaults to a native <a>. Pass `asChild` to apply styles to an arbitrary
-// child element (e.g. Next.js `<Link>`) without wrapping it in a second
-// anchor — avoids invalid nested <a> markup.
+// Defaults to a native <a>. Pass `render` (e.g. Next.js `<Link />`) to put the
+// link styles on another element without a second, nested anchor.
+
+type AnchorProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'style'>;
 
 interface BreadcrumbLinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>, SxProps {
-  /** Merge styles onto the single child element instead of rendering an `<a>`. */
+  /**
+   * The element to render in place of the `<a>`, as in Base UI. An element
+   * gets the link props merged in. A function gets them as its argument.
+   */
+  render?: ReactElement | ((props: AnchorProps) => ReactElement);
+  /** @deprecated Use `render`. Merges the link styles onto the single child element. */
   asChild?: boolean;
 }
 
-function BreadcrumbLink({ sx: overrideSx, asChild, children, ...props }: BreadcrumbLinkProps) {
-  const { className } = stylex.props(styles.link, overrideSx);
-  if (asChild && isValidElement(children)) {
-    const child = children as ReactElement<Record<string, unknown> & { className?: string }>;
-    const childProps = child.props;
-    const merged: Record<string, unknown> = { ...props };
-    for (const key of Object.keys(childProps)) {
-      const ours = merged[key];
-      const theirs = childProps[key];
-      if (/^on[A-Z]/.test(key) && typeof ours === 'function' && typeof theirs === 'function') {
-        merged[key] = (...args: unknown[]) => {
-          (theirs as (...a: unknown[]) => void)(...args);
-          (ours as (...a: unknown[]) => void)(...args);
-        };
-      } else {
-        delete merged[key];
-      }
+// The element's own props win. Event handlers on both sides both run.
+function mergeOnto(
+  element: ReactElement<Record<string, unknown>>,
+  ours: Record<string, unknown>,
+  className?: string,
+) {
+  const theirs = element.props;
+  const merged: Record<string, unknown> = { ...ours };
+  for (const key of Object.keys(theirs)) {
+    const own = merged[key];
+    const their = theirs[key];
+    if (/^on[A-Z]/.test(key) && typeof own === 'function' && typeof their === 'function') {
+      merged[key] = (...args: unknown[]) => {
+        (their as (...a: unknown[]) => void)(...args);
+        (own as (...a: unknown[]) => void)(...args);
+      };
+    } else {
+      delete merged[key];
     }
-    const existing = childProps.className;
-    return cloneElement(child, {
-      ...merged,
-      className: existing ? `${existing} ${className}` : className,
-    });
+  }
+  const existing = theirs.className;
+  return cloneElement(element, {
+    ...merged,
+    className: typeof existing === 'string' && existing ? `${existing} ${className}` : className,
+  });
+}
+
+function BreadcrumbLink({
+  sx: overrideSx,
+  render,
+  asChild,
+  children,
+  ...props
+}: BreadcrumbLinkProps) {
+  const { className } = stylex.props(styles.link, overrideSx);
+  if (typeof render === 'function') {
+    return render({ ...props, className, children });
+  }
+  if (isValidElement<Record<string, unknown>>(render)) {
+    return mergeOnto(render, { ...props, children }, className);
+  }
+  if (asChild && isValidElement<Record<string, unknown>>(children)) {
+    return mergeOnto(children, props, className);
   }
   return (
     <a className={className} {...props}>

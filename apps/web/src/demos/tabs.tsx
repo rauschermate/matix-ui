@@ -48,15 +48,9 @@ export function TabsPill() {
     <div style={{ width: '100%', maxWidth: 500 }}>
       <Tabs.Root defaultValue="overview">
         <Tabs.List variant="pill">
-          <Tabs.Tab variant="pill" value="overview">
-            Overview
-          </Tabs.Tab>
-          <Tabs.Tab variant="pill" value="activity">
-            Activity
-          </Tabs.Tab>
-          <Tabs.Tab variant="pill" value="settings">
-            Settings
-          </Tabs.Tab>
+          <Tabs.Tab value="overview">Overview</Tabs.Tab>
+          <Tabs.Tab value="activity">Activity</Tabs.Tab>
+          <Tabs.Tab value="settings">Settings</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="overview">
           <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
@@ -79,9 +73,9 @@ export function TabsPill() {
 }
 export const TabsPillCode = `<Tabs.Root defaultValue="overview">
   <Tabs.List variant="pill">
-    <Tabs.Tab variant="pill" value="overview">Overview</Tabs.Tab>
-    <Tabs.Tab variant="pill" value="activity">Activity</Tabs.Tab>
-    <Tabs.Tab variant="pill" value="settings">Settings</Tabs.Tab>
+    <Tabs.Tab value="overview">Overview</Tabs.Tab>
+    <Tabs.Tab value="activity">Activity</Tabs.Tab>
+    <Tabs.Tab value="settings">Settings</Tabs.Tab>
   </Tabs.List>
   <Tabs.Panel value="overview">A high-level view of your workspace.</Tabs.Panel>
   <Tabs.Panel value="activity">Recent events and changes.</Tabs.Panel>

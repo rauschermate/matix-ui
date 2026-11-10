@@ -86,4 +86,45 @@ describe('IconButton', () => {
       expect(button.classList).toContain(className);
     }
   });
+
+  it('keeps the link role when it renders a link', () => {
+    render(
+      <IconButton aria-label="Home" render={<a href="/" />}>
+        <Icon />
+      </IconButton>,
+    );
+    const link = screen.getByRole('link', { name: 'Home' });
+    expect(link.hasAttribute('role')).toBe(false);
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('draws a count that assistive tech skips', async () => {
+    const { container } = render(
+      <IconButton aria-label="Notifications, 3 unread" count={3}>
+        <Icon />
+      </IconButton>,
+    );
+    const button = screen.getByRole('button', { name: 'Notifications, 3 unread' });
+    const dot = button.querySelector('[aria-hidden="true"]:not(svg)');
+    expect(dot?.textContent).toBe('3');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('caps the count at 99+', () => {
+    render(
+      <IconButton aria-label="Notifications" count={150}>
+        <Icon />
+      </IconButton>,
+    );
+    expect(screen.getByRole('button').textContent).toBe('99+');
+  });
+
+  it('draws no count for zero', () => {
+    render(
+      <IconButton aria-label="Notifications" count={0}>
+        <Icon />
+      </IconButton>,
+    );
+    expect(screen.getByRole('button').textContent).toBe('');
+  });
 });

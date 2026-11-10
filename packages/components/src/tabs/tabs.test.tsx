@@ -2,7 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
+import * as stylex from '@stylexjs/stylex';
+import type { StyleXStyles } from '@stylexjs/stylex';
 import { Tabs } from './tabs';
+import { listMarker, styles } from './tabs.styles';
 
 function BasicTabs() {
   return (
@@ -98,5 +101,84 @@ describe('Tabs orientation', () => {
       </Tabs.Root>,
     );
     expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
+  });
+});
+
+describe('Tabs activation', () => {
+  it('selects a tab when an arrow key moves focus to it', async () => {
+    const user = userEvent.setup();
+    render(<BasicTabs />);
+    await user.click(screen.getByRole('tab', { name: 'Tab 1' }));
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: 'Tab 2' })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Panel 2 content')).toBeDefined();
+  });
+
+  it('only moves focus when activateOnFocus is false', async () => {
+    const user = userEvent.setup();
+    render(
+      <Tabs.Root defaultValue="tab1">
+        <Tabs.List activateOnFocus={false}>
+          <Tabs.Tab value="tab1">Tab 1</Tabs.Tab>
+          <Tabs.Tab value="tab2">Tab 2</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="tab1">Panel 1</Tabs.Panel>
+        <Tabs.Panel value="tab2">Panel 2</Tabs.Panel>
+      </Tabs.Root>,
+    );
+    await user.click(screen.getByRole('tab', { name: 'Tab 1' }));
+    await user.keyboard('{ArrowRight}');
+    const tab2 = screen.getByRole('tab', { name: 'Tab 2' });
+    expect(document.activeElement).toBe(tab2);
+    expect(tab2).toHaveAttribute('aria-selected', 'false');
+  });
+});
+
+describe('Tabs variant', () => {
+  function classesOf(...list: StyleXStyles[]) {
+    return stylex.props(...list).className?.split(/\s+/) ?? [];
+  }
+
+  function PillTabs({ override }: { override?: 'line' | 'pill' }) {
+    return (
+      <Tabs.Root defaultValue="one">
+        <Tabs.List variant="pill">
+          <Tabs.Tab value="one" variant={override}>
+            One
+          </Tabs.Tab>
+          <Tabs.Tab value="two">Two</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="one">Panel one</Tabs.Panel>
+        <Tabs.Panel value="two">Panel two</Tabs.Panel>
+      </Tabs.Root>
+    );
+  }
+
+  it('marks the List with its variant for the Tabs to read', () => {
+    render(<PillTabs />);
+    const list = screen.getByRole('tablist');
+    expect(list).toHaveAttribute('data-variant', 'pill');
+    for (const className of classesOf(listMarker)) {
+      expect(list.classList).toContain(className);
+    }
+  });
+
+  it('styles a Tab with no variant from the List', () => {
+    render(<PillTabs />);
+    const tab = screen.getByRole('tab', { name: 'One' });
+    for (const className of classesOf(styles.tab, styles.tabSelectedInherited)) {
+      expect(tab.classList).toContain(className);
+    }
+    for (const className of classesOf(styles.tabPill)) {
+      expect(tab.classList).not.toContain(className);
+    }
+  });
+
+  it('lets the Tab variant override the List', () => {
+    render(<PillTabs override="line" />);
+    const tab = screen.getByRole('tab', { name: 'One' });
+    for (const className of classesOf(styles.tabLine, styles.tabSelected)) {
+      expect(tab.classList).toContain(className);
+    }
   });
 });

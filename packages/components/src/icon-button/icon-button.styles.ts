@@ -2,6 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { hooks } from '@matix/tokens/hooks.stylex';
 import { colors } from '@matix/tokens/colors.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
+import { fontWeight } from '@matix/tokens/typography.stylex';
 
 export const styles = stylex.create({
   // Theme-driven visual hooks. Themes set the `--mtx-btn-*` custom properties on
@@ -138,6 +139,32 @@ export const styles = stylex.create({
   sm: { width: '28px', height: '28px', fontSize: '16px' },
   md: { width: '32px', height: '32px', fontSize: '18px' },
   lg: { width: '40px', height: '40px', fontSize: '20px' },
+
+  withCount: {
+    position: 'relative',
+  },
+  count: {
+    position: 'absolute',
+    top: '-4px',
+    insetInlineEnd: '-4px',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    boxSizing: 'border-box',
+    minWidth: '16px',
+    height: '16px',
+    paddingInline: '4px',
+    borderRadius: radii.full,
+    backgroundColor: colors.destructive,
+    color: colors.onDestructive,
+    // The ring cuts the dot out of the icon behind it.
+    boxShadow: `0 0 0 2px ${String(colors.bgBase)}`,
+    fontSize: '10px',
+    fontWeight: fontWeight.semibold,
+    lineHeight: 1,
+    fontVariantNumeric: 'tabular-nums',
+    pointerEvents: 'none',
+  },
 
   // ── States ──
   disabled: {
