@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type ComponentType } from 'react';
+import { useEffect, useId, useState, type ComponentType } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {
   BarChart3,
@@ -57,6 +57,19 @@ export function AppShellSidebarBlock() {
   const sidebarId = useId();
   const current = groups.flatMap((g) => g.items).find((item) => item.id === active);
 
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key.toLowerCase() !== 'b' || !(event.metaKey || event.ctrlKey)) return;
+      if (event.altKey || event.shiftKey) return;
+      // Cmd+B is bold in rich-text editors, so leave it to them.
+      if (event.target instanceof HTMLElement && event.target.isContentEditable) return;
+      event.preventDefault();
+      setCollapsed((value) => !value);
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
     <div {...stylex.props(styles.shell)}>
       <aside
@@ -96,6 +109,7 @@ export function AppShellSidebarBlock() {
             aria-label="Toggle sidebar"
             aria-expanded={!collapsed}
             aria-controls={sidebarId}
+            aria-keyshortcuts="Meta+B Control+B"
             onClick={() => setCollapsed((value) => !value)}
             sx={styles.desktopOnly}
           >
