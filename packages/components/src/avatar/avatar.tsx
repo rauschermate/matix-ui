@@ -11,7 +11,11 @@ type AvatarSize = 'sm' | 'md' | 'lg';
 interface AvatarProps {
   /** Image source URL */
   src?: string;
-  /** Alt text for the image — required for accessibility when src is set */
+  /**
+   * The accessible name of the avatar, for example the person's name. Without it the
+   * avatar is decorative and hidden from assistive tech, so omit it only when the
+   * name is visible next to the avatar.
+   */
   alt?: string;
   /** Fallback content displayed when no image is available (initials or icon) */
   fallback?: React.ReactNode;
@@ -45,8 +49,10 @@ export function Avatar({
 }: AvatarProps) {
   return (
     <span
-      role="img"
+      // A role="img" without a name fails WCAG 1.1.1, so an unnamed avatar is decorative.
+      role={alt ? 'img' : undefined}
       aria-label={alt || undefined}
+      aria-hidden={alt ? undefined : true}
       {...stylex.props(styles.root, styles[size], overrideSx)}
     >
       {/* Fallback layer — always rendered, sits behind the image */}

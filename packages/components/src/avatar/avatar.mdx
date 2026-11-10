@@ -97,7 +97,7 @@ const styles = stylex.create({
 | Prop         | Type                   | Default | Description                                                   |
 | ------------ | ---------------------- | ------- | ------------------------------------------------------------- |
 | `src`        | `string`               | —       | Image source URL                                              |
-| `alt`        | `string`               | —       | Alt text for the image                                        |
+| `alt`        | `string`               | —       | Accessible name; omit it to make the avatar decorative        |
 | `fallback`   | `ReactNode`            | —       | Content shown when the image fails to load (usually initials) |
 | `size`       | `'sm' \| 'md' \| 'lg'` | `'md'`  | Avatar size                                                   |
 | `sx`         | `StyleXStyles`         | —       | StyleX style override                                         |
@@ -105,7 +105,8 @@ const styles = stylex.create({
 
 ## Accessibility
 
-- When `src` is provided, the `<img>` element requires a meaningful `alt` description.
-- The fallback text is rendered as visible text, not just `aria-label` — screen readers read it naturally.
+- With `alt`, the avatar is an image with that name, for example `alt="Mira Patel"`.
+- Without `alt`, the avatar is decorative and hidden from assistive tech. Omit `alt` only when the name is visible next to the avatar, as in a user menu, so screen readers do not read the name twice.
+- The fallback initials are always hidden from assistive tech. `alt` gives the name instead.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

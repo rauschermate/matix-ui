@@ -51,6 +51,12 @@ describe('Avatar', () => {
     expect(fallbackSpan?.textContent).toBe('AB');
   });
 
+  it('is decorative without alt, so no unnamed img role remains', () => {
+    const { container } = render(<Avatar fallback="AB" />);
+    expect(screen.queryByRole('img')).toBeNull();
+    expect(container.firstElementChild?.getAttribute('aria-hidden')).toBe('true');
+  });
+
   it('accepts sx override prop', () => {
     render(<Avatar fallback="AB" alt="Test" sx={testSx.custom} />);
     expect(screen.getByRole('img', { name: 'Test' })).toBeDefined();
