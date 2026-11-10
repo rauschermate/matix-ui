@@ -337,6 +337,8 @@ import {
   DataTableDefaultCode,
   DataTableWithToolbar,
   DataTableWithToolbarCode,
+  DataTableAlignment,
+  DataTableAlignmentCode,
 } from './data-table';
 
 // ── Toast ───────────────────────────────────────────────────────────────────
@@ -770,6 +772,14 @@ export const demoRegistry: Record<string, Demo[]> = {
       description: 'Slot search and pagination controls around the table.',
       component: DataTableWithToolbar,
       code: DataTableWithToolbarCode,
+    },
+    {
+      name: 'alignment',
+      title: 'Alignment & Empty State',
+      description:
+        'Align number columns with column meta. Type a name that does not exist to see the empty state.',
+      component: DataTableAlignment,
+      code: DataTableAlignmentCode,
     },
   ],
   toast: [

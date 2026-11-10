@@ -13,7 +13,7 @@ import { DataTable } from '@matix/components/data-table';
 
 ## Usage
 
-`DataTable` renders a styled table from a TanStack Table instance. Install `@tanstack/react-table` as a peer dependency.
+`DataTable` renders a styled table from a TanStack Table instance. Install `@tanstack/react-table` v8 as a peer dependency: `bun add @tanstack/react-table@^8.21.3`. Version 9 does not work.
 
 ```tsx live
 import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
@@ -127,8 +127,13 @@ function Demo() {
 Pass a `pagination` slot for a pagination control below the table.
 
 ```tsx live
+import * as stylex from '@stylexjs/stylex';
 import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
 import { Button } from '@matix/components/button';
+
+const pager = stylex.create({
+  root: { display: 'flex', gap: '8px', justifyContent: 'flex-end' },
+});
 
 const columnHelper = createColumnHelper();
 
@@ -153,7 +158,7 @@ function Demo() {
     <DataTable
       table={table}
       pagination={
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+        <div {...stylex.props(pager.root)}>
           <Button variant="outline" size="sm">
             Previous
           </Button>
@@ -168,6 +173,107 @@ function Demo() {
 
 <Demo />;
 ```
+
+The first click on a column sorts in the order that TanStack picks. For number columns, this order is descending. Set `sortDescFirst: false` on the column to sort ascending first. Set it on the table to change every column.
+
+```tsx live
+import {
+  useReactTable,
+  getCoreRowModel,
+  getSortedRowModel,
+  createColumnHelper,
+} from '@tanstack/react-table';
+
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('name', { header: 'Name' }),
+  columnHelper.accessor('size', {
+    header: 'Size (KB)',
+    sortDescFirst: false,
+    meta: { align: 'end' },
+  }),
+];
+
+const data = [
+  { name: 'readme.md', size: 4 },
+  { name: 'index.ts', size: 12 },
+  { name: 'styles.css', size: 8 },
+];
+
+function Demo() {
+  const table = useReactTable({
+    data,
+    columns,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+  });
+
+  return <DataTable table={table} />;
+}
+
+<Demo />;
+```
+
+Each sort button has an `aria-label` such as `Sort by Name, ascending`. It names the column and the direction that the next click applies. Pass `sortLabel` to change the text, for example to translate it. A column `meta.label` sets the column name when the header is not a string.
+
+## Column Alignment
+
+Set `meta.align` on a column to align the header and the body cells: `'start'` (default), `'center'`, or `'end'`. Use `'end'` for numbers. Set `meta.headerSx` or `meta.cellSx` to add StyleX styles to the `<th>` or the `<td>` of that column.
+
+```tsx live
+import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('item', { header: 'Item' }),
+  columnHelper.accessor('qty', { header: 'Qty', meta: { align: 'center' } }),
+  columnHelper.accessor('price', {
+    header: 'Price',
+    meta: { align: 'end' },
+    cell: (info) => `$${info.getValue().toFixed(2)}`,
+  }),
+];
+
+const data = [
+  { item: 'Notebook', qty: 3, price: 4.5 },
+  { item: 'Pen', qty: 12, price: 1.25 },
+];
+
+function Demo() {
+  const table = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+  return <DataTable table={table} />;
+}
+
+<Demo />;
+```
+
+## Empty State
+
+Pass `emptyState` to show one full-width row when the table has no rows.
+
+```tsx live
+import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('name', { header: 'Name' }),
+  columnHelper.accessor('status', { header: 'Status' }),
+];
+
+function Demo() {
+  const table = useReactTable({ data: [], columns, getCoreRowModel: getCoreRowModel() });
+  return <DataTable table={table} emptyState="No orders match your filters." />;
+}
+
+<Demo />;
+```
+
+## Table Props
+
+Pass `tableProps` to forward props to the inner `Table`. For example, `tableProps={{ contained: false }}` removes the bordered wrapper.
 
 ## Custom Styles
 
@@ -212,14 +318,28 @@ function Demo() {
 | `toolbar`    | `ReactNode`                         | —       | Slot rendered above the table                                                       |
 | `pagination` | `ReactNode`                         | —       | Slot rendered below the table                                                       |
 | `renderBody` | `(rows: Row<TData>[]) => ReactNode` | —       | Replaces the default `<Table.Body>` with your own — see [Performance](#performance) |
+| `emptyState` | `ReactNode`                         | —       | Content of one full-width row that shows when there are no rows                     |
+| `tableProps` | `Omit<TableProps, 'children'>`      | —       | Props passed to the inner `Table`, for example `contained`                          |
+| `sortLabel`  | `(info) => string`                  | —       | Text of the sort button `aria-label`. `info` has `column`, `label`, `nextDirection` |
 | `sx`         | `StyleXStyles`                      | —       | StyleX style override                                                               |
 
-> **Note:** `@tanstack/react-table` is a peer dependency. Install it separately: `bun add @tanstack/react-table`.
+### Column meta
+
+| Key        | Type                           | Default   | Description                            |
+| ---------- | ------------------------------ | --------- | -------------------------------------- |
+| `align`    | `'start' \| 'center' \| 'end'` | `'start'` | Alignment of the header and body cells |
+| `headerSx` | `StyleXStyles`                 | —         | StyleX styles for the `<th>`           |
+| `cellSx`   | `StyleXStyles`                 | —         | StyleX styles for the `<td>`           |
+| `label`    | `string`                       | —         | Column name in the sort button label   |
+
+If `renderBody` returns `undefined`, `DataTable` renders the default body.
+
+> **Note:** `@tanstack/react-table` is a peer dependency with the range `>=8.21.3 <9.0.0`. Install it separately with the version: `bun add @tanstack/react-table@^8.21.3`. A bare `bun add @tanstack/react-table` installs v9, which does not match.
 
 ## Accessibility
 
 - Renders semantic `<table>`, `<thead>`, `<tbody>`, `<th>`, and `<td>` elements.
-- Sortable column headers include `aria-sort` and are keyboard-accessible.
+- Sortable column headers set `aria-sort` (`none`, `ascending`, or `descending`). Each sort button has a label with the column name and the next direction.
 - The toolbar and pagination slots are outside the `<table>` element so they do not interfere with table semantics.
 
 ## Performance
