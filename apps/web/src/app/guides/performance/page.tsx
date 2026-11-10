@@ -626,9 +626,7 @@ const withAnalyzer = withBundleAnalyzer({
   enabled: process.env.ANALYZE === 'true',
 });
 
-export default withAnalyzer({
-  transpilePackages: ['@matix/tokens', '@matix/core', '@matix/components'],
-});
+export default withAnalyzer({});
 
 # Run analysis
 ANALYZE=true bun run build

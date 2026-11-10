@@ -27,6 +27,8 @@
     "gen:theme-css:check": "bun scripts/generate-theme-css.mjs --check",
     "gen:base-palette": "bun scripts/generate-base-palette.mjs",
     "gen:base-palette:check": "bun scripts/generate-base-palette.mjs --check",
+    "gen:appearance-css": "bun scripts/generate-appearance-css.mjs",
+    "gen:appearance-css:check": "bun scripts/generate-appearance-css.mjs --check",
     "bench:check": "node scripts/check-bench-regression.mjs",
     "bench:check:test": "node scripts/check-bench-regression.test.mjs"
   },
