@@ -92,7 +92,8 @@ Follow `references/01-setup-stylex.md`.
 
 1. Install `@matix/components`, `@matix/tokens`, `@matix/core`, `@stylexjs/stylex`,
    and `@base-ui/react`. Add `@matix/charts` when the app has charts and
-   `@tanstack/react-table` when it needs `DataTable`.
+   `@tanstack/react-table@^8.21.3` when it needs `DataTable`. Always give the version.
+   A bare install gets v9, which does not match the peer range.
 2. Import `@matix/components/globals.css` (and `@matix/charts/globals.css`) once in the
    app entry. These precompiled stylesheets style the components.
 3. Install the StyleX compiler for the bundler in use and configure it, with `dev: false`.

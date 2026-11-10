@@ -27,11 +27,10 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   { size = 'md', prefix, suffix, sx: overrideSx, ...props },
   ref,
 ) {
+  const adorned = prefix != null || suffix != null;
   return (
-    <div {...stylex.props(styles.wrapper)}>
-      {prefix != null && (
-        <span {...stylex.props(styles.adornment, styles.prefixAdornment)}>{prefix}</span>
-      )}
+    <div {...stylex.props(styles.wrapper, adorned && styles.group, adorned && groupSize[size])}>
+      {prefix != null && <span {...stylex.props(styles.adornment)}>{prefix}</span>}
       <InputPrimitive
         ref={ref}
         {...props}
@@ -39,17 +38,20 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           stylex.props(
             styles.base,
             styles[size],
-            prefix != null && styles.withPrefix,
-            suffix != null && styles.withSuffix,
+            adorned && styles.groupInput,
             state.valid === false && styles.invalid,
             animationStyles.transition,
             overrideSx,
           ).className
         }
       />
-      {suffix != null && (
-        <span {...stylex.props(styles.adornment, styles.suffixAdornment)}>{suffix}</span>
-      )}
+      {suffix != null && <span {...stylex.props(styles.adornment)}>{suffix}</span>}
     </div>
   );
 });
+
+const groupSize = {
+  sm: styles.groupSm,
+  md: styles.groupMd,
+  lg: styles.groupLg,
+} as const;

@@ -18,6 +18,7 @@ export const styles = stylex.create({
     width: '100%',
     minWidth: '200px',
     height: '36px',
+    paddingBlock: 0,
     paddingInline: spacing['3'],
     fontSize: fontSize.sm,
     fontWeight: fontWeight.normal,

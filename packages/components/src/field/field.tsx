@@ -15,12 +15,30 @@ interface FieldProps extends Omit<FieldPrimitive.Root.Props, 'className'> {
   required?: boolean;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
+  /** StyleX style override for the label */
+  labelSx?: StyleXStyles;
+  /** StyleX style override for the description */
+  descriptionSx?: StyleXStyles;
+  /** StyleX style override for the error message */
+  errorSx?: StyleXStyles;
 }
 
 // ── Component ──────────────────────────────────────────────────────
 
 export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
-  { label, description, error, required, invalid, sx: overrideSx, children, ...props },
+  {
+    label,
+    description,
+    error,
+    required,
+    invalid,
+    sx: overrideSx,
+    labelSx,
+    descriptionSx,
+    errorSx,
+    children,
+    ...props
+  },
   ref,
 ) {
   return (
@@ -33,7 +51,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
       {label != null && (
         <FieldPrimitive.Label
           className={
-            stylex.props(styles.label, required === true && styles.labelRequired).className
+            stylex.props(styles.label, required === true && styles.labelRequired, labelSx).className
           }
         >
           {label}
@@ -41,12 +59,14 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
       )}
       {children}
       {description != null && (
-        <FieldPrimitive.Description className={stylex.props(styles.description).className}>
+        <FieldPrimitive.Description
+          className={stylex.props(styles.description, descriptionSx).className}
+        >
           {description}
         </FieldPrimitive.Description>
       )}
       {error != null && (
-        <FieldPrimitive.Error match className={stylex.props(styles.error).className}>
+        <FieldPrimitive.Error match className={stylex.props(styles.error, errorSx).className}>
           {error}
         </FieldPrimitive.Error>
       )}

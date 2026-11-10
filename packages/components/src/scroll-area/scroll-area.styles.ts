@@ -3,6 +3,7 @@ import { colors } from '@matix/tokens/colors.stylex';
 
 export const styles = stylex.create({
   root: {
+    boxSizing: 'border-box',
     position: 'relative',
     overflow: 'hidden',
     width: '100%',
@@ -16,6 +17,7 @@ export const styles = stylex.create({
   },
 
   scrollbar: {
+    boxSizing: 'border-box',
     display: 'flex',
     userSelect: 'none',
     touchAction: 'none',

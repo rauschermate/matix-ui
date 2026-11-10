@@ -28,6 +28,7 @@ export const styles = stylex.create({
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
+    boxSizing: 'border-box',
     minWidth: '36px',
     height: '36px',
     paddingInline: spacing['3'],

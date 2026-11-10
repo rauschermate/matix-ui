@@ -18,6 +18,7 @@ export const styles = stylex.create({
     width: '100%',
     minWidth: '260px',
     height: '36px',
+    paddingBlock: 0,
     paddingInline: spacing['3'],
     fontSize: fontSize.sm,
     fontWeight: fontWeight.normal,
@@ -83,6 +84,7 @@ export const styles = stylex.create({
   },
 
   navButton: {
+    padding: 0,
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',

@@ -147,6 +147,10 @@ import {
   CardVariantsCode,
   CardStructured,
   CardStructuredCode,
+  CardWithAction,
+  CardWithActionCode,
+  CardNoDividers,
+  CardNoDividersCode,
 } from './card';
 
 // ── Dialog ──────────────────────────────────────────────────────────────────
@@ -215,7 +219,14 @@ import { ProgressDefault, ProgressDefaultCode, ProgressSizes, ProgressSizesCode 
 import { SeparatorDefault, SeparatorDefaultCode } from './separator';
 
 // ── Avatar ──────────────────────────────────────────────────────────────────
-import { AvatarDefault, AvatarDefaultCode, AvatarSizes, AvatarSizesCode } from './avatar';
+import {
+  AvatarDefault,
+  AvatarDefaultCode,
+  AvatarSizes,
+  AvatarSizesCode,
+  AvatarCustomFallback,
+  AvatarCustomFallbackCode,
+} from './avatar';
 
 // ── Breadcrumb ──────────────────────────────────────────────────────────────
 import {
@@ -324,7 +335,7 @@ import { KbdDefault, KbdDefaultCode } from './kbd';
 import { CodeDefault, CodeDefaultCode } from './code';
 
 // ── Table ───────────────────────────────────────────────────────────────────
-import { TableDefault, TableDefaultCode } from './table';
+import { TableDefault, TableDefaultCode, TablePlainHeaders, TablePlainHeadersCode } from './table';
 
 // ── Data Table ──────────────────────────────────────────────────────────────
 import {
@@ -332,6 +343,8 @@ import {
   DataTableDefaultCode,
   DataTableWithToolbar,
   DataTableWithToolbarCode,
+  DataTableAlignment,
+  DataTableAlignmentCode,
 } from './data-table';
 
 // ── Toast ───────────────────────────────────────────────────────────────────
@@ -443,6 +456,18 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: CardStructured,
       code: CardStructuredCode,
     },
+    {
+      name: 'action',
+      title: 'Header Action',
+      component: CardWithAction,
+      code: CardWithActionCode,
+    },
+    {
+      name: 'no-dividers',
+      title: 'Without Dividers',
+      component: CardNoDividers,
+      code: CardNoDividersCode,
+    },
   ],
   dialog: [
     { name: 'default', title: 'Usage', component: DialogDefault, code: DialogDefaultCode },
@@ -545,6 +570,12 @@ export const demoRegistry: Record<string, Demo[]> = {
   avatar: [
     { name: 'default', title: 'Usage', component: AvatarDefault, code: AvatarDefaultCode },
     { name: 'sizes', title: 'Sizes', component: AvatarSizes, code: AvatarSizesCode },
+    {
+      name: 'custom-fallback',
+      title: 'Custom Fallback',
+      component: AvatarCustomFallback,
+      code: AvatarCustomFallbackCode,
+    },
   ],
   breadcrumb: [
     { name: 'default', title: 'Usage', component: BreadcrumbDefault, code: BreadcrumbDefaultCode },
@@ -724,7 +755,15 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   kbd: [{ name: 'default', title: 'Usage', component: KbdDefault, code: KbdDefaultCode }],
   code: [{ name: 'default', title: 'Usage', component: CodeDefault, code: CodeDefaultCode }],
-  table: [{ name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode }],
+  table: [
+    { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },
+    {
+      name: 'plain-headers',
+      title: 'Plain Headers',
+      component: TablePlainHeaders,
+      code: TablePlainHeadersCode,
+    },
+  ],
   'data-table': [
     {
       name: 'default',
@@ -739,6 +778,14 @@ export const demoRegistry: Record<string, Demo[]> = {
       description: 'Slot search and pagination controls around the table.',
       component: DataTableWithToolbar,
       code: DataTableWithToolbarCode,
+    },
+    {
+      name: 'alignment',
+      title: 'Alignment & Empty State',
+      description:
+        'Align number columns with column meta. Type a name that does not exist to see the empty state.',
+      component: DataTableAlignment,
+      code: DataTableAlignmentCode,
     },
   ],
   toast: [

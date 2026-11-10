@@ -18,6 +18,8 @@ interface AvatarProps {
   size?: AvatarSize;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
+  /** StyleX style override for the fallback layer, for example its colors */
+  fallbackSx?: StyleXStyles;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -33,7 +35,14 @@ interface AvatarProps {
 // in a client context. For a fully controlled experience, see the client-side
 // Avatar variant in a future iteration.
 
-export function Avatar({ src, alt = '', fallback, size = 'md', sx: overrideSx }: AvatarProps) {
+export function Avatar({
+  src,
+  alt = '',
+  fallback,
+  size = 'md',
+  sx: overrideSx,
+  fallbackSx,
+}: AvatarProps) {
   return (
     <span
       role="img"
@@ -42,7 +51,7 @@ export function Avatar({ src, alt = '', fallback, size = 'md', sx: overrideSx }:
     >
       {/* Fallback layer — always rendered, sits behind the image */}
       {fallback != null && (
-        <span aria-hidden="true" {...stylex.props(styles.fallback)}>
+        <span aria-hidden="true" {...stylex.props(styles.fallback, fallbackSx)}>
           {fallback}
         </span>
       )}

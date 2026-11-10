@@ -66,3 +66,47 @@ export const TableDefaultCode = `import { Table } from '@matix/components/table'
     </Table.Row>
   </Table.Body>
 </Table>`;
+
+export function TablePlainHeaders() {
+  return (
+    <div style={{ width: '100%', maxWidth: 600 }}>
+      <Table headerVariant="plain" contained={false}>
+        <Table.Head>
+          <Table.Row hoverable={false}>
+            <Table.Header>Invoice</Table.Header>
+            <Table.Header>Status</Table.Header>
+            <Table.Header>Method</Table.Header>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>INV001</Table.Cell>
+            <Table.Cell>Paid</Table.Cell>
+            <Table.Cell>Credit Card</Table.Cell>
+          </Table.Row>
+          <Table.Row>
+            <Table.Cell>INV002</Table.Cell>
+            <Table.Cell>Pending</Table.Cell>
+            <Table.Cell>PayPal</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>
+    </div>
+  );
+}
+export const TablePlainHeadersCode = `<Table headerVariant="plain" contained={false}>
+  <Table.Head>
+    <Table.Row hoverable={false}>
+      <Table.Header>Invoice</Table.Header>
+      <Table.Header>Status</Table.Header>
+      <Table.Header>Method</Table.Header>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>INV001</Table.Cell>
+      <Table.Cell>Paid</Table.Cell>
+      <Table.Cell>Credit Card</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>`;

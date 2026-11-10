@@ -25,6 +25,15 @@ interface CardDividerProps extends CardSectionProps {
   divider?: boolean;
 }
 
+type CardTitleElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'div';
+
+interface CardTitleProps extends Omit<HTMLAttributes<HTMLHeadingElement>, 'className' | 'style'> {
+  /** The element to render. Defaults to `'h3'`. Pick the level that fits the page outline. */
+  as?: CardTitleElement;
+  sx?: StyleXStyles;
+  children?: ReactNode;
+}
+
 // ── Card ───────────────────────────────────────────────────────────
 
 export function Card({ variant = 'default', sx: overrideSx, children, ...props }: CardProps) {
@@ -55,11 +64,11 @@ function CardHeader({ divider = true, sx: overrideSx, children, ...props }: Card
 
 // ── Card.Title ───────────────────────────────────────────────────
 
-function CardTitle({ sx: overrideSx, children, ...props }: CardSectionProps) {
+function CardTitle({ as: Element = 'h3', sx: overrideSx, children, ...props }: CardTitleProps) {
   return (
-    <h3 {...stylex.props(styles.title, overrideSx)} {...props}>
+    <Element {...stylex.props(styles.title, overrideSx)} {...props}>
       {children}
-    </h3>
+    </Element>
   );
 }
 
@@ -70,6 +79,16 @@ function CardDescription({ sx: overrideSx, children, ...props }: CardSectionProp
     <p {...stylex.props(styles.description, overrideSx)} {...props}>
       {children}
     </p>
+  );
+}
+
+// ── Card.Action ──────────────────────────────────────────────────
+
+function CardAction({ sx: overrideSx, children, ...props }: CardSectionProps) {
+  return (
+    <div {...stylex.props(styles.action, overrideSx)} {...props}>
+      {children}
+    </div>
   );
 }
 
@@ -98,5 +117,6 @@ function CardFooter({ divider = true, sx: overrideSx, children, ...props }: Card
 Card.Header = CardHeader;
 Card.Title = CardTitle;
 Card.Description = CardDescription;
+Card.Action = CardAction;
 Card.Body = CardBody;
 Card.Footer = CardFooter;
