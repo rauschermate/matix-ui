@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef } from 'react';
+import { forwardRef, isValidElement } from 'react';
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -24,13 +24,26 @@ interface ButtonProps extends Omit<ButtonPrimitive.Props, 'className'> {
 // ── Component ──────────────────────────────────────────────────────
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { variant = 'solid', size = 'md', sx: overrideSx, disabled, children, ...props },
+  {
+    variant = 'solid',
+    size = 'md',
+    sx: overrideSx,
+    disabled,
+    render,
+    nativeButton,
+    children,
+    ...props
+  },
   ref,
 ) {
+  const rendersLink = isValidElement<{ href?: unknown }>(render) && render.props.href != null;
+
   // No useMatixConfig() — animation is pure CSS with prefers-reduced-motion
   return (
     <ButtonPrimitive
       ref={ref}
+      render={render}
+      nativeButton={nativeButton ?? !rendersLink}
       disabled={disabled}
       data-variant={variant}
       data-size={size}
@@ -47,6 +60,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         ).className
       }
       {...props}
+      // Base UI gives every non-native element role="button". An explicit
+      // undefined clears it, so a link keeps its implicit link role.
+      {...(rendersLink ? { role: props.role } : null)}
     >
       {children}
     </ButtonPrimitive>

@@ -95,6 +95,8 @@ import {
   ButtonDisabledCode,
   ButtonWithIcon,
   ButtonWithIconCode,
+  ButtonAsLink,
+  ButtonAsLinkCode,
 } from './button';
 
 // ── Icon Button ─────────────────────────────────────────────────────────────
@@ -107,6 +109,8 @@ import {
   IconButtonSizesCode,
   IconButtonDisabled,
   IconButtonDisabledCode,
+  IconButtonCount,
+  IconButtonCountCode,
 } from './icon-button';
 
 // ── Input ───────────────────────────────────────────────────────────────────
@@ -131,6 +135,8 @@ import {
   BadgeSizesCode,
   BadgeWithIcon,
   BadgeWithIconCode,
+  BadgeStatus,
+  BadgeStatusCode,
 } from './badge';
 
 // ── Card ────────────────────────────────────────────────────────────────────
@@ -164,6 +170,10 @@ import {
   SelectGroupedCode,
   SelectPosition,
   SelectPositionCode,
+  SelectSizes,
+  SelectSizesCode,
+  SelectWidth,
+  SelectWidthCode,
 } from './select';
 
 // ── Checkbox ────────────────────────────────────────────────────────────────
@@ -175,7 +185,12 @@ import {
 } from './checkbox';
 
 // ── Switch ──────────────────────────────────────────────────────────────────
-import { SwitchDefault, SwitchDefaultCode } from './switch';
+import {
+  SwitchDefault,
+  SwitchDefaultCode,
+  SwitchDescription,
+  SwitchDescriptionCode,
+} from './switch';
 
 // ── Accordion ───────────────────────────────────────────────────────────────
 import { AccordionDefault, AccordionDefaultCode } from './accordion';
@@ -374,6 +389,7 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: ButtonWithIcon,
       code: ButtonWithIconCode,
     },
+    { name: 'as-link', title: 'As a Link', component: ButtonAsLink, code: ButtonAsLinkCode },
   ],
   'icon-button': [
     { name: 'usage', title: 'Usage', component: IconButtonUsage, code: IconButtonUsageCode },
@@ -390,6 +406,12 @@ export const demoRegistry: Record<string, Demo[]> = {
       title: 'Disabled',
       component: IconButtonDisabled,
       code: IconButtonDisabledCode,
+    },
+    {
+      name: 'count',
+      title: 'Notification Count',
+      component: IconButtonCount,
+      code: IconButtonCountCode,
     },
   ],
   input: [
@@ -409,6 +431,7 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'variants', title: 'Variants', component: BadgeVariants, code: BadgeVariantsCode },
     { name: 'sizes', title: 'Sizes', component: BadgeSizes, code: BadgeSizesCode },
     { name: 'icon', title: 'With Icon', component: BadgeWithIcon, code: BadgeWithIconCode },
+    { name: 'status', title: 'Status', component: BadgeStatus, code: BadgeStatusCode },
   ],
   card: [
     { name: 'default', title: 'Usage', component: CardDefault, code: CardDefaultCode },
@@ -459,6 +482,8 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: SelectPosition,
       code: SelectPositionCode,
     },
+    { name: 'sizes', title: 'Sizes', component: SelectSizes, code: SelectSizesCode },
+    { name: 'width', title: 'Width', component: SelectWidth, code: SelectWidthCode },
   ],
   checkbox: [
     { name: 'default', title: 'Usage', component: CheckboxDefault, code: CheckboxDefaultCode },
@@ -470,7 +495,16 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: CheckboxIndeterminateCode,
     },
   ],
-  switch: [{ name: 'default', title: 'Usage', component: SwitchDefault, code: SwitchDefaultCode }],
+  switch: [
+    { name: 'default', title: 'Usage', component: SwitchDefault, code: SwitchDefaultCode },
+    {
+      name: 'description',
+      title: 'Description',
+      description: 'Helper text under the label becomes the accessible description.',
+      component: SwitchDescription,
+      code: SwitchDescriptionCode,
+    },
+  ],
   accordion: [
     { name: 'default', title: 'Usage', component: AccordionDefault, code: AccordionDefaultCode },
   ],

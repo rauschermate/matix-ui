@@ -1,7 +1,9 @@
 import { render, screen, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
+import * as stylex from '@stylexjs/stylex';
 import { Select, SelectItem } from './select';
+import { styles } from './select.styles';
 
 const options = [
   { value: 'apple', label: 'Apple' },
@@ -13,6 +15,20 @@ describe('Select', () => {
   it('renders without crashing', () => {
     render(<Select options={options} aria-label="Fruit" />);
     expect(screen.getByRole('combobox')).toBeInTheDocument();
+  });
+
+  it.each(['sm', 'md', 'lg'] as const)('applies the %s size to the trigger', (size) => {
+    render(<Select options={options} aria-label="Fruit" size={size} />);
+    const trigger = screen.getByRole('combobox');
+    expect(trigger).toHaveAttribute('data-size', size);
+    for (const className of stylex.props(styles[size]).className?.split(/\s+/) ?? []) {
+      expect(trigger.classList).toContain(className);
+    }
+  });
+
+  it('defaults to the md size', () => {
+    render(<Select options={options} aria-label="Fruit" />);
+    expect(screen.getByRole('combobox')).toHaveAttribute('data-size', 'md');
   });
 
   it('passes axe accessibility audit', async () => {

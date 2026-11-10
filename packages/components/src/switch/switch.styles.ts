@@ -22,7 +22,7 @@ export const styles = stylex.create({
     height: '22px',
     borderRadius: radii.full,
     backgroundColor: {
-      default: colors.bgMuted,
+      default: colors.borderStrong,
     },
     // Theme-driven hooks — themes set --mtx-switch-* on :root[data-theme="..."].
     backgroundImage: {
@@ -92,5 +92,23 @@ export const styles = stylex.create({
     fontSize: fontSize.base,
     lineHeight: lineHeight.normal,
     color: colors.fgBase,
+  },
+
+  // With a description, the track lines up with the label, not the middle of
+  // the two-line text block.
+  rootWithDescription: {
+    alignItems: 'flex-start',
+  },
+
+  text: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: spacing['0.5'],
+  },
+
+  description: {
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.normal,
+    color: colors.fgMuted,
   },
 });

@@ -132,6 +132,22 @@ const custom = stylex.create({
 </Accordion.Root>;
 ```
 
+## Server Components
+
+`Accordion` is a client component. A Server Component cannot read a property of a client component, so `Accordion.Root` is `undefined` there. In a Server Component, import the named parts. Each `Accordion.<Part>` is also exported as `Accordion<Part>`.
+
+```tsx
+import {
+  AccordionRoot,
+  AccordionItem,
+  AccordionHeader,
+  AccordionTrigger,
+  AccordionPanel,
+} from '@matix/components/accordion';
+```
+
+In a client component, both forms work.
+
 ## API Reference
 
 | Component           | Prop            | Type                        | Default    | Description                                          |

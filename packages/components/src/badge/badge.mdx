@@ -54,28 +54,30 @@ Icon-only badges should include an `aria-label` so they remain accessible.
 </div>
 ```
 
-## Semantic Colors
+## Status
 
-Use the `sx` prop to apply semantic colors for status communication.
+Use `success`, `warning`, `destructive`, and `info` for status. Each one is a tint of its semantic colour, with the text in the full colour.
 
-```tsx live
-import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
-
-const status = stylex.create({
-  success: { backgroundColor: colors.success, color: '#fff' },
-  warning: { backgroundColor: colors.warning, color: '#fff' },
-  error: { backgroundColor: colors.destructive, color: colors.onDestructive },
-  info: { backgroundColor: colors.info, color: '#fff' },
-});
-
+```tsx live=status
 <div style={{ display: 'flex', gap: 8 }}>
-  <Badge sx={status.success}>Active</Badge>
-  <Badge sx={status.warning}>Pending</Badge>
-  <Badge sx={status.error}>Failed</Badge>
-  <Badge sx={status.info}>Draft</Badge>
-</div>;
+  <Badge variant="success">Active</Badge>
+  <Badge variant="warning">Pending</Badge>
+  <Badge variant="destructive">Failed</Badge>
+  <Badge variant="info">Draft</Badge>
+</div>
 ```
+
+## HTML Attributes
+
+Badge forwards the normal `<span>` attributes, such as `id`, `title`, `aria-hidden`, and `data-*`.
+
+```tsx
+<Badge variant="destructive" size="sm" aria-hidden="true" data-testid="unread">
+  3
+</Badge>
+```
+
+For a count on an icon button, use the IconButton [`count`](/docs/icon-button#notification-count) prop.
 
 ## Custom Styles
 
@@ -93,13 +95,15 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop       | Type                             | Default  | Description                               |
-| ---------- | -------------------------------- | -------- | ----------------------------------------- |
-| `variant`  | `'solid' \| 'outline' \| 'soft'` | `'soft'` | Visual style                              |
-| `size`     | `'sm' \| 'md' \| 'lg'`           | `'md'`   | Size preset                               |
-| `icon`     | `ReactNode`                      | —        | Leading icon; omit children for icon-only |
-| `sx`       | `StyleXStyles`                   | —        | StyleX style override                     |
-| `children` | `ReactNode`                      | —        | Badge content                             |
+| Prop       | Type                                                                                  | Default  | Description                               |
+| ---------- | ------------------------------------------------------------------------------------- | -------- | ----------------------------------------- |
+| `variant`  | `'solid' \| 'outline' \| 'soft' \| 'success' \| 'warning' \| 'info' \| 'destructive'` | `'soft'` | Visual style                              |
+| `size`     | `'sm' \| 'md' \| 'lg'`                                                                | `'md'`   | Size preset                               |
+| `icon`     | `ReactNode`                                                                           | —        | Leading icon; omit children for icon-only |
+| `sx`       | `StyleXStyles`                                                                        | —        | StyleX style override                     |
+| `children` | `ReactNode`                                                                           | —        | Badge content                             |
+
+All other HTML attributes are forwarded to the `<span>`.
 
 ## Accessibility
 

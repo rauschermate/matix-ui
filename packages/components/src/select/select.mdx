@@ -35,16 +35,17 @@ import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/compone
 
 ## API Reference
 
-| Prop            | Type                      | Default        | Description                                                      |
-| --------------- | ------------------------- | -------------- | ---------------------------------------------------------------- |
-| `options`       | `SelectOption[]`          | —              | Data-driven option list                                          |
-| `placeholder`   | `string`                  | `"Select…"`    | Placeholder text when no value selected                          |
-| `position`      | `'align-item' \| 'below'` | `'align-item'` | Popup placement: align selected item with trigger, or drop below |
-| `value`         | `string`                  | —              | Controlled value                                                 |
-| `defaultValue`  | `string`                  | —              | Uncontrolled default value                                       |
-| `onValueChange` | `(value: string) => void` | —              | Called when selection changes                                    |
-| `disabled`      | `boolean`                 | `false`        | Disables the trigger                                             |
-| `sx`            | `StyleXStyles`            | —              | StyleX override for the trigger                                  |
+| Prop            | Type                      | Default        | Description                                                              |
+| --------------- | ------------------------- | -------------- | ------------------------------------------------------------------------ |
+| `options`       | `SelectOption[]`          | —              | Data-driven option list                                                  |
+| `placeholder`   | `string`                  | `"Select…"`    | Placeholder text when no value selected                                  |
+| `position`      | `'align-item' \| 'below'` | `'align-item'` | Popup placement: align selected item with trigger, or drop below         |
+| `size`          | `'sm' \| 'md' \| 'lg'`    | `'md'`         | Trigger size. Matches the Input height of the same size                  |
+| `value`         | `string`                  | —              | Controlled value                                                         |
+| `defaultValue`  | `string`                  | —              | Uncontrolled default value                                               |
+| `onValueChange` | `(value: string) => void` | —              | Called when selection changes                                            |
+| `disabled`      | `boolean`                 | `false`        | Disables the trigger                                                     |
+| `sx`            | `StyleXStyles`            | —              | StyleX override for the trigger. The trigger is `width: 100%` by default |
 
 ### SelectItem
 
@@ -103,6 +104,39 @@ Control where the popup opens relative to the trigger. `align-item` (the default
 <Select position="align-item" options={options} />
 <Select position="below" options={options} />
 ```
+
+## Sizes
+
+Set `size` to `sm`, `md` (the default), or `lg`. Each size has the same height as the [Input](/docs/input) of the same size, so the two line up in a row.
+
+```tsx live=sizes
+<Select size="sm" options={options} aria-label="Range" />
+<Select size="md" options={options} aria-label="Range" />
+<Select size="lg" options={options} aria-label="Range" />
+```
+
+## Width
+
+The trigger fills its container (`width: 100%`), the same as Input. This fits a form, where the Select sits in a [Field](/docs/field). In a toolbar row, it takes the full row and pushes the other controls to the next line. Give it a width with `sx`:
+
+```tsx live=width
+import * as stylex from '@stylexjs/stylex';
+
+const toolbar = stylex.create({
+  row: { display: 'flex', alignItems: 'center', gap: 8 },
+  status: { width: 160 },
+});
+
+<div {...stylex.props(toolbar.row)}>
+  <Select size="sm" options={statuses} aria-label="Status" sx={toolbar.status} />
+  <Button size="sm" variant="outline">
+    Export
+  </Button>
+  <Button size="sm">New order</Button>
+</div>;
+```
+
+To size the trigger to its content, use `sx` with `width: 'auto'`.
 
 ## Performance
 

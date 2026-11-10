@@ -83,6 +83,28 @@ import { Star } from 'lucide-react';
 </div>;
 ```
 
+## Notification Count
+
+Pass `count` to draw a small count in the top-end corner. A count of `0` draws nothing, and a count over 99 shows as `99+`. The count is hidden from assistive tech, so put it in `aria-label` too.
+
+```tsx live=count
+import { Bell } from 'lucide-react';
+
+<IconButton aria-label="Notifications, 3 unread" count={3}>
+  <Bell size="1em" aria-hidden="true" />
+</IconButton>;
+```
+
+## As a Link
+
+Pass a link element to `render`. The button keeps the link role, so screen readers announce a link. See [Button](/docs/button#as-a-link).
+
+```tsx
+<IconButton aria-label="Home" render={<Link href="/" />}>
+  <House size="1em" aria-hidden="true" />
+</IconButton>
+```
+
 ## Custom Styles
 
 Use the `sx` prop to override styles. Your styles always win over internal styles.
@@ -102,19 +124,22 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop         | Type                                        | Default   | Description                                                  |
-| ------------ | ------------------------------------------- | --------- | ------------------------------------------------------------ |
-| `aria-label` | `string`                                    | —         | **Required.** Describes the icon's action for assistive tech |
-| `variant`    | `'solid' \| 'outline' \| 'ghost' \| 'soft'` | `'ghost'` | Visual style                                                 |
-| `size`       | `'xs' \| 'sm' \| 'md' \| 'lg'`              | `'md'`    | Size preset — button is square, icon scales via `1em`        |
-| `disabled`   | `boolean`                                   | —         | Disables the button                                          |
-| `sx`         | `StyleXStyles`                              | —         | StyleX style override                                        |
+| Prop         | Type                                        | Default   | Description                                                         |
+| ------------ | ------------------------------------------- | --------- | ------------------------------------------------------------------- |
+| `aria-label` | `string`                                    | —         | **Required.** Describes the icon's action for assistive tech        |
+| `variant`    | `'solid' \| 'outline' \| 'ghost' \| 'soft'` | `'ghost'` | Visual style                                                        |
+| `size`       | `'xs' \| 'sm' \| 'md' \| 'lg'`              | `'md'`    | Size preset — button is square, icon scales via `1em`               |
+| `count`      | `number`                                    | —         | Notification count in the corner. `0` hides it; over 99 shows `99+` |
+| `render`     | `ReactElement`                              | —         | Element to render in place of the `<button>`, e.g. a link           |
+| `disabled`   | `boolean`                                   | —         | Disables the button                                                 |
+| `sx`         | `StyleXStyles`                              | —         | StyleX style override                                               |
 
 All other props are forwarded to the underlying `<button>` element.
 
 ## Accessibility
 
 - Renders a native `<button>` element by default.
+- With a link in `render`, it renders that link with no `role`, so assistive tech announces a link, not a button.
 - `aria-label` is required — icon buttons carry no visible text, so screen readers rely on it to announce the action. TypeScript enforces this at compile time.
 - Disabled state applies `aria-disabled` and prevents all pointer and keyboard interaction.
 - Focus ring is visible only on keyboard navigation (`:focus-visible`) — never on mouse click.

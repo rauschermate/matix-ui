@@ -354,7 +354,26 @@ export function readJson(path) {
 }
 
 /** Recursively list source files under `root`, skipping build and dependency folders. */
-export function walkSourceFiles(root, { maxFiles = 50000 } = {}) {
+export const STYLESHEET_EXTENSIONS = new Set(['.css', '.scss', '.sass', '.less', '.pcss']);
+
+/**
+ * Packages that a stylesheet pulls in: `@import "pkg"`, `@import url("pkg")`,
+ * `@use "pkg"`, `@forward "pkg"`, `@plugin "pkg"`, and Tailwind v3 `@tailwind`
+ * directives. Sass `~pkg` paths count as the package.
+ */
+export function parseStylesheetImports(source) {
+  const found = [];
+  const text = source.replace(/\/\*[\s\S]*?\*\//g, '');
+  const re = /@(?:import|use|forward|plugin)\s+(?:url\(\s*)?["']([^"']+)["']/g;
+  for (const m of text.matchAll(re)) {
+    const pkg = packageOf(m[1].replace(/^~/, ''));
+    if (pkg && !/^(?:https?|data):/.test(m[1])) found.push(pkg);
+  }
+  if (/@tailwind\s+(?:base|components|utilities)\b/.test(text)) found.push('tailwindcss');
+  return found;
+}
+
+export function walkSourceFiles(root, { maxFiles = 50000, extensions = SOURCE_EXTENSIONS } = {}) {
   const files = [];
   const stack = [root];
   while (stack.length > 0 && files.length < maxFiles) {
@@ -375,7 +394,7 @@ export function walkSourceFiles(root, { maxFiles = 50000 } = {}) {
       const dot = entry.name.lastIndexOf('.');
       if (dot === -1) continue;
       const ext = entry.name.slice(dot);
-      if (!SOURCE_EXTENSIONS.has(ext)) continue;
+      if (!extensions.has(ext)) continue;
       if (entry.name.endsWith('.d.ts')) continue;
       files.push(join(dir, entry.name));
     }

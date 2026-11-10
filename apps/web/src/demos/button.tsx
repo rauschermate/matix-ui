@@ -18,6 +18,7 @@ export function ButtonVariants() {
       <Button variant="ghost">Ghost</Button>
       <Button variant="soft">Soft</Button>
       <Button variant="link">Link</Button>
+      <Button variant="destructive">Destructive</Button>
     </div>
   );
 }
@@ -25,7 +26,8 @@ export const ButtonVariantsCode = `<Button variant="solid">Solid</Button>
 <Button variant="outline">Outline</Button>
 <Button variant="ghost">Ghost</Button>
 <Button variant="soft">Soft</Button>
-<Button variant="link">Link</Button>`;
+<Button variant="link">Link</Button>
+<Button variant="destructive">Destructive</Button>`;
 
 export function ButtonSizes() {
   return (
@@ -92,4 +94,21 @@ export const ButtonWithIconCode = `import { Plus, ArrowRight, Trash2 } from 'luc
 <Button variant="soft">
   <Trash2 size="1em" aria-hidden="true" />
   Delete
+</Button>`;
+
+export function ButtonAsLink() {
+  return (
+    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+      <Button render={<a href="#as-a-link" />}>Read the guide</Button>
+      <Button variant="outline" render={<a href="#as-a-link" />}>
+        View changelog
+      </Button>
+    </div>
+  );
+}
+export const ButtonAsLinkCode = `import Link from 'next/link';
+
+<Button render={<Link href="/docs/introduction" />}>Read the guide</Button>
+<Button variant="outline" render={<Link href="/changelog" />}>
+  View changelog
 </Button>`;

@@ -34,7 +34,7 @@ export const styles = stylex.create({
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: {
-      default: colors.border,
+      default: colors.borderStrong,
     },
     borderRadius: radii.full,
     backgroundColor: colors.bgBase,

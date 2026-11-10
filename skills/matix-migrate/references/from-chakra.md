@@ -104,23 +104,25 @@ delete the hook call.
 
 ## Style props → StyleX
 
-Every Chakra element carries style props. Translate per element:
+Every Chakra element carries style props. Translate per element. Write padding and
+margin as longhands: an `sx` `padding` loses to the matix `paddingBlock` and
+`paddingInline` (`00-matix-api.md` § Conventions).
 
-| Chakra prop                                | StyleX                                                                            |
-| ------------------------------------------ | --------------------------------------------------------------------------------- |
-| `p={4}`, `px={2}`, `mt={6}`                | `padding: spacing['4']`, `paddingInline: spacing['2']`, `marginTop: spacing['6']` |
-| `bg="gray.100"`                            | `backgroundColor: colors.bgMuted`                                                 |
-| `color="gray.600"`                         | `color: colors.fgSubtle`                                                          |
-| `borderWidth="1px" borderColor="gray.200"` | `borderWidth: '1px', borderStyle: 'solid', borderColor: colors.border`            |
-| `rounded="md"`                             | `borderRadius: radii.md`                                                          |
-| `shadow="md"`                              | `boxShadow: shadows.md`                                                           |
-| `fontSize="sm"`                            | `fontSize: fontSize.base` (Chakra `sm` is 14px)                                   |
-| `w="full"`, `maxW="container.md"`          | `width: '100%'`, `maxWidth: '768px'`                                              |
-| `_hover={{ bg: 'gray.200' }}`              | `backgroundColor: { default: colors.bgMuted, ':hover': colors.border }`           |
-| `_focusVisible`, `_disabled`, `_active`    | `':focus-visible'`, `':disabled'`, `':active'` conditions                         |
-| `display={{ base: 'none', md: 'block' }}`  | `display: { default: 'none', '@media (min-width: 48em)': 'block' }`               |
-| `sx={{ … }}` / `__css`                     | `stylex.create`                                                                   |
-| `_dark={{ bg: 'gray.800' }}`               | tokens already flip; delete, or `[DARK]` in a custom token                        |
+| Chakra prop                                | StyleX                                                                                                              |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `p={4}`, `px={2}`, `mt={6}`                | `paddingBlock: spacing['4'], paddingInline: spacing['4']`, `paddingInline: spacing['2']`, `marginTop: spacing['6']` |
+| `bg="gray.100"`                            | `backgroundColor: colors.bgMuted`                                                                                   |
+| `color="gray.600"`                         | `color: colors.fgSubtle`                                                                                            |
+| `borderWidth="1px" borderColor="gray.200"` | `borderWidth: '1px', borderStyle: 'solid', borderColor: colors.border`                                              |
+| `rounded="md"`                             | `borderRadius: radii.md`                                                                                            |
+| `shadow="md"`                              | `boxShadow: shadows.md`                                                                                             |
+| `fontSize="sm"`                            | `fontSize: fontSize.base` (Chakra `sm` is 14px)                                                                     |
+| `w="full"`, `maxW="container.md"`          | `width: '100%'`, `maxWidth: '768px'`                                                                                |
+| `_hover={{ bg: 'gray.200' }}`              | `backgroundColor: { default: colors.bgMuted, ':hover': colors.border }`                                             |
+| `_focusVisible`, `_disabled`, `_active`    | `':focus-visible'`, `':disabled'`, `':active'` conditions                                                           |
+| `display={{ base: 'none', md: 'block' }}`  | `display: { default: 'none', '@media (min-width: 48em)': 'block' }`                                                 |
+| `sx={{ … }}` / `__css`                     | `stylex.create`                                                                                                     |
+| `_dark={{ bg: 'gray.800' }}`               | tokens already flip; delete, or `[DARK]` in a custom token                                                          |
 
 ## Cascade and runtime
 

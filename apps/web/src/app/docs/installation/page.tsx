@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import type { ReactNode } from 'react';
+import * as stylex from '@stylexjs/stylex';
 import { CopyButton } from '@/components/copy-button';
 import { Code } from '@matix/components/code';
 import { Table } from '@matix/components/table';
@@ -7,6 +9,7 @@ import { Table } from '@matix/components/table';
 import { styles as copyButtonStyles } from '@/components/copy-button.styles';
 import { CopyPageButton } from '@/components/copy-page-button';
 import { CodeBlock } from '@/components/code-block';
+import { styles } from './page.styles';
 
 export const metadata: Metadata = {
   title: 'Installation — matix/ui',
@@ -22,7 +25,9 @@ const REQUIREMENTS: { name: string; version: string }[] = [
   { name: '@base-ui/react', version: '>=1.6.0 <2.0.0' },
 ];
 
-const installCmd = 'bun add @matix/components @stylexjs/stylex @base-ui/react';
+// The setup below mirrors skills/matix-migrate/references/01-setup-stylex.md.
+// Change both in the same PR.
+const installCmd = 'bun add @matix/components @matix/tokens @stylexjs/stylex @base-ui/react';
 const importExample = `// app/layout.tsx
 import '@matix/components/globals.css';`;
 const chartImportExample = `// Add this too when using @matix/charts
@@ -34,6 +39,79 @@ export function MyComponent() {
     <Button variant="solid" size="md">
       Click me
     </Button>
+  );
+}`;
+const compilerInstallCmd =
+  'bun add -d @stylexjs/babel-plugin@~0.18 @stylexjs/postcss-plugin@~0.18 postcss autoprefixer';
+const babelConfigExample = `// babel.config.js
+module.exports = {
+  presets: ['next/babel'],
+  plugins: [
+    [
+      '@stylexjs/babel-plugin',
+      {
+        // dev: true turns on debug keys, which do not match the precompiled
+        // matix keys, so sx overrides fail in next dev.
+        dev: false,
+        runtimeInjection: false,
+        enableInlinedConditionalMerge: true,
+        treeshakeCompensation: true,
+        aliases: { '@/*': [\`\${__dirname}/src/*\`] },
+        unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname },
+      },
+    ],
+  ],
+};`;
+const postcssConfigExample = `// postcss.config.mjs
+import babelConfig from './babel.config.js';
+
+const config = {
+  plugins: {
+    '@stylexjs/postcss-plugin': {
+      include: [
+        'src/**/*.{js,jsx,ts,tsx}',
+        'app/**/*.{js,jsx,ts,tsx}',
+        'pages/**/*.{js,jsx,ts,tsx}',
+        'components/**/*.{js,jsx,ts,tsx}',
+      ],
+      babelConfig: {
+        babelrc: false,
+        parserOpts: { plugins: ['typescript', 'jsx'] },
+        plugins: babelConfig.plugins,
+      },
+      // The precompiled matix CSS is unlayered; keep the app rules unlayered too.
+      useCSSLayers: false,
+    },
+    autoprefixer: {},
+  },
+};
+
+export default config;`;
+const globalsCssExample = `/* app/globals.css */
+@stylex;`;
+const layoutExample = `// app/layout.tsx
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+import { fontFamily, fontSize, lineHeight } from '@matix/tokens/typography.stylex';
+import '@matix/components/globals.css';
+import './globals.css';
+
+const styles = stylex.create({
+  body: {
+    margin: 0,
+    fontFamily: fontFamily.sans,
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.normal,
+    color: colors.fgBase,
+    backgroundColor: colors.bgBase,
+  },
+});
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body {...stylex.props(styles.body)}>{children}</body>
+    </html>
   );
 }`;
 
@@ -49,7 +127,8 @@ const pageMarkdown = [
   '## 1. Install dependencies',
   '',
   'matix/ui has peer dependencies on `@stylexjs/stylex` and `@base-ui/react`,',
-  'plus React 18+ and React DOM.',
+  'plus React 18+ and React DOM. `@matix/tokens` holds the design tokens that app code',
+  'imports.',
   '',
   '```bash',
   installCmd,
@@ -59,8 +138,9 @@ const pageMarkdown = [
   '',
   '## 2. Import the CSS',
   '',
-  'Import the compiled CSS once, in your root layout or entry file. It contains all the',
-  'atomic CSS classes the components need — without it, components render unstyled.',
+  'The packages ship compiled JavaScript and precompiled CSS. Import the CSS once, in the',
+  'root layout or entry file. It holds the token variables and every class the components',
+  'use. Without it, the components render unstyled, with no error.',
   '',
   '```tsx',
   importExample,
@@ -78,6 +158,46 @@ const pageMarkdown = [
   '',
   '```tsx',
   usageExample,
+  '```',
+  '',
+  '## 4. Set up StyleX for your own styles',
+  '',
+  'The components need no compiler. Your own styles do: `stylex.create`,',
+  '`stylex.createTheme`, and the styles you pass to `sx`. For Next.js (webpack or',
+  'Turbopack), install the compiler packages:',
+  '',
+  '```bash',
+  compilerInstallCmd,
+  '```',
+  '',
+  'Then add these files. Keep `dev: false`: `dev: true` turns on debug keys that do not',
+  'match the precompiled matix keys. Both files pass `eslint-config-next`. Keep the Babel',
+  'config as `babel.config.js`; the Next.js Babel loader rejects `.mjs` and `.cjs` names.',
+  '',
+  '```js',
+  babelConfigExample,
+  '```',
+  '',
+  '```js',
+  postcssConfigExample,
+  '```',
+  '',
+  '```css',
+  globalsCssExample,
+  '```',
+  '',
+  'If `next.config.ts` sends CSS through the `@tailwindcss/turbopack` loader (the shadcn',
+  'template does), that loader removes `@stylex;`. Put `@stylex;` in its own `stylex.css`',
+  'file and add `condition: { all: [{ not: "foreign" }, { not: { path: /stylex\\.css$/ } }] }`',
+  'to the Tailwind rule.',
+  '',
+  '## 5. Set the page font and colors',
+  '',
+  'Components inherit the font from the page. Without a body style, the page uses the',
+  'browser serif font and an 8px margin. Style `<body>` with the tokens:',
+  '',
+  '```tsx',
+  layoutExample,
   '```',
   '',
   '## Per-component imports',
@@ -99,21 +219,39 @@ const pageMarkdown = [
   '- Import `@matix/components/globals.css` exactly once in the app entry point.',
   '- Also import `@matix/charts/globals.css` when the application uses charts.',
   '- Prefer per-component imports (e.g. `@matix/components/button`) over the barrel export.',
+  '- In `sx` styles, write padding and margin as longhands (`paddingBlock`, `paddingInline`).',
+  '  matix sets longhands, and a `padding` shorthand loses to them.',
+  '- Import tokens from exact paths (`@matix/tokens/colors.stylex`), not from the barrel.',
   '',
 ].join('\n');
+
+function Snippet({ code, lang }: { code: string; lang?: string }) {
+  return (
+    <div {...stylex.props(styles.snippet)}>
+      <CodeBlock lang={lang}>{code}</CodeBlock>
+      <CopyButton text={code} />
+    </div>
+  );
+}
+
+function Command({ cmd }: { cmd: string }) {
+  return (
+    <div className="docs-import">
+      <code>{cmd}</code>
+      <CopyButton text={cmd} sx={copyButtonStyles.centered} />
+    </div>
+  );
+}
+
+function InlineCode({ children }: { children: ReactNode }) {
+  return <code className="md-inline-code">{children}</code>;
+}
 
 export default function InstallationPage() {
   return (
     <article>
       <header className="docs-header">
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'flex-start',
-            gap: 16,
-          }}
-        >
+        <div {...stylex.props(styles.headerRow)}>
           <div>
             <h1 className="docs-title">Installation</h1>
             <p className="docs-description">Get started with matix/ui in your React project.</p>
@@ -122,37 +260,29 @@ export default function InstallationPage() {
         </div>
       </header>
 
-      <section className="docs-section" style={{ marginTop: 0 }}>
+      <section className={`docs-section ${stylex.props(styles.firstSection).className ?? ''}`}>
         <h2 className="docs-section-title">1. Install dependencies</h2>
-        <div className="docs-import">
-          <code>{installCmd}</code>
-          <CopyButton text={installCmd} sx={copyButtonStyles.centered} />
-        </div>
+        <Command cmd={installCmd} />
         <p className="docs-section-description md-content">
-          matix/ui has peer dependencies on <code className="md-inline-code">@stylexjs/stylex</code>{' '}
-          and <code className="md-inline-code">@base-ui/react</code>. You also need React 18+ and
-          React DOM.
+          matix/ui has peer dependencies on <InlineCode>@stylexjs/stylex</InlineCode> and{' '}
+          <InlineCode>@base-ui/react</InlineCode>. You also need React 18+ and React DOM.{' '}
+          <InlineCode>@matix/tokens</InlineCode> holds the design tokens that your own styles
+          import.
         </p>
       </section>
 
       <section className="docs-section">
         <h2 className="docs-section-title">2. Import CSS</h2>
         <p className="docs-section-description">
-          Import the compiled CSS in your root layout or entry file. This contains all the atomic
-          CSS classes the components need.
+          The packages ship compiled JavaScript and precompiled CSS. Import the CSS once, in your
+          root layout or entry file. It holds the token variables and every class the components
+          use. Without it, the components render unstyled, with no error.
         </p>
-        <div style={{ position: 'relative' }}>
-          <CodeBlock>{importExample}</CodeBlock>
-          <CopyButton text={importExample} />
-        </div>
+        <Snippet code={importExample} />
         <p className="docs-section-description md-content">
-          When using <code className="md-inline-code">@matix/charts</code>, import its compiled
-          stylesheet too.
+          When using <InlineCode>@matix/charts</InlineCode>, import its compiled stylesheet too.
         </p>
-        <div style={{ position: 'relative' }}>
-          <CodeBlock>{chartImportExample}</CodeBlock>
-          <CopyButton text={chartImportExample} />
-        </div>
+        <Snippet code={chartImportExample} />
       </section>
 
       <section className="docs-section">
@@ -160,10 +290,50 @@ export default function InstallationPage() {
         <p className="docs-section-description">
           Import components from their individual entry points for optimal tree-shaking.
         </p>
-        <div style={{ position: 'relative' }}>
-          <CodeBlock>{usageExample}</CodeBlock>
-          <CopyButton text={usageExample} />
-        </div>
+        <Snippet code={usageExample} />
+      </section>
+
+      <section className="docs-section">
+        <h2 className="docs-section-title">4. Set up StyleX for your own styles</h2>
+        <p className="docs-section-description md-content">
+          The components need no compiler. Your own styles do:{' '}
+          <InlineCode>stylex.create</InlineCode>, <InlineCode>stylex.createTheme</InlineCode>, and
+          the styles you pass to <InlineCode>sx</InlineCode>. For Next.js (webpack or Turbopack),
+          install the compiler packages:
+        </p>
+        <Command cmd={compilerInstallCmd} />
+        <p className="docs-section-description md-content">
+          Then add these files. Keep <InlineCode>dev: false</InlineCode>:{' '}
+          <InlineCode>dev: true</InlineCode> turns on debug keys that do not match the precompiled
+          matix keys, so <InlineCode>sx</InlineCode> overrides fail in{' '}
+          <InlineCode>next dev</InlineCode>. Both config files pass{' '}
+          <InlineCode>eslint-config-next</InlineCode>. Keep the Babel config as{' '}
+          <InlineCode>babel.config.js</InlineCode>: the Next.js Babel loader rejects{' '}
+          <InlineCode>.mjs</InlineCode> and <InlineCode>.cjs</InlineCode> names.
+        </p>
+        <Snippet code={babelConfigExample} lang="js" />
+        <Snippet code={postcssConfigExample} lang="js" />
+        <Snippet code={globalsCssExample} lang="css" />
+        <p className="docs-section-description md-content">
+          If <InlineCode>next.config.ts</InlineCode> sends CSS through the{' '}
+          <InlineCode>@tailwindcss/turbopack</InlineCode> loader (the shadcn template does), that
+          loader removes <InlineCode>@stylex;</InlineCode>. Put <InlineCode>@stylex;</InlineCode> in
+          its own <InlineCode>stylex.css</InlineCode> file, and add{' '}
+          <InlineCode>
+            {'condition: { all: [{ not: "foreign" }, { not: { path: /stylex\\.css$/ } }] }'}
+          </InlineCode>{' '}
+          to the Tailwind rule.
+        </p>
+      </section>
+
+      <section className="docs-section">
+        <h2 className="docs-section-title">5. Set the page font and colors</h2>
+        <p className="docs-section-description">
+          Components inherit the font from the page. Without a body style, the page uses the browser
+          serif font and an 8px margin. Style the body with the tokens, so the page follows the
+          theme and dark mode.
+        </p>
+        <Snippet code={layoutExample} />
       </section>
 
       <section className="docs-section">

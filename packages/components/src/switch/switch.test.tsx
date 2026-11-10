@@ -2,6 +2,41 @@ import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Switch } from './switch';
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matix/tokens/colors.stylex';
+
+// WCAG 1.4.11 needs 3:1 for the boundary of an unchecked control. `border`
+// and `bgMuted` sit near 1.3:1 on the page; `borderStrong` meets it.
+const boundary = stylex.create({ ref: { backgroundColor: colors.borderStrong } });
+const boundaryClass = String(stylex.props(boundary.ref).className).split(' ').pop();
+
+describe('Switch description', () => {
+  it('names the switch by its label and describes it by its description', async () => {
+    const { container } = render(
+      <Switch label="Email alerts" description="Get an email for each new order." />,
+    );
+    const control = screen.getByRole('switch', { name: 'Email alerts' });
+    expect(control).toHaveAccessibleDescription('Get an email for each new order.');
+    expect(await axe(container)).toHaveNoViolations();
+  });
+
+  it('keeps a caller aria-describedby next to the description', () => {
+    render(
+      <>
+        <p id="extra">Applies to all workspaces.</p>
+        <Switch label="Digest" description="Once a day." aria-describedby="extra" />
+      </>,
+    );
+    expect(screen.getByRole('switch')).toHaveAccessibleDescription(
+      'Once a day. Applies to all workspaces.',
+    );
+  });
+
+  it('sets no aria-describedby without a description', () => {
+    render(<Switch label="Plain" />);
+    expect(screen.getByRole('switch')).not.toHaveAttribute('aria-describedby');
+  });
+});
 
 describe('Switch', () => {
   it('renders without crashing', () => {
@@ -58,5 +93,9 @@ describe('Switch', () => {
       />,
     );
     expect(ref).toBeInstanceOf(HTMLElement);
+  });
+  it('paints the unchecked track with the 3:1 control boundary token', () => {
+    render(<Switch label="Toggle" />);
+    expect(screen.getByRole('switch').className).toContain(boundaryClass);
   });
 });
