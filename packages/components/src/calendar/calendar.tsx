@@ -12,6 +12,7 @@ import {
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
+import { isRtl } from '../_utils/is-rtl';
 import { styles } from './calendar.styles';
 import {
   addDays,
@@ -128,11 +129,12 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
       let next: Date | null = null;
       switch (event.key) {
         case 'ArrowLeft':
-          next = addDays(focusedDate, -1);
+        case 'ArrowRight': {
+          // The grid mirrors in RTL, so ArrowLeft moves to the next day there.
+          const forward = (event.key === 'ArrowRight') !== isRtl(event.currentTarget);
+          next = addDays(focusedDate, forward ? 1 : -1);
           break;
-        case 'ArrowRight':
-          next = addDays(focusedDate, 1);
-          break;
+        }
         case 'ArrowUp':
           next = addDays(focusedDate, -7);
           break;
@@ -263,7 +265,7 @@ function Header({
         onClick={onPrev}
         {...stylex.props(styles.navButton)}
       >
-        <ChevronLeftIcon size={14} />
+        <ChevronLeftIcon size={14} {...stylex.props(styles.navIcon)} />
       </button>
 
       <div aria-live="polite" aria-atomic="true" {...stylex.props(styles.title)}>
@@ -277,7 +279,7 @@ function Header({
         onClick={onNext}
         {...stylex.props(styles.navButton)}
       >
-        <ChevronRightIcon size={14} />
+        <ChevronRightIcon size={14} {...stylex.props(styles.navIcon)} />
       </button>
     </div>
   );

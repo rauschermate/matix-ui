@@ -93,6 +93,18 @@ describe('Calendar constraints', () => {
     expect(grid).toBeInTheDocument();
   });
 
+  it('mirrors ArrowLeft and ArrowRight in RTL', async () => {
+    const onValueChange = vi.fn();
+    const { user } = render(
+      <div dir="rtl">
+        <Calendar defaultValue={JUNE_10} onValueChange={onValueChange} />
+      </div>,
+    );
+    screen.getByRole('gridcell', { selected: true }).focus();
+    await user.keyboard('{ArrowLeft}{Enter}');
+    expect((onValueChange.mock.lastCall?.[0] as Date).getDate()).toBe(11);
+  });
+
   it('Home and End respect weekStartsOn', async () => {
     // 2026-06-14 is a Sunday.
     const { user } = render(<Calendar defaultValue={new Date(2026, 5, 14)} weekStartsOn={1} />);
