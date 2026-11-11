@@ -2,9 +2,9 @@
 
 import { forwardRef } from 'react';
 import { ScrollArea as ScrollAreaPrimitive } from '@base-ui/react/scroll-area';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './scroll-area.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -35,7 +35,7 @@ interface ScrollAreaCornerProps extends Omit<ScrollAreaPrimitive.Corner.Props, '
 
 function ScrollAreaRoot({ sx: overrideSx, children, ...props }: ScrollAreaRootProps) {
   return (
-    <ScrollAreaPrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props}>
+    <ScrollAreaPrimitive.Root {...props} className={cx(props, styles.root, overrideSx)}>
       {children}
     </ScrollAreaPrimitive.Root>
   );
@@ -46,8 +46,8 @@ const ScrollAreaViewport = forwardRef<HTMLDivElement, ScrollAreaViewportProps>(
     return (
       <ScrollAreaPrimitive.Viewport
         ref={ref}
-        {...stylex.props(styles.viewport, overrideSx)}
         {...props}
+        className={cx(props, styles.viewport, overrideSx)}
       />
     );
   },
@@ -62,22 +62,23 @@ function ScrollAreaScrollbar({
   return (
     <ScrollAreaPrimitive.Scrollbar
       orientation={orientation}
-      {...stylex.props(
+      {...props}
+      className={cx(
+        props,
         styles.scrollbar,
         orientation === 'vertical' ? styles.scrollbarVertical : styles.scrollbarHorizontal,
         overrideSx,
       )}
-      {...props}
     />
   );
 }
 
 function ScrollAreaThumb({ sx: overrideSx, ...props }: ScrollAreaThumbProps) {
-  return <ScrollAreaPrimitive.Thumb {...stylex.props(styles.thumb, overrideSx)} {...props} />;
+  return <ScrollAreaPrimitive.Thumb {...props} className={cx(props, styles.thumb, overrideSx)} />;
 }
 
 function ScrollAreaCorner({ sx: overrideSx, ...props }: ScrollAreaCornerProps) {
-  return <ScrollAreaPrimitive.Corner {...stylex.props(styles.corner, overrideSx)} {...props} />;
+  return <ScrollAreaPrimitive.Corner {...props} className={cx(props, styles.corner, overrideSx)} />;
 }
 
 // ── Compound export ─────────────────────────────────────────────────

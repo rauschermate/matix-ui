@@ -7,6 +7,7 @@ import { useMatixConfig } from '@matix/core';
 import { animationStyles } from '@matix/core/animation/styles';
 import { ChevronDownIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './accordion.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -33,29 +34,20 @@ interface AccordionPanelProps extends Omit<AccordionPrimitive.Panel.Props, 'clas
 // ── Sub-components ──────────────────────────────────────────────────
 
 function AccordionRoot({ sx: overrideSx, ...props }: AccordionRootProps) {
-  return <AccordionPrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props} />;
+  return <AccordionPrimitive.Root {...props} className={cx(props, styles.root, overrideSx)} />;
 }
 
 function AccordionItem({ sx: overrideSx, ...props }: AccordionItemProps) {
-  return <AccordionPrimitive.Item {...stylex.props(styles.item, overrideSx)} {...props} />;
+  return <AccordionPrimitive.Item {...props} className={cx(props, styles.item, overrideSx)} />;
 }
 
 function AccordionHeader({ sx: overrideSx, ...props }: AccordionHeaderProps) {
-  return <AccordionPrimitive.Header {...stylex.props(styles.header, overrideSx)} {...props} />;
+  return <AccordionPrimitive.Header {...props} className={cx(props, styles.header, overrideSx)} />;
 }
 
 function AccordionTrigger({ sx: overrideSx, children, ...props }: AccordionTriggerProps) {
   return (
     <AccordionPrimitive.Trigger
-      className={(state) =>
-        stylex.props(
-          styles.trigger,
-          animationStyles.transition,
-          styles.triggerFocusVisible,
-          state.disabled && styles.triggerDisabled,
-          overrideSx,
-        ).className
-      }
       render={(renderProps, state) => (
         <button {...renderProps}>
           {renderProps.children}
@@ -67,6 +59,16 @@ function AccordionTrigger({ sx: overrideSx, children, ...props }: AccordionTrigg
         </button>
       )}
       {...props}
+      className={(state) =>
+        cx(
+          props,
+          styles.trigger,
+          animationStyles.transition,
+          styles.triggerFocusVisible,
+          state.disabled && styles.triggerDisabled,
+          overrideSx,
+        )
+      }
     >
       {children}
     </AccordionPrimitive.Trigger>
@@ -79,8 +81,8 @@ function AccordionPanel({ sx: overrideSx, children, ...props }: AccordionPanelPr
 
   return (
     <AccordionPrimitive.Panel
-      {...stylex.props(styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
       {...props}
+      className={cx(props, styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
     >
       <div {...stylex.props(styles.panelContent)}>{children}</div>
     </AccordionPrimitive.Panel>

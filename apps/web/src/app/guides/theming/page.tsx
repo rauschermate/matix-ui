@@ -40,7 +40,11 @@ export default function ThemingPage() {
           a general styling escape hatch. Generated classes, internal selectors, undocumented CSS
           variables, and DOM structure are not stable override targets. Plain CSS, CSS Modules, and
           Tailwind are therefore not supported component-styling paths. Unstyled composition
-          primitives may still forward native classes when matix does not own their appearance.
+          primitives may still forward native classes when matix does not own their appearance. A
+          class that reaches a styled part anyway, from a{' '}
+          <code className="md-inline-code">render</code> element or a{' '}
+          <code className="md-inline-code">{'{...stylex.props()}'}</code> spread, is added to the
+          part&apos;s own classes. It never replaces them, and the matix value wins a conflict.
         </p>
         <p className="md-p">
           Default components use matix's precompiled styles. Configure the StyleX compiler in your

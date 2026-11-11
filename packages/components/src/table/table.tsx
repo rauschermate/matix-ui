@@ -4,6 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import type { HTMLAttributes, ThHTMLAttributes, TdHTMLAttributes, ReactNode } from 'react';
 import { styles } from './table.styles';
+import { cx } from '../_utils/cx';
 
 // ── Shared prop type ────────────────────────────────────────────────
 
@@ -38,12 +39,13 @@ export function Table({
   return (
     <div {...stylex.props(styles.scroll, contained && styles.contained)}>
       <table
-        {...stylex.props(
+        {...props}
+        className={cx(
+          props,
           styles.table,
           headerVariant === 'plain' && styles.plainHeaders,
           overrideSx,
         )}
-        {...props}
       >
         {caption != null && <caption {...stylex.props(styles.caption)}>{caption}</caption>}
         {children}
@@ -60,7 +62,7 @@ function TableHead({
   ...props
 }: Omit<HTMLAttributes<HTMLTableSectionElement>, 'className' | 'style'> & SxProps) {
   return (
-    <thead {...stylex.props(styles.thead, overrideSx)} {...props}>
+    <thead {...props} className={cx(props, styles.thead, overrideSx)}>
       {children}
     </thead>
   );
@@ -79,7 +81,7 @@ function TableBody({
   ...props
 }: Omit<HTMLAttributes<HTMLTableSectionElement>, 'className'> & SxProps) {
   return (
-    <tbody {...stylex.props(styles.tbody, overrideSx)} {...props}>
+    <tbody {...props} className={cx(props, styles.tbody, overrideSx)}>
       {children}
     </tbody>
   );
@@ -93,7 +95,7 @@ function TableFoot({
   ...props
 }: Omit<HTMLAttributes<HTMLTableSectionElement>, 'className' | 'style'> & SxProps) {
   return (
-    <tfoot {...stylex.props(styles.tfoot, overrideSx)} {...props}>
+    <tfoot {...props} className={cx(props, styles.tfoot, overrideSx)}>
       {children}
     </tfoot>
   );
@@ -116,13 +118,14 @@ function TableRow({
   return (
     <tr
       aria-selected={selected || undefined}
-      {...stylex.props(
+      {...props}
+      className={cx(
+        props,
         styles.tr,
         hoverable && styles.trHoverable,
         selected && styles.trSelected,
         overrideSx,
       )}
-      {...props}
     >
       {children}
     </tr>
@@ -138,7 +141,7 @@ interface TableHeaderProps
 
 function TableHeader({ sortable = false, sx: overrideSx, children, ...props }: TableHeaderProps) {
   return (
-    <th {...stylex.props(styles.th, sortable && styles.thSortable, overrideSx)} {...props}>
+    <th {...props} className={cx(props, styles.th, sortable && styles.thSortable, overrideSx)}>
       {children}
     </th>
   );
@@ -152,7 +155,7 @@ function TableCell({
   ...props
 }: Omit<TdHTMLAttributes<HTMLTableCellElement>, 'className'> & SxProps) {
   return (
-    <td {...stylex.props(styles.td, overrideSx)} {...props}>
+    <td {...props} className={cx(props, styles.td, overrideSx)}>
       {children}
     </td>
   );

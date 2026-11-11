@@ -5,6 +5,7 @@ import { Field as FieldPrimitive } from '@base-ui/react/field';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './field.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -45,8 +46,8 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
     <FieldPrimitive.Root
       ref={ref}
       {...props}
+      className={cx(props, styles.root, overrideSx)}
       invalid={invalid || error != null}
-      className={stylex.props(styles.root, overrideSx).className}
     >
       {label != null && (
         <FieldPrimitive.Label

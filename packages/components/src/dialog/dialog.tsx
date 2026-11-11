@@ -1,12 +1,12 @@
 'use client';
 
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { animationStyles } from '@matix/core/animation/styles';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './dialog.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -43,7 +43,7 @@ function DialogRoot(props: DialogRootProps) {
 }
 
 function DialogTrigger({ sx: overrideSx, ...props }: DialogTriggerProps) {
-  return <DialogPrimitive.Trigger {...(overrideSx ? stylex.props(overrideSx) : {})} {...props} />;
+  return <DialogPrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
 }
 
 function DialogPortal(props: DialogPrimitive.Portal.Props) {
@@ -56,8 +56,13 @@ function DialogBackdrop({ sx: overrideSx, ...props }: DialogBackdropProps) {
 
   return (
     <DialogPrimitive.Backdrop
-      {...stylex.props(styles.backdrop, shouldAnimate && overlayAnimations.backdrop, overrideSx)}
       {...props}
+      className={cx(
+        props,
+        styles.backdrop,
+        shouldAnimate && overlayAnimations.backdrop,
+        overrideSx,
+      )}
     />
   );
 }
@@ -68,8 +73,8 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
 
   return (
     <DialogPrimitive.Popup
-      {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
+      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {children}
     </DialogPrimitive.Popup>
@@ -77,19 +82,19 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
 }
 
 function DialogTitle({ sx: overrideSx, ...props }: DialogTitleProps) {
-  return <DialogPrimitive.Title {...stylex.props(styles.title, overrideSx)} {...props} />;
+  return <DialogPrimitive.Title {...props} className={cx(props, styles.title, overrideSx)} />;
 }
 
 function DialogDescription({ sx: overrideSx, ...props }: DialogDescriptionProps) {
   return (
-    <DialogPrimitive.Description {...stylex.props(styles.description, overrideSx)} {...props} />
+    <DialogPrimitive.Description {...props} className={cx(props, styles.description, overrideSx)} />
   );
 }
 
 function DialogClose({ sx: overrideSx, children, ...props }: DialogCloseProps) {
   if (props.render !== undefined) {
     return (
-      <DialogPrimitive.Close {...(overrideSx ? stylex.props(overrideSx) : {})} {...props}>
+      <DialogPrimitive.Close {...props} className={cx(props, overrideSx)}>
         {children}
       </DialogPrimitive.Close>
     );
@@ -97,15 +102,16 @@ function DialogClose({ sx: overrideSx, children, ...props }: DialogCloseProps) {
   return (
     <DialogPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close dialog' : undefined)}
+      {...props}
       className={() =>
-        stylex.props(
+        cx(
+          props,
           styles.closeButton,
           animationStyles.transition,
           styles.closeButtonFocusVisible,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     >
       {children ?? <XIcon size={14} />}
     </DialogPrimitive.Close>

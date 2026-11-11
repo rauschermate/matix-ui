@@ -7,6 +7,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { ChevronDownIcon, CheckIcon } from '../_icons/icons';
 import { styles } from './combobox.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -77,12 +78,13 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
           placeholder={placeholder}
           {...inputProps}
           className={(state) =>
-            stylex.props(
+            cx(
+              inputProps,
               styles.input,
               state.open && styles.inputOpen,
               animationStyles.transition,
               overrideSx,
-            ).className
+            )
           }
         />
         <ComboboxPrimitive.Trigger

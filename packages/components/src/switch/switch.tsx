@@ -5,6 +5,7 @@ import { Switch as SwitchPrimitive } from '@base-ui/react/switch';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './switch.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -40,12 +41,13 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
         aria-describedby={describedBy}
         {...props}
         className={(state) =>
-          stylex.props(
+          cx(
+            props,
             styles.track,
             state.checked && styles.trackChecked,
             state.disabled && styles.trackDisabled,
             overrideSx,
-          ).className
+          )
         }
       >
         <SwitchPrimitive.Thumb

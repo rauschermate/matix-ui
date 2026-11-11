@@ -7,6 +7,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { MinusIcon, PlusIcon } from '../_icons/icons';
 import { styles } from './number-field.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -28,11 +29,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
   ref,
 ) {
   return (
-    <NumberFieldPrimitive.Root
-      ref={ref}
-      {...props}
-      className={stylex.props(styles.root, overrideSx).className}
-    >
+    <NumberFieldPrimitive.Root ref={ref} {...props} className={cx(props, styles.root, overrideSx)}>
       <NumberFieldPrimitive.Group
         className={() =>
           stylex.props(styles.group, styles.groupFocusVisible, animationStyles.transition).className

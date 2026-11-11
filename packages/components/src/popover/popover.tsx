@@ -1,12 +1,12 @@
 'use client';
 
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { animationStyles } from '@matix/core/animation/styles';
 import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { styles, overlayAnimations } from './popover.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -41,7 +41,7 @@ function PopoverRoot(props: PopoverRootProps) {
 }
 
 function PopoverTrigger({ sx: overrideSx, ...props }: PopoverTriggerProps) {
-  return <PopoverPrimitive.Trigger {...(overrideSx ? stylex.props(overrideSx) : {})} {...props} />;
+  return <PopoverPrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
 }
 
 function PopoverPortal(props: PopoverPrimitive.Portal.Props) {
@@ -49,9 +49,7 @@ function PopoverPortal(props: PopoverPrimitive.Portal.Props) {
 }
 
 function PopoverPositioner(props: PopoverPrimitive.Positioner.Props) {
-  return (
-    <PopoverPrimitive.Positioner className={stylex.props(styles.positioner).className} {...props} />
-  );
+  return <PopoverPrimitive.Positioner {...props} className={cx(props, styles.positioner)} />;
 }
 
 function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: PopoverPopupProps) {
@@ -60,8 +58,8 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
 
   return (
     <PopoverPrimitive.Popup
-      {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
+      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {arrow && <PopoverPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}
@@ -70,39 +68,36 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
 }
 
 function PopoverTitle({ sx: overrideSx, ...props }: PopoverTitleProps) {
-  return <PopoverPrimitive.Title {...stylex.props(styles.title, overrideSx)} {...props} />;
+  return <PopoverPrimitive.Title {...props} className={cx(props, styles.title, overrideSx)} />;
 }
 
 function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProps) {
   return (
-    <PopoverPrimitive.Description {...stylex.props(styles.description, overrideSx)} {...props} />
+    <PopoverPrimitive.Description
+      {...props}
+      className={cx(props, styles.description, overrideSx)}
+    />
   );
 }
 
 // The built-in styles make Close a corner icon button. A `render` element, such
-// as a Button, brings its own styles. Any className, even an empty one, would
-// replace them, so Close passes none.
+// as a Button, brings its own styles, so Close passes only `sx`.
 function PopoverClose({ sx: overrideSx, render, ...props }: PopoverCloseProps) {
   if (render) {
-    return (
-      <PopoverPrimitive.Close
-        render={render}
-        {...(overrideSx ? stylex.props(overrideSx) : {})}
-        {...props}
-      />
-    );
+    return <PopoverPrimitive.Close render={render} {...props} className={cx(props, overrideSx)} />;
   }
   return (
     <PopoverPrimitive.Close
+      {...props}
       className={() =>
-        stylex.props(
+        cx(
+          props,
           styles.closeButton,
           animationStyles.transition,
           styles.closeButtonFocusVisible,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     />
   );
 }

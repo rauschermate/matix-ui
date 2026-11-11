@@ -7,6 +7,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { CheckIcon, MinusIcon } from '../_icons/icons';
 import { styles } from './checkbox.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -34,14 +35,15 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
         disabled={disabled}
         {...props}
         className={(state) =>
-          stylex.props(
+          cx(
+            props,
             styles.checkbox,
             state.checked && !state.indeterminate && styles.checkboxChecked,
             state.indeterminate && styles.checkboxIndeterminate,
             styles.checkboxFocusVisible,
             animationStyles.transition,
             overrideSx,
-          ).className
+          )
         }
       >
         <CheckboxPrimitive.Indicator

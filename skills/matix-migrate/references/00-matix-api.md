@@ -50,13 +50,18 @@ for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-style
 - **No `className`, no `style`** on styled matix surfaces. Exceptions: `Table.Row`,
   `Table.Cell`, `Table.Body` accept `style` for computed values (virtualizers); `Skeleton`
   docs use `style` for width/height. Unstyled composition parts (`Dialog.Trigger`,
-  `Drawer.Trigger`, `Portal`) forward native props.
+  `Drawer.Trigger`, `Portal`) forward native props. A `className` that still reaches a
+  part, from Base UI `render` composition or a `{...stylex.props()}` spread, is added to
+  the part's classes and never replaces them. On a conflict the matix value wins, so use
+  `sx` to override.
 - **Polymorphism** uses Base UI's `render` prop, not `as`/`component`/`asChild`:
   `<Button render={<Link href="/x" />}>Go</Button>`. A `render` element with an `href`
   keeps its link role (no `role="button"`), and Button and IconButton infer
   `nativeButton={false}` for it. `Breadcrumb.Link` takes `render` too (`asChild` is
   deprecated).
   `<Drawer.Trigger render={<Button variant="outline" />}>Open</Drawer.Trigger>`.
+  A part with its own look (`Collapsible.Trigger`, `Dialog.Close`, `Popover.Close`) drops
+  that look when it gets `render`, so the rendered Button keeps its variant.
 - **Controlled and uncontrolled.** Value props follow `value` / `defaultValue` /
   `onValueChange(value)`; open state is `open` / `defaultOpen` / `onOpenChange(open)`;
   booleans are `checked` / `defaultChecked` / `onCheckedChange(checked, event)`.

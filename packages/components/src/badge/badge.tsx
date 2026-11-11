@@ -4,6 +4,7 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './badge.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -40,18 +41,19 @@ export function Badge({
 
   return (
     <span
-      {...stylex.props(
+      // A bare <span> has an implicit `generic` role, on which ARIA disallows
+      // naming — so `aria-label` on an icon-only badge is dropped. `role="img"`
+      // makes the label a valid accessible name (icon itself is aria-hidden).
+      role={iconOnly ? 'img' : undefined}
+      {...rest}
+      className={cx(
+        rest,
         styles.base,
         styles[variant],
         styles[size],
         iconOnly && iconOnlyStyle,
         overrideSx,
       )}
-      // A bare <span> has an implicit `generic` role, on which ARIA disallows
-      // naming — so `aria-label` on an icon-only badge is dropped. `role="img"`
-      // makes the label a valid accessible name (icon itself is aria-hidden).
-      role={iconOnly ? 'img' : undefined}
-      {...rest}
     >
       {icon != null && (
         <span {...stylex.props(styles.icon)} aria-hidden="true">

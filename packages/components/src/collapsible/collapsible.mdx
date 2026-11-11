@@ -31,6 +31,19 @@ Set `defaultOpen` to render the panel expanded on mount.
 </Collapsible.Root>
 ```
 
+## Trigger as a Button
+
+Pass `render` to draw the trigger as another element. The trigger then drops its own text-button look, so the Button keeps its variant and size.
+
+```tsx live
+<Collapsible.Root>
+  <Collapsible.Trigger render={<Button variant="outline" size="sm" />}>
+    Toggle details
+  </Collapsible.Trigger>
+  <Collapsible.Panel>Here is some content that can be shown or hidden.</Collapsible.Panel>
+</Collapsible.Root>
+```
+
 ## Controlled
 
 Use `open` and `onOpenChange` for controlled state.

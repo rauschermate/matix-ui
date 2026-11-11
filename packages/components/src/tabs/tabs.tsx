@@ -2,9 +2,9 @@
 
 // Tabs is a client component but NOT an overlay — no useMatixConfig()
 import { Tabs as TabsPrimitive } from '@base-ui/react/tabs';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { listMarker, styles } from './tabs.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -32,7 +32,7 @@ interface TabPanelProps extends Omit<TabsPrimitive.Panel.Props, 'className'> {
 // ── Sub-components ──────────────────────────────────────────────────
 
 function TabsRoot({ sx: overrideSx, ...props }: TabsRootProps) {
-  return <TabsPrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props} />;
+  return <TabsPrimitive.Root {...props} className={cx(props, styles.root, overrideSx)} />;
 }
 
 function TabsList({
@@ -45,8 +45,14 @@ function TabsList({
     <TabsPrimitive.List
       data-variant={variant}
       activateOnFocus={activateOnFocus}
-      {...stylex.props(listMarker, styles.list, variant === 'pill' && styles.listPill, overrideSx)}
       {...props}
+      className={cx(
+        props,
+        listMarker,
+        styles.list,
+        variant === 'pill' && styles.listPill,
+        overrideSx,
+      )}
     />
   );
 }
@@ -60,23 +66,24 @@ const selectedStyles = {
 function Tab({ variant, sx: overrideSx, ...props }: TabProps) {
   return (
     <TabsPrimitive.Tab
+      {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.tab,
           variant === 'line' && styles.tabLine,
           variant === 'pill' && styles.tabPill,
           state.active && selectedStyles[variant ?? 'inherit'],
           state.disabled && styles.tabDisabled,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     />
   );
 }
 
 function TabPanel({ sx: overrideSx, ...props }: TabPanelProps) {
-  return <TabsPrimitive.Panel {...stylex.props(styles.panel, overrideSx)} {...props} />;
+  return <TabsPrimitive.Panel {...props} className={cx(props, styles.panel, overrideSx)} />;
 }
 
 // ── Compound export ─────────────────────────────────────────────────

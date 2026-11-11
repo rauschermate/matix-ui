@@ -1,11 +1,11 @@
 'use client';
 
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { styles, overlayAnimations } from './tooltip.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -34,9 +34,7 @@ function TooltipPortal(props: TooltipPrimitive.Portal.Props) {
 }
 
 function TooltipPositioner(props: TooltipPrimitive.Positioner.Props) {
-  return (
-    <TooltipPrimitive.Positioner className={stylex.props(styles.positioner).className} {...props} />
-  );
+  return <TooltipPrimitive.Positioner {...props} className={cx(props, styles.positioner)} />;
 }
 
 function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: TooltipPopupProps) {
@@ -45,8 +43,8 @@ function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: Tool
 
   return (
     <TooltipPrimitive.Popup
-      {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
+      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {arrow && <TooltipPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}
