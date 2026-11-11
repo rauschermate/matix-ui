@@ -2,6 +2,8 @@
 
 import { Check, Star } from 'lucide-react';
 import { Badge } from '@matix/components/badge';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function BadgeDefault() {
   return <Badge>Badge</Badge>;
@@ -12,7 +14,7 @@ export const BadgeDefaultCode = `import { Badge } from '@matix/components/badge'
 
 export function BadgeVariants() {
   return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.gap2, layout.items_center)}>
       <Badge variant="solid">Solid</Badge>
       <Badge variant="outline">Outline</Badge>
       <Badge variant="soft">Soft</Badge>
@@ -25,7 +27,7 @@ export const BadgeVariantsCode = `<Badge variant="solid">Solid</Badge>
 
 export function BadgeStatus() {
   return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+    <div {...stylex.props(layout.flex, layout.gap2, layout.items_center, layout.wrap)}>
       <Badge variant="success">Active</Badge>
       <Badge variant="warning">Pending</Badge>
       <Badge variant="destructive">Failed</Badge>
@@ -40,7 +42,7 @@ export const BadgeStatusCode = `<Badge variant="success">Active</Badge>
 
 export function BadgeSizes() {
   return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.gap2, layout.items_center)}>
       <Badge size="sm">Small</Badge>
       <Badge size="md">Medium</Badge>
       <Badge size="lg">Large</Badge>
@@ -53,7 +55,7 @@ export const BadgeSizesCode = `<Badge size="sm">Small</Badge>
 
 export function BadgeWithIcon() {
   return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.gap2, layout.items_center)}>
       <Badge variant="solid" icon={<Check size={12} aria-hidden="true" />}>
         Verified
       </Badge>

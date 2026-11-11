@@ -1,10 +1,12 @@
 'use client';
 
 import { DateRangePicker } from '@matix/components/date-range-picker';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function DateRangePickerDefault() {
   return (
-    <div style={{ width: 300 }}>
+    <div {...stylex.props(layout.w300)}>
       <DateRangePicker aria-label="Trip dates" />
     </div>
   );
@@ -18,7 +20,7 @@ export function DateRangePickerBounded() {
   const minDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const maxDate = new Date(today.getFullYear(), today.getMonth() + 2, today.getDate());
   return (
-    <div style={{ width: 300 }}>
+    <div {...stylex.props(layout.w300)}>
       <DateRangePicker minDate={minDate} maxDate={maxDate} placeholder="Next two months" />
     </div>
   );

@@ -1,12 +1,12 @@
 'use client';
 
 import { AlertBanner } from '@matix/components/alert-banner';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function AlertBannerDefault() {
   return (
-    <div
-      style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 500 }}
-    >
+    <div {...stylex.props(layout.flex, layout.col, layout.gap3, layout.wFull, layout.maxW500)}>
       <AlertBanner variant="info">This is an informational message.</AlertBanner>
       <AlertBanner variant="success">Your changes have been saved.</AlertBanner>
       <AlertBanner variant="warning">Your trial expires in 3 days.</AlertBanner>

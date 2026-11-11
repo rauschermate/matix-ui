@@ -2,10 +2,12 @@
 
 import { Avatar } from '@matix/components/avatar';
 import { avatarStyles } from './avatar.styles';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function AvatarDefault() {
   return (
-    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.gap3, layout.items_center)}>
       <Avatar
         src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
         alt="Mate Rauscher"
@@ -27,7 +29,7 @@ export const AvatarDefaultCode = `import { Avatar } from '@matix/components/avat
 
 export function AvatarSizes() {
   return (
-    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.gap3, layout.items_center)}>
       <Avatar
         size="sm"
         src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
@@ -57,7 +59,7 @@ export const AvatarSizesCode = `import { Avatar } from '@matix/components/avatar
 
 export function AvatarCustomFallback() {
   return (
-    <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.gap3, layout.items_center)}>
       <Avatar fallback="JD" fallbackSx={avatarStyles.muted} />
       <Avatar fallback="MX" sx={avatarStyles.square} fallbackSx={avatarStyles.muted} />
     </div>

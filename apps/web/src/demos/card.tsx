@@ -2,10 +2,12 @@
 
 import { Card } from '@matix/components/card';
 import { Button } from '@matix/components/button';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function CardDefault() {
   return (
-    <div style={{ maxWidth: 380 }}>
+    <div {...stylex.props(layout.maxW380)}>
       <Card>
         <Card.Header>
           <Card.Title>Project Alpha</Card.Title>
@@ -30,8 +32,8 @@ export const CardDefaultCode = `import { Card } from '@matix/components/card';
 
 export function CardVariants() {
   return (
-    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-      <div style={{ width: 200 }}>
+    <div {...stylex.props(layout.flex, layout.gap4, layout.wrap)}>
+      <div {...stylex.props(layout.w200)}>
         <Card variant="default">
           <Card.Header>
             <Card.Title>Default</Card.Title>
@@ -39,7 +41,7 @@ export function CardVariants() {
           <Card.Body>Bordered card</Card.Body>
         </Card>
       </div>
-      <div style={{ width: 200 }}>
+      <div {...stylex.props(layout.w200)}>
         <Card variant="elevated">
           <Card.Header>
             <Card.Title>Elevated</Card.Title>
@@ -47,7 +49,7 @@ export function CardVariants() {
           <Card.Body>Shadow card</Card.Body>
         </Card>
       </div>
-      <div style={{ width: 200 }}>
+      <div {...stylex.props(layout.w200)}>
         <Card variant="ghost">
           <Card.Header>
             <Card.Title>Ghost</Card.Title>
@@ -73,7 +75,7 @@ export const CardVariantsCode = `<Card variant="default">
 
 export function CardStructured() {
   return (
-    <div style={{ maxWidth: 400 }}>
+    <div {...stylex.props(layout.maxW400)}>
       <Card>
         <Card.Header>
           <Card.Title>Team Settings</Card.Title>
@@ -108,7 +110,7 @@ export const CardStructuredCode = `<Card>
 
 export function CardWithAction() {
   return (
-    <div style={{ maxWidth: 400 }}>
+    <div {...stylex.props(layout.maxW400)}>
       <Card>
         <Card.Header>
           <Card.Title as="h2">Billing</Card.Title>
@@ -137,7 +139,7 @@ export const CardWithActionCode = `<Card>
 
 export function CardNoDividers() {
   return (
-    <div style={{ maxWidth: 400 }}>
+    <div {...stylex.props(layout.maxW400)}>
       <Card>
         <Card.Header divider={false}>
           <Card.Title>Invite a teammate</Card.Title>

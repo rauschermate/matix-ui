@@ -1,26 +1,37 @@
 'use client';
 
 import { ScrollArea } from '@matix/components/scroll-area';
+import * as stylex from '@stylexjs/stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+
+const styles = stylex.create({
+  frame: {
+    height: 200,
+    width: 300,
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: 'var(--border)',
+    borderRadius: 8,
+    overflow: 'hidden',
+  },
+  content: { padding: spacing['4'] },
+  row: {
+    fontSize: 13,
+    paddingBlock: spacing['1.5'],
+    borderBottomWidth: 1,
+    borderBottomStyle: 'solid',
+    borderBottomColor: 'var(--border)',
+  },
+});
 
 export function ScrollAreaDefault() {
   return (
-    <div
-      style={{
-        height: 200,
-        width: 300,
-        border: '1px solid var(--border)',
-        borderRadius: 8,
-        overflow: 'hidden',
-      }}
-    >
+    <div {...stylex.props(styles.frame)}>
       <ScrollArea.Root>
         <ScrollArea.Viewport>
-          <div style={{ padding: 16 }}>
+          <div {...stylex.props(styles.content)}>
             {Array.from({ length: 20 }, (_, i) => (
-              <p
-                key={i}
-                style={{ fontSize: 13, padding: '6px 0', borderBottom: '1px solid var(--border)' }}
-              >
+              <p key={i} {...stylex.props(styles.row)}>
                 Item {i + 1}
               </p>
             ))}

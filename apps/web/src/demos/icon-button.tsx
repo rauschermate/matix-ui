@@ -2,6 +2,8 @@
 
 import { Plus, ArrowRight, Trash2, Star, Bell, Inbox } from 'lucide-react';
 import { IconButton } from '@matix/components/icon-button';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function IconButtonUsage() {
   return (
@@ -19,7 +21,7 @@ import { IconButton } from '@matix/components/icon-button';
 
 export function IconButtonVariants() {
   return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+    <div {...stylex.props(layout.flex, layout.gap2, layout.items_center, layout.wrap)}>
       <IconButton variant="solid" aria-label="Add item">
         <Plus size="1em" aria-hidden="true" />
       </IconButton>
@@ -53,7 +55,7 @@ import { IconButton } from '@matix/components/icon-button';
 
 export function IconButtonSizes() {
   return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.gap2, layout.items_center)}>
       <IconButton size="xs" aria-label="Delete">
         <Trash2 size="1em" aria-hidden="true" />
       </IconButton>
@@ -80,7 +82,7 @@ export const IconButtonSizesCode = `<IconButton size="xs" aria-label="Delete">
 
 export function IconButtonDisabled() {
   return (
-    <div style={{ display: 'flex', gap: 8 }}>
+    <div {...stylex.props(layout.flex, layout.gap2)}>
       <IconButton variant="solid" disabled aria-label="Favorite">
         <Star size="1em" aria-hidden="true" />
       </IconButton>
@@ -101,7 +103,7 @@ export const IconButtonDisabledCode = `<IconButton variant="solid" disabled aria
 
 export function IconButtonCount() {
   return (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.gap4, layout.items_center)}>
       <IconButton aria-label="Notifications, 3 unread" count={3}>
         <Bell size="1em" aria-hidden="true" />
       </IconButton>
