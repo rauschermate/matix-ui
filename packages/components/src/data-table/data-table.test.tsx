@@ -1,4 +1,5 @@
-import { render, screen } from '../test-utils';
+import * as stylex from '@stylexjs/stylex';
+import { atomicClass, render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import {
@@ -10,6 +11,11 @@ import {
 import { flexRender } from '@tanstack/react-table';
 import { DataTable } from './data-table';
 import { Table } from '../table';
+
+const probe = stylex.create({
+  start: { textAlign: 'start' },
+  end: { textAlign: 'end' },
+});
 
 interface Person {
   id: number;
@@ -197,6 +203,24 @@ describe('DataTable options', () => {
     expect(th('Role').className).not.toBe(th('Name').className);
     const alice = screen.getByText('Alice').closest('td')!;
     expect(screen.getByText('Engineer').closest('td')!.className).not.toBe(alice.className);
+  });
+
+  // Breakathlon 28: a site rule `td { text-align: center }` moved body cells.
+  it('starts body cells at the start edge unless column meta aligns them', () => {
+    const alignColumns: ColumnDef<Person>[] = [
+      { accessorKey: 'name', header: 'Name' },
+      { accessorKey: 'role', header: 'Role', meta: { align: 'end' } },
+    ];
+    function Aligned() {
+      const t = useReactTable({ data, columns: alignColumns, getCoreRowModel: getCoreRowModel() });
+      return <DataTable table={t} />;
+    }
+    render(<Aligned />);
+    const alice = screen.getByText('Alice').closest('td')!;
+    const engineer = screen.getByText('Engineer').closest('td')!;
+    expect(alice).toHaveClass(atomicClass(probe.start));
+    expect(engineer).toHaveClass(atomicClass(probe.end));
+    expect(engineer).not.toHaveClass(atomicClass(probe.start));
   });
 
   it('passes tableProps to the Table', () => {
