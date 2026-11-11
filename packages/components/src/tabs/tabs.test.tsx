@@ -103,6 +103,30 @@ describe('Tabs orientation', () => {
     );
     expect(screen.getByRole('tablist')).toHaveAttribute('aria-orientation', 'vertical');
   });
+
+  it('styles every part for the vertical layout', () => {
+    const parts = (orientation: 'horizontal' | 'vertical') => {
+      const { container, unmount } = render(
+        <Tabs.Root defaultValue="one" orientation={orientation}>
+          <Tabs.List>
+            <Tabs.Tab value="one">One</Tabs.Tab>
+          </Tabs.List>
+          <Tabs.Panel value="one">Panel one</Tabs.Panel>
+        </Tabs.Root>,
+      );
+      const root = container.firstElementChild as HTMLElement;
+      const classes = [
+        root.className,
+        screen.getByRole('tablist').className,
+        screen.getByRole('tab').className,
+        screen.getByRole('tabpanel').className,
+      ];
+      unmount();
+      return classes;
+    };
+    const horizontal = parts('horizontal');
+    parts('vertical').forEach((className, i) => expect(className).not.toBe(horizontal[i]));
+  });
 });
 
 describe('Tabs activation', () => {
