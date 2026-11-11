@@ -16,12 +16,14 @@ export const styles = stylex.create({
     flexShrink: 0,
   },
 
+  // The rotation is the message, so reduced motion slows it instead of
+  // stopping it: a still arc reads as a broken icon.
   svg: {
-    animationName: {
-      default: spin,
-      [NO_MOTION]: 'none',
+    animationName: spin,
+    animationDuration: {
+      default: '0.75s',
+      [NO_MOTION]: '1.5s',
     },
-    animationDuration: '0.75s',
     animationTimingFunction: 'linear',
     animationIterationCount: 'infinite',
   },

@@ -93,5 +93,6 @@ const custom = stylex.create({
 - `Code` renders an inline `<code>` element. Screen readers announce it as code when they encounter it in prose.
 - `Code.Block` renders a `<pre>` wrapping a `<code>` element, preserving whitespace and formatting.
 - Neither component adds ARIA roles — the semantic HTML elements provide sufficient meaning.
+- Both set `dir="ltr"`, so code reads left to right on an RTL page. Pass `dir` to change it.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

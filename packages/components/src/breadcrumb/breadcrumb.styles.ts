@@ -4,6 +4,11 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
+// Consumer CSS tooling lowers `:dir(rtl)` to a `:lang()` list for older
+// targets, which ignores the `dir` attribute. An ancestor attribute test works
+// everywhere.
+const RTL = ':is([dir="rtl"], [dir="rtl"] *)';
+
 export const styles = stylex.create({
   root: {
     fontSize: fontSize.sm,
@@ -22,10 +27,12 @@ export const styles = stylex.create({
     wordBreak: 'break-word',
   },
 
+  // Content sites style every `li`; the gap does the spacing here.
   item: {
     display: 'inline-flex',
     alignItems: 'center',
     gap: spacing['1.5'],
+    margin: '0px',
   },
 
   link: {
@@ -42,8 +49,10 @@ export const styles = stylex.create({
     ':hover': {
       color: colors.fgBase,
     },
+    // The transparent outline is the ring in forced colors. See Button.
     ':focus-visible': {
       boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+      outline: '2px solid transparent',
     },
   },
 
@@ -58,6 +67,7 @@ export const styles = stylex.create({
   separator: {
     display: 'inline-flex',
     alignItems: 'center',
+    margin: '0px',
     color: colors.fgMuted,
     userSelect: 'none',
   },
@@ -65,6 +75,7 @@ export const styles = stylex.create({
   // A block icon stays centred if an `sx` replaces the separator's display.
   separatorIcon: {
     display: 'block',
+    transform: { default: 'none', [RTL]: 'scaleX(-1)' },
   },
 
   separatorDefault: {

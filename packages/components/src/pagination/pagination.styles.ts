@@ -4,6 +4,9 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
+// `:dir(rtl)` does not survive consumer CSS tooling. See Breadcrumb.
+const RTL = ':is([dir="rtl"], [dir="rtl"] *)';
+
 export const styles = stylex.create({
   root: {
     display: 'flex',
@@ -13,15 +16,19 @@ export const styles = stylex.create({
 
   list: {
     display: 'flex',
+    flexWrap: 'wrap',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: spacing['1'],
     margin: '0px',
     paddingInlineStart: '0px',
     listStyle: 'none',
   },
 
+  // Content sites style every `li`; the gap does the spacing here.
   item: {
     display: 'inline-flex',
+    margin: '0px',
   },
 
   link: {
@@ -51,12 +58,16 @@ export const styles = stylex.create({
     transitionProperty: 'background-color, color',
     transitionDuration: '100ms',
     transitionTimingFunction: 'ease',
+    // The transparent outline is the ring in forced colors. See Button.
     ':focus-visible': {
       boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+      outline: '2px solid transparent',
     },
   },
 
+  // Opts out of the forced-colors backplate, which hides HighlightText. See Button.
   linkActive: {
+    forcedColorAdjust: 'none',
     backgroundColor: colors.primary,
     color: colors.onPrimary,
     ':hover': {
@@ -84,8 +95,7 @@ export const styles = stylex.create({
   },
 
   icon: {
-    width: '14px',
-    height: '14px',
     flexShrink: 0,
+    transform: { default: 'none', [RTL]: 'scaleX(-1)' },
   },
 });

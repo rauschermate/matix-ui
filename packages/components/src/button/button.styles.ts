@@ -5,6 +5,8 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
+const HC = '@media (forced-colors: active)';
+
 export const styles = stylex.create({
   // Theme-driven visual hooks. Themes set the `--mtx-btn-*` custom properties on
   // `:root[data-theme="..."]`; the component consumes them with safe fallbacks
@@ -27,7 +29,9 @@ export const styles = stylex.create({
     userSelect: 'none',
     whiteSpace: 'nowrap',
     textDecoration: 'none',
-    outline: 'none',
+    // Forced colors removes box shadows but paints a transparent outline in a
+    // system colour, so the outline is the focus ring there.
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     WebkitTapHighlightColor: 'transparent',
     backgroundImage: {
       default: `var(${hooks.btnImage}, none)`,
@@ -52,13 +56,23 @@ export const styles = stylex.create({
       default: `var(${hooks.btnBackdropFilter}, none)`,
       ':hover': `var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none))`,
     },
+    // A pseudo block compiles to its own key, so a variant's boxShadow does not
+    // replace the focus ring.
+    ':focus-visible': {
+      boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+    },
   },
 
   // ── Variants ──
   // Solid states fall back to the solid rest hook BEFORE the base state hook: a
   // theme that styles solid on its own (Clay, Skeuomorphic) keeps its states in
   // that family, and a theme that only sets base hooks (Modern) still gets them.
+  // Forced colors paints a Canvas backplate behind text, and HighlightText on
+  // that backplate disappears. The fill tokens are already system colours, so
+  // solid fills opt out and keep the Highlight / HighlightText pair. A theme
+  // image would then cover the fill, so forced colors drops it.
   solid: {
+    forcedColorAdjust: 'none',
     backgroundColor: {
       default: colors.primary,
       ':hover': colors.primaryHover,
@@ -69,6 +83,7 @@ export const styles = stylex.create({
       default: `var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none))`,
       ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none))))`,
       ':active': `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImageActive}, var(${hooks.btnImage}, none))))`,
+      [HC]: 'none',
     },
     boxShadow: {
       default: `var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none))`,
@@ -162,8 +177,6 @@ export const styles = stylex.create({
     backdropFilter: `var(${hooks.btnLinkBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
     WebkitBackdropFilter: `var(${hooks.btnLinkBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
     color: `var(${hooks.btnLinkColor}, ${String(colors.primary)})`,
-    paddingBlock: '0px',
-    paddingInline: '0px',
     borderRadius: '0px',
     textDecoration: {
       default: `var(${hooks.btnLinkDecoration}, none)`,
@@ -180,6 +193,7 @@ export const styles = stylex.create({
   // rest hook: a theme that sets only --mtx-btn-destructive-bg must not flip
   // to the solid token on hover.
   destructive: {
+    forcedColorAdjust: 'none',
     backgroundColor: {
       default: `var(${hooks.btnDestructiveBg}, ${String(colors.destructive)})`,
       ':hover': `var(${hooks.btnDestructiveBgHover}, var(${hooks.btnDestructiveBg}, ${String(colors.destructiveHover)}))`,
@@ -189,6 +203,7 @@ export const styles = stylex.create({
       default: `var(${hooks.btnDestructiveImage}, var(${hooks.btnImage}, none))`,
       ':hover': `var(${hooks.btnDestructiveImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
       ':active': `var(${hooks.btnDestructiveImage}, var(${hooks.btnImageActive}, var(${hooks.btnImage}, none)))`,
+      [HC]: 'none',
     },
     boxShadow: {
       default: `var(${hooks.btnDestructiveShadow}, var(${hooks.btnShadow}, none))`,
@@ -242,10 +257,5 @@ export const styles = stylex.create({
     opacity: 0.5,
     cursor: 'not-allowed',
     pointerEvents: 'none',
-  },
-  focusVisible: {
-    ':focus-visible': {
-      boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
-    },
   },
 });

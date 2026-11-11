@@ -38,7 +38,11 @@ const blockSizeStyles = {
 
 export function Code({ children, size = 'md', sx: overrideSx, ...props }: CodeProps) {
   return (
-    <code {...props} className={cx(props, styles.inline, inlineSizeStyles[size], overrideSx)}>
+    <code
+      dir="ltr"
+      {...props}
+      className={cx(props, styles.inline, inlineSizeStyles[size], overrideSx)}
+    >
       {children}
     </code>
   );
@@ -49,7 +53,7 @@ export function Code({ children, size = 'md', sx: overrideSx, ...props }: CodePr
 
 function CodeBlock({ children, size = 'md', sx: overrideSx, ...props }: PreProps) {
   return (
-    <pre {...props} className={cx(props, styles.pre, overrideSx)}>
+    <pre dir="ltr" {...props} className={cx(props, styles.pre, overrideSx)}>
       <code {...stylex.props(styles.block, blockSizeStyles[size])}>{children}</code>
     </pre>
   );

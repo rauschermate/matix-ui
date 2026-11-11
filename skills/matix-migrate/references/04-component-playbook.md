@@ -103,7 +103,7 @@ width: px }) })` then `sx={styles.w(width)}`. `Table.Row`/`Cell`/`Body` also acc
   `onOpenChange` → `onOpenChange(open)`; call the old `onClose` when `open === false`.
 - `defaultOpen`, `defaultValue`, `defaultChecked` keep their names.
 - Index-based APIs (Chakra tabs, Bootstrap `eventKey`) → matix `Tabs` string values;
-  string-keyed accordions (shadcn, Mantine, Radix) → matix `Accordion` **index arrays**.
+  string-keyed accordions (shadcn, Mantine, Radix) → matix `Accordion` **string `value` arrays** (give each `Accordion.Item` a `value`).
 - Loading states (`loading`, `isLoading`) → `disabled` plus a `<Spinner size="sm" />`
   child before the label.
 

@@ -4,6 +4,7 @@
 // renders `active` on whichever item represents the current page. Each item
 // is a link so it's server-renderable, shareable, and works without JS.
 
+import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import type { HTMLAttributes, AnchorHTMLAttributes, LiHTMLAttributes } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
@@ -107,7 +108,7 @@ function PaginationPrevious({
       href={disabled ? undefined : props.href}
       tabIndex={disabled ? -1 : props.tabIndex}
     >
-      <ChevronLeftIcon size={14} />
+      <ChevronLeftIcon size={14} {...stylex.props(styles.icon)} />
       {children ?? 'Previous'}
     </a>
   );
@@ -135,7 +136,7 @@ function PaginationNext({
       tabIndex={disabled ? -1 : props.tabIndex}
     >
       {children ?? 'Next'}
-      <ChevronRightIcon size={14} />
+      <ChevronRightIcon size={14} {...stylex.props(styles.icon)} />
     </a>
   );
 }

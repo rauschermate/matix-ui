@@ -5,6 +5,8 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize } from '@matix/tokens/typography.stylex';
 
+const HC = '@media (forced-colors: active)';
+
 export const styles = stylex.create({
   root: {
     position: 'relative',
@@ -47,6 +49,8 @@ export const styles = stylex.create({
     boxShadow: `var(${hooks.sliderTrackShadow}, none)`,
     borderRadius: radii.full,
     overflow: 'hidden',
+    // Forced colors drops the track fill; an edge shows the full range.
+    outline: { default: null, [HC]: '1px solid' },
   },
 
   trackVertical: {
@@ -71,12 +75,15 @@ export const styles = stylex.create({
     borderWidth: '2px',
     borderStyle: 'solid',
     borderColor: colors.primary,
-    outline: 'none',
+    // Focus lands on the range input inside the thumb, not on the thumb. The
+    // transparent outline is the ring in forced colors.
+    outline: { default: 'none', ':has(:focus-visible)': '2px solid transparent' },
+    outlineOffset: '2px',
     cursor: 'pointer',
     backgroundImage: `var(${hooks.sliderThumbImage}, none)`,
     boxShadow: {
       default: `var(${hooks.sliderThumbShadow}, 0 1px 3px rgba(0,0,0,0.15))`,
-      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+      ':has(:focus-visible)': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
     transitionProperty: 'box-shadow',
     transitionDuration: '150ms',

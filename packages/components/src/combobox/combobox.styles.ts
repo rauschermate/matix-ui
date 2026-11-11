@@ -59,6 +59,7 @@ export const styles = stylex.create({
   },
 
   trigger: {
+    fontFamily: 'inherit',
     position: 'absolute',
     insetInlineEnd: spacing['2.5'],
     display: 'flex',

@@ -31,6 +31,7 @@ export const styles = stylex.create({
   },
 
   trigger: {
+    fontFamily: 'inherit',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -53,11 +54,14 @@ export const styles = stylex.create({
     gap: spacing['2'],
   },
 
+  // The transparent outline is the ring in forced colors. See Button.
   triggerFocusVisible: {
     boxShadow: {
       default: null,
       ':focus-visible': `inset 0 0 0 2px ${String(colors.borderFocus)}`,
     },
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '-2px',
   },
 
   triggerDisabled: {

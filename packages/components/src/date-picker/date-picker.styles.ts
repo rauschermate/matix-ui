@@ -11,6 +11,7 @@ export const styles = stylex.create({
   },
 
   trigger: {
+    fontFamily: 'inherit',
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'space-between',

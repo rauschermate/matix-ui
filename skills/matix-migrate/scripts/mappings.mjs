@@ -131,7 +131,7 @@ export const GENERIC = {
 export const MAPPINGS = {
   // keyed by components/ui/<slug>
   shadcn: {
-    accordion: 'Accordion (index arrays)',
+    accordion: 'Accordion (string value arrays)',
     alert: 'AlertBanner',
     'alert-dialog': 'AlertDialog',
     'aspect-ratio': 'sx aspectRatio',
