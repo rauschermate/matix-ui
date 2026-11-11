@@ -90,7 +90,11 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           )
         }
       >
-        <SelectPrimitive.Value>
+        <SelectPrimitive.Value
+          className={(state) =>
+            stylex.props(styles.value, state.placeholder && styles.valuePlaceholder).className
+          }
+        >
           {(value: string | null) => (value == null ? placeholder : labelFor(value))}
         </SelectPrimitive.Value>
         <span {...stylex.props(styles.icon)}>

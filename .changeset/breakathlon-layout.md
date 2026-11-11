@@ -12,3 +12,6 @@ Tabs.Tab shows a focus ring, inherits the font, and has no underline as a link.
 
 Menu.Popup scrolls inside the available height. Menu.Item has no underline as a
 link.
+
+Select mutes its placeholder, keeps a long value on one line with an ellipsis,
+and has an explicit height like Input.
