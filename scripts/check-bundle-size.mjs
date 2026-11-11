@@ -2,7 +2,7 @@
 
 import { readdir, readFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 
 const COMPONENT_BUDGET = 5 * 1024; // 5KB gzipped per component (hard budget)
 const CORE_BUDGET = 2.5 * 1024; // all of @matix/core; components only pull the ~0.9KB animation chunk
@@ -16,6 +16,11 @@ const BUDGET_EXCEPTIONS = {
   'date-picker': 7 * 1024,
   'date-range-picker': 6.5 * 1024,
 };
+// The budgets count only our files, so they miss Base UI code that the app
+// bundler keeps. If a chunk that uses a Base UI namespace exports more than one
+// binding, Turbopack bundles the whole namespace: Menu grew by 10 KB this way.
+// These chunks had several exports before the check; shrink this list.
+const MULTI_EXPORT_CHUNKS = new Set(['radio-group', 'select', 'toast']);
 const COMPONENTS_DIST = 'packages/components/dist';
 const CORE_DIST = 'packages/core/dist';
 const CHARTS_DIST = 'packages/charts/dist';
@@ -97,6 +102,23 @@ async function main() {
       `${over ? '❌ OVER' : '✅'} ${name}: ${kb(size)} gzipped (${files.size} files)${note}`,
     );
     if (over) failed = true;
+  }
+
+  for (const file of libraryFiles) {
+    if (dirname(file) !== resolve(COMPONENTS_DIST)) continue;
+    const chunk = basename(file);
+    if ([...MULTI_EXPORT_CHUNKS].some((name) => chunk.startsWith(`${name}-`))) continue;
+    const code = await readFile(file, 'utf8');
+    if (!code.includes('@base-ui/react/')) continue;
+    const exported =
+      code
+        .match(/export\{[^}]*\}/g)
+        ?.at(-1)
+        ?.split(',').length ?? 0;
+    if (exported > 1) {
+      console.log(`❌ ${chunk} exports ${exported} bindings; alias the parts in the entry`);
+      failed = true;
+    }
   }
 
   const librarySize = await gzipped(libraryFiles);

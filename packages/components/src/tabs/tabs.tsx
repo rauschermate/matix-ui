@@ -87,6 +87,3 @@ export const Tabs = {
   Tab,
   Panel: TabPanel,
 };
-
-// Named parts: React Server Components cannot read `Tabs.Root` from a client reference.
-export { TabsRoot, TabsList, Tab as TabsTab, TabPanel as TabsPanel };

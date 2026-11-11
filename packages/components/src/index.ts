@@ -2,6 +2,10 @@
 // Prefer per-component imports for tree-shaking:
 //   import { Button } from '@matix/components/button';
 
+// Compound parts alias the object, like the component entries do. A re-export from
+// './menu' would put the aliases in the shared chunk, and Turbopack then bundles
+// Base UI's whole namespace.
+
 // Priority 1 — Foundation
 export { Button } from './button';
 export { IconButton } from './icon-button';
@@ -39,107 +43,108 @@ export { Code } from './code';
 // Priority 3 — Overlay & Navigation
 export { Calendar } from './calendar';
 export { DatePicker } from './date-picker';
-export {
-  Dialog,
-  DialogRoot,
-  DialogTrigger,
-  DialogPortal,
-  DialogBackdrop,
-  DialogPopup,
-  DialogTitle,
-  DialogDescription,
-  DialogClose,
-} from './dialog';
-export {
-  AlertDialog,
-  AlertDialogRoot,
-  AlertDialogTrigger,
-  AlertDialogPortal,
-  AlertDialogBackdrop,
-  AlertDialogPopup,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogClose,
-  AlertDialogActions,
-} from './alert-dialog';
-export {
-  Drawer,
-  DrawerRoot,
-  DrawerTrigger,
-  DrawerPortal,
-  DrawerBackdrop,
-  DrawerPopup,
-  DrawerTitle,
-  DrawerDescription,
-  DrawerClose,
-} from './drawer';
-export {
-  Popover,
-  PopoverRoot,
-  PopoverTrigger,
-  PopoverPortal,
-  PopoverPositioner,
-  PopoverPopup,
-  PopoverTitle,
-  PopoverDescription,
-  PopoverClose,
-} from './popover';
-export {
-  Tooltip,
-  TooltipRoot,
-  TooltipTrigger,
-  TooltipPortal,
-  TooltipPositioner,
-  TooltipPopup,
-} from './tooltip';
-export {
-  Menu,
-  MenuRoot,
-  MenuTrigger,
-  MenuPortal,
-  MenuPositioner,
-  MenuPopup,
-  MenuItem,
-  MenuSeparator,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuSubmenuTrigger,
-  MenuCheckboxItem,
-  MenuCheckboxItemIndicator,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuRadioItemIndicator,
-} from './menu';
-export { Tabs, TabsRoot, TabsList, TabsTab, TabsPanel } from './tabs';
-export {
-  Accordion,
-  AccordionRoot,
-  AccordionItem,
-  AccordionHeader,
-  AccordionTrigger,
-  AccordionPanel,
-} from './accordion';
+import { Dialog } from './dialog/dialog';
+export { Dialog };
+export const DialogRoot: typeof Dialog.Root = Dialog.Root;
+export const DialogTrigger: typeof Dialog.Trigger = Dialog.Trigger;
+export const DialogPortal: typeof Dialog.Portal = Dialog.Portal;
+export const DialogBackdrop: typeof Dialog.Backdrop = Dialog.Backdrop;
+export const DialogPopup: typeof Dialog.Popup = Dialog.Popup;
+export const DialogTitle: typeof Dialog.Title = Dialog.Title;
+export const DialogDescription: typeof Dialog.Description = Dialog.Description;
+export const DialogClose: typeof Dialog.Close = Dialog.Close;
+import { AlertDialog } from './alert-dialog/alert-dialog';
+export { AlertDialog };
+export const AlertDialogRoot: typeof AlertDialog.Root = AlertDialog.Root;
+export const AlertDialogTrigger: typeof AlertDialog.Trigger = AlertDialog.Trigger;
+export const AlertDialogPortal: typeof AlertDialog.Portal = AlertDialog.Portal;
+export const AlertDialogBackdrop: typeof AlertDialog.Backdrop = AlertDialog.Backdrop;
+export const AlertDialogPopup: typeof AlertDialog.Popup = AlertDialog.Popup;
+export const AlertDialogTitle: typeof AlertDialog.Title = AlertDialog.Title;
+export const AlertDialogDescription: typeof AlertDialog.Description = AlertDialog.Description;
+export const AlertDialogClose: typeof AlertDialog.Close = AlertDialog.Close;
+export const AlertDialogActions: typeof AlertDialog.Actions = AlertDialog.Actions;
+import { Drawer } from './drawer/drawer';
+export { Drawer };
+export const DrawerRoot: typeof Drawer.Root = Drawer.Root;
+export const DrawerTrigger: typeof Drawer.Trigger = Drawer.Trigger;
+export const DrawerPortal: typeof Drawer.Portal = Drawer.Portal;
+export const DrawerBackdrop: typeof Drawer.Backdrop = Drawer.Backdrop;
+export const DrawerPopup: typeof Drawer.Popup = Drawer.Popup;
+export const DrawerTitle: typeof Drawer.Title = Drawer.Title;
+export const DrawerDescription: typeof Drawer.Description = Drawer.Description;
+export const DrawerClose: typeof Drawer.Close = Drawer.Close;
+import { Popover } from './popover/popover';
+export { Popover };
+export const PopoverRoot: typeof Popover.Root = Popover.Root;
+export const PopoverTrigger: typeof Popover.Trigger = Popover.Trigger;
+export const PopoverPortal: typeof Popover.Portal = Popover.Portal;
+export const PopoverPositioner: typeof Popover.Positioner = Popover.Positioner;
+export const PopoverPopup: typeof Popover.Popup = Popover.Popup;
+export const PopoverTitle: typeof Popover.Title = Popover.Title;
+export const PopoverDescription: typeof Popover.Description = Popover.Description;
+export const PopoverClose: typeof Popover.Close = Popover.Close;
+import { Tooltip } from './tooltip/tooltip';
+export { Tooltip };
+export const TooltipRoot: typeof Tooltip.Root = Tooltip.Root;
+export const TooltipTrigger: typeof Tooltip.Trigger = Tooltip.Trigger;
+export const TooltipPortal: typeof Tooltip.Portal = Tooltip.Portal;
+export const TooltipPositioner: typeof Tooltip.Positioner = Tooltip.Positioner;
+export const TooltipPopup: typeof Tooltip.Popup = Tooltip.Popup;
+import { Menu } from './menu/menu';
+export { Menu };
+export const MenuRoot: typeof Menu.Root = Menu.Root;
+export const MenuTrigger: typeof Menu.Trigger = Menu.Trigger;
+export const MenuPortal: typeof Menu.Portal = Menu.Portal;
+export const MenuPositioner: typeof Menu.Positioner = Menu.Positioner;
+export const MenuPopup: typeof Menu.Popup = Menu.Popup;
+export const MenuItem: typeof Menu.Item = Menu.Item;
+export const MenuSeparator: typeof Menu.Separator = Menu.Separator;
+export const MenuGroup: typeof Menu.Group = Menu.Group;
+export const MenuGroupLabel: typeof Menu.GroupLabel = Menu.GroupLabel;
+export const MenuSubmenuTrigger: typeof Menu.SubmenuTrigger = Menu.SubmenuTrigger;
+export const MenuCheckboxItem: typeof Menu.CheckboxItem = Menu.CheckboxItem;
+export const MenuCheckboxItemIndicator: typeof Menu.CheckboxItemIndicator =
+  Menu.CheckboxItemIndicator;
+export const MenuRadioGroup: typeof Menu.RadioGroup = Menu.RadioGroup;
+export const MenuRadioItem: typeof Menu.RadioItem = Menu.RadioItem;
+export const MenuRadioItemIndicator: typeof Menu.RadioItemIndicator = Menu.RadioItemIndicator;
+import { Tabs } from './tabs/tabs';
+export { Tabs };
+export const TabsRoot: typeof Tabs.Root = Tabs.Root;
+export const TabsList: typeof Tabs.List = Tabs.List;
+export const TabsTab: typeof Tabs.Tab = Tabs.Tab;
+export const TabsPanel: typeof Tabs.Panel = Tabs.Panel;
+import { Accordion } from './accordion/accordion';
+export { Accordion };
+export const AccordionRoot: typeof Accordion.Root = Accordion.Root;
+export const AccordionItem: typeof Accordion.Item = Accordion.Item;
+export const AccordionHeader: typeof Accordion.Header = Accordion.Header;
+export const AccordionTrigger: typeof Accordion.Trigger = Accordion.Trigger;
+export const AccordionPanel: typeof Accordion.Panel = Accordion.Panel;
 export { Breadcrumb } from './breadcrumb';
-export {
-  NavigationMenu,
-  NavigationMenuRoot,
-  NavigationMenuList,
-  NavigationMenuItem,
-  NavigationMenuTrigger,
-  NavigationMenuContent,
-  NavigationMenuLink,
-  NavigationMenuPortal,
-  NavigationMenuPositioner,
-  NavigationMenuPopup,
-  NavigationMenuViewport,
-} from './navigation-menu';
+import { NavigationMenu } from './navigation-menu/navigation-menu';
+export { NavigationMenu };
+export const NavigationMenuRoot: typeof NavigationMenu.Root = NavigationMenu.Root;
+export const NavigationMenuList: typeof NavigationMenu.List = NavigationMenu.List;
+export const NavigationMenuItem: typeof NavigationMenu.Item = NavigationMenu.Item;
+export const NavigationMenuTrigger: typeof NavigationMenu.Trigger = NavigationMenu.Trigger;
+export const NavigationMenuContent: typeof NavigationMenu.Content = NavigationMenu.Content;
+export const NavigationMenuLink: typeof NavigationMenu.Link = NavigationMenu.Link;
+export const NavigationMenuPortal: typeof NavigationMenu.Portal = NavigationMenu.Portal;
+export const NavigationMenuPositioner: typeof NavigationMenu.Positioner = NavigationMenu.Positioner;
+export const NavigationMenuPopup: typeof NavigationMenu.Popup = NavigationMenu.Popup;
+export const NavigationMenuViewport: typeof NavigationMenu.Viewport = NavigationMenu.Viewport;
 export { Pagination } from './pagination';
-export { Collapsible, CollapsibleRoot, CollapsibleTrigger, CollapsiblePanel } from './collapsible';
-export {
-  ScrollArea,
-  ScrollAreaRoot,
-  ScrollAreaViewport,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-  ScrollAreaCorner,
-} from './scroll-area';
+import { Collapsible } from './collapsible/collapsible';
+export { Collapsible };
+export const CollapsibleRoot: typeof Collapsible.Root = Collapsible.Root;
+export const CollapsibleTrigger: typeof Collapsible.Trigger = Collapsible.Trigger;
+export const CollapsiblePanel: typeof Collapsible.Panel = Collapsible.Panel;
+import { ScrollArea } from './scroll-area/scroll-area';
+export { ScrollArea };
+export const ScrollAreaRoot: typeof ScrollArea.Root = ScrollArea.Root;
+export const ScrollAreaViewport: typeof ScrollArea.Viewport = ScrollArea.Viewport;
+export const ScrollAreaScrollbar: typeof ScrollArea.Scrollbar = ScrollArea.Scrollbar;
+export const ScrollAreaThumb: typeof ScrollArea.Thumb = ScrollArea.Thumb;
+export const ScrollAreaCorner: typeof ScrollArea.Corner = ScrollArea.Corner;

@@ -136,16 +136,3 @@ export const AlertDialog = {
   Close: AlertDialogClose,
   Actions: AlertDialogActions,
 };
-
-// Named parts: React Server Components cannot read `AlertDialog.Root` from a client reference.
-export {
-  AlertDialogRoot,
-  AlertDialogTrigger,
-  AlertDialogPortal,
-  AlertDialogBackdrop,
-  AlertDialogPopup,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogClose,
-  AlertDialogActions,
-};

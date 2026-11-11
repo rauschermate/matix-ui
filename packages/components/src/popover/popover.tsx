@@ -119,15 +119,3 @@ export const Popover = {
   Description: PopoverDescription,
   Close: PopoverClose,
 };
-
-// Named parts: React Server Components cannot read `Popover.Root` from a client reference.
-export {
-  PopoverRoot,
-  PopoverTrigger,
-  PopoverPortal,
-  PopoverPositioner,
-  PopoverPopup,
-  PopoverTitle,
-  PopoverDescription,
-  PopoverClose,
-};
