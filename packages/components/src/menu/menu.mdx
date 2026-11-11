@@ -288,9 +288,16 @@ For lists exceeding **100 items**, render items virtualized rather than as stati
 ```tsx
 import { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import * as stylex from '@stylexjs/stylex';
 import { Menu } from '@matix/components/menu';
 
 const ITEM_HEIGHT = 32; // px — must match the CSS height of Menu.Item
+
+const virtual = stylex.create({
+  scroller: { height: '320px', overflowY: 'auto' },
+  spacer: { position: 'relative' },
+  item: { position: 'absolute', left: 0, right: 0, height: ITEM_HEIGHT },
+});
 
 interface MenuOption {
   value: string;
@@ -320,22 +327,17 @@ function VirtualizedMenu({
         <Menu.Positioner>
           <Menu.Popup>
             {/* Fixed-height scroll container */}
-            <div ref={parentRef} style={{ height: '320px', overflowY: 'auto' }}>
+            <div ref={parentRef} {...stylex.props(virtual.scroller)}>
               {/* Spacer div that represents total list height */}
-              <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
+              <div {...stylex.props(virtual.spacer)} style={{ height: virtualizer.getTotalSize() }}>
                 {virtualizer.getVirtualItems().map((virtualRow) => {
                   const option = options[virtualRow.index];
                   return (
                     <Menu.Item
                       key={option.value}
                       onClick={() => onSelect(option.value)}
-                      style={{
-                        position: 'absolute',
-                        top: virtualRow.start,
-                        left: 0,
-                        right: 0,
-                        height: ITEM_HEIGHT,
-                      }}
+                      sx={virtual.item}
+                      style={{ top: virtualRow.start }}
                     >
                       {option.label}
                     </Menu.Item>

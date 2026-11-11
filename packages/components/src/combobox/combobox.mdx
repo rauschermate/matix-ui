@@ -94,9 +94,26 @@ The Combobox is a custom component (no Base UI wrapper), so you have full contro
 ```tsx
 import { useState, useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
+import * as stylex from '@stylexjs/stylex';
 import type { ComboboxOption } from '@matix/components/combobox';
 
 const ITEM_HEIGHT = 36; // matches CSS height of option items
+
+const virtual = stylex.create({
+  root: { position: 'relative' },
+  list: { position: 'absolute', top: '100%', left: 0, right: 0, overflowY: 'auto' },
+  spacer: { position: 'relative', padding: 0 },
+  option: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    height: ITEM_HEIGHT,
+    display: 'flex',
+    alignItems: 'center',
+    padding: '0 10px',
+    cursor: 'pointer',
+  },
+});
 
 interface VirtualComboboxProps {
   options: ComboboxOption[];
@@ -117,7 +134,7 @@ function VirtualCombobox({ options }: VirtualComboboxProps) {
   });
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div {...stylex.props(virtual.root)}>
       <input
         role="combobox"
         aria-expanded={open}
@@ -135,20 +152,14 @@ function VirtualCombobox({ options }: VirtualComboboxProps) {
         <ul
           ref={listRef}
           role="listbox"
-          style={{
-            position: 'absolute',
-            top: '100%',
-            left: 0,
-            right: 0,
-            height: Math.min(filtered.length * ITEM_HEIGHT, 320),
-            overflowY: 'auto',
-            // ... your styles
-          }}
+          {...stylex.props(virtual.list)}
+          style={{ height: Math.min(filtered.length * ITEM_HEIGHT, 320) }}
         >
           {/* Total height spacer */}
           <li
             aria-hidden="true"
-            style={{ height: virtualizer.getTotalSize(), position: 'relative', padding: 0 }}
+            {...stylex.props(virtual.spacer)}
+            style={{ height: virtualizer.getTotalSize() }}
           >
             {virtualizer.getVirtualItems().map((vRow) => {
               const opt = filtered[vRow.index];
@@ -157,17 +168,8 @@ function VirtualCombobox({ options }: VirtualComboboxProps) {
                   key={opt.value}
                   role="option"
                   aria-selected={false}
-                  style={{
-                    position: 'absolute',
-                    top: vRow.start,
-                    left: 0,
-                    right: 0,
-                    height: ITEM_HEIGHT,
-                    display: 'flex',
-                    alignItems: 'center',
-                    padding: '0 10px',
-                    cursor: 'pointer',
-                  }}
+                  {...stylex.props(virtual.option)}
+                  style={{ top: vRow.start }}
                   onMouseDown={(e) => {
                     e.preventDefault();
                     setQuery(opt.label);

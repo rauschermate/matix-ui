@@ -20,11 +20,9 @@ import { Checkbox } from '@matix/components/checkbox';
 ## With Label
 
 ```tsx live
-<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-  <Checkbox label="Email notifications" />
-  <Checkbox label="SMS notifications" />
-  <Checkbox label="Push notifications" defaultChecked />
-</div>
+<Checkbox label="Email notifications" />
+<Checkbox label="SMS notifications" />
+<Checkbox label="Push notifications" defaultChecked />
 ```
 
 ## Indeterminate
@@ -38,10 +36,8 @@ The indeterminate state represents a "mixed" selection — typically used in par
 ## Disabled
 
 ```tsx live
-<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-  <Checkbox label="Disabled unchecked" disabled />
-  <Checkbox label="Disabled checked" disabled defaultChecked />
-</div>
+<Checkbox label="Disabled unchecked" disabled />
+<Checkbox label="Disabled checked" disabled defaultChecked />
 ```
 
 ## With Field

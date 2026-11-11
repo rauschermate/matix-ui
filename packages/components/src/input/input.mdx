@@ -22,11 +22,9 @@ import { Input } from '@matix/components/input';
 Each size has the same height as the [Select](/docs/select), [DatePicker](/docs/date-picker), and [Button](/docs/button) of the same size: 27px, 32px, and 37px. The height does not change with the font.
 
 ```tsx live
-<div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 320 }}>
-  <Input size="sm" placeholder="Small" />
-  <Input size="md" placeholder="Medium (default)" />
-  <Input size="lg" placeholder="Large" />
-</div>
+<Input size="sm" placeholder="Small" />
+<Input size="md" placeholder="Medium (default)" />
+<Input size="lg" placeholder="Large" />
 ```
 
 ## Prefix & Suffix
@@ -34,10 +32,8 @@ Each size has the same height as the [Select](/docs/select), [DatePicker](/docs/
 Render elements before or after the input text. The text starts after the prefix and ends before the suffix, at any adornment width.
 
 ```tsx live
-<div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 320 }}>
-  <Input prefix={<span>$</span>} suffix={<span>USD</span>} placeholder="0.00" />
-  <Input prefix="northwind.app/" placeholder="workspace" aria-label="Workspace URL" />
-</div>
+<Input prefix={<span>$</span>} suffix={<span>USD</span>} placeholder="0.00" />
+<Input prefix="northwind.app/" placeholder="workspace" aria-label="Workspace URL" />
 ```
 
 With a prefix or a suffix, a wrapper draws the field box and the `<input>` inside has no border or background. `sx` still goes to the `<input>`. Adornments do not take pointer events.

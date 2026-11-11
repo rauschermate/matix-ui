@@ -54,19 +54,17 @@ A required indicator is shown on the label.
 Field works with any matix form control.
 
 ```tsx live
-<div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-  <Field label="Message">
-    <Textarea placeholder="Your message…" />
-  </Field>
-  <Field label="Country">
-    <Select
-      options={[
-        { value: 'us', label: 'United States' },
-        { value: 'uk', label: 'United Kingdom' },
-      ]}
-    />
-  </Field>
-</div>
+<Field label="Message">
+  <Textarea placeholder="Your message…" />
+</Field>
+<Field label="Country">
+  <Select
+    options={[
+      { value: 'us', label: 'United States' },
+      { value: 'uk', label: 'United Kingdom' },
+    ]}
+  />
+</Field>
 ```
 
 ## Custom Styles

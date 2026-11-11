@@ -44,25 +44,23 @@ The arrow is shown by default. Set `arrow={false}` on `Tooltip.Popup` to hide it
 Adjust `delay` and `closeDelay` on `Tooltip.Root` to control timing. Defaults are `delay={200}` and `closeDelay={0}`.
 
 ```tsx live
-<div style={{ display: 'flex', gap: 8 }}>
-  <Tooltip.Root delay={0}>
-    <Tooltip.Trigger>Instant</Tooltip.Trigger>
-    <Tooltip.Portal>
-      <Tooltip.Positioner>
-        <Tooltip.Popup>No delay</Tooltip.Popup>
-      </Tooltip.Positioner>
-    </Tooltip.Portal>
-  </Tooltip.Root>
+<Tooltip.Root delay={0}>
+  <Tooltip.Trigger>Instant</Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner>
+      <Tooltip.Popup>No delay</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
 
-  <Tooltip.Root delay={1000}>
-    <Tooltip.Trigger>Slow</Tooltip.Trigger>
-    <Tooltip.Portal>
-      <Tooltip.Positioner>
-        <Tooltip.Popup>1 second delay</Tooltip.Popup>
-      </Tooltip.Positioner>
-    </Tooltip.Portal>
-  </Tooltip.Root>
-</div>
+<Tooltip.Root delay={1000}>
+  <Tooltip.Trigger>Slow</Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner>
+      <Tooltip.Popup>1 second delay</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
 ```
 
 ## Placement
@@ -70,25 +68,23 @@ Adjust `delay` and `closeDelay` on `Tooltip.Root` to control timing. Defaults ar
 Control positioning via the `side` and `align` props on `Tooltip.Positioner`.
 
 ```tsx live=positions
-<div style={{ display: 'flex', gap: 8 }}>
-  <Tooltip.Root>
-    <Tooltip.Trigger>Top</Tooltip.Trigger>
-    <Tooltip.Portal>
-      <Tooltip.Positioner side="top">
-        <Tooltip.Popup>Placed above</Tooltip.Popup>
-      </Tooltip.Positioner>
-    </Tooltip.Portal>
-  </Tooltip.Root>
+<Tooltip.Root>
+  <Tooltip.Trigger>Top</Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner side="top">
+      <Tooltip.Popup>Placed above</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
 
-  <Tooltip.Root>
-    <Tooltip.Trigger>Right</Tooltip.Trigger>
-    <Tooltip.Portal>
-      <Tooltip.Positioner side="right">
-        <Tooltip.Popup>Placed right</Tooltip.Popup>
-      </Tooltip.Positioner>
-    </Tooltip.Portal>
-  </Tooltip.Root>
-</div>
+<Tooltip.Root>
+  <Tooltip.Trigger>Right</Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner side="right">
+      <Tooltip.Popup>Placed right</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
 ```
 
 ## Custom Styles
