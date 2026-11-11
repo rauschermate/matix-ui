@@ -165,7 +165,7 @@ function BreadcrumbSeparator({ sx: overrideSx, children, ...props }: BreadcrumbS
       {...stylex.props(styles.separator, overrideSx)}
       {...props}
     >
-      {children ?? <ChevronRightIcon size={14} />}
+      {children ?? <ChevronRightIcon size={14} {...stylex.props(styles.separatorIcon)} />}
     </li>
   );
 }
