@@ -29,7 +29,7 @@ export const styles = stylex.create({
   scrollbarVertical: {
     position: 'absolute',
     top: '0px',
-    right: '0px',
+    insetInlineEnd: '0px',
     bottom: '0px',
     width: '8px',
   },
@@ -68,7 +68,7 @@ export const styles = stylex.create({
   corner: {
     backgroundColor: colors.bgSubtle,
     bottom: '0px',
-    right: '0px',
+    insetInlineEnd: '0px',
     position: 'absolute',
   },
 });

@@ -67,7 +67,7 @@ export const styles = stylex.create({
     borderStyle: 'none',
     boxSizing: 'border-box',
     width: '100%',
-    textAlign: 'left',
+    textAlign: 'start',
     textDecoration: 'none',
   },
 
@@ -128,7 +128,7 @@ export const styles = stylex.create({
     width: '100%',
     borderWidth: 0,
     borderStyle: 'none',
-    textAlign: 'left',
+    textAlign: 'start',
     justifyContent: 'space-between',
   },
 
@@ -152,7 +152,7 @@ export const styles = stylex.create({
     width: '100%',
     borderWidth: 0,
     borderStyle: 'none',
-    textAlign: 'left',
+    textAlign: 'start',
   },
 
   radioItem: {
@@ -175,7 +175,7 @@ export const styles = stylex.create({
     width: '100%',
     borderWidth: 0,
     borderStyle: 'none',
-    textAlign: 'left',
+    textAlign: 'start',
   },
 
   destructiveItem: {

@@ -34,7 +34,7 @@ export const styles = stylex.create({
   listVertical: {
     flexDirection: 'column',
     borderBottom: 'none',
-    borderRight: `1px solid ${String(colors.border)}`,
+    borderInlineEnd: `1px solid ${String(colors.border)}`,
   },
 
   // Tabs.List carries the default marker and `data-variant`. A Tab reads the

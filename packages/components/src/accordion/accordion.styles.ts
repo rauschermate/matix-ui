@@ -50,7 +50,7 @@ export const styles = stylex.create({
     outline: 'none',
     borderWidth: 0,
     borderStyle: 'none',
-    textAlign: 'left',
+    textAlign: 'start',
     gap: spacing['2'],
   },
 
