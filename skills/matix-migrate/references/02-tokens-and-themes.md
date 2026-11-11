@@ -209,17 +209,20 @@ import '@/theme/matix-hooks.css';
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body data-theme="brand" {...stylex.props(...brandTheme)}>
-        {children}
-      </body>
+    <html lang="en" data-theme="brand" {...stylex.props(...brandTheme)}>
+      <body>{children}</body>
     </html>
   );
 }
 ```
 
-Vite: spread it on the root `<div>` in `main.tsx` / `App.tsx`. Partial scope: apply it on
-the app root anyway; matix components outside the scope do not exist yet, and the old
+The theme must go on `<html>`. It contains `seeds`, and the derived colors resolve once at `:root`. A seeds theme on `<body>` or a `<div>` changes the seed but not `primary`, `primaryHover`, or the Badge fill. Portalled overlays render in `<body>`, so a subtree theme does not reach them either.
+
+Vite: in `main.tsx`, add the theme class to `<html>` before you render: `document.documentElement.classList.add(...stylex.props(...brandTheme).className.split(' '))`.
+
+A subtree theme must override `colors`, `surface`, and so on, not `seeds`. For a subtree theme, pass `container` to `Dialog.Portal`, `Popover.Portal`, `Menu.Portal`, `Tooltip.Portal`, or `Drawer.Portal`. `Select` and `Toast` have no `container`: they use the page theme.
+
+Partial scope: apply the full theme on `<html>` anyway; matix components outside the scope do not exist yet, and the old
 system ignores these variables.
 
 ### A5. Verify
@@ -246,10 +249,10 @@ import '@matix/tokens/themes/skeuomorphic.css';
 import { skeuomorphicTokens } from '@matix/tokens/themes/skeuomorphic.theme';
 import * as stylex from '@stylexjs/stylex';
 
-<body data-theme="skeuomorphic" {...stylex.props(...skeuomorphicTokens)}>
+<html lang="en" data-theme="skeuomorphic" {...stylex.props(...skeuomorphicTokens)}>
 ```
 
-Both halves are required: the stylesheet sets the `--mtx-*` hooks, the token tuple sets
+Put it on `<html>`: the token tuple overrides `seeds`. Both halves are required: the stylesheet sets the `--mtx-*` hooks, the token tuple sets
 the StyleX variables. Import the `.theme` module by its exact path. Liquid Glass needs
 `backdrop-filter`; it degrades to a flat surface where that is missing.
 
