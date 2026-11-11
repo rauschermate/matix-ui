@@ -3,13 +3,7 @@
 import { Separator } from '@matix/components/separator';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
-import { spacing } from '@matix/tokens/spacing.stylex';
-
-const styles = stylex.create({
-  text: { fontSize: 14 },
-  above: { marginBottom: spacing['3'] },
-  below: { marginTop: spacing['3'] },
-});
+import { styles } from './separator.styles';
 
 export function SeparatorDefault() {
   return (

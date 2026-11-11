@@ -3,11 +3,7 @@
 import { Slider } from '@matix/components/slider';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
-import { spacing } from '@matix/tokens/spacing.stylex';
-
-const styles = stylex.create({
-  inset: { paddingInline: spacing['2'] },
-});
+import { styles } from './slider.styles';
 
 export function SliderDefault() {
   return (

@@ -4,11 +4,7 @@ import { useState } from 'react';
 import { Checkbox } from '@matix/components/checkbox';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
-import { spacing } from '@matix/tokens/spacing.stylex';
-
-const styles = stylex.create({
-  indent: { paddingInlineStart: spacing['6'] },
-});
+import { styles } from './checkbox.styles';
 
 export function CheckboxDefault() {
   return (

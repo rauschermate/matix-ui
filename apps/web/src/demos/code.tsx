@@ -3,10 +3,7 @@
 import { Code } from '@matix/components/code';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
-
-const styles = stylex.create({
-  text: { fontSize: 14 },
-});
+import { styles } from './code.styles';
 
 export function CodeDefault() {
   return (

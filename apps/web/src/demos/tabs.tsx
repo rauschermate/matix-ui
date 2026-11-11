@@ -3,11 +3,7 @@
 import { Tabs } from '@matix/components/tabs';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
-import { spacing } from '@matix/tokens/spacing.stylex';
-
-const styles = stylex.create({
-  panelText: { fontSize: 14, color: 'var(--fg-subtle)', paddingBlock: spacing['4'] },
-});
+import { styles } from './tabs.styles';
 
 export function TabsDefault() {
   return (
