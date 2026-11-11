@@ -22,10 +22,12 @@ export const styles = stylex.create({
     wordBreak: 'break-word',
   },
 
+  // Content sites style every `li`; the gap does the spacing here.
   item: {
     display: 'inline-flex',
     alignItems: 'center',
     gap: spacing['1.5'],
+    margin: '0px',
   },
 
   link: {
@@ -60,6 +62,7 @@ export const styles = stylex.create({
   separator: {
     display: 'inline-flex',
     alignItems: 'center',
+    margin: '0px',
     color: colors.fgMuted,
     userSelect: 'none',
   },

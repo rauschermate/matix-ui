@@ -13,15 +13,19 @@ export const styles = stylex.create({
 
   list: {
     display: 'flex',
+    flexWrap: 'wrap',
     alignItems: 'center',
+    justifyContent: 'center',
     gap: spacing['1'],
     margin: '0px',
     paddingInlineStart: '0px',
     listStyle: 'none',
   },
 
+  // Content sites style every `li`; the gap does the spacing here.
   item: {
     display: 'inline-flex',
+    margin: '0px',
   },
 
   link: {
