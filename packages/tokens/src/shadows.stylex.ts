@@ -30,9 +30,12 @@ export const shadows: VarGroup<{
   },
 
   // sm — default card elevation, dropdown trigger
+  // A dark shadow vanishes on a near-black page, so dark adds a faint ring as
+  // the edge. It blends to about the dark border colour.
   sm: {
     default: '0 1px 3px 0 rgba(0,0,0,0.10), 0 1px 2px -1px rgba(0,0,0,0.06)',
-    [DARK]: '0 1px 3px 0 rgba(0,0,0,0.55), 0 1px 2px -1px rgba(0,0,0,0.40)',
+    [DARK]:
+      '0 0 0 1px rgba(255,255,255,0.10), 0 1px 3px 0 rgba(0,0,0,0.55), 0 1px 2px -1px rgba(0,0,0,0.40)',
   },
 
   // md — popover, context menu, floating panel
