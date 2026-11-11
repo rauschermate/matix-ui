@@ -88,7 +88,7 @@ export const styles = stylex.create({
   },
 
   thumbChecked: {
-    transform: 'translateX(18px)',
+    transform: { default: 'translateX(18px)', ':dir(rtl)': 'translateX(-18px)' },
   },
 
   label: {

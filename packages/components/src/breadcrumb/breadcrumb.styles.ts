@@ -67,6 +67,7 @@ export const styles = stylex.create({
   // A block icon stays centred if an `sx` replaces the separator's display.
   separatorIcon: {
     display: 'block',
+    transform: { default: 'none', ':dir(rtl)': 'scaleX(-1)' },
   },
 
   separatorDefault: {

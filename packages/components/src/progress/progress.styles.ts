@@ -13,6 +13,11 @@ const slide = stylex.keyframes({
   to: { transform: 'translateX(250%)' },
 });
 
+const slideRtl = stylex.keyframes({
+  from: { transform: 'translateX(100%)' },
+  to: { transform: 'translateX(-250%)' },
+});
+
 const pulse = stylex.keyframes({
   '0%, 100%': { opacity: 1 },
   '50%': { opacity: 0.4 },
@@ -83,7 +88,7 @@ export const styles = stylex.create({
   // pulses it instead, so it still reads as "working".
   indicatorIndeterminate: {
     width: { default: '40%', [NO_MOTION]: '100%' },
-    animationName: { default: slide, [NO_MOTION]: pulse },
+    animationName: { default: slide, ':dir(rtl)': slideRtl, [NO_MOTION]: pulse },
     animationDuration: { default: '1.5s', [NO_MOTION]: '2s' },
     animationTimingFunction: {
       default: 'cubic-bezier(0.65, 0, 0.35, 1)',

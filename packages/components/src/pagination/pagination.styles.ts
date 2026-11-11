@@ -88,8 +88,7 @@ export const styles = stylex.create({
   },
 
   icon: {
-    width: '14px',
-    height: '14px',
     flexShrink: 0,
+    transform: { default: 'none', ':dir(rtl)': 'scaleX(-1)' },
   },
 });
