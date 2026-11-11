@@ -4,6 +4,8 @@ import { Popover } from '@matix/components/popover';
 import { Button } from '@matix/components/button';
 import { Input } from '@matix/components/input';
 import { Field } from '@matix/components/field';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function PopoverDefault() {
   return (
@@ -85,15 +87,7 @@ function SidePopover({ side }: { side: Side }) {
 
 export function PopoverPositions() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-        gap: 16,
-        placeItems: 'center',
-        padding: 48,
-      }}
-    >
+    <div {...stylex.props(layout.positions)}>
       <SidePopover side="top" />
       <SidePopover side="right" />
       <SidePopover side="bottom" />
@@ -119,7 +113,7 @@ export function PopoverWithForm() {
       <Popover.Portal>
         <Popover.Positioner sideOffset={8}>
           <Popover.Popup>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12, minWidth: 260 }}>
+            <div {...stylex.props(layout.flex, layout.col, layout.gap3, layout.minW260)}>
               <div>
                 <Popover.Title>Profile</Popover.Title>
                 <Popover.Description>Update your display details.</Popover.Description>
@@ -130,7 +124,7 @@ export function PopoverWithForm() {
               <Field label="Handle">
                 <Input defaultValue="@ada" />
               </Field>
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+              <div {...stylex.props(layout.flex, layout.justify_flex_end, layout.gap2)}>
                 <Popover.Close render={<Button variant="ghost" size="sm" />}>Cancel</Popover.Close>
                 <Popover.Close render={<Button size="sm" />}>Save</Popover.Close>
               </div>
@@ -141,7 +135,14 @@ export function PopoverWithForm() {
     </Popover.Root>
   );
 }
-export const PopoverWithFormCode = `<Popover.Root>
+export const PopoverWithFormCode = `import * as stylex from '@stylexjs/stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+
+const styles = stylex.create({
+  actions: { display: 'flex', justifyContent: 'flex-end', gap: spacing['2'] },
+});
+
+<Popover.Root>
   <Popover.Trigger render={<Button variant="outline" />}>Edit profile</Popover.Trigger>
   <Popover.Portal>
     <Popover.Positioner sideOffset={8}>
@@ -151,7 +152,7 @@ export const PopoverWithFormCode = `<Popover.Root>
         <Field label="Name">
           <Input defaultValue="Ada Lovelace" />
         </Field>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8 }}>
+        <div {...stylex.props(styles.actions)}>
           <Popover.Close render={<Button variant="ghost" size="sm" />}>Cancel</Popover.Close>
           <Popover.Close render={<Button size="sm" />}>Save</Popover.Close>
         </div>

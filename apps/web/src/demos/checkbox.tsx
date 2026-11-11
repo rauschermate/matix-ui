@@ -2,10 +2,13 @@
 
 import { useState } from 'react';
 import { Checkbox } from '@matix/components/checkbox';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
+import { styles } from './checkbox.styles';
 
 export function CheckboxDefault() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+    <div {...stylex.props(layout.flex, layout.col, layout.gap3)}>
       <Checkbox defaultChecked label="Accept terms and conditions" />
       <Checkbox label="Send me marketing emails" />
       <Checkbox disabled label="Disabled option" />
@@ -25,14 +28,14 @@ export function CheckboxIndeterminate() {
   const indeterminate = checkedCount > 0 && !allChecked;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+    <div {...stylex.props(layout.flex, layout.col, layout.gap2)}>
       <Checkbox
         checked={allChecked}
         indeterminate={indeterminate}
         onCheckedChange={(checked) => setItems(items.map(() => checked === true))}
         label="Select all"
       />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, paddingInlineStart: 24 }}>
+      <div {...stylex.props(layout.flex, layout.col, layout.gap2, styles.indent)}>
         {['Apples', 'Bananas', 'Cherries'].map((label, i) => (
           <Checkbox
             key={label}

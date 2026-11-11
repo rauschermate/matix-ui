@@ -1,10 +1,12 @@
 'use client';
 
 import { Toggle } from '@matix/components/toggle';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function ToggleDefault() {
   return (
-    <div style={{ display: 'flex', gap: 8 }}>
+    <div {...stylex.props(layout.flex, layout.gap2)}>
       <Toggle aria-label="Toggle bold">B</Toggle>
       <Toggle aria-label="Toggle italic">
         <em>I</em>

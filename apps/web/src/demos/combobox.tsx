@@ -1,6 +1,8 @@
 'use client';
 
 import { Combobox } from '@matix/components/combobox';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 const fruits = [
   { value: 'apple', label: 'Apple' },
@@ -19,7 +21,7 @@ const fruits = [
 
 export function ComboboxDefault() {
   return (
-    <div style={{ width: 260 }}>
+    <div {...stylex.props(layout.w260)}>
       <Combobox options={fruits} placeholder="Search fruits…" aria-label="Fruit" />
     </div>
   );
@@ -37,7 +39,7 @@ const fruits = [
 
 export function ComboboxDisabled() {
   return (
-    <div style={{ width: 260 }}>
+    <div {...stylex.props(layout.w260)}>
       <Combobox options={fruits} placeholder="Disabled" aria-label="Fruit" disabled />
     </div>
   );

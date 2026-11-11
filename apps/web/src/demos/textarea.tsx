@@ -1,10 +1,12 @@
 'use client';
 
 import { Textarea } from '@matix/components/textarea';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function TextareaDefault() {
   return (
-    <div style={{ width: '100%', maxWidth: 400 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW400)}>
       <Textarea placeholder="Type your message here..." />
     </div>
   );

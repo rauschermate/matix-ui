@@ -1,10 +1,12 @@
 'use client';
 
 import { Switch } from '@matix/components/switch';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function SwitchDefault() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+    <div {...stylex.props(layout.flex, layout.col, layout.gap4)}>
       <Switch label="Airplane mode" />
       <Switch defaultChecked label="Dark mode" />
       <Switch disabled label="Disabled" />
@@ -19,7 +21,7 @@ export const SwitchDefaultCode = `import { Switch } from '@matix/components/swit
 
 export function SwitchDescription() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 360 }}>
+    <div {...stylex.props(layout.flex, layout.col, layout.gap4, layout.maxW360)}>
       <Switch
         defaultChecked
         label="Order updates"

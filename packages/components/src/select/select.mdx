@@ -150,8 +150,15 @@ For lists exceeding **100 items**, render options virtualized rather than as sta
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { Select } from '@matix/components/select';
 import { Select as BaseSelect } from '@base-ui/react/select';
+import * as stylex from '@stylexjs/stylex';
 
 const ITEM_HEIGHT = 36; // px — must match the CSS height of SelectItem
+
+const virtual = stylex.create({
+  scroller: { height: '320px', overflowY: 'auto' },
+  spacer: { position: 'relative' },
+  item: { position: 'absolute', left: 0, right: 0, height: ITEM_HEIGHT },
+});
 
 function VirtualizedSelect({ options }: { options: SelectOption[] }) {
   const parentRef = useRef<HTMLDivElement>(null);
@@ -170,22 +177,17 @@ function VirtualizedSelect({ options }: { options: SelectOption[] }) {
         <BaseSelect.Positioner>
           <BaseSelect.Popup>
             {/* Fixed-height scroll container */}
-            <div ref={parentRef} style={{ height: '320px', overflowY: 'auto' }}>
+            <div ref={parentRef} {...stylex.props(virtual.scroller)}>
               {/* Spacer div that represents total list height */}
-              <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
+              <div {...stylex.props(virtual.spacer)} style={{ height: virtualizer.getTotalSize() }}>
                 {virtualizer.getVirtualItems().map((virtualRow) => {
                   const opt = options[virtualRow.index];
                   return (
                     <BaseSelect.Item
                       key={opt.value}
                       value={opt.value}
-                      style={{
-                        position: 'absolute',
-                        top: virtualRow.start,
-                        left: 0,
-                        right: 0,
-                        height: ITEM_HEIGHT,
-                      }}
+                      {...stylex.props(virtual.item)}
+                      style={{ top: virtualRow.start }}
                     >
                       <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
                     </BaseSelect.Item>

@@ -6,10 +6,11 @@ import { DatePicker } from '@matix/components/date-picker';
 import { Input } from '@matix/components/input';
 import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/components/select';
 import { toolbar } from './select.styles';
+import { layout } from './layout.styles';
 
 export function SelectDefault() {
   return (
-    <div style={{ width: 220 }}>
+    <div {...stylex.props(layout.w220)}>
       <Select placeholder="Select a fruit...">
         <SelectItem value="apple">Apple</SelectItem>
         <SelectItem value="banana">Banana</SelectItem>
@@ -32,7 +33,7 @@ export const SelectDefaultCode = `import { Select, SelectItem } from '@matix/com
 
 export function SelectGrouped() {
   return (
-    <div style={{ width: 220 }}>
+    <div {...stylex.props(layout.w220)}>
       <Select placeholder="Select a framework...">
         <SelectGroup label="Frontend">
           <SelectItem value="react">React</SelectItem>
@@ -64,15 +65,15 @@ export const SelectGroupedCode = `<Select placeholder="Select a framework...">
 
 export function SelectPosition() {
   return (
-    <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-      <div style={{ width: 220 }}>
+    <div {...stylex.props(layout.flex, layout.gap4, layout.wrap)}>
+      <div {...stylex.props(layout.w220)}>
         <Select placeholder="Align item (default)" position="align-item">
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
           <SelectItem value="cherry">Cherry</SelectItem>
         </Select>
       </div>
-      <div style={{ width: 220 }}>
+      <div {...stylex.props(layout.w220)}>
         <Select placeholder="Below trigger" position="below">
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
@@ -93,11 +94,9 @@ const sizeOptions = [
 
 export function SelectSizes() {
   return (
-    <div
-      style={{ display: 'flex', flexDirection: 'column', gap: 12, width: '100%', maxWidth: 680 }}
-    >
+    <div {...stylex.props(layout.flex, layout.col, layout.gap3, layout.wFull, layout.maxW680)}>
       {(['sm', 'md', 'lg'] as const).map((size) => (
-        <div key={size} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <div key={size} {...stylex.props(layout.flex, layout.items_center, layout.gap2)}>
           <Input size={size} placeholder={`Input ${size}`} aria-label={`Input ${size}`} />
           <Select
             size={size}

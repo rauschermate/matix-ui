@@ -1,10 +1,13 @@
 'use client';
 
 import { Tabs } from '@matix/components/tabs';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
+import { styles } from './tabs.styles';
 
 export function TabsDefault() {
   return (
-    <div style={{ width: '100%', maxWidth: 500 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW500)}>
       <Tabs.Root defaultValue="account">
         <Tabs.List>
           <Tabs.Tab value="account">Account</Tabs.Tab>
@@ -12,19 +15,13 @@ export function TabsDefault() {
           <Tabs.Tab value="notifications">Notifications</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="account">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
-            Manage your account settings and preferences.
-          </p>
+          <p {...stylex.props(styles.panelText)}>Manage your account settings and preferences.</p>
         </Tabs.Panel>
         <Tabs.Panel value="password">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
-            Change your password here.
-          </p>
+          <p {...stylex.props(styles.panelText)}>Change your password here.</p>
         </Tabs.Panel>
         <Tabs.Panel value="notifications">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
-            Configure notification preferences.
-          </p>
+          <p {...stylex.props(styles.panelText)}>Configure notification preferences.</p>
         </Tabs.Panel>
       </Tabs.Root>
     </div>
@@ -45,7 +42,7 @@ export const TabsDefaultCode = `import { Tabs } from '@matix/components/tabs';
 
 export function TabsPill() {
   return (
-    <div style={{ width: '100%', maxWidth: 500 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW500)}>
       <Tabs.Root defaultValue="overview">
         <Tabs.List variant="pill">
           <Tabs.Tab value="overview">Overview</Tabs.Tab>
@@ -53,19 +50,13 @@ export function TabsPill() {
           <Tabs.Tab value="settings">Settings</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="overview">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
-            A high-level view of your workspace.
-          </p>
+          <p {...stylex.props(styles.panelText)}>A high-level view of your workspace.</p>
         </Tabs.Panel>
         <Tabs.Panel value="activity">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
-            Recent events and changes.
-          </p>
+          <p {...stylex.props(styles.panelText)}>Recent events and changes.</p>
         </Tabs.Panel>
         <Tabs.Panel value="settings">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
-            Tune preferences for your workspace.
-          </p>
+          <p {...stylex.props(styles.panelText)}>Tune preferences for your workspace.</p>
         </Tabs.Panel>
       </Tabs.Root>
     </div>
@@ -84,7 +75,7 @@ export const TabsPillCode = `<Tabs.Root defaultValue="overview">
 
 export function TabsDisabled() {
   return (
-    <div style={{ width: '100%', maxWidth: 500 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW500)}>
       <Tabs.Root defaultValue="active">
         <Tabs.List>
           <Tabs.Tab value="active">Active</Tabs.Tab>
@@ -94,14 +85,10 @@ export function TabsDisabled() {
           <Tabs.Tab value="another">Another</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="active">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
-            This tab is active.
-          </p>
+          <p {...stylex.props(styles.panelText)}>This tab is active.</p>
         </Tabs.Panel>
         <Tabs.Panel value="another">
-          <p style={{ fontSize: 14, color: 'var(--fg-subtle)', padding: '16px 0' }}>
-            Another panel.
-          </p>
+          <p {...stylex.props(styles.panelText)}>Another panel.</p>
         </Tabs.Panel>
       </Tabs.Root>
     </div>

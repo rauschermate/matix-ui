@@ -5,10 +5,12 @@ import { Field } from '@matix/components/field';
 import { Input } from '@matix/components/input';
 import { Textarea } from '@matix/components/textarea';
 import { Button } from '@matix/components/button';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function FormDefault() {
   return (
-    <div style={{ width: '100%', maxWidth: 360 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW360)}>
       <Form onSubmit={(e) => e.preventDefault()}>
         <Field label="Name" required>
           <Input name="name" placeholder="Jane Doe" required />
@@ -19,7 +21,7 @@ export function FormDefault() {
         <Field label="Message">
           <Textarea name="message" placeholder="Tell us what's on your mind…" rows={3} />
         </Field>
-        <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+        <div {...stylex.props(layout.flex, layout.gap2, layout.justify_flex_end)}>
           <Button type="reset" variant="ghost">
             Reset
           </Button>
@@ -36,6 +38,12 @@ import { Field } from '@matix/components/field';
 import { Input } from '@matix/components/input';
 import { Textarea } from '@matix/components/textarea';
 import { Button } from '@matix/components/button';
+import * as stylex from '@stylexjs/stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+
+const styles = stylex.create({
+  actions: { display: 'flex', gap: spacing['2'], justifyContent: 'flex-end' },
+});
 
 <Form onSubmit={(e) => e.preventDefault()}>
   <Field label="Name" required>
@@ -47,7 +55,7 @@ import { Button } from '@matix/components/button';
   <Field label="Message">
     <Textarea name="message" placeholder="Tell us what's on your mind…" rows={3} />
   </Field>
-  <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+  <div {...stylex.props(styles.actions)}>
     <Button type="reset" variant="ghost">Reset</Button>
     <Button type="submit" variant="solid">Submit</Button>
   </div>

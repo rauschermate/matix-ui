@@ -20,21 +20,17 @@ import { Badge } from '@matix/components/badge';
 ## Variants
 
 ```tsx live
-<div style={{ display: 'flex', gap: 8 }}>
-  <Badge variant="solid">Solid</Badge>
-  <Badge variant="outline">Outline</Badge>
-  <Badge variant="soft">Soft</Badge>
-</div>
+<Badge variant="solid">Solid</Badge>
+<Badge variant="outline">Outline</Badge>
+<Badge variant="soft">Soft</Badge>
 ```
 
 ## Sizes
 
 ```tsx live
-<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-  <Badge size="sm">Small</Badge>
-  <Badge size="md">Medium</Badge>
-  <Badge size="lg">Large</Badge>
-</div>
+<Badge size="sm">Small</Badge>
+<Badge size="md">Medium</Badge>
+<Badge size="lg">Large</Badge>
 ```
 
 ## Icons
@@ -43,15 +39,13 @@ Pass an `icon` for an icon + text badge, or omit children for an icon-only badge
 Icon-only badges should include an `aria-label` so they remain accessible.
 
 ```tsx live=icon
-<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-  <Badge variant="solid" icon={<Check size={12} />}>
-    Verified
-  </Badge>
-  <Badge variant="soft" icon={<Star size={12} />}>
-    Featured
-  </Badge>
-  <Badge variant="outline" icon={<Check size={12} />} aria-label="Verified" />
-</div>
+<Badge variant="solid" icon={<Check size={12} />}>
+  Verified
+</Badge>
+<Badge variant="soft" icon={<Star size={12} />}>
+  Featured
+</Badge>
+<Badge variant="outline" icon={<Check size={12} />} aria-label="Verified" />
 ```
 
 ## Status
@@ -59,12 +53,10 @@ Icon-only badges should include an `aria-label` so they remain accessible.
 Use `success`, `warning`, `destructive`, and `info` for status. Each one is a tint of its semantic colour, with the text in the full colour.
 
 ```tsx live=status
-<div style={{ display: 'flex', gap: 8 }}>
-  <Badge variant="success">Active</Badge>
-  <Badge variant="warning">Pending</Badge>
-  <Badge variant="destructive">Failed</Badge>
-  <Badge variant="info">Draft</Badge>
-</div>
+<Badge variant="success">Active</Badge>
+<Badge variant="warning">Pending</Badge>
+<Badge variant="destructive">Failed</Badge>
+<Badge variant="info">Draft</Badge>
 ```
 
 ## HTML Attributes

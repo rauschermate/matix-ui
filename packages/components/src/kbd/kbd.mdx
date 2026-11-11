@@ -24,20 +24,16 @@ import { Kbd } from '@matix/components/kbd';
 Use `Kbd.Group` to display keyboard chords and shortcuts.
 
 ```tsx live
-<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-  <Kbd.Group keys={['Ctrl', 'S']} />
-  <Kbd.Group keys={['Cmd', 'Shift', 'P']} />
-  <Kbd.Group keys={['Alt', 'F4']} />
-</div>
+<Kbd.Group keys={['Ctrl', 'S']} />
+<Kbd.Group keys={['Cmd', 'Shift', 'P']} />
+<Kbd.Group keys={['Alt', 'F4']} />
 ```
 
 ## Custom Separator
 
 ```tsx live
-<div style={{ display: 'flex', gap: 16 }}>
-  <Kbd.Group keys={['Ctrl', 'C']} separator="+" />
-  <Kbd.Group keys={['Ctrl', 'C']} separator=" then " />
-</div>
+<Kbd.Group keys={['Ctrl', 'C']} separator="+" />
+<Kbd.Group keys={['Ctrl', 'C']} separator=" then " />
 ```
 
 ## Custom Styles

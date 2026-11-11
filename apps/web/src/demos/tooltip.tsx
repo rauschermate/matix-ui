@@ -2,10 +2,12 @@
 
 import { Tooltip } from '@matix/components/tooltip';
 import { Button } from '@matix/components/button';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function TooltipDefault() {
   return (
-    <div style={{ display: 'flex', gap: 16 }}>
+    <div {...stylex.props(layout.flex, layout.gap4)}>
       <Tooltip.Root>
         <Tooltip.Trigger render={<Button variant="outline" />}>Hover me</Tooltip.Trigger>
         <Tooltip.Portal>
@@ -48,15 +50,7 @@ function SideTooltip({ side }: { side: Side }) {
 
 export function TooltipPositions() {
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-        gap: 16,
-        placeItems: 'center',
-        padding: 48,
-      }}
-    >
+    <div {...stylex.props(layout.positions)}>
       <SideTooltip side="top" />
       <SideTooltip side="right" />
       <SideTooltip side="bottom" />
@@ -77,7 +71,7 @@ export const TooltipPositionsCode = `<Tooltip.Root>
 
 export function TooltipNoArrow() {
   return (
-    <div style={{ display: 'flex', gap: 16 }}>
+    <div {...stylex.props(layout.flex, layout.gap4)}>
       <Tooltip.Root>
         <Tooltip.Trigger render={<Button variant="outline" />}>Without arrow</Tooltip.Trigger>
         <Tooltip.Portal>

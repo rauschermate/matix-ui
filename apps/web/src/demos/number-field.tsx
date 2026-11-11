@@ -1,10 +1,12 @@
 'use client';
 
 import { NumberField } from '@matix/components/number-field';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function NumberFieldDefault() {
   return (
-    <div style={{ width: 140 }}>
+    <div {...stylex.props(layout.w140)}>
       <NumberField defaultValue={5} min={0} max={100} />
     </div>
   );

@@ -1,10 +1,13 @@
 'use client';
 
 import { Slider } from '@matix/components/slider';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
+import { styles } from './slider.styles';
 
 export function SliderDefault() {
   return (
-    <div style={{ width: '100%', maxWidth: 360, padding: '0 8px' }}>
+    <div {...stylex.props(layout.wFull, layout.maxW360, styles.inset)}>
       <Slider defaultValue={50} />
     </div>
   );
@@ -15,7 +18,7 @@ export const SliderDefaultCode = `import { Slider } from '@matix/components/slid
 
 export function SliderRange() {
   return (
-    <div style={{ width: '100%', maxWidth: 360, padding: '0 8px' }}>
+    <div {...stylex.props(layout.wFull, layout.maxW360, styles.inset)}>
       <Slider defaultValue={[25, 75]} />
     </div>
   );

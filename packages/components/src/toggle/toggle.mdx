@@ -20,11 +20,9 @@ import { Toggle } from '@matix/components/toggle';
 ## Sizes
 
 ```tsx live
-<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-  <Toggle size="sm">Sm</Toggle>
-  <Toggle size="md">Md</Toggle>
-  <Toggle size="lg">Lg</Toggle>
-</div>
+<Toggle size="sm">Sm</Toggle>
+<Toggle size="md">Md</Toggle>
+<Toggle size="lg">Lg</Toggle>
 ```
 
 ## Controlled
@@ -35,12 +33,12 @@ import { useState } from 'react';
 function ControlledToggle() {
   const [pressed, setPressed] = useState(false);
   return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
+    <>
       <Toggle pressed={pressed} onPressedChange={setPressed}>
         {pressed ? 'On' : 'Off'}
       </Toggle>
-      <span style={{ fontSize: 13 }}>State: {String(pressed)}</span>
-    </div>
+      <span>State: {String(pressed)}</span>
+    </>
   );
 }
 ```

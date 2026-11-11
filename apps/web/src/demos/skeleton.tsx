@@ -1,13 +1,15 @@
 'use client';
 
 import { Skeleton } from '@matix/components/skeleton';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function SkeletonDefault() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 12, width: 300 }}>
-      <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+    <div {...stylex.props(layout.flex, layout.col, layout.gap3, layout.w300)}>
+      <div {...stylex.props(layout.flex, layout.gap3, layout.items_center)}>
         <Skeleton variant="circular" width={40} height={40} />
-        <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <div {...stylex.props(layout.grow, layout.flex, layout.col, layout.gap1_5)}>
           <Skeleton width="60%" height={14} />
           <Skeleton width="40%" height={12} />
         </div>

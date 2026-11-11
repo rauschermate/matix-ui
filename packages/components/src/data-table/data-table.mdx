@@ -221,7 +221,7 @@ Each sort button has an `aria-label` such as `Sort by Name, ascending`. It names
 
 Set `meta.align` on a column to align the header and the body cells: `'start'` (default), `'center'`, or `'end'`. Use `'end'` for numbers. Set `meta.headerSx` or `meta.cellSx` to add StyleX styles to the `<th>` or the `<td>` of that column.
 
-```tsx live
+```tsx live=alignment
 import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
 
 const columnHelper = createColumnHelper();

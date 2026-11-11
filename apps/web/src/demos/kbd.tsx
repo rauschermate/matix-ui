@@ -1,14 +1,17 @@
 'use client';
 
 import { Kbd } from '@matix/components/kbd';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
+import { styles } from './kbd.styles';
 
 export function KbdDefault() {
   return (
-    <div style={{ display: 'flex', gap: 8, alignItems: 'center', fontSize: 14 }}>
+    <div {...stylex.props(layout.flex, layout.gap2, layout.items_center, styles.text)}>
       <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd>
-      <span style={{ margin: '0 8px', color: 'var(--fg-muted)' }}>to copy</span>
+      <span {...stylex.props(styles.muted, styles.mx)}>to copy</span>
       <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd>
-      <span style={{ color: 'var(--fg-muted)' }}>to paste</span>
+      <span {...stylex.props(styles.muted)}>to paste</span>
     </div>
   );
 }

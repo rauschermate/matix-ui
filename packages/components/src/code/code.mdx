@@ -24,17 +24,15 @@ import { Code } from '@matix/components/code';
 `Code` and `Code.Block` accept a `size` prop with three values: `sm`, `md` (default), and `lg`. Inline sizes are relative (`em`) so they scale with surrounding text; block sizes use the type scale.
 
 ```tsx live
-<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-  <p>
-    Small: <Code size="sm">npm install</Code>
-  </p>
-  <p>
-    Medium: <Code size="md">npm install</Code>
-  </p>
-  <p>
-    Large: <Code size="lg">npm install</Code>
-  </p>
-</div>
+<p>
+  Small: <Code size="sm">npm install</Code>
+</p>
+<p>
+  Medium: <Code size="md">npm install</Code>
+</p>
+<p>
+  Large: <Code size="lg">npm install</Code>
+</p>
 ```
 
 ## Code Block
@@ -60,18 +58,16 @@ const custom = stylex.create({
   block: { borderRadius: '8px' },
 });
 
-<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-  <p>
-    The <Code sx={custom.inline}>status</Code> field is required.
-  </p>
+<p>
+  The <Code sx={custom.inline}>status</Code> field is required.
+</p>
 
-  <Code.Block sx={custom.block}>
-    {`const config = {
+<Code.Block sx={custom.block}>
+  {`const config = {
   strict: true,
   target: "es2022",
 };`}
-  </Code.Block>
-</div>;
+</Code.Block>;
 ```
 
 ## API Reference

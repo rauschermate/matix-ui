@@ -2,11 +2,13 @@
 
 import { useState } from 'react';
 import { DatePicker } from '@matix/components/date-picker';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function DatePickerDefault() {
   const [date, setDate] = useState<Date | null>(null);
   return (
-    <div style={{ width: 240 }}>
+    <div {...stylex.props(layout.w240)}>
       <DatePicker value={date} onValueChange={setDate} />
     </div>
   );
@@ -26,7 +28,7 @@ export function DatePickerBounded() {
   const min = new Date(today.getFullYear(), today.getMonth(), today.getDate());
   const max = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 14);
   return (
-    <div style={{ width: 240 }}>
+    <div {...stylex.props(layout.w240)}>
       <DatePicker
         value={date}
         onValueChange={setDate}
@@ -46,7 +48,7 @@ export const DatePickerBoundedCode = `<DatePicker
 
 export function DatePickerDisabled() {
   return (
-    <div style={{ width: 240 }}>
+    <div {...stylex.props(layout.w240)}>
       <DatePicker disabled placeholder="Unavailable" />
     </div>
   );

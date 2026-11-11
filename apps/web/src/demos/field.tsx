@@ -2,10 +2,12 @@
 
 import { Field } from '@matix/components/field';
 import { Input } from '@matix/components/input';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function FieldDefault() {
   return (
-    <div style={{ width: '100%', maxWidth: 360 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW360)}>
       <Field label="Email" description="We'll never share your email.">
         <Input type="email" placeholder="you@example.com" />
       </Field>
@@ -21,7 +23,7 @@ import { Input } from '@matix/components/input';
 
 export function FieldWithError() {
   return (
-    <div style={{ width: '100%', maxWidth: 360 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW360)}>
       <Field label="Email" error="Please enter a valid email address.">
         <Input type="email" placeholder="you@example.com" />
       </Field>

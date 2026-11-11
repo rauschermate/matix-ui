@@ -1,6 +1,8 @@
 'use client';
 
 import { NavigationMenu } from '@matix/components/navigation-menu';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function NavigationMenuDefault() {
   return (
@@ -9,7 +11,7 @@ export function NavigationMenuDefault() {
         <NavigationMenu.Item>
           <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
           <NavigationMenu.Content>
-            <div style={{ display: 'grid', gap: 4, minWidth: 220 }}>
+            <div {...stylex.props(layout.grid, layout.gap1, layout.minW220)}>
               <NavigationMenu.Link href="#">Analytics</NavigationMenu.Link>
               <NavigationMenu.Link href="#">Engagement</NavigationMenu.Link>
               <NavigationMenu.Link href="#">Retention</NavigationMenu.Link>
@@ -21,7 +23,7 @@ export function NavigationMenuDefault() {
         <NavigationMenu.Item>
           <NavigationMenu.Trigger>Resources</NavigationMenu.Trigger>
           <NavigationMenu.Content>
-            <div style={{ display: 'grid', gap: 4, minWidth: 220 }}>
+            <div {...stylex.props(layout.grid, layout.gap1, layout.minW220)}>
               <NavigationMenu.Link href="#">Documentation</NavigationMenu.Link>
               <NavigationMenu.Link href="#">Guides</NavigationMenu.Link>
               <NavigationMenu.Link href="#">Community</NavigationMenu.Link>

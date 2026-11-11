@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { Progress } from '@matix/components/progress';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 function useCyclingValue() {
   const [value, setValue] = useState(0);
@@ -17,7 +19,7 @@ function useCyclingValue() {
 export function ProgressDefault() {
   const value = useCyclingValue();
   return (
-    <div style={{ width: '100%', maxWidth: 400 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW400)}>
       <Progress value={value} showValue label="Loading" />
     </div>
   );
@@ -39,9 +41,7 @@ function Example() {
 export function ProgressSizes() {
   const value = useCyclingValue();
   return (
-    <div
-      style={{ display: 'flex', flexDirection: 'column', gap: 16, width: '100%', maxWidth: 400 }}
-    >
+    <div {...stylex.props(layout.flex, layout.col, layout.gap4, layout.wFull, layout.maxW400)}>
       <Progress value={value} size="sm" />
       <Progress value={value} size="md" />
       <Progress value={value} size="lg" />

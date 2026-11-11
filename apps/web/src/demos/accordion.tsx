@@ -1,10 +1,12 @@
 'use client';
 
 import { Accordion } from '@matix/components/accordion';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function AccordionDefault() {
   return (
-    <div style={{ width: '100%', maxWidth: 500 }}>
+    <div {...stylex.props(layout.wFull, layout.maxW500)}>
       <Accordion.Root defaultValue={['item-1']}>
         <Accordion.Item value="item-1">
           <Accordion.Trigger>Is it accessible?</Accordion.Trigger>

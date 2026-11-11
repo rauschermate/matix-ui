@@ -26,40 +26,36 @@ import { Avatar } from '@matix/components/avatar';
 When the image fails to load or no `src` is provided, Avatar displays the `fallback` text (typically initials).
 
 ```tsx live
-<div style={{ display: 'flex', gap: 8 }}>
-  <Avatar
-    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-    alt="Mate Rauscher"
-    fallback="MR"
-  />
-  <Avatar fallback="JD" />
-  <Avatar src="/broken-url.png" alt="Broken" fallback="BR" />
-</div>
+<Avatar
+  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+  alt="Mate Rauscher"
+  fallback="MR"
+/>
+<Avatar fallback="JD" />
+<Avatar src="/broken-url.png" alt="Broken" fallback="BR" />
 ```
 
 ## Sizes
 
 ```tsx live
-<div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-  <Avatar
-    size="sm"
-    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-    alt="Mate Rauscher"
-    fallback="MR"
-  />
-  <Avatar
-    size="md"
-    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-    alt="Mate Rauscher"
-    fallback="MR"
-  />
-  <Avatar
-    size="lg"
-    src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-    alt="Mate Rauscher"
-    fallback="MR"
-  />
-</div>
+<Avatar
+  size="sm"
+  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+  alt="Mate Rauscher"
+  fallback="MR"
+/>
+<Avatar
+  size="md"
+  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+  alt="Mate Rauscher"
+  fallback="MR"
+/>
+<Avatar
+  size="lg"
+  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+  alt="Mate Rauscher"
+  fallback="MR"
+/>
 ```
 
 ## Custom Styles

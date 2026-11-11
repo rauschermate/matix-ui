@@ -14,9 +14,16 @@ import { ScrollArea } from '@matix/components/scroll-area';
 ## Usage
 
 ```tsx live
-<ScrollArea.Root style={{ height: 200 }}>
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  root: { height: 200 },
+  content: { padding: 16 },
+});
+
+<ScrollArea.Root sx={custom.root}>
   <ScrollArea.Viewport>
-    <div style={{ padding: 16 }}>
+    <div {...stylex.props(custom.content)}>
       <p>Scroll down to see more content.</p>
       <p>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
@@ -37,7 +44,7 @@ import { ScrollArea } from '@matix/components/scroll-area';
   <ScrollArea.Scrollbar orientation="vertical">
     <ScrollArea.Thumb />
   </ScrollArea.Scrollbar>
-</ScrollArea.Root>
+</ScrollArea.Root>;
 ```
 
 ## Horizontal Scroll
@@ -45,24 +52,29 @@ import { ScrollArea } from '@matix/components/scroll-area';
 Use a horizontal scrollbar for wide content.
 
 ```tsx live
-<ScrollArea.Root style={{ width: 400 }}>
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  root: { width: 400 },
+  track: { display: 'flex', gap: 16, padding: 16, width: 800 },
+  item: {
+    flexShrink: 0,
+    width: 120,
+    height: 80,
+    borderRadius: 8,
+    backgroundColor: '#e2e8f0',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    fontSize: 14,
+  },
+});
+
+<ScrollArea.Root sx={custom.root}>
   <ScrollArea.Viewport>
-    <div style={{ display: 'flex', gap: 16, padding: 16, width: 800 }}>
+    <div {...stylex.props(custom.track)}>
       {Array.from({ length: 10 }, (_, i) => (
-        <div
-          key={i}
-          style={{
-            flexShrink: 0,
-            width: 120,
-            height: 80,
-            borderRadius: 8,
-            backgroundColor: '#e2e8f0',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 14,
-          }}
-        >
+        <div key={i} {...stylex.props(custom.item)}>
           Item {i + 1}
         </div>
       ))}
@@ -71,7 +83,7 @@ Use a horizontal scrollbar for wide content.
   <ScrollArea.Scrollbar orientation="horizontal">
     <ScrollArea.Thumb />
   </ScrollArea.Scrollbar>
-</ScrollArea.Root>
+</ScrollArea.Root>;
 ```
 
 ## Both Directions
@@ -79,9 +91,16 @@ Use a horizontal scrollbar for wide content.
 Combine vertical and horizontal scrollbars with a corner piece.
 
 ```tsx live
-<ScrollArea.Root style={{ height: 200, width: 300 }}>
+import * as stylex from '@stylexjs/stylex';
+
+const custom = stylex.create({
+  root: { height: 200, width: 300 },
+  content: { width: 600, padding: 16 },
+});
+
+<ScrollArea.Root sx={custom.root}>
   <ScrollArea.Viewport>
-    <div style={{ width: 600, padding: 16 }}>
+    <div {...stylex.props(custom.content)}>
       <p>This content is both tall and wide, requiring scrollbars in both directions.</p>
       <p>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut
@@ -104,7 +123,7 @@ Combine vertical and horizontal scrollbars with a corner piece.
     <ScrollArea.Thumb />
   </ScrollArea.Scrollbar>
   <ScrollArea.Corner />
-</ScrollArea.Root>
+</ScrollArea.Root>;
 ```
 
 ## Custom Styles
@@ -115,14 +134,15 @@ Use the `sx` prop on any sub-component to override styles.
 import * as stylex from '@stylexjs/stylex';
 
 const custom = stylex.create({
-  root: { border: '1px solid #e2e8f0', borderRadius: 8 },
+  root: { height: 160, border: '1px solid #e2e8f0', borderRadius: 8 },
+  content: { padding: 16 },
   scrollbar: { backgroundColor: '#f1f5f9' },
   thumb: { backgroundColor: '#94a3b8', borderRadius: 4 },
 });
 
-<ScrollArea.Root style={{ height: 160 }} sx={custom.root}>
+<ScrollArea.Root sx={custom.root}>
   <ScrollArea.Viewport>
-    <div style={{ padding: 16 }}>
+    <div {...stylex.props(custom.content)}>
       <p>Custom scrollbar styling using sx props.</p>
       <p>
         Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut

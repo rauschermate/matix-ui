@@ -2,6 +2,8 @@
 
 import { Drawer } from '@matix/components/drawer';
 import { Button } from '@matix/components/button';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
 
 export function DrawerDefault() {
   return (
@@ -34,7 +36,7 @@ export const DrawerDefaultCode = `import { Drawer } from '@matix/components/draw
 
 export function DrawerSides() {
   return (
-    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+    <div {...stylex.props(layout.flex, layout.gap2, layout.wrap)}>
       {(['left', 'right', 'top', 'bottom'] as const).map((side) => (
         <Drawer.Root key={side}>
           <Drawer.Trigger render={<Button variant="outline" size="sm" />}>

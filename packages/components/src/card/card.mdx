@@ -28,28 +28,26 @@ import { Card } from '@matix/components/card';
 ## Variants
 
 ```tsx live
-<div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-  <Card variant="default" style={{ width: 200 }}>
-    <Card.Header>
-      <Card.Title>Default</Card.Title>
-    </Card.Header>
-    <Card.Body>Bordered card</Card.Body>
-  </Card>
+<Card variant="default">
+  <Card.Header>
+    <Card.Title>Default</Card.Title>
+  </Card.Header>
+  <Card.Body>Bordered card</Card.Body>
+</Card>
 
-  <Card variant="elevated" style={{ width: 200 }}>
-    <Card.Header>
-      <Card.Title>Elevated</Card.Title>
-    </Card.Header>
-    <Card.Body>Shadow card</Card.Body>
-  </Card>
+<Card variant="elevated">
+  <Card.Header>
+    <Card.Title>Elevated</Card.Title>
+  </Card.Header>
+  <Card.Body>Shadow card</Card.Body>
+</Card>
 
-  <Card variant="ghost" style={{ width: 200 }}>
-    <Card.Header>
-      <Card.Title>Ghost</Card.Title>
-    </Card.Header>
-    <Card.Body>No border</Card.Body>
-  </Card>
-</div>
+<Card variant="ghost">
+  <Card.Header>
+    <Card.Title>Ghost</Card.Title>
+  </Card.Header>
+  <Card.Body>No border</Card.Body>
+</Card>
 ```
 
 ## Structured Card
@@ -59,7 +57,7 @@ Use all sub-components together for a complete card layout.
 ```tsx live
 import { Button } from '@matix/components/button';
 
-<Card style={{ maxWidth: 400 }}>
+<Card>
   <Card.Header>
     <Card.Title>Team Settings</Card.Title>
     <Card.Description>Manage your team members and permissions.</Card.Description>
@@ -130,7 +128,7 @@ const custom = stylex.create({
   primary: { borderColor: colors.primary, borderWidth: '2px' },
 });
 
-<Card sx={custom.primary} style={{ maxWidth: 300 }}>
+<Card sx={custom.primary}>
   <Card.Header>
     <Card.Title>Highlighted</Card.Title>
   </Card.Header>

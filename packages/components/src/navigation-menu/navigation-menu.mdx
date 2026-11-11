@@ -14,12 +14,18 @@ import { NavigationMenu } from '@matix/components/navigation-menu';
 ## Usage
 
 ```tsx live
+import * as stylex from '@stylexjs/stylex';
+
+const layout = stylex.create({
+  links: { display: 'grid', gap: 8 },
+});
+
 <NavigationMenu.Root>
   <NavigationMenu.List>
     <NavigationMenu.Item>
       <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
       <NavigationMenu.Content>
-        <div style={{ display: 'grid', gap: 8 }}>
+        <div {...stylex.props(layout.links)}>
           <NavigationMenu.Link href="#">Analytics</NavigationMenu.Link>
           <NavigationMenu.Link href="#">Engagement</NavigationMenu.Link>
           <NavigationMenu.Link href="#">Retention</NavigationMenu.Link>
@@ -41,7 +47,7 @@ import { NavigationMenu } from '@matix/components/navigation-menu';
       </NavigationMenu.Popup>
     </NavigationMenu.Positioner>
   </NavigationMenu.Portal>
-</NavigationMenu.Root>
+</NavigationMenu.Root>;
 ```
 
 ## Anatomy

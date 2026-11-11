@@ -168,12 +168,18 @@ export const DataTableWithToolbarCode = `import { DataTable } from '@matix/compo
 import { Input } from '@matix/components/input';
 import { Button } from '@matix/components/button';
 import { styles } from './data-table.styles';
+import * as stylex from '@stylexjs/stylex';
+import { spacing } from '@matix/tokens/spacing.stylex';
+
+const layout = stylex.create({
+  row: { display: 'flex', gap: spacing['2'] },
+});
 
 <DataTable
   table={table}
   toolbar={<Input placeholder="Search users…" />}
   pagination={
-    <div style={{ display: 'flex', gap: 8 }}>
+    <div {...stylex.props(layout.row)}>
       <Button variant="outline" size="sm">Previous</Button>
       <Button variant="outline" size="sm">Next</Button>
     </div>
