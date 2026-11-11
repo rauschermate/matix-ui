@@ -55,7 +55,6 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           styles[size],
           animationStyles.transition, // CSS handles reduced-motion natively
           state.disabled && styles.disabled,
-          styles.focusVisible,
           overrideSx,
         ).className
       }

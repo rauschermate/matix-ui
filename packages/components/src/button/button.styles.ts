@@ -29,7 +29,9 @@ export const styles = stylex.create({
     userSelect: 'none',
     whiteSpace: 'nowrap',
     textDecoration: 'none',
-    outline: 'none',
+    // Forced colors removes box shadows but paints a transparent outline in a
+    // system colour, so the outline is the focus ring there.
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     WebkitTapHighlightColor: 'transparent',
     backgroundImage: {
       default: `var(${hooks.btnImage}, none)`,
@@ -53,6 +55,11 @@ export const styles = stylex.create({
     WebkitBackdropFilter: {
       default: `var(${hooks.btnBackdropFilter}, none)`,
       ':hover': `var(${hooks.btnBackdropFilterHover}, var(${hooks.btnBackdropFilter}, none))`,
+    },
+    // A pseudo block compiles to its own key, so a variant's boxShadow does not
+    // replace the focus ring.
+    ':focus-visible': {
+      boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
   },
 
@@ -170,8 +177,6 @@ export const styles = stylex.create({
     backdropFilter: `var(${hooks.btnLinkBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
     WebkitBackdropFilter: `var(${hooks.btnLinkBackdrop}, var(${hooks.btnBackdropFilter}, none))`,
     color: `var(${hooks.btnLinkColor}, ${String(colors.primary)})`,
-    paddingBlock: '0px',
-    paddingInline: '0px',
     borderRadius: '0px',
     textDecoration: {
       default: `var(${hooks.btnLinkDecoration}, none)`,
@@ -252,14 +257,5 @@ export const styles = stylex.create({
     opacity: 0.5,
     cursor: 'not-allowed',
     pointerEvents: 'none',
-  },
-  // Forced colors removes box shadows but paints a transparent outline in a
-  // system colour, so the outline is the ring there.
-  focusVisible: {
-    ':focus-visible': {
-      boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
-      outline: '2px solid transparent',
-      outlineOffset: '2px',
-    },
   },
 });
