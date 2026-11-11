@@ -31,6 +31,12 @@ describe('Breadcrumb', () => {
     expect(screen.getByRole('navigation', { name: 'breadcrumb' })).toBeInTheDocument();
   });
 
+  it('makes the default chevron a block, so it stays centred under any separator display', () => {
+    const { container } = render(<BasicBreadcrumb />);
+    const icon = container.querySelector('li[role="presentation"] svg');
+    expect(icon?.getAttribute('class')).toBe(stylex.props(styles.separatorIcon).className);
+  });
+
   it('renders links and current page', () => {
     render(<BasicBreadcrumb />);
     expect(screen.getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/');

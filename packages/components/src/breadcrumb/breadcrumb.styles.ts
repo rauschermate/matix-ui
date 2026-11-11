@@ -60,11 +60,11 @@ export const styles = stylex.create({
     alignItems: 'center',
     color: colors.fgMuted,
     userSelect: 'none',
-    // Icon sizing — consumer-provided children render at inherited size
-    ':is(svg)': {
-      width: '14px',
-      height: '14px',
-    },
+  },
+
+  // A block icon stays centred if an `sx` replaces the separator's display.
+  separatorIcon: {
+    display: 'block',
   },
 
   separatorDefault: {

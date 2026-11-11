@@ -19,7 +19,7 @@ const BUDGET_EXCEPTIONS = {
 // The budgets count only our files, so they miss Base UI code that the app
 // bundler keeps. If a chunk that uses a Base UI namespace exports more than one
 // binding, Turbopack bundles the whole namespace: Menu grew by 10 KB this way.
-// These chunks had several exports before the check; shrink this list.
+// These chunks export separate components, and a test app showed no extra Base UI code.
 const MULTI_EXPORT_CHUNKS = new Set(['radio-group', 'select', 'toast']);
 const COMPONENTS_DIST = 'packages/components/dist';
 const CORE_DIST = 'packages/core/dist';
