@@ -168,7 +168,7 @@ There is no context menu, hover card, menubar, command palette, or non-modal
 | Component        | Import                              | Parts and props                                                                                                                                                                                                                                     |
 | ---------------- | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Tabs`           | `@matix/components/tabs`            | `Root` (`value` / `defaultValue` / `onValueChange`), `List` (`variant`: `line` (default) `pill`; `activateOnFocus`, default `true`: arrow keys select), `Tab` (`value`, `disabled`, `variant` overrides the List), `Panel` (`value`). String values |
-| `Accordion`      | `@matix/components/accordion`       | `Root` (`type`: `single` `multiple`; `value` / `defaultValue` / `onValueChange` as **index arrays** `number[]`; `collapsible`), `Item` (`disabled`), `Header`, `Trigger`, `Panel`                                                                   |
+| `Accordion`      | `@matix/components/accordion`       | `Root` (`multiple`; `value` / `defaultValue` / `onValueChange` as **arrays of item values** `string[]`), `Item` (`value`, `disabled`), `Header`, `Trigger`, `Panel`                                                                                 |
 | `Collapsible`    | `@matix/components/collapsible`     | `Root` (`open` / `defaultOpen` / `onOpenChange`, `disabled`), `Trigger`, `Panel`                                                                                                                                                                    |
 | `Breadcrumb`     | `@matix/components/breadcrumb`      | `Breadcrumb` (nav), `List`, `Item`, `Link` (`href`, `render`; `asChild` is deprecated), `Page`, `Separator`, `Ellipsis`                                                                                                                             |
 | `Pagination`     | `@matix/components/pagination`      | `Pagination`, `List`, `Item`, `Link` (`href`, `active`), `Previous`, `Next` (`href`, `disabled`), `Ellipsis`. Link-based; you own the page state                                                                                                    |
@@ -223,6 +223,12 @@ overlays follow it too. Forced-colors mode still wins. A `[DARK]` branch in your
 
 One seed per color family. Override a seed and the whole family follows (hover, active,
 tinted background, on-color) through `color-mix()` at paint time.
+
+A seeds theme works only on `<html>`. The derived tokens resolve once at `:root`, so a seeds theme on `<body>` or a subtree changes the seed but not the derived colors. For a subtree, override `colors` (and `surface`, and so on), not `seeds`.
+
+```tsx
+<html lang="en" {...stylex.props(brandSeeds)}>
+```
 
 | Token         | Light     | Dark      |
 | ------------- | --------- | --------- |
@@ -349,7 +355,7 @@ import '@matix/tokens/themes/liquid-glass.css';
 import { liquidGlassTokens } from '@matix/tokens/themes/liquid-glass.theme';
 import * as stylex from '@stylexjs/stylex';
 
-<body data-theme="liquid-glass" {...stylex.props(...liquidGlassTokens)}>
+<html lang="en" data-theme="liquid-glass" {...stylex.props(...liquidGlassTokens)}>
 ```
 
 Replace `liquid-glass`/`liquidGlassTokens` with `modern`/`modernTokens`,
@@ -361,7 +367,8 @@ barrel.
   / `density-comfortable` into `stylex.props`.
 - **Custom theme**: `stylex.createTheme(seeds | colors | radii | ..., overrides)` in a
   `*.stylex.ts` file, then `<div {...stylex.props(theme)}>`. See
-  `02-tokens-and-themes.md`.
+  `02-tokens-and-themes.md`. A theme that overrides `seeds` must go on `<html>`. A subtree theme must override `colors`, not `seeds`.
+- **Overlays**: Dialog, Popover, Menu, Select, Tooltip, Drawer, and Toast render in a portal in `<body>`. A theme on a subtree does not reach them. Put app-wide themes on `<html>` (or on `<body>` for a `colors` theme). For a subtree theme, pass `container` to `Dialog.Portal`, `Popover.Portal`, `Menu.Portal`, `Tooltip.Portal`, or `Drawer.Portal` with a ref to an element inside the themed subtree. `Select` and `Toast` have no `container`: they use the page theme.
 
 ## `MatixProvider` (`@matix/core`)
 

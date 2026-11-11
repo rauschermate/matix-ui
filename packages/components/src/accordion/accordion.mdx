@@ -14,20 +14,20 @@ import { Accordion } from '@matix/components/accordion';
 ## Usage
 
 ```tsx live
-<Accordion.Root defaultValue={[0]}>
-  <Accordion.Item>
+<Accordion.Root defaultValue={['item-1']}>
+  <Accordion.Item value="item-1">
     <Accordion.Header>
       <Accordion.Trigger>What is Matix UI?</Accordion.Trigger>
     </Accordion.Header>
     <Accordion.Panel>A design system built with StyleX and Base UI primitives.</Accordion.Panel>
   </Accordion.Item>
-  <Accordion.Item>
+  <Accordion.Item value="item-2">
     <Accordion.Header>
       <Accordion.Trigger>Is it accessible?</Accordion.Trigger>
     </Accordion.Header>
     <Accordion.Panel>Yes. All components follow WAI-ARIA patterns.</Accordion.Panel>
   </Accordion.Item>
-  <Accordion.Item>
+  <Accordion.Item value="item-3">
     <Accordion.Header>
       <Accordion.Trigger>Can I customize the styles?</Accordion.Trigger>
     </Accordion.Header>
@@ -38,23 +38,23 @@ import { Accordion } from '@matix/components/accordion';
 
 ## Multiple Mode
 
-Set `type="multiple"` to allow more than one section open at a time.
+Set `multiple` to allow more than one section open at a time.
 
 ```tsx live
-<Accordion.Root type="multiple" defaultValue={[0, 2]}>
-  <Accordion.Item>
+<Accordion.Root multiple defaultValue={['item-1', 'item-3']}>
+  <Accordion.Item value="item-1">
     <Accordion.Header>
       <Accordion.Trigger>Section One</Accordion.Trigger>
     </Accordion.Header>
     <Accordion.Panel>Content for section one.</Accordion.Panel>
   </Accordion.Item>
-  <Accordion.Item>
+  <Accordion.Item value="item-2">
     <Accordion.Header>
       <Accordion.Trigger>Section Two</Accordion.Trigger>
     </Accordion.Header>
     <Accordion.Panel>Content for section two.</Accordion.Panel>
   </Accordion.Item>
-  <Accordion.Item>
+  <Accordion.Item value="item-3">
     <Accordion.Header>
       <Accordion.Trigger>Section Three</Accordion.Trigger>
     </Accordion.Header>
@@ -65,17 +65,17 @@ Set `type="multiple"` to allow more than one section open at a time.
 
 ## Default Expanded
 
-Pass an array of indices to `defaultValue` to expand specific items on mount.
+Give each `Accordion.Item` a `value`. Pass an array of these values to `defaultValue` to expand items on mount.
 
 ```tsx live
-<Accordion.Root defaultValue={[1]}>
-  <Accordion.Item>
+<Accordion.Root defaultValue={['item-2']}>
+  <Accordion.Item value="item-1">
     <Accordion.Header>
       <Accordion.Trigger>Collapsed by default</Accordion.Trigger>
     </Accordion.Header>
     <Accordion.Panel>This section starts collapsed.</Accordion.Panel>
   </Accordion.Item>
-  <Accordion.Item>
+  <Accordion.Item value="item-2">
     <Accordion.Header>
       <Accordion.Trigger>Expanded by default</Accordion.Trigger>
     </Accordion.Header>
@@ -86,17 +86,17 @@ Pass an array of indices to `defaultValue` to expand specific items on mount.
 
 ## Disabled Item
 
-Individual items can be disabled.
+Set `disabled` on an item to block it.
 
 ```tsx live
-<Accordion.Root defaultValue={[0]}>
-  <Accordion.Item>
+<Accordion.Root defaultValue={['item-1']}>
+  <Accordion.Item value="item-1">
     <Accordion.Header>
       <Accordion.Trigger>Enabled section</Accordion.Trigger>
     </Accordion.Header>
     <Accordion.Panel>This section is interactive.</Accordion.Panel>
   </Accordion.Item>
-  <Accordion.Item disabled>
+  <Accordion.Item value="item-2" disabled>
     <Accordion.Header>
       <Accordion.Trigger>Disabled section</Accordion.Trigger>
     </Accordion.Header>
@@ -122,8 +122,8 @@ const custom = stylex.create({
   panel: { color: '#64748b', fontSize: 14 },
 });
 
-<Accordion.Root defaultValue={[0]} sx={custom.root}>
-  <Accordion.Item>
+<Accordion.Root defaultValue={['item-1']} sx={custom.root}>
+  <Accordion.Item value="item-1">
     <Accordion.Header>
       <Accordion.Trigger sx={custom.trigger}>Custom trigger</Accordion.Trigger>
     </Accordion.Header>
@@ -150,21 +150,21 @@ In a client component, both forms work.
 
 ## API Reference
 
-| Component           | Prop            | Type                        | Default    | Description                                          |
-| ------------------- | --------------- | --------------------------- | ---------- | ---------------------------------------------------- |
-| `Accordion.Root`    | `type`          | `'single' \| 'multiple'`    | `'single'` | Whether one or many items can be open                |
-| `Accordion.Root`    | `defaultValue`  | `number[]`                  | —          | Indices of initially expanded items                  |
-| `Accordion.Root`    | `value`         | `number[]`                  | —          | Controlled expanded indices                          |
-| `Accordion.Root`    | `onValueChange` | `(value: number[]) => void` | —          | Called when expanded items change                    |
-| `Accordion.Root`    | `collapsible`   | `boolean`                   | `true`     | Whether an open item can be collapsed in single mode |
-| `Accordion.Root`    | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
-| `Accordion.Item`    | `disabled`      | `boolean`                   | `false`    | Disables the item                                    |
-| `Accordion.Item`    | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
-| `Accordion.Header`  | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
-| `Accordion.Trigger` | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
-| `Accordion.Panel`   | `sx`            | `StyleXStyles`              | —          | StyleX style override                                |
+| Component           | Prop            | Type                        | Default | Description                                       |
+| ------------------- | --------------- | --------------------------- | ------- | ------------------------------------------------- |
+| `Accordion.Root`    | `multiple`      | `boolean`                   | `false` | Allows more than one item open at a time          |
+| `Accordion.Root`    | `defaultValue`  | `string[]`                  | —       | `value` of each item that starts open             |
+| `Accordion.Root`    | `value`         | `string[]`                  | —       | Controlled `value` of each open item              |
+| `Accordion.Root`    | `onValueChange` | `(value: string[]) => void` | —       | Called when the open items change                 |
+| `Accordion.Root`    | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
+| `Accordion.Item`    | `value`         | `string`                    | —       | Identifies the item in `value` and `defaultValue` |
+| `Accordion.Item`    | `disabled`      | `boolean`                   | `false` | Disables the item                                 |
+| `Accordion.Item`    | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
+| `Accordion.Header`  | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
+| `Accordion.Trigger` | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
+| `Accordion.Panel`   | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
 
-All other props on each sub-component are forwarded to the underlying Base UI element.
+Without `multiple`, an open item closes when you click it again. All other props on each sub-component are forwarded to the underlying Base UI element.
 
 ## Accessibility
 

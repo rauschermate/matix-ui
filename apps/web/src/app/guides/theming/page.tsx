@@ -129,6 +129,37 @@ export const blueTheme = stylex.createTheme(seeds, {
 });
 `}</CodeBlock>
 
+        <h3 className="md-h3">Put a seeds theme on html</h3>
+        <p className="md-p">
+          A seeds theme works only on <code className="md-inline-code">&lt;html&gt;</code>. The
+          derived tokens are declared on <code className="md-inline-code">:root</code>, and CSS
+          resolves each <code className="md-inline-code">color-mix()</code> once there. A seeds
+          theme on <code className="md-inline-code">&lt;body&gt;</code> or on a subtree changes the
+          seed variable. It does not change the derived colors. The solid Badge, for example, keeps
+          its default color.
+        </p>
+
+        <CodeBlock>{`// app/layout.tsx
+import * as stylex from '@stylexjs/stylex';
+import { blueTheme } from '../tokens/blue-theme.stylex';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" {...stylex.props(blueTheme)}>
+      <body>{children}</body>
+    </html>
+  );
+}
+`}</CodeBlock>
+
+        <p className="md-p">
+          To scope a theme to a subtree, override <code className="md-inline-code">colors</code>{' '}
+          (and <code className="md-inline-code">surface</code>, and so on), not{' '}
+          <code className="md-inline-code">seeds</code>. The next section shows how. The bundled
+          themes contain seeds, so apply them to{' '}
+          <code className="md-inline-code">&lt;html&gt;</code> too.
+        </p>
+
         <p className="md-p">
           Two decisions can't be expressed as a plain mix, so the tokens read the seed's own OKLab
           lightness with relative color syntax:
@@ -255,6 +286,21 @@ export function MarketingSection({ children }: { children: React.ReactNode }) {
   );
 }
 `}</CodeBlock>
+
+        <p className="md-p">
+          Overlays do not follow a subtree theme. Dialog, Popover, Menu, Select, Tooltip, Drawer,
+          and Toast render in a portal in <code className="md-inline-code">&lt;body&gt;</code>,
+          outside the themed subtree. Put an app-wide theme on{' '}
+          <code className="md-inline-code">&lt;html&gt;</code>. A{' '}
+          <code className="md-inline-code">colors</code> theme also works on{' '}
+          <code className="md-inline-code">&lt;body&gt;</code>.
+        </p>
+        <p className="md-p">
+          For a subtree theme, pass <code className="md-inline-code">container</code> to the Portal
+          of a Dialog, Popover, Menu, Tooltip, or Drawer. Give it a ref to an element inside the
+          themed subtree. Select and Toast have no <code className="md-inline-code">container</code>
+          , so they use the page theme.
+        </p>
 
         <Separator spacing="xl" />
 
