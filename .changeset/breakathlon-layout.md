@@ -20,5 +20,8 @@ Input applies root `sx` to the bordered wrapper when it has a prefix or suffix.
 A long adornment takes at most 40% of the field.
 
 The Table scroll box, Badge, Accordion, and Menu items size as `border-box`.
-
 Table body cells align to the start edge.
+
+Long words wrap in Card, AlertBanner, Field, Dialog, AlertDialog, Drawer, Toast,
+Checkbox, Radio, and Switch text. Dialog, AlertDialog, and Drawer titles keep
+clear of the close button.

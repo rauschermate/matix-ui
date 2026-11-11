@@ -1,0 +1,104 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen } from './test-utils';
+import { rulesFor, stylexRules } from './test-stylex';
+import { AlertBanner } from './alert-banner';
+import { AlertDialog } from './alert-dialog';
+import { Card } from './card';
+import { Checkbox } from './checkbox';
+import { Dialog } from './dialog';
+import { Drawer } from './drawer';
+import { Field } from './field';
+import { Input } from './input';
+import { RadioGroup } from './radio-group';
+import { Switch } from './switch';
+
+// Breakathlon 30: an unbreakable id, email, or URL overflowed its part, and
+// dialog titles ran under the close button.
+
+const WRAP = 'overflow-wrap:anywhere';
+const styleFile = (name: string) => require.resolve(`./${name}/${name}.styles.ts`);
+
+describe('long content', () => {
+  it('wraps Card title and description', async () => {
+    const rules = await stylexRules(styleFile('card'));
+    render(
+      <Card>
+        <Card.Header>
+          <Card.Title>Title</Card.Title>
+          <Card.Description>Description</Card.Description>
+        </Card.Header>
+      </Card>,
+    );
+    expect(rulesFor(screen.getByText('Title'), rules)).toContain(WRAP);
+    expect(rulesFor(screen.getByText('Description'), rules)).toContain(WRAP);
+  });
+
+  it('wraps AlertBanner text through its content column', async () => {
+    const rules = await stylexRules(styleFile('alert-banner'));
+    render(<AlertBanner title="Title" description="Description" />);
+    const content = rulesFor(screen.getByText('Title').parentElement!, rules);
+    expect(content).toContain(WRAP);
+    expect(content).toContain('min-width:0');
+  });
+
+  it('wraps Field label, description, and error', async () => {
+    const rules = await stylexRules(styleFile('field'));
+    render(
+      <Field label="Label" description="Description" error="Error">
+        <Input />
+      </Field>,
+    );
+    for (const text of ['Label', 'Description']) {
+      expect(rulesFor(screen.getByText(text), rules), text).toContain(WRAP);
+    }
+    expect(rulesFor(screen.getByText('Error').closest('[id]')!, rules)).toContain(WRAP);
+  });
+
+  it('wraps toggle labels and lets them shrink', async () => {
+    const checkboxRules = await stylexRules(styleFile('checkbox'));
+    const radioRules = await stylexRules(styleFile('radio-group'));
+    const switchRules = await stylexRules(styleFile('switch'));
+    render(
+      <>
+        <Checkbox label="Check" />
+        <RadioGroup aria-label="Pick" options={[{ value: 'a', label: 'Radio' }]} />
+        <Switch label="Toggle" />
+      </>,
+    );
+    for (const [text, rules, element] of [
+      ['Check', checkboxRules, screen.getByText('Check')],
+      ['Radio', radioRules, screen.getByText('Radio')],
+      ['Toggle', switchRules, screen.getByText('Toggle').parentElement!],
+    ] as const) {
+      const css = rulesFor(element, rules);
+      expect(css, text).toContain(WRAP);
+      expect(css, text).toContain('min-width:0');
+    }
+  });
+
+  it('keeps dialog titles clear of the close button', async () => {
+    const cases = [
+      ['dialog', Dialog],
+      ['alert-dialog', AlertDialog],
+      ['drawer', Drawer],
+    ] as const;
+    for (const [name, Part] of cases) {
+      const rules = await stylexRules(styleFile(name));
+      const { unmount } = render(
+        <Part.Root defaultOpen>
+          <Part.Portal>
+            <Part.Popup>
+              <Part.Title>Title</Part.Title>
+              <Part.Description>Description</Part.Description>
+            </Part.Popup>
+          </Part.Portal>
+        </Part.Root>,
+      );
+      const title = rulesFor(await screen.findByText('Title'), rules);
+      expect(title, name).toContain(WRAP);
+      expect(title, name).toMatch(/padding-inline-end:/);
+      expect(rulesFor(screen.getByText('Description'), rules), name).toContain(WRAP);
+      unmount();
+    }
+  });
+});

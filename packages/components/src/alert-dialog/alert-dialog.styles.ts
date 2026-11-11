@@ -57,6 +57,9 @@ export const styles = stylex.create({
   },
 
   title: {
+    // Room for the absolute close button, so a long title never runs under it.
+    paddingInlineEnd: spacing['7'],
+    overflowWrap: 'anywhere',
     fontSize: fontSize.xl,
     fontWeight: fontWeight.semibold,
     lineHeight: lineHeight.tight,
@@ -65,6 +68,7 @@ export const styles = stylex.create({
   },
 
   description: {
+    overflowWrap: 'anywhere',
     fontSize: fontSize.base,
     lineHeight: lineHeight.relaxed,
     color: colors.fgMuted,

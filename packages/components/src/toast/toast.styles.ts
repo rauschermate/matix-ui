@@ -168,6 +168,7 @@ export const styles = stylex.create({
     gap: spacing['0.5'],
     flex: 1,
     minWidth: 0,
+    overflowWrap: 'anywhere',
   },
 
   title: {

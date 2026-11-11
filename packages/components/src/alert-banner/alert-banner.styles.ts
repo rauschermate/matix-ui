@@ -59,6 +59,7 @@ export const styles = stylex.create({
     flexDirection: 'column',
     gap: spacing['0.5'],
     minWidth: 0,
+    overflowWrap: 'anywhere',
   },
 
   title: {
