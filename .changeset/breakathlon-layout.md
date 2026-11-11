@@ -15,3 +15,6 @@ link.
 
 Select mutes its placeholder, keeps a long value on one line with an ellipsis,
 and has an explicit height like Input.
+
+Input applies root `sx` to the bordered wrapper when it has a prefix or suffix.
+A long adornment takes at most 40% of the field.

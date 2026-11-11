@@ -11,6 +11,7 @@ const probe = stylex.create({
   noInlinePadding: { paddingInline: 0 },
   noBorder: { borderWidth: 0 },
   absolute: { position: 'absolute' },
+  tall: { height: 48 },
 });
 
 describe('Input', () => {
@@ -126,5 +127,25 @@ describe('Input', () => {
     const input = screen.getByRole('textbox');
     expect(rulesFor(input.parentElement!, rules)).toMatch(/height:calc\(/);
     expect(rulesFor(input, rules)).toMatch(/\{height:auto\}/);
+  });
+
+  it('applies root sx to the bordered wrapper when there is an adornment', () => {
+    render(<Input aria-label="Site" prefix="https://" sx={probe.tall} />);
+    const input = screen.getByRole('textbox');
+    expect(input.parentElement).toHaveClass(atomicClass(probe.tall));
+    expect(input).not.toHaveClass(atomicClass(probe.tall));
+  });
+
+  it('applies root sx to the input when there is no adornment', () => {
+    render(<Input aria-label="Site" sx={probe.tall} />);
+    expect(screen.getByRole('textbox')).toHaveClass(atomicClass(probe.tall));
+  });
+
+  it('caps a long adornment, so the input keeps room to type', async () => {
+    const rules = await stylexRules(require.resolve('./input.styles.ts'));
+    render(<Input aria-label="Workspace" prefix="a-very-long-workspace-prefix.example.com/" />);
+    const css = rulesFor(screen.getByText(/a-very-long/), rules);
+    expect(css).toContain('max-width:40%');
+    expect(css).toContain('overflow:hidden');
   });
 });

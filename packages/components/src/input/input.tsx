@@ -6,6 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { styles } from './input.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -29,20 +30,36 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
 ) {
   const adorned = prefix != null || suffix != null;
   return (
-    <div {...stylex.props(styles.wrapper, adorned && styles.group, adorned && groupSize[size])}>
+    // With an adornment the wrapper draws the field box, so root `sx` and an
+    // incoming className style the wrapper, not the bare input inside it.
+    <div
+      className={
+        adorned
+          ? cx(props, styles.wrapper, styles.group, groupSize[size], overrideSx)
+          : stylex.props(styles.wrapper).className
+      }
+    >
       {prefix != null && <span {...stylex.props(styles.adornment)}>{prefix}</span>}
       <InputPrimitive
         ref={ref}
         {...props}
         className={(state) =>
-          stylex.props(
-            styles.base,
-            styles[size],
-            adorned && styles.groupInput,
-            state.valid === false && styles.invalid,
-            animationStyles.transition,
-            overrideSx,
-          ).className
+          adorned
+            ? stylex.props(
+                styles.base,
+                styles[size],
+                styles.groupInput,
+                state.valid === false && styles.invalid,
+                animationStyles.transition,
+              ).className
+            : cx(
+                props,
+                styles.base,
+                styles[size],
+                state.valid === false && styles.invalid,
+                animationStyles.transition,
+                overrideSx,
+              )
         }
       />
       {suffix != null && <span {...stylex.props(styles.adornment)}>{suffix}</span>}
