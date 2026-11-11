@@ -46,7 +46,9 @@ export const styles = stylex.create({
     borderWidth: '0',
     padding: '2px',
     cursor: 'pointer',
-    outline: 'none',
+    // The transparent outline is the ring in forced colors. See Button.
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '2px',
     flexShrink: 0,
     transitionProperty: 'background-color',
     transitionDuration: '150ms',
@@ -80,13 +82,15 @@ export const styles = stylex.create({
     borderRadius: radii.full,
     backgroundColor: colors.bgBase,
     boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-    transitionProperty: 'transform',
+    transitionProperty: 'margin-inline-start',
     transitionDuration: '150ms',
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 
+  // A logical margin follows the writing direction. A translateX moves the
+  // thumb out of the track under RTL.
   thumbChecked: {
-    transform: 'translateX(18px)',
+    marginInlineStart: '18px',
   },
 
   label: {

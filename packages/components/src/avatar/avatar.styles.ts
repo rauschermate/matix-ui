@@ -4,6 +4,8 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
+const HC = '@media (forced-colors: active)';
+
 export const styles = stylex.create({
   root: {
     position: 'relative',
@@ -15,6 +17,9 @@ export const styles = stylex.create({
     borderRadius: radii.full,
     overflow: 'hidden',
     flexShrink: 0,
+    // Forced colors drops the fallback fill, so the circle needs an edge.
+    outline: { default: null, [HC]: '1px solid' },
+    outlineOffset: '-1px',
   },
 
   // ── Sizes ──

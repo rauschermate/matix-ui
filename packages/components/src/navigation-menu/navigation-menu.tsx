@@ -65,6 +65,7 @@ function Trigger({ sx: overrideSx, children, ...props }: TriggerProps) {
       className={(state) =>
         stylex.props(
           styles.trigger,
+          styles.triggerFocusVisible,
           animationStyles.transition,
           state.open && styles.triggerOpen,
           overrideSx,
@@ -95,7 +96,12 @@ function Content({ sx: overrideSx, ...props }: ContentProps) {
 function Link({ sx: overrideSx, ...props }: LinkProps) {
   return (
     <NavigationMenuPrimitive.Link
-      {...stylex.props(styles.link, animationStyles.transition, overrideSx)}
+      {...stylex.props(
+        styles.link,
+        styles.linkFocusVisible,
+        animationStyles.transition,
+        overrideSx,
+      )}
       {...props}
     />
   );
