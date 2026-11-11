@@ -16,6 +16,7 @@ export { Avatar } from './avatar';
 export { Skeleton } from './skeleton';
 export { Spinner } from './spinner';
 export { VisuallyHidden } from './visually-hidden';
+export { DirectionProvider } from './direction-provider';
 
 // Priority 2 — Input & Forms
 export { Input } from './input';
