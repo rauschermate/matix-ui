@@ -126,12 +126,17 @@ const CI_SCALE_K = 2;
 const SUITE_DRIFT_THRESHOLD_PCT = 10;
 const MIN_BENCHES_FOR_DRIFT = 6;
 const SHARED_BENCHMARK_INPUTS = new Set([
+  '.github/workflows/ci.yml',
   'bun.lock',
   'package.json',
+  'scripts/check-bench-regression.mjs',
   'tsconfig.json',
   'vitest.config.ts',
+  'vitest.setup.ts',
+  'vitest.stylex-plugin.ts',
 ]);
-const SHARED_BENCHMARK_PREFIXES = ['packages/core/', 'packages/tokens/'];
+const SHARED_BENCHMARK_PREFIXES = ['packages/core/', 'packages/tokens/', 'tooling/'];
+const DOCS_FILE = /\.(md|mdx)$/;
 
 function benchmarkPackage(key) {
   return key.match(/^packages\/([^/]+)\//)?.[1];
@@ -141,7 +146,8 @@ function benchmarkPackage(key) {
  * Returns null when every benchmark package is affected; otherwise returns
  * the package names whose benchmarks can be attributed to the diff.
  */
-export function detectAffectedBenchmarkPackages(changedFiles) {
+export function detectAffectedBenchmarkPackages(allChangedFiles) {
+  const changedFiles = allChangedFiles.filter((file) => !DOCS_FILE.test(file));
   if (
     changedFiles.some(
       (file) =>
@@ -158,6 +164,16 @@ export function detectAffectedBenchmarkPackages(changedFiles) {
     if (match) affected.add(match[1]);
   }
   return affected;
+}
+
+/**
+ * True when the diff touches no package that has benchmarks, so CI can skip
+ * the benchmark passes. `benchmarkPackages` lists the packages with bench files.
+ */
+export function canSkipBenchmarks(changedFiles, benchmarkPackages) {
+  const affected = detectAffectedBenchmarkPackages(changedFiles);
+  if (affected === null) return false;
+  return ![...affected].some((name) => benchmarkPackages.has(name));
 }
 
 /** Flatten a vitest bench JSON report into Map<key, benchmark stats>. */
@@ -493,7 +509,22 @@ export function formatReport(comparison) {
   return lines.join('\n');
 }
 
+// `--can-skip <base-sha> <head-sha>` prints `skip` or `run` for the CI job.
+async function printSkipDecision(baseSha, headSha) {
+  const { execFileSync } = await import('node:child_process');
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const changedFiles = git('diff', '--name-only', baseSha, headSha);
+  const benchmarkPackages = new Set(
+    git('ls-files', '*.bench.ts', '*.bench.tsx').map(benchmarkPackage).filter(Boolean),
+  );
+  console.log(canSkipBenchmarks(changedFiles, benchmarkPackages) ? 'skip' : 'run');
+}
+
 async function main() {
+  if (process.argv[2] === '--can-skip') {
+    await printSkipDecision(process.argv[3], process.argv[4]);
+    return;
+  }
   const files = process.argv.slice(2);
   if (files.length < 2 || files.length % 2 !== 0) {
     console.error(
