@@ -27,7 +27,9 @@ export const styles = stylex.create({
   },
 
   // ── Variants ──
+  // Opts out of the forced-colors backplate, which hides HighlightText. See Button.
   solid: {
+    forcedColorAdjust: 'none',
     backgroundColor: colors.primary,
     color: colors.onPrimary,
     borderColor: colors.primary,

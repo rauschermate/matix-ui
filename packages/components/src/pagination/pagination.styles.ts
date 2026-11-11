@@ -56,7 +56,9 @@ export const styles = stylex.create({
     },
   },
 
+  // Opts out of the forced-colors backplate, which hides HighlightText. See Button.
   linkActive: {
+    forcedColorAdjust: 'none',
     backgroundColor: colors.primary,
     color: colors.onPrimary,
     ':hover': {

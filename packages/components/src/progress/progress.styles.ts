@@ -7,6 +7,8 @@ import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
+const HC = '@media (forced-colors: active)';
+
 export const styles = stylex.create({
   root: {
     display: 'flex',
@@ -44,6 +46,8 @@ export const styles = stylex.create({
     WebkitBackdropFilter: `var(${hooks.progressBackdropFilter}, none)`,
     borderRadius: radii.full,
     overflow: 'hidden',
+    // Forced colors drops the track fill; an edge shows the full range.
+    outline: { default: null, [HC]: '1px solid' },
   },
 
   trackSm: {

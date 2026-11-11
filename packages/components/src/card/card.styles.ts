@@ -6,6 +6,8 @@ import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.style
 import { shadows } from '@matix/tokens/shadows.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 
+const HC = '@media (forced-colors: active)';
+
 export const styles = stylex.create({
   root: {
     backgroundColor: surface.bg,
@@ -23,9 +25,10 @@ export const styles = stylex.create({
   },
 
   // Variants
+  // Forced colors removes shadows, so the border comes back there.
   elevated: {
     boxShadow: shadows.sm,
-    borderWidth: '0',
+    borderWidth: { default: '0', [HC]: '1px' },
   },
 
   ghost: {

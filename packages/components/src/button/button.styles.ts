@@ -5,6 +5,8 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
+const HC = '@media (forced-colors: active)';
+
 export const styles = stylex.create({
   // Theme-driven visual hooks. Themes set the `--mtx-btn-*` custom properties on
   // `:root[data-theme="..."]`; the component consumes them with safe fallbacks
@@ -58,7 +60,12 @@ export const styles = stylex.create({
   // Solid states fall back to the solid rest hook BEFORE the base state hook: a
   // theme that styles solid on its own (Clay, Skeuomorphic) keeps its states in
   // that family, and a theme that only sets base hooks (Modern) still gets them.
+  // Forced colors paints a Canvas backplate behind text, and HighlightText on
+  // that backplate disappears. The fill tokens are already system colours, so
+  // solid fills opt out and keep the Highlight / HighlightText pair. A theme
+  // image would then cover the fill, so forced colors drops it.
   solid: {
+    forcedColorAdjust: 'none',
     backgroundColor: {
       default: colors.primary,
       ':hover': colors.primaryHover,
@@ -69,6 +76,7 @@ export const styles = stylex.create({
       default: `var(${hooks.btnSolidImage}, var(${hooks.btnImage}, none))`,
       ':hover': `var(${hooks.btnSolidImageHover}, var(${hooks.btnSolidImage}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none))))`,
       ':active': `var(${hooks.btnSolidImageActive}, var(${hooks.btnSolidImage}, var(${hooks.btnImageActive}, var(${hooks.btnImage}, none))))`,
+      [HC]: 'none',
     },
     boxShadow: {
       default: `var(${hooks.btnSolidShadow}, var(${hooks.btnShadow}, none))`,
@@ -180,6 +188,7 @@ export const styles = stylex.create({
   // rest hook: a theme that sets only --mtx-btn-destructive-bg must not flip
   // to the solid token on hover.
   destructive: {
+    forcedColorAdjust: 'none',
     backgroundColor: {
       default: `var(${hooks.btnDestructiveBg}, ${String(colors.destructive)})`,
       ':hover': `var(${hooks.btnDestructiveBgHover}, var(${hooks.btnDestructiveBg}, ${String(colors.destructiveHover)}))`,
@@ -189,6 +198,7 @@ export const styles = stylex.create({
       default: `var(${hooks.btnDestructiveImage}, var(${hooks.btnImage}, none))`,
       ':hover': `var(${hooks.btnDestructiveImageHover}, var(${hooks.btnImageHover}, var(${hooks.btnImage}, none)))`,
       ':active': `var(${hooks.btnDestructiveImage}, var(${hooks.btnImageActive}, var(${hooks.btnImage}, none)))`,
+      [HC]: 'none',
     },
     boxShadow: {
       default: `var(${hooks.btnDestructiveShadow}, var(${hooks.btnShadow}, none))`,

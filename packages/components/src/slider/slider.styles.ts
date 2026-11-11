@@ -5,6 +5,8 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize } from '@matix/tokens/typography.stylex';
 
+const HC = '@media (forced-colors: active)';
+
 export const styles = stylex.create({
   root: {
     position: 'relative',
@@ -47,6 +49,8 @@ export const styles = stylex.create({
     boxShadow: `var(${hooks.sliderTrackShadow}, none)`,
     borderRadius: radii.full,
     overflow: 'hidden',
+    // Forced colors drops the track fill; an edge shows the full range.
+    outline: { default: null, [HC]: '1px solid' },
   },
 
   trackVertical: {

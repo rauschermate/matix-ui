@@ -106,7 +106,8 @@ export const colors: VarGroup<{
   fgBase: { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
   fgSubtle: { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'CanvasText' },
   fgMuted: { default: '#71717a', [DARK]: '#a1a1aa', [HC]: 'GrayText' },
-  fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
+  // Forced colors paints bgInverse as Canvas, so text on it must be CanvasText.
+  fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'CanvasText' },
 
   // ─── Primary ───────────────────────────────────────────────────────────────
   // Seed: zinc-950 (near-black) in light; zinc-50 (near-white) in dark —
