@@ -89,12 +89,3 @@ export const ScrollArea = {
   Thumb: ScrollAreaThumb,
   Corner: ScrollAreaCorner,
 };
-
-// Named parts: React Server Components cannot read `ScrollArea.Root` from a client reference.
-export {
-  ScrollAreaRoot,
-  ScrollAreaViewport,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-  ScrollAreaCorner,
-};

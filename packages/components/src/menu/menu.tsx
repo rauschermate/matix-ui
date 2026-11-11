@@ -240,22 +240,3 @@ export const Menu = {
   RadioItem: MenuRadioItem,
   RadioItemIndicator: MenuRadioItemIndicator,
 };
-
-// Named parts: React Server Components cannot read `Menu.Root` from a client reference.
-export {
-  MenuRoot,
-  MenuTrigger,
-  MenuPortal,
-  MenuPositioner,
-  MenuPopup,
-  MenuItem,
-  MenuSeparator,
-  MenuGroup,
-  MenuGroupLabel,
-  MenuSubmenuTrigger,
-  MenuCheckboxItem,
-  MenuCheckboxItemIndicator,
-  MenuRadioGroup,
-  MenuRadioItem,
-  MenuRadioItemIndicator,
-};

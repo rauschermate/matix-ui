@@ -146,15 +146,3 @@ export const Drawer = {
   Description: DrawerDescription,
   Close: DrawerClose,
 };
-
-// Named parts: React Server Components cannot read `Drawer.Root` from a client reference.
-export {
-  DrawerRoot,
-  DrawerTrigger,
-  DrawerPortal,
-  DrawerBackdrop,
-  DrawerPopup,
-  DrawerTitle,
-  DrawerDescription,
-  DrawerClose,
-};
