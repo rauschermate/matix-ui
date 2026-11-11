@@ -51,8 +51,10 @@ export const styles = stylex.create({
     transitionProperty: 'background-color, color',
     transitionDuration: '100ms',
     transitionTimingFunction: 'ease',
+    // The transparent outline is the ring in forced colors. See Button.
     ':focus-visible': {
       boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
+      outline: '2px solid transparent',
     },
   },
 

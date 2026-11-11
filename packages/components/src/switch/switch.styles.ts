@@ -46,7 +46,9 @@ export const styles = stylex.create({
     borderWidth: '0',
     padding: '2px',
     cursor: 'pointer',
-    outline: 'none',
+    // The transparent outline is the ring in forced colors. See Button.
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '2px',
     flexShrink: 0,
     transitionProperty: 'background-color',
     transitionDuration: '150ms',

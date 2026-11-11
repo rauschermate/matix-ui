@@ -253,9 +253,13 @@ export const styles = stylex.create({
     cursor: 'not-allowed',
     pointerEvents: 'none',
   },
+  // Forced colors removes box shadows but paints a transparent outline in a
+  // system colour, so the outline is the ring there.
   focusVisible: {
     ':focus-visible': {
       boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+      outline: '2px solid transparent',
+      outlineOffset: '2px',
     },
   },
 });

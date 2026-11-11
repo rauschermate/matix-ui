@@ -62,10 +62,13 @@ export const styles = stylex.create({
     cursor: 'not-allowed',
     pointerEvents: 'none',
   },
+  // The transparent outline is the ring in forced colors. See Button.
   focusVisible: {
     boxShadow: {
       default: null,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '2px',
   },
 });

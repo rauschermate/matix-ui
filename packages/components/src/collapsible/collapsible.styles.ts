@@ -28,11 +28,14 @@ export const styles = stylex.create({
     userSelect: 'none',
   },
 
+  // The transparent outline is the ring in forced colors. See Button.
   triggerFocusVisible: {
     boxShadow: {
       default: null,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '2px',
     borderRadius: {
       default: null,
       ':focus-visible': radii.sm,
