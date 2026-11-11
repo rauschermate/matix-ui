@@ -82,13 +82,15 @@ export const styles = stylex.create({
     borderRadius: radii.full,
     backgroundColor: colors.bgBase,
     boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-    transitionProperty: 'transform',
+    transitionProperty: 'margin-inline-start',
     transitionDuration: '150ms',
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 
+  // A logical margin follows the writing direction. A translateX moves the
+  // thumb out of the track under RTL.
   thumbChecked: {
-    transform: { default: 'translateX(18px)', ':dir(rtl)': 'translateX(-18px)' },
+    marginInlineStart: '18px',
   },
 
   label: {

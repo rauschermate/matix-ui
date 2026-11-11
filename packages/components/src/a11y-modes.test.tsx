@@ -132,9 +132,9 @@ describe('RTL', () => {
   it('moves the checked Switch thumb toward the inline end', async () => {
     const sw = await rules('switch');
     const { container } = render(<Switch aria-label="Alerts" defaultChecked />);
-    expect(rulesFor(part(container, 'switch__styles.thumbChecked'), sw)).toMatch(
-      /:dir\(rtl\)[^{]*\{transform:translateX\(-18px\)/,
-    );
+    const thumb = rulesFor(part(container, 'switch__styles.thumbChecked'), sw);
+    expect(thumb).toContain('margin-inline-start:18px');
+    expect(thumb).not.toContain('translateX');
   });
 
   it('flips the Pagination and Breadcrumb chevrons', async () => {
@@ -152,7 +152,7 @@ describe('RTL', () => {
       </Pagination>,
     );
     for (const svg of p.container.querySelectorAll('svg')) {
-      expect(rulesFor(svg, pagination)).toContain('transform:scaleX(-1)');
+      expect(rulesFor(svg, pagination)).toMatch(/\[dir="rtl"\] \*\)[^{]*\{transform:scaleX\(-1\)/);
     }
 
     const breadcrumb = await rules('breadcrumb');
@@ -169,8 +169,8 @@ describe('RTL', () => {
         </Breadcrumb.List>
       </Breadcrumb>,
     );
-    expect(rulesFor(b.container.querySelector('svg')!, breadcrumb)).toContain(
-      'transform:scaleX(-1)',
+    expect(rulesFor(b.container.querySelector('svg')!, breadcrumb)).toMatch(
+      /\[dir="rtl"\] \*\)[^{]*\{transform:scaleX\(-1\)/,
     );
   });
 

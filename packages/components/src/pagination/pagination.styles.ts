@@ -4,6 +4,9 @@ import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
 
+// `:dir(rtl)` does not survive consumer CSS tooling. See Breadcrumb.
+const RTL = ':is([dir="rtl"], [dir="rtl"] *)';
+
 export const styles = stylex.create({
   root: {
     display: 'flex',
@@ -93,6 +96,6 @@ export const styles = stylex.create({
 
   icon: {
     flexShrink: 0,
-    transform: { default: 'none', ':dir(rtl)': 'scaleX(-1)' },
+    transform: { default: 'none', [RTL]: 'scaleX(-1)' },
   },
 });

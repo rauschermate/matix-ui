@@ -23,6 +23,9 @@ const pulse = stylex.keyframes({
   '50%': { opacity: 0.4 },
 });
 
+// `:dir(rtl)` does not survive consumer CSS tooling. See Breadcrumb.
+const RTL = ':is([dir="rtl"], [dir="rtl"] *)';
+
 export const styles = stylex.create({
   root: {
     display: 'flex',
@@ -88,7 +91,7 @@ export const styles = stylex.create({
   // pulses it instead, so it still reads as "working".
   indicatorIndeterminate: {
     width: { default: '40%', [NO_MOTION]: '100%' },
-    animationName: { default: slide, ':dir(rtl)': slideRtl, [NO_MOTION]: pulse },
+    animationName: { default: slide, [RTL]: slideRtl, [NO_MOTION]: pulse },
     animationDuration: { default: '1.5s', [NO_MOTION]: '2s' },
     animationTimingFunction: {
       default: 'cubic-bezier(0.65, 0, 0.35, 1)',
