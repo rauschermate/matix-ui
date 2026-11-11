@@ -137,6 +137,7 @@ All other props are forwarded to the underlying `<button>` element.
 - With a link in `render`, it renders that link with no `role`, so assistive tech announces a link, not a button.
 - Disabled state applies `aria-disabled` and prevents all pointer and keyboard interaction.
 - Focus ring is visible only on keyboard navigation (`:focus-visible`) — never on mouse click.
+- In forced colors mode (Windows contrast themes), solid and destructive buttons keep the system Highlight colours, and the focus ring shows as a system-colour outline.
 - Inherits all Base UI Button accessibility behaviors, including ARIA role and keyboard handling.
 
 ## Keyboard

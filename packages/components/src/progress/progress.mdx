@@ -82,4 +82,4 @@ const custom = stylex.create({
 - Built on Base UI Progress — renders `role="progressbar"` with `aria-valuenow`, `aria-valuemin`, and `aria-valuemax`.
 - When `label` is provided, it is associated via `aria-labelledby`.
 - In indeterminate mode (no `value`), `aria-valuenow` is omitted so assistive technology announces the bar as indeterminate.
-- The indeterminate animation respects `prefers-reduced-motion` via CSS media query.
+- The indeterminate bar slides across the track. Under `prefers-reduced-motion: reduce`, it fills the track and pulses its opacity instead, so it does not read as a 40% value.
