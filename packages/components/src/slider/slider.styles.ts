@@ -75,12 +75,15 @@ export const styles = stylex.create({
     borderWidth: '2px',
     borderStyle: 'solid',
     borderColor: colors.primary,
-    outline: 'none',
+    // Focus lands on the range input inside the thumb, not on the thumb. The
+    // transparent outline is the ring in forced colors.
+    outline: { default: 'none', ':has(:focus-visible)': '2px solid transparent' },
+    outlineOffset: '2px',
     cursor: 'pointer',
     backgroundImage: `var(${hooks.sliderThumbImage}, none)`,
     boxShadow: {
       default: `var(${hooks.sliderThumbShadow}, 0 1px 3px rgba(0,0,0,0.15))`,
-      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
+      ':has(:focus-visible)': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
     transitionProperty: 'box-shadow',
     transitionDuration: '150ms',
