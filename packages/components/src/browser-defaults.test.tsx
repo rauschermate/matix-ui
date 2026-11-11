@@ -1,6 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
 import { describe, expect, it } from 'vitest';
 import { atomicClass, render, resetClass, screen } from './test-utils';
+import { Accordion } from './accordion';
+import { Badge } from './badge';
 import { Calendar } from './calendar';
 import { Checkbox } from './checkbox';
 import { Combobox } from './combobox';
@@ -15,6 +17,7 @@ import { RadioGroup } from './radio-group';
 import { ScrollArea } from './scroll-area';
 import { Slider } from './slider';
 import { Switch } from './switch';
+import { Table } from './table';
 
 // M-3: apps without a CSS reset must render components the same as the docs
 // site, which resets margin, padding, and box-sizing on every element.
@@ -134,5 +137,35 @@ describe('browser default box sizing', () => {
     );
     await user.click(screen.getByRole('combobox'));
     expect(part(document, 'combobox__styles.popup')).toHaveClass(resetClass.borderBox);
+  });
+
+  // Breakathlon 00.1 and 01: a width plus a border or padding overflowed the parent.
+  it('sizes the Table scroll box, Badge, and Accordion root as border-box', () => {
+    const { container } = render(
+      <>
+        <Table>
+          <Table.Body>
+            <Table.Row>
+              <Table.Cell>Cell</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>
+        <Badge>New</Badge>
+        <Accordion.Root>
+          <Accordion.Item value="a">
+            <Accordion.Header>
+              <Accordion.Trigger>A</Accordion.Trigger>
+            </Accordion.Header>
+          </Accordion.Item>
+        </Accordion.Root>
+      </>,
+    );
+    for (const debugClass of [
+      'table__styles.scroll',
+      'badge__styles.base',
+      'accordion__styles.root',
+    ]) {
+      expect(part(container, debugClass), debugClass).toHaveClass(resetClass.borderBox);
+    }
   });
 });

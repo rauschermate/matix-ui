@@ -6,6 +6,7 @@ import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.style
 
 export const styles = stylex.create({
   base: {
+    boxSizing: 'border-box',
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',

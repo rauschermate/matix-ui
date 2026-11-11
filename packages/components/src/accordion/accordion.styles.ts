@@ -9,6 +9,7 @@ const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 export const styles = stylex.create({
   root: {
+    boxSizing: 'border-box',
     width: '100%',
     borderRadius: radii.lg,
     border: `1px solid ${String(colors.border)}`,

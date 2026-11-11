@@ -18,3 +18,5 @@ and has an explicit height like Input.
 
 Input applies root `sx` to the bordered wrapper when it has a prefix or suffix.
 A long adornment takes at most 40% of the field.
+
+The Table scroll box, Badge, Accordion, and Menu items size as `border-box`.

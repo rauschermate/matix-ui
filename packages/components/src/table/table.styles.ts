@@ -18,6 +18,7 @@ export const styles = stylex.create({
   // content escapes the overflow clip and widens the page.
   scroll: {
     position: 'relative',
+    boxSizing: 'border-box',
     width: '100%',
     overflowX: 'auto',
   },
