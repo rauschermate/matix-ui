@@ -3,6 +3,7 @@ import { render, screen, waitFor, runAxe } from '../test-utils';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import { Menu } from './menu';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 function BasicMenu({ onSelect = () => {} }: { onSelect?: (value: string) => void }) {
   return (
@@ -153,5 +154,19 @@ describe('Menu', () => {
     const b = screen.getByRole('menuitemradio', { name: 'B' });
     expect(a.querySelector('[aria-hidden="true"] > span')).not.toBeNull();
     expect(b.querySelector('[aria-hidden="true"] > span')).not.toBeNull();
+  });
+
+  it('scrolls a long menu inside the available height', async () => {
+    const rules = await stylexRules(require.resolve('./menu.styles.ts'));
+    const user = userEvent.setup();
+    render(<BasicMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    const menu = await screen.findByRole('menu');
+    const css = rulesFor(menu, rules);
+    expect(css).toContain('max-height:var(--available-height)');
+    expect(css).toContain('overflow-y:auto');
+    expect(rulesFor(screen.getByRole('menuitem', { name: 'Edit' }), rules)).toContain(
+      'text-decoration:none',
+    );
   });
 });

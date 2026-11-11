@@ -9,3 +9,6 @@ replaces them. `Collapsible.Trigger` drops its own look when it gets `render`, s
 
 Tabs.List scrolls on the inline axis instead of overflowing a narrow parent.
 Tabs.Tab shows a focus ring, inherits the font, and has no underline as a link.
+
+Menu.Popup scrolls inside the available height. Menu.Item has no underline as a
+link.

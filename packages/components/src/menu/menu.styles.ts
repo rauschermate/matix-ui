@@ -40,7 +40,11 @@ export const styles = stylex.create({
     paddingBlock: spacing['1'],
     paddingInline: '0px',
     outline: 'none',
-    overflow: 'hidden',
+    // Base UI sets --available-height on the positioner. A long menu scrolls
+    // inside the viewport instead of running off the screen.
+    maxHeight: 'var(--available-height)',
+    overflowX: 'hidden',
+    overflowY: 'auto',
   },
 
   item: {
@@ -61,8 +65,10 @@ export const styles = stylex.create({
     },
     borderWidth: 0,
     borderStyle: 'none',
+    boxSizing: 'border-box',
     width: '100%',
     textAlign: 'left',
+    textDecoration: 'none',
   },
 
   itemHighlighted: {
@@ -118,6 +124,7 @@ export const styles = stylex.create({
       default: 'transparent',
       ':hover': colors.bgSubtle,
     },
+    boxSizing: 'border-box',
     width: '100%',
     borderWidth: 0,
     borderStyle: 'none',
@@ -141,6 +148,7 @@ export const styles = stylex.create({
       default: 'transparent',
       ':hover': colors.bgSubtle,
     },
+    boxSizing: 'border-box',
     width: '100%',
     borderWidth: 0,
     borderStyle: 'none',
@@ -163,6 +171,7 @@ export const styles = stylex.create({
       default: 'transparent',
       ':hover': colors.bgSubtle,
     },
+    boxSizing: 'border-box',
     width: '100%',
     borderWidth: 0,
     borderStyle: 'none',
