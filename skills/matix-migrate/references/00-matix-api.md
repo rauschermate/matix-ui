@@ -380,6 +380,14 @@ barrel.
 Optional. Read only by overlay components. Props: `animate?: boolean` (force animations
 off), `density?: 'compact' | 'regular' | 'comfortable'`.
 
+## Right-to-left (`@matix/components/direction-provider`)
+
+Set `dir="rtl"` on `<html>` and wrap the app in `<DirectionProvider direction="rtl">`. The
+`dir` attribute mirrors the layout. Base UI reads the direction from the provider only: without
+it, arrow keys in Tabs, RadioGroup, Menu, and Accordion move the wrong way, the Slider drags
+backward, and popups use LTR sides. Drawer `side` and Toast `position` stay physical. `Code`
+renders `dir="ltr"`.
+
 ## `sx()` helper (`@matix/core`)
 
 `sx(...styles)` returns a className string from StyleX styles. Use it when you must hand

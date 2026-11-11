@@ -52,6 +52,13 @@ const STATIC_ENTRIES: SearchEntry[] = [
     section: 'Guides',
   },
   {
+    title: 'Right-to-left',
+    description: 'Arabic, Hebrew, and other right-to-left languages',
+    url: '/guides/rtl',
+    section: 'Guides',
+    keywords: 'rtl direction arabic hebrew dir DirectionProvider',
+  },
+  {
     title: 'Performance',
     description: 'Bundle size, runtime cost, and optimization patterns',
     url: '/guides/performance',
