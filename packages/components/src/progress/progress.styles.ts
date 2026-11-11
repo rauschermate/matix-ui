@@ -6,8 +6,17 @@ import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
-
 const HC = '@media (forced-colors: active)';
+
+const slide = stylex.keyframes({
+  from: { transform: 'translateX(-100%)' },
+  to: { transform: 'translateX(250%)' },
+});
+
+const pulse = stylex.keyframes({
+  '0%, 100%': { opacity: 1 },
+  '50%': { opacity: 0.4 },
+});
 
 export const styles = stylex.create({
   root: {
@@ -70,14 +79,16 @@ export const styles = stylex.create({
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 
+  // A still 40% bar reads as a value. Reduced motion fills the track and
+  // pulses it instead, so it still reads as "working".
   indicatorIndeterminate: {
-    width: '40%',
-    animationName: 'indeterminateProgress',
-    animationDuration: {
-      default: '1.5s',
-      [NO_MOTION]: '0s',
+    width: { default: '40%', [NO_MOTION]: '100%' },
+    animationName: { default: slide, [NO_MOTION]: pulse },
+    animationDuration: { default: '1.5s', [NO_MOTION]: '2s' },
+    animationTimingFunction: {
+      default: 'cubic-bezier(0.65, 0, 0.35, 1)',
+      [NO_MOTION]: 'ease-in-out',
     },
-    animationTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
     animationIterationCount: 'infinite',
   },
 });
