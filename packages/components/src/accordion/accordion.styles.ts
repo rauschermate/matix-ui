@@ -30,6 +30,7 @@ export const styles = stylex.create({
   },
 
   trigger: {
+    fontFamily: 'inherit',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'space-between',

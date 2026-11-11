@@ -39,6 +39,7 @@ export const styles = stylex.create({
   },
 
   trigger: {
+    fontFamily: 'inherit',
     display: 'inline-flex',
     alignItems: 'center',
     gap: spacing['1'],
