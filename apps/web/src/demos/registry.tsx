@@ -162,6 +162,8 @@ import {
   TabsDefaultCode,
   TabsPill,
   TabsPillCode,
+  TabsVertical,
+  TabsVerticalCode,
   TabsDisabled,
   TabsDisabledCode,
 } from './tabs';
@@ -487,6 +489,13 @@ export const demoRegistry: Record<string, Demo[]> = {
       description: 'Segmented-control look with a raised active pill.',
       component: TabsPill,
       code: TabsPillCode,
+    },
+    {
+      name: 'vertical',
+      title: 'Vertical',
+      description: 'Tabs in a column beside the panel.',
+      component: TabsVertical,
+      code: TabsVerticalCode,
     },
     { name: 'disabled', title: 'Disabled Tab', component: TabsDisabled, code: TabsDisabledCode },
   ],

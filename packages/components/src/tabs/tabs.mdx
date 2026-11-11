@@ -70,6 +70,23 @@ Set `variant="pill"` on `Tabs.List` for a segmented-control look with a raised a
 
 A `variant` on one `Tabs.Tab` overrides the list variant for that tab only.
 
+## Vertical
+
+Set `orientation="vertical"` on `Tabs.Root` to put the tabs in a column beside the panel. The active tab shows its indicator on the inline end, so it moves to the left side in RTL. ArrowUp and ArrowDown move between the tabs. Both variants support it.
+
+```tsx live=vertical
+<Tabs.Root defaultValue="general" orientation="vertical">
+  <Tabs.List>
+    <Tabs.Tab value="general">General</Tabs.Tab>
+    <Tabs.Tab value="members">Members</Tabs.Tab>
+    <Tabs.Tab value="billing">Billing</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="general">Name, URL, and default language.</Tabs.Panel>
+  <Tabs.Panel value="members">Invite people and set their roles.</Tabs.Panel>
+  <Tabs.Panel value="billing">Plan, invoices, and payment method.</Tabs.Panel>
+</Tabs.Root>
+```
+
 ## Keyboard Activation
 
 An arrow key moves focus to the next tab and selects it at the same time. This is the WAI-ARIA "automatic activation" pattern, and Radix tabs do the same. matix sets `activateOnFocus` on `Tabs.List` to `true` by default. Base UI uses `false` by default.
@@ -145,21 +162,22 @@ In a client component, both forms work.
 
 ## API Reference
 
-| Component    | Prop              | Type                      | Default  | Description                                    |
-| ------------ | ----------------- | ------------------------- | -------- | ---------------------------------------------- |
-| `Tabs.Root`  | `defaultValue`    | `string`                  | —        | Initially active tab (uncontrolled)            |
-| `Tabs.Root`  | `value`           | `string`                  | —        | Active tab (controlled)                        |
-| `Tabs.Root`  | `onValueChange`   | `(value: string) => void` | —        | Called when the active tab changes             |
-| `Tabs.Root`  | `sx`              | `StyleXStyles`            | —        | StyleX style override                          |
-| `Tabs.List`  | `variant`         | `'line' \| 'pill'`        | `'line'` | Visual style. The tabs in the list take it too |
-| `Tabs.List`  | `activateOnFocus` | `boolean`                 | `true`   | Select a tab when an arrow key focuses it      |
-| `Tabs.List`  | `sx`              | `StyleXStyles`            | —        | StyleX style override                          |
-| `Tabs.Tab`   | `value`           | `string`                  | —        | Unique identifier for the tab                  |
-| `Tabs.Tab`   | `variant`         | `'line' \| 'pill'`        | —        | Overrides the list variant for this tab        |
-| `Tabs.Tab`   | `disabled`        | `boolean`                 | `false`  | Disables the tab                               |
-| `Tabs.Tab`   | `sx`              | `StyleXStyles`            | —        | StyleX style override                          |
-| `Tabs.Panel` | `value`           | `string`                  | —        | Matches the corresponding `Tabs.Tab` value     |
-| `Tabs.Panel` | `sx`              | `StyleXStyles`            | —        | StyleX style override                          |
+| Component    | Prop              | Type                         | Default        | Description                                    |
+| ------------ | ----------------- | ---------------------------- | -------------- | ---------------------------------------------- |
+| `Tabs.Root`  | `defaultValue`    | `string`                     | —              | Initially active tab (uncontrolled)            |
+| `Tabs.Root`  | `value`           | `string`                     | —              | Active tab (controlled)                        |
+| `Tabs.Root`  | `onValueChange`   | `(value: string) => void`    | —              | Called when the active tab changes             |
+| `Tabs.Root`  | `orientation`     | `'horizontal' \| 'vertical'` | `'horizontal'` | Lays the tabs out in a row or a column         |
+| `Tabs.Root`  | `sx`              | `StyleXStyles`               | —              | StyleX style override                          |
+| `Tabs.List`  | `variant`         | `'line' \| 'pill'`           | `'line'`       | Visual style. The tabs in the list take it too |
+| `Tabs.List`  | `activateOnFocus` | `boolean`                    | `true`         | Select a tab when an arrow key focuses it      |
+| `Tabs.List`  | `sx`              | `StyleXStyles`               | —              | StyleX style override                          |
+| `Tabs.Tab`   | `value`           | `string`                     | —              | Unique identifier for the tab                  |
+| `Tabs.Tab`   | `variant`         | `'line' \| 'pill'`           | —              | Overrides the list variant for this tab        |
+| `Tabs.Tab`   | `disabled`        | `boolean`                    | `false`        | Disables the tab                               |
+| `Tabs.Tab`   | `sx`              | `StyleXStyles`               | —              | StyleX style override                          |
+| `Tabs.Panel` | `value`           | `string`                     | —              | Matches the corresponding `Tabs.Tab` value     |
+| `Tabs.Panel` | `sx`              | `StyleXStyles`               | —              | StyleX style override                          |
 
 All other props on each sub-component are forwarded to the underlying Base UI element.
 
@@ -173,12 +191,13 @@ All other props on each sub-component are forwarded to the underlying Base UI el
 
 ## Keyboard
 
-| Key               | Action                                         |
-| ----------------- | ---------------------------------------------- |
-| `ArrowRight`      | Moves focus to the next tab and selects it     |
-| `ArrowLeft`       | Moves focus to the previous tab and selects it |
-| `Home`            | Moves focus to the first tab and selects it    |
-| `End`             | Moves focus to the last tab and selects it     |
-| `Enter` / `Space` | Activates the focused tab                      |
+| Key                     | Action                                         |
+| ----------------------- | ---------------------------------------------- |
+| `ArrowRight`            | Moves focus to the next tab and selects it     |
+| `ArrowLeft`             | Moves focus to the previous tab and selects it |
+| `ArrowDown` / `ArrowUp` | The same, when `orientation="vertical"`        |
+| `Home`                  | Moves focus to the first tab and selects it    |
+| `End`                   | Moves focus to the last tab and selects it     |
+| `Enter` / `Space`       | Activates the focused tab                      |
 
 With `activateOnFocus={false}`, the arrow keys, `Home`, and `End` only move focus.
