@@ -2,10 +2,10 @@
 
 import { forwardRef } from 'react';
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { styles } from './toggle.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -26,8 +26,10 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
   return (
     <TogglePrimitive
       ref={ref}
+      {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.base,
           styles[size],
           animationStyles.transition,
@@ -35,9 +37,8 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
           state.disabled && styles.disabled,
           styles.focusVisible,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     >
       {children}
     </TogglePrimitive>

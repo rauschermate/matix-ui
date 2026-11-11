@@ -7,6 +7,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { ChevronDownIcon, CheckIcon } from '../_icons/icons';
 import { styles } from './select.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -78,17 +79,22 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         aria-labelledby={ariaLabelledBy}
         data-size={size}
         className={(state) =>
-          stylex.props(
+          cx(
+            props,
             styles.trigger,
             styles[size],
             state.open && styles.triggerOpen,
             styles.triggerFocusVisible,
             animationStyles.transition,
             overrideSx,
-          ).className
+          )
         }
       >
-        <SelectPrimitive.Value>
+        <SelectPrimitive.Value
+          className={(state) =>
+            stylex.props(styles.value, state.placeholder && styles.valuePlaceholder).className
+          }
+        >
           {(value: string | null) => (value == null ? placeholder : labelFor(value))}
         </SelectPrimitive.Value>
         <span {...stylex.props(styles.icon)}>
@@ -149,13 +155,14 @@ export const SelectItem = forwardRef<
       ref={ref}
       {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.item,
           state.highlighted && styles.itemHighlighted,
           state.selected && styles.itemSelected,
           state.disabled && styles.itemDisabled,
           overrideSx,
-        ).className
+        )
       }
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

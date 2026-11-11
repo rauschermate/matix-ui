@@ -5,6 +5,7 @@ import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './slider.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -33,7 +34,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     <SliderPrimitive.Root
       ref={ref}
       {...props}
-      className={stylex.props(styles.root, isVertical && styles.rootVertical, overrideSx).className}
+      className={cx(props, styles.root, isVertical && styles.rootVertical, overrideSx)}
     >
       <SliderPrimitive.Control
         className={stylex.props(styles.control, isVertical && styles.controlVertical).className}

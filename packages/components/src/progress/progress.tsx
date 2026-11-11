@@ -5,6 +5,7 @@ import { Progress as ProgressPrimitive } from '@base-ui/react/progress';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './progress.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -39,7 +40,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
       min={min}
       max={max}
       {...props}
-      className={stylex.props(styles.root, overrideSx).className}
+      className={cx(props, styles.root, overrideSx)}
     >
       {(label != null || showValue) && (
         <div {...stylex.props(styles.labelRow)}>

@@ -76,6 +76,8 @@ export const styles = stylex.create({
   },
 
   label: {
+    minWidth: 0,
+    overflowWrap: 'anywhere',
     fontSize: fontSize.base,
     lineHeight: lineHeight.normal,
     color: colors.fgBase,

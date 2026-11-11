@@ -13,7 +13,7 @@ import {
   InfoIcon,
   LoaderCircleIcon,
 } from '../_icons/icons';
-import { styles } from './toast.styles';
+import { styles, swipeOut } from './toast.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -141,13 +141,6 @@ const icons: Record<string, (props: { size: number }) => ReactNode> = {
   loading: LoaderCircleIcon,
 };
 
-const swipeOut = {
-  up: styles.swipeUp,
-  down: styles.swipeDown,
-  left: styles.swipeLeft,
-  right: styles.swipeRight,
-};
-
 type Edge = 'top' | 'bottom';
 type Side = 'left' | 'center' | 'right';
 
@@ -158,7 +151,7 @@ function ToastList({ edge, side }: { edge: Edge; side: Side }) {
     side === 'center' ? [edge === 'top' ? 'up' : 'down'] : [edge === 'top' ? 'up' : 'down', side];
 
   return toasts.map((toast) => {
-    const Icon = icons[toast.type ?? ''];
+    const Icon = icons[toast.type as string];
     return (
       <ToastPrimitive.Root
         key={toast.id}
@@ -176,18 +169,17 @@ function ToastList({ edge, side }: { edge: Edge; side: Side }) {
               state.swipeDirection !== undefined &&
               swipeOut[state.swipeDirection],
             !animate && styles.noMotion,
-          ).className ?? ''
+          ).className
         }
       >
         <ToastPrimitive.Content
           className={(state) =>
-            stylex.props(styles.content, state.behind && !state.expanded && styles.hidden)
-              .className ?? ''
+            stylex.props(styles.content, state.behind && !state.expanded && styles.hidden).className
           }
         >
           {Icon && (
             // The title already tells screen readers what happened.
-            <span aria-hidden="true" {...stylex.props(styles.icon, styles[toast.type as 'info'])}>
+            <span aria-hidden {...stylex.props(styles.icon, styles[toast.type as 'info'])}>
               <Icon size={16} />
             </span>
           )}

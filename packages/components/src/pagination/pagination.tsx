@@ -9,6 +9,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import type { HTMLAttributes, AnchorHTMLAttributes, LiHTMLAttributes } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { styles } from './pagination.styles';
+import { cx } from '../_utils/cx';
 
 interface SxProps {
   sx?: StyleXStyles;
@@ -21,7 +22,7 @@ interface PaginationProps
 
 export function Pagination({ sx: overrideSx, children, ...props }: PaginationProps) {
   return (
-    <nav aria-label="pagination" {...stylex.props(styles.root, overrideSx)} {...props}>
+    <nav aria-label="pagination" {...props} className={cx(props, styles.root, overrideSx)}>
       {children}
     </nav>
   );
@@ -35,7 +36,7 @@ function PaginationList({
   ...props
 }: Omit<HTMLAttributes<HTMLUListElement>, 'className' | 'style'> & SxProps) {
   return (
-    <ul {...stylex.props(styles.list, overrideSx)} {...props}>
+    <ul {...props} className={cx(props, styles.list, overrideSx)}>
       {children}
     </ul>
   );
@@ -49,7 +50,7 @@ function PaginationItem({
   ...props
 }: Omit<LiHTMLAttributes<HTMLLIElement>, 'className' | 'style'> & SxProps) {
   return (
-    <li {...stylex.props(styles.item, overrideSx)} {...props}>
+    <li {...props} className={cx(props, styles.item, overrideSx)}>
       {children}
     </li>
   );
@@ -71,8 +72,8 @@ function PaginationLink({
   return (
     <a
       aria-current={active ? 'page' : undefined}
-      {...stylex.props(styles.link, active && styles.linkActive, overrideSx)}
       {...props}
+      className={cx(props, styles.link, active && styles.linkActive, overrideSx)}
     >
       {children}
     </a>
@@ -96,8 +97,14 @@ function PaginationPrevious({
     <a
       aria-label="Go to previous page"
       aria-disabled={disabled || undefined}
-      {...stylex.props(styles.link, styles.stepLink, disabled && styles.linkDisabled, overrideSx)}
       {...props}
+      className={cx(
+        props,
+        styles.link,
+        styles.stepLink,
+        disabled && styles.linkDisabled,
+        overrideSx,
+      )}
       href={disabled ? undefined : props.href}
       tabIndex={disabled ? -1 : props.tabIndex}
     >
@@ -117,8 +124,14 @@ function PaginationNext({
     <a
       aria-label="Go to next page"
       aria-disabled={disabled || undefined}
-      {...stylex.props(styles.link, styles.stepLink, disabled && styles.linkDisabled, overrideSx)}
       {...props}
+      className={cx(
+        props,
+        styles.link,
+        styles.stepLink,
+        disabled && styles.linkDisabled,
+        overrideSx,
+      )}
       href={disabled ? undefined : props.href}
       tabIndex={disabled ? -1 : props.tabIndex}
     >
@@ -138,8 +151,8 @@ function PaginationEllipsis({
     <span
       role="presentation"
       aria-hidden="true"
-      {...stylex.props(styles.ellipsis, overrideSx)}
       {...props}
+      className={cx(props, styles.ellipsis, overrideSx)}
     >
       …
     </span>

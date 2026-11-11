@@ -38,19 +38,23 @@ export const styles = stylex.create({
     },
   },
 
-  // The same padding and font size as Input, so a Select and an Input of one
-  // size stand at the same height in a row.
+  // The same height, padding, and font size as Input, so a Select and an Input
+  // of one size stand at the same height in a row. The explicit height keeps
+  // it there when a user stylesheet raises the line height.
   sm: {
+    height: `calc(${String(fontSize.sm)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1.5'])} + 2px)`,
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['2.5'],
     fontSize: fontSize.sm,
   },
   md: {
+    height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
     paddingBlock: spacing['2'],
     paddingInline: spacing['3'],
     fontSize: fontSize.base,
   },
   lg: {
+    height: `calc(${String(fontSize.md)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2.5'])} + 2px)`,
     paddingBlock: spacing['2.5'],
     paddingInline: spacing['4'],
     fontSize: fontSize.md,
@@ -67,7 +71,17 @@ export const styles = stylex.create({
     borderColor: colors.borderFocus,
   },
 
-  triggerPlaceholder: {
+  // A long value stays on one line, so the trigger keeps its height.
+  value: {
+    flexGrow: 1,
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    whiteSpace: 'nowrap',
+    textAlign: 'start',
+  },
+
+  valuePlaceholder: {
     color: colors.fgMuted,
   },
 

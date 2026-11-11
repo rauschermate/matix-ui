@@ -11,6 +11,7 @@ import type {
 } from 'react';
 import { ChevronRightIcon } from '../_icons/icons';
 import { styles } from './breadcrumb.styles';
+import { cx } from '../_utils/cx';
 
 // ── Shared prop type ────────────────────────────────────────────────
 
@@ -27,7 +28,7 @@ interface BreadcrumbRootProps
 
 export function Breadcrumb({ sx: overrideSx, children, ...props }: BreadcrumbRootProps) {
   return (
-    <nav aria-label="breadcrumb" {...stylex.props(styles.root, overrideSx)} {...props}>
+    <nav aria-label="breadcrumb" {...props} className={cx(props, styles.root, overrideSx)}>
       {children}
     </nav>
   );
@@ -40,7 +41,7 @@ interface BreadcrumbListProps
 
 function BreadcrumbList({ sx: overrideSx, children, ...props }: BreadcrumbListProps) {
   return (
-    <ol {...stylex.props(styles.list, overrideSx)} {...props}>
+    <ol {...props} className={cx(props, styles.list, overrideSx)}>
       {children}
     </ol>
   );
@@ -53,7 +54,7 @@ interface BreadcrumbItemProps
 
 function BreadcrumbItem({ sx: overrideSx, children, ...props }: BreadcrumbItemProps) {
   return (
-    <li {...stylex.props(styles.item, overrideSx)} {...props}>
+    <li {...props} className={cx(props, styles.item, overrideSx)}>
       {children}
     </li>
   );
@@ -141,8 +142,8 @@ function BreadcrumbPage({ sx: overrideSx, children, ...props }: BreadcrumbPagePr
       role="link"
       aria-disabled="true"
       aria-current="page"
-      {...stylex.props(styles.page, overrideSx)}
       {...props}
+      className={cx(props, styles.page, overrideSx)}
     >
       {children}
     </span>
@@ -162,8 +163,8 @@ function BreadcrumbSeparator({ sx: overrideSx, children, ...props }: BreadcrumbS
     <li
       role="presentation"
       aria-hidden="true"
-      {...stylex.props(styles.separator, overrideSx)}
       {...props}
+      className={cx(props, styles.separator, overrideSx)}
     >
       {children ?? <ChevronRightIcon size={14} {...stylex.props(styles.separatorIcon)} />}
     </li>
@@ -183,8 +184,8 @@ function BreadcrumbEllipsis({ sx: overrideSx, children, ...props }: BreadcrumbEl
     <span
       role="presentation"
       aria-hidden="true"
-      {...stylex.props(styles.ellipsis, overrideSx)}
       {...props}
+      className={cx(props, styles.ellipsis, overrideSx)}
     >
       {children ?? (
         <svg

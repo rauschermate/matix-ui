@@ -7,6 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { styles } from './radio-group.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -44,14 +45,15 @@ export const RadioItem = forwardRef<HTMLElement, RadioItemProps>(function RadioI
         aria-labelledby={label != null ? labelId : undefined}
         {...props}
         className={(state) =>
-          stylex.props(
+          cx(
+            props,
             styles.radio,
             state.checked && styles.radioChecked,
             styles.radioFocusVisible,
             state.disabled && styles.radioDisabled,
             animationStyles.transition,
             overrideSx,
-          ).className
+          )
         }
       >
         <RadioPrimitive.Indicator
@@ -79,10 +81,12 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
     <RadioGroupPrimitive
       ref={ref}
       {...props}
-      className={
-        stylex.props(styles.root, orientation === 'horizontal' && styles.rootHorizontal, overrideSx)
-          .className
-      }
+      className={cx(
+        props,
+        styles.root,
+        orientation === 'horizontal' && styles.rootHorizontal,
+        overrideSx,
+      )}
     >
       {options != null
         ? options.map((opt) => (

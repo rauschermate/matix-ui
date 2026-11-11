@@ -2,10 +2,10 @@
 
 import { forwardRef, type TextareaHTMLAttributes } from 'react';
 import { Input as InputPrimitive } from '@base-ui/react/input';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { styles } from './textarea.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -34,13 +34,14 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       {...(invalid ? { 'aria-invalid': true } : {})}
       {...(props as Omit<InputPrimitive.Props, 'className' | 'style'>)}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.base,
           autoResize && styles.autoResize,
           (invalid || state.valid === false) && styles.invalid,
           animationStyles.transition,
           overrideSx,
-        ).className
+        )
       }
     />
   );

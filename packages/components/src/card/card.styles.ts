@@ -95,6 +95,7 @@ export const styles = stylex.create({
 
   title: {
     margin: 0,
+    overflowWrap: 'anywhere',
     fontSize: fontSize.lg,
     fontWeight: fontWeight.semibold,
     lineHeight: lineHeight.tight,
@@ -103,6 +104,7 @@ export const styles = stylex.create({
 
   description: {
     margin: 0,
+    overflowWrap: 'anywhere',
     fontSize: fontSize.sm,
     color: colors.fgMuted,
     lineHeight: lineHeight.normal,

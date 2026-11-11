@@ -109,6 +109,8 @@ export const styles = stylex.create({
     display: 'flex',
     flexDirection: 'column',
     gap: spacing['0.5'],
+    minWidth: 0,
+    overflowWrap: 'anywhere',
   },
 
   description: {

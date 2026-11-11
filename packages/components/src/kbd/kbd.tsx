@@ -4,6 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { styles } from './kbd.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -24,7 +25,7 @@ interface KbdGroupProps {
 
 export function Kbd({ children, sx: overrideSx, ...props }: KbdProps) {
   return (
-    <kbd {...stylex.props(styles.root, overrideSx)} {...props}>
+    <kbd {...props} className={cx(props, styles.root, overrideSx)}>
       {children}
     </kbd>
   );

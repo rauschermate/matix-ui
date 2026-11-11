@@ -18,6 +18,7 @@ export const styles = stylex.create({
   // content escapes the overflow clip and widens the page.
   scroll: {
     position: 'relative',
+    boxSizing: 'border-box',
     width: '100%',
     overflowX: 'auto',
   },
@@ -103,6 +104,7 @@ export const styles = stylex.create({
   td: {
     paddingBlock: spacing['3'],
     paddingInline: spacing['4'],
+    textAlign: 'start',
     color: colors.fgBase,
     lineHeight: lineHeight.normal,
     verticalAlign: 'middle',

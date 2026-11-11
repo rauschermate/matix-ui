@@ -1,11 +1,11 @@
 'use client';
 
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { animationStyles } from '@matix/core/animation/styles';
 import { styles, overlayAnimations } from './collapsible.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -24,22 +24,30 @@ interface CollapsiblePanelProps extends Omit<CollapsiblePrimitive.Panel.Props, '
 // ── Sub-components ──────────────────────────────────────────────────
 
 function CollapsibleRoot({ sx: overrideSx, ...props }: CollapsibleRootProps) {
-  return <CollapsiblePrimitive.Root {...stylex.props(styles.root, overrideSx)} {...props} />;
+  return <CollapsiblePrimitive.Root {...props} className={cx(props, styles.root, overrideSx)} />;
 }
 
+// Base UI hands the trigger's className to a `render` element. With
+// `render={<Button />}` the Button must own the look, so the trigger passes
+// only `sx`. Both sets of rules carry the same id boost, so a merge would let
+// stylesheet order pick the winner for each property.
 function CollapsibleTrigger({ sx: overrideSx, ...props }: CollapsibleTriggerProps) {
+  if (props.render !== undefined) {
+    return <CollapsiblePrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
+  }
   return (
     <CollapsiblePrimitive.Trigger
+      {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.trigger,
           animationStyles.transition,
           styles.triggerFocusVisible,
           state.disabled && styles.triggerDisabled,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     />
   );
 }
@@ -50,8 +58,8 @@ function CollapsiblePanel({ sx: overrideSx, ...props }: CollapsiblePanelProps) {
 
   return (
     <CollapsiblePrimitive.Panel
-      {...stylex.props(styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
       {...props}
+      className={cx(props, styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
     />
   );
 }

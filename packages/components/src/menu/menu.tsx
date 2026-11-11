@@ -6,6 +6,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { CheckIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './menu.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -68,7 +69,7 @@ function MenuRoot(props: MenuRootProps) {
 }
 
 function MenuTrigger({ sx: overrideSx, ...props }: MenuTriggerProps) {
-  return <MenuPrimitive.Trigger {...(overrideSx ? stylex.props(overrideSx) : {})} {...props} />;
+  return <MenuPrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
 }
 
 function MenuPortal(props: MenuPrimitive.Portal.Props) {
@@ -76,9 +77,7 @@ function MenuPortal(props: MenuPrimitive.Portal.Props) {
 }
 
 function MenuPositioner(props: MenuPrimitive.Positioner.Props) {
-  return (
-    <MenuPrimitive.Positioner className={stylex.props(styles.positioner).className} {...props} />
-  );
+  return <MenuPrimitive.Positioner {...props} className={cx(props, styles.positioner)} />;
 }
 
 function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
@@ -87,8 +86,8 @@ function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
 
   return (
     <MenuPrimitive.Popup
-      {...stylex.props(styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
       {...props}
+      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {children}
     </MenuPrimitive.Popup>
@@ -98,23 +97,24 @@ function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
 function MenuItem({ destructive = false, sx: overrideSx, ...props }: MenuItemProps) {
   return (
     <MenuPrimitive.Item
+      {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.item,
           destructive && styles.destructiveItem,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
           styles.itemFocusVisible,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     />
   );
 }
 
 function MenuSeparator({ sx: overrideSx, ...props }: MenuSeparatorProps) {
-  return <MenuPrimitive.Separator {...stylex.props(styles.separator, overrideSx)} {...props} />;
+  return <MenuPrimitive.Separator {...props} className={cx(props, styles.separator, overrideSx)} />;
 }
 
 function MenuGroup(props: MenuPrimitive.Group.Props) {
@@ -122,21 +122,22 @@ function MenuGroup(props: MenuPrimitive.Group.Props) {
 }
 
 function MenuGroupLabel({ sx: overrideSx, ...props }: MenuGroupLabelProps) {
-  return <MenuPrimitive.GroupLabel {...stylex.props(styles.label, overrideSx)} {...props} />;
+  return <MenuPrimitive.GroupLabel {...props} className={cx(props, styles.label, overrideSx)} />;
 }
 
 function MenuSubmenuTrigger({ sx: overrideSx, ...props }: MenuSubmenuTriggerProps) {
   return (
     <MenuPrimitive.SubmenuTrigger
+      {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.submenuTrigger,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     />
   );
 }
@@ -144,15 +145,16 @@ function MenuSubmenuTrigger({ sx: overrideSx, ...props }: MenuSubmenuTriggerProp
 function MenuCheckboxItem({ sx: overrideSx, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
+      {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.checkboxItem,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     />
   );
 }
@@ -169,11 +171,10 @@ function MenuCheckboxItemIndicator({
     <MenuPrimitive.CheckboxItemIndicator
       keepMounted={keepMounted}
       aria-hidden="true"
-      className={(state) =>
-        stylex.props(styles.indicator, !state.checked && styles.indicatorHidden, overrideSx)
-          .className
-      }
       {...props}
+      className={(state) =>
+        cx(props, styles.indicator, !state.checked && styles.indicatorHidden, overrideSx)
+      }
     >
       {children ?? <CheckIcon size={14} />}
     </MenuPrimitive.CheckboxItemIndicator>
@@ -187,15 +188,16 @@ function MenuRadioGroup(props: MenuRadioGroupProps) {
 function MenuRadioItem({ sx: overrideSx, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
+      {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.radioItem,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
     />
   );
 }
@@ -210,11 +212,10 @@ function MenuRadioItemIndicator({
     <MenuPrimitive.RadioItemIndicator
       keepMounted={keepMounted}
       aria-hidden="true"
-      className={(state) =>
-        stylex.props(styles.indicator, !state.checked && styles.indicatorHidden, overrideSx)
-          .className
-      }
       {...props}
+      className={(state) =>
+        cx(props, styles.indicator, !state.checked && styles.indicatorHidden, overrideSx)
+      }
     >
       {children ?? <span {...stylex.props(styles.radioDot)} />}
     </MenuPrimitive.RadioItemIndicator>

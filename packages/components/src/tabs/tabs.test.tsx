@@ -6,6 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { Tabs } from './tabs';
 import { listMarker, styles } from './tabs.styles';
+import { rulesFor, stylexRules } from '../test-stylex';
 
 function BasicTabs() {
   return (
@@ -180,5 +181,18 @@ describe('Tabs variant', () => {
     for (const className of classesOf(styles.tabLine, styles.tabSelected)) {
       expect(tab.classList).toContain(className);
     }
+  });
+
+  it('scrolls a long list and keeps an inset focus ring', async () => {
+    const rules = await stylexRules(require.resolve('./tabs.styles.ts'));
+    render(<BasicTabs />);
+    const list = rulesFor(screen.getByRole('tablist'), rules);
+    expect(list).toContain('overflow-x:auto');
+    expect(list).toContain('max-width:100%');
+    const tab = rulesFor(screen.getByRole('tab', { name: 'Tab 1' }), rules);
+    expect(tab).toMatch(/:focus-visible[^{]*\{outline:2px solid/);
+    expect(tab).toContain('outline-offset:-4px');
+    expect(tab).toContain('font-family:inherit');
+    expect(tab).toContain('text-decoration:none');
   });
 });

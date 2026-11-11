@@ -12,6 +12,7 @@ export const styles = stylex.create({
   },
 
   label: {
+    overflowWrap: 'anywhere',
     fontSize: fontSize.sm,
     fontWeight: fontWeight.medium,
     lineHeight: lineHeight.tight,
@@ -27,12 +28,14 @@ export const styles = stylex.create({
 
   description: {
     margin: 0,
+    overflowWrap: 'anywhere',
     fontSize: fontSize.xs,
     lineHeight: lineHeight.normal,
     color: colors.fgMuted,
   },
 
   error: {
+    overflowWrap: 'anywhere',
     fontSize: fontSize.xs,
     lineHeight: lineHeight.normal,
     color: colors.destructive,

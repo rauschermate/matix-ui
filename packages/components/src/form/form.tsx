@@ -1,9 +1,9 @@
 'use client';
 
 import { forwardRef, type FormHTMLAttributes } from 'react';
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './form.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -22,7 +22,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
   ref,
 ) {
   return (
-    <form ref={ref} noValidate {...stylex.props(styles.root, overrideSx)} {...props}>
+    <form ref={ref} noValidate {...props} className={cx(props, styles.root, overrideSx)}>
       {children}
     </form>
   );

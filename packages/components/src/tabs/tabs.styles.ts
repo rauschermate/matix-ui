@@ -15,12 +15,19 @@ export const styles = stylex.create({
     flexDirection: 'column',
   },
 
+  // A list wider than its parent scrolls instead of overflowing it. The
+  // baseline is an inset shadow, not a border, so the tab indicators sit inside
+  // the scroll box and are not clipped.
   list: {
     display: 'flex',
     alignItems: 'center',
     gap: '0px',
-    borderBottom: `1px solid ${String(colors.border)}`,
+    boxShadow: `inset 0 -1px 0 ${String(colors.border)}`,
     flexShrink: 0,
+    boxSizing: 'border-box',
+    maxWidth: '100%',
+    overflowX: 'auto',
+    scrollbarWidth: 'none',
   },
 
   // Vertical orientation
@@ -59,7 +66,6 @@ export const styles = stylex.create({
       ':hover': colors.fgBase,
     },
     cursor: 'pointer',
-    outline: 'none',
     userSelect: 'none',
     backgroundColor: 'transparent',
     borderRadius: { default: null, [stylex.when.ancestor('[data-variant="pill"]')]: radii.sm },
@@ -72,8 +78,15 @@ export const styles = stylex.create({
       [stylex.when.ancestor('[data-variant="pill"]')]: 'none',
     },
     borderBottomColor: 'transparent',
-    marginBottom: { default: '-1px', [stylex.when.ancestor('[data-variant="pill"]')]: 0 },
     whiteSpace: 'nowrap',
+    fontFamily: 'inherit',
+    textDecoration: 'none',
+    // An inset ring, so the scrolling list cannot clip it.
+    outlineOffset: '-4px',
+    outline: {
+      default: 'none',
+      ':focus-visible': `2px solid ${String(colors.borderFocus)}`,
+    },
     transition: {
       default: 'color 100ms ease, border-color 100ms ease',
       [stylex.when.ancestor('[data-variant="pill"]')]:
@@ -89,7 +102,6 @@ export const styles = stylex.create({
     borderRadius: null,
     borderBottomWidth: '2px',
     borderBottomStyle: 'solid',
-    marginBottom: '-1px',
     transition: 'color 100ms ease, border-color 100ms ease',
   },
 
@@ -124,11 +136,6 @@ export const styles = stylex.create({
     opacity: 0.5,
     cursor: 'not-allowed',
     pointerEvents: 'none',
-  },
-
-  tabFocusVisible: {
-    boxShadow: `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
-    borderRadius: radii.sm,
   },
 
   panel: {
@@ -174,7 +181,6 @@ export const styles = stylex.create({
     borderBottomWidth: 0,
     borderBottomStyle: 'none',
     borderBottomColor: 'transparent',
-    marginBottom: 0,
     transition: 'color 100ms ease, background-color 100ms ease, box-shadow 100ms ease',
   },
 

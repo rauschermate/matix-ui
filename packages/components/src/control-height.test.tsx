@@ -9,6 +9,7 @@ import { Input } from './input';
 import { DatePicker } from './date-picker';
 import { DateRangePicker } from './date-range-picker';
 import { Pagination } from './pagination';
+import { Select } from './select';
 import { rulesFor, stylexRules } from './test-stylex';
 
 const TOKENS = {
@@ -89,6 +90,12 @@ describe('control height', () => {
       expect(heightOf(screen.getByRole('textbox'), rules)).toBe(
         expected(size, '2 * var(--mtx-field-border-width, 1px)'),
       );
+    });
+
+    it(`gives an ${size} Select trigger the Button height`, async () => {
+      const rules = await stylexRules(styleFile('select'));
+      render(<Select size={size} aria-label="Role" options={[{ value: 'a', label: 'A' }]} />);
+      expect(heightOf(screen.getByRole('combobox', { name: 'Role' }), rules)).toBe(expected(size));
     });
   }
 

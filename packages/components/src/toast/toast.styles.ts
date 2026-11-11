@@ -24,34 +24,31 @@ const spin = stylex.keyframes({
   to: { transform: 'rotate(360deg)' },
 });
 
-const EDGE = spacing['6'];
-const EDGE_NARROW = spacing['4'];
-
 export const styles = stylex.create({
   viewport: {
     position: 'fixed',
     zIndex: zIndex.toast,
     width: { default: '356px', [NARROW]: 'auto' },
-    insetInline: { default: null, [NARROW]: EDGE_NARROW },
+    insetInline: { default: null, [NARROW]: spacing['4'] },
     outline: 'none',
   },
 
   bottom: {
     '--mtx-toast-dir': '-1',
-    bottom: { default: EDGE, [NARROW]: EDGE_NARROW },
+    bottom: { default: spacing['6'], [NARROW]: spacing['4'] },
   },
   top: {
     '--mtx-toast-dir': '1',
-    top: { default: EDGE, [NARROW]: EDGE_NARROW },
+    top: { default: spacing['6'], [NARROW]: spacing['4'] },
   },
   left: {
-    left: { default: EDGE, [NARROW]: EDGE_NARROW },
+    left: { default: spacing['6'], [NARROW]: spacing['4'] },
   },
   right: {
-    right: { default: EDGE, [NARROW]: EDGE_NARROW },
+    right: { default: spacing['6'], [NARROW]: spacing['4'] },
   },
   center: {
-    left: { default: '50%', [NARROW]: EDGE_NARROW },
+    left: { default: '50%', [NARROW]: spacing['4'] },
     transform: { default: 'translateX(-50%)', [NARROW]: 'none' },
   },
 
@@ -130,19 +127,6 @@ export const styles = stylex.create({
     transform: `translateY(calc(${DIR} * -150%))`,
   },
 
-  swipeUp: {
-    transform: `translateY(calc(${SWIPE_Y} - 150%))`,
-  },
-  swipeDown: {
-    transform: `translateY(calc(${SWIPE_Y} + 150%))`,
-  },
-  swipeLeft: {
-    transform: `translateX(calc(${SWIPE_X} - 150%)) translateY(var(--mtx-toast-expanded-y))`,
-  },
-  swipeRight: {
-    transform: `translateX(calc(${SWIPE_X} + 150%)) translateY(var(--mtx-toast-expanded-y))`,
-  },
-
   noMotion: {
     transitionProperty: 'none',
   },
@@ -184,6 +168,7 @@ export const styles = stylex.create({
     gap: spacing['0.5'],
     flex: 1,
     minWidth: 0,
+    overflowWrap: 'anywhere',
   },
 
   title: {
@@ -210,7 +195,6 @@ export const styles = stylex.create({
     width: '24px',
     height: '24px',
     padding: 0,
-    borderWidth: 0,
     borderStyle: 'none',
     borderRadius: radii.sm,
     backgroundColor: {
@@ -227,5 +211,21 @@ export const styles = stylex.create({
       default: null,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
     },
+  },
+});
+
+// Keyed by Base UI's swipe direction, so the toast reads its exit style directly.
+export const swipeOut = stylex.create({
+  up: {
+    transform: `translateY(calc(${SWIPE_Y} - 150%))`,
+  },
+  down: {
+    transform: `translateY(calc(${SWIPE_Y} + 150%))`,
+  },
+  left: {
+    transform: `translateX(calc(${SWIPE_X} - 150%)) translateY(var(--mtx-toast-expanded-y))`,
+  },
+  right: {
+    transform: `translateX(calc(${SWIPE_X} + 150%)) translateY(var(--mtx-toast-expanded-y))`,
   },
 });

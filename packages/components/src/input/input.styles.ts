@@ -155,9 +155,13 @@ export const styles = stylex.create({
     },
   },
 
+  // A long text adornment would otherwise take the whole row and crush the input.
   adornment: {
     display: 'flex',
     flexShrink: 0,
+    maxWidth: '40%',
+    overflow: 'hidden',
+    whiteSpace: 'nowrap',
     alignItems: 'center',
     pointerEvents: 'none',
     userSelect: 'none',

@@ -44,6 +44,26 @@ describe('Select', () => {
     expect(screen.getByText('Pick a fruit')).toBeInTheDocument();
   });
 
+  it('mutes the placeholder and not a chosen value', () => {
+    const muted = stylex.props(styles.valuePlaceholder).className!;
+    const { unmount } = render(
+      <Select options={options} placeholder="Pick a fruit" aria-label="Fruit" />,
+    );
+    expect(screen.getByText('Pick a fruit')).toHaveClass(muted);
+    unmount();
+    render(<Select options={options} defaultValue="apple" aria-label="Fruit" />);
+    expect(screen.getByText('Apple')).not.toHaveClass(muted);
+  });
+
+  it('keeps a long value on one line', async () => {
+    const rules = await stylexRules(require.resolve('./select.styles.ts'));
+    render(<Select options={options} placeholder="Pick a fruit" aria-label="Fruit" />);
+    const css = rulesFor(screen.getByText('Pick a fruit'), rules);
+    expect(css).toContain('white-space:nowrap');
+    expect(css).toContain('text-overflow:ellipsis');
+    expect(css).toContain('min-width:0');
+  });
+
   it('opens dropdown on click', async () => {
     const { user } = render(<Select options={options} aria-label="Fruit" />);
     await user.click(screen.getByRole('combobox'));

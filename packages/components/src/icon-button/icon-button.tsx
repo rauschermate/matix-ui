@@ -6,6 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { animationStyles } from '@matix/core/animation/styles';
 import { styles } from './icon-button.styles';
+import { cx } from '../_utils/cx';
 
 type IconButtonVariant = 'solid' | 'outline' | 'ghost' | 'soft';
 type IconButtonSize = 'xs' | 'sm' | 'md' | 'lg';
@@ -49,8 +50,10 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       disabled={disabled}
       data-variant={variant}
       data-size={size}
+      {...props}
       className={(state) =>
-        stylex.props(
+        cx(
+          props,
           styles.base,
           styles[variant],
           styles[size],
@@ -59,9 +62,8 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
           state.disabled && styles.disabled,
           styles.focusVisible,
           overrideSx,
-        ).className
+        )
       }
-      {...props}
       // Base UI gives every non-native element role="button". An explicit
       // undefined clears it, so a link keeps its implicit link role.
       {...(rendersLink ? { role: props.role } : null)}

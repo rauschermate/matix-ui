@@ -4,6 +4,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { styles } from './code.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -37,7 +38,11 @@ const blockSizeStyles = {
 
 export function Code({ children, size = 'md', sx: overrideSx, ...props }: CodeProps) {
   return (
-    <code dir="ltr" {...stylex.props(styles.inline, inlineSizeStyles[size], overrideSx)} {...props}>
+    <code
+      dir="ltr"
+      {...props}
+      className={cx(props, styles.inline, inlineSizeStyles[size], overrideSx)}
+    >
       {children}
     </code>
   );
@@ -48,7 +53,7 @@ export function Code({ children, size = 'md', sx: overrideSx, ...props }: CodePr
 
 function CodeBlock({ children, size = 'md', sx: overrideSx, ...props }: PreProps) {
   return (
-    <pre dir="ltr" {...stylex.props(styles.pre, overrideSx)} {...props}>
+    <pre dir="ltr" {...props} className={cx(props, styles.pre, overrideSx)}>
       <code {...stylex.props(styles.block, blockSizeStyles[size])}>{children}</code>
     </pre>
   );

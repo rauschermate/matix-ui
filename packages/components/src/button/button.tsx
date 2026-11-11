@@ -47,8 +47,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       disabled={disabled}
       data-variant={variant}
       data-size={size}
-      className={(state) =>
-        stylex.props(
+      {...props}
+      // The same merge as `cx`, inlined: Toast renders a Button, and the shared
+      // helper chunk would push Toast over its 5 KB budget.
+      className={(state) => {
+        const own = stylex.props(
           styles.base,
           size === 'xs' && styles.xsRadius,
           styles[variant],
@@ -56,9 +59,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
           animationStyles.transition, // CSS handles reduced-motion natively
           state.disabled && styles.disabled,
           overrideSx,
-        ).className
-      }
-      {...props}
+        ).className;
+        const incoming = (props as { className?: string }).className;
+        return incoming ? `${own} ${incoming}` : own;
+      }}
       // Base UI gives every non-native element role="button". An explicit
       // undefined clears it, so a link keeps its implicit link role.
       {...(rendersLink ? { role: props.role } : null)}
