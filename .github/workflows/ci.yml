@@ -83,7 +83,7 @@ jobs:
   bench:
     name: Benchmarks
     runs-on: ubuntu-latest
-    needs: quality
+    # No `needs: quality`: the benchmarks are the slowest job, so they start at once.
     permissions:
       contents: read
       pull-requests: read
@@ -94,18 +94,36 @@ jobs:
           # PR comparison below.
           fetch-depth: 0
 
+      # The job still runs and reports success when it skips, because a
+      # workflow-level `paths` filter would leave a required check pending.
+      - name: Skip if no benchmarked code changed
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin master
+          base=$(git merge-base HEAD origin/master)
+          echo "BASE_SHA=$base" >> "$GITHUB_ENV"
+          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          if [ "$(node scripts/check-bench-regression.mjs --can-skip "$base" HEAD)" = skip ]; then
+            echo 'No benchmarked package changed; skipping the benchmarks.'
+            echo 'BENCH_UNCHANGED=1' >> "$GITHUB_ENV"
+          fi
+
       - uses: actions/setup-node@v4
+        if: env.BENCH_UNCHANGED != '1'
         with:
           node-version: 22
 
       - uses: oven-sh/setup-bun@v2
+        if: env.BENCH_UNCHANGED != '1'
         with:
           bun-version: latest
 
       - name: Install dependencies
+        if: env.BENCH_UNCHANGED != '1'
         run: bun install --frozen-lockfile
 
       - name: Build packages
+        if: env.BENCH_UNCHANGED != '1'
         run: bun run build
 
       # Push to master: no baseline to compare against here, just run the
@@ -118,64 +136,43 @@ jobs:
       # *same runner*, back-to-back, then diff them. A committed baseline
       # would be compared against numbers from a different, differently
       # loaded runner, which is not a reliable comparison.
-      #
-      # The first pass is a discarded warmup: benching head on a cold runner
-      # (cold file/transform caches, un-ramped CPU) while base runs warm
-      # systematically biased every comparison against head.
-      - name: Warmup benchmark pass (discarded)
-        if: github.event_name == 'pull_request'
-        run: bunx vitest bench --run
-
-      # Two measurements per side. A real regression reproduces; runner noise
-      # does not, and on shared runners a single pass has flagged a different
-      # untouched benchmark on most runs. The checker requires a benchmark to
-      # regress in BOTH pairings before failing.
-      - name: Benchmark PR head (pass 1)
-        if: github.event_name == 'pull_request'
-        run: bunx vitest bench --run --outputJson bench-head-1.json
-
-      - name: Benchmark PR head (pass 2)
-        if: github.event_name == 'pull_request'
-        run: bunx vitest bench --run --outputJson bench-head-2.json
-
-      - name: Checkout merge-base with master
-        if: github.event_name == 'pull_request'
+      - name: Install & build base in a worktree
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
         run: |
-          git fetch origin master
-          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-          echo "BASE_SHA=$(git merge-base HEAD origin/master)" >> "$GITHUB_ENV"
-          # --force: the build above rewrites generated files that may be
-          # tracked, and a plain checkout aborts on a dirty tree. Discarding
-          # build output is exactly what we want here.
-          git checkout --force "$(git merge-base HEAD origin/master)"
-
-      - name: Install & build base
-        if: github.event_name == 'pull_request'
-        run: |
+          git worktree add "$RUNNER_TEMP/base" "$BASE_SHA"
+          cd "$RUNNER_TEMP/base"
           bun install --frozen-lockfile
           bun run build
 
+      # Two measurements per side, in the order head, base, base, head. The
+      # checker fails a benchmark only if it regresses in BOTH pairings, so
+      # runner noise or drift that hits one pass cannot fail the job. The
+      # order also replaces the old discarded warmup pass: the first pass
+      # runs cold and favours base, the last pass favours head, so a cold
+      # runner biases only one pairing.
+      - name: Benchmark PR head (pass 1)
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        run: bunx vitest bench --run --outputJson bench-head-1.json
+
       - name: Benchmark base (pass 1)
-        if: github.event_name == 'pull_request'
-        run: bunx vitest bench --run --outputJson bench-base-1.json
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        working-directory: ${{ runner.temp }}/base
+        run: bunx vitest bench --run --outputJson "$GITHUB_WORKSPACE/bench-base-1.json"
 
       - name: Benchmark base (pass 2)
-        if: github.event_name == 'pull_request'
-        run: bunx vitest bench --run --outputJson bench-base-2.json
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        working-directory: ${{ runner.temp }}/base
+        run: bunx vitest bench --run --outputJson "$GITHUB_WORKSPACE/bench-base-2.json"
 
-      # Restores the PR's source tree (including this script) so the
-      # comparison below runs against the head version of the checker.
-      # node_modules may now reflect base's lockfile, not head's — fine,
-      # since the comparison script has zero dependencies.
-      - name: Restore PR head
-        if: github.event_name == 'pull_request'
-        run: git checkout --force "$HEAD_SHA"
+      - name: Benchmark PR head (pass 2)
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        run: bunx vitest bench --run --outputJson bench-head-2.json
 
       # Read labels at execution time so a failed benchmark job can be labeled
       # and rerun without requiring another source commit. The pull_request
       # event payload itself remains frozen when GitHub reruns a job.
       - name: Resolve benchmark override
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -187,7 +184,7 @@ jobs:
           fi
 
       - name: Compare benchmarks (base vs. head)
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
         run: |
           node scripts/check-bench-regression.mjs \
             bench-base-1.json bench-head-1.json \

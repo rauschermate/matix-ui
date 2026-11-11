@@ -18,6 +18,7 @@ import { spawnSync } from 'node:child_process';
 import {
   compareBenchmarks,
   confirmRegressions,
+  canSkipBenchmarks,
   detectAffectedBenchmarkPackages,
   formatReport,
   scopeBenchmarkComparison,
@@ -421,6 +422,16 @@ test('CLI rejects an odd number of report files', () => {
 });
 
 rmSync(tmpDir, { recursive: true, force: true });
+
+test('docs and non-benchmark packages skip the benchmarks', () => {
+  const benchmarked = new Set(['charts', 'components']);
+  assert.equal(canSkipBenchmarks(['packages/components/src/badge/badge.mdx'], benchmarked), true);
+  assert.equal(canSkipBenchmarks(['apps/web/src/demos/badge.tsx', 'README.md'], benchmarked), true);
+  assert.equal(canSkipBenchmarks(['packages/cli/src/index.ts'], benchmarked), true);
+  assert.equal(canSkipBenchmarks(['packages/components/src/badge/badge.tsx'], benchmarked), false);
+  assert.equal(canSkipBenchmarks(['tooling/build/stylex.ts'], benchmarked), false);
+  assert.equal(canSkipBenchmarks(['.github/workflows/ci.yml'], benchmarked), false);
+});
 
 if (failures > 0) {
   console.error(`\n${failures} test(s) failed.`);
