@@ -512,7 +512,8 @@ export function formatReport(comparison) {
 // `--can-skip <base-sha> <head-sha>` prints `skip` or `run` for the CI job.
 async function printSkipDecision(baseSha, headSha) {
   const { execFileSync } = await import('node:child_process');
-  const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
+  const git = (...args) =>
+    execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
   const changedFiles = git('diff', '--name-only', baseSha, headSha);
   const benchmarkPackages = new Set(
     git('ls-files', '*.bench.ts', '*.bench.tsx').map(benchmarkPackage).filter(Boolean),
