@@ -32,7 +32,14 @@ interface TabPanelProps extends Omit<TabsPrimitive.Panel.Props, 'className'> {
 // ── Sub-components ──────────────────────────────────────────────────
 
 function TabsRoot({ sx: overrideSx, ...props }: TabsRootProps) {
-  return <TabsPrimitive.Root {...props} className={cx(props, styles.root, overrideSx)} />;
+  return (
+    <TabsPrimitive.Root
+      {...props}
+      className={(state) =>
+        cx(props, styles.root, state.orientation === 'vertical' && styles.rootVertical, overrideSx)
+      }
+    />
+  );
 }
 
 function TabsList({
@@ -46,13 +53,16 @@ function TabsList({
       data-variant={variant}
       activateOnFocus={activateOnFocus}
       {...props}
-      className={cx(
-        props,
-        listMarker,
-        styles.list,
-        variant === 'pill' && styles.listPill,
-        overrideSx,
-      )}
+      className={(state) =>
+        cx(
+          props,
+          listMarker,
+          styles.list,
+          state.orientation === 'vertical' && styles.listVertical,
+          variant === 'pill' && styles.listPill,
+          overrideSx,
+        )
+      }
     />
   );
 }
@@ -61,6 +71,18 @@ const selectedStyles = {
   line: styles.tabSelected,
   pill: styles.tabPillSelected,
   inherit: styles.tabSelectedInherited,
+};
+
+const verticalStyles = {
+  line: styles.tabVerticalLine,
+  pill: styles.tabVerticalPill,
+  inherit: null,
+};
+
+const verticalSelectedStyles = {
+  line: styles.tabVerticalSelected,
+  pill: null,
+  inherit: styles.tabVerticalSelectedInherited,
 };
 
 function Tab({ variant, sx: overrideSx, ...props }: TabProps) {
@@ -74,6 +96,11 @@ function Tab({ variant, sx: overrideSx, ...props }: TabProps) {
           variant === 'line' && styles.tabLine,
           variant === 'pill' && styles.tabPill,
           state.active && selectedStyles[variant ?? 'inherit'],
+          state.orientation === 'vertical' && [
+            styles.tabVertical,
+            verticalStyles[variant ?? 'inherit'],
+            state.active && verticalSelectedStyles[variant ?? 'inherit'],
+          ],
           state.disabled && styles.tabDisabled,
           overrideSx,
         )
@@ -83,7 +110,19 @@ function Tab({ variant, sx: overrideSx, ...props }: TabProps) {
 }
 
 function TabPanel({ sx: overrideSx, ...props }: TabPanelProps) {
-  return <TabsPrimitive.Panel {...props} className={cx(props, styles.panel, overrideSx)} />;
+  return (
+    <TabsPrimitive.Panel
+      {...props}
+      className={(state) =>
+        cx(
+          props,
+          styles.panel,
+          state.orientation === 'vertical' && styles.panelVertical,
+          overrideSx,
+        )
+      }
+    />
+  );
 }
 
 // ── Compound export ─────────────────────────────────────────────────

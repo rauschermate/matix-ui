@@ -73,6 +73,39 @@ export const TabsPillCode = `<Tabs.Root defaultValue="overview">
   <Tabs.Panel value="settings">Tune preferences for your workspace.</Tabs.Panel>
 </Tabs.Root>`;
 
+export function TabsVertical() {
+  return (
+    <div {...stylex.props(layout.wFull, layout.maxW500)}>
+      <Tabs.Root defaultValue="general" orientation="vertical">
+        <Tabs.List>
+          <Tabs.Tab value="general">General</Tabs.Tab>
+          <Tabs.Tab value="members">Members</Tabs.Tab>
+          <Tabs.Tab value="billing">Billing</Tabs.Tab>
+        </Tabs.List>
+        <Tabs.Panel value="general">
+          <p {...stylex.props(styles.verticalText)}>Name, URL, and default language.</p>
+        </Tabs.Panel>
+        <Tabs.Panel value="members">
+          <p {...stylex.props(styles.verticalText)}>Invite people and set their roles.</p>
+        </Tabs.Panel>
+        <Tabs.Panel value="billing">
+          <p {...stylex.props(styles.verticalText)}>Plan, invoices, and payment method.</p>
+        </Tabs.Panel>
+      </Tabs.Root>
+    </div>
+  );
+}
+export const TabsVerticalCode = `<Tabs.Root defaultValue="general" orientation="vertical">
+  <Tabs.List>
+    <Tabs.Tab value="general">General</Tabs.Tab>
+    <Tabs.Tab value="members">Members</Tabs.Tab>
+    <Tabs.Tab value="billing">Billing</Tabs.Tab>
+  </Tabs.List>
+  <Tabs.Panel value="general">Name, URL, and default language.</Tabs.Panel>
+  <Tabs.Panel value="members">Invite people and set their roles.</Tabs.Panel>
+  <Tabs.Panel value="billing">Plan, invoices, and payment method.</Tabs.Panel>
+</Tabs.Root>`;
+
 export function TabsDisabled() {
   return (
     <div {...stylex.props(layout.wFull, layout.maxW500)}>

@@ -9,10 +9,18 @@ import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.style
 
 export const listMarker = stylex.defaultMarker();
 
+// `:dir(rtl)` does not survive consumer CSS tooling. See Breadcrumb.
+const RTL = ':is([dir="rtl"], [dir="rtl"] *)';
+
 export const styles = stylex.create({
   root: {
     display: 'flex',
     flexDirection: 'column',
+  },
+
+  rootVertical: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
   },
 
   // A list wider than its parent scrolls instead of overflowing it. The
@@ -30,11 +38,15 @@ export const styles = stylex.create({
     scrollbarWidth: 'none',
   },
 
-  // Vertical orientation
+  // The baseline moves to the inline end. A shadow has no logical sides, hence the RTL case.
   listVertical: {
     flexDirection: 'column',
-    borderBottom: 'none',
-    borderRight: `1px solid ${String(colors.border)}`,
+    alignItems: 'stretch',
+    overflowX: 'visible',
+    boxShadow: {
+      default: `inset -1px 0 0 ${String(colors.border)}`,
+      [RTL]: `inset 1px 0 0 ${String(colors.border)}`,
+    },
   },
 
   // Tabs.List carries the default marker and `data-variant`. A Tab reads the
@@ -70,8 +82,8 @@ export const styles = stylex.create({
     backgroundColor: 'transparent',
     borderRadius: { default: null, [stylex.when.ancestor('[data-variant="pill"]')]: radii.sm },
     borderTopWidth: 0,
-    borderLeftWidth: 0,
-    borderRightWidth: 0,
+    borderInlineStartWidth: 0,
+    borderInlineEndWidth: 0,
     borderBottomWidth: { default: '2px', [stylex.when.ancestor('[data-variant="pill"]')]: 0 },
     borderBottomStyle: {
       default: 'solid',
@@ -132,6 +144,39 @@ export const styles = stylex.create({
     },
   },
 
+  // In a vertical list the indicator moves from the bottom edge to the inline end.
+  tabVertical: {
+    justifyContent: 'flex-start',
+    borderBottomWidth: 0,
+    borderInlineEndWidth: { default: '2px', [stylex.when.ancestor('[data-variant="pill"]')]: 0 },
+    borderInlineEndStyle: {
+      default: 'solid',
+      [stylex.when.ancestor('[data-variant="pill"]')]: 'none',
+    },
+    borderInlineEndColor: 'transparent',
+  },
+
+  tabVerticalLine: {
+    borderInlineEndWidth: '2px',
+    borderInlineEndStyle: 'solid',
+  },
+
+  tabVerticalPill: {
+    borderInlineEndWidth: 0,
+    borderInlineEndStyle: 'none',
+  },
+
+  tabVerticalSelected: {
+    borderInlineEndColor: colors.primary,
+  },
+
+  tabVerticalSelectedInherited: {
+    borderInlineEndColor: {
+      default: colors.primary,
+      [stylex.when.ancestor('[data-variant="pill"]')]: 'transparent',
+    },
+  },
+
   tabDisabled: {
     opacity: 0.5,
     cursor: 'not-allowed',
@@ -141,6 +186,13 @@ export const styles = stylex.create({
   panel: {
     outline: 'none',
     paddingTop: spacing['4'],
+  },
+
+  panelVertical: {
+    flex: 1,
+    minWidth: 0,
+    paddingTop: spacing['2'],
+    paddingInlineStart: spacing['4'],
   },
 
   // ── Pill variant ──────────────────────────────────────────────────
