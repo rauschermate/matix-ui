@@ -6,7 +6,9 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
       <aside className="docs-sidebar">
         <Sidebar />
       </aside>
-      <main className="docs-main">{children}</main>
+      <main id="main" className="docs-main">
+        {children}
+      </main>
     </div>
   );
 }

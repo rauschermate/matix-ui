@@ -325,11 +325,19 @@ export const styles = stylex.create({
     gap: spacing['1.5'],
   },
 
+  // Forced colors would paint the fill as Canvas and break the legend key.
+  // The chart tokens already resolve to system colors there. The edge keeps a
+  // Canvas-colored swatch (neutral tone) visible.
   swatch: {
     width: 10,
     height: 10,
+    boxSizing: 'border-box',
     borderRadius: radii.sm,
     flexShrink: 0,
+    forcedColorAdjust: 'none',
+    borderStyle: 'solid',
+    borderWidth: { default: 0, '@media (forced-colors: active)': '1px' },
+    borderColor: 'CanvasText',
   },
 });
 

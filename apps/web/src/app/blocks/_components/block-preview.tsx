@@ -25,7 +25,7 @@ export function BlockPreview({ children, code }: BlockPreviewProps) {
         </Tabs.Panel>
         <Tabs.Panel value="code">
           <div className="preview-code-wrapper">
-            <pre className="preview-code block-preview-code">
+            <pre className="preview-code block-preview-code" tabIndex={0}>
               <code dangerouslySetInnerHTML={{ __html: highlighted }} />
             </pre>
             <CopyButton text={code} />

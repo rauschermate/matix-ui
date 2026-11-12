@@ -61,6 +61,8 @@ export const styles = stylex.create({
   },
 
   triggerFocusVisible: {
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '2px',
     boxShadow: {
       default: null,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
@@ -128,7 +130,8 @@ export const styles = stylex.create({
     borderRadius: radii.sm,
     cursor: 'pointer',
     userSelect: 'none',
-    outline: 'none',
+    outline: { default: 'none', ':focus': '2px solid transparent' },
+    outlineOffset: '-2px',
     backgroundColor: {
       default: 'transparent',
     },
@@ -137,8 +140,11 @@ export const styles = stylex.create({
     },
   },
 
+  // Forced colors paints bgSubtle as Canvas, which would hide the active option.
   itemHighlighted: {
-    backgroundColor: colors.bgSubtle,
+    forcedColorAdjust: 'none',
+    backgroundColor: { default: colors.bgSubtle, '@media (forced-colors: active)': 'Highlight' },
+    color: { default: null, '@media (forced-colors: active)': 'HighlightText' },
   },
 
   itemSelected: {

@@ -321,9 +321,11 @@ function DayCell({
       role="gridcell"
       tabIndex={focused ? 0 : -1}
       aria-selected={isSelected}
+      aria-current={isToday ? 'date' : undefined}
+      // No native `disabled`: a disabled button cannot take focus, and arrow
+      // keys can land on a disabled day. `commit` rejects disabled dates.
       aria-disabled={disabled || undefined}
       aria-label={formatLongDate(date)}
-      disabled={disabled}
       onClick={() => onSelect(date)}
       {...stylex.props(
         styles.cell,

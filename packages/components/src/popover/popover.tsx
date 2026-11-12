@@ -5,6 +5,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { animationStyles } from '@matix/core/animation/styles';
 import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
+import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './popover.styles';
 import { cx } from '../_utils/cx';
 
@@ -82,12 +83,17 @@ function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProp
 
 // The built-in styles make Close a corner icon button. A `render` element, such
 // as a Button, brings its own styles, so Close passes only `sx`.
-function PopoverClose({ sx: overrideSx, render, ...props }: PopoverCloseProps) {
+function PopoverClose({ sx: overrideSx, render, children, ...props }: PopoverCloseProps) {
   if (render) {
-    return <PopoverPrimitive.Close render={render} {...props} className={cx(props, overrideSx)} />;
+    return (
+      <PopoverPrimitive.Close render={render} {...props} className={cx(props, overrideSx)}>
+        {children}
+      </PopoverPrimitive.Close>
+    );
   }
   return (
     <PopoverPrimitive.Close
+      aria-label={props['aria-label'] ?? (children == null ? 'Close popover' : undefined)}
       {...props}
       className={() =>
         cx(
@@ -98,7 +104,9 @@ function PopoverClose({ sx: overrideSx, render, ...props }: PopoverCloseProps) {
           overrideSx,
         )
       }
-    />
+    >
+      {children ?? <XIcon size={14} />}
+    </PopoverPrimitive.Close>
   );
 }
 

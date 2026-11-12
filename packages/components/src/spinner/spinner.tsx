@@ -20,7 +20,10 @@ interface SpinnerProps {
 
 export function Spinner({ size = 'md', label = 'Loading\u2026', sx: overrideSx }: SpinnerProps) {
   return (
-    <span role="status" aria-label={label} {...stylex.props(styles.root, styles[size], overrideSx)}>
+    // Screen readers announce the content of a live region, not its name, so the
+    // label is hidden text inside the status rather than an aria-label.
+    <span role="status" {...stylex.props(styles.root, styles[size], overrideSx)}>
+      <span {...stylex.props(styles.label)}>{label}</span>
       <svg
         viewBox="0 0 24 24"
         fill="none"

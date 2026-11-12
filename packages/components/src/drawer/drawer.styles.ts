@@ -163,7 +163,7 @@ export const styles = stylex.create({
     padding: 0,
     borderRadius: radii.md,
     cursor: 'pointer',
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     backgroundColor: {
       default: 'transparent',
       ':hover': colors.bgSubtle,

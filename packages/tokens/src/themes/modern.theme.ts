@@ -34,28 +34,29 @@ import { shadows } from '../shadows.stylex';
 import { surface } from '../surface.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
+const HC = '@media (forced-colors: active)';
 
 export const modernCharts: Theme<typeof charts> = stylex.createTheme(charts, {
-  series1: { default: '#2a78d6', [DARK]: '#3987e5' },
-  series2: { default: '#1baf7a', [DARK]: '#199e70' },
-  series3: { default: '#eda100', [DARK]: '#c98500' },
-  series4: '#008300',
-  series5: { default: '#4a3aa7', [DARK]: '#9085e9' },
-  series6: { default: '#e34948', [DARK]: '#e66767' },
-  series7: { default: '#e87ba4', [DARK]: '#d55181' },
-  series8: { default: '#eb6834', [DARK]: '#d95926' },
+  series1: { default: '#2a78d6', [DARK]: '#3987e5', [HC]: 'CanvasText' },
+  series2: { default: '#1baf7a', [DARK]: '#199e70', [HC]: 'LinkText' },
+  series3: { default: '#eda100', [DARK]: '#c98500', [HC]: 'Highlight' },
+  series4: { default: '#008300', [HC]: 'GrayText' },
+  series5: { default: '#4a3aa7', [DARK]: '#9085e9', [HC]: 'CanvasText' },
+  series6: { default: '#e34948', [DARK]: '#e66767', [HC]: 'LinkText' },
+  series7: { default: '#e87ba4', [DARK]: '#d55181', [HC]: 'Highlight' },
+  series8: { default: '#eb6834', [DARK]: '#d95926', [HC]: 'GrayText' },
 });
 
 export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  bgBase: { default: '#fafafa', [DARK]: '#09090b' },
-  bgSubtle: { default: '#f4f4f5', [DARK]: '#131316' },
-  fgBase: { default: '#09090b', [DARK]: '#f4f4f5' },
-  fgMuted: { default: '#71717b', [DARK]: '#9f9fa9' },
-  border: { default: '#e4e4e7', [DARK]: '#27272a' },
-  primary: { default: '#18181b', [DARK]: '#fafafa' },
-  onPrimary: { default: '#fafafa', [DARK]: '#09090b' },
-  primaryHover: { default: '#18181b', [DARK]: '#fafafa' },
-  primaryActive: { default: '#18181b', [DARK]: '#fafafa' },
+  bgBase: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#131316', [HC]: 'Canvas' },
+  fgBase: { default: '#09090b', [DARK]: '#f4f4f5', [HC]: 'CanvasText' },
+  fgMuted: { default: '#71717b', [DARK]: '#9f9fa9', [HC]: 'GrayText' },
+  border: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
+  primary: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
+  onPrimary: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  primaryHover: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
+  primaryActive: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
 });
 
 export const modernRadii: Theme<typeof radii> = stylex.createTheme(radii, {
@@ -88,10 +89,14 @@ export const modernShadows: Theme<typeof shadows> = stylex.createTheme(shadows, 
 });
 
 export const modernSurface: Theme<typeof surface> = stylex.createTheme(surface, {
-  bg: { default: '#ffffff', [DARK]: '#18181b' },
-  bgSubtle: { default: '#f4f4f5', [DARK]: '#111114' },
+  bg: { default: '#ffffff', [DARK]: '#18181b', [HC]: 'Canvas' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#111114', [HC]: 'Canvas' },
   blur: 'none',
-  borderColor: { default: 'rgba(10, 10, 10, 0.1)', [DARK]: 'rgba(255, 255, 255, 0.1)' },
+  borderColor: {
+    default: 'rgba(10, 10, 10, 0.1)',
+    [DARK]: 'rgba(255, 255, 255, 0.1)',
+    [HC]: 'CanvasText',
+  },
   borderWidth: '1px',
   shadow: {
     default: '0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 0 1px 0.5px rgba(0, 0, 0, 0.06)',

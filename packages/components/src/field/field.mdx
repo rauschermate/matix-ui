@@ -114,6 +114,6 @@ All other props are forwarded to the underlying Base UI Field.
 
 ## Accessibility
 
-- Wraps Base UI Field — automatically links label, description, and error to the control via `aria-labelledby`, `aria-describedby`, and `aria-errormessage`.
+- Wraps Base UI Field — automatically links label, description, and error to the control via `aria-labelledby` and `aria-describedby`.
 - Error state sets `aria-invalid="true"` on the child control.
-- Required state adds `aria-required="true"`.
+- `required` on `Field` only adds the visual asterisk. Also set `required` on the control, so screen readers announce it and validation runs.

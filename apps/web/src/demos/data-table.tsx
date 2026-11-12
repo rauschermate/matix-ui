@@ -142,6 +142,7 @@ export function DataTableWithToolbar() {
       table={table}
       toolbar={
         <Input
+          aria-label="Search users"
           placeholder="Search users…"
           value={globalFilter}
           onChange={(e) => setGlobalFilter(e.currentTarget.value)}
@@ -177,7 +178,7 @@ const layout = stylex.create({
 
 <DataTable
   table={table}
-  toolbar={<Input placeholder="Search users…" />}
+  toolbar={<Input aria-label="Search users" placeholder="Search users…" />}
   pagination={
     <div {...stylex.props(layout.row)}>
       <Button variant="outline" size="sm">Previous</Button>
@@ -231,6 +232,7 @@ export function DataTableAlignment() {
       table={table}
       toolbar={
         <Input
+          aria-label="Filter customers"
           placeholder="Filter customers…"
           value={query}
           onChange={(e) => setQuery(e.currentTarget.value)}
@@ -253,4 +255,4 @@ export const DataTableAlignmentCode = `const columns = [
   }),
 ];
 
-<DataTable table={table} toolbar={<Input placeholder="Filter customers…" />} emptyState="No orders match." />`;
+<DataTable table={table} toolbar={<Input aria-label="Filter customers" placeholder="Filter customers…" />} emptyState="No orders match." />`;

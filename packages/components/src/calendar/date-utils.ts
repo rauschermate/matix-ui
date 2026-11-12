@@ -110,3 +110,8 @@ export function getWeekdayLabels(weekStartsOn: 0 | 1): string[] {
   }
   return labels;
 }
+
+/** The picker popups open on the focusable day, as the APG date picker dialog does. */
+export function activeDayCell(root: HTMLElement | null): HTMLElement | true {
+  return root?.querySelector<HTMLElement>('[role="gridcell"][tabindex="0"]') ?? true;
+}

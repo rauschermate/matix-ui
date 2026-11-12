@@ -14,7 +14,7 @@ import { Slider } from '@matix/components/slider';
 ## Usage
 
 ```tsx live
-<Slider defaultValue={50} />
+<Slider aria-label="Volume" defaultValue={50} />
 ```
 
 ## Range
@@ -22,13 +22,13 @@ import { Slider } from '@matix/components/slider';
 Set `min`, `max`, and `step` to control the range.
 
 ```tsx live
-<Slider defaultValue={25} min={0} max={100} step={5} />
+<Slider aria-label="Opacity" defaultValue={25} min={0} max={100} step={5} />
 ```
 
 ## Disabled
 
 ```tsx live
-<Slider defaultValue={40} disabled />
+<Slider aria-label="Brightness" defaultValue={40} disabled />
 ```
 
 ## With Field
@@ -48,7 +48,7 @@ const custom = stylex.create({
   thick: { height: '8px' },
 });
 
-<Slider sx={custom.thick} defaultValue={60} />;
+<Slider sx={custom.thick} aria-label="Zoom" defaultValue={60} />;
 ```
 
 ## API Reference

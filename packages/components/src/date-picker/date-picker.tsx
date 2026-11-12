@@ -1,12 +1,12 @@
 'use client';
 
-import { forwardRef, useCallback, useState } from 'react';
+import { forwardRef, useCallback, useRef, useState } from 'react';
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { Calendar } from '../calendar';
-import { formatShortDate } from '../calendar/date-utils';
+import { activeDayCell, formatShortDate } from '../calendar/date-utils';
 import { CalendarIcon } from '../_icons/icons';
 import { styles as popoverStyles, overlayAnimations } from '../popover/popover.styles';
 import { styles } from './date-picker.styles';
@@ -66,6 +66,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   const [internalValue, setInternalValue] = useState<Date | null>(defaultValue);
   const [open, setOpen] = useState(false);
   const selected = isControlled ? (value ?? null) : internalValue;
+  const popupRef = useRef<HTMLDivElement>(null);
 
   const { animate } = useMatixConfig();
   const shouldAnimate = animate !== false;
@@ -84,7 +85,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
       <PopoverPrimitive.Trigger
         ref={ref}
         disabled={disabled}
-        aria-label={ariaLabel}
+        // An aria-label replaces the button text, so it repeats the value.
+        aria-label={ariaLabel && selected ? `${ariaLabel}, ${formatValue(selected)}` : ariaLabel}
         {...stylex.props(styles.trigger, styles[size], overrideSx)}
       >
         <span {...stylex.props(selected ? undefined : styles.placeholder)}>
@@ -100,6 +102,9 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
           className={stylex.props(popoverStyles.positioner).className}
         >
           <PopoverPrimitive.Popup
+            ref={popupRef}
+            aria-label={ariaLabel ?? 'Choose date'}
+            initialFocus={() => activeDayCell(popupRef.current)}
             {...stylex.props(popoverStyles.popup, shouldAnimate && overlayAnimations.popup)}
           >
             <Calendar

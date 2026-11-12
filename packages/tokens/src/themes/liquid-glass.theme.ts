@@ -34,29 +34,38 @@ import { shadows } from '../shadows.stylex';
 import { surface } from '../surface.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
+const HC = '@media (forced-colors: active)';
 
 export const liquidGlassCharts: Theme<typeof charts> = stylex.createTheme(charts, {
-  series1: { default: '#2a78d6', [DARK]: '#3987e5' },
-  series2: { default: '#1baf7a', [DARK]: '#199e70' },
-  series3: { default: '#eda100', [DARK]: '#c98500' },
-  series4: '#008300',
-  series5: { default: '#4a3aa7', [DARK]: '#9085e9' },
-  series6: { default: '#e34948', [DARK]: '#e66767' },
-  series7: { default: '#e87ba4', [DARK]: '#d55181' },
-  series8: { default: '#eb6834', [DARK]: '#d95926' },
+  series1: { default: '#2a78d6', [DARK]: '#3987e5', [HC]: 'CanvasText' },
+  series2: { default: '#1baf7a', [DARK]: '#199e70', [HC]: 'LinkText' },
+  series3: { default: '#eda100', [DARK]: '#c98500', [HC]: 'Highlight' },
+  series4: { default: '#008300', [HC]: 'GrayText' },
+  series5: { default: '#4a3aa7', [DARK]: '#9085e9', [HC]: 'CanvasText' },
+  series6: { default: '#e34948', [DARK]: '#e66767', [HC]: 'LinkText' },
+  series7: { default: '#e87ba4', [DARK]: '#d55181', [HC]: 'Highlight' },
+  series8: { default: '#eb6834', [DARK]: '#d95926', [HC]: 'GrayText' },
 });
 
 export const liquidGlassColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  primary: { default: '#0071e3', [DARK]: '#0a84ff' },
-  onPrimary: '#ffffff',
-  primaryHover: { default: '#0077ed', [DARK]: '#409cff' },
-  primaryActive: { default: '#006edb', [DARK]: '#64b5f6' },
-  bgBase: { default: '#f5f5f7', [DARK]: '#1c1c1e' },
-  bgSubtle: { default: '#ebebed', [DARK]: '#2c2c2e' },
-  fgBase: { default: '#1d1d1f', [DARK]: '#f5f5f7' },
-  fgMuted: { default: '#6e6e73', [DARK]: '#98989d' },
-  border: { default: 'rgba(0, 0, 0, 0.08)', [DARK]: 'rgba(255, 255, 255, 0.08)' },
-  overlay: { default: 'rgba(0, 0, 0, 0.2)', [DARK]: 'rgba(0, 0, 0, 0.4)' },
+  primary: { default: '#0071e3', [DARK]: '#0a84ff', [HC]: 'Highlight' },
+  onPrimary: { default: '#ffffff', [HC]: 'HighlightText' },
+  primaryHover: { default: '#0077ed', [DARK]: '#409cff', [HC]: 'Highlight' },
+  primaryActive: { default: '#006edb', [DARK]: '#64b5f6', [HC]: 'Highlight' },
+  bgBase: { default: '#f5f5f7', [DARK]: '#1c1c1e', [HC]: 'Canvas' },
+  bgSubtle: { default: '#ebebed', [DARK]: '#2c2c2e', [HC]: 'Canvas' },
+  fgBase: { default: '#1d1d1f', [DARK]: '#f5f5f7', [HC]: 'CanvasText' },
+  fgMuted: { default: '#6e6e73', [DARK]: '#98989d', [HC]: 'GrayText' },
+  border: {
+    default: 'rgba(0, 0, 0, 0.08)',
+    [DARK]: 'rgba(255, 255, 255, 0.08)',
+    [HC]: 'CanvasText',
+  },
+  overlay: {
+    default: 'rgba(0, 0, 0, 0.2)',
+    [DARK]: 'rgba(0, 0, 0, 0.4)',
+    [HC]: 'rgba(0,0,0,0.85)',
+  },
 });
 
 export const liquidGlassRadii: Theme<typeof radii> = stylex.createTheme(radii, {
@@ -73,10 +82,18 @@ export const liquidGlassShadows: Theme<typeof shadows> = stylex.createTheme(shad
 });
 
 export const liquidGlassSurface: Theme<typeof surface> = stylex.createTheme(surface, {
-  bg: { default: 'rgba(255, 255, 255, 0.45)', [DARK]: 'rgba(28, 28, 30, 0.52)' },
-  bgSubtle: { default: 'rgba(255, 255, 255, 0.3)', [DARK]: 'rgba(44, 44, 46, 0.4)' },
+  bg: { default: 'rgba(255, 255, 255, 0.45)', [DARK]: 'rgba(28, 28, 30, 0.52)', [HC]: 'Canvas' },
+  bgSubtle: {
+    default: 'rgba(255, 255, 255, 0.3)',
+    [DARK]: 'rgba(44, 44, 46, 0.4)',
+    [HC]: 'Canvas',
+  },
   blur: { default: 'blur(10px) saturate(1.25)', [DARK]: 'blur(14px) saturate(1.25)' },
-  borderColor: { default: 'rgba(255, 255, 255, 0.5)', [DARK]: 'rgba(255, 255, 255, 0.12)' },
+  borderColor: {
+    default: 'rgba(255, 255, 255, 0.5)',
+    [DARK]: 'rgba(255, 255, 255, 0.12)',
+    [HC]: 'CanvasText',
+  },
   borderWidth: '1px',
   shadow: { default: '0 10px 40px rgba(0, 0, 0, 0.1)', [DARK]: '0 10px 40px rgba(0, 0, 0, 0.35)' },
   innerGlow: {

@@ -1,11 +1,11 @@
 'use client';
 
-import { forwardRef, useCallback, useState } from 'react';
+import { forwardRef, useCallback, useRef, useState } from 'react';
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
-import { formatShortDate } from '../calendar/date-utils';
+import { activeDayCell, formatShortDate } from '../calendar/date-utils';
 import { CalendarIcon } from '../_icons/icons';
 import { styles as popoverStyles, overlayAnimations } from '../popover/popover.styles';
 import { DateRangeCalendar, type DateRange } from './date-range-calendar';
@@ -58,6 +58,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
 
     const { animate } = useMatixConfig();
     const shouldAnimate = animate !== false;
+    const popupRef = useRef<HTMLDivElement>(null);
 
     const handleChange = useCallback(
       (range: DateRange) => {
@@ -80,7 +81,8 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
         <PopoverPrimitive.Trigger
           ref={ref}
           disabled={disabled}
-          aria-label={ariaLabel}
+          // An aria-label replaces the button text, so it repeats the value.
+          aria-label={ariaLabel && label ? `${ariaLabel}, ${label}` : ariaLabel}
           {...stylex.props(styles.trigger, styles[size], overrideSx)}
         >
           <span {...stylex.props(label ? undefined : styles.placeholder)}>
@@ -96,6 +98,9 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
             className={stylex.props(popoverStyles.positioner).className}
           >
             <PopoverPrimitive.Popup
+              ref={popupRef}
+              aria-label={ariaLabel ?? 'Choose date range'}
+              initialFocus={() => activeDayCell(popupRef.current)}
               {...stylex.props(popoverStyles.popup, shouldAnimate && overlayAnimations.popup)}
             >
               <DateRangeCalendar

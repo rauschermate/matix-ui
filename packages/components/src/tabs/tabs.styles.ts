@@ -183,8 +183,10 @@ export const styles = stylex.create({
     pointerEvents: 'none',
   },
 
+  // Base UI makes the panel a tab stop when it holds no focusable content.
   panel: {
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': `2px solid ${String(colors.borderFocus)}` },
+    outlineOffset: '2px',
     paddingTop: spacing['4'],
   },
 

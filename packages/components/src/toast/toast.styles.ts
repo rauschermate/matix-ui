@@ -78,7 +78,8 @@ export const styles = stylex.create({
     color: colors.fgBase,
     cursor: 'default',
     userSelect: 'none',
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '-2px',
     transitionProperty: {
       default: 'transform, opacity, height',
       [NO_MOTION]: 'opacity, height',
@@ -206,7 +207,7 @@ export const styles = stylex.create({
       ':hover': colors.fgBase,
     },
     cursor: 'pointer',
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     boxShadow: {
       default: null,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,

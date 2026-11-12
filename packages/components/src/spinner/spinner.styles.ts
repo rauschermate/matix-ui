@@ -9,6 +9,19 @@ const spin = stylex.keyframes({
 });
 
 export const styles = stylex.create({
+  // A copy of VisuallyHidden: importing it adds a shared chunk to the library bundle.
+  label: {
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    padding: '0px',
+    margin: '-1px',
+    overflow: 'hidden',
+    clip: 'rect(0, 0, 0, 0)',
+    whiteSpace: 'nowrap',
+    borderWidth: 0,
+  },
+
   root: {
     display: 'inline-flex',
     alignItems: 'center',

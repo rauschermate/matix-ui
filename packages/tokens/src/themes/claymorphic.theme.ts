@@ -34,29 +34,38 @@ import { shadows } from '../shadows.stylex';
 import { surface } from '../surface.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
+const HC = '@media (forced-colors: active)';
 
 export const claymorphicCharts: Theme<typeof charts> = stylex.createTheme(charts, {
-  series1: { default: '#2a78d6', [DARK]: '#3987e5' },
-  series2: { default: '#1baf7a', [DARK]: '#199e70' },
-  series3: { default: '#eda100', [DARK]: '#c98500' },
-  series4: '#008300',
-  series5: { default: '#4a3aa7', [DARK]: '#9085e9' },
-  series6: { default: '#e34948', [DARK]: '#e66767' },
-  series7: { default: '#e87ba4', [DARK]: '#d55181' },
-  series8: { default: '#eb6834', [DARK]: '#d95926' },
+  series1: { default: '#2a78d6', [DARK]: '#3987e5', [HC]: 'CanvasText' },
+  series2: { default: '#1baf7a', [DARK]: '#199e70', [HC]: 'LinkText' },
+  series3: { default: '#eda100', [DARK]: '#c98500', [HC]: 'Highlight' },
+  series4: { default: '#008300', [HC]: 'GrayText' },
+  series5: { default: '#4a3aa7', [DARK]: '#9085e9', [HC]: 'CanvasText' },
+  series6: { default: '#e34948', [DARK]: '#e66767', [HC]: 'LinkText' },
+  series7: { default: '#e87ba4', [DARK]: '#d55181', [HC]: 'Highlight' },
+  series8: { default: '#eb6834', [DARK]: '#d95926', [HC]: 'GrayText' },
 });
 
 export const claymorphicColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  primary: { default: '#c96a4e', [DARK]: '#e88564' },
-  onPrimary: { default: '#ffffff', [DARK]: '#1a0e07' },
-  primaryHover: { default: '#d57a5f', [DARK]: '#ee9778' },
-  primaryActive: { default: '#b35a40', [DARK]: '#d4724f' },
-  bgBase: { default: '#f5ece1', [DARK]: '#2c1d14' },
-  bgSubtle: { default: '#ebdfd0', [DARK]: '#22150e' },
-  fgBase: { default: '#3a2a1f', [DARK]: '#f7ead9' },
-  fgMuted: { default: '#7a5e4d', [DARK]: '#bda28c' },
-  border: { default: 'rgba(120, 70, 45, 0.18)', [DARK]: 'rgba(255, 220, 190, 0.08)' },
-  overlay: { default: 'rgba(58, 42, 31, 0.4)', [DARK]: 'rgba(0, 0, 0, 0.6)' },
+  primary: { default: '#c96a4e', [DARK]: '#e88564', [HC]: 'Highlight' },
+  onPrimary: { default: '#ffffff', [DARK]: '#1a0e07', [HC]: 'HighlightText' },
+  primaryHover: { default: '#d57a5f', [DARK]: '#ee9778', [HC]: 'Highlight' },
+  primaryActive: { default: '#b35a40', [DARK]: '#d4724f', [HC]: 'Highlight' },
+  bgBase: { default: '#f5ece1', [DARK]: '#2c1d14', [HC]: 'Canvas' },
+  bgSubtle: { default: '#ebdfd0', [DARK]: '#22150e', [HC]: 'Canvas' },
+  fgBase: { default: '#3a2a1f', [DARK]: '#f7ead9', [HC]: 'CanvasText' },
+  fgMuted: { default: '#7a5e4d', [DARK]: '#bda28c', [HC]: 'GrayText' },
+  border: {
+    default: 'rgba(120, 70, 45, 0.18)',
+    [DARK]: 'rgba(255, 220, 190, 0.08)',
+    [HC]: 'CanvasText',
+  },
+  overlay: {
+    default: 'rgba(58, 42, 31, 0.4)',
+    [DARK]: 'rgba(0, 0, 0, 0.6)',
+    [HC]: 'rgba(0,0,0,0.85)',
+  },
 });
 
 export const claymorphicRadii: Theme<typeof radii> = stylex.createTheme(radii, {
@@ -88,13 +97,19 @@ export const claymorphicSurface: Theme<typeof surface> = stylex.createTheme(surf
   bg: {
     default: 'linear-gradient(180deg, #fbf3e9 0%, #efe2d1 100%)',
     [DARK]: 'linear-gradient(180deg, #3d2a20 0%, #261810 100%)',
+    [HC]: 'Canvas',
   },
   bgSubtle: {
     default: 'linear-gradient(180deg, #f4e8d8 0%, #e7d6c0 100%)',
     [DARK]: 'linear-gradient(180deg, #34241b 0%, #1f130c 100%)',
+    [HC]: 'Canvas',
   },
   blur: 'none',
-  borderColor: { default: 'rgba(120, 70, 45, 0.22)', [DARK]: 'rgba(255, 220, 190, 0.08)' },
+  borderColor: {
+    default: 'rgba(120, 70, 45, 0.22)',
+    [DARK]: 'rgba(255, 220, 190, 0.08)',
+    [HC]: 'CanvasText',
+  },
   borderWidth: '1.5px',
   shadow: {
     default:

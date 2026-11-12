@@ -95,8 +95,11 @@ function PaginationPrevious({
 }: PaginationStepProps) {
   return (
     <a
-      aria-label="Go to previous page"
+      // Custom children are the visible label, so the default name must not hide them.
+      aria-label={children == null ? 'Go to previous page' : undefined}
       aria-disabled={disabled || undefined}
+      // Without href an <a> loses the link role and with it aria-disabled.
+      role={disabled ? 'link' : undefined}
       {...props}
       className={cx(
         props,
@@ -122,8 +125,11 @@ function PaginationNext({
 }: PaginationStepProps) {
   return (
     <a
-      aria-label="Go to next page"
+      // Custom children are the visible label, so the default name must not hide them.
+      aria-label={children == null ? 'Go to next page' : undefined}
       aria-disabled={disabled || undefined}
+      // Without href an <a> loses the link role and with it aria-disabled.
+      role={disabled ? 'link' : undefined}
       {...props}
       className={cx(
         props,

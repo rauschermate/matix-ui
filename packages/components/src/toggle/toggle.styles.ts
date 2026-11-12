@@ -52,9 +52,11 @@ export const styles = stylex.create({
   },
 
   // ── States ──
+  // Forced colors paints bgMuted as Canvas, so the pressed state takes Highlight there.
   pressed: {
-    backgroundColor: colors.bgMuted,
-    color: colors.fgBase,
+    forcedColorAdjust: 'none',
+    backgroundColor: { default: colors.bgMuted, '@media (forced-colors: active)': 'Highlight' },
+    color: { default: colors.fgBase, '@media (forced-colors: active)': 'HighlightText' },
     borderColor: colors.border,
   },
   disabled: {

@@ -6,10 +6,11 @@ export async function Sidebar() {
 
   return (
     <nav aria-label="Component documentation">
-      {/* Getting Started */}
       <section className="sidebar-section">
-        <p className="sidebar-heading">Getting Started</p>
-        <ul className="sidebar-list">
+        <p className="sidebar-heading" id="sidebar-getting-started">
+          Getting Started
+        </p>
+        <ul className="sidebar-list" aria-labelledby="sidebar-getting-started">
           <li>
             <SidebarLink href="/docs/introduction">Introduction</SidebarLink>
           </li>
@@ -28,21 +29,25 @@ export async function Sidebar() {
         </ul>
       </section>
 
-      {/* Component sections */}
-      {categories.map((category) => (
-        <section key={category.label} className="sidebar-section">
-          <p className="sidebar-heading">{category.label}</p>
-          <ul className="sidebar-list">
-            {category.components.map((doc) => (
-              <li key={doc.slug}>
-                <SidebarLink href={`/docs/${doc.slug}`}>
-                  <span>{doc.title}</span>
-                </SidebarLink>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {categories.map((category) => {
+        const headingId = `sidebar-${category.label.toLowerCase().replace(/\W+/g, '-')}`;
+        return (
+          <section key={category.label} className="sidebar-section">
+            <p className="sidebar-heading" id={headingId}>
+              {category.label}
+            </p>
+            <ul className="sidebar-list" aria-labelledby={headingId}>
+              {category.components.map((doc) => (
+                <li key={doc.slug}>
+                  <SidebarLink href={`/docs/${doc.slug}`}>
+                    <span>{doc.title}</span>
+                  </SidebarLink>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
     </nav>
   );
 }

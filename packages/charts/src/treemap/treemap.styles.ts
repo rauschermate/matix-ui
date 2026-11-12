@@ -29,8 +29,9 @@ export const styles = stylex.create({
     userSelect: 'none',
   },
 
+  // fgMuted drops below 4.5:1 on the soft series tints.
   cellValue: {
-    fill: colors.fgMuted,
+    fill: colors.fgSubtle,
     fontSize: fontSize.xs,
     fontVariantNumeric: 'tabular-nums',
     userSelect: 'none',

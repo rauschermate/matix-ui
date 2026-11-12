@@ -35,8 +35,11 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['2.5'],
     maxWidth: '240px',
-    pointerEvents: 'none',
     userSelect: 'none',
+    // Forced colors drops the fill and the shadow, so the popup needs an edge.
+    borderStyle: 'solid',
+    borderWidth: { default: 0, '@media (forced-colors: active)': '1px' },
+    borderColor: 'CanvasText',
     boxShadow: `0 4px 12px rgba(0,0,0,0.15)`,
     position: 'relative',
     '--mtx-arrow-size': '5px',

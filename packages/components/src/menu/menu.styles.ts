@@ -82,6 +82,8 @@ export const styles = stylex.create({
   },
 
   itemFocusVisible: {
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '-2px',
     backgroundColor: {
       default: null,
       ':focus-visible': colors.bgSubtle,
@@ -195,11 +197,13 @@ export const styles = stylex.create({
     visibility: 'hidden',
   },
 
+  // Forced colors would repaint the dot as Canvas and hide the checked state.
   radioDot: {
     width: 6,
     height: 6,
     borderRadius: '50%',
-    backgroundColor: 'currentColor',
+    forcedColorAdjust: 'none',
+    backgroundColor: { default: 'currentColor', '@media (forced-colors: active)': 'CanvasText' },
   },
 });
 

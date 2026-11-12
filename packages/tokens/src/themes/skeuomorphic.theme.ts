@@ -34,37 +34,47 @@ import { shadows } from '../shadows.stylex';
 import { surface } from '../surface.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
+const HC = '@media (forced-colors: active)';
 
 export const skeuomorphicCharts: Theme<typeof charts> = stylex.createTheme(charts, {
-  series1: { default: '#2a78d6', [DARK]: '#3987e5' },
-  series2: { default: '#1baf7a', [DARK]: '#199e70' },
-  series3: { default: '#eda100', [DARK]: '#c98500' },
-  series4: '#008300',
-  series5: { default: '#4a3aa7', [DARK]: '#9085e9' },
-  series6: { default: '#e34948', [DARK]: '#e66767' },
-  series7: { default: '#e87ba4', [DARK]: '#d55181' },
-  series8: { default: '#eb6834', [DARK]: '#d95926' },
+  series1: { default: '#2a78d6', [DARK]: '#3987e5', [HC]: 'CanvasText' },
+  series2: { default: '#1baf7a', [DARK]: '#199e70', [HC]: 'LinkText' },
+  series3: { default: '#eda100', [DARK]: '#c98500', [HC]: 'Highlight' },
+  series4: { default: '#008300', [HC]: 'GrayText' },
+  series5: { default: '#4a3aa7', [DARK]: '#9085e9', [HC]: 'CanvasText' },
+  series6: { default: '#e34948', [DARK]: '#e66767', [HC]: 'LinkText' },
+  series7: { default: '#e87ba4', [DARK]: '#d55181', [HC]: 'Highlight' },
+  series8: { default: '#eb6834', [DARK]: '#d95926', [HC]: 'GrayText' },
 });
 
 export const skeuomorphicColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  bgSubtle: 'color-mix(in oklab, var(--mtx-skeu-ink) 8%, var(--mtx-skeu-surface))',
-  border: 'color-mix(in srgb, var(--mtx-skeu-ink) 32%, transparent)',
-  primary: { default: '#5a67d8', [DARK]: '#818cf8' },
-  onPrimary: { default: '#ffffff', [DARK]: '#1a1c24' },
+  bgSubtle: {
+    default: 'color-mix(in oklab, var(--mtx-skeu-ink) 8%, var(--mtx-skeu-surface))',
+    [HC]: 'Canvas',
+  },
+  border: {
+    default: 'color-mix(in srgb, var(--mtx-skeu-ink) 32%, transparent)',
+    [HC]: 'CanvasText',
+  },
+  primary: { default: '#5a67d8', [DARK]: '#818cf8', [HC]: 'Highlight' },
+  onPrimary: { default: '#ffffff', [DARK]: '#1a1c24', [HC]: 'HighlightText' },
   primaryHover: {
     default: 'color-mix(in oklab, #5a67d8 88%, var(--mtx-skeu-shift))',
     [DARK]: 'color-mix(in oklab, #818cf8 88%, var(--mtx-skeu-shift))',
+    [HC]: 'Highlight',
   },
   primaryActive: {
     default: 'color-mix(in oklab, #5a67d8 76%, var(--mtx-skeu-shift))',
     [DARK]: 'color-mix(in oklab, #818cf8 76%, var(--mtx-skeu-shift))',
+    [HC]: 'Highlight',
   },
-  bgBase: { default: '#e6e9f0', [DARK]: '#272a3c' },
-  fgBase: { default: '#2d3142', [DARK]: '#eef0f7' },
-  fgMuted: { default: '#6c7293', [DARK]: '#9ca3b8' },
+  bgBase: { default: '#e6e9f0', [DARK]: '#272a3c', [HC]: 'Canvas' },
+  fgBase: { default: '#2d3142', [DARK]: '#eef0f7', [HC]: 'CanvasText' },
+  fgMuted: { default: '#6c7293', [DARK]: '#9ca3b8', [HC]: 'GrayText' },
   overlay: {
     default: 'color-mix(in srgb, #2d3142 35%, transparent)',
     [DARK]: 'color-mix(in srgb, #000000 55%, transparent)',
+    [HC]: 'rgba(0,0,0,0.85)',
   },
 });
 
@@ -85,10 +95,16 @@ export const skeuomorphicShadows: Theme<typeof shadows> = stylex.createTheme(sha
 });
 
 export const skeuomorphicSurface: Theme<typeof surface> = stylex.createTheme(surface, {
-  bg: 'linear-gradient(180deg, var(--mtx-skeu-hi) 0%, var(--mtx-skeu-lo) 100%)',
-  bgSubtle: 'linear-gradient(180deg, var(--mtx-skeu-lo) 0%, var(--mtx-skeu-well-hi) 100%)',
+  bg: {
+    default: 'linear-gradient(180deg, var(--mtx-skeu-hi) 0%, var(--mtx-skeu-lo) 100%)',
+    [HC]: 'Canvas',
+  },
+  bgSubtle: {
+    default: 'linear-gradient(180deg, var(--mtx-skeu-lo) 0%, var(--mtx-skeu-well-hi) 100%)',
+    [HC]: 'Canvas',
+  },
   blur: 'none',
-  borderColor: 'var(--mtx-skeu-edge)',
+  borderColor: { default: 'var(--mtx-skeu-edge)', [HC]: 'CanvasText' },
   borderWidth: '1px',
   shadow:
     'inset 0 1px 0 var(--mtx-skeu-glow), inset 0 -1px 0 color-mix(in srgb, var(--mtx-skeu-ink) 30%, transparent), 0 calc(8px * var(--mtx-skeu-elevation)) calc(16px * var(--mtx-skeu-elevation)) color-mix(in srgb, var(--mtx-skeu-ink) 45%, transparent), 0 calc(2px * var(--mtx-skeu-elevation)) calc(4px * var(--mtx-skeu-elevation)) color-mix(in srgb, var(--mtx-skeu-ink) 25%, transparent)',
