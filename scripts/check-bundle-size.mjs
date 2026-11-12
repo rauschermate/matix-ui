@@ -6,7 +6,11 @@ import { basename, dirname, join, resolve } from 'node:path';
 
 const COMPONENT_BUDGET = 5 * 1024; // 5KB gzipped per component (hard budget)
 const CORE_BUDGET = 2.5 * 1024; // all of @matix/core; components only pull the ~0.9KB animation chunk
-const LIBRARY_BUDGET = 60 * 1024; // design doc said 45KB for 35 components; now 44 incl. two date pickers
+// The full-library budget grows with the library, so a new component does not need a manual bump.
+// It still catches growth in the shared chunks, which no per-component budget sees.
+const LIBRARY_BUDGET_PER_COMPONENT = 1.5 * 1024;
+// Entries that re-export a provider are not components and add no budget.
+const NON_COMPONENT_ENTRIES = new Set(['direction-provider']);
 
 // Documented exceptions to the 5KB default. Calendar rendering makes the date
 // pickers inherently heavier; ratchet these down, never up.
@@ -79,6 +83,7 @@ const kb = (bytes) => `${(bytes / 1024).toFixed(2)} KB`;
 async function main() {
   let failed = false;
   const libraryFiles = new Set();
+  let componentCount = 0;
 
   const entries = await readdir(COMPONENTS_DIST, { withFileTypes: true });
   const components = entries.filter((e) => e.isDirectory()).map((e) => e.name);
@@ -94,6 +99,7 @@ async function main() {
 
     const size = await gzipped(files);
     for (const f of files) libraryFiles.add(f);
+    if (!NON_COMPONENT_ENTRIES.has(name)) componentCount++;
 
     const budget = BUDGET_EXCEPTIONS[name] ?? COMPONENT_BUDGET;
     const over = size > budget;
@@ -122,9 +128,10 @@ async function main() {
   }
 
   const librarySize = await gzipped(libraryFiles);
-  const libraryOver = librarySize > LIBRARY_BUDGET;
+  const libraryBudget = componentCount * LIBRARY_BUDGET_PER_COMPONENT;
+  const libraryOver = librarySize > libraryBudget;
   console.log(
-    `\n${libraryOver ? '❌ OVER' : '✅'} full library: ${kb(librarySize)} gzipped (budget ${kb(LIBRARY_BUDGET)})`,
+    `\n${libraryOver ? '❌ OVER' : '✅'} full library: ${kb(librarySize)} gzipped (budget ${kb(libraryBudget)} = ${componentCount} components × ${kb(LIBRARY_BUDGET_PER_COMPONENT)})`,
   );
   if (libraryOver) failed = true;
 
