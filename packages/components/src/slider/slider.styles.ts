@@ -99,6 +99,6 @@ export const styles = stylex.create({
     color: colors.fgMuted,
     marginInlineStart: spacing['2'],
     minWidth: '28px',
-    textAlign: 'right',
+    textAlign: 'end',
   },
 });

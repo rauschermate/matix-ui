@@ -154,7 +154,7 @@ export const styles = stylex.create({
   closeButton: {
     position: 'absolute',
     top: spacing['4'],
-    right: spacing['4'],
+    insetInlineEnd: spacing['4'],
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',

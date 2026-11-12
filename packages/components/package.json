@@ -241,6 +241,11 @@
       "import": "./dist/code/index.js",
       "default": "./dist/code/index.js"
     },
+    "./direction-provider": {
+      "types": "./dist/direction-provider/index.d.ts",
+      "import": "./dist/direction-provider/index.js",
+      "default": "./dist/direction-provider/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {

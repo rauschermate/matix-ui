@@ -22,6 +22,9 @@ export async function Sidebar() {
           <li>
             <SidebarLink href="/guides/theming">Theming</SidebarLink>
           </li>
+          <li>
+            <SidebarLink href="/guides/rtl">Right-to-left</SidebarLink>
+          </li>
         </ul>
       </section>
 
