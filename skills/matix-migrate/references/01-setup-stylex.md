@@ -20,7 +20,7 @@ swap for `npm install`, `pnpm add`, or `yarn add`.
 bun add @matix/components @matix/tokens @matix/core @stylexjs/stylex @base-ui/react
 # optional
 bun add @matix/charts            # only if the app has charts
-bun add @tanstack/react-table@^8.21.3    # only for DataTable. Do not use v9.
+bun add @tanstack/react-table            # only for DataTable (v9)
 ```
 
 `@matix/components` already depends on `@matix/tokens` and `@matix/core`. Add them
@@ -37,7 +37,7 @@ Compiler packages depend on the bundler:
 | Vitest                                   | `@babel/core @babel/preset-typescript @stylexjs/babel-plugin`                                      |
 | Jest                                     | `babel-jest @babel/preset-env @babel/preset-react @babel/preset-typescript @stylexjs/babel-plugin` |
 
-Pin the compiler packages to the same minor as `@stylexjs/stylex` (0.18.x today). Mixed
+Pin the compiler packages to the same minor as `@stylexjs/stylex` (0.19.x today). Mixed
 minors produce class names the stylesheet does not define.
 
 ## 2. Import the matix CSS

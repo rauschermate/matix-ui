@@ -446,8 +446,9 @@ function VirtualizedMenu({ actions }: { actions: { id: string; label: string }[]
 
         <CodeBlock>{`import { useRef } from 'react';
 import {
-  useReactTable,
-  getCoreRowModel,
+  columnVisibilityFeature,
+  tableFeatures,
+  useTable,
   type ColumnDef,
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -459,18 +460,16 @@ interface Row {
   status: string;
 }
 
-const columns: ColumnDef<Row>[] = [
+const features = tableFeatures({ columnVisibilityFeature });
+
+const columns: ColumnDef<typeof features, Row>[] = [
   { accessorKey: 'name',   header: 'Name'   },
   { accessorKey: 'email',  header: 'Email'  },
   { accessorKey: 'status', header: 'Status' },
 ];
 
 function VirtualizedDataTable({ data }: { data: Row[] }) {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   const { rows } = table.getRowModel();
   const parentRef = useRef<HTMLDivElement>(null);

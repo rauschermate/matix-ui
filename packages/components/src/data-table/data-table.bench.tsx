@@ -1,6 +1,6 @@
 import { renderToString } from 'react-dom/server';
 import { bench, describe } from 'vitest';
-// DataTable is client-only (requires useReactTable), so SSR test uses Table directly
+// DataTable is client-only (requires useTable), so SSR test uses Table directly
 import { Table } from '../table';
 
 const rows = Array.from({ length: 50 }, (_, i) => ({

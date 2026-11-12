@@ -4,9 +4,11 @@ import * as stylex from '@stylexjs/stylex';
 import { useState } from 'react';
 import {
   createColumnHelper,
-  getCoreRowModel,
-  getSortedRowModel,
-  useReactTable,
+  createSortedRowModel,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
   type SortingState,
 } from '@tanstack/react-table';
 import { KeyRound } from 'lucide-react';
@@ -248,9 +250,16 @@ const currency = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 });
 
-const paymentColumn = createColumnHelper<Payment>();
+// TanStack v9 makes features opt-in per table.
+const paymentFeatures = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+});
 
-const PAYMENT_COLUMNS = [
+const paymentColumn = createColumnHelper<typeof paymentFeatures, Payment>();
+
+const PAYMENT_COLUMNS = paymentColumn.columns([
   paymentColumn.accessor('customer', { header: 'Name' }),
   paymentColumn.accessor('status', {
     header: 'Status',
@@ -266,17 +275,16 @@ const PAYMENT_COLUMNS = [
     enableSorting: false,
     cell: (info) => <div {...stylex.props(styles.numeric)}>{currency.format(info.getValue())}</div>,
   }),
-];
+]);
 
 function Payments() {
   const [sorting, setSorting] = useState<SortingState>([]);
-  const table = useReactTable({
+  const table = useTable({
+    features: paymentFeatures,
     data: PAYMENTS,
     columns: PAYMENT_COLUMNS,
     state: { sorting },
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   return (

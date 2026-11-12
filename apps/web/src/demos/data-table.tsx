@@ -2,10 +2,12 @@
 
 import { useMemo, useState } from 'react';
 import {
-  useReactTable,
-  getCoreRowModel,
-  getSortedRowModel,
   createColumnHelper,
+  createSortedRowModel,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
   type SortingState,
 } from '@tanstack/react-table';
 import { DataTable } from '@matix/components/data-table';
@@ -14,6 +16,16 @@ import { Input } from '@matix/components/input';
 import { Button } from '@matix/components/button';
 import * as stylex from '@stylexjs/stylex';
 import { styles } from './data-table.styles';
+
+// TanStack v9 makes features opt-in per table; this set covers the sorting the
+// demos below show off.
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+});
+
+type Features = typeof features;
 
 interface User {
   name: string;
@@ -30,53 +42,61 @@ const USERS: User[] = [
   { name: 'Eva Nguyen', email: 'eva@example.com', role: 'Viewer', status: 'Active' },
 ];
 
-const columnHelper = createColumnHelper<User>();
+const columnHelper = createColumnHelper<Features, User>();
 
 export function DataTableDefault() {
   const [sorting, setSorting] = useState<SortingState>([]);
 
   const columns = useMemo(
-    () => [
-      columnHelper.accessor('name', { header: 'Name' }),
-      columnHelper.accessor('email', { header: 'Email' }),
-      columnHelper.accessor('role', { header: 'Role' }),
-      columnHelper.accessor('status', {
-        header: 'Status',
-        cell: (info) => {
-          const status = info.getValue();
-          const variant =
-            status === 'Active' ? 'success' : status === 'Invited' ? 'info' : 'destructive';
-          return (
-            <Badge variant={variant} size="sm">
-              {status}
-            </Badge>
-          );
-        },
-      }),
-    ],
+    () =>
+      columnHelper.columns([
+        columnHelper.accessor('name', { header: 'Name' }),
+        columnHelper.accessor('email', { header: 'Email' }),
+        columnHelper.accessor('role', { header: 'Role' }),
+        columnHelper.accessor('status', {
+          header: 'Status',
+          cell: (info) => {
+            const status = info.getValue();
+            const variant =
+              status === 'Active' ? 'success' : status === 'Invited' ? 'info' : 'destructive';
+            return (
+              <Badge variant={variant} size="sm">
+                {status}
+              </Badge>
+            );
+          },
+        }),
+      ]),
     [],
   );
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data: USERS,
     columns,
     state: { sorting },
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   return <DataTable table={table} />;
 }
 export const DataTableDefaultCode = `import { useMemo, useState } from 'react';
 import {
-  useReactTable,
-  getCoreRowModel,
-  getSortedRowModel,
   createColumnHelper,
+  createSortedRowModel,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table';
 import { DataTable } from '@matix/components/data-table';
 import { Badge } from '@matix/components/badge';
+
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+});
 
 const columnHelper = createColumnHelper();
 const data = [
@@ -96,13 +116,12 @@ function Demo() {
     }),
   ], []);
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     state: { sorting },
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   return <DataTable table={table} />;
@@ -112,11 +131,12 @@ export function DataTableWithToolbar() {
   const [globalFilter, setGlobalFilter] = useState('');
 
   const columns = useMemo(
-    () => [
-      columnHelper.accessor('name', { header: 'Name' }),
-      columnHelper.accessor('email', { header: 'Email' }),
-      columnHelper.accessor('role', { header: 'Role' }),
-    ],
+    () =>
+      columnHelper.columns([
+        columnHelper.accessor('name', { header: 'Name' }),
+        columnHelper.accessor('email', { header: 'Email' }),
+        columnHelper.accessor('role', { header: 'Role' }),
+      ]),
     [],
   );
 
@@ -131,11 +151,7 @@ export function DataTableWithToolbar() {
     );
   }, [globalFilter]);
 
-  const table = useReactTable({
-    data: filtered,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data: filtered, columns });
 
   return (
     <DataTable
@@ -198,33 +214,29 @@ const ORDERS: Order[] = [
   { id: '#1044', customer: 'Carol Singh', total: 74.25 },
 ];
 
-const orderHelper = createColumnHelper<Order>();
+const orderHelper = createColumnHelper<Features, Order>();
 
 export function DataTableAlignment() {
   const [query, setQuery] = useState('');
   const columns = useMemo(
-    () => [
-      orderHelper.accessor('id', { header: 'Order' }),
-      orderHelper.accessor('customer', { header: 'Customer' }),
-      orderHelper.accessor('total', {
-        header: 'Total',
-        sortDescFirst: false,
-        meta: { align: 'end' },
-        cell: (info) => `$${info.getValue().toFixed(2)}`,
-      }),
-    ],
+    () =>
+      orderHelper.columns([
+        orderHelper.accessor('id', { header: 'Order' }),
+        orderHelper.accessor('customer', { header: 'Customer' }),
+        orderHelper.accessor('total', {
+          header: 'Total',
+          sortDescFirst: false,
+          meta: { align: 'end' },
+          cell: (info) => `$${info.getValue().toFixed(2)}`,
+        }),
+      ]),
     [],
   );
   const data = useMemo(
     () => ORDERS.filter((o) => o.customer.toLowerCase().includes(query.toLowerCase())),
     [query],
   );
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   return (
     <DataTable

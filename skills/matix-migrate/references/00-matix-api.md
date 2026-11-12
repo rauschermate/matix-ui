@@ -11,11 +11,11 @@ whenever you need a prop name or a token.
 | `@matix/tokens`         | Design tokens (`defineVars` / `defineConsts`) and bundled themes | `@stylexjs/stylex`                                         |
 | `@matix/core`           | `sx()` helper, `MatixProvider`, animation presets, hooks         | `@stylexjs/stylex`, `react`                                |
 | `@matix/charts`         | 10 SVG charts, zero dependencies                                 | `@stylexjs/stylex`, `react`                                |
-| `@tanstack/react-table` | Optional peer v8 (`@^8.21.3`), only for `DataTable`              |                                                            |
+| `@tanstack/react-table` | Optional peer v9, only for `DataTable`                           |                                                            |
 
 Peer ranges: React and React DOM `>=18.2.0 <20.0.0`, `@stylexjs/stylex`
-`>=0.18.0 <0.19.0`, `@base-ui/react` `>=1.6.0 <2.0.0`, `@tanstack/react-table`
-`>=8.21.3 <9.0.0` (optional). The repo builds and tests against React 19.
+`>=0.19.0 <0.20.0`, `@base-ui/react` `>=1.9.0 <2.0.0`, `@tanstack/react-table`
+`>=9.0.0 <10.0.0` (optional). The repo builds and tests against React 19.
 
 The packages ship compiled JavaScript and a precompiled `dist/globals.css` each. Import
 `@matix/components/globals.css` (and `@matix/charts/globals.css` with charts) once in
@@ -182,15 +182,15 @@ There is no context menu, hover card, menubar, command palette, or non-modal
 
 ### Feedback and display
 
-| Component     | Import                           | Props and parts                                                                                                                                                                                                         |
-| ------------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AlertBanner` | `@matix/components/alert-banner` | `variant`: `info` (default) `warning` `error` `success`; `title`, `description`; children = action slot                                                                                                                 |
-| `Progress`    | `@matix/components/progress`     | `value` (omit for indeterminate), `max`, `size`: `sm` `md` `lg`; `label`, `showValue`. Linear only                                                                                                                      |
-| `Card`        | `@matix/components/card`         | `variant`: `default` `elevated` `ghost`; parts `Header` (`divider`), `Title` (`as`, default h3), `Description`, `Action` (top-right header slot), `Body`, `Footer` (`divider`)                                          |
-| `Table`       | `@matix/components/table`        | `contained` (border and surface, default true; the scroll container stays), `headerVariant`: `default` `plain`, `caption`; parts `Head`, `Body`, `Foot`, `Row` (`hoverable`, `selected`), `Header` (`sortable`), `Cell` |
-| `DataTable`   | `@matix/components/data-table`   | `table` (TanStack instance), `toolbar`, `pagination`, `renderBody`, `emptyState`, `tableProps`, `sortLabel`; column `meta`: `align`, `headerSx`, `cellSx`, `label`                                                      |
-| `Kbd`         | `@matix/components/kbd`          | `Kbd`; `Kbd.Group` (`keys`, `separator`)                                                                                                                                                                                |
-| `Code`        | `@matix/components/code`         | inline `Code` (`size`); `Code.Block`                                                                                                                                                                                    |
+| Component     | Import                           | Props and parts                                                                                                                                                                                                          |
+| ------------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `AlertBanner` | `@matix/components/alert-banner` | `variant`: `info` (default) `warning` `error` `success`; `title`, `description`; children = action slot                                                                                                                  |
+| `Progress`    | `@matix/components/progress`     | `value` (omit for indeterminate), `max`, `size`: `sm` `md` `lg`; `label`, `showValue`. Linear only                                                                                                                       |
+| `Card`        | `@matix/components/card`         | `variant`: `default` `elevated` `ghost`; parts `Header` (`divider`), `Title` (`as`, default h3), `Description`, `Action` (top-right header slot), `Body`, `Footer` (`divider`)                                           |
+| `Table`       | `@matix/components/table`        | `contained` (border and surface, default true; the scroll container stays), `headerVariant`: `default` `plain`, `caption`; parts `Head`, `Body`, `Foot`, `Row` (`hoverable`, `selected`), `Header` (`sortable`), `Cell`  |
+| `DataTable`   | `@matix/components/data-table`   | `table` (TanStack v9 instance from `useTable()`, typed `Table<TFeatures, TData>`), `toolbar`, `pagination`, `renderBody`, `emptyState`, `tableProps`, `sortLabel`; column `meta`: `align`, `headerSx`, `cellSx`, `label` |
+| `Kbd`         | `@matix/components/kbd`          | `Kbd`; `Kbd.Group` (`keys`, `separator`)                                                                                                                                                                                 |
+| `Code`        | `@matix/components/code`         | inline `Code` (`size`); `Code.Block`                                                                                                                                                                                     |
 
 ### Charts (`@matix/charts`)
 

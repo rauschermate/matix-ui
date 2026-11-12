@@ -3,9 +3,12 @@ import { atomicClass, render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import {
-  useReactTable,
-  getCoreRowModel,
-  getSortedRowModel,
+  columnVisibilityFeature,
+  createSortedRowModel,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
   type ColumnDef,
 } from '@tanstack/react-table';
 import { flexRender } from '@tanstack/react-table';
@@ -30,20 +33,44 @@ const data: Person[] = [
   { id: 3, name: 'Carol', role: 'Manager', status: 'Active' },
 ];
 
-const columns: ColumnDef<Person>[] = [
+// Features are opt-in per table in TanStack v9. `plainFeatures` covers the
+// tables that never sort, which also exercises DataTable's fallback to the
+// core row API when the sorting methods are absent.
+const features = tableFeatures({
+  columnVisibilityFeature,
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+});
+const plainFeatures = tableFeatures({ columnVisibilityFeature });
+
+type Features = typeof features;
+type PlainFeatures = typeof plainFeatures;
+
+const columns: ColumnDef<Features, Person>[] = [
   { accessorKey: 'name', header: 'Name' },
   { accessorKey: 'role', header: 'Role' },
   { accessorKey: 'status', header: 'Status' },
 ];
 
-function TestDataTable({ sorting = false }: { sorting?: boolean }) {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    ...(sorting ? { getSortedRowModel: getSortedRowModel() } : {}),
-  });
+const plainColumns: ColumnDef<PlainFeatures, Person>[] = [
+  { accessorKey: 'name', header: 'Name' },
+  { accessorKey: 'role', header: 'Role' },
+  { accessorKey: 'status', header: 'Status' },
+];
+
+function SortingDataTable() {
+  const table = useTable({ features, data, columns });
   return <DataTable table={table} />;
+}
+
+function PlainDataTable() {
+  const table = useTable({ features: plainFeatures, data, columns: plainColumns });
+  return <DataTable table={table} />;
+}
+
+function TestDataTable({ sorting = false }: { sorting?: boolean }) {
+  return sorting ? <SortingDataTable /> : <PlainDataTable />;
 }
 
 describe('DataTable', () => {
@@ -73,17 +100,8 @@ describe('DataTable', () => {
   });
 
   it('renders with toolbar slot', () => {
-    void (() => {
-      // eslint-disable-next-line react-hooks/rules-of-hooks
-      return useReactTable({
-        data,
-        columns,
-        getCoreRowModel: getCoreRowModel(),
-      });
-    });
-    // Use a wrapper component for hooks
     function WithToolbar() {
-      const t = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+      const t = useTable({ features, data, columns });
       return <DataTable table={t} toolbar={<div>Search bar</div>} />;
     }
     render(<WithToolbar />);
@@ -92,7 +110,7 @@ describe('DataTable', () => {
 
   it('renders with pagination slot', () => {
     function WithPagination() {
-      const t = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+      const t = useTable({ features, data, columns });
       return <DataTable table={t} pagination={<div>Page 1 of 3</div>} />;
     }
     render(<WithPagination />);
@@ -115,7 +133,7 @@ describe('DataTable', () => {
     }));
 
     function Virtualized() {
-      const t = useReactTable({ data: manyRows, columns, getCoreRowModel: getCoreRowModel() });
+      const t = useTable({ features, data: manyRows, columns });
       return (
         <DataTable
           table={t}
@@ -171,7 +189,7 @@ describe('DataTable', () => {
 describe('DataTable options', () => {
   it('renders emptyState in one full-width row', () => {
     function Empty() {
-      const t = useReactTable({ data: [], columns, getCoreRowModel: getCoreRowModel() });
+      const t = useTable({ features, data: [], columns });
       return <DataTable table={t} emptyState="No orders match" />;
     }
     render(<Empty />);
@@ -182,7 +200,7 @@ describe('DataTable options', () => {
 
   it('falls back to the default body when renderBody returns undefined', () => {
     function Fallback() {
-      const t = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+      const t = useTable({ features, data, columns });
       return <DataTable table={t} renderBody={() => undefined} />;
     }
     render(<Fallback />);
@@ -190,12 +208,12 @@ describe('DataTable options', () => {
   });
 
   it('aligns header and body cells from column meta', () => {
-    const alignColumns: ColumnDef<Person>[] = [
+    const alignColumns: ColumnDef<Features, Person>[] = [
       { accessorKey: 'name', header: 'Name' },
       { accessorKey: 'role', header: 'Role', meta: { align: 'end' } },
     ];
     function Aligned() {
-      const t = useReactTable({ data, columns: alignColumns, getCoreRowModel: getCoreRowModel() });
+      const t = useTable({ features, data, columns: alignColumns });
       return <DataTable table={t} />;
     }
     render(<Aligned />);
@@ -207,12 +225,12 @@ describe('DataTable options', () => {
 
   // Breakathlon 28: a site rule `td { text-align: center }` moved body cells.
   it('starts body cells at the start edge unless column meta aligns them', () => {
-    const alignColumns: ColumnDef<Person>[] = [
+    const alignColumns: ColumnDef<Features, Person>[] = [
       { accessorKey: 'name', header: 'Name' },
       { accessorKey: 'role', header: 'Role', meta: { align: 'end' } },
     ];
     function Aligned() {
-      const t = useReactTable({ data, columns: alignColumns, getCoreRowModel: getCoreRowModel() });
+      const t = useTable({ features, data, columns: alignColumns });
       return <DataTable table={t} />;
     }
     render(<Aligned />);
@@ -225,7 +243,7 @@ describe('DataTable options', () => {
 
   it('passes tableProps to the Table', () => {
     function Plain() {
-      const t = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+      const t = useTable({ features, data, columns });
       return <DataTable table={t} tableProps={{ contained: false, 'aria-label': 'People' }} />;
     }
     render(<Plain />);
@@ -234,17 +252,12 @@ describe('DataTable options', () => {
   });
 
   it('sets aria-sort none on unsorted sortable columns only', () => {
-    const mixed: ColumnDef<Person>[] = [
+    const mixed: ColumnDef<Features, Person>[] = [
       { accessorKey: 'name', header: 'Name' },
       { accessorKey: 'role', header: 'Role', enableSorting: false },
     ];
     function Mixed() {
-      const t = useReactTable({
-        data,
-        columns: mixed,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-      });
+      const t = useTable({ features, data, columns: mixed });
       return <DataTable table={t} />;
     }
     render(<Mixed />);
@@ -260,12 +273,7 @@ describe('DataTable options', () => {
 
   it('lets the app override the sort label', () => {
     function Custom() {
-      const t = useReactTable({
-        data,
-        columns,
-        getCoreRowModel: getCoreRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-      });
+      const t = useTable({ features, data, columns });
       return (
         <DataTable
           table={t}

@@ -13,11 +13,14 @@ import { DataTable } from '@matix/components/data-table';
 
 ## Usage
 
-`DataTable` renders a styled table from a TanStack Table instance. Install `@tanstack/react-table` v8 as a peer dependency: `bun add @tanstack/react-table@^8.21.3`. Version 9 does not work.
+`DataTable` renders a styled table from a TanStack Table instance. Install `@tanstack/react-table` v9 as a peer dependency: `bun add @tanstack/react-table`.
+
+v9 makes features opt-in. Build a feature set with `tableFeatures()` and pass it to `useTable()`. `DataTable` reads sorting, column visibility and row selection when the set includes them, and falls back to the core row API when it does not.
 
 ```tsx live
-import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 
+const features = tableFeatures({});
 const columnHelper = createColumnHelper();
 
 const columns = [
@@ -33,11 +36,7 @@ const data = [
 ];
 
 function Demo() {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   return <DataTable table={table} />;
 }
@@ -50,9 +49,10 @@ function Demo() {
 Pass a `toolbar` slot to render content above the table (filters, search, actions).
 
 ```tsx live=toolbar
-import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 import { Input } from '@matix/components/input';
 
+const features = tableFeatures({});
 const columnHelper = createColumnHelper();
 
 const columns = [
@@ -66,11 +66,7 @@ const data = [
 ];
 
 function Demo() {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   return <DataTable table={table} toolbar={<Input placeholder="Search projects…" />} />;
 }
@@ -80,16 +76,23 @@ function Demo() {
 
 ## With Sorting
 
-Enable sorting via TanStack Table's `getSortedRowModel`. Column headers become interactive automatically.
+Add `rowSortingFeature` and a `sortedRowModel` to the feature set. Column headers become interactive automatically.
 
 ```tsx live
 import {
-  useReactTable,
-  getCoreRowModel,
-  getSortedRowModel,
   createColumnHelper,
+  createSortedRowModel,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table';
 
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+});
 const columnHelper = createColumnHelper();
 
 const columns = [
@@ -107,13 +110,12 @@ const data = [
 function Demo() {
   const [sorting, setSorting] = React.useState([]);
 
-  const table = useReactTable({
+  const table = useTable({
+    features,
     data,
     columns,
     state: { sorting },
     onSortingChange: setSorting,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
   });
 
   return <DataTable table={table} />;
@@ -128,13 +130,14 @@ Pass a `pagination` slot for a pagination control below the table.
 
 ```tsx live
 import * as stylex from '@stylexjs/stylex';
-import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 import { Button } from '@matix/components/button';
 
 const pager = stylex.create({
   root: { display: 'flex', gap: '8px', justifyContent: 'flex-end' },
 });
 
+const features = tableFeatures({});
 const columnHelper = createColumnHelper();
 
 const columns = [
@@ -148,11 +151,7 @@ const data = Array.from({ length: 6 }, (_, i) => ({
 }));
 
 function Demo() {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   return (
     <DataTable
@@ -178,12 +177,19 @@ The first click on a column sorts in the order that TanStack picks. For number c
 
 ```tsx live
 import {
-  useReactTable,
-  getCoreRowModel,
-  getSortedRowModel,
   createColumnHelper,
+  createSortedRowModel,
+  rowSortingFeature,
+  sortFns,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table';
 
+const features = tableFeatures({
+  rowSortingFeature,
+  sortedRowModel: createSortedRowModel(),
+  sortFns,
+});
 const columnHelper = createColumnHelper();
 
 const columns = [
@@ -202,12 +208,7 @@ const data = [
 ];
 
 function Demo() {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-    getSortedRowModel: getSortedRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   return <DataTable table={table} />;
 }
@@ -222,8 +223,9 @@ Each sort button has an `aria-label` such as `Sort by Name, ascending`. It names
 Set `meta.align` on a column to align the header and the body cells: `'start'` (default), `'center'`, or `'end'`. Use `'end'` for numbers. Set `meta.headerSx` or `meta.cellSx` to add StyleX styles to the `<th>` or the `<td>` of that column.
 
 ```tsx live=alignment
-import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 
+const features = tableFeatures({});
 const columnHelper = createColumnHelper();
 
 const columns = [
@@ -242,7 +244,7 @@ const data = [
 ];
 
 function Demo() {
-  const table = useReactTable({ data, columns, getCoreRowModel: getCoreRowModel() });
+  const table = useTable({ features, data, columns });
   return <DataTable table={table} />;
 }
 
@@ -254,8 +256,9 @@ function Demo() {
 Pass `emptyState` to show one full-width row when the table has no rows.
 
 ```tsx live
-import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 
+const features = tableFeatures({});
 const columnHelper = createColumnHelper();
 
 const columns = [
@@ -264,7 +267,7 @@ const columns = [
 ];
 
 function Demo() {
-  const table = useReactTable({ data: [], columns, getCoreRowModel: getCoreRowModel() });
+  const table = useTable({ features, data: [], columns });
   return <DataTable table={table} emptyState="No orders match your filters." />;
 }
 
@@ -279,12 +282,13 @@ Pass `tableProps` to forward props to the inner `Table`. For example, `tableProp
 
 ```tsx live
 import * as stylex from '@stylexjs/stylex';
-import { useReactTable, getCoreRowModel, createColumnHelper } from '@tanstack/react-table';
+import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 
 const custom = stylex.create({
   striped: { fontSize: '0.875rem' },
 });
 
+const features = tableFeatures({});
 const columnHelper = createColumnHelper();
 
 const columns = [
@@ -298,11 +302,7 @@ const data = [
 ];
 
 function Demo() {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   return <DataTable table={table} sx={custom.striped} />;
 }
@@ -312,16 +312,16 @@ function Demo() {
 
 ## API Reference
 
-| Prop         | Type                                | Default | Description                                                                         |
-| ------------ | ----------------------------------- | ------- | ----------------------------------------------------------------------------------- |
-| `table`      | `Table<TData>`                      | —       | TanStack Table instance from `useReactTable()` (required)                           |
-| `toolbar`    | `ReactNode`                         | —       | Slot rendered above the table                                                       |
-| `pagination` | `ReactNode`                         | —       | Slot rendered below the table                                                       |
-| `renderBody` | `(rows: Row<TData>[]) => ReactNode` | —       | Replaces the default `<Table.Body>` with your own — see [Performance](#performance) |
-| `emptyState` | `ReactNode`                         | —       | Content of one full-width row that shows when there are no rows                     |
-| `tableProps` | `Omit<TableProps, 'children'>`      | —       | Props passed to the inner `Table`, for example `contained`                          |
-| `sortLabel`  | `(info) => string`                  | —       | Text of the sort button `aria-label`. `info` has `column`, `label`, `nextDirection` |
-| `sx`         | `StyleXStyles`                      | —       | StyleX style override                                                               |
+| Prop         | Type                                           | Default | Description                                                                         |
+| ------------ | ---------------------------------------------- | ------- | ----------------------------------------------------------------------------------- |
+| `table`      | `Table<TFeatures, TData>`                      | —       | TanStack Table instance from `useTable()` (required)                                |
+| `toolbar`    | `ReactNode`                                    | —       | Slot rendered above the table                                                       |
+| `pagination` | `ReactNode`                                    | —       | Slot rendered below the table                                                       |
+| `renderBody` | `(rows: Row<TFeatures, TData>[]) => ReactNode` | —       | Replaces the default `<Table.Body>` with your own — see [Performance](#performance) |
+| `emptyState` | `ReactNode`                                    | —       | Content of one full-width row that shows when there are no rows                     |
+| `tableProps` | `Omit<TableProps, 'children'>`                 | —       | Props passed to the inner `Table`, for example `contained`                          |
+| `sortLabel`  | `(info) => string`                             | —       | Text of the sort button `aria-label`. `info` has `column`, `label`, `nextDirection` |
+| `sx`         | `StyleXStyles`                                 | —       | StyleX style override                                                               |
 
 ### Column meta
 
@@ -334,7 +334,7 @@ function Demo() {
 
 If `renderBody` returns `undefined`, `DataTable` renders the default body.
 
-> **Note:** `@tanstack/react-table` is a peer dependency with the range `>=8.21.3 <9.0.0`. Install it separately with the version: `bun add @tanstack/react-table@^8.21.3`. A bare `bun add @tanstack/react-table` installs v9, which does not match.
+> **Note:** `@tanstack/react-table` is an optional peer dependency with the range `>=9.0.0 <10.0.0`. Install it separately: `bun add @tanstack/react-table`.
 
 ## Accessibility
 
@@ -356,10 +356,11 @@ The integration point is the `renderBody` render prop: it replaces the default `
 import { useRef } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {
-  useReactTable,
-  getCoreRowModel,
+  columnVisibilityFeature,
   createColumnHelper,
   flexRender,
+  tableFeatures,
+  useTable,
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { DataTable } from '@matix/components/data-table';
@@ -381,22 +382,19 @@ interface Person {
   email: string;
 }
 
-const columnHelper = createColumnHelper<Person>();
+const features = tableFeatures({ columnVisibilityFeature });
+const columnHelper = createColumnHelper<typeof features, Person>();
 
-const columns = [
+const columns = columnHelper.columns([
   columnHelper.accessor('name', { header: 'Name' }),
   columnHelper.accessor('email', { header: 'Email' }),
-];
+]);
 
 function VirtualizedDataTable({ data }: { data: Person[] }) {
   // DataTable forwards its ref to the root container — use it as the scroll element
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   const virtualizer = useVirtualizer({
     count: table.getRowModel().rows.length,

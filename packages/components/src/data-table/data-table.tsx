@@ -2,11 +2,15 @@
 
 import { forwardRef, type ComponentProps, type ReactNode } from 'react';
 import type {
-  Table as TanstackTable,
+  Cell,
+  CellData,
   Column,
   ColumnDef,
   Row,
   RowData,
+  SortDirection,
+  Table as TanstackTable,
+  TableFeatures,
 } from '@tanstack/react-table';
 import { flexRender } from '@tanstack/react-table';
 import * as stylex from '@stylexjs/stylex';
@@ -17,28 +21,74 @@ import { styles } from './data-table.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 // DataTable is a thin integration point for TanStack Table.
-// Consumers create the table instance with useReactTable() and pass it here.
+// Consumers create the table instance with useTable() and pass it here.
 // We don't re-implement sorting, filtering, or pagination — TanStack handles it.
+
+/** Per-column presentation options that DataTable reads from `columnDef.meta`. */
+interface DataTableColumnMeta {
+  /** Horizontal alignment of the header and body cells. Default `start`. */
+  align?: 'start' | 'center' | 'end';
+  /** StyleX styles for the header cell (`<th>`) */
+  headerSx?: StyleXStyles;
+  /** StyleX styles for the body cells (`<td>`) */
+  cellSx?: StyleXStyles;
+  /** Column name for the sort button label. Defaults to a string header, then the column id. */
+  label?: string;
+}
 
 declare module '@tanstack/react-table' {
   // Declaration merging needs the same type parameters, used or not.
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  interface ColumnMeta<TData extends RowData, TValue> {
-    /** Horizontal alignment of the header and body cells. Default `start`. */
-    align?: 'start' | 'center' | 'end';
-    /** StyleX styles for the header cell (`<th>`) */
-    headerSx?: StyleXStyles;
-    /** StyleX styles for the body cells (`<td>`) */
-    cellSx?: StyleXStyles;
-    /** Column name for the sort button label. Defaults to a string header, then the column id. */
-    label?: string;
-  }
+  interface ColumnMeta<
+    in out TFeatures extends TableFeatures,
+    in out TData extends RowData,
+    TValue extends CellData = CellData,
+  > extends DataTableColumnMeta {}
+}
+
+// Sorting, column visibility and row selection are opt-in features in TanStack
+// v9, so their methods are absent from the instance types when a consumer's
+// feature set omits them. DataTable reads each through an all-optional view and
+// falls back to the core API that is always present.
+//
+// The cast is load-bearing: every property of these views is optional, so when
+// the feature is compiled out TypeScript's weak-type check rejects the plain
+// upcast for having no properties in common. Optionality is what keeps the call
+// sites honest — each one goes through `?.()` and a fallback.
+function featureView<T>(instance: object): T {
+  return instance as T;
+}
+
+interface SortingColumn {
+  getCanSort?: () => boolean;
+  getIsSorted?: () => false | SortDirection;
+  getNextSortingOrder?: (multi?: boolean) => SortDirection | false;
+  getToggleSortingHandler?: () => undefined | ((event: unknown) => void);
+}
+
+interface SelectableRow {
+  getIsSelected?: () => boolean;
+}
+
+interface VisibilityRow<TFeatures extends TableFeatures, TData extends RowData> {
+  getVisibleCells?: () => Cell<TFeatures, TData, unknown>[];
+}
+
+interface VisibilityTable<TFeatures extends TableFeatures, TData extends RowData> {
+  getVisibleLeafColumns?: () => Column<TFeatures, TData, unknown>[];
+}
+
+// `columnDef.meta` resolves through TanStack's ExtractColumnMeta conditional,
+// which stays deferred while TFeatures is still a type parameter. The
+// declaration merging above is what fixes the shape, so read it back here.
+function metaOf(columnDef: { meta?: unknown }): DataTableColumnMeta | undefined {
+  return columnDef.meta as DataTableColumnMeta | undefined;
 }
 
 type NextSortDirection = 'asc' | 'desc' | 'none';
 
-interface SortLabelInfo<TData extends RowData> {
-  column: Column<TData, unknown>;
+interface SortLabelInfo<TFeatures extends TableFeatures, TData extends RowData> {
+  column: Column<TFeatures, TData, unknown>;
   /** Column name */
   label: string;
   /** Direction that the next click applies */
@@ -47,9 +97,9 @@ interface SortLabelInfo<TData extends RowData> {
 
 type DataTableTableProps = Omit<ComponentProps<typeof Table>, 'children'>;
 
-interface DataTableProps<TData extends RowData> {
-  /** TanStack Table instance created by the consumer via useReactTable() */
-  table: TanstackTable<TData>;
+interface DataTableProps<TFeatures extends TableFeatures, TData extends RowData> {
+  /** TanStack Table instance created by the consumer via useTable() */
+  table: TanstackTable<TFeatures, TData>;
   /** Slot for toolbar content (search, filters, column visibility toggles) */
   toolbar?: ReactNode;
   /** Slot for pagination controls */
@@ -59,13 +109,13 @@ interface DataTableProps<TData extends RowData> {
    * built from the row model — e.g. a virtualized subset (design doc §13).
    * Header, toolbar, and pagination render unchanged.
    */
-  renderBody?: (rows: Row<TData>[]) => ReactNode;
+  renderBody?: (rows: Row<TFeatures, TData>[]) => ReactNode;
   /** Content for the single full-width row that shows when the table has no rows */
   emptyState?: ReactNode;
   /** Props passed to the inner `Table`, for example `contained={false}` */
   tableProps?: DataTableTableProps;
   /** Text for the accessible label of each sort button. Default: `Sort by {label}, {direction}`. */
-  sortLabel?: (info: SortLabelInfo<TData>) => string;
+  sortLabel?: (info: SortLabelInfo<TFeatures, TData>) => string;
   /** StyleX style override for the root container */
   sx?: StyleXStyles;
 }
@@ -78,13 +128,19 @@ function SortIcon({ direction }: { direction: 'asc' | 'desc' | false }) {
   return <ChevronDownIcon size={14} />;
 }
 
-function defaultSortLabel<TData extends RowData>({ label, nextDirection }: SortLabelInfo<TData>) {
+function defaultSortLabel<TFeatures extends TableFeatures, TData extends RowData>({
+  label,
+  nextDirection,
+}: SortLabelInfo<TFeatures, TData>) {
   if (nextDirection === 'none') return `${label}, remove sorting`;
   return `Sort by ${label}, ${nextDirection === 'asc' ? 'ascending' : 'descending'}`;
 }
 
-function columnLabel<TData extends RowData>(column: Column<TData, unknown>) {
-  const { header, meta } = column.columnDef;
+function columnLabel<TFeatures extends TableFeatures, TData extends RowData>(
+  column: Column<TFeatures, TData, unknown>,
+) {
+  const { header } = column.columnDef;
+  const meta = metaOf(column.columnDef);
   if (meta?.label) return meta.label;
   return typeof header === 'string' ? header : column.id;
 }
@@ -103,7 +159,7 @@ const sortAlignStyles = {
 
 // ── Component ──────────────────────────────────────────────────────
 
-function DataTableInner<TData extends RowData>(
+function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
   {
     table,
     toolbar,
@@ -113,11 +169,14 @@ function DataTableInner<TData extends RowData>(
     tableProps,
     sortLabel = defaultSortLabel,
     sx: overrideSx,
-  }: DataTableProps<TData>,
+  }: DataTableProps<TFeatures, TData>,
   ref: React.ForwardedRef<HTMLDivElement>,
 ) {
   const rows = table.getRowModel().rows;
   const customBody = renderBody?.(rows);
+  const visibilityTable = featureView<VisibilityTable<TFeatures, TData>>(table);
+  const leafColumnCount = (visibilityTable.getVisibleLeafColumns?.() ?? table.getAllLeafColumns())
+    .length;
 
   return (
     <div ref={ref} {...stylex.props(styles.root, overrideSx)}>
@@ -129,11 +188,12 @@ function DataTableInner<TData extends RowData>(
             <Table.Row key={headerGroup.id} hoverable={false}>
               {headerGroup.headers.map((header) => {
                 const { column } = header;
-                const meta = column.columnDef.meta;
+                const meta = metaOf(column.columnDef);
                 const align = meta?.align ?? 'start';
-                const canSort = column.getCanSort();
-                const sorted = column.getIsSorted();
-                const nextOrder = column.getNextSortingOrder();
+                const sorting = featureView<SortingColumn>(column);
+                const canSort = sorting.getCanSort?.() ?? false;
+                const sorted = sorting.getIsSorted?.() ?? false;
+                const nextOrder = sorting.getNextSortingOrder?.() ?? false;
                 return (
                   <Table.Header
                     key={header.id}
@@ -153,7 +213,7 @@ function DataTableInner<TData extends RowData>(
                     {header.isPlaceholder ? null : canSort ? (
                       <button
                         type="button"
-                        onClick={column.getToggleSortingHandler()}
+                        onClick={sorting.getToggleSortingHandler?.()}
                         aria-label={sortLabel({
                           column,
                           label: columnLabel(column),
@@ -181,26 +241,31 @@ function DataTableInner<TData extends RowData>(
           <Table.Body>
             {rows.length === 0 && emptyState != null ? (
               <Table.Row hoverable={false}>
-                <Table.Cell colSpan={table.getVisibleLeafColumns().length} sx={styles.empty}>
+                <Table.Cell colSpan={leafColumnCount} sx={styles.empty}>
                   {emptyState}
                 </Table.Cell>
               </Table.Row>
             ) : (
-              rows.map((row) => (
-                <Table.Row key={row.id} selected={row.getIsSelected()}>
-                  {row.getVisibleCells().map((cell) => {
-                    const meta = cell.column.columnDef.meta;
-                    return (
-                      <Table.Cell
-                        key={cell.id}
-                        sx={[alignStyles[meta?.align ?? 'start'], meta?.cellSx]}
-                      >
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                      </Table.Cell>
-                    );
-                  })}
-                </Table.Row>
-              ))
+              rows.map((row) => {
+                const selectable = featureView<SelectableRow>(row);
+                const visibilityRow = featureView<VisibilityRow<TFeatures, TData>>(row);
+                const cells = visibilityRow.getVisibleCells?.() ?? row.getAllCells();
+                return (
+                  <Table.Row key={row.id} selected={selectable.getIsSelected?.() ?? false}>
+                    {cells.map((cell) => {
+                      const meta = metaOf(cell.column.columnDef);
+                      return (
+                        <Table.Cell
+                          key={cell.id}
+                          sx={[alignStyles[meta?.align ?? 'start'], meta?.cellSx]}
+                        >
+                          {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        </Table.Cell>
+                      );
+                    })}
+                  </Table.Row>
+                );
+              })
             )}
           </Table.Body>
         )}
@@ -212,9 +277,12 @@ function DataTableInner<TData extends RowData>(
 }
 
 // TypeScript + forwardRef with generics requires this pattern
-export const DataTable = forwardRef(DataTableInner) as <TData extends RowData>(
-  props: DataTableProps<TData> & { ref?: React.ForwardedRef<HTMLDivElement> },
+export const DataTable = forwardRef(DataTableInner) as <
+  TFeatures extends TableFeatures,
+  TData extends RowData,
+>(
+  props: DataTableProps<TFeatures, TData> & { ref?: React.ForwardedRef<HTMLDivElement> },
 ) => React.ReactElement;
 
 // Re-export ColumnDef for convenience
-export type { ColumnDef, DataTableProps, SortLabelInfo };
+export type { ColumnDef, DataTableColumnMeta, DataTableProps, SortLabelInfo };
