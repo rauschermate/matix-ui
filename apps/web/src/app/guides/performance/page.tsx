@@ -65,9 +65,7 @@ export default function PerformancePage() {
                 <Table.Cell>
                   <code className="md-inline-code">@matix/charts</code> (per chart)
                 </Table.Cell>
-                <Table.Cell>
-                  &lt; 5 KB each; 36.5 KB for all charts and the shared engine
-                </Table.Cell>
+                <Table.Cell>&lt; 5 KB each; 37 KB for all charts and the shared engine</Table.Cell>
               </Table.Row>
               <Table.Row>
                 <Table.Cell>Full library (all components)</Table.Cell>
