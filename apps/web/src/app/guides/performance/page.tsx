@@ -55,7 +55,7 @@ export default function PerformancePage() {
                 <Table.Cell>
                   <code className="md-inline-code">@matix/core</code>
                 </Table.Cell>
-                <Table.Cell>&lt; 2 KB</Table.Cell>
+                <Table.Cell>&lt; 2.5 KB</Table.Cell>
               </Table.Row>
               <Table.Row>
                 <Table.Cell>Any single component</Table.Cell>
@@ -65,11 +65,13 @@ export default function PerformancePage() {
                 <Table.Cell>
                   <code className="md-inline-code">@matix/charts</code> (per chart)
                 </Table.Cell>
-                <Table.Cell>&lt; 2 KB wrapper + 15 KB uPlot (shared)</Table.Cell>
+                <Table.Cell>
+                  &lt; 5 KB each; 36.5 KB for all charts and the shared engine
+                </Table.Cell>
               </Table.Row>
               <Table.Row>
                 <Table.Cell>Full library (all components)</Table.Cell>
-                <Table.Cell>&lt; 45 KB</Table.Cell>
+                <Table.Cell>&lt; 1.5 KB × number of components</Table.Cell>
               </Table.Row>
             </Table.Body>
           </Table>
@@ -79,17 +81,17 @@ export default function PerformancePage() {
           This budget is enforced in CI by analyzing the tsdown output after every build:
         </p>
 
-        <CodeBlock>{`# .github/workflows/ci.yml (bundle size check step)
+        <CodeBlock>{`# .github/workflows/ci.yml
+- name: Build all packages
+  run: bun run build
+
 - name: Check bundle sizes
-  run: |
-    turbo build
-    node tooling/scripts/check-bundle-sizes.js
-  # Fails if any component dist/*.js exceeds 5 KB gzipped`}</CodeBlock>
+  run: node scripts/check-bundle-size.mjs
+  # Fails if any package, component, or chart exceeds its budget`}</CodeBlock>
 
         <p className="md-p">
-          The CI step also reports the per-component size delta against the{' '}
-          <code className="md-inline-code">main</code> branch as a PR comment, so you can see the
-          impact of every change before it merges.
+          Run <code className="md-inline-code">bun run check-size</code> after a build to see the
+          same report on your machine before you open a PR.
         </p>
 
         <h3 className="md-h3">Why the budget matters</h3>
