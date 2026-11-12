@@ -141,6 +141,15 @@ jobs:
         run: |
           git worktree add "$RUNNER_TEMP/base" "$BASE_SHA"
           cd "$RUNNER_TEMP/base"
+          # Vitest 5 dropped --outputJson, so the JSON comes from a reporter in
+          # the repo. A base commit from before that reporter landed cannot
+          # produce a comparable report; compare nothing rather than fail. This
+          # condition stops firing once the reporter is on master.
+          if [ ! -f scripts/bench-json-reporter.mjs ]; then
+            echo 'Base commit predates scripts/bench-json-reporter.mjs — skipping the base/head comparison.'
+            echo 'BENCH_NO_BASE=1' >> "$GITHUB_ENV"
+            exit 0
+          fi
           bun install --frozen-lockfile
           bun run build
 
@@ -151,28 +160,40 @@ jobs:
       # runs cold and favours base, the last pass favours head, so a cold
       # runner biases only one pairing.
       - name: Benchmark PR head (pass 1)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
-        run: bunx vitest bench --run --outputJson bench-head-1.json
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
+        run: >-
+          bunx vitest bench --run --reporter=default
+          --reporter=./scripts/bench-json-reporter.mjs
+          --outputFile=bench-head-1.json
 
       - name: Benchmark base (pass 1)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
         working-directory: ${{ runner.temp }}/base
-        run: bunx vitest bench --run --outputJson "$GITHUB_WORKSPACE/bench-base-1.json"
+        run: >-
+          bunx vitest bench --run --reporter=default
+          --reporter=./scripts/bench-json-reporter.mjs
+          --outputFile="$GITHUB_WORKSPACE/bench-base-1.json"
 
       - name: Benchmark base (pass 2)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
         working-directory: ${{ runner.temp }}/base
-        run: bunx vitest bench --run --outputJson "$GITHUB_WORKSPACE/bench-base-2.json"
+        run: >-
+          bunx vitest bench --run --reporter=default
+          --reporter=./scripts/bench-json-reporter.mjs
+          --outputFile="$GITHUB_WORKSPACE/bench-base-2.json"
 
       - name: Benchmark PR head (pass 2)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
-        run: bunx vitest bench --run --outputJson bench-head-2.json
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
+        run: >-
+          bunx vitest bench --run --reporter=default
+          --reporter=./scripts/bench-json-reporter.mjs
+          --outputFile=bench-head-2.json
 
       # Read labels at execution time so a failed benchmark job can be labeled
       # and rerun without requiring another source commit. The pull_request
       # event payload itself remains frozen when GitHub reruns a job.
       - name: Resolve benchmark override
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -184,7 +205,7 @@ jobs:
           fi
 
       - name: Compare benchmarks (base vs. head)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
         run: |
           node scripts/check-bench-regression.mjs \
             bench-base-1.json bench-head-1.json \
