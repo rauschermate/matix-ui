@@ -97,16 +97,23 @@ try {
     tarballs[packageName] = path.join(tarballDirectory, result[0].filename);
   }
 
+  // Only the packages our peer ranges constrain track the repo. The rest of
+  // this consumer's toolchain stays deliberately behind ours — a consumer on an
+  // older TypeScript, Vite and Next must still install and build against the
+  // packed artifacts, and `skipLibCheck: false` below makes its tsc read our
+  // shipped .d.ts in full.
   const dependencies = {
     '@babel/core': '7.29.7',
-    '@base-ui/react': '1.6.0',
+    '@base-ui/react': '1.9.0',
     '@matix/charts': `file:${tarballs.charts}`,
     '@matix/components': `file:${tarballs.components}`,
     '@matix/core': `file:${tarballs.core}`,
     '@matix/tokens': `file:${tarballs.tokens}`,
-    '@stylexjs/babel-plugin': '0.18.2',
-    '@stylexjs/stylex': '0.18.2',
-    '@tanstack/react-table': '8.21.3',
+    // Must match the StyleX that compiled the packed globals.css, or the
+    // consumer's class names will not match the shipped stylesheet.
+    '@stylexjs/babel-plugin': '0.19.2',
+    '@stylexjs/stylex': '0.19.2',
+    '@tanstack/react-table': '9.3.1',
     '@types/node': '^25.0.0',
     '@types/react': reactVersions.typesReact,
     '@types/react-dom': reactVersions.typesReactDom,
