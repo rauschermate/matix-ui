@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitest/config';
-import { stylexPlugin } from './vitest.stylex-plugin';
+import { stylexPlugin } from './vitest.stylex-plugin.ts';
 
 export default defineConfig({
   plugins: [stylexPlugin()],

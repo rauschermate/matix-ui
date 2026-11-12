@@ -8,7 +8,7 @@ Radix Themes (`@radix-ui/themes`) is a styled layer over Radix Primitives with a
 
 - `@radix-ui/themes`, `@radix-ui/themes/styles.css`, `@radix-ui/colors`.
 - `<Theme accentColor="indigo" grayColor="slate" radius="medium" scaling="100%"
-appearance="dark" panelBackground="solid">`, `<ThemePanel />`.
+  appearance="dark" panelBackground="solid">`, `<ThemePanel />`.
 - Props `color`, `variant`, `size="1"…"4"`, `highContrast`, `radius`.
 - Dark mode: `appearance="dark"` or `class="dark"` (`next-themes`).
 

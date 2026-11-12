@@ -4,6 +4,9 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    // TypeScript 7 no longer auto-includes @types packages from bun's
+    // isolated store layout, so name them.
+    "types": ["node", "react", "react-dom"],
     "jsx": "react-jsx",
     "strict": true,
     "esModuleInterop": true,
