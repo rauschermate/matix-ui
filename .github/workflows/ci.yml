@@ -159,6 +159,12 @@ jobs:
       # order also replaces the old discarded warmup pass: the first pass
       # runs cold and favours base, the last pass favours head, so a cold
       # runner biases only one pairing.
+      # When the base cannot be measured there is nothing to compare, but the
+      # bench files should still be executed so a broken one fails the job.
+      - name: Run benchmarks (no comparable base)
+        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE == '1'
+        run: bunx vitest bench --run
+
       - name: Benchmark PR head (pass 1)
         if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
         run: >-
