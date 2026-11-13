@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "./node_modules/.bin/next dev --webpack",
+    "dev": "./node_modules/.bin/next dev --webpack --port 3000",
     "build": "./node_modules/.bin/next build --webpack",
-    "start": "./node_modules/.bin/next start",
+    "start": "./node_modules/.bin/next start --port 3000",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
