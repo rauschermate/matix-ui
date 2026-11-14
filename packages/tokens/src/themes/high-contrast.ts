@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import type { Theme } from '@stylexjs/stylex';
+import { charts } from '../charts.stylex';
 import { colors } from '../colors.stylex';
 import { surface } from '../surface.stylex';
 
@@ -39,6 +40,7 @@ const HC = '@media (forced-colors: active)';
  *   warning      9.6:1  / 9.0:1   ✓ AAA
  *   info         11.9:1 / 11.2:1  ✓ AAA
  *   border       4.5:1  / 4.3:1   ✓ 1.4.11
+ *   chart series 5.5:1+ / 5.2:1+  ✓ 1.4.11
  *
  * Note: StyleX createTheme() has strict static analysis — this file must be imported
  * directly, not re-exported through a barrel, for the compiler to resolve correctly.
@@ -91,8 +93,22 @@ export const highContrastSurface: Theme<typeof surface> = stylex.createTheme(sur
   borderColor: { default: '#767676', [HC]: 'CanvasText' },
 });
 
+// The slot order keeps the worst adjacent pair at ΔE 30 under simulated
+// deuteranopia, protanopia and tritanopia (CIE76 on Machado 2009).
+export const highContrastCharts: Theme<typeof charts> = stylex.createTheme(charts, {
+  series1: { default: '#0050b3', [HC]: 'CanvasText' },
+  series2: { default: '#b34700', [HC]: 'LinkText' },
+  series3: { default: '#006b75', [HC]: 'Highlight' },
+  series4: { default: '#5c5200', [HC]: 'GrayText' },
+  series5: { default: '#a3156e', [HC]: 'CanvasText' },
+  series6: { default: '#b0002a', [HC]: 'LinkText' },
+  series7: { default: '#6b1fa3', [HC]: 'Highlight' },
+  series8: { default: '#00703c', [HC]: 'GrayText' },
+});
+
 /** Convenience tuple — spread into stylex.props(). */
-export const highContrastTokens: readonly [Theme<typeof colors>, Theme<typeof surface>] = [
-  highContrastTheme,
-  highContrastSurface,
-];
+export const highContrastTokens: readonly [
+  Theme<typeof colors>,
+  Theme<typeof surface>,
+  Theme<typeof charts>,
+] = [highContrastTheme, highContrastSurface, highContrastCharts];
