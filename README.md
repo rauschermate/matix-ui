@@ -45,7 +45,7 @@ bun install
 turbo dev
 ```
 
-This starts the docs site at `http://localhost:3001` with hot reload.
+This starts the docs site at `http://localhost:3000` with hot reload.
 
 ### Build
 
@@ -205,7 +205,7 @@ Token categories: `seeds`, `colors`, `spacing`, `radii`, `typography`, `motion`,
 
 `motion`, `z-index` and `hooks` are compile-time constants. The published package ships their string values, so use them at runtime or in theme CSS, not inside your own `stylex.create()`.
 
-Use the interactive [Customize](http://localhost:3001/customize) page in the docs to
+Use the interactive [Customize](http://localhost:3000/customize) page in the docs to
 preview matix themes and token changes.
 
 ### Experimental themes

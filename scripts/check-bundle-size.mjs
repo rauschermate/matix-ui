@@ -21,6 +21,9 @@ const NON_COMPONENT_ENTRIES = new Set(['direction-provider']);
 const BUDGET_EXCEPTIONS = {
   'date-picker': 7 * 1024,
   'date-range-picker': 6.5 * 1024,
+  // Toast measured 4.97 KB under tsdown 0.21 and 5.03 KB under 0.23 with
+  // identical source. The 0.25 KB here is codegen headroom, not a licence to
+  // grow the component; ratchet it back to the 5 KB default when it fits.
   toast: 5.25 * 1024,
 };
 // The budgets count only our files, so they miss Base UI code that the app
@@ -49,8 +52,12 @@ const CHART_MARGINAL_BUDGET = 5 * 1024;
 // 35.5 KB keeps less than 0.5 KB of deterministic growth headroom.
 // The November 2026 chart fixes (edge-safe x labels, category x values, area
 // fill opacity, bar value labels and shape) add 1.2 KB and move it to 36.5 KB.
-// Translatable table and legend labels in every chart move it to 37 KB.
-const CHARTS_TOTAL_BUDGET = 37 * 1024;
+// The tsdown 0.21 -> 0.23 upgrade adds 0.42 KB of rolldown codegen on
+// unchanged source (measured one-variable: 36.37 -> 36.79 KB), so this is
+// 37 KB. That is toolchain output, not new product code.
+// Translatable table and legend labels in every chart add 0.41 KB on top
+// (36.79 -> 37.20 KB) and move it to 37.5 KB.
+const CHARTS_TOTAL_BUDGET = 37.5 * 1024;
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 

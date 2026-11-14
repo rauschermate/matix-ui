@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 
 /**
- * Compares two `vitest bench --run --outputJson <file>` reports (base vs.
- * head) and fails only on regressions that are practical, statistically
- * significant, AND corroborated by the median — after normalizing away
- * suite-wide runner drift.
+ * Compares two bench reports (base vs. head) and fails only on regressions
+ * that are practical, statistically significant, AND corroborated by the
+ * median — after normalizing away suite-wide runner drift.
+ *
+ * Reports come from scripts/bench-json-reporter.mjs, which writes the shape
+ * that `vitest bench --outputJson` used to emit before Vitest 5 removed the
+ * flag.
  *
  * Why same-runner base-vs-head instead of a committed baseline:
  * CI runner speed varies from run to run (different physical hosts, noisy

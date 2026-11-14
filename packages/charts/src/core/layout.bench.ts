@@ -1,4 +1,4 @@
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { computeSankey } from './sankey';
 import type { SankeyLinkInput, SankeyNodeInput } from './sankey';
 import { treemapLayout } from './treemap';
@@ -32,17 +32,20 @@ const treemapValues = Array.from({ length: 1_000 }, (_, index) =>
 );
 
 describe('Chart layout algorithms', () => {
-  bench('lays out a 128-node, 224-link Sankey with six relaxation sweeps', () => {
-    computeSankey(sankeyNodes, sankeyLinks, {
-      width: 1_200,
-      height: 720,
-      nodeWidth: 12,
-      nodePadding: 8,
-      iterations: 6,
-    });
-  });
-
-  bench('lays out a 1,000-item treemap', () => {
-    treemapLayout(treemapValues, { x: 0, y: 0, width: 1_200, height: 720 });
+  test('benchmarks', async ({ bench }) => {
+    await bench.compare(
+      bench('lays out a 128-node, 224-link Sankey with six relaxation sweeps', () => {
+        computeSankey(sankeyNodes, sankeyLinks, {
+          width: 1_200,
+          height: 720,
+          nodeWidth: 12,
+          nodePadding: 8,
+          iterations: 6,
+        });
+      }),
+      bench('lays out a 1,000-item treemap', () => {
+        treemapLayout(treemapValues, { x: 0, y: 0, width: 1_200, height: 720 });
+      }),
+    );
   });
 });

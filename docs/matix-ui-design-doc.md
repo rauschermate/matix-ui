@@ -1162,15 +1162,16 @@ jobs:
 > grows with the library (66 KB for 44 components). The fixed 45 KB and 60 KB totals both
 > came from about 1.3 KB per component, and each new component forced a manual bump.
 > Provider re-exports such as `direction-provider` do not count as components. The
-> `@matix/charts` total is 36.5 KB: the compiled build measured 35.04 KB, and the November
-> chart fixes added 1.2 KB.
+> `@matix/charts` total is 37.5 KB: the compiled build measured 35.04 KB, the November
+> chart fixes added 1.2 KB, tsdown 0.23's codegen added 0.42 KB on unchanged source,
+> and translatable chart labels added 0.41 KB.
 
 | Package                       | Budget (minified + gzipped)                         |
 | ----------------------------- | --------------------------------------------------- |
 | `@matix/tokens`               | < 0 KB (compiles away)                              |
 | `@matix/core`                 | < 2.5 KB                                            |
 | Any single component          | < 5 KB (excluding peers)                            |
-| `@matix/charts` (per chart)   | < 5 KB marginal; 36.5 KB package total incl. engine |
+| `@matix/charts` (per chart)   | < 5 KB marginal; 37.5 KB package total incl. engine |
 | Full library (all components) | < 1.5 KB × number of components                     |
 
 ---

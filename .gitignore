@@ -13,3 +13,10 @@ coverage/
 # out of git so a `git add -A` can't commit one variant and leave CI's build
 # regenerating the other into a dirty tree.
 next-env.d.ts
+
+# Next.js 16.4+ writes this on every dev/build run to point agents at the
+# bundled Next docs. Ignored for the same reason as next-env.d.ts: it is
+# generated, not authored, and the repo's own agent guidance lives in
+# CLAUDE.md. Set `agentRules: false` in next.config.ts to stop it being
+# written at all.
+AGENTS.md

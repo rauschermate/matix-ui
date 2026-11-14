@@ -3,7 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 
-const monoRoot = __dirname;
+const monoRoot = import.meta.dirname;
 // Vite bundles this config into ESM, where a static import of a CommonJS file
 // turns into a `require` that does not exist; load it at runtime instead.
 const stylexResolution: typeof import('./tooling/build/stylex-resolution.cjs') = createRequire(

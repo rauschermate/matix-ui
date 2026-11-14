@@ -13,7 +13,7 @@ Read `00-matix-api.md` § Tokens first.
 ## How matix theming works
 
 - Every themeable token is a `stylex.defineVars` CSS variable. `stylex.createTheme(group,
-overrides)` produces a class that redefines those variables on an element and its
+  overrides)` produces a class that redefines those variables on an element and its
   subtree. Unlisted tokens keep their defaults.
 - A color family derives from one **seed**. Set `seeds.primary` and `colors.primary`,
   `primaryHover`, `primaryActive`, `onPrimary` follow. Pin a derived token only when the

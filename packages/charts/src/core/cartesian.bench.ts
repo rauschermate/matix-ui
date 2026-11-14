@@ -1,4 +1,4 @@
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { bandScale } from './band-scale';
 import {
   bisectNearest,
@@ -48,59 +48,58 @@ function continuousPathPipeline(kind: 'line' | 'area', width: number): string {
 }
 
 describe('Cartesian chart pipelines', () => {
-  bench('builds a curved line path from 100k points', () => {
-    continuousPathPipeline('line', 1_200);
-  });
+  test('benchmarks', async ({ bench }) => {
+    await bench.compare(
+      bench('builds a curved line path from 100k points', () => {
+        continuousPathPipeline('line', 1_200);
+      }),
+      bench('builds a curved area path from 100k points', () => {
+        continuousPathPipeline('area', 1_200);
+      }),
+      bench('re-lays out a 100k-point line across three viewport widths', () => {
+        continuousPathPipeline('line', 320);
+        continuousPathPipeline('line', 768);
+        continuousPathPipeline('line', 1_440);
+      }),
+      bench('builds paths for an 8 x 10k diverging stack', () => {
+        const fullSpans = stackSpans(stackValues);
+        const domain = stackExtent(fullSpans);
+        const kept = downsampleSharedIndices(
+          stackValues.map((ys) => ({ xs: stackXs, ys })),
+          MAX_RENDERED_POINTS,
+        );
+        const sampledValues = stackValues.map((values) => kept.map((index) => values[index]));
+        const spans = stackSpans(sampledValues);
+        const xScale = linearScale([0, STACK_POINT_COUNT - 1], [48, 1_184]);
+        const yScale = linearScale(domain, [268, 12]);
 
-  bench('builds a curved area path from 100k points', () => {
-    continuousPathPipeline('area', 1_200);
-  });
-
-  bench('re-lays out a 100k-point line across three viewport widths', () => {
-    continuousPathPipeline('line', 320);
-    continuousPathPipeline('line', 768);
-    continuousPathPipeline('line', 1_440);
-  });
-
-  bench('builds paths for an 8 x 10k diverging stack', () => {
-    const fullSpans = stackSpans(stackValues);
-    const domain = stackExtent(fullSpans);
-    const kept = downsampleSharedIndices(
-      stackValues.map((ys) => ({ xs: stackXs, ys })),
-      MAX_RENDERED_POINTS,
+        for (let seriesIndex = 0; seriesIndex < spans.length; seriesIndex++) {
+          const top: PathPoint[] = kept.map((sourceIndex, pointIndex) => ({
+            x: xScale(stackXs[sourceIndex]),
+            y: yScale(spans[seriesIndex][pointIndex][1]),
+          }));
+          const bottom: PathPoint[] = kept.map((sourceIndex, pointIndex) => ({
+            x: xScale(stackXs[sourceIndex]),
+            y: yScale(spans[seriesIndex][pointIndex][0]),
+          }));
+          areaPath(top, bottom, 'curved');
+          linePath(top, 'curved');
+        }
+      }),
+      bench('resolves 1,000 hover positions over 2,400 rendered points', () => {
+        for (let i = 0; i < 1_000; i++) {
+          bisectNearest(hoverXs, (i * 1199.5) / 999);
+        }
+      }),
+      bench('lays out and builds rounded paths for 2,000 bars', () => {
+        const xScale = bandScale(BAR_COUNT, [48, 1_584], { paddingInner: 0.2, paddingOuter: 0.1 });
+        const yScale = linearScale([0, 1_000], [388, 12]);
+        for (let i = 0; i < BAR_COUNT; i++) {
+          const value = 100 + ((i * 47) % 900);
+          const y = yScale(value);
+          barPath(xScale(i), y, xScale.bandwidth, 388 - y, 4, 'top');
+        }
+      }),
     );
-    const sampledValues = stackValues.map((values) => kept.map((index) => values[index]));
-    const spans = stackSpans(sampledValues);
-    const xScale = linearScale([0, STACK_POINT_COUNT - 1], [48, 1_184]);
-    const yScale = linearScale(domain, [268, 12]);
-
-    for (let seriesIndex = 0; seriesIndex < spans.length; seriesIndex++) {
-      const top: PathPoint[] = kept.map((sourceIndex, pointIndex) => ({
-        x: xScale(stackXs[sourceIndex]),
-        y: yScale(spans[seriesIndex][pointIndex][1]),
-      }));
-      const bottom: PathPoint[] = kept.map((sourceIndex, pointIndex) => ({
-        x: xScale(stackXs[sourceIndex]),
-        y: yScale(spans[seriesIndex][pointIndex][0]),
-      }));
-      areaPath(top, bottom, 'curved');
-      linePath(top, 'curved');
-    }
-  });
-
-  bench('resolves 1,000 hover positions over 2,400 rendered points', () => {
-    for (let i = 0; i < 1_000; i++) {
-      bisectNearest(hoverXs, (i * 1199.5) / 999);
-    }
-  });
-
-  bench('lays out and builds rounded paths for 2,000 bars', () => {
-    const xScale = bandScale(BAR_COUNT, [48, 1_584], { paddingInner: 0.2, paddingOuter: 0.1 });
-    const yScale = linearScale([0, 1_000], [388, 12]);
-    for (let i = 0; i < BAR_COUNT; i++) {
-      const value = 100 + ((i * 47) % 900);
-      const y = yScale(value);
-      barPath(xScale(i), y, xScale.bandwidth, 388 - y, 4, 'top');
-    }
   });
 });
