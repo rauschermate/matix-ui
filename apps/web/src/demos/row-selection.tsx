@@ -1,0 +1,147 @@
+'use client';
+
+import { Table } from '@matix/components/table';
+import { Badge } from '@matix/components/badge';
+import { Button } from '@matix/components/button';
+import { useRowSelection } from '@matix/components/row-selection';
+import * as stylex from '@stylexjs/stylex';
+import { layout } from './layout.styles';
+import { styles } from './row-selection.styles';
+
+interface Track {
+  id: string;
+  name: string;
+  artist: string;
+  kind: 'Song' | 'Album' | 'Playlist';
+}
+
+const TRACKS: Track[] = [
+  { id: 't1', name: 'Blue Monday', artist: 'New Order', kind: 'Song' },
+  { id: 't2', name: 'Teardrop', artist: 'Massive Attack', kind: 'Song' },
+  { id: 't3', name: 'Midnight City', artist: 'M83', kind: 'Song' },
+  { id: 't4', name: 'Gold Lion', artist: 'Yeah Yeah Yeahs', kind: 'Song' },
+  { id: 't5', name: 'Avalon', artist: 'Roxy Music', kind: 'Album' },
+  { id: 't6', name: 'Late Night Tapes', artist: 'Various', kind: 'Playlist' },
+  { id: 't7', name: 'Pink Moon', artist: 'Nick Drake', kind: 'Song' },
+  { id: 't8', name: 'Protection', artist: 'Massive Attack', kind: 'Album' },
+];
+
+export function RowSelectionDefault() {
+  const selection = useRowSelection({ rowIds: TRACKS.map((track) => track.id) });
+
+  return (
+    <div {...stylex.props(layout.wFull, layout.col, layout.gap3)}>
+      <div {...stylex.props(layout.flex, layout.items_center, layout.gap2, styles.bar)}>
+        <span {...stylex.props(styles.count)}>
+          {selection.selected.length === 0
+            ? 'Nothing selected'
+            : `${selection.selected.length} selected`}
+        </span>
+        <Button variant="outline" size="sm" onClick={selection.selectAll}>
+          Select all
+        </Button>
+        <Button
+          variant="ghost"
+          size="sm"
+          onClick={selection.clear}
+          disabled={selection.selected.length === 0}
+        >
+          Clear
+        </Button>
+      </div>
+
+      <Table {...selection.getTableProps()}>
+        <Table.Head>
+          <Table.Row hoverable={false}>
+            <Table.Header>Name</Table.Header>
+            <Table.Header>Artist</Table.Header>
+            <Table.Header>Kind</Table.Header>
+            <Table.Header>Actions</Table.Header>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {TRACKS.map((track) => (
+            <Table.Row key={track.id} {...selection.getRowProps(track.id)}>
+              <Table.Cell>{track.name}</Table.Cell>
+              <Table.Cell>{track.artist}</Table.Cell>
+              <Table.Cell>
+                <Badge variant={track.kind === 'Song' ? 'soft' : 'info'} size="sm">
+                  {track.kind}
+                </Badge>
+              </Table.Cell>
+              {/* A button inside a cell keeps its own click — the row does not
+                  swallow it. Custom widgets opt in with data-row-interactive. */}
+              <Table.Cell>
+                <Button variant="ghost" size="sm">
+                  Play
+                </Button>
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </div>
+  );
+}
+
+export const RowSelectionDefaultCode = `import { Table } from '@matix/components/table';
+import { useRowSelection } from '@matix/components/row-selection';
+
+const tracks = [
+  { id: 't1', name: 'Blue Monday', artist: 'New Order' },
+  // ...
+];
+
+function Demo() {
+  const selection = useRowSelection({ rowIds: tracks.map((t) => t.id) });
+
+  return (
+    <Table {...selection.getTableProps()}>
+      <Table.Head>
+        <Table.Row hoverable={false}>
+          <Table.Header>Name</Table.Header>
+          <Table.Header>Artist</Table.Header>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        {tracks.map((track) => (
+          <Table.Row key={track.id} {...selection.getRowProps(track.id)}>
+            <Table.Cell>{track.name}</Table.Cell>
+            <Table.Cell>{track.artist}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}`;
+
+export function RowSelectionSingle() {
+  const selection = useRowSelection({
+    rowIds: TRACKS.slice(0, 5).map((track) => track.id),
+    mode: 'single',
+  });
+
+  return (
+    <div {...stylex.props(layout.wFull, layout.maxW600)}>
+      <Table {...selection.getTableProps()}>
+        <Table.Head>
+          <Table.Row hoverable={false}>
+            <Table.Header>Name</Table.Header>
+            <Table.Header>Artist</Table.Header>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {TRACKS.slice(0, 5).map((track) => (
+            <Table.Row key={track.id} {...selection.getRowProps(track.id)}>
+              <Table.Cell>{track.name}</Table.Cell>
+              <Table.Cell>{track.artist}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </div>
+  );
+}
+
+export const RowSelectionSingleCode = `// One row at a time: Shift, Cmd and drag are off.
+const selection = useRowSelection({ rowIds, mode: 'single' });`;

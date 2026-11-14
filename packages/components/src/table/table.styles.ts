@@ -101,6 +101,25 @@ export const styles = stylex.create({
     },
   },
 
+  // A drag that sweeps rows would otherwise paint a text selection across
+  // every cell it crosses.
+  tableSelectable: {
+    userSelect: 'none',
+  },
+
+  trSelectable: {
+    cursor: 'default',
+    outlineStyle: 'none',
+    // The row owns the focus ring because it is the grid's focusable unit;
+    // `:focus-visible` keeps it off pointer presses.
+    ':focus-visible': {
+      outlineWidth: '2px',
+      outlineStyle: 'solid',
+      outlineColor: colors.primary,
+      outlineOffset: '-2px',
+    },
+  },
+
   td: {
     paddingBlock: spacing['3'],
     paddingInline: spacing['4'],

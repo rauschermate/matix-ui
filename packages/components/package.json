@@ -241,6 +241,11 @@
       "import": "./dist/code/index.js",
       "default": "./dist/code/index.js"
     },
+    "./row-selection": {
+      "types": "./dist/row-selection/index.d.ts",
+      "import": "./dist/row-selection/index.js",
+      "default": "./dist/row-selection/index.js"
+    },
     "./direction-provider": {
       "types": "./dist/direction-provider/index.d.ts",
       "import": "./dist/direction-provider/index.js",

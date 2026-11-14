@@ -16,6 +16,7 @@ import { flexRender } from '@tanstack/react-table';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { Table } from '../table';
+import type { UseRowSelectionResult } from '../row-selection';
 import { ChevronUpIcon, ChevronDownIcon, ChevronsUpDownIcon } from '../_icons/icons';
 import { styles } from './data-table.styles';
 
@@ -116,6 +117,15 @@ interface DataTableProps<TFeatures extends TableFeatures, TData extends RowData>
   tableProps?: DataTableTableProps;
   /** Text for the accessible label of each sort button. Default: `Sort by {label}, {direction}`. */
   sortLabel?: (info: SortLabelInfo<TFeatures, TData>) => string;
+  /**
+   * Result of `useRowSelection()`, which adds Finder-style selection: click
+   * replaces, Cmd-click toggles, Shift-click extends, press-and-drag sweeps.
+   *
+   * Passed in rather than created here so a table without selection does not
+   * carry the interaction code, and so the selection state stays the
+   * consumer's — wire it to `rowSelectionFeature` or hold it yourself.
+   */
+  selection?: UseRowSelectionResult;
   /** StyleX style override for the root container */
   sx?: StyleXStyles;
 }
@@ -168,6 +178,7 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
     emptyState,
     tableProps,
     sortLabel = defaultSortLabel,
+    selection,
     sx: overrideSx,
   }: DataTableProps<TFeatures, TData>,
   ref: React.ForwardedRef<HTMLDivElement>,
@@ -182,7 +193,7 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
     <div ref={ref} {...stylex.props(styles.root, overrideSx)}>
       {toolbar != null && <div {...stylex.props(styles.toolbar)}>{toolbar}</div>}
 
-      <Table {...tableProps}>
+      <Table {...selection?.getTableProps()} {...tableProps}>
         <Table.Head>
           {table.getHeaderGroups().map((headerGroup) => (
             <Table.Row key={headerGroup.id} hoverable={false}>
@@ -251,7 +262,11 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
                 const visibilityRow = featureView<VisibilityRow<TFeatures, TData>>(row);
                 const cells = visibilityRow.getVisibleCells?.() ?? row.getAllCells();
                 return (
-                  <Table.Row key={row.id} selected={selectable.getIsSelected?.() ?? false}>
+                  <Table.Row
+                    key={row.id}
+                    selected={selectable.getIsSelected?.() ?? false}
+                    {...selection?.getRowProps(row.id)}
+                  >
                     {cells.map((cell) => {
                       const meta = metaOf(cell.column.columnDef);
                       return (

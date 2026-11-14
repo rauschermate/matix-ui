@@ -26,12 +26,18 @@ interface TableProps
    */
   headerVariant?: TableHeaderVariant;
   caption?: ReactNode;
+  /**
+   * Suppresses text selection so a drag across rows selects rows instead of
+   * text. `useRowSelection().getTableProps()` sets this for you.
+   */
+  selectable?: boolean;
 }
 
 export function Table({
   contained = true,
   headerVariant = 'default',
   caption,
+  selectable = false,
   sx: overrideSx,
   children,
   ...props
@@ -44,6 +50,7 @@ export function Table({
           props,
           styles.table,
           headerVariant === 'plain' && styles.plainHeaders,
+          selectable && styles.tableSelectable,
           overrideSx,
         )}
       >
@@ -115,6 +122,9 @@ function TableRow({
   children,
   ...props
 }: TableRowProps) {
+  // A row the consumer made focusable is a selectable row: it carries the
+  // grid's focus ring and must not show a text caret.
+  const selectable = props.tabIndex !== undefined;
   return (
     <tr
       aria-selected={selected || undefined}
@@ -123,6 +133,7 @@ function TableRow({
         props,
         styles.tr,
         hoverable && styles.trHoverable,
+        selectable && styles.trSelectable,
         selected && styles.trSelected,
         overrideSx,
       )}

@@ -310,6 +310,46 @@ function Demo() {
 <Demo />;
 ```
 
+## Multi-Select
+
+Pass the result of `useRowSelection` as `selection`. `DataTable` only reads it,
+so a table without selection carries none of the interaction code.
+
+Keep `rowSelectionFeature` in the feature set and run the hook controlled
+against it. TanStack then stays the single source of truth, which matters once
+the table sorts: the ids stay attached to rows rather than to positions.
+
+```tsx live=multi-select
+import { rowSelectionFeature, tableFeatures, useTable } from '@tanstack/react-table';
+import { DataTable } from '@matix/components/data-table';
+import { useRowSelection } from '@matix/components/row-selection';
+
+const features = tableFeatures({ rowSelectionFeature });
+
+function Demo() {
+  const table = useTable({ features, data, columns, enableRowSelection: true });
+  const rows = table.getRowModel().rows;
+
+  const selection = useRowSelection({
+    rowIds: rows.map((row) => row.id),
+    value: rows.filter((row) => row.getIsSelected()).map((row) => row.id),
+    onValueChange: (next) => {
+      table.setRowSelection(Object.fromEntries(next.map((id) => [id, true])));
+    },
+  });
+
+  return <DataTable table={table} selection={selection} />;
+}
+
+<Demo />;
+```
+
+The gesture table, the rules for clickable cell content and the full option
+reference live on the [Table page](/docs/table#multi-select). Selection also
+works with the hook's own uncontrolled state — drop `value` and
+`onValueChange` — but then sorting the table will not carry the selection with
+it, so prefer the controlled form here.
+
 ## API Reference
 
 | Prop         | Type                                           | Default | Description                                                                         |
@@ -321,6 +361,7 @@ function Demo() {
 | `emptyState` | `ReactNode`                                    | —       | Content of one full-width row that shows when there are no rows                     |
 | `tableProps` | `Omit<TableProps, 'children'>`                 | —       | Props passed to the inner `Table`, for example `contained`                          |
 | `sortLabel`  | `(info) => string`                             | —       | Text of the sort button `aria-label`. `info` has `column`, `label`, `nextDirection` |
+| `selection`  | `UseRowSelectionResult`                        | —       | Result of `useRowSelection()` — see [Multi-Select](#multi-select)                   |
 | `sx`         | `StyleXStyles`                                 | —       | StyleX style override                                                               |
 
 ### Column meta

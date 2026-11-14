@@ -200,6 +200,118 @@ const custom = stylex.create({
 </Table>;
 ```
 
+## Multi-Select
+
+`Table` renders the highlight; `useRowSelection` from
+`@matix/components/row-selection` supplies the interaction. The gestures follow
+Finder:
+
+| Gesture                | Result                                |
+| ---------------------- | ------------------------------------- |
+| Click                  | Select that row only                  |
+| Cmd-click / Ctrl-click | Add or remove one row                 |
+| Shift-click            | Select the range from the anchor      |
+| Cmd-Shift-click        | Add that range to the selection       |
+| Press and drag         | Sweep a range; drag back to shrink it |
+| Arrow up / down        | Move the selection                    |
+| Shift-arrow            | Extend the selection                  |
+| Cmd-A / Escape         | Select all / clear                    |
+
+The hook keeps no markup of its own. `getTableProps()` sets the grid role and
+suppresses text selection, and `getRowProps(id)` supplies `selected`, the
+roving `tabIndex` and the event handlers — so `Table` stays a server component
+and ships no JavaScript of its own.
+
+```tsx live=multi-select
+import { Table } from '@matix/components/table';
+import { useRowSelection } from '@matix/components/row-selection';
+
+const tracks = [
+  { id: 't1', name: 'Blue Monday', artist: 'New Order' },
+  { id: 't2', name: 'Teardrop', artist: 'Massive Attack' },
+];
+
+function Demo() {
+  const selection = useRowSelection({ rowIds: tracks.map((t) => t.id) });
+
+  return (
+    <Table {...selection.getTableProps()}>
+      <Table.Body>
+        {tracks.map((track) => (
+          <Table.Row key={track.id} {...selection.getRowProps(track.id)}>
+            <Table.Cell>{track.name}</Table.Cell>
+            <Table.Cell>{track.artist}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}
+
+<Demo />;
+```
+
+### Clickable content inside a selectable row
+
+A press that starts on something which owns its own click never selects the
+row. Buttons, links with an `href`, form fields and anything with a `button`,
+`link`, `checkbox`, `switch`, `menuitem` or `tab` role are recognised already.
+Mark a custom widget with `data-row-interactive`:
+
+```tsx
+<Table.Cell>
+  <span data-row-interactive>
+    <MyCustomToggle />
+  </span>
+</Table.Cell>
+```
+
+Secondary and middle clicks are left to the platform, so context menus and
+open-in-new-tab keep working.
+
+### Single select
+
+```tsx live=single-select
+const selection = useRowSelection({ rowIds, mode: 'single' });
+```
+
+`single` selects one row per click and turns off Shift, Cmd and drag. `none`
+disables selection while leaving the call site in place.
+
+### Controlled selection
+
+Pass `value` and `onValueChange` to own the state — that is how the
+[DataTable integration](/docs/data-table#multi-select) hands it to TanStack.
+
+```tsx
+const [selected, setSelected] = useState<readonly string[]>([]);
+
+const selection = useRowSelection({ rowIds, value: selected, onValueChange: setSelected });
+```
+
+### useRowSelection
+
+| Option          | Type                               | Default      | Description                                           |
+| --------------- | ---------------------------------- | ------------ | ----------------------------------------------------- |
+| `rowIds`        | `readonly string[]`                | —            | Row ids in display order; ranges and arrows follow it |
+| `mode`          | `'none' \| 'single' \| 'multiple'` | `'multiple'` | Which gestures are live                               |
+| `value`         | `readonly string[]`                | —            | Controlled selection                                  |
+| `defaultValue`  | `readonly string[]`                | `[]`         | Initial uncontrolled selection                        |
+| `onValueChange` | `(ids: readonly string[]) => void` | —            | Fires on every change                                 |
+
+| Result          | Type                      | Description                      |
+| --------------- | ------------------------- | -------------------------------- |
+| `selected`      | `readonly string[]`       | Selected ids, in selection order |
+| `isSelected`    | `(id: string) => boolean` | Membership test                  |
+| `getTableProps` | `() => object`            | Spread on `Table`                |
+| `getRowProps`   | `(id: string) => object`  | Spread on `Table.Row`            |
+| `clear`         | `() => void`              | Deselect everything              |
+| `selectAll`     | `() => void`              | Select every row in `rowIds`     |
+
+Selection is reported through `aria-multiselectable` on the grid and
+`aria-selected` on each row. One row stays in the tab order, and the arrow keys
+move from there.
+
 ## API Reference
 
 ### Table
@@ -214,13 +326,14 @@ const custom = stylex.create({
 
 ### Table.Row
 
-| Prop        | Type            | Default | Description                                                                                |
-| ----------- | --------------- | ------- | ------------------------------------------------------------------------------------------ |
-| `hoverable` | `boolean`       | `true`  | Highlight row on hover                                                                     |
-| `selected`  | `boolean`       | `false` | Apply selected background                                                                  |
-| `sx`        | `StyleXStyles`  | —       | StyleX style override                                                                      |
-| `style`     | `CSSProperties` | —       | Dynamic computed values only (e.g. virtualizer `transform`) — use `sx` for everything else |
-| `children`  | `ReactNode`     | —       | Row cells                                                                                  |
+| Prop         | Type            | Default | Description                                                                                |
+| ------------ | --------------- | ------- | ------------------------------------------------------------------------------------------ |
+| `hoverable`  | `boolean`       | `true`  | Highlight row on hover                                                                     |
+| `selected`   | `boolean`       | `false` | Apply selected background                                                                  |
+| `selectable` | `boolean`       | `false` | On `Table`: suppress text selection so a drag selects rows. `getTableProps()` sets it      |
+| `sx`         | `StyleXStyles`  | —       | StyleX style override                                                                      |
+| `style`      | `CSSProperties` | —       | Dynamic computed values only (e.g. virtualizer `transform`) — use `sx` for everything else |
+| `children`   | `ReactNode`     | —       | Row cells                                                                                  |
 
 ### Table.Header
 

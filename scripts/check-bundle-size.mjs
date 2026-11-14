@@ -10,7 +10,7 @@ const CORE_BUDGET = 2.5 * 1024; // all of @matix/core; components only pull the 
 // It still catches growth in the shared chunks, which no per-component budget sees.
 const LIBRARY_BUDGET_PER_COMPONENT = 1.5 * 1024;
 // Entries that re-export a provider are not components and add no budget.
-const NON_COMPONENT_ENTRIES = new Set(['direction-provider']);
+const NON_COMPONENT_ENTRIES = new Set(['direction-provider', 'row-selection']);
 
 // Documented exceptions to the 5KB default. Calendar rendering makes the date
 // pickers inherently heavier; ratchet these down, never up.

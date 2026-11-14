@@ -341,6 +341,13 @@ import { TableDefault, TableDefaultCode, TablePlainHeaders, TablePlainHeadersCod
 
 // ── Data Table ──────────────────────────────────────────────────────────────
 import {
+  RowSelectionDefault,
+  RowSelectionDefaultCode,
+  RowSelectionSingle,
+  RowSelectionSingleCode,
+} from './row-selection';
+import { DataTableSelection, DataTableSelectionCode } from './data-table-selection';
+import {
   DataTableDefault,
   DataTableDefaultCode,
   DataTableWithToolbar,
@@ -772,6 +779,21 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: TablePlainHeaders,
       code: TablePlainHeadersCode,
     },
+    {
+      name: 'multi-select',
+      title: 'Multi-Select',
+      description:
+        'Finder-style selection: click, Shift-click a range, Cmd-click to toggle, or press and drag.',
+      component: RowSelectionDefault,
+      code: RowSelectionDefaultCode,
+    },
+    {
+      name: 'single-select',
+      title: 'Single Select',
+      description: 'One row at a time — Shift, Cmd and drag are off.',
+      component: RowSelectionSingle,
+      code: RowSelectionSingleCode,
+    },
   ],
   'data-table': [
     {
@@ -795,6 +817,14 @@ export const demoRegistry: Record<string, Demo[]> = {
         'Align number columns with column meta. Type a name that does not exist to see the empty state.',
       component: DataTableAlignment,
       code: DataTableAlignmentCode,
+    },
+    {
+      name: 'multi-select',
+      title: 'Multi-Select',
+      description:
+        'Finder-style selection backed by TanStack rowSelectionFeature. Sort, then select across the new order.',
+      component: DataTableSelection,
+      code: DataTableSelectionCode,
     },
   ],
   toast: [

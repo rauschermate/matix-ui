@@ -1,0 +1,339 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, screen } from '@testing-library/react';
+import { axe } from 'vitest-axe';
+import { render } from '../test-utils';
+import { Table } from '../table';
+import { useRowSelection } from './use-row-selection';
+import type { SelectionMode } from './selection';
+
+const PEOPLE = [
+  { id: 'r1', name: 'Alice' },
+  { id: 'r2', name: 'Bob' },
+  { id: 'r3', name: 'Carol' },
+  { id: 'r4', name: 'Dan' },
+  { id: 'r5', name: 'Eve' },
+];
+
+function Harness({
+  mode = 'multiple',
+  withButton = false,
+  onValueChange,
+}: {
+  mode?: SelectionMode;
+  withButton?: boolean;
+  onValueChange?: (ids: readonly string[]) => void;
+}) {
+  const selection = useRowSelection({
+    rowIds: PEOPLE.map((p) => p.id),
+    mode,
+    onValueChange,
+  });
+  return (
+    <Table {...selection.getTableProps()} caption="People">
+      <Table.Head>
+        <Table.Row hoverable={false}>
+          <Table.Header>Name</Table.Header>
+          {withButton && <Table.Header>Actions</Table.Header>}
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        {PEOPLE.map((person) => (
+          <Table.Row key={person.id} {...selection.getRowProps(person.id)}>
+            <Table.Cell>{person.name}</Table.Cell>
+            {withButton && (
+              <Table.Cell>
+                <button type="button" onClick={() => undefined}>
+                  Edit {person.name}
+                </button>
+              </Table.Cell>
+            )}
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}
+
+const rowOf = (name: string) => screen.getByText(name).closest('tr')!;
+const selectedNames = () =>
+  screen
+    .getAllByRole('row')
+    .filter((row) => row.getAttribute('aria-selected') === 'true')
+    .map((row) => row.textContent?.replace(/Edit .*/, '').trim());
+
+const press = (name: string, init: MouseEventInit = {}) =>
+  fireEvent.pointerDown(rowOf(name), { button: 0, ...init });
+
+describe('useRowSelection pointer gestures', () => {
+  it('selects one row on a plain press', () => {
+    render(<Harness />);
+    press('Bob');
+    expect(selectedNames()).toEqual(['Bob']);
+  });
+
+  it('replaces the selection on the next plain press', () => {
+    render(<Harness />);
+    press('Bob');
+    press('Dan');
+    expect(selectedNames()).toEqual(['Dan']);
+  });
+
+  it('toggles with Cmd and with Ctrl', () => {
+    render(<Harness />);
+    press('Bob');
+    press('Dan', { metaKey: true });
+    expect(selectedNames()).toEqual(['Bob', 'Dan']);
+    press('Bob', { ctrlKey: true });
+    expect(selectedNames()).toEqual(['Dan']);
+  });
+
+  it('extends a contiguous range with Shift', () => {
+    render(<Harness />);
+    press('Bob');
+    press('Dan', { shiftKey: true });
+    expect(selectedNames()).toEqual(['Bob', 'Carol', 'Dan']);
+  });
+
+  it('pivots around the same anchor on repeated Shift presses', () => {
+    render(<Harness />);
+    press('Carol');
+    press('Eve', { shiftKey: true });
+    expect(selectedNames()).toEqual(['Carol', 'Dan', 'Eve']);
+    press('Alice', { shiftKey: true });
+    expect(selectedNames()).toEqual(['Alice', 'Bob', 'Carol']);
+  });
+
+  it('ignores a press that starts on a button inside a cell', () => {
+    render(<Harness withButton />);
+    press('Bob');
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Edit Dan' }), { button: 0 });
+    expect(selectedNames()).toEqual(['Bob']);
+  });
+
+  it('leaves secondary clicks to the platform', () => {
+    render(<Harness />);
+    press('Bob', { button: 2 });
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('selects nothing in none mode', () => {
+    render(<Harness mode="none" />);
+    press('Bob');
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('keeps single mode to one row', () => {
+    render(<Harness mode="single" />);
+    press('Bob');
+    press('Dan', { shiftKey: true });
+    expect(selectedNames()).toEqual(['Dan']);
+  });
+
+  it('reports every change to onValueChange', () => {
+    const onValueChange = vi.fn();
+    render(<Harness onValueChange={onValueChange} />);
+    press('Bob');
+    expect(onValueChange).toHaveBeenLastCalledWith(['r2']);
+  });
+});
+
+describe('useRowSelection drag sweep', () => {
+  afterEach(() => {
+    delete (document as Partial<Document>).elementFromPoint;
+  });
+
+  /**
+   * jsdom has no layout and does not implement elementFromPoint at all, so the
+   * drag's hit-testing is mapped by hand: clientY picks a row by index.
+   */
+  function stubHitTesting() {
+    Object.defineProperty(document, 'elementFromPoint', {
+      configurable: true,
+      value: (_x: number, y: number) => rowOf(PEOPLE[y]?.name ?? 'Alice'),
+    });
+  }
+
+  it('sweeps a range from the pressed row to the row under the pointer', () => {
+    render(<Harness />);
+    stubHitTesting();
+    press('Bob');
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 3 });
+    expect(selectedNames()).toEqual(['Bob', 'Carol', 'Dan']);
+  });
+
+  it('shrinks the sweep when the pointer comes back', () => {
+    render(<Harness />);
+    stubHitTesting();
+    press('Bob');
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 3 });
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 2 });
+    expect(selectedNames()).toEqual(['Bob', 'Carol']);
+  });
+
+  it('adds to the existing selection when the drag starts with Cmd', () => {
+    render(<Harness />);
+    stubHitTesting();
+    press('Eve');
+    press('Alice', { metaKey: true });
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 1 });
+    expect(selectedNames()).toEqual(['Alice', 'Bob', 'Eve']);
+  });
+
+  it('stops sweeping after the pointer is released', () => {
+    render(<Harness />);
+    stubHitTesting();
+    press('Bob');
+    fireEvent.pointerUp(document);
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 4 });
+    expect(selectedNames()).toEqual(['Bob']);
+  });
+
+  it('does not sweep on a Shift press, which is a range click', () => {
+    render(<Harness />);
+    stubHitTesting();
+    press('Alice');
+    press('Bob', { shiftKey: true });
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 4 });
+    expect(selectedNames()).toEqual(['Alice', 'Bob']);
+  });
+});
+
+describe('useRowSelection keyboard', () => {
+  it('moves the selection with the arrow keys', () => {
+    render(<Harness />);
+    press('Bob');
+    fireEvent.keyDown(rowOf('Bob'), { key: 'ArrowDown' });
+    expect(selectedNames()).toEqual(['Carol']);
+    fireEvent.keyDown(rowOf('Carol'), { key: 'ArrowUp' });
+    expect(selectedNames()).toEqual(['Bob']);
+  });
+
+  it('extends the selection with Shift and an arrow key', () => {
+    render(<Harness />);
+    press('Bob');
+    fireEvent.keyDown(rowOf('Bob'), { key: 'ArrowDown', shiftKey: true });
+    expect(selectedNames()).toEqual(['Bob', 'Carol']);
+  });
+
+  it('stops at the last row', () => {
+    render(<Harness />);
+    press('Eve');
+    fireEvent.keyDown(rowOf('Eve'), { key: 'ArrowDown' });
+    expect(selectedNames()).toEqual(['Eve']);
+  });
+
+  it('selects everything with Cmd-A and clears with Escape', () => {
+    render(<Harness />);
+    press('Bob');
+    fireEvent.keyDown(rowOf('Bob'), { key: 'a', metaKey: true });
+    expect(selectedNames()).toHaveLength(5);
+    fireEvent.keyDown(rowOf('Bob'), { key: 'Escape' });
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('toggles with Space', () => {
+    render(<Harness />);
+    press('Bob');
+    fireEvent.keyDown(rowOf('Dan'), { key: ' ', metaKey: true });
+    expect(selectedNames()).toEqual(['Bob', 'Dan']);
+  });
+
+  it('keeps exactly one row in the tab order', () => {
+    render(<Harness />);
+    const reachable = screen
+      .getAllByRole('row')
+      .filter((row) => row.getAttribute('tabindex') === '0');
+    expect(reachable).toHaveLength(1);
+  });
+});
+
+describe('useRowSelection imperative API', () => {
+  function ApiHarness() {
+    const selection = useRowSelection({ rowIds: PEOPLE.map((p) => p.id) });
+    return (
+      <>
+        <button type="button" onClick={selection.selectAll}>
+          all
+        </button>
+        <button type="button" onClick={selection.clear}>
+          none
+        </button>
+        <span data-testid="count">{selection.selected.length}</span>
+        <span data-testid="has-bob">{String(selection.isSelected('r2'))}</span>
+        <Table {...selection.getTableProps()}>
+          <Table.Body>
+            {PEOPLE.map((person) => (
+              <Table.Row key={person.id} {...selection.getRowProps(person.id)}>
+                <Table.Cell>{person.name}</Table.Cell>
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table>
+      </>
+    );
+  }
+
+  it('selects every row and clears again', () => {
+    render(<ApiHarness />);
+    fireEvent.click(screen.getByRole('button', { name: 'all' }));
+    expect(screen.getByTestId('count')).toHaveTextContent('5');
+    expect(screen.getByTestId('has-bob')).toHaveTextContent('true');
+    fireEvent.click(screen.getByRole('button', { name: 'none' }));
+    expect(screen.getByTestId('count')).toHaveTextContent('0');
+    expect(screen.getByTestId('has-bob')).toHaveTextContent('false');
+  });
+
+  it('starts from defaultValue when uncontrolled', () => {
+    function WithDefault() {
+      const selection = useRowSelection({
+        rowIds: PEOPLE.map((p) => p.id),
+        defaultValue: ['r3'],
+      });
+      return <span data-testid="seeded">{selection.selected.join(',')}</span>;
+    }
+    render(<WithDefault />);
+    expect(screen.getByTestId('seeded')).toHaveTextContent('r3');
+  });
+
+  it('ignores a press on a row the hook does not know', () => {
+    function Unknown() {
+      const selection = useRowSelection({ rowIds: ['r1'] });
+      return (
+        <Table {...selection.getTableProps()}>
+          <Table.Body>
+            <Table.Row {...selection.getRowProps('r1')}>
+              <Table.Cell>Alice</Table.Cell>
+            </Table.Row>
+            {/* No getRowProps, so no row id: pressing it must do nothing. */}
+            <Table.Row tabIndex={-1}>
+              <Table.Cell>Ghost</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>
+      );
+    }
+    render(<Unknown />);
+    fireEvent.pointerDown(screen.getByText('Ghost').closest('tr')!, { button: 0 });
+    expect(selectedNames()).toEqual([]);
+  });
+});
+
+describe('useRowSelection accessibility', () => {
+  it('marks the table as a multi-selectable grid', () => {
+    render(<Harness />);
+    const grid = screen.getByRole('grid');
+    expect(grid).toHaveAttribute('aria-multiselectable', 'true');
+  });
+
+  it('omits aria-multiselectable in single mode', () => {
+    render(<Harness mode="single" />);
+    expect(screen.getByRole('grid')).not.toHaveAttribute('aria-multiselectable');
+  });
+
+  it('passes axe with rows selected', async () => {
+    const { container } = render(<Harness withButton />);
+    press('Bob');
+    press('Dan', { shiftKey: true });
+    expect(await axe(container)).toHaveNoViolations();
+  });
+});
