@@ -100,7 +100,7 @@ dismiss(id);
 
 ## Duration
 
-A toast closes after 5 seconds. Set `duration` on `ToastProvider` to change the default for all toasts. Set `duration` on one toast to override it. `Infinity` keeps the toast open until the user closes it.
+A toast closes after 5 seconds. Set `duration` on `ToastProvider` to change the default for all toasts. Set `duration` on one toast to override it. `Infinity` keeps the toast open until the user closes it. If a toast has an action, such as "Undo", give it a longer `duration` or `Infinity`. Keyboard and screen-reader users need more time to reach the action.
 
 ```tsx
 <ToastProvider duration={8000}>…</ToastProvider>;
