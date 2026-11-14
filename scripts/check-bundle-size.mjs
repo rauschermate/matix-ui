@@ -13,12 +13,15 @@ const LIBRARY_BUDGET_PER_COMPONENT = 1.5 * 1024;
 const NON_COMPONENT_ENTRIES = new Set(['direction-provider']);
 
 // Documented exceptions to the 5KB default. Calendar rendering makes the date
-// pickers inherently heavier; ratchet these down, never up.
+// pickers inherently heavier. Toast carries its own close button, action
+// button, and the logical positions with an RTL swipe direction. Ratchet these
+// down, never up.
 // TODO: date-range-picker duplicates calendar logic instead of sharing the
 // calendar chunk — fixing that should bring it close to the default budget.
 const BUDGET_EXCEPTIONS = {
   'date-picker': 7 * 1024,
   'date-range-picker': 6.5 * 1024,
+  toast: 5.25 * 1024,
 };
 // The budgets count only our files, so they miss Base UI code that the app
 // bundler keeps. If a chunk that uses a Base UI namespace exports more than one
@@ -46,7 +49,8 @@ const CHART_MARGINAL_BUDGET = 5 * 1024;
 // 35.5 KB keeps less than 0.5 KB of deterministic growth headroom.
 // The November 2026 chart fixes (edge-safe x labels, category x values, area
 // fill opacity, bar value labels and shape) add 1.2 KB and move it to 36.5 KB.
-const CHARTS_TOTAL_BUDGET = 36.5 * 1024;
+// Translatable table and legend labels in every chart move it to 37 KB.
+const CHARTS_TOTAL_BUDGET = 37 * 1024;
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 
