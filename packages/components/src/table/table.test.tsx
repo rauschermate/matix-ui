@@ -163,19 +163,4 @@ describe('Table', () => {
     );
     expect(screen.getByRole('table').parentElement).toHaveClass(atomicClass(probe.relative));
   });
-
-  it('uses plain headers unless headerVariant is banded', () => {
-    const { rerender } = render(<SampleTable />);
-    expect(screen.getByRole('table')).not.toHaveClass(atomicClass(probe.bandedCase));
-    rerender(
-      <Table headerVariant="banded">
-        <Table.Head>
-          <Table.Row>
-            <Table.Header>Name</Table.Header>
-          </Table.Row>
-        </Table.Head>
-      </Table>,
-    );
-    expect(screen.getByRole('table')).toHaveClass(atomicClass(probe.bandedCase));
-  });
 });

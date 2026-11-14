@@ -50,6 +50,10 @@ function shiftHeld(details: unknown): boolean {
 export interface RowSelectionCheckboxProps {
   checked: boolean;
   onCheckedChange: (checked: boolean, details?: unknown) => void;
+  /** Present only while `trigger` is `cell`: arms a drag from the control. */
+  onPointerDown?: (event: React.PointerEvent<HTMLElement>) => void;
+  /** `-1` while `trigger` is `cell`, where the row owns the keyboard. */
+  tabIndex?: number;
 }
 
 export interface RowSelectionHeaderCheckboxProps extends RowSelectionCheckboxProps {
@@ -137,6 +141,9 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
   // outside the document never reaches us, so the next press and unmount both
   // have to be able to cancel a drag that was left open.
   const cancelDragRef = useRef<(() => void) | null>(null);
+  // A drag that began on the checkbox ends in a click, which would undo the
+  // paint. Set once the pointer actually moved, and read by the change handler.
+  const draggedRef = useRef(false);
   const [focused, setFocused] = useState<string | null>(null);
 
   const rowIdsRef = useRef(rowIds);
@@ -161,44 +168,55 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
 
   useEffect(() => cancelDrag, [cancelDrag]);
 
-  const onPointerDown = useCallback(
-    (event: React.PointerEvent<HTMLElement>) => {
+  /**
+   * Shared by the two pointer entry points.
+   *
+   * `commitPress` is false when the press landed on the checkbox itself: the
+   * control's own click applies the toggle, so committing here as well would
+   * double it. The drag still arms, aimed at the state that click will produce.
+   */
+  const startGesture = useCallback(
+    (event: React.PointerEvent<HTMLElement>, options: { commitPress: boolean }) => {
       if (mode === 'none') return;
       cancelDrag();
       // Let the platform keep secondary and middle clicks for context menus
-      // and new tabs, and let interactive cell content win outright.
+      // and new tabs.
       if (event.button !== 0) return;
-      // With a cell trigger the handler sits on the checkbox cell, so walk up
-      // to the row that carries the id.
-      const row = cellTrigger
-        ? event.currentTarget.closest(`[${ROW_ID_ATTR}]`)
-        : event.currentTarget;
+      const row = event.currentTarget.closest(`[${ROW_ID_ATTR}]`);
       if (row === null) return;
       const id = row.getAttribute(ROW_ID_ATTR);
       if (id === null) return;
-      if (isInteractiveTarget(event.target, row)) return;
 
       // A press in the checkbox column reads as ticking a box: it toggles and
       // never clears the rest. Shift still extends from the anchor.
       const intent = cellTrigger ? { additive: true, range: event.shiftKey } : intentOf(event);
-      const next = resolveClick(
-        { selected: selectedRef.current, anchor: anchorRef.current },
-        id,
-        intent,
-        { mode, rowIds: rowIdsRef.current },
-      );
-      commit(next);
+      const before = selectedRef.current;
+      let settled = before;
+      if (options.commitPress) {
+        const next = resolveClick({ selected: before, anchor: anchorRef.current }, id, intent, {
+          mode,
+          rowIds: rowIdsRef.current,
+        });
+        commit(next);
+        settled = next.selected;
+      }
       setFocused(id);
 
       if (mode !== 'multiple' || intent.range) return;
 
+      draggedRef.current = false;
       dragRef.current = cellTrigger
-        ? // The press already toggled this row; the drag writes that same
-          // result across everything it crosses.
-          { from: id, base: next.selected, last: id, paint: next.selected.includes(id) }
+        ? // Paint whatever this press resolves to — already applied when the
+          // press committed, still pending when the checkbox will apply it.
+          {
+            from: id,
+            base: before,
+            last: id,
+            paint: options.commitPress ? settled.includes(id) : !before.includes(id),
+          }
         : // A plain drag replaces, so it sweeps from an empty base; a Cmd-drag
           // keeps what was already selected and adds to it.
-          { from: id, base: intent.additive ? next.selected : [], last: id, paint: null };
+          { from: id, base: intent.additive ? settled : [], last: id, paint: null };
 
       const ownerDocument = row.ownerDocument;
       const onMove = (moveEvent: PointerEvent) => {
@@ -212,6 +230,7 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
         const overId = overRow?.getAttribute(ROW_ID_ATTR);
         if (overId == null || overId === drag.last) return;
         drag.last = overId;
+        draggedRef.current = true;
         setSelected(
           drag.paint === null
             ? resolveSweep(drag.base, drag.from, overId, rowIdsRef.current)
@@ -231,6 +250,27 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
       ownerDocument.addEventListener('pointercancel', onUp);
     },
     [cancelDrag, cellTrigger, commit, mode, setSelected],
+  );
+
+  // The row keeps the interactive-content guard: a button in a cell must win
+  // over the gesture. The checkbox path skips it, because there the control
+  // being pressed is the selection control.
+  const onPointerDown = useCallback(
+    (event: React.PointerEvent<HTMLElement>) => {
+      const row = event.currentTarget.closest(`[${ROW_ID_ATTR}]`);
+      if (row !== null && isInteractiveTarget(event.target, row)) return;
+      startGesture(event, { commitPress: true });
+    },
+    [startGesture],
+  );
+
+  const onCheckboxPointerDown = useCallback(
+    (event: React.PointerEvent<HTMLElement>) => {
+      // The cell wraps this control, so stop the bubble or the gesture runs twice.
+      event.stopPropagation();
+      startGesture(event, { commitPress: false });
+    },
+    [startGesture],
   );
 
   const onKeyDown = useCallback(
@@ -326,8 +366,16 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
   const getCheckboxProps = useCallback(
     (id: string): RowSelectionCheckboxProps => ({
       checked: selectedSet.has(id),
+      // With a cell trigger the row owns the keyboard, so the control stays out
+      // of the tab order and its change can only ever come from a pointer.
+      ...(cellTrigger ? { onPointerDown: onCheckboxPointerDown, tabIndex: -1 } : {}),
       onCheckedChange: (_checked, details) => {
         if (mode === 'none') return;
+        // A drag already painted this row; the click that ends it would undo it.
+        if (draggedRef.current) {
+          draggedRef.current = false;
+          return;
+        }
         // A checkbox is additive by nature, so it never clears the rest; Shift
         // adds the anchor range on top.
         const range = shiftHeld(details);
@@ -342,7 +390,7 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
         setFocused(id);
       },
     }),
-    [commit, mode, selectedSet],
+    [cellTrigger, commit, mode, onCheckboxPointerDown, selectedSet],
   );
 
   const getHeaderCheckboxProps = useCallback((): RowSelectionHeaderCheckboxProps => {

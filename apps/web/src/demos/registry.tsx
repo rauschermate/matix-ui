@@ -337,12 +337,7 @@ import { KbdDefault, KbdDefaultCode } from './kbd';
 import { CodeDefault, CodeDefaultCode } from './code';
 
 // ── Table ───────────────────────────────────────────────────────────────────
-import {
-  TableDefault,
-  TableDefaultCode,
-  TableBandedHeaders,
-  TableBandedHeadersCode,
-} from './table';
+import { TableDefault, TableDefaultCode } from './table';
 
 // ── Data Table ──────────────────────────────────────────────────────────────
 import {
@@ -786,12 +781,6 @@ export const demoRegistry: Record<string, Demo[]> = {
   code: [{ name: 'default', title: 'Usage', component: CodeDefault, code: CodeDefaultCode }],
   table: [
     { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },
-    {
-      name: 'banded-headers',
-      title: 'Banded Headers',
-      component: TableBandedHeaders,
-      code: TableBandedHeadersCode,
-    },
     {
       name: 'multi-select',
       title: 'Multi-Select',

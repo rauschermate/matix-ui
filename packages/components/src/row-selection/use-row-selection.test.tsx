@@ -443,6 +443,31 @@ describe('useRowSelection cell trigger', () => {
     expect(selectedNames()).toEqual([]);
   });
 
+  it('paints when the drag starts on the checkbox itself', () => {
+    render(<CellHarness />);
+    Object.defineProperty(document, 'elementFromPoint', {
+      configurable: true,
+      value: (_x: number, y: number) => rowOf(PEOPLE[y]?.name ?? 'Alice'),
+    });
+    // The control, not the surrounding cell — the obvious place to grab.
+    fireEvent.pointerDown(screen.getByRole('checkbox', { name: 'Select Bob' }), { button: 0 });
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 3 });
+    expect(selectedNames()).toEqual(['Bob', 'Carol', 'Dan']);
+  });
+
+  it('does not double-toggle when a press on the checkbox ends in a click', async () => {
+    const { user } = render(<CellHarness />);
+    await user.click(screen.getByRole('checkbox', { name: 'Select Bob' }));
+    expect(selectedNames()).toEqual(['Bob']);
+    await user.click(screen.getByRole('checkbox', { name: 'Select Bob' }));
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('keeps the checkbox out of the tab order, leaving the row to the keyboard', () => {
+    render(<CellHarness />);
+    expect(screen.getByRole('checkbox', { name: 'Select Bob' })).toHaveAttribute('tabindex', '-1');
+  });
+
   it('keeps the row keyboard working', () => {
     render(<CellHarness />);
     pressCell('r2');

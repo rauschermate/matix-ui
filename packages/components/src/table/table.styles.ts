@@ -42,14 +42,6 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
   },
 
-  bandedHeaders: {
-    [HEAD_BG]: colors.bgSubtle,
-    [HEADER_COLOR]: colors.fgMuted,
-    [HEADER_SIZE]: fontSize.xs,
-    [HEADER_CASE]: 'uppercase',
-    [HEADER_TRACKING]: '0.05em',
-  },
-
   thead: {
     backgroundColor: `var(${HEAD_BG}, transparent)`,
   },
@@ -58,7 +50,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['2.5'],
     paddingInline: spacing['4'],
     textAlign: 'start',
-    fontWeight: fontWeight.medium,
+    fontWeight: fontWeight.semibold,
     fontSize: `var(${HEADER_SIZE}, ${String(fontSize.sm)})`,
     color: `var(${HEADER_COLOR}, ${String(colors.fgBase)})`,
     textTransform: `var(${HEADER_CASE}, none)`,

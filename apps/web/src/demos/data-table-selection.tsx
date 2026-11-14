@@ -69,21 +69,13 @@ export function DataTableSelection() {
           header: () => {
             const props = selectionRef.current?.getHeaderCheckboxProps();
             return props == null ? null : (
-              <Checkbox
-                {...props}
-                sx={selectStyles.selectControl}
-                aria-label="Select all deployments"
-              />
+              <Checkbox {...props} aria-label="Select all deployments" />
             );
           },
           cell: ({ row }) => {
             const props = selectionRef.current?.getCheckboxProps(row.id);
             return props == null ? null : (
-              <Checkbox
-                {...props}
-                sx={selectStyles.selectControl}
-                aria-label={`Select ${row.original.service}`}
-              />
+              <Checkbox {...props} aria-label={`Select ${row.original.service}`} />
             );
           },
           meta: {
@@ -141,6 +133,11 @@ export function DataTableSelection() {
   return (
     <div {...stylex.props(layout.wFull)}>
       <DataTable table={table} selection={selection} />
+      {selection.selected.length > 0 && (
+        <p {...stylex.props(styles.count)}>
+          {selection.selected.length} of {rows.length} selected
+        </p>
+      )}
     </div>
   );
 }

@@ -41,11 +41,7 @@ export function RowSelectionDefault() {
             <Table.Header sx={styles.selectCell}>
               {/* Header checkbox: checked when all are selected, a dash when
                   some are. Clicking it selects all or clears. */}
-              <Checkbox
-                {...selection.getHeaderCheckboxProps()}
-                sx={styles.selectControl}
-                aria-label="Select all tracks"
-              />
+              <Checkbox {...selection.getHeaderCheckboxProps()} aria-label="Select all tracks" />
             </Table.Header>
             <Table.Header sx={styles.firstDataCell}>Name</Table.Header>
             <Table.Header>Artist</Table.Header>
@@ -61,7 +57,6 @@ export function RowSelectionDefault() {
               <Table.Cell sx={styles.selectCell} {...selection.getSelectionCellProps(track.id)}>
                 <Checkbox
                   {...selection.getCheckboxProps(track.id)}
-                  sx={styles.selectControl}
                   aria-label={`Select ${track.name}`}
                 />
               </Table.Cell>
@@ -83,6 +78,12 @@ export function RowSelectionDefault() {
           ))}
         </Table.Body>
       </Table>
+      {/* Only speaks up once there is something to report. */}
+      {selection.selected.length > 0 && (
+        <p {...stylex.props(styles.count)}>
+          {selection.selected.length} of {TRACKS.length} selected
+        </p>
+      )}
     </div>
   );
 }
