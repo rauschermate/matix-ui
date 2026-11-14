@@ -45,7 +45,8 @@ bun install
 turbo dev
 ```
 
-This starts the docs site at `http://localhost:3000` with hot reload.
+This starts the docs site at `http://localhost:3000` with hot reload. If port 3000 is
+busy, Next.js takes the next free port and prints the URL it chose.
 
 ### Build
 
