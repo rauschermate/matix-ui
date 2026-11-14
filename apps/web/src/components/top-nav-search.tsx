@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
 import { Input } from '@matix/components/input';
@@ -33,6 +33,8 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+  const optionId = (i: number) => `${listId}-${i}`;
 
   const results = useMemo(() => {
     const q = query.trim();
@@ -98,8 +100,9 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
         navigate(target);
       }
     } else if (e.key === 'Escape') {
-      setOpen(false);
-      inputRef.current?.blur();
+      // Focus stays in the field. A second Escape clears it.
+      if (showDropdown) setOpen(false);
+      else setQuery('');
     }
   }
 
@@ -119,9 +122,12 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
         }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
+        role="combobox"
         aria-label="Search"
         aria-autocomplete="list"
-        aria-expanded={showDropdown}
+        aria-expanded={showDropdown && results.length > 0}
+        aria-controls={showDropdown && results.length > 0 ? listId : undefined}
+        aria-activedescendant={showDropdown && active >= 0 ? optionId(active) : undefined}
         prefix={<Search size={14} aria-hidden="true" />}
         suffix={
           <span className="top-nav-search-kbd-slot" aria-hidden="true">
@@ -129,21 +135,34 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
           </span>
         }
       />
-      {showDropdown && (
-        <div className="top-nav-search-results" role="listbox" ref={listRef}>
-          {results.length === 0 ? (
+      <span role="status" className="sr-only">
+        {showDropdown ? `${results.length} ${results.length === 1 ? 'result' : 'results'}` : ''}
+      </span>
+      {showDropdown &&
+        (results.length === 0 ? (
+          <div className="top-nav-search-results">
             <div className="top-nav-search-empty">No results for &ldquo;{query}&rdquo;</div>
-          ) : (
-            results.map((entry, i) => (
-              <button
+          </div>
+        ) : (
+          <div
+            className="top-nav-search-results"
+            role="listbox"
+            id={listId}
+            aria-label="Search results"
+            ref={listRef}
+          >
+            {results.map((entry, i) => (
+              // Options take no focus: the field keeps it and points here with aria-activedescendant.
+              <div
                 key={entry.url}
-                type="button"
+                id={optionId(i)}
                 role="option"
                 aria-selected={i === active}
                 className="top-nav-search-item"
                 data-active={i === active ? 'true' : 'false'}
                 data-index={i}
                 onMouseEnter={() => setActive(i)}
+                onMouseDown={(e) => e.preventDefault()}
                 onClick={() => navigate(entry)}
               >
                 <div className="top-nav-search-item-title">{entry.title}</div>
@@ -153,11 +172,10 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
                     <span className="top-nav-search-item-desc">{entry.description}</span>
                   )}
                 </div>
-              </button>
-            ))
-          )}
-        </div>
-      )}
+              </div>
+            ))}
+          </div>
+        ))}
     </div>
   );
 }
