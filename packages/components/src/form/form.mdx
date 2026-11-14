@@ -1,6 +1,6 @@
 ---
 title: Form
-description: A thin form wrapper with vertical layout for Field components.
+description: A form with a vertical layout that validates its Field components on submit.
 source: packages/components/src/form
 rsc: false
 ---
@@ -13,15 +13,15 @@ import { Form } from '@matix/components/form';
 
 ## Usage
 
-`Form` renders a native `<form>` with `noValidate` and a vertical stack layout. Pair it with `Field` for structured forms.
+`Form` wraps Base UI Form in a vertical stack layout. On submit, it validates every `Field`. If a field is invalid, it stops the submit and moves focus to the first invalid control.
 
 ```tsx live
 <Form>
-  <Field label="Name" required>
-    <Input placeholder="Jane Doe" />
+  <Field label="Name">
+    <Input placeholder="Jane Doe" required />
   </Field>
-  <Field label="Email" required>
-    <Input type="email" placeholder="you@example.com" />
+  <Field label="Email">
+    <Input type="email" placeholder="you@example.com" required />
   </Field>
   <Button type="submit">Submit</Button>
 </Form>
@@ -29,7 +29,7 @@ import { Form } from '@matix/components/form';
 
 ## With Validation
 
-`Form` sets `noValidate` so you can use your preferred validation library. Here's a pattern with error state:
+The browser constraints (`required`, `type="email"`, `minLength` and others) run on submit, and Field shows their messages. To show your own messages, pass `error` to each Field. A validation library such as react-hook-form can supply them:
 
 ```tsx live
 <Form>
@@ -42,6 +42,18 @@ import { Form } from '@matix/components/form';
   <Button type="submit" variant="solid">
     Sign in
   </Button>
+</Form>
+```
+
+## Server Errors
+
+Pass `errors` with one key for each Field `name`. A field clears its error when the user changes it.
+
+```tsx
+<Form errors={{ email: 'This email is already registered.' }} onFormSubmit={save}>
+  <Field label="Email" name="email">
+    <Input type="email" />
+  </Field>
 </Form>
 ```
 
@@ -64,16 +76,21 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop       | Type                                      | Default | Description                                 |
-| ---------- | ----------------------------------------- | ------- | ------------------------------------------- |
-| `sx`       | `StyleXStyles`                            | —       | StyleX style override                       |
-| `children` | `ReactNode`                               | —       | Form content — typically `Field` components |
-| `onSubmit` | `React.FormEventHandler<HTMLFormElement>` | —       | Submit handler                              |
+| Prop             | Type                                           | Default      | Description                                                     |
+| ---------------- | ---------------------------------------------- | ------------ | --------------------------------------------------------------- |
+| `sx`             | `StyleXStyles`                                 | —            | StyleX style override                                           |
+| `children`       | `ReactNode`                                    | —            | Form content — typically `Field` components                     |
+| `onSubmit`       | `React.FormEventHandler<HTMLFormElement>`      | —            | Submit handler. Runs only when all fields are valid             |
+| `onFormSubmit`   | `(values, eventDetails) => void`               | —            | Gets the values by Field `name`, and prevents the native submit |
+| `errors`         | `Record<string, string \| string[]>`           | —            | External errors by Field `name`, for example from a server      |
+| `validationMode` | `'onSubmit' \| 'onBlur' \| 'onChange'`         | `'onSubmit'` | When the fields validate                                        |
+| `actionsRef`     | `RefObject<{ validate(name?: string): void }>` | —            | Validates all fields, or one field, on demand                   |
 
-All other props are forwarded to the underlying `<form>` element.
+All other props are forwarded to the underlying Base UI Form.
 
 ## Accessibility
 
 - Renders a native `<form>` element — full semantic form behavior.
-- Sets `noValidate` to allow custom validation UX via `Field` error messages rather than browser-native tooltips.
+- Sets `noValidate`, so Field shows the validation messages instead of the browser tooltips.
+- An invalid submit moves focus to the first invalid control, and the control gets `aria-invalid="true"`.
 - Submit via `Enter` key works automatically on form controls.

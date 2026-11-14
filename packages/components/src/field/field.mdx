@@ -41,11 +41,11 @@ Passing an `error` prop automatically sets the child control to its invalid stat
 
 ## Required
 
-A required indicator is shown on the label.
+If the control has `required`, the label shows a required indicator. Set `required` on Field to show the indicator without the control attribute.
 
 ```tsx live
-<Field label="Full name" required>
-  <Input placeholder="Jane Doe" />
+<Field label="Full name">
+  <Input placeholder="Jane Doe" required />
 </Field>
 ```
 
@@ -66,6 +66,10 @@ Field works with any matix form control.
   />
 </Field>
 ```
+
+## Groups of Controls
+
+For a RadioGroup or a set of checkboxes, use [`Fieldset`](/docs/components/fieldset). The Field label is a `<label>` for one control, so a click on it selects the first option.
 
 ## Custom Styles
 
@@ -98,17 +102,17 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop            | Type           | Default | Description                                          |
-| --------------- | -------------- | ------- | ---------------------------------------------------- |
-| `label`         | `ReactNode`    | —       | Field label text                                     |
-| `description`   | `ReactNode`    | —       | Helper text below the control                        |
-| `error`         | `ReactNode`    | —       | Error message — sets control to invalid when present |
-| `required`      | `boolean`      | `false` | Show required indicator on label                     |
-| `children`      | `ReactNode`    | —       | The form control (Input, Textarea, Select, etc.)     |
-| `sx`            | `StyleXStyles` | —       | StyleX style override for the root                   |
-| `labelSx`       | `StyleXStyles` | —       | StyleX style override for the label                  |
-| `descriptionSx` | `StyleXStyles` | —       | StyleX style override for the description            |
-| `errorSx`       | `StyleXStyles` | —       | StyleX style override for the error message          |
+| Prop            | Type           | Default | Description                                                                  |
+| --------------- | -------------- | ------- | ---------------------------------------------------------------------------- |
+| `label`         | `ReactNode`    | —       | Field label text                                                             |
+| `description`   | `ReactNode`    | —       | Helper text below the control                                                |
+| `error`         | `ReactNode`    | —       | Error message — sets control to invalid when present                         |
+| `required`      | `boolean`      | `false` | Show required indicator on label. Also shown when the control has `required` |
+| `children`      | `ReactNode`    | —       | The form control (Input, Textarea, Select, etc.)                             |
+| `sx`            | `StyleXStyles` | —       | StyleX style override for the root                                           |
+| `labelSx`       | `StyleXStyles` | —       | StyleX style override for the label                                          |
+| `descriptionSx` | `StyleXStyles` | —       | StyleX style override for the description                                    |
+| `errorSx`       | `StyleXStyles` | —       | StyleX style override for the error message                                  |
 
 All other props are forwarded to the underlying Base UI Field.
 
@@ -116,4 +120,5 @@ All other props are forwarded to the underlying Base UI Field.
 
 - Wraps Base UI Field — automatically links label, description, and error to the control via `aria-labelledby` and `aria-describedby`.
 - Error state sets `aria-invalid="true"` on the child control.
-- `required` on `Field` only adds the visual asterisk. Also set `required` on the control, so screen readers announce it and validation runs.
+- `required` on the control announces the field as required and adds the asterisk. `required` on `Field` only adds the asterisk.
+- Inside `Form`, a submit validates the control. If the control is invalid and Field has no `error`, Field shows the browser's validation message.

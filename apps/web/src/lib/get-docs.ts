@@ -103,6 +103,7 @@ const CATEGORY_MAP: Record<string, string> = {
   combobox: 'Forms',
   'number-field': 'Forms',
   field: 'Forms',
+  fieldset: 'Forms',
   form: 'Forms',
   dialog: 'Overlays',
   'alert-dialog': 'Overlays',
