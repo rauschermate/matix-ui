@@ -124,6 +124,7 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
         onKeyDown={onKeyDown}
         role="combobox"
         aria-label="Search"
+        aria-keyshortcuts="Meta+K Control+K"
         aria-autocomplete="list"
         aria-expanded={showDropdown && results.length > 0}
         aria-controls={showDropdown && results.length > 0 ? listId : undefined}
