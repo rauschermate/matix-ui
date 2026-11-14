@@ -1,7 +1,39 @@
 import type { ReactNode } from 'react';
 
 /** Shared non-visual accessibility contract for chart components. */
+/** Screen-reader text in the generated data table and the legend, for translation. */
+export interface ChartLabels {
+  /** Default "Chart legend" */
+  legend?: string;
+  /** Default `Data for ${label}` */
+  tableCaption?: (label: string) => string;
+  /** Default "Category" */
+  category?: string;
+  /** Default "Value" */
+  value?: string;
+  /** Default "Series" */
+  series?: string;
+  /** Header of the x column in line and area charts. Default "X" */
+  x?: string;
+  /** Default "No value" */
+  noValue?: string;
+  /** Sankey. Default "Source" */
+  source?: string;
+  /** Sankey. Default "Target" */
+  target?: string;
+  /** Radar chart. Default "Metric" */
+  metric?: string;
+  /** Treemap secondary-value legend. Default "Negative" */
+  negative?: string;
+  /** Treemap secondary-value legend. Default "Zero" */
+  zero?: string;
+  /** Treemap secondary-value legend. Default "Positive" */
+  positive?: string;
+}
+
 export interface ChartAccessibilityProps {
+  /** Screen-reader text, for translation */
+  labels?: ChartLabels;
   /** Richer screen-reader summary. The chart's concise name remains `label`. */
   description?: string;
   /** IDs of consumer-owned text or a visible data table describing the chart. */

@@ -18,6 +18,22 @@ function numberFormat(compact: boolean): Intl.NumberFormat {
   return fmt;
 }
 
+/** Share of a whole as a locale percent: one decimal under 10%, none from 10% up. */
+export function formatShare(share: number): string {
+  const digits = share < 0.1 ? 1 : 0;
+  const key = `share${digits}`;
+  let fmt = numberFormats.get(key);
+  if (!fmt) {
+    fmt = new Intl.NumberFormat(undefined, {
+      style: 'percent',
+      minimumFractionDigits: digits,
+      maximumFractionDigits: digits,
+    });
+    numberFormats.set(key, fmt);
+  }
+  return fmt.format(share);
+}
+
 /** Axis-tick number: compact from 10k up ("12K", "1.5M"). */
 export function formatTickValue(value: number): string {
   return numberFormat(Math.abs(value) >= 10_000).format(value);

@@ -88,6 +88,7 @@ categorical palette and still honors an explicit `colorIndex`.
 | `animate`             | `boolean`                              | `true`            | Cells fade in, staggered biggest-first                                        |
 | `formatters`          | `ChartFormatters`                      | —                 | Format labels, values, and secondary values across every surface              |
 | `label`               | `string`                               | —                 | Accessible name; defaults to the joined cell labels                           |
+| `labels`              | `ChartLabels`                          | —                 | Screen-reader text of the data table and the legend, for translation          |
 | `showLabel`           | `boolean`                              | `false`           | Render `label` as a visible title above the plot                              |
 | `sx`                  | `StyleXStyles`                         | —                 | StyleX style override                                                         |
 
@@ -115,7 +116,7 @@ large datasets.
 ## Accessibility
 
 - `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
-- Up to 20 rendered cells receive a visually hidden native data table, including the secondary-value column when present. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Up to 20 rendered cells receive a visually hidden native data table, including the secondary-value column when present. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. `labels` translates the table text and the legend name.
 - Cell marks and inline labels remain `aria-hidden`; the chart is one image target and the table carries cell values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
 - The `light` treatment uses a lower tint than bar marks because treemap cells carry text. A series-colored border keeps identity, and all fill modes retain the hover cue.

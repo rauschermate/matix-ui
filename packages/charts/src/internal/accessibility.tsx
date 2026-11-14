@@ -10,11 +10,31 @@ import {
   formatChartX,
   formatValue,
 } from '../core/format';
-import type { ChartDatum, ChartFormatters, ChartSeries } from '../core/types';
+import type { ChartDatum, ChartFormatters, ChartLabels, ChartSeries } from '../core/types';
 import { styles } from './chart.styles';
 
 const AUTO_TABLE_MAX_ROWS = 20;
 const AUTO_TABLE_MAX_CELLS = 100;
+
+const DEFAULT_LABELS = {
+  legend: 'Chart legend',
+  tableCaption: (label: string) => `Data for ${label}`,
+  category: 'Category',
+  value: 'Value',
+  series: 'Series',
+  x: 'X',
+  noValue: 'No value',
+  source: 'Source',
+  target: 'Target',
+  metric: 'Metric',
+  negative: 'Negative',
+  zero: 'Zero',
+  positive: 'Positive',
+} satisfies Required<ChartLabels>;
+
+export function chartLabels(labels: ChartLabels | undefined): Required<ChartLabels> {
+  return labels ? { ...DEFAULT_LABELS, ...labels } : DEFAULT_LABELS;
+}
 
 interface ChartAccessibilityOptions {
   label?: string;
@@ -91,7 +111,7 @@ interface AccessibleDataTableProps {
 export function AccessibleDataTable({ caption, columns, rows }: AccessibleDataTableProps) {
   return (
     <table>
-      <caption>Data for {caption}</caption>
+      <caption>{caption}</caption>
       <thead>
         <tr>
           {columns.map((column, index) => (
@@ -125,16 +145,20 @@ export function categoricalAccessibleData(
   caption: string,
   formatters?: ChartFormatters,
   secondaryValueLabel?: string,
+  labels?: ChartLabels,
 ): ReactNode {
+  const text = chartLabels(labels);
   const visible = data.filter((datum) => Number.isFinite(datum.value) && datum.value > 0);
   const hasSecondaryValue = secondaryValueLabel != null;
   if (!shouldGenerateTable(visible.length, hasSecondaryValue ? 3 : 2)) return undefined;
 
   return (
     <AccessibleDataTable
-      caption={caption}
+      caption={text.tableCaption(caption)}
       columns={
-        hasSecondaryValue ? ['Category', 'Value', secondaryValueLabel] : ['Category', 'Value']
+        hasSecondaryValue
+          ? [text.category, text.value, secondaryValueLabel]
+          : [text.category, text.value]
       }
       rows={visible.map((datum, index) => {
         const row = [
@@ -153,7 +177,7 @@ export function categoricalAccessibleData(
                   seriesId: datum.id,
                   index,
                 })}.`
-              : 'No value.',
+              : `${text.noValue}.`,
           );
         }
         return row;
@@ -166,14 +190,16 @@ export function seriesAccessibleData(
   series: readonly ChartSeries[],
   caption: string,
   formatters?: ChartFormatters,
+  labels?: ChartLabels,
 ): ReactNode {
+  const text = chartLabels(labels);
   const rowCount = series.reduce((count, item) => count + item.data.length, 0);
   if (!shouldGenerateTable(rowCount, 3)) return undefined;
 
   return (
     <AccessibleDataTable
-      caption={caption}
-      columns={['Series', 'X', 'Value']}
+      caption={text.tableCaption(caption)}
+      columns={[text.series, text.x, text.value]}
       rows={series.flatMap((item) =>
         item.data.map((point, index) => [
           `${formatChartCategory(item.label ?? item.id, formatters, {
@@ -195,7 +221,7 @@ export function seriesAccessibleData(
                 (value) => (value instanceof Date ? value.toLocaleString() : formatValue(value)),
               ),
           point.y == null
-            ? 'No value'
+            ? text.noValue
             : `${formatChartValue(point.y, formatters, {
                 location: 'accessibility',
                 seriesId: item.id,
@@ -213,18 +239,21 @@ export function matrixAccessibleData({
   rowLabels,
   series,
   formatters,
+  labels,
 }: {
   caption: string;
   rowHeader: string;
+  labels?: ChartLabels;
   rowLabels: readonly string[];
   series: readonly { id: string; label?: string; data: readonly (number | null)[] }[];
   formatters?: ChartFormatters;
 }): ReactNode {
   if (!shouldGenerateTable(rowLabels.length, series.length + 1)) return undefined;
+  const text = chartLabels(labels);
 
   return (
     <AccessibleDataTable
-      caption={caption}
+      caption={text.tableCaption(caption)}
       columns={[
         rowHeader,
         ...series.map(
@@ -244,7 +273,7 @@ export function matrixAccessibleData({
         ...series.map((item) => {
           const value = item.data[rowIndex];
           return value == null
-            ? 'No value'
+            ? text.noValue
             : `${formatChartValue(value, formatters, {
                 location: 'accessibility',
                 seriesId: item.id,
@@ -260,9 +289,16 @@ export function rowsAccessibleData({
   caption,
   columns,
   rows,
-}: AccessibleDataTableProps): ReactNode {
+  labels,
+}: AccessibleDataTableProps & { labels?: ChartLabels }): ReactNode {
   if (!shouldGenerateTable(rows.length, columns.length)) return undefined;
-  return <AccessibleDataTable caption={caption} columns={columns} rows={rows} />;
+  return (
+    <AccessibleDataTable
+      caption={chartLabels(labels).tableCaption(caption)}
+      columns={columns}
+      rows={rows}
+    />
+  );
 }
 
 function shouldGenerateTable(rowCount: number, columnCount: number): boolean {

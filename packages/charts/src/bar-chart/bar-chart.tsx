@@ -12,13 +12,18 @@ import { barPath } from '../core/path';
 import { formatChartCategory, formatChartValue, formatTickValue } from '../core/format';
 import type {
   ChartAccessibilityProps,
+  ChartLabels,
   ChartFill,
   ChartFormatters,
   ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
-import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
+import {
+  chartLabels,
+  matrixAccessibleData,
+  useChartAccessibility,
+} from '../internal/accessibility';
 import { estimateTextWidth, plotRect } from '../internal/layout';
 import type { PlotRect } from '../internal/layout';
 import { XAxis, YAxis, Grid } from '../internal/axes';
@@ -148,6 +153,7 @@ interface BarChartInnerProps {
   labelledById?: string;
   describedById?: string;
   formatters?: ChartFormatters;
+  labels?: ChartLabels;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -182,6 +188,7 @@ export function BarChart({
   'aria-describedby': describedBy,
   accessibleData,
   formatters,
+  labels,
   sx,
 }: BarChartProps) {
   validateMatrixData('BarChart', categories, series);
@@ -196,7 +203,8 @@ export function BarChart({
     accessibleData,
     generatedData: matrixAccessibleData({
       caption: label ?? fallbackLabel,
-      rowHeader: 'Category',
+      rowHeader: chartLabels(labels).category,
+      labels,
       rowLabels: categories,
       series,
       formatters,
@@ -212,6 +220,7 @@ export function BarChart({
       )}
       {width > 0 && (
         <BarChartInner
+          labels={labels}
           width={width}
           height={height}
           categories={categories}
@@ -262,6 +271,7 @@ function BarChartInner({
   labelledById,
   describedById,
   formatters,
+  labels,
 }: BarChartInnerProps) {
   const { plot, catBand, yTicks, xTicks, bars, valueLabels, snap } = useMemo(
     () =>
@@ -482,7 +492,7 @@ function BarChartInner({
           />
         )}
       </PlotFrame>
-      {showLegend && <Legend series={legendSeries} />}
+      {showLegend && <Legend series={legendSeries} label={labels?.legend} />}
     </>
   );
 }

@@ -94,6 +94,25 @@ describe('PieChart', () => {
     expect(screen.getByRole('img', { name: 'Organic, Paid, Referral' })).toBeInTheDocument();
   });
 
+  it('translates the generated table and the legend', () => {
+    render(
+      <PieChart
+        data={traffic}
+        label="Sources"
+        labels={{
+          legend: 'Légende',
+          tableCaption: (label) => `Données : ${label}`,
+          category: 'Catégorie',
+          value: 'Valeur',
+        }}
+      />,
+    );
+    const table = screen.getByRole('table', { name: 'Données : Sources' });
+    expect(screen.getByRole('columnheader', { name: 'Catégorie' })).toBeInTheDocument();
+    expect(table).toHaveTextContent('Valeur');
+    expect(screen.getByRole('list', { name: 'Légende' })).toBeInTheDocument();
+  });
+
   it('allows automatic accessible data to be suppressed', () => {
     render(<PieChart data={traffic} label="Traffic sources" accessibleData={null} />);
     expect(screen.queryByRole('table')).not.toBeInTheDocument();

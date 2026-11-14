@@ -90,30 +90,31 @@ Pass `Date` x values and the x axis switches to calendar-aware ticks.
 
 ## API Reference
 
-| Prop           | Type                     | Default    | Description                                            |
-| -------------- | ------------------------ | ---------- | ------------------------------------------------------ |
-| `series`       | `ChartSeries[]`          | —          | One or more series to plot                             |
-| `width`        | `number`                 | —          | Controlled layout width; enables deterministic SSR     |
-| `initialWidth` | `number`                 | —          | SSR width hint replaced by client measurement          |
-| `height`       | `number`                 | `280`      | Plot height in px                                      |
-| `curve`        | `'straight' \| 'curved'` | `'curved'` | Interpolation between points                           |
-| `showXAxis`    | `boolean`                | `true`     | Show the bottom axis                                   |
-| `showYAxis`    | `boolean`                | `true`     | Show the left axis                                     |
-| `showGrid`     | `boolean`                | `true`     | Show horizontal grid lines                             |
-| `showTooltip`  | `boolean`                | `true`     | Hover crosshair + tooltip                              |
-| `showLegend`   | `boolean`                | `true`     | Legend (renders only with ≥ 2 series)                  |
-| `animate`      | `boolean`                | `true`     | Left-to-right reveal on mount; respects reduced-motion |
-| `maxPoints`    | `number`                 | —          | LTTB downsampling budget override                      |
-| `yDomain`      | `[number, number]`       | —          | Force the y domain; out-of-range marks are clipped     |
-| `formatters`   | `ChartFormatters`        | —          | Format values, x values, and series/category labels    |
-| `label`        | `string`                 | —          | Accessible description (defaults to series labels)     |
-| `showLabel`    | `boolean`                | `false`    | Render `label` as a visible title above the plot       |
-| `sx`           | `StyleXStyles`           | —          | StyleX style override                                  |
+| Prop           | Type                     | Default    | Description                                                          |
+| -------------- | ------------------------ | ---------- | -------------------------------------------------------------------- |
+| `series`       | `ChartSeries[]`          | —          | One or more series to plot                                           |
+| `width`        | `number`                 | —          | Controlled layout width; enables deterministic SSR                   |
+| `initialWidth` | `number`                 | —          | SSR width hint replaced by client measurement                        |
+| `height`       | `number`                 | `280`      | Plot height in px                                                    |
+| `curve`        | `'straight' \| 'curved'` | `'curved'` | Interpolation between points                                         |
+| `showXAxis`    | `boolean`                | `true`     | Show the bottom axis                                                 |
+| `showYAxis`    | `boolean`                | `true`     | Show the left axis                                                   |
+| `showGrid`     | `boolean`                | `true`     | Show horizontal grid lines                                           |
+| `showTooltip`  | `boolean`                | `true`     | Hover crosshair + tooltip                                            |
+| `showLegend`   | `boolean`                | `true`     | Legend (renders only with ≥ 2 series)                                |
+| `animate`      | `boolean`                | `true`     | Left-to-right reveal on mount; respects reduced-motion               |
+| `maxPoints`    | `number`                 | —          | LTTB downsampling budget override                                    |
+| `yDomain`      | `[number, number]`       | —          | Force the y domain; out-of-range marks are clipped                   |
+| `formatters`   | `ChartFormatters`        | —          | Format values, x values, and series/category labels                  |
+| `label`        | `string`                 | —          | Accessible description (defaults to series labels)                   |
+| `labels`       | `ChartLabels`            | —          | Screen-reader text of the data table and the legend, for translation |
+| `showLabel`    | `boolean`                | `false`    | Render `label` as a visible title above the plot                     |
+| `sx`           | `StyleXStyles`           | —          | StyleX style override                                                |
 
 ## Accessibility
 
 - `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
-- Datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. Large series require a consumer-provided summary or table.
+- Datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. `labels` translates the table text and the legend name. Large series require a consumer-provided summary or table.
 - The chart remains one image target rather than making every point focusable.
 - The legend pairs each palette swatch with a text label. Consumers that require non-color visual differentiation should add that context in `description` or adjacent content.
 - The series reveal is disabled under `prefers-reduced-motion`.

@@ -4,10 +4,11 @@ import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { arcLinePath } from '../core/arc';
-import { formatChartCategory, formatChartValue } from '../core/format';
+import { formatChartCategory, formatChartValue, formatShare } from '../core/format';
 import { degreesToRadians, polarToCartesian } from '../core/polar';
 import type {
   ChartAccessibilityProps,
+  ChartLabels,
   ChartDatum,
   ChartFill,
   ChartFormatters,
@@ -111,6 +112,7 @@ export function PieChart({
   'aria-describedby': describedBy,
   accessibleData,
   formatters,
+  labels,
   sx,
 }: PieChartProps) {
   validateCategoricalData('PieChart', data);
@@ -123,7 +125,13 @@ export function PieChart({
     description,
     describedBy,
     accessibleData,
-    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel, formatters),
+    generatedData: categoricalAccessibleData(
+      data,
+      label ?? fallbackLabel,
+      formatters,
+      undefined,
+      labels,
+    ),
   });
 
   return (
@@ -135,6 +143,7 @@ export function PieChart({
       )}
       {width > 0 && (
         <PieChartInner
+          labels={labels}
           width={width}
           height={height}
           data={data}
@@ -173,6 +182,7 @@ interface PieChartInnerProps {
   labelledById?: string;
   describedById?: string;
   formatters?: ChartFormatters;
+  labels?: ChartLabels;
 }
 
 function PieChartInner({
@@ -191,6 +201,7 @@ function PieChartInner({
   labelledById,
   describedById,
   formatters,
+  labels,
 }: PieChartInnerProps) {
   const slices = useMemo(
     () => computeSlices({ width, height, data, innerRadius, paddingAngle, startAngle, endAngle }),
@@ -287,7 +298,7 @@ function PieChartInner({
           />
         )}
       </PlotFrame>
-      {showLegend && <Legend series={legendSeries} />}
+      {showLegend && <Legend series={legendSeries} label={labels?.legend} />}
     </>
   );
 }
@@ -310,11 +321,6 @@ const SWEEP_MS = 450;
 function easeEnterTime(angleFraction: number): number {
   const f = Math.min(1, Math.max(0, angleFraction));
   return 1 - Math.cbrt(1 - f);
-}
-
-function formatShare(share: number): string {
-  const pct = share * 100;
-  return `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`;
 }
 
 interface SliceLayoutOptions {

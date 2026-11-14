@@ -112,6 +112,7 @@ export function AreaChart(props: AreaChartProps) {
       props.series,
       props.label ?? fallbackLabel,
       props.formatters,
+      props.labels,
     ),
   });
   return (
@@ -159,6 +160,7 @@ function AreaChartInner({
   labelledById,
   describedById,
   formatters,
+  labels,
 }: AreaChartProps & {
   width: number;
   ariaLabel?: string;
@@ -339,7 +341,7 @@ function AreaChartInner({
 
         {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
       </PlotFrame>
-      {showLegend && <Legend series={legendSeries} />}
+      {showLegend && <Legend series={legendSeries} label={labels?.legend} />}
     </>
   );
 }

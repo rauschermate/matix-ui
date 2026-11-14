@@ -140,33 +140,34 @@ Set `stacked` to accumulate series into bands. All series must share the same x 
 
 ## API Reference
 
-| Prop           | Type                                | Default                             | Description                                                     |
-| -------------- | ----------------------------------- | ----------------------------------- | --------------------------------------------------------------- |
-| `series`       | `ChartSeries[]`                     | —                                   | One or more series to plot                                      |
-| `stacked`      | `boolean`                           | `false`                             | Stack series into bands (shared x)                              |
-| `width`        | `number`                            | —                                   | Controlled layout width; enables deterministic SSR              |
-| `initialWidth` | `number`                            | —                                   | SSR width hint replaced by client measurement                   |
-| `height`       | `number`                            | `280`                               | Plot height in px                                               |
-| `curve`        | `'straight' \| 'curved'`            | `'curved'`                          | Interpolation between points                                    |
-| `fill`         | `'solid' \| 'opaque' \| 'gradient'` | `'gradient'`                        | Fill treatment for the bands                                    |
-| `fillOpacity`  | `number \| [top, bottom]`           | `0.15` opaque, `[0.35, 0]` gradient | Fill opacity, 0–1; a pair sets both gradient stops              |
-| `showXAxis`    | `boolean`                           | `true`                              | Show the bottom axis                                            |
-| `showYAxis`    | `boolean`                           | `true`                              | Show the left axis                                              |
-| `showGrid`     | `boolean`                           | `true`                              | Show horizontal grid lines                                      |
-| `showTooltip`  | `boolean`                           | `true`                              | Hover crosshair + tooltip                                       |
-| `showLegend`   | `boolean`                           | `true`                              | Legend (renders only with ≥ 2 series)                           |
-| `animate`      | `boolean`                           | `true`                              | Fill and edge reveal together on mount; respects reduced-motion |
-| `maxPoints`    | `number`                            | —                                   | LTTB downsampling budget override                               |
-| `yDomain`      | `[number, number]`                  | —                                   | Force the y domain; out-of-range marks are clipped              |
-| `formatters`   | `ChartFormatters`                   | —                                   | Format values, x values, and series/category labels             |
-| `label`        | `string`                            | —                                   | Accessible description (defaults to series labels)              |
-| `showLabel`    | `boolean`                           | `false`                             | Render `label` as a visible title above the plot                |
-| `sx`           | `StyleXStyles`                      | —                                   | StyleX style override                                           |
+| Prop           | Type                                | Default                             | Description                                                          |
+| -------------- | ----------------------------------- | ----------------------------------- | -------------------------------------------------------------------- |
+| `series`       | `ChartSeries[]`                     | —                                   | One or more series to plot                                           |
+| `stacked`      | `boolean`                           | `false`                             | Stack series into bands (shared x)                                   |
+| `width`        | `number`                            | —                                   | Controlled layout width; enables deterministic SSR                   |
+| `initialWidth` | `number`                            | —                                   | SSR width hint replaced by client measurement                        |
+| `height`       | `number`                            | `280`                               | Plot height in px                                                    |
+| `curve`        | `'straight' \| 'curved'`            | `'curved'`                          | Interpolation between points                                         |
+| `fill`         | `'solid' \| 'opaque' \| 'gradient'` | `'gradient'`                        | Fill treatment for the bands                                         |
+| `fillOpacity`  | `number \| [top, bottom]`           | `0.15` opaque, `[0.35, 0]` gradient | Fill opacity, 0–1; a pair sets both gradient stops                   |
+| `showXAxis`    | `boolean`                           | `true`                              | Show the bottom axis                                                 |
+| `showYAxis`    | `boolean`                           | `true`                              | Show the left axis                                                   |
+| `showGrid`     | `boolean`                           | `true`                              | Show horizontal grid lines                                           |
+| `showTooltip`  | `boolean`                           | `true`                              | Hover crosshair + tooltip                                            |
+| `showLegend`   | `boolean`                           | `true`                              | Legend (renders only with ≥ 2 series)                                |
+| `animate`      | `boolean`                           | `true`                              | Fill and edge reveal together on mount; respects reduced-motion      |
+| `maxPoints`    | `number`                            | —                                   | LTTB downsampling budget override                                    |
+| `yDomain`      | `[number, number]`                  | —                                   | Force the y domain; out-of-range marks are clipped                   |
+| `formatters`   | `ChartFormatters`                   | —                                   | Format values, x values, and series/category labels                  |
+| `label`        | `string`                            | —                                   | Accessible description (defaults to series labels)                   |
+| `labels`       | `ChartLabels`                       | —                                   | Screen-reader text of the data table and the legend, for translation |
+| `showLabel`    | `boolean`                           | `false`                             | Render `label` as a visible title above the plot                     |
+| `sx`           | `StyleXStyles`                      | —                                   | StyleX style override                                                |
 
 ## Accessibility
 
 - `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
-- Datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. Large series require a consumer-provided summary or table.
+- Datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. `labels` translates the table text and the legend name. Large series require a consumer-provided summary or table.
 - The chart remains one image target rather than making every point focusable.
 - Tooltip rows always report a series' own value, never the cumulative stack total.
 - The series reveal is disabled under `prefers-reduced-motion`.
