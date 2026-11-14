@@ -7,10 +7,16 @@ import { bgSlot, resolveColorSlot, styles } from './chart.styles';
  * never be color-alone. A single series needs no legend; the surrounding
  * heading names it. Server-safe.
  */
-export function Legend({ series }: { series: readonly ChartSeries[] }) {
+export function Legend({
+  series,
+  label = 'Chart legend',
+}: {
+  series: readonly ChartSeries[];
+  label?: string;
+}) {
   if (series.length < 2) return null;
   return (
-    <ul aria-label="Chart legend" {...stylex.props(styles.legend)}>
+    <ul aria-label={label} {...stylex.props(styles.legend)}>
       {series.map((s, i) => (
         <li key={s.id} {...stylex.props(styles.legendItem)}>
           <span

@@ -55,3 +55,32 @@ describe('theme hook stylesheets', () => {
     }
   }
 });
+
+describe('generated token themes', () => {
+  // A theme class outranks the base `:root` rules, so every overridden color
+  // token must repeat the forced-colors keyword or forced colors loses it.
+  const forced = new Set<string>();
+  for (const group of ['colors', 'surface', 'charts']) {
+    const src = readFileSync(join(__dirname, `${group}.stylex.ts`), 'utf-8');
+    const body = src.slice(src.indexOf('defineVars({'));
+    const entries = body.matchAll(/^ {2}(\w+): ([\s\S]*?)(?=\n {2}\w+: |\n\}\);)/gm);
+    for (const [, prop, chunk] of entries)
+      if (chunk.includes('[HC]')) forced.add(`${group}.${prop}`);
+  }
+
+  for (const id of ['swiss', 'modern', 'liquid-glass', 'skeuomorphic', 'claymorphic']) {
+    it(`${id} keeps the forced-colors branch`, () => {
+      const src = readFileSync(join(__dirname, 'themes', `${id}.theme.ts`), 'utf-8');
+      const blocks = src.matchAll(/createTheme\((colors|surface|charts), \{\n([\s\S]*?)\n\}\);/g);
+      let checked = 0;
+      for (const [, group, body] of blocks) {
+        for (const [, prop, value] of body.matchAll(/^ {2}'?(\w+)'?: (.*),$/gm)) {
+          if (!forced.has(`${group}.${prop}`)) continue;
+          expect(value, `${group}.${prop}`).toContain('[HC]');
+          checked++;
+        }
+      }
+      expect(checked).toBeGreaterThan(0);
+    });
+  }
+});

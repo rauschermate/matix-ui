@@ -20,7 +20,6 @@ import { Spinner } from '@matix/components/spinner';
 ## Sizes
 
 ```tsx live
-<Spinner size="xs" />
 <Spinner size="sm" />
 <Spinner size="md" />
 <Spinner size="lg" />
@@ -28,31 +27,24 @@ import { Spinner } from '@matix/components/spinner';
 
 ## With Label
 
-Pair Spinner with a visually-hidden label so screen readers announce the loading state.
+Spinner announces its `label` ("Loading…" by default) through a `role="status"` region. Set `label` to say what loads.
+
+```tsx live
+<Spinner label="Loading invoices…" />
+```
+
+If visible text already says what loads, set `label={null}`. The spinner is then decorative. Put `role="status"` on the wrapper, so screen readers announce the visible text one time.
 
 ```tsx live
 import * as stylex from '@stylexjs/stylex';
-import { VisuallyHidden } from '@matix/components/visually-hidden';
 
 const layout = stylex.create({
   inline: { display: 'inline-flex', alignItems: 'center', gap: 8 },
 });
 
-<div {...stylex.props(layout.inline)}>
-  <Spinner size="sm" />
+<div role="status" {...stylex.props(layout.inline)}>
+  <Spinner size="sm" label={null} />
   <span>Loading…</span>
-</div>;
-```
-
-```tsx live
-import { VisuallyHidden } from '@matix/components/visually-hidden';
-
-{
-  /* Screen reader only — no visible label */
-}
-<div role="status">
-  <Spinner />
-  <VisuallyHidden>Loading content</VisuallyHidden>
 </div>;
 ```
 
@@ -62,7 +54,7 @@ import { VisuallyHidden } from '@matix/components/visually-hidden';
 import { Button } from '@matix/components/button';
 
 <Button disabled>
-  <Spinner size="xs" />
+  <Spinner size="sm" label={null} />
   Saving…
 </Button>;
 ```
@@ -82,16 +74,18 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop    | Type                           | Default      | Description                         |
-| ------- | ------------------------------ | ------------ | ----------------------------------- |
-| `size`  | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`       | Spinner size                        |
-| `label` | `string`                       | `'Loading…'` | Accessible label for screen readers |
-| `sx`    | `StyleXStyles`                 | —            | StyleX style override               |
+| Prop    | Type                           | Default      | Description                                                            |
+| ------- | ------------------------------ | ------------ | ---------------------------------------------------------------------- |
+| `size`  | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'`       | Spinner size                                                           |
+| `label` | `string \| null`               | `'Loading…'` | Text that screen readers announce. `null` makes the spinner decorative |
+| `sx`    | `StyleXStyles`                 | —            | StyleX style override                                                  |
+
+All other HTML attributes, such as `id` and `aria-*`, go to the root element.
 
 ## Accessibility
 
-- Renders a `<span>` with `role="status"` and `aria-label` set to the `label` prop. The inner SVG has `aria-hidden="true"`.
-- To add a visible label, place text alongside the Spinner.
+- Renders a `<span>` with `role="status"`. The `label` is hidden text inside it, so screen readers announce it. The inner SVG has `aria-hidden="true"`.
+- With `label={null}`, the spinner has `aria-hidden="true"` and no role. Use it when visible text already announces the state.
 - Under `prefers-reduced-motion: reduce`, the spinner turns at half speed. It does not stop: a still arc does not tell the user that work is in progress.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

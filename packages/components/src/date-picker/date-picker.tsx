@@ -1,19 +1,31 @@
 'use client';
 
-import { forwardRef, useCallback, useState } from 'react';
+import { forwardRef, useCallback, useId, useRef, useState, type ButtonHTMLAttributes } from 'react';
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
 import { Calendar } from '../calendar';
-import { formatShortDate } from '../calendar/date-utils';
+import type { CalendarLabels } from '../calendar/calendar';
+import { activeDayCell, formatShortDate } from '../calendar/date-utils';
 import { CalendarIcon } from '../_icons/icons';
 import { styles as popoverStyles, overlayAnimations } from '../popover/popover.styles';
 import { styles } from './date-picker.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-export interface DatePickerProps {
+export interface DatePickerLabels extends CalendarLabels {
+  /** Name of the popup when the picker has no `aria-label`. Default "Choose date" */
+  popup?: string;
+  /** Name of the day grid. Default "Calendar" */
+  grid?: string;
+}
+
+/** Other button attributes, such as `id` and `aria-describedby`, go to the trigger. */
+export interface DatePickerProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'className' | 'style' | 'value' | 'defaultValue' | 'onChange' | 'children' | 'disabled' | 'type'
+> {
   /** Selected date (controlled) */
   value?: Date | null;
   /** Uncontrolled initial value */
@@ -38,6 +50,8 @@ export interface DatePickerProps {
   'aria-label'?: string;
   /** Trigger size. Each size has the same height as an Input of that size. */
   size?: 'sm' | 'md' | 'lg';
+  /** Screen-reader text, for translation */
+  labels?: DatePickerLabels;
   /** StyleX override for the trigger */
   sx?: StyleXStyles;
 }
@@ -57,15 +71,20 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     weekStartsOn = 0,
     formatValue = formatShortDate,
     'aria-label': ariaLabel,
+    'aria-labelledby': ariaLabelledBy,
     size = 'md',
+    labels,
     sx: overrideSx,
+    ...triggerProps
   },
   ref,
 ) {
+  const valueId = useId();
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState<Date | null>(defaultValue);
   const [open, setOpen] = useState(false);
   const selected = isControlled ? (value ?? null) : internalValue;
+  const popupRef = useRef<HTMLDivElement>(null);
 
   const { animate } = useMatixConfig();
   const shouldAnimate = animate !== false;
@@ -83,11 +102,14 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger
         ref={ref}
+        {...triggerProps}
         disabled={disabled}
-        aria-label={ariaLabel}
+        // An aria-label or aria-labelledby replaces the button text, so both keep the value.
+        aria-label={ariaLabel && selected ? `${ariaLabel}, ${formatValue(selected)}` : ariaLabel}
+        aria-labelledby={ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined}
         {...stylex.props(styles.trigger, styles[size], overrideSx)}
       >
-        <span {...stylex.props(selected ? undefined : styles.placeholder)}>
+        <span id={valueId} {...stylex.props(selected ? undefined : styles.placeholder)}>
           {selected ? formatValue(selected) : placeholder}
         </span>
         <CalendarIcon size={14} {...stylex.props(styles.icon)} />
@@ -100,6 +122,9 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
           className={stylex.props(popoverStyles.positioner).className}
         >
           <PopoverPrimitive.Popup
+            ref={popupRef}
+            aria-label={ariaLabel ?? labels?.popup ?? 'Choose date'}
+            initialFocus={() => activeDayCell(popupRef.current)}
             {...stylex.props(popoverStyles.popup, shouldAnimate && overlayAnimations.popup)}
           >
             <Calendar
@@ -109,6 +134,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
               maxDate={maxDate}
               isDateDisabled={isDateDisabled}
               weekStartsOn={weekStartsOn}
+              aria-label={labels?.grid}
+              labels={labels}
               sx={styles.calendarBare}
             />
           </PopoverPrimitive.Popup>

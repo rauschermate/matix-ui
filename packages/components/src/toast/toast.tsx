@@ -22,9 +22,20 @@ export type ToastPosition =
   | 'top-left'
   | 'top-center'
   | 'top-right'
+  | 'top-start'
+  | 'top-end'
   | 'bottom-left'
   | 'bottom-center'
-  | 'bottom-right';
+  | 'bottom-right'
+  | 'bottom-start'
+  | 'bottom-end';
+
+export interface ToastLabels {
+  /** Name of the toast region. Default "Notifications" */
+  region?: string;
+  /** Name of the close button. Default "Dismiss notification" */
+  close?: string;
+}
 
 export interface ToastAction {
   label: ReactNode;
@@ -142,11 +153,33 @@ const icons: Record<string, (props: { size: number }) => ReactNode> = {
 };
 
 type Edge = 'top' | 'bottom';
-type Side = 'left' | 'center' | 'right';
+type Side = 'left' | 'center' | 'right' | 'start' | 'end';
 
-function ToastList({ edge, side }: { edge: Edge; side: Side }) {
+function ToastList({
+  edge,
+  side: logicalSide,
+  closeLabel,
+}: {
+  edge: Edge;
+  side: Side;
+  closeLabel: string;
+}) {
   const { toasts, close } = ToastPrimitive.useToastManager();
   const animate = useMatixConfig().animate !== false;
+  // Base UI takes physical swipe directions, so a logical side resolves through the
+  // page direction. The list renders only on the client, after a toast opens.
+  const rtl =
+    typeof document !== 'undefined' && getComputedStyle(document.body).direction === 'rtl';
+  const side =
+    logicalSide === 'start'
+      ? rtl
+        ? 'right'
+        : 'left'
+      : logicalSide === 'end'
+        ? rtl
+          ? 'left'
+          : 'right'
+        : logicalSide;
   const swipeDirection: Array<'up' | 'down' | 'left' | 'right'> =
     side === 'center' ? [edge === 'top' ? 'up' : 'down'] : [edge === 'top' ? 'up' : 'down', side];
 
@@ -194,7 +227,7 @@ function ToastList({ edge, side }: { edge: Edge; side: Side }) {
               if (!event.defaultPrevented) close(toast.id);
             }}
           />
-          <ToastPrimitive.Close aria-label="Dismiss notification" {...stylex.props(styles.close)}>
+          <ToastPrimitive.Close aria-label={closeLabel} {...stylex.props(styles.close)}>
             <XIcon size={14} />
           </ToastPrimitive.Close>
         </ToastPrimitive.Content>
@@ -207,7 +240,7 @@ function ToastList({ edge, side }: { edge: Edge; side: Side }) {
 
 export interface ToastProviderProps {
   children?: ReactNode;
-  /** Default: `bottom-right` */
+  /** Default: `bottom-end`, which is `bottom-right` in a left-to-right page */
   position?: ToastPosition;
   /** Number of toasts in the stack. Older toasts close when a new one opens. Default: 3 */
   maxToasts?: number;
@@ -215,14 +248,17 @@ export interface ToastProviderProps {
   duration?: number;
   /** A toaster from `createToaster()`, to open toasts from outside React. */
   toaster?: Toaster;
+  /** Screen-reader text, for translation */
+  labels?: ToastLabels;
 }
 
 export function ToastProvider({
   children,
-  position = 'bottom-right',
+  position = 'bottom-end',
   maxToasts = 3,
   duration = 5000,
   toaster: external,
+  labels,
 }: ToastProviderProps) {
   const [edge, side] = position.split('-') as [Edge, Side];
 
@@ -235,10 +271,10 @@ export function ToastProvider({
       {children}
       <ToastPrimitive.Portal>
         <ToastPrimitive.Viewport
-          aria-label="Notifications"
+          aria-label={labels?.region ?? 'Notifications'}
           {...stylex.props(styles.viewport, styles[edge], styles[side])}
         >
-          <ToastList edge={edge} side={side} />
+          <ToastList edge={edge} side={side} closeLabel={labels?.close ?? 'Dismiss notification'} />
         </ToastPrimitive.Viewport>
       </ToastPrimitive.Portal>
     </ToastPrimitive.Provider>

@@ -89,6 +89,19 @@ Render a `Breadcrumb.Ellipsis` in place of intermediate items when the path is l
 </Breadcrumb>
 ```
 
+To open the hidden items in a menu, the trigger needs its own name:
+
+```tsx
+<Breadcrumb.Item>
+  <Menu.Root>
+    <Menu.Trigger render={<Button variant="ghost" size="sm" aria-label="Show hidden pages" />}>
+      <Breadcrumb.Ellipsis />
+    </Menu.Trigger>
+    {/* Menu.Portal with one Menu.Item per hidden page */}
+  </Menu.Root>
+</Breadcrumb.Item>
+```
+
 ## Custom Styles
 
 ```tsx live
@@ -137,7 +150,7 @@ All other HTML attributes on each sub-component are forwarded.
 - The root `<nav>` is labeled `aria-label="breadcrumb"`.
 - The current page uses `aria-current="page"` on a non-interactive `<span>`.
 - Separators are marked `aria-hidden="true"` and `role="presentation"` so screen readers skip them.
-- Ellipsis is decorative by default (`aria-hidden`). When wrapped in a `Menu.Trigger`, that trigger becomes the accessible control for the collapsed items.
+- Ellipsis is decorative (`aria-hidden`). When you wrap it in a `Menu.Trigger`, give the trigger an `aria-label`, for example `aria-label="Show hidden pages"`. Without it the trigger has no accessible name.
 - The list is a semantic `<ol>` so assistive tech announces ordered steps.
 
 ## Keyboard

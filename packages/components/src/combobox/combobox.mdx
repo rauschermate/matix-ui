@@ -54,17 +54,18 @@ Set `disabled` to make the input non-interactive.
 
 ## API Reference
 
-| Prop            | Type                      | Default               | Description                                     |
-| --------------- | ------------------------- | --------------------- | ----------------------------------------------- |
-| `options`       | `ComboboxOption[]`        | —                     | List of options (required)                      |
-| `value`         | `string`                  | —                     | Controlled selected value                       |
-| `onValueChange` | `(value: string) => void` | —                     | Called when option is selected                  |
-| `inputValue`    | `string`                  | —                     | Controlled input value (for external filtering) |
-| `onInputChange` | `(value: string) => void` | —                     | Called on every keystroke                       |
-| `placeholder`   | `string`                  | `"Search…"`           | Input placeholder                               |
-| `emptyMessage`  | `ReactNode`               | `"No options found."` | Message when filter returns no results          |
-| `disabled`      | `boolean`                 | `false`               | Disables the input                              |
-| `sx`            | `StyleXStyles`            | —                     | StyleX override for the input                   |
+| Prop            | Type                      | Default               | Description                                            |
+| --------------- | ------------------------- | --------------------- | ------------------------------------------------------ |
+| `options`       | `ComboboxOption[]`        | —                     | List of options (required)                             |
+| `value`         | `string`                  | —                     | Controlled selected value                              |
+| `onValueChange` | `(value: string) => void` | —                     | Called when option is selected                         |
+| `inputValue`    | `string`                  | —                     | Controlled input value (for external filtering)        |
+| `onInputChange` | `(value: string) => void` | —                     | Called on every keystroke                              |
+| `placeholder`   | `string`                  | `"Search…"`           | Input placeholder                                      |
+| `emptyMessage`  | `ReactNode`               | `"No options found."` | Message when filter returns no results                 |
+| `disabled`      | `boolean`                 | `false`               | Disables the input                                     |
+| `labels`        | `{ trigger?: string }`    | —                     | Screen-reader text of the open button, for translation |
+| `sx`            | `StyleXStyles`            | —                     | StyleX override for the input                          |
 
 ## Keyboard
 
@@ -87,108 +88,11 @@ Set `disabled` to make the input non-interactive.
 
 For lists exceeding **100 items**, use virtualization. The Combobox renders a filtered `<ul>` into the DOM on every keystroke — large unvirtualized lists cause measurable paint jank.
 
-### Virtualization with @tanstack/react-virtual
+### Virtualization
 
-The Combobox is a custom component (no Base UI wrapper), so you have full control of the listbox rendering. The pattern is straightforward:
+The `Combobox` component renders every matching option. For a list above 100 items, build your own combobox on Base UI `Combobox` with its `virtualized` prop, and render the rows with `@tanstack/react-virtual`. Base UI keeps `aria-activedescendant`, `aria-setsize` and `aria-posinset` correct for the rows that are not in the DOM. Do not hide the rows from assistive technology with `aria-hidden`.
 
-```tsx
-import { useState, useRef } from 'react';
-import { useVirtualizer } from '@tanstack/react-virtual';
-import * as stylex from '@stylexjs/stylex';
-import type { ComboboxOption } from '@matix/components/combobox';
-
-const ITEM_HEIGHT = 36; // matches CSS height of option items
-
-const virtual = stylex.create({
-  root: { position: 'relative' },
-  list: { position: 'absolute', top: '100%', left: 0, right: 0, overflowY: 'auto' },
-  spacer: { position: 'relative', padding: 0 },
-  option: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    height: ITEM_HEIGHT,
-    display: 'flex',
-    alignItems: 'center',
-    padding: '0 10px',
-    cursor: 'pointer',
-  },
-});
-
-interface VirtualComboboxProps {
-  options: ComboboxOption[];
-}
-
-function VirtualCombobox({ options }: VirtualComboboxProps) {
-  const [query, setQuery] = useState('');
-  const [open, setOpen] = useState(false);
-  const listRef = useRef<HTMLUListElement>(null);
-
-  const filtered = options.filter((opt) => opt.label.toLowerCase().includes(query.toLowerCase()));
-
-  const virtualizer = useVirtualizer({
-    count: filtered.length,
-    getScrollElement: () => listRef.current,
-    estimateSize: () => ITEM_HEIGHT,
-    overscan: 10,
-  });
-
-  return (
-    <div {...stylex.props(virtual.root)}>
-      <input
-        role="combobox"
-        aria-expanded={open}
-        aria-autocomplete="list"
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setOpen(true);
-        }}
-        onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
-        placeholder="Search…"
-      />
-      {open && filtered.length > 0 && (
-        <ul
-          ref={listRef}
-          role="listbox"
-          {...stylex.props(virtual.list)}
-          style={{ height: Math.min(filtered.length * ITEM_HEIGHT, 320) }}
-        >
-          {/* Total height spacer */}
-          <li
-            aria-hidden="true"
-            {...stylex.props(virtual.spacer)}
-            style={{ height: virtualizer.getTotalSize() }}
-          >
-            {virtualizer.getVirtualItems().map((vRow) => {
-              const opt = filtered[vRow.index];
-              return (
-                <div
-                  key={opt.value}
-                  role="option"
-                  aria-selected={false}
-                  {...stylex.props(virtual.option)}
-                  style={{ top: vRow.start }}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    setQuery(opt.label);
-                    setOpen(false);
-                  }}
-                >
-                  {opt.label}
-                </div>
-              );
-            })}
-          </li>
-        </ul>
-      )}
-    </div>
-  );
-}
-```
-
-> **Rule:** Virtualize when `options.length > 100`. For smaller lists, the built-in `<Combobox>` is optimal — the filtering is O(n) with no allocation overhead beyond string comparison.
+For smaller lists, the built-in `<Combobox>` is the right choice.
 
 ### Server-side filtering
 

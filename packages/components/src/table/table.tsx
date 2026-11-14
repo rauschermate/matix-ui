@@ -14,15 +14,15 @@ interface SxProps {
 
 // ── Table ──────────────────────────────────────────────────────────
 
-type TableHeaderVariant = 'default' | 'plain';
+type TableHeaderVariant = 'plain' | 'banded';
 
 interface TableProps
   extends Omit<HTMLAttributes<HTMLTableElement>, 'className' | 'style'>, SxProps {
   /** Draw a border and surface around the scroll container. Defaults to `true`. */
   contained?: boolean;
   /**
-   * `default`: small uppercase headers on a tinted band.
-   * `plain`: headers in the body font size and color, with no band.
+   * `plain` (default): headers in the body font size and color, with no band.
+   * `banded`: small uppercase headers on a tinted band.
    */
   headerVariant?: TableHeaderVariant;
   caption?: ReactNode;
@@ -30,7 +30,7 @@ interface TableProps
 
 export function Table({
   contained = true,
-  headerVariant = 'default',
+  headerVariant = 'plain',
   caption,
   sx: overrideSx,
   children,
@@ -43,7 +43,7 @@ export function Table({
         className={cx(
           props,
           styles.table,
-          headerVariant === 'plain' && styles.plainHeaders,
+          headerVariant === 'banded' && styles.bandedHeaders,
           overrideSx,
         )}
       >

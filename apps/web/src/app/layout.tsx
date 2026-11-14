@@ -54,6 +54,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <GlassRefractDefs />
         <LogoShadowDefs />
         <ToastProvider>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
           <SiteHeader />
           {children}
         </ToastProvider>

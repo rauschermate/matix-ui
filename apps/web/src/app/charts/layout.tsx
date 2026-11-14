@@ -6,7 +6,9 @@ export default function ChartsLayout({ children }: { children: React.ReactNode }
       <aside className="docs-sidebar">
         <ChartNav />
       </aside>
-      <main className="charts-main">{children}</main>
+      <main id="main" className="charts-main">
+        {children}
+      </main>
     </div>
   );
 }

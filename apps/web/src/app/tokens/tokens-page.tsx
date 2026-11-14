@@ -475,7 +475,7 @@ function ZIndexVisual({ cssVar }: { cssVar: string }) {
 
 export function TokensPage() {
   return (
-    <div className="tokens-page">
+    <main id="main" className="tokens-page">
       <header className="tokens-header">
         <h1>Design Tokens</h1>
         <p>
@@ -816,6 +816,6 @@ export function TokensPage() {
           </div>
         </section>
       </div>
-    </div>
+    </main>
   );
 }

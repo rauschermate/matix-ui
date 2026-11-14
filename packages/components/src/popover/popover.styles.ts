@@ -91,6 +91,7 @@ export const styles = stylex.create({
   },
 
   closeButtonFocusVisible: {
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     boxShadow: {
       default: null,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,

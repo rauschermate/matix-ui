@@ -42,16 +42,16 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
   },
 
-  plainHeaders: {
-    [HEAD_BG]: 'transparent',
-    [HEADER_COLOR]: colors.fgBase,
-    [HEADER_SIZE]: fontSize.sm,
-    [HEADER_CASE]: 'none',
-    [HEADER_TRACKING]: 'normal',
+  bandedHeaders: {
+    [HEAD_BG]: colors.bgSubtle,
+    [HEADER_COLOR]: colors.fgMuted,
+    [HEADER_SIZE]: fontSize.xs,
+    [HEADER_CASE]: 'uppercase',
+    [HEADER_TRACKING]: '0.05em',
   },
 
   thead: {
-    backgroundColor: `var(${HEAD_BG}, ${String(colors.bgSubtle)})`,
+    backgroundColor: `var(${HEAD_BG}, transparent)`,
   },
 
   th: {
@@ -59,10 +59,10 @@ export const styles = stylex.create({
     paddingInline: spacing['4'],
     textAlign: 'start',
     fontWeight: fontWeight.medium,
-    fontSize: `var(${HEADER_SIZE}, ${String(fontSize.xs)})`,
-    color: `var(${HEADER_COLOR}, ${String(colors.fgMuted)})`,
-    textTransform: `var(${HEADER_CASE}, uppercase)`,
-    letterSpacing: `var(${HEADER_TRACKING}, 0.05em)`,
+    fontSize: `var(${HEADER_SIZE}, ${String(fontSize.sm)})`,
+    color: `var(${HEADER_COLOR}, ${String(colors.fgBase)})`,
+    textTransform: `var(${HEADER_CASE}, none)`,
+    letterSpacing: `var(${HEADER_TRACKING}, normal)`,
     lineHeight: lineHeight.tight,
     whiteSpace: 'nowrap',
     borderBlockEndWidth: '1px',

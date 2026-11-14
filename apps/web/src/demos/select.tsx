@@ -11,7 +11,7 @@ import { layout } from './layout.styles';
 export function SelectDefault() {
   return (
     <div {...stylex.props(layout.w220)}>
-      <Select placeholder="Select a fruit...">
+      <Select aria-label="Fruit" placeholder="Select a fruit...">
         <SelectItem value="apple">Apple</SelectItem>
         <SelectItem value="banana">Banana</SelectItem>
         <SelectItem value="cherry">Cherry</SelectItem>
@@ -23,7 +23,7 @@ export function SelectDefault() {
 }
 export const SelectDefaultCode = `import { Select, SelectItem } from '@matix/components/select';
 
-<Select placeholder="Select a fruit...">
+<Select aria-label="Fruit" placeholder="Select a fruit...">
   <SelectItem value="apple">Apple</SelectItem>
   <SelectItem value="banana">Banana</SelectItem>
   <SelectItem value="cherry">Cherry</SelectItem>
@@ -34,7 +34,7 @@ export const SelectDefaultCode = `import { Select, SelectItem } from '@matix/com
 export function SelectGrouped() {
   return (
     <div {...stylex.props(layout.w220)}>
-      <Select placeholder="Select a framework...">
+      <Select aria-label="Framework" placeholder="Select a framework...">
         <SelectGroup label="Frontend">
           <SelectItem value="react">React</SelectItem>
           <SelectItem value="vue">Vue</SelectItem>
@@ -50,7 +50,7 @@ export function SelectGrouped() {
     </div>
   );
 }
-export const SelectGroupedCode = `<Select placeholder="Select a framework...">
+export const SelectGroupedCode = `<Select aria-label="Framework" placeholder="Select a framework...">
   <SelectGroup label="Frontend">
     <SelectItem value="react">React</SelectItem>
     <SelectItem value="vue">Vue</SelectItem>
@@ -67,14 +67,14 @@ export function SelectPosition() {
   return (
     <div {...stylex.props(layout.flex, layout.gap4, layout.wrap)}>
       <div {...stylex.props(layout.w220)}>
-        <Select placeholder="Align item (default)" position="align-item">
+        <Select aria-label="Align item" placeholder="Align item (default)" position="align-item">
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
           <SelectItem value="cherry">Cherry</SelectItem>
         </Select>
       </div>
       <div {...stylex.props(layout.w220)}>
-        <Select placeholder="Below trigger" position="below">
+        <Select aria-label="Below trigger" placeholder="Below trigger" position="below">
           <SelectItem value="apple">Apple</SelectItem>
           <SelectItem value="banana">Banana</SelectItem>
           <SelectItem value="cherry">Cherry</SelectItem>
@@ -83,8 +83,8 @@ export function SelectPosition() {
     </div>
   );
 }
-export const SelectPositionCode = `<Select position="align-item">…</Select>
-<Select position="below">…</Select>`;
+export const SelectPositionCode = `<Select aria-label="Align item" position="align-item">…</Select>
+<Select aria-label="Below trigger" position="below">…</Select>`;
 
 const sizeOptions = [
   { value: 'day', label: 'Today' },

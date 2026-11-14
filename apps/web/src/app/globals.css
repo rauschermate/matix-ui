@@ -94,7 +94,13 @@ html {
   background: var(--bg-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
@@ -1699,6 +1705,25 @@ h4 {
 }
 
 /* ── Utility ───────────────────────────────────────────────────────────────── */
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--bg-base);
+  color: var(--fg-base);
+  font-size: 14px;
+  font-weight: 500;
+  outline: 2px solid var(--ring);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
 
 .sr-only {
   position: absolute;

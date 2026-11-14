@@ -28,12 +28,12 @@ describe('Spinner', () => {
 
   it('has default accessible label', () => {
     render(<Spinner />);
-    expect(screen.getByRole('status').getAttribute('aria-label')).toBe('Loading\u2026');
+    expect(screen.getByRole('status')).toHaveTextContent('Loading\u2026');
   });
 
   it('accepts custom label', () => {
     render(<Spinner label="Please wait" />);
-    expect(screen.getByRole('status').getAttribute('aria-label')).toBe('Please wait');
+    expect(screen.getByRole('status')).toHaveTextContent('Please wait');
   });
 
   it('hides SVG from assistive technology', () => {

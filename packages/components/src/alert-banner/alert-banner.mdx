@@ -68,18 +68,22 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop          | Type                                          | Default  | Description                           |
-| ------------- | --------------------------------------------- | -------- | ------------------------------------- |
-| `variant`     | `'info' \| 'warning' \| 'error' \| 'success'` | `'info'` | Semantic color variant                |
-| `title`       | `ReactNode`                                   | —        | Banner heading                        |
-| `description` | `ReactNode`                                   | —        | Optional body text                    |
-| `children`    | `ReactNode`                                   | —        | Optional action slot (buttons, links) |
-| `sx`          | `StyleXStyles`                                | —        | StyleX style override                 |
+| Prop          | Type                                          | Default  | Description                                               |
+| ------------- | --------------------------------------------- | -------- | --------------------------------------------------------- |
+| `variant`     | `'info' \| 'warning' \| 'error' \| 'success'` | `'info'` | Semantic color variant                                    |
+| `title`       | `ReactNode`                                   | —        | Banner heading                                            |
+| `description` | `ReactNode`                                   | —        | Optional body text                                        |
+| `children`    | `ReactNode`                                   | —        | Optional action slot (buttons, links)                     |
+| `srLabel`     | `string`                                      | —        | Hidden text read before the title, for example "Warning:" |
+| `sx`          | `StyleXStyles`                                | —        | StyleX style override                                     |
+
+All other HTML attributes, such as `id` and `role`, go to the root element.
 
 ## Accessibility
 
 - The `error` variant renders with `role="alert"` so screen readers announce it immediately. All other variants (`info`, `warning`, `success`) render with `role="note"`.
-- The variant is communicated visually through color and icon — ensure the `title` text conveys the same meaning for assistive technology users.
+- The icon is decorative, so screen readers do not get the variant from it. Set `srLabel` (for example "Warning:"), or make the `title` say it.
+- A banner that appears after an action, such as "Payment received", is not announced with `role="note"`. Pass `role="status"` for it.
 - Interactive children (buttons, links) are reachable via normal tab order.
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

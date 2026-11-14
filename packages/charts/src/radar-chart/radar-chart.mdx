@@ -39,24 +39,25 @@ A lone series needs no legend — the surrounding heading names it.
 
 ## API Reference
 
-| Prop                 | Type                     | Default | Description                                                   |
-| -------------------- | ------------------------ | ------- | ------------------------------------------------------------- |
-| `categories`         | `readonly string[]`      | —       | Spoke labels, one per axis; fewer than 3 renders nothing      |
-| `series`             | `readonly RadarSeries[]` | —       | Series to plot; `data` aligns index-by-index with categories  |
-| `width`              | `number`                 | —       | Controlled layout width; enables deterministic SSR            |
-| `initialWidth`       | `number`                 | —       | SSR width hint replaced by client measurement                 |
-| `height`             | `number`                 | `280`   | SVG height in px — width is measured from the container       |
-| `max`                | `number`                 | —       | Outer axis value; defaults to a nice bound of the data max    |
-| `levels`             | `number`                 | `4`     | Concentric grid rings                                         |
-| `showGrid`           | `boolean`                | `true`  | Show the ring polygons and spoke lines                        |
-| `showCategoryLabels` | `boolean`                | `true`  | Show spoke labels; web radius adapts to their estimated width |
-| `showTooltip`        | `boolean`                | `true`  | Show the hover tooltip                                        |
-| `showLegend`         | `boolean`                | `true`  | Show the legend when there are 2+ series                      |
-| `animate`            | `boolean`                | `true`  | Webs bloom open from the center on mount                      |
-| `formatters`         | `ChartFormatters`        | —       | Format metric/series labels and values across every surface   |
-| `label`              | `string`                 | —       | Accessible name; defaults to the joined series labels         |
-| `showLabel`          | `boolean`                | `false` | Render `label` as a visible title above the plot              |
-| `sx`                 | `StyleXStyles`           | —       | StyleX style override                                         |
+| Prop                 | Type                     | Default | Description                                                          |
+| -------------------- | ------------------------ | ------- | -------------------------------------------------------------------- |
+| `categories`         | `readonly string[]`      | —       | Spoke labels, one per axis; fewer than 3 renders nothing             |
+| `series`             | `readonly RadarSeries[]` | —       | Series to plot; `data` aligns index-by-index with categories         |
+| `width`              | `number`                 | —       | Controlled layout width; enables deterministic SSR                   |
+| `initialWidth`       | `number`                 | —       | SSR width hint replaced by client measurement                        |
+| `height`             | `number`                 | `280`   | SVG height in px — width is measured from the container              |
+| `max`                | `number`                 | —       | Outer axis value; defaults to a nice bound of the data max           |
+| `levels`             | `number`                 | `4`     | Concentric grid rings                                                |
+| `showGrid`           | `boolean`                | `true`  | Show the ring polygons and spoke lines                               |
+| `showCategoryLabels` | `boolean`                | `true`  | Show spoke labels; web radius adapts to their estimated width        |
+| `showTooltip`        | `boolean`                | `true`  | Show the hover tooltip                                               |
+| `showLegend`         | `boolean`                | `true`  | Show the legend when there are 2+ series                             |
+| `animate`            | `boolean`                | `true`  | Webs bloom open from the center on mount                             |
+| `formatters`         | `ChartFormatters`        | —       | Format metric/series labels and values across every surface          |
+| `label`              | `string`                 | —       | Accessible name; defaults to the joined series labels                |
+| `labels`             | `ChartLabels`            | —       | Screen-reader text of the data table and the legend, for translation |
+| `showLabel`          | `boolean`                | `false` | Render `label` as a visible title above the plot                     |
+| `sx`                 | `StyleXStyles`           | —       | StyleX style override                                                |
 
 ### `RadarSeries`
 
@@ -72,7 +73,7 @@ Series arrays must match `categories.length`. Development builds warn with the s
 ## Accessibility
 
 - `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
-- Matrices up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Matrices up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. `labels` translates the table text and the legend name.
 - Grid, spoke, label, and mark elements remain `aria-hidden`; the chart is one image target and the table carries metric values.
 - The legend pairs every palette swatch with a text label; it does not claim a second visual encoding beyond color.
 - A `null` or negative value is treated as `0`: its vertex collapses to the center rather than inverting the spoke.

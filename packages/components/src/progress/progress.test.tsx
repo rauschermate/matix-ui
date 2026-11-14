@@ -61,4 +61,9 @@ describe('Progress', () => {
     render(<Progress aria-label="Loading" min={50} max={150} value={100} showValue />);
     expect(screen.getByText('50%')).toBeInTheDocument();
   });
+
+  it('announces the same percentage it shows', () => {
+    render(<Progress aria-label="Upload" min={50} max={150} value={100} showValue />);
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuetext', '50%');
+  });
 });

@@ -58,21 +58,25 @@ Pass `formatValue` to control how the selected date renders in the trigger.
 
 ## API Reference
 
-| Prop             | Type                           | Default         | Description                                            |
-| ---------------- | ------------------------------ | --------------- | ------------------------------------------------------ |
-| `value`          | `Date \| null`                 | —               | Controlled selected date                               |
-| `defaultValue`   | `Date \| null`                 | `null`          | Uncontrolled initial value                             |
-| `onValueChange`  | `(date: Date \| null) => void` | —               | Fires when a new day is picked                         |
-| `placeholder`    | `string`                       | `'Pick a date'` | Text when no date is selected                          |
-| `disabled`       | `boolean`                      | `false`         | Disable the trigger                                    |
-| `minDate`        | `Date`                         | —               | Earliest selectable date (inclusive)                   |
-| `maxDate`        | `Date`                         | —               | Latest selectable date (inclusive)                     |
-| `isDateDisabled` | `(date: Date) => boolean`      | —               | Disable arbitrary dates                                |
-| `weekStartsOn`   | `0 \| 1`                       | `0`             | `0` = Sunday, `1` = Monday                             |
-| `formatValue`    | `(date: Date) => string`       | —               | Custom formatter for the trigger label                 |
-| `aria-label`     | `string`                       | —               | Accessible label for the trigger                       |
-| `size`           | `'sm' \| 'md' \| 'lg'`         | `'md'`          | Trigger size, the same height as an Input of that size |
-| `sx`             | `StyleXStyles`                 | —               | StyleX override for the trigger                        |
+| Prop              | Type                                            | Default         | Description                                                                                                               |
+| ----------------- | ----------------------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `value`           | `Date \| null`                                  | —               | Controlled selected date                                                                                                  |
+| `defaultValue`    | `Date \| null`                                  | `null`          | Uncontrolled initial value                                                                                                |
+| `onValueChange`   | `(date: Date \| null) => void`                  | —               | Fires when a new day is picked                                                                                            |
+| `placeholder`     | `string`                                        | `'Pick a date'` | Text when no date is selected                                                                                             |
+| `disabled`        | `boolean`                                       | `false`         | Disable the trigger                                                                                                       |
+| `minDate`         | `Date`                                          | —               | Earliest selectable date (inclusive)                                                                                      |
+| `maxDate`         | `Date`                                          | —               | Latest selectable date (inclusive)                                                                                        |
+| `isDateDisabled`  | `(date: Date) => boolean`                       | —               | Disable arbitrary dates                                                                                                   |
+| `weekStartsOn`    | `0 \| 1`                                        | `0`             | `0` = Sunday, `1` = Monday                                                                                                |
+| `formatValue`     | `(date: Date) => string`                        | —               | Custom formatter for the trigger label                                                                                    |
+| `aria-label`      | `string`                                        | —               | Accessible label for the trigger                                                                                          |
+| `size`            | `'sm' \| 'md' \| 'lg'`                          | `'md'`          | Trigger size, the same height as an Input of that size                                                                    |
+| `aria-labelledby` | `string`                                        | —               | IDs of the label elements. The name keeps the selected date                                                               |
+| `labels`          | `{ previousMonth?, nextMonth?, popup?, grid? }` | —               | Screen-reader text, for translation. `popup` names the popup when there is no `aria-label`, and `grid` names the day grid |
+| `sx`              | `StyleXStyles`                                  | —               | StyleX override for the trigger                                                                                           |
+
+All other button attributes, such as `id` and `aria-describedby`, go to the trigger.
 
 ## Accessibility
 

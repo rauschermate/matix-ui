@@ -2,13 +2,18 @@
 
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
+import type { HTMLAttributes } from 'react';
 import { styles } from './avatar.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
 type AvatarSize = 'sm' | 'md' | 'lg';
 
-interface AvatarProps {
+interface AvatarProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  'className' | 'style' | 'children'
+> {
   /** Image source URL */
   src?: string;
   /**
@@ -46,14 +51,16 @@ export function Avatar({
   size = 'md',
   sx: overrideSx,
   fallbackSx,
+  ...props
 }: AvatarProps) {
   return (
     <span
+      {...props}
       // A role="img" without a name fails WCAG 1.1.1, so an unnamed avatar is decorative.
       role={alt ? 'img' : undefined}
       aria-label={alt || undefined}
       aria-hidden={alt ? undefined : true}
-      {...stylex.props(styles.root, styles[size], overrideSx)}
+      className={cx(props, styles.root, styles[size], overrideSx)}
     >
       {/* Fallback layer — always rendered, sits behind the image */}
       {fallback != null && (

@@ -9,7 +9,10 @@ import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface SliderProps extends Omit<SliderPrimitive.Root.Props, 'className'> {
+interface SliderProps
+  extends
+    Omit<SliderPrimitive.Root.Props, 'className'>,
+    Pick<SliderPrimitive.Thumb.Props, 'getAriaLabel' | 'getAriaValueText'> {
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -22,6 +25,10 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     // The accessible name belongs on the thumb's input, not the Root div.
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    'aria-valuetext': ariaValueText,
+    getAriaLabel,
+    getAriaValueText,
     ...props
   },
   ref,
@@ -49,6 +56,10 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             key={i}
             aria-label={ariaLabel}
             aria-labelledby={ariaLabelledBy}
+            aria-describedby={ariaDescribedBy}
+            aria-valuetext={ariaValueText}
+            getAriaLabel={getAriaLabel}
+            getAriaValueText={getAriaValueText}
             className={(state) =>
               stylex.props(styles.thumb, state.disabled && styles.thumbDisabled).className
             }

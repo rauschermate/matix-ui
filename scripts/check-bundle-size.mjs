@@ -13,7 +13,9 @@ const LIBRARY_BUDGET_PER_COMPONENT = 1.5 * 1024;
 const NON_COMPONENT_ENTRIES = new Set(['direction-provider']);
 
 // Documented exceptions to the 5KB default. Calendar rendering makes the date
-// pickers inherently heavier; ratchet these down, never up.
+// pickers inherently heavier. Toast carries its own close button, action
+// button, and the logical positions with an RTL swipe direction. Ratchet these
+// down, never up.
 // TODO: date-range-picker duplicates calendar logic instead of sharing the
 // calendar chunk — fixing that should bring it close to the default budget.
 const BUDGET_EXCEPTIONS = {
@@ -53,7 +55,9 @@ const CHART_MARGINAL_BUDGET = 5 * 1024;
 // The tsdown 0.21 -> 0.23 upgrade adds 0.42 KB of rolldown codegen on
 // unchanged source (measured one-variable: 36.37 -> 36.79 KB), so this is
 // 37 KB. That is toolchain output, not new product code.
-const CHARTS_TOTAL_BUDGET = 37 * 1024;
+// Translatable table and legend labels in every chart add 0.41 KB on top
+// (36.79 -> 37.20 KB) and move it to 37.5 KB.
+const CHARTS_TOTAL_BUDGET = 37.5 * 1024;
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 

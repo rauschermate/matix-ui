@@ -14,7 +14,7 @@ const INSTALL_CMD = 'bun add @matix/components';
 
 export default function HomePage() {
   return (
-    <main>
+    <main id="main">
       {/* Hero */}
       <section {...stylex.props(styles.hero)}>
         <Badge variant="outline" size="lg" icon={<StyleXIcon />} sx={styles.heroBadge}>

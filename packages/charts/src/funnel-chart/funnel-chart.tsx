@@ -3,9 +3,10 @@
 import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { formatChartCategory, formatChartValue } from '../core/format';
+import { formatChartCategory, formatChartValue, formatShare } from '../core/format';
 import type {
   ChartAccessibilityProps,
+  ChartLabels,
   ChartDatum,
   ChartFill,
   ChartFormatters,
@@ -100,6 +101,7 @@ export function FunnelChart({
   'aria-describedby': describedBy,
   accessibleData,
   formatters,
+  labels,
   sx,
 }: FunnelChartProps) {
   validateCategoricalData('FunnelChart', data);
@@ -112,7 +114,13 @@ export function FunnelChart({
     description,
     describedBy,
     accessibleData,
-    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel, formatters),
+    generatedData: categoricalAccessibleData(
+      data,
+      label ?? fallbackLabel,
+      formatters,
+      undefined,
+      labels,
+    ),
   });
 
   return (
@@ -124,6 +132,7 @@ export function FunnelChart({
       )}
       {width > 0 && (
         <FunnelChartInner
+          labels={labels}
           width={width}
           height={height}
           data={data}
@@ -156,6 +165,7 @@ interface FunnelChartInnerProps {
   labelledById?: string;
   describedById?: string;
   formatters?: ChartFormatters;
+  labels?: ChartLabels;
 }
 
 function FunnelChartInner({
@@ -171,6 +181,7 @@ function FunnelChartInner({
   labelledById,
   describedById,
   formatters,
+  labels,
 }: FunnelChartInnerProps) {
   const { marks, funnelAreaWidth } = useMemo(
     () => computeFunnel({ width, height, data, showLabels, formatters }),
@@ -272,17 +283,12 @@ function FunnelChartInner({
           />
         )}
       </PlotFrame>
-      {showLegend && <Legend series={legendSeries} />}
+      {showLegend && <Legend series={legendSeries} label={labels?.legend} />}
     </>
   );
 }
 
 // ── Layout ─────────────────────────────────────────────────────────
-
-function formatShare(share: number): string {
-  const pct = share * 100;
-  return `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`;
-}
 
 // Deterministic character-width estimate — see internal/layout.ts's
 // CHAR_WIDTH for why a DOM measure is avoided (forces pre-paint layout).

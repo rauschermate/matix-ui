@@ -7,6 +7,7 @@ import * as stylex from '@stylexjs/stylex';
 const SIZE = 'var(--mtx-arrow-size, 8px)';
 const BORDER = 'var(--mtx-arrow-border, 0px)';
 const OUTSET = `calc(-1 * (${SIZE} + ${BORDER}))`;
+const RTL = ':is([dir="rtl"], [dir="rtl"] *)';
 
 export const styles = stylex.create({
   root: {
@@ -25,6 +26,8 @@ export const styles = stylex.create({
   bottom: { top: OUTSET },
   left: { right: OUTSET },
   right: { left: OUTSET },
+  inlineStart: { insetInlineEnd: OUTSET },
+  inlineEnd: { insetInlineStart: OUTSET },
 
   tip: {
     position: 'absolute',
@@ -37,4 +40,7 @@ export const styles = stylex.create({
   tipBottom: { top: '100%', left: '50%' },
   tipLeft: { top: '50%', left: '0%' },
   tipRight: { top: '50%', left: '100%' },
+  // The tip transform is physical, so the logical sides flip `left` by direction.
+  tipInlineStart: { top: '50%', left: { default: '0%', [RTL]: '100%' } },
+  tipInlineEnd: { top: '50%', left: { default: '100%', [RTL]: '0%' } },
 });

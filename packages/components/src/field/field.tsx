@@ -66,10 +66,12 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
           {description}
         </FieldPrimitive.Description>
       )}
-      {error != null && (
+      {error != null ? (
         <FieldPrimitive.Error match className={stylex.props(styles.error, errorSx).className}>
           {error}
         </FieldPrimitive.Error>
+      ) : (
+        <FieldPrimitive.Error className={stylex.props(styles.error, errorSx).className} />
       )}
     </FieldPrimitive.Root>
   );

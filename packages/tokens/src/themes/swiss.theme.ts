@@ -29,35 +29,36 @@ import { colors } from '../colors.stylex';
 import { surface } from '../surface.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
+const HC = '@media (forced-colors: active)';
 
 export const swissCharts: Theme<typeof charts> = stylex.createTheme(charts, {
-  series1: { default: '#2a78d6', [DARK]: '#3987e5' },
-  series2: { default: '#1baf7a', [DARK]: '#199e70' },
-  series3: { default: '#eda100', [DARK]: '#c98500' },
-  series4: '#008300',
-  series5: { default: '#4a3aa7', [DARK]: '#9085e9' },
-  series6: { default: '#e34948', [DARK]: '#e66767' },
-  series7: { default: '#e87ba4', [DARK]: '#d55181' },
-  series8: { default: '#eb6834', [DARK]: '#d95926' },
+  series1: { default: '#2a78d6', [DARK]: '#3987e5', [HC]: 'CanvasText' },
+  series2: { default: '#1baf7a', [DARK]: '#199e70', [HC]: 'LinkText' },
+  series3: { default: '#eda100', [DARK]: '#c98500', [HC]: 'Highlight' },
+  series4: { default: '#008300', [HC]: 'GrayText' },
+  series5: { default: '#4a3aa7', [DARK]: '#9085e9', [HC]: 'CanvasText' },
+  series6: { default: '#e34948', [DARK]: '#e66767', [HC]: 'LinkText' },
+  series7: { default: '#e87ba4', [DARK]: '#d55181', [HC]: 'Highlight' },
+  series8: { default: '#eb6834', [DARK]: '#d95926', [HC]: 'GrayText' },
 });
 
 export const swissColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  primary: { default: '#18181b', [DARK]: '#fafafa' },
-  onPrimary: { default: '#fafafa', [DARK]: '#09090b' },
-  primaryHover: { default: '#3f3f46', [DARK]: '#e4e4e7' },
-  primaryActive: { default: '#52525b', [DARK]: '#d4d4d8' },
-  bgBase: { default: '#ffffff', [DARK]: '#09090b' },
-  bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b' },
-  fgBase: { default: '#09090b', [DARK]: '#fafafa' },
-  fgMuted: { default: '#71717a', [DARK]: '#a1a1aa' },
-  border: { default: '#e4e4e7', [DARK]: '#27272a' },
+  primary: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
+  onPrimary: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'HighlightText' },
+  primaryHover: { default: '#3f3f46', [DARK]: '#e4e4e7', [HC]: 'Highlight' },
+  primaryActive: { default: '#52525b', [DARK]: '#d4d4d8', [HC]: 'Highlight' },
+  bgBase: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'Canvas' },
+  fgBase: { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
+  fgMuted: { default: '#71717a', [DARK]: '#a1a1aa', [HC]: 'CanvasText' },
+  border: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
 });
 
 export const swissSurface: Theme<typeof surface> = stylex.createTheme(surface, {
-  bg: { default: '#ffffff', [DARK]: '#09090b' },
-  bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b' },
+  bg: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas' },
+  bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'Canvas' },
   blur: 'none',
-  borderColor: { default: '#e4e4e7', [DARK]: '#27272a' },
+  borderColor: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
   borderWidth: '1px',
   shadow: 'none',
   innerGlow: 'none',

@@ -6,13 +6,13 @@ import { DateRangePicker } from './date-range-picker';
 describe('DateRangePicker', () => {
   it('renders trigger with placeholder', () => {
     render(<DateRangePicker aria-label="Date range" placeholder="Pick dates" />);
-    expect(screen.getByRole('button', { name: 'Date range' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Date range/ })).toBeInTheDocument();
     expect(screen.getByText('Pick dates')).toBeInTheDocument();
   });
 
   it('opens a range calendar on click', async () => {
     const { user } = render(<DateRangePicker aria-label="Date range" />);
-    await user.click(screen.getByRole('button', { name: 'Date range' }));
+    await user.click(screen.getByRole('button', { name: /^Date range/ }));
     expect(await screen.findByRole('grid')).toBeInTheDocument();
   });
 
@@ -25,7 +25,7 @@ describe('DateRangePicker', () => {
         onValueChange={onValueChange}
       />,
     );
-    await user.click(screen.getByRole('button', { name: 'Date range' }));
+    await user.click(screen.getByRole('button', { name: /^Date range/ }));
     await screen.findByRole('grid');
     await user.click(screen.getByText('15'));
     expect(onValueChange).toHaveBeenCalled();
@@ -38,14 +38,14 @@ describe('DateRangePicker', () => {
 
   it('has no accessibility violations when open', async () => {
     const { container, user } = render(<DateRangePicker aria-label="Date range" />);
-    await user.click(screen.getByRole('button', { name: 'Date range' }));
+    await user.click(screen.getByRole('button', { name: /^Date range/ }));
     await screen.findByRole('grid');
     expect(await runAxe(container)).toHaveNoViolations();
   });
 
   it('wraps gridcells in rows', async () => {
     const { user } = render(<DateRangePicker aria-label="Date range" />);
-    await user.click(screen.getByRole('button', { name: 'Date range' }));
+    await user.click(screen.getByRole('button', { name: /^Date range/ }));
     const grid = await screen.findByRole('grid');
     for (const cell of within(grid).getAllByRole('gridcell')) {
       expect(cell.parentElement).toHaveAttribute('role', 'row');
@@ -59,7 +59,7 @@ describe('DateRangePicker', () => {
         defaultValue={{ from: new Date(2026, 5, 10), to: null }}
       />,
     );
-    await user.click(screen.getByRole('button', { name: 'Date range' }));
+    await user.click(screen.getByRole('button', { name: /^Date range/ }));
     const grid = await screen.findByRole('grid');
     const start = within(grid).getByRole('gridcell', { selected: true });
     start.focus();
@@ -74,7 +74,7 @@ describe('DateRangePicker', () => {
         defaultValue={{ from: new Date(2026, 0, 31), to: null }}
       />,
     );
-    await user.click(screen.getByRole('button', { name: 'Date range' }));
+    await user.click(screen.getByRole('button', { name: /^Date range/ }));
     const grid = await screen.findByRole('grid');
     await user.click(screen.getByRole('button', { name: 'Next month' }));
     const tabbable = within(grid)

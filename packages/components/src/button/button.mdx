@@ -137,6 +137,7 @@ All other props are forwarded to the underlying `<button>` element.
 - With a link in `render`, it renders that link with no `role`, so assistive tech announces a link, not a button.
 - Disabled state applies `aria-disabled` and prevents all pointer and keyboard interaction.
 - Focus ring is visible only on keyboard navigation (`:focus-visible`) — never on mouse click.
+- The `xs` size is 22 px high, under the 24 px target size of WCAG 2.5.8. It passes when each target has 24 px of room: put at least 2 px between adjacent `xs` buttons, and use `sm` or larger for dense touch layouts.
 - In forced colors mode (Windows contrast themes), solid and destructive buttons keep the system Highlight colours, and the focus ring shows as a system-colour outline.
 - Inherits all Base UI Button accessibility behaviors, including ARIA role and keyboard handling.
 

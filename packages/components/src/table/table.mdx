@@ -148,12 +148,12 @@ Use the `selected` prop to highlight rows.
 </Table>
 ```
 
-## Plain Headers
+## Banded Headers
 
-By default, headers are small uppercase labels on a tinted band. Set `headerVariant="plain"` for headers in the body font size and color, with no band.
+By default, headers use the body font size and color, with no band. Set `headerVariant="banded"` for small uppercase headers on a tinted band.
 
-```tsx live=plain-headers
-<Table headerVariant="plain" contained={false}>
+```tsx live=banded-headers
+<Table headerVariant="banded" contained={false}>
   <Table.Head>
     <Table.Row hoverable={false}>
       <Table.Header>Invoice</Table.Header>
@@ -204,13 +204,13 @@ const custom = stylex.create({
 
 ### Table
 
-| Prop            | Type                   | Default     | Description                                                                         |
-| --------------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------- |
-| `contained`     | `boolean`              | `true`      | Draws a border, a surface, and rounded corners around the scroll container          |
-| `headerVariant` | `'default' \| 'plain'` | `'default'` | `plain` removes the uppercase, the letter spacing, and the tinted band from headers |
-| `caption`       | `ReactNode`            | —           | Table caption for accessibility                                                     |
-| `sx`            | `StyleXStyles`         | —           | StyleX style override                                                               |
-| `children`      | `ReactNode`            | —           | Table sections (Head, Body, Foot)                                                   |
+| Prop            | Type                  | Default   | Description                                                                     |
+| --------------- | --------------------- | --------- | ------------------------------------------------------------------------------- |
+| `contained`     | `boolean`             | `true`    | Draws a border, a surface, and rounded corners around the scroll container      |
+| `headerVariant` | `'plain' \| 'banded'` | `'plain'` | `banded` adds the uppercase, the letter spacing, and the tinted band to headers |
+| `caption`       | `ReactNode`           | —         | Table caption for accessibility                                                 |
+| `sx`            | `StyleXStyles`        | —         | StyleX style override                                                           |
+| `children`      | `ReactNode`           | —         | Table sections (Head, Body, Foot)                                               |
 
 ### Table.Row
 
@@ -224,11 +224,11 @@ const custom = stylex.create({
 
 ### Table.Header
 
-| Prop       | Type           | Default | Description                                               |
-| ---------- | -------------- | ------- | --------------------------------------------------------- |
-| `sortable` | `boolean`      | `false` | Renders a sort indicator and makes the header interactive |
-| `sx`       | `StyleXStyles` | —       | StyleX style override                                     |
-| `children` | `ReactNode`    | —       | Header label                                              |
+| Prop       | Type           | Default | Description                                                                          |
+| ---------- | -------------- | ------- | ------------------------------------------------------------------------------------ |
+| `sortable` | `boolean`      | `false` | Visual only: pointer cursor and hover color. Add the button and `aria-sort` yourself |
+| `sx`       | `StyleXStyles` | —       | StyleX style override                                                                |
+| `children` | `ReactNode`    | —       | Header label                                                                         |
 
 ### Table.Cell
 
@@ -248,7 +248,7 @@ Semantic wrappers (`<thead>`, `<tbody>`, `<tfoot>`). Accept `children` and `sx`.
 
 - Renders semantic `<table>`, `<thead>`, `<tbody>`, `<tfoot>`, `<tr>`, `<th>`, and `<td>` elements.
 - When `caption` is provided, it renders a `<caption>` element for screen readers.
-- `Table.Header` with `sortable` includes `aria-sort` to communicate the current sort direction.
-- Selected rows apply `aria-selected="true"`.
+- `sortable` on `Table.Header` is visual only. For a sortable column, put a `<button>` inside the header and set `aria-sort` on `Table.Header`. `DataTable` does this for you.
+- `selected` on `Table.Row` is a visual tint. Screen readers ignore `aria-selected` on rows of a static table, so give each row a labelled `Checkbox` (for example "Select row Ada Lovelace").
 
 This is an RSC-safe component — it ships no JavaScript to the browser.

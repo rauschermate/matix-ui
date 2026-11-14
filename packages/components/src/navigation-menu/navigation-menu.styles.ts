@@ -75,7 +75,7 @@ export const styles = stylex.create({
     width: '12px',
     height: '12px',
     transitionProperty: 'transform',
-    transitionDuration: motion.durationFast,
+    transitionDuration: { default: motion.durationFast, [NO_MOTION]: '0s' },
     transitionTimingFunction: motion.easingDefault,
   },
 
@@ -142,7 +142,7 @@ export const styles = stylex.create({
     position: 'relative',
     overflow: 'hidden',
     transitionProperty: 'width, height',
-    transitionDuration: motion.durationNormal,
+    transitionDuration: { default: motion.durationNormal, [NO_MOTION]: '0s' },
     transitionTimingFunction: motion.easingDefault,
   },
 

@@ -75,6 +75,7 @@ export function LineChart(props: LineChartProps) {
       props.series,
       props.label ?? fallbackLabel,
       props.formatters,
+      props.labels,
     ),
   });
   return (
@@ -115,6 +116,7 @@ function LineChartInner({
   labelledById,
   describedById,
   formatters,
+  labels,
 }: LineChartProps & {
   width: number;
   ariaLabel?: string;
@@ -214,7 +216,7 @@ function LineChartInner({
 
         {showTooltip && hover && <HoverTooltip hover={hover} plot={plot} containerWidth={width} />}
       </PlotFrame>
-      {showLegend && <Legend series={legendSeries} />}
+      {showLegend && <Legend series={legendSeries} label={labels?.legend} />}
     </>
   );
 }

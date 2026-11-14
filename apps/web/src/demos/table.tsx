@@ -69,10 +69,10 @@ export const TableDefaultCode = `import { Table } from '@matix/components/table'
   </Table.Body>
 </Table>`;
 
-export function TablePlainHeaders() {
+export function TableBandedHeaders() {
   return (
     <div {...stylex.props(layout.wFull, layout.maxW600)}>
-      <Table headerVariant="plain" contained={false}>
+      <Table headerVariant="banded" contained={false}>
         <Table.Head>
           <Table.Row hoverable={false}>
             <Table.Header>Invoice</Table.Header>
@@ -96,7 +96,7 @@ export function TablePlainHeaders() {
     </div>
   );
 }
-export const TablePlainHeadersCode = `<Table headerVariant="plain" contained={false}>
+export const TableBandedHeadersCode = `<Table headerVariant="banded" contained={false}>
   <Table.Head>
     <Table.Row hoverable={false}>
       <Table.Header>Invoice</Table.Header>

@@ -32,6 +32,11 @@ interface ComboboxProps extends Omit<
   emptyMessage?: ReactNode;
   /** Disable the entire combobox (input + toggle + listbox) */
   disabled?: boolean;
+  /** Screen-reader text, for translation */
+  labels?: {
+    /** Name of the button that opens the list. Default "Show options" */
+    trigger?: string;
+  };
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -48,6 +53,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     placeholder = 'Search…',
     emptyMessage = 'No options found.',
     disabled = false,
+    labels,
     sx: overrideSx,
     ...inputProps
   },
@@ -88,7 +94,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
           }
         />
         <ComboboxPrimitive.Trigger
-          aria-label="Show options"
+          aria-label={labels?.trigger ?? 'Show options'}
           tabIndex={-1}
           className={(state) =>
             stylex.props(

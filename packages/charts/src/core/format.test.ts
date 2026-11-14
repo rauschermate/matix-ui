@@ -8,6 +8,7 @@ import {
   formatTimeTick,
   formatTimeValue,
   formatValue,
+  formatShare,
 } from './format';
 
 describe('formatTickValue', () => {
@@ -96,5 +97,18 @@ describe('formatTimeTick / formatTimeValue', () => {
   it('tooltip values always include the date', () => {
     expect(formatTimeValue(t, 'hour')).toContain('2026');
     expect(formatTimeValue(t, 'day')).toContain('2026');
+  });
+});
+
+describe('formatShare', () => {
+  it('formats a share as a locale percent', () => {
+    const percent = (digits: number, value: number) =>
+      new Intl.NumberFormat(undefined, {
+        style: 'percent',
+        minimumFractionDigits: digits,
+        maximumFractionDigits: digits,
+      }).format(value);
+    expect(formatShare(0.075)).toBe(percent(1, 0.075));
+    expect(formatShare(0.6)).toBe(percent(0, 0.6));
   });
 });

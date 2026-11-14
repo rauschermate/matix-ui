@@ -9,6 +9,7 @@ import { hooks } from '@matix/tokens/hooks.stylex';
 import { surface } from '@matix/tokens/surface.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
+const RTL = ':is([dir="rtl"], [dir="rtl"] *)';
 
 // ── Keyframes ───────────────────────────────────────────────────────
 // Separate in/out keyframes per side. Base UI toggles `data-ending-style`
@@ -110,6 +111,28 @@ export const styles = stylex.create({
     borderTopLeftRadius: radii.lg,
     borderBottomLeftRadius: radii.lg,
   },
+  sideStart: {
+    top: '0px',
+    insetInlineStart: '0px',
+    bottom: '0px',
+    width: '100%',
+    maxWidth: '360px',
+    borderWidth: '0px',
+    borderInlineEndWidth: '1px',
+    borderStartEndRadius: radii.lg,
+    borderEndEndRadius: radii.lg,
+  },
+  sideEnd: {
+    top: '0px',
+    insetInlineEnd: '0px',
+    bottom: '0px',
+    width: '100%',
+    maxWidth: '360px',
+    borderWidth: '0px',
+    borderInlineStartWidth: '1px',
+    borderStartStartRadius: radii.lg,
+    borderEndStartRadius: radii.lg,
+  },
   sideTop: {
     top: '0px',
     left: '0px',
@@ -163,7 +186,7 @@ export const styles = stylex.create({
     padding: 0,
     borderRadius: radii.md,
     cursor: 'pointer',
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     backgroundColor: {
       default: 'transparent',
       ':hover': colors.bgSubtle,
@@ -224,6 +247,41 @@ export const overlayAnimations = stylex.create({
     ':is([data-ending-style])': {
       animationName: {
         default: slideOutRight,
+        [NO_MOTION]: 'none',
+      },
+    },
+  },
+  // The keyframes move along the physical x axis, so RTL swaps them.
+  popupStart: {
+    animationName: {
+      default: slideInLeft,
+      [RTL]: { default: slideInRight, [NO_MOTION]: 'none' },
+      [NO_MOTION]: 'none',
+    },
+    animationDuration: motion.durationNormal,
+    animationTimingFunction: motion.easingDefault,
+    animationFillMode: 'both',
+    ':is([data-ending-style])': {
+      animationName: {
+        default: slideOutLeft,
+        [RTL]: { default: slideOutRight, [NO_MOTION]: 'none' },
+        [NO_MOTION]: 'none',
+      },
+    },
+  },
+  popupEnd: {
+    animationName: {
+      default: slideInRight,
+      [RTL]: { default: slideInLeft, [NO_MOTION]: 'none' },
+      [NO_MOTION]: 'none',
+    },
+    animationDuration: motion.durationNormal,
+    animationTimingFunction: motion.easingDefault,
+    animationFillMode: 'both',
+    ':is([data-ending-style])': {
+      animationName: {
+        default: slideOutRight,
+        [RTL]: { default: slideOutLeft, [NO_MOTION]: 'none' },
         [NO_MOTION]: 'none',
       },
     },

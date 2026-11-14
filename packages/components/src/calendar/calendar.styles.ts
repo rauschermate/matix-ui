@@ -53,7 +53,8 @@ export const styles = stylex.create({
     },
     color: colors.fgMuted,
     cursor: 'pointer',
-    outline: 'none',
+    // Forced colors drops the box-shadow ring and paints the transparent outline instead.
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     transitionProperty: 'background-color, color',
     transitionDuration: '100ms',
     transitionTimingFunction: 'ease',
@@ -113,7 +114,7 @@ export const styles = stylex.create({
     color: colors.fgBase,
     fontSize: fontSize.sm,
     cursor: 'pointer',
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     padding: '0px',
     transitionProperty: 'background-color, color',
     transitionDuration: '100ms',
@@ -133,7 +134,9 @@ export const styles = stylex.create({
     color: colors.primary,
   },
 
+  // Opts out of the forced-colors backplate, which hides HighlightText. See Button.
   cellSelected: {
+    forcedColorAdjust: 'none',
     backgroundColor: {
       default: colors.primary,
       ':hover': colors.primaryHover,

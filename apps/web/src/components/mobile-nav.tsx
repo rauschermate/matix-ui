@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, ChevronRight, ChevronLeft, Sun, Moon, Check } from 'lucide-react';
@@ -8,6 +8,7 @@ import { IconButton } from '@matix/components/icon-button';
 import { Button } from '@matix/components/button';
 import { Drawer } from '@matix/components/drawer';
 import { useSiteTheme } from '@/lib/use-site-theme';
+import { useAppearance } from '@/lib/use-appearance';
 import { CHARTS } from './charts-playground/chart-nav';
 import { styles } from './mobile-nav.styles';
 import { TopNavSearch } from './top-nav-search';
@@ -15,7 +16,6 @@ import type { DocCategory } from '@/lib/get-docs';
 import type { SearchEntry } from '@/lib/search-index';
 
 type Level = 'root' | 'components' | 'charts';
-type Appearance = 'light' | 'dark';
 
 export function MobileNav({
   categories,
@@ -28,18 +28,22 @@ export function MobileNav({
   const [open, setOpen] = useState(false);
   const [level, setLevel] = useState<Level>('root');
   const { themeId, setTheme, themes } = useSiteTheme();
-  const [appearance, setAppearance] = useState<Appearance>('light');
+  const [appearance, setAppearanceMode] = useAppearance();
+  const previousLevel = useRef<Level>('root');
+  const backRef = useRef<HTMLButtonElement>(null);
+  const componentsRef = useRef<HTMLButtonElement>(null);
+  const chartsRef = useRef<HTMLButtonElement>(null);
 
+  // A level switch unmounts the button that had focus. Move focus to the
+  // matching control of the new level, so keyboard users keep their place.
   useEffect(() => {
-    const stored = localStorage.getItem('appearance') as Appearance | null;
-    setAppearance(
-      stored === 'dark' || stored === 'light'
-        ? stored
-        : window.matchMedia('(prefers-color-scheme: dark)').matches
-          ? 'dark'
-          : 'light',
-    );
-  }, []);
+    const from = previousLevel.current;
+    previousLevel.current = level;
+    if (from === level || !open) return;
+    if (level !== 'root') backRef.current?.focus();
+    else if (from === 'components') componentsRef.current?.focus();
+    else chartsRef.current?.focus();
+  }, [level, open]);
 
   useEffect(() => {
     setOpen(false);
@@ -49,11 +53,7 @@ export function MobileNav({
     if (!open) setLevel('root');
   }, [open]);
 
-  function setAppearanceMode(next: Appearance) {
-    setAppearance(next);
-    document.documentElement.setAttribute('data-appearance', next);
-    localStorage.setItem('appearance', next);
-  }
+  const current = (href: string) => (pathname === href ? 'page' : undefined);
 
   return (
     <Drawer.Root open={open} onOpenChange={setOpen}>
@@ -64,8 +64,8 @@ export function MobileNav({
       </Drawer.Trigger>
       <Drawer.Portal>
         <Drawer.Backdrop />
-        <Drawer.Popup side="left">
-          <div className="mobile-nav-panel">
+        <Drawer.Popup side="left" aria-label="Navigation">
+          <nav className="mobile-nav-panel" aria-label="Site">
             {level === 'root' ? (
               <>
                 <div className="mobile-nav-search">
@@ -74,6 +74,7 @@ export function MobileNav({
                 <ul className="mobile-nav-list">
                   <li>
                     <Button
+                      ref={componentsRef}
                       variant="ghost"
                       size="sm"
                       sx={styles.navRowButton}
@@ -84,12 +85,17 @@ export function MobileNav({
                     </Button>
                   </li>
                   <li>
-                    <Link href="/tokens" className="mobile-nav-row">
+                    <Link
+                      href="/tokens"
+                      className="mobile-nav-row"
+                      aria-current={current('/tokens')}
+                    >
                       Tokens
                     </Link>
                   </li>
                   <li>
                     <Button
+                      ref={chartsRef}
                       variant="ghost"
                       size="sm"
                       sx={styles.navRowButton}
@@ -100,12 +106,20 @@ export function MobileNav({
                     </Button>
                   </li>
                   <li>
-                    <Link href="/blocks" className="mobile-nav-row">
+                    <Link
+                      href="/blocks"
+                      className="mobile-nav-row"
+                      aria-current={current('/blocks')}
+                    >
                       Blocks
                     </Link>
                   </li>
                   <li>
-                    <Link href="/customize" className="mobile-nav-row">
+                    <Link
+                      href="/customize"
+                      className="mobile-nav-row"
+                      aria-current={current('/customize')}
+                    >
                       Customize
                     </Link>
                   </li>
@@ -173,6 +187,7 @@ export function MobileNav({
             ) : level === 'charts' ? (
               <>
                 <Button
+                  ref={backRef}
                   variant="ghost"
                   size="sm"
                   sx={styles.backButton}
@@ -186,7 +201,11 @@ export function MobileNav({
                   <ul className="mobile-nav-list">
                     {CHARTS.map((chart) => (
                       <li key={chart.href}>
-                        <Link href={chart.href} className="mobile-nav-row">
+                        <Link
+                          href={chart.href}
+                          className="mobile-nav-row"
+                          aria-current={current(chart.href)}
+                        >
                           <span>{chart.label}</span>
                         </Link>
                       </li>
@@ -197,6 +216,7 @@ export function MobileNav({
             ) : (
               <>
                 <Button
+                  ref={backRef}
                   variant="ghost"
                   size="sm"
                   sx={styles.backButton}
@@ -211,7 +231,11 @@ export function MobileNav({
                     <ul className="mobile-nav-list">
                       {category.components.map((doc) => (
                         <li key={doc.slug}>
-                          <Link href={`/docs/${doc.slug}`} className="mobile-nav-row">
+                          <Link
+                            href={`/docs/${doc.slug}`}
+                            className="mobile-nav-row"
+                            aria-current={current(`/docs/${doc.slug}`)}
+                          >
                             <span>{doc.title}</span>
                           </Link>
                         </li>
@@ -221,7 +245,7 @@ export function MobileNav({
                 ))}
               </>
             )}
-          </div>
+          </nav>
         </Drawer.Popup>
       </Drawer.Portal>
     </Drawer.Root>

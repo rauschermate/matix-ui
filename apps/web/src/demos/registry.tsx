@@ -337,7 +337,12 @@ import { KbdDefault, KbdDefaultCode } from './kbd';
 import { CodeDefault, CodeDefaultCode } from './code';
 
 // ── Table ───────────────────────────────────────────────────────────────────
-import { TableDefault, TableDefaultCode, TablePlainHeaders, TablePlainHeadersCode } from './table';
+import {
+  TableDefault,
+  TableDefaultCode,
+  TableBandedHeaders,
+  TableBandedHeadersCode,
+} from './table';
 
 // ── Data Table ──────────────────────────────────────────────────────────────
 import {
@@ -365,6 +370,14 @@ import {
 
 // ── Field ───────────────────────────────────────────────────────────────────
 import { FieldDefault, FieldDefaultCode, FieldWithError, FieldWithErrorCode } from './field';
+
+// ── Fieldset ────────────────────────────────────────────────────────────────
+import {
+  FieldsetDefault,
+  FieldsetDefaultCode,
+  FieldsetCheckboxes,
+  FieldsetCheckboxesCode,
+} from './fieldset';
 
 // ── Form ────────────────────────────────────────────────────────────────────
 import { FormDefault, FormDefaultCode } from './form';
@@ -767,10 +780,10 @@ export const demoRegistry: Record<string, Demo[]> = {
   table: [
     { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },
     {
-      name: 'plain-headers',
-      title: 'Plain Headers',
-      component: TablePlainHeaders,
-      code: TablePlainHeadersCode,
+      name: 'banded-headers',
+      title: 'Banded Headers',
+      component: TableBandedHeaders,
+      code: TableBandedHeadersCode,
     },
   ],
   'data-table': [
@@ -807,6 +820,15 @@ export const demoRegistry: Record<string, Demo[]> = {
   field: [
     { name: 'default', title: 'Usage', component: FieldDefault, code: FieldDefaultCode },
     { name: 'error', title: 'With Error', component: FieldWithError, code: FieldWithErrorCode },
+  ],
+  fieldset: [
+    { name: 'default', title: 'Usage', component: FieldsetDefault, code: FieldsetDefaultCode },
+    {
+      name: 'checkboxes',
+      title: 'Checkboxes',
+      component: FieldsetCheckboxes,
+      code: FieldsetCheckboxesCode,
+    },
   ],
   form: [
     {

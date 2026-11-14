@@ -165,7 +165,8 @@ function parseBlocks(source: string, slug: string): ParsedBlocks {
     // Headings (h1–h4). Track h2/h3 for demo matching.
     const heading = line.match(/^(#{1,4})\s+(.+)$/);
     if (heading) {
-      const level = heading[1].length;
+      // The page template renders the only <h1>.
+      const level = Math.max(heading[1].length, 2);
       const text = heading[2].trim();
       if (level === 2 || level === 3) currentHeading = text;
       const id = slugify(text);
@@ -287,7 +288,7 @@ function StaticCode({ code, lang }: { code: string; lang: string }) {
   const html = highlight(code, lang);
   return (
     <div className="md-code-block">
-      <Code.Block sx={codeBlockStyles.block}>
+      <Code.Block sx={codeBlockStyles.block} tabIndex={0}>
         <span dangerouslySetInnerHTML={{ __html: html }} />
       </Code.Block>
       <CopyButton text={code} />

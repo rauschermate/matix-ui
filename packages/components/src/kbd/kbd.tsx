@@ -13,11 +13,16 @@ interface KbdProps extends Omit<HTMLAttributes<HTMLElement>, 'className' | 'styl
   sx?: StyleXStyles;
 }
 
-interface KbdGroupProps {
+interface KbdGroupProps extends Omit<
+  HTMLAttributes<HTMLSpanElement>,
+  'className' | 'style' | 'children'
+> {
   /** Array of key names to display as a chord (e.g. ['⌘', 'K']) */
   keys: string[];
   /** Separator character between keys. Defaults to '+' */
   separator?: string;
+  /** Spoken name of the chord, for example "Command K". Symbol keys read badly without it. */
+  label?: string;
   sx?: StyleXStyles;
 }
 
@@ -33,11 +38,16 @@ export function Kbd({ children, sx: overrideSx, ...props }: KbdProps) {
 
 // ── Kbd.Group — renders a chord like ⌘ + K ───────────────────────
 
-function KbdGroup({ keys, separator = '+', sx: overrideSx }: KbdGroupProps) {
+function KbdGroup({ keys, separator = '+', label, sx: overrideSx, ...props }: KbdGroupProps) {
   return (
-    <span {...stylex.props(styles.group, overrideSx)}>
+    <span {...props} className={cx(props, styles.group, overrideSx)}>
+      {label != null && <span {...stylex.props(styles.label)}>{label}</span>}
       {keys.map((key, i) => (
-        <span key={i} {...stylex.props(styles.group)}>
+        <span
+          key={i}
+          aria-hidden={label != null ? true : undefined}
+          {...stylex.props(styles.group)}
+        >
           {i > 0 && (
             <span {...stylex.props(styles.separator)} aria-hidden="true">
               {separator}

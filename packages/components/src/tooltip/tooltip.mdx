@@ -143,9 +143,10 @@ All sub-components forward additional props to their underlying Base UI elements
 
 ## Accessibility
 
-- Built on Base UI `Tooltip` -- full WAI-ARIA tooltip pattern.
-- The tooltip is associated with the trigger via `aria-describedby`.
+- Built on Base UI `Tooltip`.
+- The tooltip is visual only. Screen readers do not announce it. Give the trigger its own accessible name, for example `aria-label` on an `IconButton`.
 - Shows on hover and focus, hides on blur and pointer leave.
+- The pointer can move onto the tooltip without closing it (WCAG 1.4.13).
 - Not interactive -- tooltips contain only text, no focusable elements.
 
 ## Keyboard

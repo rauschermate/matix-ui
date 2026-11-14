@@ -8,7 +8,7 @@ import { atomicClass } from '../test-utils';
 const probe = stylex.create({
   relative: { position: 'relative' },
   scrollX: { overflowX: 'auto' },
-  plainCase: { '--mtx-table-header-case': 'none' },
+  bandedCase: { '--mtx-table-header-case': 'uppercase' },
 });
 
 function SampleTable() {
@@ -164,11 +164,11 @@ describe('Table', () => {
     expect(screen.getByRole('table').parentElement).toHaveClass(atomicClass(probe.relative));
   });
 
-  it('uses the default header style unless headerVariant is plain', () => {
+  it('uses plain headers unless headerVariant is banded', () => {
     const { rerender } = render(<SampleTable />);
-    expect(screen.getByRole('table')).not.toHaveClass(atomicClass(probe.plainCase));
+    expect(screen.getByRole('table')).not.toHaveClass(atomicClass(probe.bandedCase));
     rerender(
-      <Table headerVariant="plain">
+      <Table headerVariant="banded">
         <Table.Head>
           <Table.Row>
             <Table.Header>Name</Table.Header>
@@ -176,6 +176,6 @@ describe('Table', () => {
         </Table.Head>
       </Table>,
     );
-    expect(screen.getByRole('table')).toHaveClass(atomicClass(probe.plainCase));
+    expect(screen.getByRole('table')).toHaveClass(atomicClass(probe.bandedCase));
   });
 });

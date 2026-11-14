@@ -11,7 +11,18 @@ import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
+interface NumberFieldLabels {
+  /** Default "Decrease value" */
+  decrement?: string;
+  /** Default "Increase value" */
+  increment?: string;
+  /** Default "Number field" */
+  roleDescription?: string;
+}
+
 interface NumberFieldProps extends Omit<NumberFieldPrimitive.Root.Props, 'className'> {
+  /** Screen-reader text, for translation */
+  labels?: NumberFieldLabels;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -24,6 +35,8 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     // The accessible name belongs on the input, not the Root div.
     'aria-label': ariaLabel,
     'aria-labelledby': ariaLabelledBy,
+    'aria-describedby': ariaDescribedBy,
+    labels,
     ...props
   },
   ref,
@@ -37,18 +50,20 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
       >
         <NumberFieldPrimitive.Decrement
           className={stylex.props(styles.button).className}
-          aria-label="Decrease value"
+          aria-label={labels?.decrement ?? 'Decrease value'}
         >
           <MinusIcon size={14} />
         </NumberFieldPrimitive.Decrement>
         <NumberFieldPrimitive.Input
           aria-label={ariaLabel}
           aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          aria-roledescription={labels?.roleDescription}
           className={stylex.props(styles.input).className}
         />
         <NumberFieldPrimitive.Increment
           className={stylex.props(styles.button).className}
-          aria-label="Increase value"
+          aria-label={labels?.increment ?? 'Increase value'}
         >
           <PlusIcon size={14} />
         </NumberFieldPrimitive.Increment>
