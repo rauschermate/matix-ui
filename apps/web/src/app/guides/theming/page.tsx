@@ -673,6 +673,37 @@ export const brandTheme = stylex.createTheme(colors, {
           mappings ensures your theme is intentional rather than letting the browser guess.
         </p>
 
+        <h3 className="md-h3">More contrast without forced colors</h3>
+        <p className="md-p">
+          The macOS and iOS &ldquo;Increase contrast&rdquo; setting sets{' '}
+          <code className="md-inline-code">prefers-contrast: more</code>, but it does not turn on
+          forced colors. These users see your normal theme. To give them more contrast, apply the
+          high-contrast theme when the query matches. The theme is light-only and targets 7:1 for
+          text.
+        </p>
+
+        <CodeBlock>{`import { useSyncExternalStore } from 'react';
+import * as stylex from '@stylexjs/stylex';
+import { highContrastTokens } from '@matix/tokens/themes/high-contrast';
+
+const query = '(prefers-contrast: more) and (not (forced-colors: active))';
+
+function subscribe(onChange: () => void) {
+  const media = window.matchMedia(query);
+  media.addEventListener('change', onChange);
+  return () => media.removeEventListener('change', onChange);
+}
+
+export function ContrastRoot({ children }: { children: React.ReactNode }) {
+  const more = useSyncExternalStore(
+    subscribe,
+    () => window.matchMedia(query).matches,
+    () => false,
+  );
+  return <div {...stylex.props(...(more ? highContrastTokens : []))}>{children}</div>;
+}
+`}</CodeBlock>
+
         <Separator spacing="xl" />
 
         <h2 className="md-h2">Important Constraints</h2>
