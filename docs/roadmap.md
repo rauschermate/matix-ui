@@ -19,7 +19,7 @@ The package build now produces conventional npm artifacts:
 - CI packs the real tarballs and builds strict Vite consumers on React 18 and 19 plus
   an unconfigured Next.js Turbopack consumer on React 19.
 - Base UI uses the stable `@base-ui/react` package and a `1.x` peer contract. React is
-  constrained to `>=18.2 <20`, and StyleX is constrained to the tested `0.18.x` line.
+  constrained to `>=18.2 <20`, and StyleX is constrained to the tested `0.19.x` line.
 - Changesets creates version PRs and publishes public packages with npm provenance
   after rebuilding and revalidating their artifacts.
 

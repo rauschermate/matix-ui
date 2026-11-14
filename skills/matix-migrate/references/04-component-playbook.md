@@ -77,7 +77,7 @@ guide describes).
   tokens for colors, spacing, radii, type.
 - Inline `style={{ }}` with static values → `sx`. Dynamic values (measured widths,
   pointer positions) → a StyleX dynamic style: `stylex.create({ w: (px: number) => ({
-width: px }) })` then `sx={styles.w(width)}`. `Table.Row`/`Cell`/`Body` also accept
+  width: px }) })` then `sx={styles.w(width)}`. `Table.Row`/`Cell`/`Body` also accept
   `style` for virtualizer output.
 - Old `sx` (MUI, Chakra, Theme UI: runtime objects with shorthands and responsive arrays)
   → StyleX objects: `p: 2` → `paddingBlock` and `paddingInline` of `spacing['4']` (MUI)
@@ -172,7 +172,7 @@ spacing={2}><Grid item xs={12} md={6}>` → CSS grid with a media query; `<Box p
   become role/text queries.
 - Snapshot tests change. Re-record after a visual check, one component at a time.
 - Overlay tests: matix portals into `document.body`; use `screen` queries, and `await
-findByRole('dialog')` for enter animations. `MatixProvider animate={false}` in test
+  findByRole('dialog')` for enter animations. `MatixProvider animate={false}` in test
   setup removes animation timing from tests.
 
 ## Storybook

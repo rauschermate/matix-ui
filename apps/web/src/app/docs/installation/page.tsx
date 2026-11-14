@@ -21,8 +21,8 @@ export const metadata: Metadata = {
 const REQUIREMENTS: { name: string; version: string }[] = [
   { name: 'React', version: '>=18.2.0 <20.0.0' },
   { name: 'React DOM', version: '>=18.2.0 <20.0.0' },
-  { name: '@stylexjs/stylex', version: '>=0.18.0 <0.19.0' },
-  { name: '@base-ui/react', version: '>=1.6.0 <2.0.0' },
+  { name: '@stylexjs/stylex', version: '>=0.19.0 <0.20.0' },
+  { name: '@base-ui/react', version: '>=1.9.0 <2.0.0' },
 ];
 
 // The setup below mirrors skills/matix-migrate/references/01-setup-stylex.md.
@@ -42,7 +42,7 @@ export function MyComponent() {
   );
 }`;
 const compilerInstallCmd =
-  'bun add -d @stylexjs/babel-plugin@~0.18 @stylexjs/postcss-plugin@~0.18 postcss autoprefixer';
+  'bun add -d @stylexjs/babel-plugin@~0.19 @stylexjs/postcss-plugin@~0.19 postcss autoprefixer';
 const babelConfigExample = `// babel.config.js
 module.exports = {
   presets: ['next/babel'],

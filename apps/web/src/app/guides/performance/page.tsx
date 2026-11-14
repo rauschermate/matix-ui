@@ -65,9 +65,7 @@ export default function PerformancePage() {
                 <Table.Cell>
                   <code className="md-inline-code">@matix/charts</code> (per chart)
                 </Table.Cell>
-                <Table.Cell>
-                  &lt; 5 KB each; 36.5 KB for all charts and the shared engine
-                </Table.Cell>
+                <Table.Cell>&lt; 5 KB each; 37 KB for all charts and the shared engine</Table.Cell>
               </Table.Row>
               <Table.Row>
                 <Table.Cell>Full library (all components)</Table.Cell>
@@ -446,8 +444,9 @@ function VirtualizedMenu({ actions }: { actions: { id: string; label: string }[]
 
         <CodeBlock>{`import { useRef } from 'react';
 import {
-  useReactTable,
-  getCoreRowModel,
+  columnVisibilityFeature,
+  tableFeatures,
+  useTable,
   type ColumnDef,
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
@@ -459,18 +458,16 @@ interface Row {
   status: string;
 }
 
-const columns: ColumnDef<Row>[] = [
+const features = tableFeatures({ columnVisibilityFeature });
+
+const columns: ColumnDef<typeof features, Row>[] = [
   { accessorKey: 'name',   header: 'Name'   },
   { accessorKey: 'email',  header: 'Email'  },
   { accessorKey: 'status', header: 'Status' },
 ];
 
 function VirtualizedDataTable({ data }: { data: Row[] }) {
-  const table = useReactTable({
-    data,
-    columns,
-    getCoreRowModel: getCoreRowModel(),
-  });
+  const table = useTable({ features, data, columns });
 
   const { rows } = table.getRowModel();
   const parentRef = useRef<HTMLDivElement>(null);

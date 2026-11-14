@@ -1,5 +1,5 @@
 import { renderToString } from 'react-dom/server';
-import { bench, describe } from 'vitest';
+import { describe, test } from 'vitest';
 import { RadioGroup } from './radio-group';
 
 const options = [
@@ -9,11 +9,16 @@ const options = [
 ];
 
 describe('RadioGroup SSR benchmark', () => {
-  bench('renders vertical RadioGroup', () => {
-    renderToString(<RadioGroup aria-label="Options" options={options} />);
-  });
-
-  bench('renders horizontal RadioGroup', () => {
-    renderToString(<RadioGroup aria-label="Options" options={options} orientation="horizontal" />);
+  test('benchmarks', async ({ bench }) => {
+    await bench.compare(
+      bench('renders vertical RadioGroup', () => {
+        renderToString(<RadioGroup aria-label="Options" options={options} />);
+      }),
+      bench('renders horizontal RadioGroup', () => {
+        renderToString(
+          <RadioGroup aria-label="Options" options={options} orientation="horizontal" />,
+        );
+      }),
+    );
   });
 });
