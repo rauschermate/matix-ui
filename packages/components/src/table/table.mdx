@@ -148,12 +148,12 @@ Use the `selected` prop to highlight rows.
 </Table>
 ```
 
-## Plain Headers
+## Banded Headers
 
-By default, headers are small uppercase labels on a tinted band. Set `headerVariant="plain"` for headers in the body font size and color, with no band.
+By default, headers use the body font size and color, with no band. Set `headerVariant="banded"` for small uppercase headers on a tinted band.
 
-```tsx live=plain-headers
-<Table headerVariant="plain" contained={false}>
+```tsx live=banded-headers
+<Table headerVariant="banded" contained={false}>
   <Table.Head>
     <Table.Row hoverable={false}>
       <Table.Header>Invoice</Table.Header>
@@ -204,13 +204,13 @@ const custom = stylex.create({
 
 ### Table
 
-| Prop            | Type                   | Default     | Description                                                                         |
-| --------------- | ---------------------- | ----------- | ----------------------------------------------------------------------------------- |
-| `contained`     | `boolean`              | `true`      | Draws a border, a surface, and rounded corners around the scroll container          |
-| `headerVariant` | `'default' \| 'plain'` | `'default'` | `plain` removes the uppercase, the letter spacing, and the tinted band from headers |
-| `caption`       | `ReactNode`            | —           | Table caption for accessibility                                                     |
-| `sx`            | `StyleXStyles`         | —           | StyleX style override                                                               |
-| `children`      | `ReactNode`            | —           | Table sections (Head, Body, Foot)                                                   |
+| Prop            | Type                  | Default   | Description                                                                     |
+| --------------- | --------------------- | --------- | ------------------------------------------------------------------------------- |
+| `contained`     | `boolean`             | `true`    | Draws a border, a surface, and rounded corners around the scroll container      |
+| `headerVariant` | `'plain' \| 'banded'` | `'plain'` | `banded` adds the uppercase, the letter spacing, and the tinted band to headers |
+| `caption`       | `ReactNode`           | —         | Table caption for accessibility                                                 |
+| `sx`            | `StyleXStyles`        | —         | StyleX style override                                                           |
+| `children`      | `ReactNode`           | —         | Table sections (Head, Body, Foot)                                               |
 
 ### Table.Row
 
