@@ -47,6 +47,12 @@ export const styles = stylex.create({
   right: {
     right: { default: spacing['6'], [NARROW]: spacing['4'] },
   },
+  start: {
+    insetInlineStart: { default: spacing['6'], [NARROW]: spacing['4'] },
+  },
+  end: {
+    insetInlineEnd: { default: spacing['6'], [NARROW]: spacing['4'] },
+  },
   center: {
     left: { default: '50%', [NARROW]: spacing['4'] },
     transform: { default: 'translateX(-50%)', [NARROW]: 'none' },

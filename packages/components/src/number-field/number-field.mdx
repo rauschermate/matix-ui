@@ -51,18 +51,19 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop            | Type                      | Default | Description                  |
-| --------------- | ------------------------- | ------- | ---------------------------- |
-| `defaultValue`  | `number`                  | —       | Initial value (uncontrolled) |
-| `value`         | `number`                  | —       | Controlled value             |
-| `onValueChange` | `(value: number) => void` | —       | Called when value changes    |
-| `min`           | `number`                  | —       | Minimum allowed value        |
-| `max`           | `number`                  | —       | Maximum allowed value        |
-| `step`          | `number`                  | `1`     | Increment / decrement step   |
-| `disabled`      | `boolean`                 | `false` | Disable the field            |
-| `sx`            | `StyleXStyles`            | —       | StyleX style override        |
+| Prop            | Type                                                                   | Default | Description                         |
+| --------------- | ---------------------------------------------------------------------- | ------- | ----------------------------------- |
+| `defaultValue`  | `number`                                                               | —       | Initial value (uncontrolled)        |
+| `value`         | `number`                                                               | —       | Controlled value                    |
+| `onValueChange` | `(value: number) => void`                                              | —       | Called when value changes           |
+| `min`           | `number`                                                               | —       | Minimum allowed value               |
+| `max`           | `number`                                                               | —       | Maximum allowed value               |
+| `step`          | `number`                                                               | `1`     | Increment / decrement step          |
+| `disabled`      | `boolean`                                                              | `false` | Disable the field                   |
+| `labels`        | `{ decrement?: string; increment?: string; roleDescription?: string }` | —       | Screen-reader text, for translation |
+| `sx`            | `StyleXStyles`                                                         | —       | StyleX style override               |
 
-All other props are forwarded to the underlying Base UI NumberField.
+`aria-label`, `aria-labelledby` and `aria-describedby` go to the input. All other props are forwarded to the underlying Base UI NumberField.
 
 ## Accessibility
 

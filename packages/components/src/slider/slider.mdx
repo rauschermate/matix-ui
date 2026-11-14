@@ -53,19 +53,21 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop            | Type                         | Default        | Description                  |
-| --------------- | ---------------------------- | -------------- | ---------------------------- |
-| `defaultValue`  | `number`                     | —              | Initial value (uncontrolled) |
-| `value`         | `number`                     | —              | Controlled value             |
-| `onValueChange` | `(value: number) => void`    | —              | Called when value changes    |
-| `min`           | `number`                     | `0`            | Minimum value                |
-| `max`           | `number`                     | `100`          | Maximum value                |
-| `step`          | `number`                     | `1`            | Step increment               |
-| `disabled`      | `boolean`                    | `false`        | Disable the slider           |
-| `orientation`   | `'horizontal' \| 'vertical'` | `'horizontal'` | Slider orientation           |
-| `sx`            | `StyleXStyles`               | —              | StyleX style override        |
+| Prop               | Type                                                               | Default        | Description                            |
+| ------------------ | ------------------------------------------------------------------ | -------------- | -------------------------------------- |
+| `defaultValue`     | `number`                                                           | —              | Initial value (uncontrolled)           |
+| `value`            | `number`                                                           | —              | Controlled value                       |
+| `onValueChange`    | `(value: number) => void`                                          | —              | Called when value changes              |
+| `min`              | `number`                                                           | `0`            | Minimum value                          |
+| `max`              | `number`                                                           | `100`          | Maximum value                          |
+| `step`             | `number`                                                           | `1`            | Step increment                         |
+| `disabled`         | `boolean`                                                          | `false`        | Disable the slider                     |
+| `orientation`      | `'horizontal' \| 'vertical'`                                       | `'horizontal'` | Slider orientation                     |
+| `getAriaLabel`     | `(index: number) => string`                                        | —              | Name of each thumb, for a range slider |
+| `getAriaValueText` | `(formattedValue: string, value: number, index: number) => string` | —              | Spoken value of each thumb             |
+| `sx`               | `StyleXStyles`                                                     | —              | StyleX style override                  |
 
-All other props are forwarded to the underlying Base UI Slider.
+`aria-label`, `aria-labelledby`, `aria-describedby` and `aria-valuetext` go to each thumb. All other props are forwarded to the underlying Base UI Slider.
 
 ## Accessibility
 

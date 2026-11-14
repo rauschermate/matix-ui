@@ -1,10 +1,11 @@
 'use client';
 
-import { forwardRef, useCallback, useRef, useState } from 'react';
+import { forwardRef, useCallback, useId, useRef, useState, type ButtonHTMLAttributes } from 'react';
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matix/core';
+import type { CalendarLabels } from '../calendar/calendar';
 import { activeDayCell, formatShortDate } from '../calendar/date-utils';
 import { CalendarIcon } from '../_icons/icons';
 import { styles as popoverStyles, overlayAnimations } from '../popover/popover.styles';
@@ -13,7 +14,18 @@ import { styles } from './date-range-picker.styles';
 
 export type { DateRange };
 
-export interface DateRangePickerProps {
+export interface DateRangePickerLabels extends CalendarLabels {
+  /** Name of the popup when the picker has no `aria-label`. Default "Choose date range" */
+  popup?: string;
+  /** Name of the day grid. Default "Date range calendar" */
+  grid?: string;
+}
+
+/** Other button attributes, such as `id` and `aria-describedby`, go to the trigger. */
+export interface DateRangePickerProps extends Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'className' | 'style' | 'value' | 'defaultValue' | 'onChange' | 'children' | 'disabled' | 'type'
+> {
   value?: DateRange;
   defaultValue?: DateRange;
   onValueChange?: (range: DateRange) => void;
@@ -27,6 +39,8 @@ export interface DateRangePickerProps {
   'aria-label'?: string;
   /** Trigger size. Each size has the same height as an Input of that size. */
   size?: 'sm' | 'md' | 'lg';
+  /** Screen-reader text, for translation */
+  labels?: DateRangePickerLabels;
   sx?: StyleXStyles;
 }
 
@@ -46,11 +60,15 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
       weekStartsOn = 0,
       formatValue = formatShortDate,
       'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
       size = 'md',
+      labels,
       sx: overrideSx,
+      ...triggerProps
     },
     ref,
   ) {
+    const valueId = useId();
     const isControlled = value !== undefined;
     const [internalValue, setInternalValue] = useState<DateRange>(defaultValue);
     const [open, setOpen] = useState(false);
@@ -80,12 +98,14 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
       <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
         <PopoverPrimitive.Trigger
           ref={ref}
+          {...triggerProps}
           disabled={disabled}
-          // An aria-label replaces the button text, so it repeats the value.
+          // An aria-label or aria-labelledby replaces the button text, so both keep the value.
           aria-label={ariaLabel && label ? `${ariaLabel}, ${label}` : ariaLabel}
+          aria-labelledby={ariaLabelledBy ? `${ariaLabelledBy} ${valueId}` : undefined}
           {...stylex.props(styles.trigger, styles[size], overrideSx)}
         >
-          <span {...stylex.props(label ? undefined : styles.placeholder)}>
+          <span id={valueId} {...stylex.props(label ? undefined : styles.placeholder)}>
             {label ?? placeholder}
           </span>
           <CalendarIcon size={14} {...stylex.props(styles.icon)} />
@@ -99,7 +119,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
           >
             <PopoverPrimitive.Popup
               ref={popupRef}
-              aria-label={ariaLabel ?? 'Choose date range'}
+              aria-label={ariaLabel ?? labels?.popup ?? 'Choose date range'}
               initialFocus={() => activeDayCell(popupRef.current)}
               {...stylex.props(popoverStyles.popup, shouldAnimate && overlayAnimations.popup)}
             >
@@ -110,6 +130,8 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
                 maxDate={maxDate}
                 isDateDisabled={isDateDisabled}
                 weekStartsOn={weekStartsOn}
+                aria-label={labels?.grid}
+                labels={labels}
               />
             </PopoverPrimitive.Popup>
           </PopoverPrimitive.Positioner>

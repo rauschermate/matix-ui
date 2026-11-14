@@ -1,15 +1,19 @@
 // No "use client" directive — this is a server component
 
-import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
+import type { HTMLAttributes } from 'react';
 import { styles } from './separator.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
 type SeparatorOrientation = 'horizontal' | 'vertical';
 type SeparatorSpacing = 'none' | 'sm' | 'md' | 'lg' | 'xl';
 
-interface SeparatorProps {
+interface SeparatorProps extends Omit<
+  HTMLAttributes<HTMLHRElement>,
+  'className' | 'style' | 'role' | 'children'
+> {
   orientation?: SeparatorOrientation;
   /** Perpendicular margin around the separator */
   spacing?: SeparatorSpacing;
@@ -26,12 +30,15 @@ export function Separator({
   spacing = 'md',
   decorative = true,
   sx: overrideSx,
+  ...props
 }: SeparatorProps) {
   return (
     <hr
+      {...props}
       role={decorative ? 'none' : 'separator'}
       aria-orientation={!decorative ? orientation : undefined}
-      {...stylex.props(
+      className={cx(
+        props,
         styles.base,
         decorative ? styles.decorative : styles.semantic,
         styles[orientation],

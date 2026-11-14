@@ -29,6 +29,7 @@ import {
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { isRtl } from '../_utils/is-rtl';
 import { styles } from './date-range-picker.styles';
+import type { CalendarLabels } from '../calendar/calendar';
 
 export interface DateRange {
   from: Date | null;
@@ -44,6 +45,8 @@ export interface DateRangeCalendarProps {
   isDateDisabled?: (date: Date) => boolean;
   weekStartsOn?: 0 | 1;
   'aria-label'?: string;
+  /** Screen-reader text, for translation */
+  labels?: CalendarLabels;
 }
 
 const EMPTY_RANGE: DateRange = { from: null, to: null };
@@ -64,6 +67,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
       isDateDisabled,
       weekStartsOn = 0,
       'aria-label': ariaLabel = 'Date range calendar',
+      labels,
     },
     ref,
   ) {
@@ -192,7 +196,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
         <div {...stylex.props(styles.header)}>
           <button
             type="button"
-            aria-label="Previous month"
+            aria-label={labels?.previousMonth ?? 'Previous month'}
             onClick={() => changeMonth(-1)}
             {...stylex.props(styles.navButton)}
           >
@@ -203,7 +207,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
           </div>
           <button
             type="button"
-            aria-label="Next month"
+            aria-label={labels?.nextMonth ?? 'Next month'}
             onClick={() => changeMonth(1)}
             {...stylex.props(styles.navButton)}
           >

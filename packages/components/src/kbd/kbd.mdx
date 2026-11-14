@@ -29,6 +29,14 @@ Use `Kbd.Group` to display keyboard chords and shortcuts.
 <Kbd.Group keys={['Alt', 'F4']} />
 ```
 
+## Spoken Name
+
+Screen readers read symbol keys badly: `⌘` is "place of interest sign". Set `label` to give the chord a spoken name. The keys are then hidden from screen readers.
+
+```tsx
+<Kbd.Group keys={['⌘', 'K']} label="Command K" />
+```
+
 ## Custom Separator
 
 ```tsx live
@@ -59,11 +67,14 @@ const custom = stylex.create({
 
 ### Kbd.Group
 
-| Prop        | Type           | Default | Description                            |
-| ----------- | -------------- | ------- | -------------------------------------- |
-| `keys`      | `string[]`     | —       | Array of key labels to display         |
-| `separator` | `string`       | `'+'`   | Character or string shown between keys |
-| `sx`        | `StyleXStyles` | —       | StyleX style override                  |
+| Prop        | Type           | Default | Description                                       |
+| ----------- | -------------- | ------- | ------------------------------------------------- |
+| `keys`      | `string[]`     | —       | Array of key labels to display                    |
+| `separator` | `string`       | `'+'`   | Character or string shown between keys            |
+| `label`     | `string`       | —       | Spoken name of the chord, for example "Command K" |
+| `sx`        | `StyleXStyles` | —       | StyleX style override                             |
+
+All other HTML attributes, such as `id` and `aria-*`, go to the root element.
 
 ## Accessibility
 

@@ -10,7 +10,7 @@ import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-type DrawerSide = 'left' | 'right' | 'top' | 'bottom';
+type DrawerSide = 'left' | 'right' | 'start' | 'end' | 'top' | 'bottom';
 
 interface DrawerRootProps extends DialogPrimitive.Root.Props {}
 
@@ -49,6 +49,8 @@ interface DrawerCloseProps extends Omit<DialogPrimitive.Close.Props, 'className'
 const sidePlacement = {
   left: styles.sideLeft,
   right: styles.sideRight,
+  start: styles.sideStart,
+  end: styles.sideEnd,
   top: styles.sideTop,
   bottom: styles.sideBottom,
 } as const;
@@ -56,6 +58,8 @@ const sidePlacement = {
 const sideAnimation = {
   left: overlayAnimations.popupLeft,
   right: overlayAnimations.popupRight,
+  start: overlayAnimations.popupStart,
+  end: overlayAnimations.popupEnd,
   top: overlayAnimations.popupTop,
   bottom: overlayAnimations.popupBottom,
 } as const;
@@ -91,7 +95,7 @@ function DrawerBackdrop({ sx: overrideSx, ...props }: DrawerBackdropProps) {
   );
 }
 
-function DrawerPopup({ side = 'right', sx: overrideSx, children, ...props }: DrawerPopupProps) {
+function DrawerPopup({ side = 'end', sx: overrideSx, children, ...props }: DrawerPopupProps) {
   const { animate } = useMatixConfig();
   const shouldAnimate = animate !== false;
 

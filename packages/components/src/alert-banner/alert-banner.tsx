@@ -2,7 +2,7 @@
 
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import type { ComponentType, ReactNode } from 'react';
+import type { ComponentType, HTMLAttributes, ReactNode } from 'react';
 import {
   InfoIcon,
   TriangleAlertIcon,
@@ -11,14 +11,23 @@ import {
   type IconProps,
 } from '../_icons/icons';
 import { styles } from './alert-banner.styles';
+import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
 type AlertVariant = 'info' | 'warning' | 'error' | 'success';
 
-interface AlertBannerProps {
+interface AlertBannerProps extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  'className' | 'style' | 'title'
+> {
   variant?: AlertVariant;
   title?: ReactNode;
+  /**
+   * Hidden text that screen readers read before the title, for example "Warning:".
+   * The icon is decorative, so without it only sighted users get the variant.
+   */
+  srLabel?: string;
   description?: ReactNode;
   children?: ReactNode;
   /** StyleX style override — always wins over internal styles */
@@ -55,16 +64,23 @@ export function AlertBanner({
   title,
   description,
   children,
+  srLabel,
   sx: overrideSx,
+  ...props
 }: AlertBannerProps) {
   const Icon = variantIcons[variant];
 
   return (
-    <div role={roleMap[variant]} {...stylex.props(styles.root, styles[variant], overrideSx)}>
+    <div
+      role={roleMap[variant]}
+      {...props}
+      className={cx(props, styles.root, styles[variant], overrideSx)}
+    >
       <span {...stylex.props(styles.iconWrapper, variantIconStyles[variant])}>
         <Icon size={16} />
       </span>
       <div {...stylex.props(styles.content)}>
+        {srLabel != null && <span {...stylex.props(styles.srLabel)}>{srLabel} </span>}
         {title != null && <div {...stylex.props(styles.title)}>{title}</div>}
         {description != null && <div {...stylex.props(styles.description)}>{description}</div>}
         {children}

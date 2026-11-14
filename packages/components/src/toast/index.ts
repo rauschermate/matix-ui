@@ -8,4 +8,5 @@ export type {
   ToastVariant,
   ToastPosition,
   ToastProviderProps,
+  ToastLabels,
 } from './toast';

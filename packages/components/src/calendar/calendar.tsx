@@ -33,6 +33,13 @@ import {
 
 // ── Types ──────────────────────────────────────────────────────────
 
+export interface CalendarLabels {
+  /** Default "Previous month" */
+  previousMonth?: string;
+  /** Default "Next month" */
+  nextMonth?: string;
+}
+
 export interface CalendarProps {
   /** Selected date. Pass null (or omit) to select nothing. */
   value?: Date | null;
@@ -52,6 +59,8 @@ export interface CalendarProps {
   sx?: StyleXStyles;
   /** Optional aria-label for the grid */
   'aria-label'?: string;
+  /** Screen-reader text, for translation */
+  labels?: CalendarLabels;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -67,6 +76,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     weekStartsOn = 0,
     sx: overrideSx,
     'aria-label': ariaLabel = 'Calendar',
+    labels,
   },
   ref,
 ) {
@@ -185,6 +195,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
         onNext={() => changeMonth(1)}
         minDate={minDate}
         maxDate={maxDate}
+        labels={labels}
       />
 
       <div
@@ -244,12 +255,14 @@ function Header({
   onNext,
   minDate,
   maxDate,
+  labels,
 }: {
   viewMonth: Date;
   onPrev: () => void;
   onNext: () => void;
   minDate?: Date;
   maxDate?: Date;
+  labels?: CalendarLabels;
 }) {
   const prevDisabled =
     minDate !== undefined && isBefore(addMonths(viewMonth, -1), startOfMonth(minDate));
@@ -260,7 +273,7 @@ function Header({
     <div {...stylex.props(styles.header)}>
       <button
         type="button"
-        aria-label="Previous month"
+        aria-label={labels?.previousMonth ?? 'Previous month'}
         disabled={prevDisabled}
         onClick={onPrev}
         {...stylex.props(styles.navButton)}
@@ -274,7 +287,7 @@ function Header({
 
       <button
         type="button"
-        aria-label="Next month"
+        aria-label={labels?.nextMonth ?? 'Next month'}
         disabled={nextDisabled}
         onClick={onNext}
         {...stylex.props(styles.navButton)}

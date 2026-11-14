@@ -54,17 +54,18 @@ Set `disabled` to make the input non-interactive.
 
 ## API Reference
 
-| Prop            | Type                      | Default               | Description                                     |
-| --------------- | ------------------------- | --------------------- | ----------------------------------------------- |
-| `options`       | `ComboboxOption[]`        | —                     | List of options (required)                      |
-| `value`         | `string`                  | —                     | Controlled selected value                       |
-| `onValueChange` | `(value: string) => void` | —                     | Called when option is selected                  |
-| `inputValue`    | `string`                  | —                     | Controlled input value (for external filtering) |
-| `onInputChange` | `(value: string) => void` | —                     | Called on every keystroke                       |
-| `placeholder`   | `string`                  | `"Search…"`           | Input placeholder                               |
-| `emptyMessage`  | `ReactNode`               | `"No options found."` | Message when filter returns no results          |
-| `disabled`      | `boolean`                 | `false`               | Disables the input                              |
-| `sx`            | `StyleXStyles`            | —                     | StyleX override for the input                   |
+| Prop            | Type                      | Default               | Description                                            |
+| --------------- | ------------------------- | --------------------- | ------------------------------------------------------ |
+| `options`       | `ComboboxOption[]`        | —                     | List of options (required)                             |
+| `value`         | `string`                  | —                     | Controlled selected value                              |
+| `onValueChange` | `(value: string) => void` | —                     | Called when option is selected                         |
+| `inputValue`    | `string`                  | —                     | Controlled input value (for external filtering)        |
+| `onInputChange` | `(value: string) => void` | —                     | Called on every keystroke                              |
+| `placeholder`   | `string`                  | `"Search…"`           | Input placeholder                                      |
+| `emptyMessage`  | `ReactNode`               | `"No options found."` | Message when filter returns no results                 |
+| `disabled`      | `boolean`                 | `false`               | Disables the input                                     |
+| `labels`        | `{ trigger?: string }`    | —                     | Screen-reader text of the open button, for translation |
+| `sx`            | `StyleXStyles`            | —                     | StyleX override for the input                          |
 
 ## Keyboard
 
