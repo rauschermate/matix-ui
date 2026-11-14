@@ -28,6 +28,8 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props<string>, 'classNam
   position?: 'align-item' | 'below';
   /** Trigger size. Each size matches the height of the Input of the same size. */
   size?: 'sm' | 'md' | 'lg';
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: { trigger?: ReactNode; selected?: ReactNode };
   /** StyleX style override for the trigger — always wins over internal styles */
   sx?: StyleXStyles;
   /** Accessible name, applied to the trigger button */
@@ -43,6 +45,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     options,
     position = 'align-item',
     size = 'md',
+    icons,
     sx: overrideSx,
     children,
     items,
@@ -97,9 +100,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         >
           {(value: string | null) => (value == null ? placeholder : labelFor(value))}
         </SelectPrimitive.Value>
-        <span {...stylex.props(styles.icon)}>
-          <ChevronDownIcon size={16} />
-        </span>
+        <span {...stylex.props(styles.icon)}>{icons?.trigger ?? <ChevronDownIcon />}</span>
       </SelectPrimitive.Trigger>
 
       <SelectPrimitive.Portal>
@@ -130,7 +131,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
                     <SelectPrimitive.ItemIndicator
                       className={stylex.props(styles.itemIndicator).className}
                     >
-                      <CheckIcon size={14} />
+                      {icons?.selected ?? <CheckIcon size={14} />}
                     </SelectPrimitive.ItemIndicator>
                   </SelectPrimitive.Item>
                 ))
@@ -148,8 +149,12 @@ Select.displayName = 'Select';
 
 export const SelectItem = forwardRef<
   HTMLDivElement,
-  Omit<SelectPrimitive.Item.Props, 'className'> & { sx?: StyleXStyles }
->(function SelectItem({ sx: overrideSx, children, ...props }, ref) {
+  Omit<SelectPrimitive.Item.Props, 'className'> & {
+    sx?: StyleXStyles;
+    /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+    icons?: { selected?: ReactNode };
+  }
+>(function SelectItem({ sx: overrideSx, children, icons, ...props }, ref) {
   return (
     <SelectPrimitive.Item
       ref={ref}
@@ -167,7 +172,7 @@ export const SelectItem = forwardRef<
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator className={stylex.props(styles.itemIndicator).className}>
-        <CheckIcon size={14} />
+        {icons?.selected ?? <CheckIcon size={14} />}
       </SelectPrimitive.ItemIndicator>
     </SelectPrimitive.Item>
   );

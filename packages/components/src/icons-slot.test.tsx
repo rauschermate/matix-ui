@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen } from './test-utils';
+import { Accordion } from './accordion';
+import { AlertBanner } from './alert-banner';
+import { Calendar } from './calendar';
+import { Checkbox } from './checkbox';
+import { NumberField } from './number-field';
+import { Pagination } from './pagination';
+import { Select } from './select';
+
+const mark = (name: string) => <svg data-testid={name} />;
+
+describe('icons prop', () => {
+  it('replaces the Checkbox check', () => {
+    render(<Checkbox label="Terms" defaultChecked icons={{ checked: mark('checked') }} />);
+    expect(screen.getByTestId('checked')).toBeInTheDocument();
+  });
+
+  it('replaces only the AlertBanner icon of the given variant', () => {
+    const icons = { warning: mark('warning') };
+    const { container, rerender } = render(<AlertBanner variant="warning" icons={icons} />);
+    expect(screen.getByTestId('warning')).toBeInTheDocument();
+    rerender(<AlertBanner variant="info" icons={icons} />);
+    expect(screen.queryByTestId('warning')).toBeNull();
+    expect(container.querySelector('svg')).not.toBeNull();
+  });
+
+  it('keeps the Accordion indicator wrapper, which holds the open rotation', () => {
+    render(
+      <Accordion.Root>
+        <Accordion.Item value="a">
+          <Accordion.Header>
+            <Accordion.Trigger icons={{ indicator: mark('indicator') }}>Section</Accordion.Trigger>
+          </Accordion.Header>
+          <Accordion.Panel>Content</Accordion.Panel>
+        </Accordion.Item>
+      </Accordion.Root>,
+    );
+    expect(screen.getByTestId('indicator').parentElement).toHaveAttribute('data-accordion-icon');
+  });
+
+  it('replaces the Pagination step icons', () => {
+    render(
+      <Pagination>
+        <Pagination.List>
+          <Pagination.Item>
+            <Pagination.Previous href="#" icons={{ previous: mark('previous') }} />
+          </Pagination.Item>
+          <Pagination.Item>
+            <Pagination.Next href="#" icons={{ next: mark('next') }} />
+          </Pagination.Item>
+        </Pagination.List>
+      </Pagination>,
+    );
+    expect(screen.getByTestId('previous')).toBeInTheDocument();
+    expect(screen.getByTestId('next')).toBeInTheDocument();
+  });
+
+  it('replaces the Select trigger icon', () => {
+    render(
+      <Select
+        aria-label="Fruit"
+        options={[{ value: 'a', label: 'Apple' }]}
+        icons={{ trigger: mark('trigger') }}
+      />,
+    );
+    expect(screen.getByTestId('trigger')).toBeInTheDocument();
+  });
+
+  it('replaces the NumberField step icons', () => {
+    render(
+      <NumberField
+        aria-label="Amount"
+        icons={{ decrement: mark('decrement'), increment: mark('increment') }}
+      />,
+    );
+    expect(screen.getByTestId('decrement')).toBeInTheDocument();
+    expect(screen.getByTestId('increment')).toBeInTheDocument();
+  });
+
+  it('replaces the Calendar month icons', () => {
+    render(<Calendar icons={{ previous: mark('previous'), next: mark('next') }} />);
+    expect(screen.getByTestId('previous')).toBeInTheDocument();
+    expect(screen.getByTestId('next')).toBeInTheDocument();
+  });
+});

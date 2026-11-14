@@ -8,6 +8,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type ReactNode,
 } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -40,6 +41,11 @@ export interface CalendarLabels {
   nextMonth?: string;
 }
 
+export interface CalendarIcons {
+  previous?: ReactNode;
+  next?: ReactNode;
+}
+
 export interface CalendarProps {
   /** Selected date. Pass null (or omit) to select nothing. */
   value?: Date | null;
@@ -61,6 +67,8 @@ export interface CalendarProps {
   'aria-label'?: string;
   /** Screen-reader text, for translation */
   labels?: CalendarLabels;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: CalendarIcons;
 }
 
 // ── Component ──────────────────────────────────────────────────────
@@ -77,6 +85,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     sx: overrideSx,
     'aria-label': ariaLabel = 'Calendar',
     labels,
+    icons,
   },
   ref,
 ) {
@@ -196,6 +205,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
         minDate={minDate}
         maxDate={maxDate}
         labels={labels}
+        icons={icons}
       />
 
       <div
@@ -256,6 +266,7 @@ function Header({
   minDate,
   maxDate,
   labels,
+  icons,
 }: {
   viewMonth: Date;
   onPrev: () => void;
@@ -263,6 +274,7 @@ function Header({
   minDate?: Date;
   maxDate?: Date;
   labels?: CalendarLabels;
+  icons?: CalendarIcons;
 }) {
   const prevDisabled =
     minDate !== undefined && isBefore(addMonths(viewMonth, -1), startOfMonth(minDate));
@@ -278,7 +290,9 @@ function Header({
         onClick={onPrev}
         {...stylex.props(styles.navButton)}
       >
-        <ChevronLeftIcon size={14} {...stylex.props(styles.navIcon)} />
+        <span {...stylex.props(styles.navIcon)}>
+          {icons?.previous ?? <ChevronLeftIcon size={14} />}
+        </span>
       </button>
 
       <div aria-live="polite" aria-atomic="true" {...stylex.props(styles.title)}>
@@ -292,7 +306,9 @@ function Header({
         onClick={onNext}
         {...stylex.props(styles.navButton)}
       >
-        <ChevronRightIcon size={14} {...stylex.props(styles.navIcon)} />
+        <span {...stylex.props(styles.navIcon)}>
+          {icons?.next ?? <ChevronRightIcon size={14} />}
+        </span>
       </button>
     </div>
   );

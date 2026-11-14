@@ -83,6 +83,8 @@ export const styles = stylex.create({
   },
 
   icon: {
+    display: 'inline-flex',
+    fontSize: '16px',
     flexShrink: 0,
     transition: `transform ${motion.durationNormal} ${motion.easingDefault}`,
     '@media (prefers-reduced-motion: reduce)': {

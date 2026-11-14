@@ -63,6 +63,7 @@ export const styles = stylex.create({
   },
 
   button: {
+    fontSize: '14px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',

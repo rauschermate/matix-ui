@@ -6,7 +6,7 @@
 
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import type { HTMLAttributes, AnchorHTMLAttributes, LiHTMLAttributes } from 'react';
+import type { HTMLAttributes, AnchorHTMLAttributes, LiHTMLAttributes, ReactNode } from 'react';
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { styles } from './pagination.styles';
 import { cx } from '../_utils/cx';
@@ -85,12 +85,15 @@ function PaginationLink({
 interface PaginationStepProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>, SxProps {
   disabled?: boolean;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: { previous?: ReactNode; next?: ReactNode };
 }
 
 function PaginationPrevious({
   disabled = false,
   sx: overrideSx,
   children,
+  icons,
   ...props
 }: PaginationStepProps) {
   return (
@@ -111,7 +114,7 @@ function PaginationPrevious({
       href={disabled ? undefined : props.href}
       tabIndex={disabled ? -1 : props.tabIndex}
     >
-      <ChevronLeftIcon size={14} {...stylex.props(styles.icon)} />
+      <span {...stylex.props(styles.icon)}>{icons?.previous ?? <ChevronLeftIcon size={14} />}</span>
       {children ?? 'Previous'}
     </a>
   );
@@ -121,6 +124,7 @@ function PaginationNext({
   disabled = false,
   sx: overrideSx,
   children,
+  icons,
   ...props
 }: PaginationStepProps) {
   return (
@@ -142,7 +146,7 @@ function PaginationNext({
       tabIndex={disabled ? -1 : props.tabIndex}
     >
       {children ?? 'Next'}
-      <ChevronRightIcon size={14} {...stylex.props(styles.icon)} />
+      <span {...stylex.props(styles.icon)}>{icons?.next ?? <ChevronRightIcon size={14} />}</span>
     </a>
   );
 }

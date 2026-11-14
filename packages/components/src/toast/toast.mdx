@@ -137,14 +137,15 @@ toaster.toast({ title: 'Session expired', variant: 'warning' });
 
 ### ToastProvider
 
-| Prop        | Type                                  | Default        | Description                                                                                                                                    |
-| ----------- | ------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| `position`  | `ToastPosition`                       | `'bottom-end'` | `top-start`, `top-center`, `top-end`, or the same on `bottom`. `start` and `end` flip in right-to-left pages. `left` and `right` stay physical |
-| `maxToasts` | `number`                              | `3`            | Toasts in the stack. A new toast closes the oldest one.                                                                                        |
-| `duration`  | `number`                              | `5000`         | Default time in ms before a toast closes                                                                                                       |
-| `toaster`   | `Toaster`                             | —              | A toaster from `createToaster()`                                                                                                               |
-| `labels`    | `{ region?: string; close?: string }` | —              | Screen-reader text of the region and the close button, for translation                                                                         |
-| `children`  | `ReactNode`                           | —              | App content                                                                                                                                    |
+| Prop        | Type                                                      | Default        | Description                                                                                                                                    |
+| ----------- | --------------------------------------------------------- | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `position`  | `ToastPosition`                                           | `'bottom-end'` | `top-start`, `top-center`, `top-end`, or the same on `bottom`. `start` and `end` flip in right-to-left pages. `left` and `right` stay physical |
+| `maxToasts` | `number`                                                  | `3`            | Toasts in the stack. A new toast closes the oldest one.                                                                                        |
+| `duration`  | `number`                                                  | `5000`         | Default time in ms before a toast closes                                                                                                       |
+| `toaster`   | `Toaster`                                                 | —              | A toaster from `createToaster()`                                                                                                               |
+| `labels`    | `{ region?: string; close?: string }`                     | —              | Screen-reader text of the region and the close button, for translation                                                                         |
+| `icons`     | `{ info?, success?, warning?, error?, loading?, close? }` | —              | Replaces the built-in icons. See the [Icons guide](/guides/icons)                                                                              |
+| `children`  | `ReactNode`                                               | —              | App content                                                                                                                                    |
 
 ### useToast and createToaster
 

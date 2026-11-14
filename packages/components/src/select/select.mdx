@@ -35,26 +35,28 @@ import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/compone
 
 ## API Reference
 
-| Prop            | Type                      | Default        | Description                                                              |
-| --------------- | ------------------------- | -------------- | ------------------------------------------------------------------------ |
-| `options`       | `SelectOption[]`          | —              | Data-driven option list                                                  |
-| `placeholder`   | `string`                  | `"Select…"`    | Placeholder text when no value selected                                  |
-| `position`      | `'align-item' \| 'below'` | `'align-item'` | Popup placement: align selected item with trigger, or drop below         |
-| `size`          | `'sm' \| 'md' \| 'lg'`    | `'md'`         | Trigger size. Matches the Input height of the same size                  |
-| `value`         | `string`                  | —              | Controlled value                                                         |
-| `defaultValue`  | `string`                  | —              | Uncontrolled default value                                               |
-| `onValueChange` | `(value: string) => void` | —              | Called when selection changes                                            |
-| `disabled`      | `boolean`                 | `false`        | Disables the trigger                                                     |
-| `sx`            | `StyleXStyles`            | —              | StyleX override for the trigger. The trigger is `width: 100%` by default |
+| Prop            | Type                                            | Default        | Description                                                              |
+| --------------- | ----------------------------------------------- | -------------- | ------------------------------------------------------------------------ |
+| `options`       | `SelectOption[]`                                | —              | Data-driven option list                                                  |
+| `placeholder`   | `string`                                        | `"Select…"`    | Placeholder text when no value selected                                  |
+| `position`      | `'align-item' \| 'below'`                       | `'align-item'` | Popup placement: align selected item with trigger, or drop below         |
+| `size`          | `'sm' \| 'md' \| 'lg'`                          | `'md'`         | Trigger size. Matches the Input height of the same size                  |
+| `value`         | `string`                                        | —              | Controlled value                                                         |
+| `defaultValue`  | `string`                                        | —              | Uncontrolled default value                                               |
+| `onValueChange` | `(value: string) => void`                       | —              | Called when selection changes                                            |
+| `disabled`      | `boolean`                                       | `false`        | Disables the trigger                                                     |
+| `icons`         | `{ trigger?: ReactNode; selected?: ReactNode }` | —              | Replaces the built-in icons. See the [Icons guide](/guides/icons)        |
+| `sx`            | `StyleXStyles`                                  | —              | StyleX override for the trigger. The trigger is `width: 100%` by default |
 
 ### SelectItem
 
-| Prop       | Type           | Default | Description           |
-| ---------- | -------------- | ------- | --------------------- |
-| `value`    | `string`       | —       | Option value          |
-| `disabled` | `boolean`      | —       | Disable this option   |
-| `sx`       | `StyleXStyles` | —       | StyleX style override |
-| `children` | `ReactNode`    | —       | Option label content  |
+| Prop       | Type                       | Default | Description                                                       |
+| ---------- | -------------------------- | ------- | ----------------------------------------------------------------- |
+| `value`    | `string`                   | —       | Option value                                                      |
+| `disabled` | `boolean`                  | —       | Disable this option                                               |
+| `icons`    | `{ selected?: ReactNode }` | —       | Replaces the built-in icons. See the [Icons guide](/guides/icons) |
+| `sx`       | `StyleXStyles`             | —       | StyleX style override                                             |
+| `children` | `ReactNode`                | —       | Option label content                                              |
 
 ### SelectGroup
 

@@ -116,16 +116,30 @@ interface DataTableProps<TFeatures extends TableFeatures, TData extends RowData>
   tableProps?: DataTableTableProps;
   /** Text for the accessible label of each sort button. Default: `Sort by {label}, {direction}`. */
   sortLabel?: (info: SortLabelInfo<TFeatures, TData>) => string;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: DataTableIcons;
   /** StyleX style override for the root container */
   sx?: StyleXStyles;
 }
 
 // ── Sort Icon ──────────────────────────────────────────────────────
 
-function SortIcon({ direction }: { direction: 'asc' | 'desc' | false }) {
-  if (!direction) return <ChevronsUpDownIcon size={14} />;
-  if (direction === 'asc') return <ChevronUpIcon size={14} />;
-  return <ChevronDownIcon size={14} />;
+interface DataTableIcons {
+  sortAscending?: ReactNode;
+  sortDescending?: ReactNode;
+  unsorted?: ReactNode;
+}
+
+function SortIcon({
+  direction,
+  icons,
+}: {
+  direction: 'asc' | 'desc' | false;
+  icons?: DataTableIcons;
+}) {
+  if (!direction) return icons?.unsorted ?? <ChevronsUpDownIcon size={14} />;
+  if (direction === 'asc') return icons?.sortAscending ?? <ChevronUpIcon size={14} />;
+  return icons?.sortDescending ?? <ChevronDownIcon size={14} />;
 }
 
 function defaultSortLabel<TFeatures extends TableFeatures, TData extends RowData>({
@@ -168,6 +182,7 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
     emptyState,
     tableProps,
     sortLabel = defaultSortLabel,
+    icons,
     sx: overrideSx,
   }: DataTableProps<TFeatures, TData>,
   ref: React.ForwardedRef<HTMLDivElement>,
@@ -223,7 +238,7 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
                       >
                         {flexRender(column.columnDef.header, header.getContext())}
                         <span {...stylex.props(styles.sortIcon)}>
-                          <SortIcon direction={sorted} />
+                          <SortIcon direction={sorted} icons={icons} />
                         </span>
                       </button>
                     ) : (

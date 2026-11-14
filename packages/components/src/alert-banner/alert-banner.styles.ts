@@ -43,6 +43,7 @@ export const styles = stylex.create({
   },
 
   iconWrapper: {
+    fontSize: '16px',
     flexShrink: 0,
     width: '16px',
     height: '16px',

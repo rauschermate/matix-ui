@@ -68,9 +68,8 @@ export const styles = stylex.create({
   },
 
   navIcon: {
-    display: 'block',
-    width: '14px',
-    height: '14px',
+    display: 'flex',
+    fontSize: '14px',
     transform: { default: 'none', [RTL]: 'scaleX(-1)' },
   },
 

@@ -41,6 +41,7 @@ Pass `minDate` and `maxDate` to limit selection to a window. Dates outside the r
 | `aria-label`      | `string`                                        | —                          | Accessible label for the trigger. The name keeps the selected range                                                       |
 | `aria-labelledby` | `string`                                        | —                          | IDs of the label elements. The name keeps the selected range                                                              |
 | `labels`          | `{ previousMonth?, nextMonth?, popup?, grid? }` | —                          | Screen-reader text, for translation. `popup` names the popup when there is no `aria-label`, and `grid` names the day grid |
+| `icons`           | `{ trigger?, previous?, next? }`                | —                          | Replaces the built-in icons. See the [Icons guide](/guides/icons)                                                         |
 | `sx`              | `StyleXStyles`                                  | —                          | StyleX override for the trigger                                                                                           |
 
 All other button attributes, such as `id` and `aria-describedby`, go to the trigger.

@@ -27,6 +27,7 @@ import {
   startOfMonth,
 } from '../calendar/date-utils';
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
+import type { CalendarIcons } from '../calendar/calendar';
 import { isRtl } from '../_utils/is-rtl';
 import { styles } from './date-range-picker.styles';
 import type { CalendarLabels } from '../calendar/calendar';
@@ -47,6 +48,8 @@ export interface DateRangeCalendarProps {
   'aria-label'?: string;
   /** Screen-reader text, for translation */
   labels?: CalendarLabels;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: CalendarIcons;
 }
 
 const EMPTY_RANGE: DateRange = { from: null, to: null };
@@ -68,6 +71,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
       weekStartsOn = 0,
       'aria-label': ariaLabel = 'Date range calendar',
       labels,
+      icons,
     },
     ref,
   ) {
@@ -200,7 +204,9 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
             onClick={() => changeMonth(-1)}
             {...stylex.props(styles.navButton)}
           >
-            <ChevronLeftIcon size={14} {...stylex.props(styles.navIcon)} />
+            <span {...stylex.props(styles.navIcon)}>
+              {icons?.previous ?? <ChevronLeftIcon size={14} />}
+            </span>
           </button>
           <div aria-live="polite" aria-atomic="true" {...stylex.props(styles.title)}>
             {formatMonthYear(viewMonth)}
@@ -211,7 +217,9 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
             onClick={() => changeMonth(1)}
             {...stylex.props(styles.navButton)}
           >
-            <ChevronRightIcon size={14} {...stylex.props(styles.navIcon)} />
+            <span {...stylex.props(styles.navIcon)}>
+              {icons?.next ?? <ChevronRightIcon size={14} />}
+            </span>
           </button>
         </div>
 

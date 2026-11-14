@@ -144,12 +144,14 @@ export function useToast(): Toaster {
 
 // ── Toast ──────────────────────────────────────────────────────────
 
-const icons: Record<string, (props: { size: number }) => ReactNode> = {
-  info: InfoIcon,
-  success: CircleCheckIcon,
-  warning: TriangleAlertIcon,
-  error: CircleAlertIcon,
-  loading: LoaderCircleIcon,
+export type ToastIcons = Partial<Record<Exclude<ToastVariant, 'default'> | 'close', ReactNode>>;
+
+const defaultIcons: Record<string, ReactNode> = {
+  info: <InfoIcon />,
+  success: <CircleCheckIcon />,
+  warning: <TriangleAlertIcon />,
+  error: <CircleAlertIcon />,
+  loading: <LoaderCircleIcon />,
 };
 
 type Edge = 'top' | 'bottom';
@@ -159,11 +161,14 @@ function ToastList({
   edge,
   side: logicalSide,
   closeLabel,
+  icons,
 }: {
   edge: Edge;
   side: Side;
   closeLabel: string;
+  icons?: ToastIcons;
 }) {
+  const iconSet: Record<string, ReactNode> = { ...defaultIcons, ...icons };
   const { toasts, close } = ToastPrimitive.useToastManager();
   const animate = useMatixConfig().animate !== false;
   // Base UI takes physical swipe directions, so a logical side resolves through the
@@ -184,7 +189,7 @@ function ToastList({
     side === 'center' ? [edge === 'top' ? 'up' : 'down'] : [edge === 'top' ? 'up' : 'down', side];
 
   return toasts.map((toast) => {
-    const Icon = icons[toast.type as string];
+    const icon = toast.type && iconSet[toast.type];
     return (
       <ToastPrimitive.Root
         key={toast.id}
@@ -210,10 +215,10 @@ function ToastList({
             stylex.props(styles.content, state.behind && !state.expanded && styles.hidden).className
           }
         >
-          {Icon && (
+          {icon && (
             // The title already tells screen readers what happened.
             <span aria-hidden {...stylex.props(styles.icon, styles[toast.type as 'info'])}>
-              <Icon size={16} />
+              {icon}
             </span>
           )}
           <div {...stylex.props(styles.text)}>
@@ -231,7 +236,7 @@ function ToastList({
             aria-label={closeLabel}
             render={<Button variant="ghost" size="xs" sx={styles.close} />}
           >
-            <XIcon size={14} />
+            {icons?.close ?? <XIcon size={14} />}
           </ToastPrimitive.Close>
         </ToastPrimitive.Content>
       </ToastPrimitive.Root>
@@ -253,6 +258,8 @@ export interface ToastProviderProps {
   toaster?: Toaster;
   /** Screen-reader text, for translation */
   labels?: ToastLabels;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: ToastIcons;
 }
 
 export function ToastProvider({
@@ -262,6 +269,7 @@ export function ToastProvider({
   duration = 5000,
   toaster: external,
   labels,
+  icons,
 }: ToastProviderProps) {
   const [edge, side] = position.split('-') as [Edge, Side];
 
@@ -277,7 +285,12 @@ export function ToastProvider({
           aria-label={labels?.region ?? 'Notifications'}
           {...stylex.props(styles.viewport, styles[edge], styles[side])}
         >
-          <ToastList edge={edge} side={side} closeLabel={labels?.close ?? 'Dismiss notification'} />
+          <ToastList
+            edge={edge}
+            side={side}
+            closeLabel={labels?.close ?? 'Dismiss notification'}
+            icons={icons}
+          />
         </ToastPrimitive.Viewport>
       </ToastPrimitive.Portal>
     </ToastPrimitive.Provider>

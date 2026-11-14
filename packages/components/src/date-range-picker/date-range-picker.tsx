@@ -1,6 +1,14 @@
 'use client';
 
-import { forwardRef, useCallback, useId, useRef, useState, type ButtonHTMLAttributes } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useId,
+  useRef,
+  useState,
+  type ButtonHTMLAttributes,
+  type ReactNode,
+} from 'react';
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -8,6 +16,7 @@ import { useMatixConfig } from '@matix/core';
 import type { CalendarLabels } from '../calendar/calendar';
 import { activeDayCell, formatShortDate } from '../calendar/date-utils';
 import { CalendarIcon } from '../_icons/icons';
+import type { CalendarIcons } from '../calendar/calendar';
 import { styles as popoverStyles, overlayAnimations } from '../popover/popover.styles';
 import { DateRangeCalendar, type DateRange } from './date-range-calendar';
 import { styles } from './date-range-picker.styles';
@@ -41,6 +50,8 @@ export interface DateRangePickerProps extends Omit<
   size?: 'sm' | 'md' | 'lg';
   /** Screen-reader text, for translation */
   labels?: DateRangePickerLabels;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: CalendarIcons & { trigger?: ReactNode };
   sx?: StyleXStyles;
 }
 
@@ -63,6 +74,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
       'aria-labelledby': ariaLabelledBy,
       size = 'md',
       labels,
+      icons,
       sx: overrideSx,
       ...triggerProps
     },
@@ -108,7 +120,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
           <span id={valueId} {...stylex.props(label ? undefined : styles.placeholder)}>
             {label ?? placeholder}
           </span>
-          <CalendarIcon size={14} {...stylex.props(styles.icon)} />
+          <span {...stylex.props(styles.icon)}>{icons?.trigger ?? <CalendarIcon size={14} />}</span>
         </PopoverPrimitive.Trigger>
 
         <PopoverPrimitive.Portal>
@@ -132,6 +144,7 @@ export const DateRangePicker = forwardRef<HTMLButtonElement, DateRangePickerProp
                 weekStartsOn={weekStartsOn}
                 aria-label={labels?.grid}
                 labels={labels}
+                icons={icons}
               />
             </PopoverPrimitive.Popup>
           </PopoverPrimitive.Positioner>

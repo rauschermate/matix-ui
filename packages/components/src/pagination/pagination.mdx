@@ -72,19 +72,21 @@ Pass `disabled` to `Previous` or `Next` when the user is on the first or last pa
 
 ## API Reference
 
-| Component             | Prop       | Type           | Default | Description                                 |
-| --------------------- | ---------- | -------------- | ------- | ------------------------------------------- |
-| `Pagination`          | `sx`       | `StyleXStyles` | —       | StyleX override on the root `<nav>`         |
-| `Pagination.List`     | `sx`       | `StyleXStyles` | —       | StyleX override on the `<ul>`               |
-| `Pagination.Item`     | `sx`       | `StyleXStyles` | —       | StyleX override on the `<li>`               |
-| `Pagination.Link`     | `active`   | `boolean`      | `false` | Marks this link as the current page         |
-| `Pagination.Link`     | `href`     | `string`       | —       | Link destination                            |
-| `Pagination.Link`     | `sx`       | `StyleXStyles` | —       | StyleX override                             |
-| `Pagination.Previous` | `disabled` | `boolean`      | `false` | Disables the control when on the first page |
-| `Pagination.Previous` | `href`     | `string`       | —       | Link destination                            |
-| `Pagination.Next`     | `disabled` | `boolean`      | `false` | Disables the control when on the last page  |
-| `Pagination.Next`     | `href`     | `string`       | —       | Link destination                            |
-| `Pagination.Ellipsis` | `sx`       | `StyleXStyles` | —       | StyleX override                             |
+| Component             | Prop       | Type                       | Default | Description                                                       |
+| --------------------- | ---------- | -------------------------- | ------- | ----------------------------------------------------------------- |
+| `Pagination`          | `sx`       | `StyleXStyles`             | —       | StyleX override on the root `<nav>`                               |
+| `Pagination.List`     | `sx`       | `StyleXStyles`             | —       | StyleX override on the `<ul>`                                     |
+| `Pagination.Item`     | `sx`       | `StyleXStyles`             | —       | StyleX override on the `<li>`                                     |
+| `Pagination.Link`     | `active`   | `boolean`                  | `false` | Marks this link as the current page                               |
+| `Pagination.Link`     | `href`     | `string`                   | —       | Link destination                                                  |
+| `Pagination.Link`     | `sx`       | `StyleXStyles`             | —       | StyleX override                                                   |
+| `Pagination.Previous` | `disabled` | `boolean`                  | `false` | Disables the control when on the first page                       |
+| `Pagination.Previous` | `href`     | `string`                   | —       | Link destination                                                  |
+| `Pagination.Previous` | `icons`    | `{ previous?: ReactNode }` | —       | Replaces the built-in icons. See the [Icons guide](/guides/icons) |
+| `Pagination.Next`     | `disabled` | `boolean`                  | `false` | Disables the control when on the last page                        |
+| `Pagination.Next`     | `href`     | `string`                   | —       | Link destination                                                  |
+| `Pagination.Next`     | `icons`    | `{ next?: ReactNode }`     | —       | Replaces the built-in icons. See the [Icons guide](/guides/icons) |
+| `Pagination.Ellipsis` | `sx`       | `StyleXStyles`             | —       | StyleX override                                                   |
 
 All other HTML attributes are forwarded.
 

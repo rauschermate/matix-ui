@@ -59,6 +59,7 @@ export const styles = stylex.create({
   },
 
   trigger: {
+    fontSize: '16px',
     fontFamily: 'inherit',
     position: 'absolute',
     insetInlineEnd: spacing['2.5'],
@@ -144,6 +145,7 @@ export const styles = stylex.create({
   },
 
   itemIndicator: {
+    fontSize: '14px',
     display: 'flex',
     alignItems: 'center',
     marginInlineStart: 'auto',
