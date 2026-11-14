@@ -20,6 +20,7 @@ import * as stylex from '@stylexjs/stylex';
  * token default. Components own the chain; themes opt in per level.
  */
 export const hooks: {
+  iconStrokeWidth: string;
   btnBackdropFilter: string;
   btnBackdropFilterHover: string;
   btnDestructiveBg: string;
@@ -108,6 +109,8 @@ export const hooks: {
   progressShadow: string;
   overlayBackdropFilter: string;
 } = stylex.defineConsts({
+  // ── Built-in icons ──
+  iconStrokeWidth: '--mtx-icon-stroke-width',
   // ── Button ──
   btnBackdropFilter: '--mtx-btn-backdrop-filter',
   btnBackdropFilterHover: '--mtx-btn-backdrop-filter-hover',

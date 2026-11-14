@@ -1,4 +1,5 @@
 import type { ThemeDefinition } from './types';
+import { iconStrokeControl } from './icon-stroke';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 
 /**
@@ -301,6 +302,7 @@ export const liquidGlassTheme: ThemeDefinition = {
       },
       format: (v) => `${v}px`,
     },
+    iconStrokeControl,
   ],
   presets: {
     zinc: {
