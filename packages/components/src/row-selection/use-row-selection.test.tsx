@@ -3,6 +3,7 @@ import { fireEvent, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { render } from '../test-utils';
 import { Table } from '../table';
+import { Checkbox } from '../checkbox';
 import { useRowSelection } from './use-row-selection';
 import type { SelectionMode } from './selection';
 
@@ -244,6 +245,111 @@ describe('useRowSelection keyboard', () => {
       .getAllByRole('row')
       .filter((row) => row.getAttribute('tabindex') === '0');
     expect(reachable).toHaveLength(1);
+  });
+});
+
+describe('useRowSelection checkboxes', () => {
+  function CheckboxHarness({ mode = 'multiple' }: { mode?: SelectionMode }) {
+    const selection = useRowSelection({ rowIds: PEOPLE.map((p) => p.id), mode });
+    return (
+      <Table {...selection.getTableProps()}>
+        <Table.Head>
+          <Table.Row hoverable={false}>
+            <Table.Header>
+              <Checkbox {...selection.getHeaderCheckboxProps()} aria-label="Select all" />
+            </Table.Header>
+            <Table.Header>Name</Table.Header>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {PEOPLE.map((person) => (
+            <Table.Row key={person.id} {...selection.getRowProps(person.id)}>
+              <Table.Cell>
+                <Checkbox
+                  {...selection.getCheckboxProps(person.id)}
+                  aria-label={`Select ${person.name}`}
+                />
+              </Table.Cell>
+              <Table.Cell>{person.name}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    );
+  }
+
+  const box = (name: string) => screen.getByRole('checkbox', { name });
+  const headerBox = () => screen.getByRole('checkbox', { name: 'Select all' });
+
+  it('toggles one row without clearing the others', async () => {
+    const { user } = render(<CheckboxHarness />);
+    await user.click(box('Select Bob'));
+    await user.click(box('Select Dan'));
+    expect(selectedNames()).toEqual(['Bob', 'Dan']);
+    await user.click(box('Select Bob'));
+    expect(selectedNames()).toEqual(['Dan']);
+  });
+
+  it('reflects selection made by clicking the row', () => {
+    render(<CheckboxHarness />);
+    press('Bob');
+    expect(box('Select Bob')).toBeChecked();
+    expect(box('Select Dan')).not.toBeChecked();
+  });
+
+  it('adds the anchor range when the checkbox is Shift-clicked', async () => {
+    const { user } = render(<CheckboxHarness />);
+    await user.click(box('Select Bob'));
+    await user.keyboard('{Shift>}');
+    await user.click(box('Select Dan'));
+    await user.keyboard('{/Shift}');
+    expect(selectedNames()).toEqual(['Bob', 'Carol', 'Dan']);
+  });
+
+  it('selects everything from the header checkbox and clears again', async () => {
+    const { user } = render(<CheckboxHarness />);
+    await user.click(headerBox());
+    expect(selectedNames()).toHaveLength(5);
+    await user.click(headerBox());
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('clears from the header checkbox when only some rows are selected', async () => {
+    const { user } = render(<CheckboxHarness />);
+    press('Bob');
+    await user.click(headerBox());
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('shows the header checkbox as mixed for a partial selection', () => {
+    render(<CheckboxHarness />);
+    expect(headerBox()).toHaveAttribute('aria-checked', 'false');
+    press('Bob');
+    expect(headerBox()).toHaveAttribute('aria-checked', 'mixed');
+    press('Alice');
+    press('Eve', { shiftKey: true });
+    expect(headerBox()).toHaveAttribute('aria-checked', 'true');
+  });
+
+  it('does nothing from the header checkbox in single mode', async () => {
+    const { user } = render(<CheckboxHarness mode="single" />);
+    await user.click(headerBox());
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('leaves the row unselected when the checkbox is the press target', async () => {
+    const { user } = render(<CheckboxHarness />);
+    press('Eve');
+    // The checkbox owns its click, so pressing it must toggle rather than
+    // replace the selection the way a bare row press would.
+    await user.click(box('Select Bob'));
+    expect(selectedNames()).toEqual(['Bob', 'Eve']);
+  });
+
+  it('passes axe with a partial selection', async () => {
+    const { container } = render(<CheckboxHarness />);
+    press('Bob');
+    expect(await axe(container)).toHaveNoViolations();
   });
 });
 

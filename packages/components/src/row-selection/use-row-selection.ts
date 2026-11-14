@@ -25,6 +25,29 @@ export interface UseRowSelectionOptions {
   onValueChange?: (selected: readonly string[]) => void;
 }
 
+/**
+ * Reads Shift out of a checkbox change callback's second argument.
+ *
+ * Typed `unknown` on purpose: a callback parameter is contravariant, so naming
+ * a narrower shape would reject the details object Base UI actually passes —
+ * and this module stays free of any checkbox library's types.
+ */
+function shiftHeld(details: unknown): boolean {
+  if (typeof details !== 'object' || details === null) return false;
+  const event = (details as { event?: unknown }).event;
+  if (typeof event !== 'object' || event === null) return false;
+  return (event as { shiftKey?: unknown }).shiftKey === true;
+}
+
+export interface RowSelectionCheckboxProps {
+  checked: boolean;
+  onCheckedChange: (checked: boolean, details?: unknown) => void;
+}
+
+export interface RowSelectionHeaderCheckboxProps extends RowSelectionCheckboxProps {
+  indeterminate: boolean;
+}
+
 export interface RowSelectionRowProps {
   selected: boolean;
   tabIndex: number;
@@ -44,6 +67,17 @@ export interface UseRowSelectionResult {
   };
   /** Spread on `Table.Row`. */
   getRowProps: (id: string) => RowSelectionRowProps & Record<string, unknown>;
+  /**
+   * Spread on a `Checkbox` in a row. Toggling one row never clears the others,
+   * and Shift adds the range from the anchor.
+   */
+  getCheckboxProps: (id: string) => RowSelectionCheckboxProps;
+  /**
+   * Spread on a `Checkbox` in the header row: checked when every row is
+   * selected, indeterminate when some are. Toggling selects all or clears.
+   * Multiple mode only — there is nothing to select all of otherwise.
+   */
+  getHeaderCheckboxProps: () => RowSelectionHeaderCheckboxProps;
   clear: () => void;
   selectAll: () => void;
 }
@@ -236,11 +270,59 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
     [mode],
   );
 
+  const getCheckboxProps = useCallback(
+    (id: string): RowSelectionCheckboxProps => ({
+      checked: selectedSet.has(id),
+      onCheckedChange: (_checked, details) => {
+        if (mode === 'none') return;
+        // A checkbox is additive by nature, so it never clears the rest; Shift
+        // adds the anchor range on top.
+        const range = shiftHeld(details);
+        commit(
+          resolveClick(
+            { selected: selectedRef.current, anchor: anchorRef.current },
+            id,
+            { additive: true, range },
+            { mode, rowIds: rowIdsRef.current },
+          ),
+        );
+        setFocused(id);
+      },
+    }),
+    [commit, mode, selectedSet],
+  );
+
+  const getHeaderCheckboxProps = useCallback((): RowSelectionHeaderCheckboxProps => {
+    const total = rowIds.length;
+    const count = selected.length;
+    return {
+      checked: total > 0 && count === total,
+      indeterminate: count > 0 && count < total,
+      onCheckedChange: () => {
+        if (mode !== 'multiple') return;
+        commit(
+          count === 0
+            ? { selected: [...rowIdsRef.current], anchor: anchorRef.current }
+            : { selected: [], anchor: null },
+        );
+      },
+    };
+  }, [commit, mode, rowIds.length, selected.length]);
+
   const clear = useCallback(() => commit({ selected: [], anchor: null }), [commit]);
   const selectAll = useCallback(
     () => commit({ selected: [...rowIdsRef.current], anchor: anchorRef.current }),
     [commit],
   );
 
-  return { selected, isSelected, getTableProps, getRowProps, clear, selectAll };
+  return {
+    selected,
+    isSelected,
+    getTableProps,
+    getRowProps,
+    getCheckboxProps,
+    getHeaderCheckboxProps,
+    clear,
+    selectAll,
+  };
 }

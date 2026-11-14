@@ -3,6 +3,8 @@ export type {
   UseRowSelectionOptions,
   UseRowSelectionResult,
   RowSelectionRowProps,
+  RowSelectionCheckboxProps,
+  RowSelectionHeaderCheckboxProps,
 } from './use-row-selection';
 export {
   intentOf,

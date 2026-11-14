@@ -203,19 +203,25 @@ const custom = stylex.create({
 ## Multi-Select
 
 `Table` renders the highlight; `useRowSelection` from
-`@matix/components/row-selection` supplies the interaction. The gestures follow
-Finder:
+`@matix/components/row-selection` supplies the interaction. Add a `Checkbox`
+column for an explicit affordance — the highlight alone is easy to miss, and the
+header checkbox doubles as select-all.
 
-| Gesture                | Result                                |
-| ---------------------- | ------------------------------------- |
-| Click                  | Select that row only                  |
-| Cmd-click / Ctrl-click | Add or remove one row                 |
-| Shift-click            | Select the range from the anchor      |
-| Cmd-Shift-click        | Add that range to the selection       |
-| Press and drag         | Sweep a range; drag back to shrink it |
-| Arrow up / down        | Move the selection                    |
-| Shift-arrow            | Extend the selection                  |
-| Cmd-A / Escape         | Select all / clear                    |
+The gestures follow Finder:
+
+| Gesture                | Result                                   |
+| ---------------------- | ---------------------------------------- |
+| Click                  | Select that row only                     |
+| Cmd-click / Ctrl-click | Add or remove one row                    |
+| Shift-click            | Select the range from the anchor         |
+| Cmd-Shift-click        | Add that range to the selection          |
+| Press and drag         | Sweep a range; drag back to shrink it    |
+| Arrow up / down        | Move the selection                       |
+| Shift-arrow            | Extend the selection                     |
+| Cmd-A / Escape         | Select all / clear                       |
+| Click a row checkbox   | Toggle one row, never clearing the rest  |
+| Shift-click a checkbox | Add the anchor range to the selection    |
+| Click header checkbox  | Select all, or clear if any are selected |
 
 The hook keeps no markup of its own. `getTableProps()` sets the grid role and
 suppresses text selection, and `getRowProps(id)` supplies `selected`, the
@@ -250,6 +256,32 @@ function Demo() {
 
 <Demo />;
 ```
+
+### Checkbox column
+
+`getCheckboxProps(id)` drives a row checkbox and `getHeaderCheckboxProps()`
+drives the header one. The header checkbox is checked when every row is
+selected and `aria-checked="mixed"` when only some are; clicking it selects all,
+or clears as soon as anything is selected. That makes a separate "select all"
+button unnecessary.
+
+A row checkbox is additive on purpose: clicking one toggles that row and leaves
+the rest alone, which is what a checkbox implies. Shift-clicking one adds the
+anchor range instead of replacing the selection.
+
+```tsx
+<Table.Header>
+  <Checkbox {...selection.getHeaderCheckboxProps()} aria-label="Select all tracks" />
+</Table.Header>
+
+<Table.Cell>
+  <Checkbox {...selection.getCheckboxProps(track.id)} aria-label={`Select ${track.name}`} />
+</Table.Cell>
+```
+
+Give each checkbox an `aria-label`; the control has no visible text of its own.
+In `single` mode there is nothing to select all of, so leave the header
+checkbox out.
 
 ### Clickable content inside a selectable row
 
@@ -299,14 +331,16 @@ const selection = useRowSelection({ rowIds, value: selected, onValueChange: setS
 | `defaultValue`  | `readonly string[]`                | `[]`         | Initial uncontrolled selection                        |
 | `onValueChange` | `(ids: readonly string[]) => void` | —            | Fires on every change                                 |
 
-| Result          | Type                      | Description                      |
-| --------------- | ------------------------- | -------------------------------- |
-| `selected`      | `readonly string[]`       | Selected ids, in selection order |
-| `isSelected`    | `(id: string) => boolean` | Membership test                  |
-| `getTableProps` | `() => object`            | Spread on `Table`                |
-| `getRowProps`   | `(id: string) => object`  | Spread on `Table.Row`            |
-| `clear`         | `() => void`              | Deselect everything              |
-| `selectAll`     | `() => void`              | Select every row in `rowIds`     |
+| Result                   | Type                      | Description                              |
+| ------------------------ | ------------------------- | ---------------------------------------- |
+| `selected`               | `readonly string[]`       | Selected ids, in selection order         |
+| `isSelected`             | `(id: string) => boolean` | Membership test                          |
+| `getTableProps`          | `() => object`            | Spread on `Table`                        |
+| `getRowProps`            | `(id: string) => object`  | Spread on `Table.Row`                    |
+| `getCheckboxProps`       | `(id: string) => object`  | Spread on a `Checkbox` in a row          |
+| `getHeaderCheckboxProps` | `() => object`            | Spread on a `Checkbox` in the header row |
+| `clear`                  | `() => void`              | Deselect everything                      |
+| `selectAll`              | `() => void`              | Select every row in `rowIds`             |
 
 Selection is reported through `aria-multiselectable` on the grid and
 `aria-selected` on each row. One row stays in the tab order, and the arrow keys

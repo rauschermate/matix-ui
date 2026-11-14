@@ -319,14 +319,41 @@ Keep `rowSelectionFeature` in the feature set and run the hook controlled
 against it. TanStack then stays the single source of truth, which matters once
 the table sorts: the ids stay attached to rows rather than to positions.
 
+Add a leading display column for the checkboxes. Build the columns once and let
+the cells read the selection through a ref — a cell that closed over
+`selection` would go stale, and putting it in the `useMemo` deps would rebuild
+the table on every render. Cells re-render whenever the selection changes, so
+the ref is always fresh when read.
+
 ```tsx live=multi-select
+import { useMemo, useRef } from 'react';
 import { rowSelectionFeature, tableFeatures, useTable } from '@tanstack/react-table';
 import { DataTable } from '@matix/components/data-table';
+import { Checkbox } from '@matix/components/checkbox';
 import { useRowSelection } from '@matix/components/row-selection';
 
 const features = tableFeatures({ rowSelectionFeature });
 
 function Demo() {
+  const selectionRef = useRef(null);
+
+  const columns = useMemo(
+    () =>
+      column.columns([
+        column.display({
+          id: 'select',
+          header: () => (
+            <Checkbox {...selectionRef.current?.getHeaderCheckboxProps()} aria-label="Select all" />
+          ),
+          cell: ({ row }) => (
+            <Checkbox {...selectionRef.current?.getCheckboxProps(row.id)} aria-label="Select row" />
+          ),
+        }),
+        column.accessor('service', { header: 'Service' }),
+      ]),
+    [],
+  );
+
   const table = useTable({ features, data, columns, enableRowSelection: true });
   const rows = table.getRowModel().rows;
 
@@ -337,6 +364,7 @@ function Demo() {
       table.setRowSelection(Object.fromEntries(next.map((id) => [id, true])));
     },
   });
+  selectionRef.current = selection;
 
   return <DataTable table={table} selection={selection} />;
 }
@@ -344,8 +372,9 @@ function Demo() {
 <Demo />;
 ```
 
-The gesture table, the rules for clickable cell content and the full option
-reference live on the [Table page](/docs/table#multi-select). Selection also
+The gesture table, the checkbox column, the rules for clickable cell content
+and the full option reference live on the
+[Table page](/docs/table#multi-select). Selection also
 works with the hook's own uncontrolled state — drop `value` and
 `onValueChange` — but then sorting the table will not carry the selection with
 it, so prefer the controlled form here.

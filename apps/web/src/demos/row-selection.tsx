@@ -3,6 +3,7 @@
 import { Table } from '@matix/components/table';
 import { Badge } from '@matix/components/badge';
 import { Button } from '@matix/components/button';
+import { Checkbox } from '@matix/components/checkbox';
 import { useRowSelection } from '@matix/components/row-selection';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
@@ -30,29 +31,21 @@ export function RowSelectionDefault() {
   const selection = useRowSelection({ rowIds: TRACKS.map((track) => track.id) });
 
   return (
-    <div {...stylex.props(layout.wFull, layout.col, layout.gap3)}>
-      <div {...stylex.props(layout.flex, layout.items_center, layout.gap2, styles.bar)}>
-        <span {...stylex.props(styles.count)}>
-          {selection.selected.length === 0
-            ? 'Nothing selected'
-            : `${selection.selected.length} selected`}
-        </span>
-        <Button variant="outline" size="sm" onClick={selection.selectAll}>
-          Select all
-        </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          onClick={selection.clear}
-          disabled={selection.selected.length === 0}
-        >
-          Clear
-        </Button>
-      </div>
+    <div {...stylex.props(layout.wFull, layout.col, layout.gap2)}>
+      <span {...stylex.props(styles.count)}>
+        {selection.selected.length === 0
+          ? 'Click a row, Shift-click a range, Cmd-click to toggle, or drag'
+          : `${selection.selected.length} of ${TRACKS.length} selected`}
+      </span>
 
       <Table {...selection.getTableProps()}>
         <Table.Head>
           <Table.Row hoverable={false}>
+            <Table.Header sx={styles.selectCell}>
+              {/* Header checkbox: checked when all are selected, a dash when
+                  some are. Clicking it selects all or clears. */}
+              <Checkbox {...selection.getHeaderCheckboxProps()} aria-label="Select all tracks" />
+            </Table.Header>
             <Table.Header>Name</Table.Header>
             <Table.Header>Artist</Table.Header>
             <Table.Header>Kind</Table.Header>
@@ -62,6 +55,12 @@ export function RowSelectionDefault() {
         <Table.Body>
           {TRACKS.map((track) => (
             <Table.Row key={track.id} {...selection.getRowProps(track.id)}>
+              <Table.Cell sx={styles.selectCell}>
+                <Checkbox
+                  {...selection.getCheckboxProps(track.id)}
+                  aria-label={`Select ${track.name}`}
+                />
+              </Table.Cell>
               <Table.Cell>{track.name}</Table.Cell>
               <Table.Cell>{track.artist}</Table.Cell>
               <Table.Cell>
@@ -85,6 +84,7 @@ export function RowSelectionDefault() {
 }
 
 export const RowSelectionDefaultCode = `import { Table } from '@matix/components/table';
+import { Checkbox } from '@matix/components/checkbox';
 import { useRowSelection } from '@matix/components/row-selection';
 
 const tracks = [
@@ -99,6 +99,9 @@ function Demo() {
     <Table {...selection.getTableProps()}>
       <Table.Head>
         <Table.Row hoverable={false}>
+          <Table.Header>
+            <Checkbox {...selection.getHeaderCheckboxProps()} aria-label="Select all tracks" />
+          </Table.Header>
           <Table.Header>Name</Table.Header>
           <Table.Header>Artist</Table.Header>
         </Table.Row>
@@ -106,6 +109,12 @@ function Demo() {
       <Table.Body>
         {tracks.map((track) => (
           <Table.Row key={track.id} {...selection.getRowProps(track.id)}>
+            <Table.Cell>
+              <Checkbox
+                {...selection.getCheckboxProps(track.id)}
+                aria-label={\`Select \${track.name}\`}
+              />
+            </Table.Cell>
             <Table.Cell>{track.name}</Table.Cell>
             <Table.Cell>{track.artist}</Table.Cell>
           </Table.Row>
@@ -125,6 +134,7 @@ export function RowSelectionSingle() {
     <div {...stylex.props(layout.wFull, layout.maxW600)}>
       <Table {...selection.getTableProps()}>
         <Table.Head>
+          {/* No header checkbox: there is nothing to select all of. */}
           <Table.Row hoverable={false}>
             <Table.Header>Name</Table.Header>
             <Table.Header>Artist</Table.Header>

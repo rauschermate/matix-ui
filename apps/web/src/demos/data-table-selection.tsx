@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import {
   columnVisibilityFeature,
   createColumnHelper,
@@ -14,10 +14,12 @@ import {
 import { DataTable } from '@matix/components/data-table';
 import { Badge } from '@matix/components/badge';
 import { Button } from '@matix/components/button';
+import { Checkbox } from '@matix/components/checkbox';
 import { useRowSelection } from '@matix/components/row-selection';
+import type { UseRowSelectionResult } from '@matix/components/row-selection';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
-import { styles } from './row-selection.styles';
+import { styles, styles as selectStyles } from './row-selection.styles';
 
 interface Deployment {
   id: string;
@@ -54,9 +56,30 @@ const features = tableFeatures({
 const column = createColumnHelper<typeof features, Deployment>();
 
 export function DataTableSelection() {
+  // The columns are built once; a cell that closed over `selection` would go
+  // stale, and putting it in the deps would rebuild the table every render.
+  // Cells re-render whenever the selection changes, so a ref reads fresh.
+  const selectionRef = useRef<UseRowSelectionResult | null>(null);
+
   const columns = useMemo(
     () =>
       column.columns([
+        column.display({
+          id: 'select',
+          header: () => {
+            const props = selectionRef.current?.getHeaderCheckboxProps();
+            return props == null ? null : (
+              <Checkbox {...props} aria-label="Select all deployments" />
+            );
+          },
+          cell: ({ row }) => {
+            const props = selectionRef.current?.getCheckboxProps(row.id);
+            return props == null ? null : (
+              <Checkbox {...props} aria-label={`Select ${row.original.service}`} />
+            );
+          },
+          meta: { headerSx: selectStyles.selectCell, cellSx: selectStyles.selectCell },
+        }),
         column.accessor('service', { header: 'Service' }),
         column.accessor('env', { header: 'Environment' }),
         column.accessor('status', {
@@ -97,40 +120,41 @@ export function DataTableSelection() {
       table.setRowSelection(Object.fromEntries(next.map((id) => [id, true])));
     },
   });
+  selectionRef.current = selection;
 
   return (
-    <div {...stylex.props(layout.wFull, layout.col, layout.gap3)}>
-      <div {...stylex.props(layout.flex, layout.items_center, layout.gap2, styles.bar)}>
-        <span {...stylex.props(styles.count)}>
-          {selection.selected.length === 0
-            ? 'Select rows — click, Shift-click, Cmd-click, or drag'
-            : `${selection.selected.length} of ${rows.length} selected`}
-        </span>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={selection.selected.length === 0}
-          onClick={selection.clear}
-        >
-          Clear
-        </Button>
-      </div>
+    <div {...stylex.props(layout.wFull, layout.col, layout.gap2)}>
+      <span {...stylex.props(styles.count)}>
+        {selection.selected.length === 0
+          ? 'Click a row, Shift-click a range, Cmd-click to toggle, or drag'
+          : `${selection.selected.length} of ${rows.length} selected`}
+      </span>
       <DataTable table={table} selection={selection} />
     </div>
   );
 }
 
-export const DataTableSelectionCode = `import {
-  rowSelectionFeature,
-  tableFeatures,
-  useTable,
-} from '@tanstack/react-table';
+export const DataTableSelectionCode = `import { useRef } from 'react';
+import { rowSelectionFeature, tableFeatures, useTable } from '@tanstack/react-table';
 import { DataTable } from '@matix/components/data-table';
+import { Checkbox } from '@matix/components/checkbox';
 import { useRowSelection } from '@matix/components/row-selection';
 
 const features = tableFeatures({ rowSelectionFeature });
 
 function Demo() {
+  // Cells read the live selection through a ref so the columns stay stable.
+  const selectionRef = useRef(null);
+
+  const columns = useMemo(() => column.columns([
+    column.display({
+      id: 'select',
+      header: () => <Checkbox {...selectionRef.current?.getHeaderCheckboxProps()} aria-label="Select all" />,
+      cell: ({ row }) => <Checkbox {...selectionRef.current?.getCheckboxProps(row.id)} aria-label="Select row" />,
+    }),
+    column.accessor('service', { header: 'Service' }),
+  ]), []);
+
   const table = useTable({ features, data, columns, enableRowSelection: true });
   const rows = table.getRowModel().rows;
 
@@ -142,6 +166,7 @@ function Demo() {
       table.setRowSelection(Object.fromEntries(next.map((id) => [id, true])));
     },
   });
+  selectionRef.current = selection;
 
   return <DataTable table={table} selection={selection} />;
 }`;
