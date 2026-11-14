@@ -54,6 +54,8 @@ export const styles = stylex.create({
   },
 
   groupFocusVisible: {
+    outline: { default: 'none', ':focus-within': '2px solid transparent' },
+    outlineOffset: '2px',
     boxShadow: {
       default: null,
       ':focus-within': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,

@@ -320,6 +320,7 @@ export function CustomizePage() {
           themes whose hooks still live in globals.css under `:root[data-theme]`
           are unaffected and keep using their `customize-preview-*` class. */}
       <main
+        id="main"
         className={`${previewClasses} ${stylex.props(dockStyles.previewInset).className}`}
         style={previewStyle}
         data-theme={theme.id}

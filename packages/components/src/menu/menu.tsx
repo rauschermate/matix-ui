@@ -135,6 +135,7 @@ function MenuSubmenuTrigger({ sx: overrideSx, ...props }: MenuSubmenuTriggerProp
           styles.submenuTrigger,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
+          styles.itemFocusVisible,
           overrideSx,
         )
       }
@@ -152,6 +153,7 @@ function MenuCheckboxItem({ sx: overrideSx, ...props }: MenuCheckboxItemProps) {
           styles.checkboxItem,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
+          styles.itemFocusVisible,
           overrideSx,
         )
       }
@@ -195,6 +197,7 @@ function MenuRadioItem({ sx: overrideSx, ...props }: MenuRadioItemProps) {
           styles.radioItem,
           state.highlighted && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
+          styles.itemFocusVisible,
           overrideSx,
         )
       }

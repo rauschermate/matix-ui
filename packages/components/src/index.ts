@@ -29,6 +29,7 @@ export { Select, SelectItem, SelectGroup, SelectSeparator } from './select';
 export { Combobox } from './combobox';
 export { NumberField } from './number-field';
 export { Field } from './field';
+export { Fieldset } from './fieldset';
 export { Form } from './form';
 
 // Priority 4 — Feedback & Data Display

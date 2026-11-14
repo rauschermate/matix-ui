@@ -48,7 +48,7 @@ export function ComponentPreview({
         <Tabs.Panel value="code">
           <Card>
             <div style={{ position: 'relative' }}>
-              <pre className="preview-code">
+              <pre className="preview-code" tabIndex={0}>
                 <code dangerouslySetInnerHTML={{ __html: highlighted }} />
               </pre>
               <CopyButton text={code} />

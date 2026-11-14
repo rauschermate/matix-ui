@@ -4,7 +4,7 @@ import { RadioGroup, RadioItem } from '@matix/components/radio-group';
 
 export function RadioGroupDefault() {
   return (
-    <RadioGroup defaultValue="comfortable">
+    <RadioGroup aria-label="Density" defaultValue="comfortable">
       <RadioItem value="default" label="Default" />
       <RadioItem value="comfortable" label="Comfortable" />
       <RadioItem value="compact" label="Compact" />
@@ -13,7 +13,7 @@ export function RadioGroupDefault() {
 }
 export const RadioGroupDefaultCode = `import { RadioGroup, RadioItem } from '@matix/components/radio-group';
 
-<RadioGroup defaultValue="comfortable">
+<RadioGroup aria-label="Density" defaultValue="comfortable">
   <RadioItem value="default" label="Default" />
   <RadioItem value="comfortable" label="Comfortable" />
   <RadioItem value="compact" label="Compact" />

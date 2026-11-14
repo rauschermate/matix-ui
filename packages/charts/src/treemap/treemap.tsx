@@ -4,10 +4,16 @@ import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
-import { formatChartCategory, formatChartSecondaryValue, formatChartValue } from '../core/format';
+import {
+  formatChartCategory,
+  formatChartSecondaryValue,
+  formatChartValue,
+  formatShare,
+} from '../core/format';
 import { treemapLayout } from '../core/treemap';
 import type {
   ChartAccessibilityProps,
+  ChartLabels,
   ChartDatum,
   ChartFill,
   ChartFormatters,
@@ -15,7 +21,11 @@ import type {
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
-import { categoricalAccessibleData, useChartAccessibility } from '../internal/accessibility';
+import {
+  categoricalAccessibleData,
+  chartLabels,
+  useChartAccessibility,
+} from '../internal/accessibility';
 import {
   fillSlot,
   resolveColorSlot,
@@ -116,6 +126,7 @@ export function Treemap({
   'aria-describedby': describedBy,
   accessibleData,
   formatters,
+  labels,
   sx,
 }: TreemapProps) {
   validateCategoricalData('Treemap', data);
@@ -134,6 +145,7 @@ export function Treemap({
       label ?? fallbackLabel,
       formatters,
       data.some((datum) => datum.secondaryValue != null) ? secondaryValueLabel : undefined,
+      labels,
     ),
   });
 
@@ -146,6 +158,7 @@ export function Treemap({
       )}
       {width > 0 && (
         <TreemapInner
+          labels={labels}
           width={width}
           height={height}
           data={data}
@@ -182,6 +195,7 @@ interface TreemapInnerProps {
   labelledById?: string;
   describedById?: string;
   formatters?: ChartFormatters;
+  labels?: ChartLabels;
 }
 
 function TreemapInner({
@@ -199,6 +213,7 @@ function TreemapInner({
   labelledById,
   describedById,
   formatters,
+  labels,
 }: TreemapInnerProps) {
   const cells = useMemo(
     () => computeCells(data, width, height, formatters),
@@ -408,9 +423,9 @@ function TreemapInner({
       </PlotFrame>
       {showLegend &&
         (colorBy === 'secondaryValue' ? (
-          <SecondaryValueLegend />
+          <SecondaryValueLegend labels={labels} />
         ) : (
-          <Legend series={legendSeries} />
+          <Legend series={legendSeries} label={labels?.legend} />
         ))}
     </>
   );
@@ -422,11 +437,6 @@ function TreemapInner({
 const CHAR_WIDTH = 6.6;
 const CELL_PAD = 8;
 const SECONDARY_GRADIENT_STEPS = 5;
-
-function formatShare(share: number): string {
-  const pct = share * 100;
-  return `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`;
-}
 
 function resolveTreemapColorSlot(
   datum: TreemapDatum,
@@ -525,14 +535,15 @@ function secondaryTextStyle(tone: TooltipColorTone) {
   return localStyles.secondaryNeutral;
 }
 
-function SecondaryValueLegend() {
+function SecondaryValueLegend({ labels }: { labels?: ChartLabels }) {
+  const text = chartLabels(labels);
   const items: readonly { tone: TooltipColorTone; label: string }[] = [
-    { tone: 'negative', label: 'Negative' },
-    { tone: 'neutral', label: 'Zero' },
-    { tone: 'positive', label: 'Positive' },
+    { tone: 'negative', label: text.negative },
+    { tone: 'neutral', label: text.zero },
+    { tone: 'positive', label: text.positive },
   ];
   return (
-    <ul aria-label="Chart legend" {...stylex.props(styles.legend)}>
+    <ul aria-label={text.legend} {...stylex.props(styles.legend)}>
       {items.map((item) => (
         <li key={item.tone} {...stylex.props(styles.legendItem)}>
           <span aria-hidden="true" {...stylex.props(styles.swatch, toneBg[item.tone])} />

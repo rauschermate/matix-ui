@@ -141,6 +141,11 @@
       "import": "./dist/field/index.js",
       "default": "./dist/field/index.js"
     },
+    "./fieldset": {
+      "types": "./dist/fieldset/index.d.ts",
+      "import": "./dist/fieldset/index.js",
+      "default": "./dist/fieldset/index.js"
+    },
     "./form": {
       "types": "./dist/form/index.d.ts",
       "import": "./dist/form/index.js",

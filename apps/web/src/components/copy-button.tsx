@@ -1,9 +1,9 @@
 'use client';
 
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, X } from 'lucide-react';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { IconButton } from '@matix/components/icon-button';
-import { useCopy } from '@/lib/use-copy';
+import { COPY_MESSAGES, useCopy } from '@/lib/use-copy';
 import { styles } from './copy-button.styles';
 
 interface CopyButtonProps {
@@ -13,17 +13,23 @@ interface CopyButtonProps {
 }
 
 export function CopyButton({ text, sx }: CopyButtonProps) {
-  const { copied, copy } = useCopy(text);
+  const { status, copy } = useCopy(text);
+  const Icon = status === 'copied' ? Check : status === 'failed' ? X : Copy;
 
   return (
-    <IconButton
-      variant="ghost"
-      size="md"
-      sx={[styles.root, sx]}
-      onClick={copy}
-      aria-label="Copy code"
-    >
-      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-    </IconButton>
+    <>
+      <IconButton
+        variant="ghost"
+        size="md"
+        sx={[styles.root, sx]}
+        onClick={copy}
+        aria-label="Copy code"
+      >
+        <Icon size={14} aria-hidden="true" />
+      </IconButton>
+      <span role="status" className="sr-only">
+        {COPY_MESSAGES[status]}
+      </span>
+    </>
   );
 }

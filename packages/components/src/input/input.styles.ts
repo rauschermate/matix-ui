@@ -36,7 +36,7 @@ export const styles = stylex.create({
       ':focus': colors.borderFocus,
     },
     borderRadius: radii.md,
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     appearance: 'none',
     boxSizing: 'border-box',
     '::placeholder': {
@@ -105,6 +105,8 @@ export const styles = stylex.create({
       default: 1,
       ':has(:disabled)': 0.5,
     },
+    outline: { default: 'none', ':has(:focus-visible)': '2px solid transparent' },
+    outlineOffset: '2px',
     boxShadow: {
       default: `var(${hooks.fieldShadow}, none)`,
       ':has(:focus-visible)': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px var(${hooks.fieldRing}, ${String(colors.borderFocus)})`,
@@ -146,6 +148,8 @@ export const styles = stylex.create({
     WebkitBackdropFilter: 'none',
     borderRadius: 0,
     boxShadow: 'none',
+    // The group draws the ring, so the inner input must not draw a second one.
+    outline: 'none',
     ':disabled': {
       opacity: 1,
       backgroundColor: 'transparent',

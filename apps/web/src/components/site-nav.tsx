@@ -15,7 +15,7 @@ export function SiteNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="site-nav">
+    <nav className="site-nav" aria-label="Main">
       {ITEMS.map((item) => {
         const active = item.sections.some(
           (section) => pathname === section || pathname.startsWith(`${section}/`),
@@ -26,6 +26,7 @@ export function SiteNav() {
             href={item.href}
             className="site-nav-link"
             data-active={active ? 'true' : undefined}
+            aria-current={active ? 'true' : undefined}
           >
             {item.label}
           </Link>

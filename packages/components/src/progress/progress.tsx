@@ -39,6 +39,13 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
       value={value ?? null}
       min={min}
       max={max}
+      // Base UI announces value / 100, which ignores min and max. Announce the
+      // same percentage the label shows.
+      getAriaValueText={
+        props.format === undefined
+          ? (_, current) => (current == null ? 'indeterminate progress' : `${percentage}%`)
+          : undefined
+      }
       {...props}
       className={cx(props, styles.root, overrideSx)}
     >

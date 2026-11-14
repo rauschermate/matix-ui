@@ -7,10 +7,10 @@ import { layout } from './layout.styles';
 export function NumberFieldDefault() {
   return (
     <div {...stylex.props(layout.w140)}>
-      <NumberField defaultValue={5} min={0} max={100} />
+      <NumberField aria-label="Quantity" defaultValue={5} min={0} max={100} />
     </div>
   );
 }
 export const NumberFieldDefaultCode = `import { NumberField } from '@matix/components/number-field';
 
-<NumberField defaultValue={5} min={0} max={100} />`;
+<NumberField aria-label="Quantity" defaultValue={5} min={0} max={100} />`;

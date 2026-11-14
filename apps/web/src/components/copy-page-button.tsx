@@ -1,8 +1,8 @@
 'use client';
 
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, X } from 'lucide-react';
 import { Button } from '@matix/components/button';
-import { useCopy } from '@/lib/use-copy';
+import { COPY_MESSAGES, useCopy } from '@/lib/use-copy';
 
 interface CopyPageButtonProps {
   /** Full markdown document (page content + agent instructions) to copy. */
@@ -12,12 +12,24 @@ interface CopyPageButtonProps {
 }
 
 export function CopyPageButton({ text, label = 'Copy page' }: CopyPageButtonProps) {
-  const { copied, copy } = useCopy(text);
+  const { status, copy } = useCopy(text);
+  const Icon = status === 'copied' ? Check : status === 'failed' ? X : Copy;
+  const visibleLabel = status === 'copied' ? 'Copied' : status === 'failed' ? 'Copy failed' : label;
 
   return (
-    <Button variant="outline" size="sm" onClick={copy} aria-label={`${label} for AI agents`}>
-      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-      {copied ? 'Copied' : label}
-    </Button>
+    <>
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={copy}
+        aria-label={status === 'idle' ? `${label} for AI agents` : undefined}
+      >
+        <Icon size={14} aria-hidden="true" />
+        {visibleLabel}
+      </Button>
+      <span role="status" className="sr-only">
+        {COPY_MESSAGES[status]}
+      </span>
+    </>
   );
 }

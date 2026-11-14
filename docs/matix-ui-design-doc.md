@@ -253,7 +253,7 @@ export const colors = stylex.defineVars({
   // Foregrounds
   fgBase: { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
   fgSubtle: { default: '#3f3f46', [DARK]: '#a1a1aa', [HC]: 'CanvasText' },
-  fgMuted: { default: '#71717a', [DARK]: '#71717a', [HC]: 'GrayText' },
+  fgMuted: { default: '#71717a', [DARK]: '#71717a', [HC]: 'CanvasText' },
   fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
 
   // Primary
@@ -264,7 +264,7 @@ export const colors = stylex.defineVars({
 
   // Semantic
   destructive: { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText' },
-  onDestructive: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'HighlightText' },
+  onDestructive: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'Canvas' },
   success: { default: '#22c55e', [DARK]: '#16a34a', [HC]: 'LinkText' },
   warning: { default: '#f59e0b', [DARK]: '#d97706', [HC]: 'LinkText' },
   info: { default: '#3b82f6', [DARK]: '#2563eb', [HC]: 'LinkText' },
@@ -1162,16 +1162,17 @@ jobs:
 > grows with the library (66 KB for 44 components). The fixed 45 KB and 60 KB totals both
 > came from about 1.3 KB per component, and each new component forced a manual bump.
 > Provider re-exports such as `direction-provider` do not count as components. The
-> `@matix/charts` total is 37 KB: the compiled build measured 35.04 KB, the November
-> chart fixes added 1.2 KB, and tsdown 0.23's codegen added 0.42 KB on unchanged source.
+> `@matix/charts` total is 37.5 KB: the compiled build measured 35.04 KB, the November
+> chart fixes added 1.2 KB, tsdown 0.23's codegen added 0.42 KB on unchanged source,
+> and translatable chart labels added 0.41 KB.
 
-| Package                       | Budget (minified + gzipped)                       |
-| ----------------------------- | ------------------------------------------------- |
-| `@matix/tokens`               | < 0 KB (compiles away)                            |
-| `@matix/core`                 | < 2.5 KB                                          |
-| Any single component          | < 5 KB (excluding peers)                          |
-| `@matix/charts` (per chart)   | < 5 KB marginal; 37 KB package total incl. engine |
-| Full library (all components) | < 1.5 KB × number of components                   |
+| Package                       | Budget (minified + gzipped)                         |
+| ----------------------------- | --------------------------------------------------- |
+| `@matix/tokens`               | < 0 KB (compiles away)                              |
+| `@matix/core`                 | < 2.5 KB                                            |
+| Any single component          | < 5 KB (excluding peers)                            |
+| `@matix/charts` (per chart)   | < 5 KB marginal; 37.5 KB package total incl. engine |
+| Full library (all components) | < 1.5 KB × number of components                     |
 
 ---
 

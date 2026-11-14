@@ -8,12 +8,17 @@ import { formatChartCategory, formatChartValue } from '../core/format';
 import { polarToCartesian, TAU } from '../core/polar';
 import type {
   ChartAccessibilityProps,
+  ChartLabels,
   ChartFormatters,
   ChartFormattingProps,
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
-import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
+import {
+  chartLabels,
+  matrixAccessibleData,
+  useChartAccessibility,
+} from '../internal/accessibility';
 import { useMeasuredWidth } from '../internal/use-measure';
 import { validateMatrixData } from '../internal/validation';
 import { Tooltip } from '../internal/tooltip';
@@ -84,6 +89,7 @@ interface RadarChartInnerProps {
   labelledById?: string;
   describedById?: string;
   formatters?: ChartFormatters;
+  labels?: ChartLabels;
 }
 
 // ── Geometry ───────────────────────────────────────────────────────
@@ -123,6 +129,7 @@ export function RadarChart({
   'aria-describedby': describedBy,
   accessibleData,
   formatters,
+  labels,
   sx,
 }: RadarChartProps) {
   validateMatrixData('RadarChart', categories, series);
@@ -137,7 +144,8 @@ export function RadarChart({
     accessibleData,
     generatedData: matrixAccessibleData({
       caption: label ?? fallbackLabel,
-      rowHeader: 'Metric',
+      rowHeader: chartLabels(labels).metric,
+      labels,
       rowLabels: categories,
       series,
       formatters,
@@ -153,6 +161,7 @@ export function RadarChart({
       )}
       {width > 0 && (
         <RadarChartInner
+          labels={labels}
           width={width}
           height={height}
           categories={categories}
@@ -191,6 +200,7 @@ function RadarChartInner({
   labelledById,
   describedById,
   formatters,
+  labels,
 }: RadarChartInnerProps) {
   const categoryLabels = useMemo(
     () =>
@@ -369,7 +379,7 @@ function RadarChartInner({
           />
         )}
       </PlotFrame>
-      {showLegend && <Legend series={legendSeries} />}
+      {showLegend && <Legend series={legendSeries} label={labels?.legend} />}
     </>
   );
 }

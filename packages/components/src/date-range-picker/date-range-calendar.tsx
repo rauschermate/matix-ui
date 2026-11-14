@@ -29,6 +29,7 @@ import {
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { isRtl } from '../_utils/is-rtl';
 import { styles } from './date-range-picker.styles';
+import type { CalendarLabels } from '../calendar/calendar';
 
 export interface DateRange {
   from: Date | null;
@@ -44,6 +45,8 @@ export interface DateRangeCalendarProps {
   isDateDisabled?: (date: Date) => boolean;
   weekStartsOn?: 0 | 1;
   'aria-label'?: string;
+  /** Screen-reader text, for translation */
+  labels?: CalendarLabels;
 }
 
 const EMPTY_RANGE: DateRange = { from: null, to: null };
@@ -64,6 +67,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
       isDateDisabled,
       weekStartsOn = 0,
       'aria-label': ariaLabel = 'Date range calendar',
+      labels,
     },
     ref,
   ) {
@@ -146,6 +150,12 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
           case 'PageDown':
             next = addMonths(focusedDate, event.shiftKey ? 12 : 1);
             break;
+          case 'Home':
+            next = addDays(focusedDate, -((focusedDate.getDay() - weekStartsOn + 7) % 7));
+            break;
+          case 'End':
+            next = addDays(focusedDate, 6 - ((focusedDate.getDay() - weekStartsOn + 7) % 7));
+            break;
           case 'Enter':
           case ' ':
             event.preventDefault();
@@ -159,7 +169,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
         setFocusedDate(next);
         if (!isSameMonth(next, viewMonth)) setViewMonth(startOfMonth(next));
       },
-      [focusedDate, viewMonth, pick],
+      [focusedDate, viewMonth, pick, weekStartsOn],
     );
 
     const changeMonth = (delta: number) => {
@@ -186,7 +196,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
         <div {...stylex.props(styles.header)}>
           <button
             type="button"
-            aria-label="Previous month"
+            aria-label={labels?.previousMonth ?? 'Previous month'}
             onClick={() => changeMonth(-1)}
             {...stylex.props(styles.navButton)}
           >
@@ -197,7 +207,7 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
           </div>
           <button
             type="button"
-            aria-label="Next month"
+            aria-label={labels?.nextMonth ?? 'Next month'}
             onClick={() => changeMonth(1)}
             {...stylex.props(styles.navButton)}
           >
@@ -235,6 +245,12 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
                 const isStart = rangeStart != null && isSameDay(date, rangeStart);
                 const isEnd = rangeEnd != null && isSameDay(date, rangeEnd);
                 const inRange = isInRange(date, rangeStart, rangeEnd) && !isStart && !isEnd;
+                // The hover preview only styles the cells. AT hears the committed range.
+                const committed =
+                  selected.from != null &&
+                  (selected.to == null
+                    ? isSameDay(date, selected.from)
+                    : isInRange(date, selected.from, selected.to));
                 const singleEndpoint =
                   rangeStart != null &&
                   rangeEnd != null &&
@@ -248,9 +264,11 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
                     role="gridcell"
                     tabIndex={focused ? 0 : -1}
                     aria-label={formatLongDate(date)}
-                    aria-selected={isStart || isEnd}
+                    aria-selected={committed}
+                    aria-current={isToday ? 'date' : undefined}
+                    // No native `disabled`: a disabled button cannot take focus,
+                    // and arrow keys can land on a disabled day. `pick` rejects it.
                     aria-disabled={disabled || undefined}
-                    disabled={disabled}
                     onClick={() => pick(date)}
                     onMouseEnter={() => setHover(date)}
                     onMouseLeave={() => setHover(null)}

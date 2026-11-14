@@ -35,4 +35,16 @@ export const styles = stylex.create({
     fontSize: fontSize.xs,
     userSelect: 'none',
   },
+
+  label: {
+    position: 'absolute',
+    width: '1px',
+    height: '1px',
+    padding: '0px',
+    margin: '-1px',
+    overflow: 'hidden',
+    clip: 'rect(0, 0, 0, 0)',
+    whiteSpace: 'nowrap',
+    borderWidth: 0,
+  },
 });

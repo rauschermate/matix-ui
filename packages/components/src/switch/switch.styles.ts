@@ -51,7 +51,7 @@ export const styles = stylex.create({
     outlineOffset: '2px',
     flexShrink: 0,
     transitionProperty: 'background-color',
-    transitionDuration: '150ms',
+    transitionDuration: { default: '150ms', '@media (prefers-reduced-motion: reduce)': '0s' },
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 
@@ -83,7 +83,7 @@ export const styles = stylex.create({
     backgroundColor: colors.bgBase,
     boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
     transitionProperty: 'margin-inline-start',
-    transitionDuration: '150ms',
+    transitionDuration: { default: '150ms', '@media (prefers-reduced-motion: reduce)': '0s' },
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 

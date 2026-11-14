@@ -9,7 +9,7 @@ export function DatePickerDefault() {
   const [date, setDate] = useState<Date | null>(null);
   return (
     <div {...stylex.props(layout.w240)}>
-      <DatePicker value={date} onValueChange={setDate} />
+      <DatePicker aria-label="Date" value={date} onValueChange={setDate} />
     </div>
   );
 }
@@ -19,7 +19,7 @@ import { DatePicker } from '@matix/components/date-picker';
 
 export function DatePickerDemo() {
   const [date, setDate] = useState<Date | null>(null);
-  return <DatePicker value={date} onValueChange={setDate} />;
+  return <DatePicker aria-label="Date" value={date} onValueChange={setDate} />;
 }`;
 
 export function DatePickerBounded() {
@@ -30,6 +30,7 @@ export function DatePickerBounded() {
   return (
     <div {...stylex.props(layout.w240)}>
       <DatePicker
+        aria-label="Delivery date"
         value={date}
         onValueChange={setDate}
         minDate={min}
@@ -41,6 +42,7 @@ export function DatePickerBounded() {
 }
 
 export const DatePickerBoundedCode = `<DatePicker
+  aria-label="Delivery date"
   minDate={new Date()}
   maxDate={in14Days}
   placeholder="Next 14 days"
@@ -49,9 +51,9 @@ export const DatePickerBoundedCode = `<DatePicker
 export function DatePickerDisabled() {
   return (
     <div {...stylex.props(layout.w240)}>
-      <DatePicker disabled placeholder="Unavailable" />
+      <DatePicker disabled aria-label="Date" placeholder="Unavailable" />
     </div>
   );
 }
 
-export const DatePickerDisabledCode = `<DatePicker disabled placeholder="Unavailable" />`;
+export const DatePickerDisabledCode = `<DatePicker disabled aria-label="Date" placeholder="Unavailable" />`;

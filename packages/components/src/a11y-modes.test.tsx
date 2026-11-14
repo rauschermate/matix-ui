@@ -6,17 +6,21 @@ import { Avatar } from './avatar';
 import { Badge } from './badge';
 import { Breadcrumb } from './breadcrumb';
 import { Button } from './button';
+import { Calendar } from './calendar';
 import { Card } from './card';
 import { Code } from './code';
 import { Combobox } from './combobox';
 import { DatePicker } from './date-picker';
 import { IconButton } from './icon-button';
+import { Input } from './input';
 import { NavigationMenu } from './navigation-menu';
 import { Pagination } from './pagination';
 import { Progress } from './progress';
 import { Slider } from './slider';
 import { Spinner } from './spinner';
 import { Switch } from './switch';
+import { Textarea } from './textarea';
+import { Toggle } from './toggle';
 
 // Breakathlon v1, attempts 00, 13, 20, 28, 34 and 35. jsdom applies no media
 // queries, so these tests read the compiled rules for each part.
@@ -93,6 +97,37 @@ describe('forced colors', () => {
     render(<Button>Save</Button>);
     expect(rulesFor(screen.getByRole('button'), button)).toMatch(
       /:focus-visible[^{]*\{outline:2px solid transparent/,
+    );
+  });
+
+  it('text fields and calendar days keep a focus ring in forced colors', async () => {
+    const ring = /:focus-visible[^{]*\{outline:2px solid transparent/;
+    render(
+      <>
+        <Input aria-label="Name" />
+        <Textarea aria-label="Bio" />
+        <Calendar />
+      </>,
+    );
+    expect(rulesFor(screen.getByRole('textbox', { name: 'Name' }), await rules('input'))).toMatch(
+      ring,
+    );
+    expect(rulesFor(screen.getByRole('textbox', { name: 'Bio' }), await rules('textarea'))).toMatch(
+      ring,
+    );
+    const day = screen.getAllByRole('gridcell')[10];
+    expect(rulesFor(day, await rules('calendar'))).toMatch(ring);
+  });
+
+  it('a pressed Toggle takes Highlight', async () => {
+    const toggle = await rules('toggle');
+    render(
+      <Toggle defaultPressed aria-label="Bold">
+        B
+      </Toggle>,
+    );
+    expect(rulesFor(screen.getByRole('button', { name: 'Bold' }), toggle)).toContain(
+      'forced-color-adjust:none',
     );
   });
 });

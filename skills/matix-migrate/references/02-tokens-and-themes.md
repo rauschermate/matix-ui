@@ -130,7 +130,7 @@ export const brandColors = stylex.createTheme(colors, {
   bgMuted: { default: '#f1f5f9', [DARK]: '#1f2937', [HC]: 'Canvas' },
   fgBase: { default: '#0f172a', [DARK]: '#f8fafc', [HC]: 'CanvasText' },
   fgSubtle: { default: '#334155', [DARK]: '#cbd5e1', [HC]: 'CanvasText' },
-  fgMuted: { default: '#64748b', [DARK]: '#94a3b8', [HC]: 'GrayText' },
+  fgMuted: { default: '#64748b', [DARK]: '#94a3b8', [HC]: 'CanvasText' },
   border: { default: '#e2e8f0', [DARK]: '#1f2937', [HC]: 'CanvasText' },
   borderFocus: { default: '#2563eb', [DARK]: '#60a5fa', [HC]: 'Highlight' },
   // Pin only when the old design needs exact values:

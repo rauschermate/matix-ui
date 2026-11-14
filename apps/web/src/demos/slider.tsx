@@ -8,19 +8,19 @@ import { styles } from './slider.styles';
 export function SliderDefault() {
   return (
     <div {...stylex.props(layout.wFull, layout.maxW360, styles.inset)}>
-      <Slider defaultValue={50} />
+      <Slider aria-label="Volume" defaultValue={50} />
     </div>
   );
 }
 export const SliderDefaultCode = `import { Slider } from '@matix/components/slider';
 
-<Slider defaultValue={50} />`;
+<Slider aria-label="Volume" defaultValue={50} />`;
 
 export function SliderRange() {
   return (
     <div {...stylex.props(layout.wFull, layout.maxW360, styles.inset)}>
-      <Slider defaultValue={[25, 75]} />
+      <Slider aria-label="Price range" defaultValue={[25, 75]} />
     </div>
   );
 }
-export const SliderRangeCode = `<Slider defaultValue={[25, 75]} />`;
+export const SliderRangeCode = `<Slider aria-label="Price range" defaultValue={[25, 75]} />`;

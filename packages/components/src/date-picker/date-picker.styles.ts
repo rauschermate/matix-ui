@@ -32,7 +32,7 @@ export const styles = stylex.create({
     borderColor: colors.border,
     borderRadius: radii.md,
     cursor: 'pointer',
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     textAlign: 'start',
     transitionProperty: 'background-color, border-color, box-shadow',
     transitionDuration: '100ms',

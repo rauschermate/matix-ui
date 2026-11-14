@@ -147,6 +147,28 @@ const VAR_GROUPS = {
   charts: 'charts.stylex',
 };
 
+/**
+ * The forced-colors keyword each base token declares under `[HC]`, keyed by
+ * `group.prop`. A theme class sets its values at higher specificity than the
+ * base `:root` rules, so a theme value without its own `[HC]` branch would
+ * replace the system color in forced-colors mode and hide fills and states.
+ */
+function forcedColorKeywords() {
+  const out = {};
+  for (const [group, file] of Object.entries(VAR_GROUPS)) {
+    const src = readFileSync(join(root, 'packages/tokens/src', `${file}.ts`), 'utf-8');
+    const body = src.slice(src.indexOf('defineVars({'));
+    const entryRe = /^ {2}([a-zA-Z0-9]+): ([\s\S]*?)(?=\n {2}[a-zA-Z0-9]+: |\n\}\);)/gm;
+    for (const [, name, chunk] of body.matchAll(entryRe)) {
+      const hc = chunk.match(/\[HC\]:\s*'([^']+)'/);
+      if (hc) out[`${group}.${name}`] = hc[1];
+    }
+  }
+  return out;
+}
+
+const HC_KEYWORDS = forcedColorKeywords();
+
 const camel = (id) => id.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 const quote = (v) => `'${String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
 
@@ -191,7 +213,11 @@ function renderTheme(theme, moduleName) {
         const key = `${group}.${prop}`;
         const l = light[key] ?? dark[key];
         const d = dark[key] ?? light[key];
-        const value = l === d ? quote(l) : `{ default: ${quote(l)}, [DARK]: ${quote(d)} }`;
+        const hc = HC_KEYWORDS[key];
+        const branches = [`default: ${quote(l)}`];
+        if (l !== d) branches.push(`[DARK]: ${quote(d)}`);
+        if (hc) branches.push(`[HC]: ${quote(hc)}`);
+        const value = branches.length === 1 ? quote(l) : `{ ${branches.join(', ')} }`;
         return `  ${quote(prop)}: ${value},`;
       })
       .join('\n');
@@ -252,6 +278,7 @@ import type { Theme } from '@stylexjs/stylex';
 ${imports}
 
 const DARK = '@media (prefers-color-scheme: dark)';
+const HC = '@media (forced-colors: active)';
 
 ${themes.map((t) => t.code).join('\n\n')}
 

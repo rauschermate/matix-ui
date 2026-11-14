@@ -17,7 +17,7 @@ import type {
   ChartFormattingProps,
   ResponsiveChartSizeProps,
 } from '../core/types';
-import { rowsAccessibleData, useChartAccessibility } from '../internal/accessibility';
+import { chartLabels, rowsAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { fillSlot, resolveColorSlot, strokeSlot, styles } from '../internal/chart.styles';
 import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
@@ -78,6 +78,7 @@ export function Sankey({
   'aria-describedby': describedBy,
   accessibleData,
   formatters,
+  labels,
   sx,
 }: SankeyProps) {
   validateSankeyData(nodes, links);
@@ -85,6 +86,7 @@ export function Sankey({
   const fallbackLabel = sankeyAriaLabel(undefined, nodes);
   const nodeLabels = new Map(nodes.map((node) => [node.id, node.label ?? node.id]));
   const validNodeIds = new Set(nodeLabels.keys());
+  const text = chartLabels(labels);
   const accessibility = useChartAccessibility({
     label,
     fallbackLabel,
@@ -94,7 +96,8 @@ export function Sankey({
     accessibleData,
     generatedData: rowsAccessibleData({
       caption: label ?? fallbackLabel,
-      columns: ['Source', 'Target', 'Value'],
+      columns: [text.source, text.target, text.value],
+      labels,
       rows: links
         .filter(
           (link) =>

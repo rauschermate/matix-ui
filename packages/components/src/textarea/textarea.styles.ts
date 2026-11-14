@@ -27,7 +27,7 @@ export const styles = stylex.create({
       ':focus': colors.borderFocus,
     },
     borderRadius: radii.md,
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     appearance: 'none',
     boxSizing: 'border-box',
     paddingBlock: spacing['2'],
@@ -50,10 +50,11 @@ export const styles = stylex.create({
     },
   },
 
+  // Without field-sizing support the box stays fixed, so it must keep scroll and resize.
   autoResize: {
-    resize: 'none',
-    overflow: 'hidden',
-    fieldSizing: 'content' as never, // CSS field-sizing: content for auto-grow
+    resize: { default: null, '@supports (field-sizing: content)': 'none' },
+    overflow: { default: null, '@supports (field-sizing: content)': 'hidden' },
+    fieldSizing: 'content' as never,
   },
 
   // Invalid state — red border, and a red focus ring by recoloring the ring hook

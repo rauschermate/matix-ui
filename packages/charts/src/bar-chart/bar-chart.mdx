@@ -126,6 +126,7 @@ few bars do not fill a wide band.
 | `yDomain`         | `readonly [number, number]`        | —            | Override the computed value-axis extent (x when `orientation` is `'horizontal'`)  |
 | `formatters`      | `ChartFormatters`                  | —            | Format values, category ticks, legends, tooltips, and accessible data             |
 | `label`           | `string`                           | —            | Accessible name; defaults to the joined series labels                             |
+| `labels`          | `ChartLabels`                      | —            | Screen-reader text of the data table and the legend, for translation              |
 | `showLabel`       | `boolean`                          | `false`      | Render `label` as a visible title above the plot                                  |
 | `sx`              | `StyleXStyles`                     | —            | StyleX style override                                                             |
 
@@ -143,7 +144,7 @@ Series arrays must match `categories.length`. Development builds warn with the s
 ## Accessibility
 
 - `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
-- Categorical datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Categorical datasets up to 20 rows / 100 cells receive a visually hidden native data table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. `labels` translates the table text and the legend name.
 - Axis, grid, and mark elements remain `aria-hidden`; the chart is one image target and the table carries category and series values.
 - The pointer tooltip is supplemental; the hidden or consumer-provided data representation carries its values for assistive technology.
 

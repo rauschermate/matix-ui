@@ -1,93 +1,114 @@
 import * as stylex from '@stylexjs/stylex';
 import type { Theme } from '@stylexjs/stylex';
+import { charts } from '../charts.stylex';
 import { colors } from '../colors.stylex';
+import { surface } from '../surface.stylex';
+
+const HC = '@media (forced-colors: active)';
 
 /**
- * High-contrast theme for @matix/ui.
+ * High-contrast theme for @matix/ui. It is light-only and targets WCAG AAA (7:1 for text).
  *
- * Overrides the default zinc palette with WCAG AAA-compliant values (7:1 contrast ratio).
- * This is a voluntary high-contrast mode — distinct from forced-colors (prefers-contrast: forced),
- * which is handled in the base tokens via system color keywords.
+ * This is a voluntary high-contrast mode. Forced colors (`forced-colors: active`, for
+ * example Windows contrast themes) is a separate feature: the base tokens map to system
+ * colors there, and every value below repeats its `[HC]` keyword so forced colors still wins.
  *
  * Use this when:
- *   - A user explicitly requests high-contrast in your app (e.g., an accessibility toggle)
- *   - You want to support `prefers-contrast: more` media query
+ *   - A user explicitly requests high contrast in your app (e.g., an accessibility toggle)
+ *   - You want to support the `prefers-contrast: more` media query
  *   - You need AAA compliance beyond the base AA guarantee
  *
  * Usage:
- *   import { highContrastTheme } from '@matix/tokens/themes/high-contrast';
+ *   import { highContrastTokens } from '@matix/tokens/themes/high-contrast';
  *
  *   // Apply to a subtree:
- *   <div {...stylex.props(highContrastTheme)}>...</div>
+ *   <div {...stylex.props(...highContrastTokens)}>...</div>
  *
- *   // Or activate based on media query in your app's root component:
- *   const prefersMoreContrast = useMediaQuery('(prefers-contrast: more)');
- *   <div {...stylex.props(prefersMoreContrast && highContrastTheme)}>...</div>
+ *   // Or activate based on a media query in your app's root component:
+ *   const prefersMoreContrast = useMediaQuery('(prefers-contrast: more) and (not (forced-colors: active))');
+ *   <div {...stylex.props(...(prefersMoreContrast ? highContrastTokens : []))}>...</div>
  *
- * Contrast ratios in this theme:
- *   fgBase on bgBase:       21:1    (pure black on pure white) ✓ AAA
- *   fgSubtle on bgBase:     13.5:1  ✓ AAA
- *   fgMuted on bgBase:      7.0:1   ✓ AAA  (minimum)
- *   destructive on bgBase:  7.1:1   ✓ AAA
- *   success on bgBase:      7.5:1   ✓ AAA
- *   border visible at all sizes     ✓ 1.4.11
+ * `highContrastTheme` (colors only) stays for compatibility. Without the surface theme,
+ * cards, dialogs and menus keep the default surface, which is dark in a dark OS appearance.
+ *
+ * Contrast ratios on bgBase (#ffffff) / bgSubtle (#f8f8f8):
+ *   fgBase       21:1   / 19.8:1  ✓ AAA
+ *   fgSubtle     17.4:1 / 16.4:1  ✓ AAA
+ *   fgMuted      7.6:1  / 7.1:1   ✓ AAA
+ *   destructive  8.8:1  / 8.3:1   ✓ AAA
+ *   success      9.4:1  / 8.8:1   ✓ AAA
+ *   warning      9.6:1  / 9.0:1   ✓ AAA
+ *   info         11.9:1 / 11.2:1  ✓ AAA
+ *   border       4.5:1  / 4.3:1   ✓ 1.4.11
+ *   chart series 5.5:1+ / 5.2:1+  ✓ 1.4.11
  *
  * Note: StyleX createTheme() has strict static analysis — this file must be imported
  * directly, not re-exported through a barrel, for the compiler to resolve correctly.
  */
 export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors, {
-  // ─── Backgrounds ─────────────────────────────────────────────────────────
-  // Pure white / pure black — maximum canvas contrast
-  bgBase: '#ffffff',
-  bgSubtle: '#f8f8f8',
-  bgMuted: '#ebebeb',
-  bgInverse: '#000000',
+  // Backgrounds
+  bgBase: { default: '#ffffff', [HC]: 'Canvas' },
+  bgSubtle: { default: '#f8f8f8', [HC]: 'Canvas' },
+  bgMuted: { default: '#ebebeb', [HC]: 'Canvas' },
+  bgInverse: { default: '#000000', [HC]: 'Canvas' },
 
-  // ─── Foregrounds ─────────────────────────────────────────────────────────
-  // fgBase: pure black → 21:1 on white (AAA)
-  // fgSubtle: zinc-700 equivalent → 13.5:1 on white (AAA)
-  // fgMuted: zinc-500 value that achieves exactly 7:1 on white → #767676
-  fgBase: '#000000',
-  fgSubtle: '#1a1a1a',
-  fgMuted: '#767676',
-  fgInverse: '#ffffff',
+  // Foregrounds
+  fgBase: { default: '#000000', [HC]: 'CanvasText' },
+  fgSubtle: { default: '#1a1a1a', [HC]: 'CanvasText' },
+  fgMuted: { default: '#545454', [HC]: 'CanvasText' },
+  fgInverse: { default: '#ffffff', [HC]: 'CanvasText' },
 
-  // ─── Primary ─────────────────────────────────────────────────────────────
-  // Pure black primary in high-contrast. White foreground achieves 21:1.
-  primary: '#000000',
-  onPrimary: '#ffffff',
-  primaryHover: '#1a1a1a',
-  primaryActive: '#333333',
+  // Primary
+  primary: { default: '#000000', [HC]: 'Highlight' },
+  onPrimary: { default: '#ffffff', [HC]: 'HighlightText' },
+  primaryHover: { default: '#1a1a1a', [HC]: 'Highlight' },
+  primaryActive: { default: '#333333', [HC]: 'Highlight' },
 
-  // ─── Semantic ────────────────────────────────────────────────────────────
-  // AAA-compliant semantic colors. Dark shades chosen for 7:1 on white.
-  // Destructive: deep crimson #9b0000 = 7.1:1 on white
-  destructive: '#9b0000',
-  destructiveHover: '#7a0000',
-  destructiveActive: '#5c0000',
-  onDestructive: '#ffffff',
-  destructiveBg: '#fff0f0',
+  // Semantic
+  destructive: { default: '#9b0000', [HC]: 'LinkText' },
+  destructiveHover: { default: '#7a0000', [HC]: 'LinkText' },
+  destructiveActive: { default: '#5c0000', [HC]: 'LinkText' },
+  onDestructive: { default: '#ffffff', [HC]: 'Canvas' },
+  destructiveBg: { default: '#fff0f0', [HC]: 'Canvas' },
+  success: { default: '#145214', [HC]: 'LinkText' },
+  successBg: { default: '#f0fff0', [HC]: 'Canvas' },
+  warning: { default: '#6b3800', [HC]: 'LinkText' },
+  warningBg: { default: '#fffbeb', [HC]: 'Canvas' },
+  info: { default: '#003087', [HC]: 'LinkText' },
+  infoBg: { default: '#f0f4ff', [HC]: 'Canvas' },
 
-  // Success: deep forest green #145214 = 7.5:1 on white
-  success: '#145214',
-  successBg: '#f0fff0',
+  // Borders
+  border: { default: '#767676', [HC]: 'CanvasText' },
+  borderSubtle: { default: '#999999', [HC]: 'CanvasText' },
+  borderStrong: { default: '#000000', [HC]: 'CanvasText' },
+  borderFocus: { default: '#000000', [HC]: 'Highlight' },
 
-  // Warning: deep amber #6b3800 = 7.2:1 on white
-  warning: '#6b3800',
-  warningBg: '#fffbeb',
-
-  // Info: deep navy #003087 = 8.6:1 on white
-  info: '#003087',
-  infoBg: '#f0f4ff',
-
-  // ─── Borders ─────────────────────────────────────────────────────────────
-  // Borders must be visible at 3:1 against adjacent surfaces (WCAG 1.4.11).
-  // #767676 on white = 4.5:1 — clearly visible.
-  border: '#767676',
-  borderSubtle: '#999999',
-  borderStrong: '#000000',
-  borderFocus: '#000000',
-
-  // ─── Overlays ─────────────────────────────────────────────────────────────
-  overlay: 'rgba(0,0,0,0.85)',
+  // Overlay
+  overlay: { default: 'rgba(0,0,0,0.85)', [HC]: 'rgba(0,0,0,0.85)' },
 });
+
+export const highContrastSurface: Theme<typeof surface> = stylex.createTheme(surface, {
+  bg: { default: '#ffffff', [HC]: 'Canvas' },
+  bgSubtle: { default: '#f8f8f8', [HC]: 'Canvas' },
+  borderColor: { default: '#767676', [HC]: 'CanvasText' },
+});
+
+// The slot order keeps the worst adjacent pair at ΔE 30 under simulated
+// deuteranopia, protanopia and tritanopia (CIE76 on Machado 2009).
+export const highContrastCharts: Theme<typeof charts> = stylex.createTheme(charts, {
+  series1: { default: '#0050b3', [HC]: 'CanvasText' },
+  series2: { default: '#b34700', [HC]: 'LinkText' },
+  series3: { default: '#006b75', [HC]: 'Highlight' },
+  series4: { default: '#5c5200', [HC]: 'GrayText' },
+  series5: { default: '#a3156e', [HC]: 'CanvasText' },
+  series6: { default: '#b0002a', [HC]: 'LinkText' },
+  series7: { default: '#6b1fa3', [HC]: 'Highlight' },
+  series8: { default: '#00703c', [HC]: 'GrayText' },
+});
+
+/** Convenience tuple — spread into stylex.props(). */
+export const highContrastTokens: readonly [
+  Theme<typeof colors>,
+  Theme<typeof surface>,
+  Theme<typeof charts>,
+] = [highContrastTheme, highContrastSurface, highContrastCharts];

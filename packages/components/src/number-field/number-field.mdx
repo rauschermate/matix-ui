@@ -14,13 +14,13 @@ import { NumberField } from '@matix/components/number-field';
 ## Usage
 
 ```tsx live
-<NumberField defaultValue={0} />
+<NumberField aria-label="Count" defaultValue={0} />
 ```
 
 ## Min, Max, and Step
 
 ```tsx live
-<NumberField defaultValue={5} min={0} max={10} step={1} />
+<NumberField aria-label="Rating" defaultValue={5} min={0} max={10} step={1} />
 ```
 
 ## With Field
@@ -34,7 +34,7 @@ import { NumberField } from '@matix/components/number-field';
 ## Disabled
 
 ```tsx live
-<NumberField defaultValue={3} disabled />
+<NumberField aria-label="Seats" defaultValue={3} disabled />
 ```
 
 ## Custom Styles
@@ -46,36 +46,37 @@ const custom = stylex.create({
   wide: { width: '200px' },
 });
 
-<NumberField sx={custom.wide} defaultValue={42} />;
+<NumberField sx={custom.wide} aria-label="Answer" defaultValue={42} />;
 ```
 
 ## API Reference
 
-| Prop            | Type                      | Default | Description                  |
-| --------------- | ------------------------- | ------- | ---------------------------- |
-| `defaultValue`  | `number`                  | —       | Initial value (uncontrolled) |
-| `value`         | `number`                  | —       | Controlled value             |
-| `onValueChange` | `(value: number) => void` | —       | Called when value changes    |
-| `min`           | `number`                  | —       | Minimum allowed value        |
-| `max`           | `number`                  | —       | Maximum allowed value        |
-| `step`          | `number`                  | `1`     | Increment / decrement step   |
-| `disabled`      | `boolean`                 | `false` | Disable the field            |
-| `sx`            | `StyleXStyles`            | —       | StyleX style override        |
+| Prop            | Type                                                                   | Default | Description                         |
+| --------------- | ---------------------------------------------------------------------- | ------- | ----------------------------------- |
+| `defaultValue`  | `number`                                                               | —       | Initial value (uncontrolled)        |
+| `value`         | `number`                                                               | —       | Controlled value                    |
+| `onValueChange` | `(value: number) => void`                                              | —       | Called when value changes           |
+| `min`           | `number`                                                               | —       | Minimum allowed value               |
+| `max`           | `number`                                                               | —       | Maximum allowed value               |
+| `step`          | `number`                                                               | `1`     | Increment / decrement step          |
+| `disabled`      | `boolean`                                                              | `false` | Disable the field                   |
+| `labels`        | `{ decrement?: string; increment?: string; roleDescription?: string }` | —       | Screen-reader text, for translation |
+| `sx`            | `StyleXStyles`                                                         | —       | StyleX style override               |
 
-All other props are forwarded to the underlying Base UI NumberField.
+`aria-label`, `aria-labelledby` and `aria-describedby` go to the input. All other props are forwarded to the underlying Base UI NumberField.
 
 ## Accessibility
 
-- Wraps Base UI NumberField — renders with `role="spinbutton"`, `aria-valuemin`, `aria-valuemax`, and `aria-valuenow`.
+- Wraps Base UI NumberField — renders a text input with `inputMode` set for numbers and `aria-roledescription="Number field"`.
 - Increment and decrement buttons have accessible labels.
 - Focus ring via `:focus-visible`.
 
 ## Keyboard
 
-| Key          | Action                               |
-| ------------ | ------------------------------------ |
-| `Arrow Up`   | Increment by one step                |
-| `Arrow Down` | Decrement by one step                |
-| `Home`       | Set to minimum value                 |
-| `End`        | Set to maximum value                 |
-| `Tab`        | Move focus between input and buttons |
+| Key          | Action                                                                     |
+| ------------ | -------------------------------------------------------------------------- |
+| `Arrow Up`   | Increment by one step                                                      |
+| `Arrow Down` | Decrement by one step                                                      |
+| `Home`       | Set to minimum value                                                       |
+| `End`        | Set to maximum value                                                       |
+| `Tab`        | Move focus to / from the input (the step buttons are not in the tab order) |

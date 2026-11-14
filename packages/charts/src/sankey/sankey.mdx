@@ -58,22 +58,23 @@ acyclic flow — budgets, energy, conversion — lays out automatically.
 
 ## API Reference
 
-| Prop           | Type                    | Default | Description                                                 |
-| -------------- | ----------------------- | ------- | ----------------------------------------------------------- |
-| `nodes`        | `readonly SankeyNode[]` | —       | Graph nodes; colors follow order unless `colorIndex` is set |
-| `links`        | `readonly SankeyLink[]` | —       | Directed weighted flows                                     |
-| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR          |
-| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement               |
-| `height`       | `number`                | `320`   | SVG height in px — width is measured from the container     |
-| `nodeWidth`    | `number`                | `12`    | Node rectangle thickness in px                              |
-| `nodePadding`  | `number`                | `12`    | Vertical gap between nodes in a column, px                  |
-| `showLabels`   | `boolean`               | `true`  | Node labels beside each rect                                |
-| `showTooltip`  | `boolean`               | `true`  | Hover tooltip for nodes (throughput) and links (flow)       |
-| `animate`      | `boolean`               | `true`  | Diagram fades in on mount                                   |
-| `formatters`   | `ChartFormatters`       | —       | Format node labels and flow values across every surface     |
-| `label`        | `string`                | —       | Accessible name; defaults to the joined node labels         |
-| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot            |
-| `sx`           | `StyleXStyles`          | —       | StyleX style override                                       |
+| Prop           | Type                    | Default | Description                                                          |
+| -------------- | ----------------------- | ------- | -------------------------------------------------------------------- |
+| `nodes`        | `readonly SankeyNode[]` | —       | Graph nodes; colors follow order unless `colorIndex` is set          |
+| `links`        | `readonly SankeyLink[]` | —       | Directed weighted flows                                              |
+| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                   |
+| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                        |
+| `height`       | `number`                | `320`   | SVG height in px — width is measured from the container              |
+| `nodeWidth`    | `number`                | `12`    | Node rectangle thickness in px                                       |
+| `nodePadding`  | `number`                | `12`    | Vertical gap between nodes in a column, px                           |
+| `showLabels`   | `boolean`               | `true`  | Node labels beside each rect                                         |
+| `showTooltip`  | `boolean`               | `true`  | Hover tooltip for nodes (throughput) and links (flow)                |
+| `animate`      | `boolean`               | `true`  | Diagram fades in on mount                                            |
+| `formatters`   | `ChartFormatters`       | —       | Format node labels and flow values across every surface              |
+| `label`        | `string`                | —       | Accessible name; defaults to the joined node labels                  |
+| `labels`       | `ChartLabels`           | —       | Screen-reader text of the data table and the legend, for translation |
+| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                     |
+| `sx`           | `StyleXStyles`          | —       | StyleX style override                                                |
 
 ### `SankeyNode`
 
@@ -97,7 +98,7 @@ non-positive value are dropped. The graph is assumed acyclic.
 ## Accessibility
 
 - `label` provides the concise image name. `description` adds a richer summary through `aria-describedby`; consumer-owned text or a visible table can be linked with the `aria-describedby` prop.
-- Up to 20 valid links receive a visually hidden native source/target/value table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it.
+- Up to 20 valid links receive a visually hidden native source/target/value table. `accessibleData` replaces that table with custom React content; pass `null` to suppress it. `labels` translates the table text and the legend name.
 - Node, ribbon, and label marks remain `aria-hidden`; the chart is one image target and the table carries flow values.
 - The pointer tooltip is supplemental; the table carries values for assistive technology.
 

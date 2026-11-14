@@ -3,6 +3,7 @@ import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import * as stylex from '@stylexjs/stylex';
 import { Field } from './field';
+import { rulesFor, stylexRules } from '../test-stylex';
 import { atomicClass } from '../test-utils';
 
 const partSx = stylex.create({
@@ -58,6 +59,20 @@ describe('Field', () => {
       </Field>,
     );
     expect(screen.getByText('Email')).toBeInTheDocument();
+  });
+
+  it('shows the required mark when the control is required', async () => {
+    const rules = await stylexRules(require.resolve('./field.styles.ts'));
+    const { container } = render(
+      <Field label="Email">
+        <Input required />
+      </Field>,
+    );
+    const root = rulesFor(container.firstElementChild!, rules);
+    expect(root).toMatch(/:has\(:required\)[^{]*\{--mtx-field-required-mark:" \*"/);
+    expect(rulesFor(screen.getByText('Email'), rules)).toContain(
+      'content:var(--mtx-field-required-mark, none)',
+    );
   });
 
   it('associates label with input via htmlFor/id', async () => {

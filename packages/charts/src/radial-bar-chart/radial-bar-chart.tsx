@@ -4,10 +4,11 @@ import { Fragment, useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { arcLinePath } from '../core/arc';
-import { formatChartCategory, formatChartValue } from '../core/format';
+import { formatChartCategory, formatChartValue, formatShare } from '../core/format';
 import { degreesToRadians, polarToCartesian } from '../core/polar';
 import type {
   ChartAccessibilityProps,
+  ChartLabels,
   ChartDatum,
   ChartFill,
   ChartFormatters,
@@ -99,6 +100,7 @@ export function RadialBarChart({
   'aria-describedby': describedBy,
   accessibleData,
   formatters,
+  labels,
   sx,
 }: RadialBarChartProps) {
   validateCategoricalData('RadialBarChart', data);
@@ -111,7 +113,13 @@ export function RadialBarChart({
     description,
     describedBy,
     accessibleData,
-    generatedData: categoricalAccessibleData(data, label ?? fallbackLabel, formatters),
+    generatedData: categoricalAccessibleData(
+      data,
+      label ?? fallbackLabel,
+      formatters,
+      undefined,
+      labels,
+    ),
   });
 
   return (
@@ -123,6 +131,7 @@ export function RadialBarChart({
       )}
       {width > 0 && (
         <RadialBarChartInner
+          labels={labels}
           width={width}
           height={height}
           data={data}
@@ -159,6 +168,7 @@ interface RadialBarChartInnerProps {
   labelledById?: string;
   describedById?: string;
   formatters?: ChartFormatters;
+  labels?: ChartLabels;
 }
 
 function RadialBarChartInner({
@@ -176,6 +186,7 @@ function RadialBarChartInner({
   labelledById,
   describedById,
   formatters,
+  labels,
 }: RadialBarChartInnerProps) {
   const rings = useMemo(
     () => computeRings({ width, height, data, max, startAngle, endAngle }),
@@ -274,17 +285,12 @@ function RadialBarChartInner({
           />
         )}
       </PlotFrame>
-      {showLegend && <Legend series={legendSeries} />}
+      {showLegend && <Legend series={legendSeries} label={labels?.legend} />}
     </>
   );
 }
 
 // ── Layout ─────────────────────────────────────────────────────────
-
-function formatShare(share: number): string {
-  const pct = share * 100;
-  return `${pct < 10 ? pct.toFixed(1) : Math.round(pct)}%`;
-}
 
 /** Default `max` — the largest positive, finite value in `data`, or 0. */
 function maxPositiveValue(data: readonly ChartDatum[]): number {

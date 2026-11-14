@@ -55,7 +55,7 @@ import { Spinner } from '@matix/components/spinner';
 | `children` | `ReactNode`    | —       | Content to hide visually but keep accessible |
 | `sx`       | `StyleXStyles` | —       | StyleX style override. Rarely needed.        |
 
-`VisuallyHidden` accepts all standard `<span>` HTML attributes.
+All other HTML attributes, such as `id` and `aria-*`, go to the `<span>`. Use an `id` to make it the target of `aria-describedby`.
 
 ## Accessibility
 

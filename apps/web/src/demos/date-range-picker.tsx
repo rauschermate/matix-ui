@@ -21,8 +21,13 @@ export function DateRangePickerBounded() {
   const maxDate = new Date(today.getFullYear(), today.getMonth() + 2, today.getDate());
   return (
     <div {...stylex.props(layout.w300)}>
-      <DateRangePicker minDate={minDate} maxDate={maxDate} placeholder="Next two months" />
+      <DateRangePicker
+        aria-label="Trip dates"
+        minDate={minDate}
+        maxDate={maxDate}
+        placeholder="Next two months"
+      />
     </div>
   );
 }
-export const DateRangePickerBoundedCode = `<DateRangePicker minDate={minDate} maxDate={maxDate} />`;
+export const DateRangePickerBoundedCode = `<DateRangePicker aria-label="Trip dates" minDate={minDate} maxDate={maxDate} />`;

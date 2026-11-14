@@ -40,7 +40,7 @@ export const styles = stylex.create({
       ':focus': colors.borderFocus,
     },
     borderRadius: radii.md,
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     boxSizing: 'border-box',
     '::placeholder': {
       color: colors.fgMuted,
@@ -125,8 +125,11 @@ export const styles = stylex.create({
     outline: 'none',
   },
 
+  // Forced colors paints bgSubtle as Canvas, which would hide the active option.
   itemHighlighted: {
-    backgroundColor: colors.bgSubtle,
+    forcedColorAdjust: 'none',
+    backgroundColor: { default: colors.bgSubtle, '@media (forced-colors: active)': 'Highlight' },
+    color: { default: null, '@media (forced-colors: active)': 'HighlightText' },
   },
 
   itemSelected: {

@@ -47,6 +47,12 @@ export const styles = stylex.create({
   right: {
     right: { default: spacing['6'], [NARROW]: spacing['4'] },
   },
+  start: {
+    insetInlineStart: { default: spacing['6'], [NARROW]: spacing['4'] },
+  },
+  end: {
+    insetInlineEnd: { default: spacing['6'], [NARROW]: spacing['4'] },
+  },
   center: {
     left: { default: '50%', [NARROW]: spacing['4'] },
     transform: { default: 'translateX(-50%)', [NARROW]: 'none' },
@@ -78,7 +84,8 @@ export const styles = stylex.create({
     color: colors.fgBase,
     cursor: 'default',
     userSelect: 'none',
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
+    outlineOffset: '-2px',
     transitionProperty: {
       default: 'transform, opacity, height',
       [NO_MOTION]: 'opacity, height',
@@ -206,7 +213,7 @@ export const styles = stylex.create({
       ':hover': colors.fgBase,
     },
     cursor: 'pointer',
-    outline: 'none',
+    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     boxShadow: {
       default: null,
       ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,

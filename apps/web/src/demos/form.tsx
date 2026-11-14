@@ -12,10 +12,10 @@ export function FormDefault() {
   return (
     <div {...stylex.props(layout.wFull, layout.maxW360)}>
       <Form onSubmit={(e) => e.preventDefault()}>
-        <Field label="Name" required>
+        <Field label="Name">
           <Input name="name" placeholder="Jane Doe" required />
         </Field>
-        <Field label="Email" description="We'll never share your email." required>
+        <Field label="Email" description="We'll never share your email.">
           <Input name="email" type="email" placeholder="jane@example.com" required />
         </Field>
         <Field label="Message">
@@ -46,10 +46,10 @@ const styles = stylex.create({
 });
 
 <Form onSubmit={(e) => e.preventDefault()}>
-  <Field label="Name" required>
+  <Field label="Name">
     <Input name="name" placeholder="Jane Doe" required />
   </Field>
-  <Field label="Email" description="We'll never share your email." required>
+  <Field label="Email" description="We'll never share your email.">
     <Input name="email" type="email" placeholder="jane@example.com" required />
   </Field>
   <Field label="Message">
