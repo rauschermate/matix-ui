@@ -55,7 +55,7 @@ export const liquidGlassColors: Theme<typeof colors> = stylex.createTheme(colors
   bgBase: { default: '#f5f5f7', [DARK]: '#1c1c1e', [HC]: 'Canvas' },
   bgSubtle: { default: '#ebebed', [DARK]: '#2c2c2e', [HC]: 'Canvas' },
   fgBase: { default: '#1d1d1f', [DARK]: '#f5f5f7', [HC]: 'CanvasText' },
-  fgMuted: { default: '#6e6e73', [DARK]: '#98989d', [HC]: 'GrayText' },
+  fgMuted: { default: '#6e6e73', [DARK]: '#98989d', [HC]: 'CanvasText' },
   border: {
     default: 'rgba(0, 0, 0, 0.08)',
     [DARK]: 'rgba(255, 255, 255, 0.08)',

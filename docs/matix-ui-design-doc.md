@@ -253,7 +253,7 @@ export const colors = stylex.defineVars({
   // Foregrounds
   fgBase: { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
   fgSubtle: { default: '#3f3f46', [DARK]: '#a1a1aa', [HC]: 'CanvasText' },
-  fgMuted: { default: '#71717a', [DARK]: '#71717a', [HC]: 'GrayText' },
+  fgMuted: { default: '#71717a', [DARK]: '#71717a', [HC]: 'CanvasText' },
   fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
 
   // Primary
@@ -264,7 +264,7 @@ export const colors = stylex.defineVars({
 
   // Semantic
   destructive: { default: '#ef4444', [DARK]: '#dc2626', [HC]: 'LinkText' },
-  onDestructive: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'HighlightText' },
+  onDestructive: { default: '#ffffff', [DARK]: '#ffffff', [HC]: 'Canvas' },
   success: { default: '#22c55e', [DARK]: '#16a34a', [HC]: 'LinkText' },
   warning: { default: '#f59e0b', [DARK]: '#d97706', [HC]: 'LinkText' },
   info: { default: '#3b82f6', [DARK]: '#2563eb', [HC]: 'LinkText' },

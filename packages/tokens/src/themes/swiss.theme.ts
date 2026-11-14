@@ -50,7 +50,7 @@ export const swissColors: Theme<typeof colors> = stylex.createTheme(colors, {
   bgBase: { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas' },
   bgSubtle: { default: '#f4f4f5', [DARK]: '#18181b', [HC]: 'Canvas' },
   fgBase: { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
-  fgMuted: { default: '#71717a', [DARK]: '#a1a1aa', [HC]: 'GrayText' },
+  fgMuted: { default: '#71717a', [DARK]: '#a1a1aa', [HC]: 'CanvasText' },
   border: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
 });
 

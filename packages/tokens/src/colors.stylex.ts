@@ -105,7 +105,7 @@ export const colors: VarGroup<{
   // fgMuted:  zinc-500 / zinc-400  → 5.9:1 / 7.7:1 (AA/AAA) — most demoted body text
   fgBase: { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
   fgSubtle: { default: '#3f3f46', [DARK]: '#d4d4d8', [HC]: 'CanvasText' },
-  fgMuted: { default: '#71717a', [DARK]: '#a1a1aa', [HC]: 'GrayText' },
+  fgMuted: { default: '#71717a', [DARK]: '#a1a1aa', [HC]: 'CanvasText' },
   // Forced colors paints bgInverse as Canvas, so text on it must be CanvasText.
   fgInverse: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'CanvasText' },
 
@@ -178,8 +178,8 @@ export const colors: VarGroup<{
   onDestructive: {
     default: `oklch(from ${seeds.destructive} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
     [DARK]: `oklch(from ${seeds.destructive} calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h)`,
-    [HC]: 'HighlightText',
-    [NO_RCS]: { default: '#fafafa', [DARK]: '#0a0a0a', [HC]: 'HighlightText' } as unknown as string,
+    [HC]: 'Canvas',
+    [NO_RCS]: { default: '#fafafa', [DARK]: '#0a0a0a', [HC]: 'Canvas' } as unknown as string,
   },
   destructiveBg: {
     default: `color-mix(in oklab, ${seeds.destructive} 8%, #ffffff)`,

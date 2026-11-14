@@ -608,7 +608,7 @@ export const roseTheme = stylex.createTheme(colors, {
               <Table.Row>
                 <Table.Cell>Muted text</Table.Cell>
                 <Table.Cell>
-                  <code className="md-inline-code">GrayText</code>
+                  <code className="md-inline-code">CanvasText</code>
                 </Table.Cell>
               </Table.Row>
               <Table.Row>

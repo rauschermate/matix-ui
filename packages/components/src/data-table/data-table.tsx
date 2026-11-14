@@ -123,7 +123,7 @@ function DataTableInner<TData extends RowData>(
     <div ref={ref} {...stylex.props(styles.root, overrideSx)}>
       {toolbar != null && <div {...stylex.props(styles.toolbar)}>{toolbar}</div>}
 
-      <Table {...tableProps}>
+      <Table headerVariant="plain" {...tableProps}>
         <Table.Head>
           {table.getHeaderGroups().map((headerGroup) => (
             <Table.Row key={headerGroup.id} hoverable={false}>

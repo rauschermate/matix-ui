@@ -70,7 +70,7 @@ export const skeuomorphicColors: Theme<typeof colors> = stylex.createTheme(color
   },
   bgBase: { default: '#e6e9f0', [DARK]: '#272a3c', [HC]: 'Canvas' },
   fgBase: { default: '#2d3142', [DARK]: '#eef0f7', [HC]: 'CanvasText' },
-  fgMuted: { default: '#6c7293', [DARK]: '#9ca3b8', [HC]: 'GrayText' },
+  fgMuted: { default: '#6c7293', [DARK]: '#9ca3b8', [HC]: 'CanvasText' },
   overlay: {
     default: 'color-mix(in srgb, #2d3142 35%, transparent)',
     [DARK]: 'color-mix(in srgb, #000000 55%, transparent)',

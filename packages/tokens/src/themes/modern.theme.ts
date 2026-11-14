@@ -51,7 +51,7 @@ export const modernColors: Theme<typeof colors> = stylex.createTheme(colors, {
   bgBase: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'Canvas' },
   bgSubtle: { default: '#f4f4f5', [DARK]: '#131316', [HC]: 'Canvas' },
   fgBase: { default: '#09090b', [DARK]: '#f4f4f5', [HC]: 'CanvasText' },
-  fgMuted: { default: '#71717b', [DARK]: '#9f9fa9', [HC]: 'GrayText' },
+  fgMuted: { default: '#71717b', [DARK]: '#9f9fa9', [HC]: 'CanvasText' },
   border: { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
   primary: { default: '#18181b', [DARK]: '#fafafa', [HC]: 'Highlight' },
   onPrimary: { default: '#fafafa', [DARK]: '#09090b', [HC]: 'HighlightText' },

@@ -53,7 +53,7 @@ export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors
   // Foregrounds
   fgBase: { default: '#000000', [HC]: 'CanvasText' },
   fgSubtle: { default: '#1a1a1a', [HC]: 'CanvasText' },
-  fgMuted: { default: '#545454', [HC]: 'GrayText' },
+  fgMuted: { default: '#545454', [HC]: 'CanvasText' },
   fgInverse: { default: '#ffffff', [HC]: 'CanvasText' },
 
   // Primary
@@ -66,7 +66,7 @@ export const highContrastTheme: Theme<typeof colors> = stylex.createTheme(colors
   destructive: { default: '#9b0000', [HC]: 'LinkText' },
   destructiveHover: { default: '#7a0000', [HC]: 'LinkText' },
   destructiveActive: { default: '#5c0000', [HC]: 'LinkText' },
-  onDestructive: { default: '#ffffff', [HC]: 'HighlightText' },
+  onDestructive: { default: '#ffffff', [HC]: 'Canvas' },
   destructiveBg: { default: '#fff0f0', [HC]: 'Canvas' },
   success: { default: '#145214', [HC]: 'LinkText' },
   successBg: { default: '#f0fff0', [HC]: 'Canvas' },

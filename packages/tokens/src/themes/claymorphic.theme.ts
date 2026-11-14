@@ -55,7 +55,7 @@ export const claymorphicColors: Theme<typeof colors> = stylex.createTheme(colors
   bgBase: { default: '#f5ece1', [DARK]: '#2c1d14', [HC]: 'Canvas' },
   bgSubtle: { default: '#ebdfd0', [DARK]: '#22150e', [HC]: 'Canvas' },
   fgBase: { default: '#3a2a1f', [DARK]: '#f7ead9', [HC]: 'CanvasText' },
-  fgMuted: { default: '#7a5e4d', [DARK]: '#bda28c', [HC]: 'GrayText' },
+  fgMuted: { default: '#7a5e4d', [DARK]: '#bda28c', [HC]: 'CanvasText' },
   border: {
     default: 'rgba(120, 70, 45, 0.18)',
     [DARK]: 'rgba(255, 220, 190, 0.08)',
