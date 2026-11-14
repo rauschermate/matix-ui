@@ -353,6 +353,126 @@ describe('useRowSelection checkboxes', () => {
   });
 });
 
+describe('useRowSelection cell trigger', () => {
+  afterEach(() => {
+    delete (document as Partial<Document>).elementFromPoint;
+  });
+
+  function CellHarness() {
+    const selection = useRowSelection({
+      rowIds: PEOPLE.map((p) => p.id),
+      trigger: 'cell',
+    });
+    return (
+      <Table {...selection.getTableProps()}>
+        <Table.Body>
+          {PEOPLE.map((person) => (
+            <Table.Row key={person.id} {...selection.getRowProps(person.id)}>
+              <Table.Cell
+                data-testid={`pick-${person.id}`}
+                {...selection.getSelectionCellProps(person.id)}
+              >
+                <Checkbox
+                  {...selection.getCheckboxProps(person.id)}
+                  aria-label={`Select ${person.name}`}
+                />
+              </Table.Cell>
+              <Table.Cell>{person.name}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    );
+  }
+
+  const pressCell = (id: string, init: MouseEventInit = {}) =>
+    fireEvent.pointerDown(screen.getByTestId(`pick-${id}`), { button: 0, ...init });
+
+  it('toggles on a press in the checkbox column', () => {
+    render(<CellHarness />);
+    pressCell('r2');
+    expect(selectedNames()).toEqual(['Bob']);
+    pressCell('r2');
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('adds rather than replaces, so a plain press keeps the rest', () => {
+    render(<CellHarness />);
+    pressCell('r2');
+    pressCell('r4');
+    expect(selectedNames()).toEqual(['Bob', 'Dan']);
+  });
+
+  it('ignores a press on the rest of the row', () => {
+    render(<CellHarness />);
+    press('Bob');
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('extends the anchor range on Shift', () => {
+    render(<CellHarness />);
+    pressCell('r2');
+    pressCell('r4', { shiftKey: true });
+    expect(selectedNames()).toEqual(['Bob', 'Carol', 'Dan']);
+  });
+
+  it('paints selection down the column on drag', () => {
+    render(<CellHarness />);
+    Object.defineProperty(document, 'elementFromPoint', {
+      configurable: true,
+      value: (_x: number, y: number) => rowOf(PEOPLE[y]?.name ?? 'Alice'),
+    });
+    pressCell('r2');
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 3 });
+    expect(selectedNames()).toEqual(['Bob', 'Carol', 'Dan']);
+  });
+
+  it('paints deselection when the press started on a selected row', () => {
+    render(<CellHarness />);
+    Object.defineProperty(document, 'elementFromPoint', {
+      configurable: true,
+      value: (_x: number, y: number) => rowOf(PEOPLE[y]?.name ?? 'Alice'),
+    });
+    pressCell('r2');
+    pressCell('r3');
+    pressCell('r4');
+    expect(selectedNames()).toEqual(['Bob', 'Carol', 'Dan']);
+    // Pressing a selected row deselects it, and the drag carries that down.
+    pressCell('r2');
+    fireEvent.pointerMove(document, { clientX: 0, clientY: 3 });
+    expect(selectedNames()).toEqual([]);
+  });
+
+  it('keeps the row keyboard working', () => {
+    render(<CellHarness />);
+    pressCell('r2');
+    fireEvent.keyDown(rowOf('Bob'), { key: 'ArrowDown', shiftKey: true });
+    expect(selectedNames()).toEqual(['Bob', 'Carol']);
+  });
+
+  it('gives the cell no handler under a row trigger', () => {
+    function RowTriggerHarness() {
+      const selection = useRowSelection({ rowIds: PEOPLE.map((p) => p.id) });
+      return (
+        <Table {...selection.getTableProps()}>
+          <Table.Body>
+            <Table.Row {...selection.getRowProps('r1')}>
+              <Table.Cell data-testid="pick-r1" {...selection.getSelectionCellProps('r1')}>
+                <span>pick</span>
+              </Table.Cell>
+              <Table.Cell>Alice</Table.Cell>
+            </Table.Row>
+          </Table.Body>
+        </Table>
+      );
+    }
+    render(<RowTriggerHarness />);
+    // The row still owns the gesture, so pressing the cell selects through it.
+    fireEvent.pointerDown(screen.getByTestId('pick-r1'), { button: 0 });
+    expect(screen.getByText('Alice').closest('tr')).toHaveAttribute('aria-selected', 'true');
+  });
+});
+
 describe('useRowSelection imperative API', () => {
   function ApiHarness() {
     const selection = useRowSelection({ rowIds: PEOPLE.map((p) => p.id) });

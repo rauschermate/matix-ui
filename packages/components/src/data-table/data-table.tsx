@@ -35,6 +35,12 @@ interface DataTableColumnMeta {
   cellSx?: StyleXStyles;
   /** Column name for the sort button label. Defaults to a string header, then the column id. */
   label?: string;
+  /**
+   * Marks the column that holds the row checkboxes. `DataTable` renders the
+   * cells itself, so this is how the selection gestures reach them when
+   * `useRowSelection` runs with `trigger: 'cell'`.
+   */
+  selectionCell?: boolean;
 }
 
 declare module '@tanstack/react-table' {
@@ -273,6 +279,9 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
                         <Table.Cell
                           key={cell.id}
                           sx={[alignStyles[meta?.align ?? 'start'], meta?.cellSx]}
+                          {...(meta?.selectionCell === true
+                            ? selection?.getSelectionCellProps(row.id)
+                            : undefined)}
                         >
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </Table.Cell>

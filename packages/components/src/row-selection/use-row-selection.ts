@@ -7,6 +7,7 @@ import {
   isInteractiveTarget,
   rangeBetween,
   resolveClick,
+  resolvePaint,
   resolveSweep,
   type SelectionMode,
 } from './selection';
@@ -19,6 +20,13 @@ export interface UseRowSelectionOptions {
   rowIds: readonly string[];
   /** `multiple` by default; `single` drops Shift, Cmd and drag. */
   mode?: SelectionMode;
+  /**
+   * Where the pointer gestures live. `row` (default) makes the whole row the
+   * target. `cell` confines them to the checkbox column, leaving the rest of
+   * the row free for its own clicks — and a press there toggles rather than
+   * replaces, so clicking the same row again deselects it.
+   */
+  trigger?: 'row' | 'cell';
   /** Controlled selection. Omit for uncontrolled. */
   value?: readonly string[];
   defaultValue?: readonly string[];
@@ -51,7 +59,8 @@ export interface RowSelectionHeaderCheckboxProps extends RowSelectionCheckboxPro
 export interface RowSelectionRowProps {
   selected: boolean;
   tabIndex: number;
-  onPointerDown: (event: React.PointerEvent<HTMLElement>) => void;
+  /** Present only while `trigger` is `row`. */
+  onPointerDown?: (event: React.PointerEvent<HTMLElement>) => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
   onFocus: () => void;
 }
@@ -73,6 +82,14 @@ export interface UseRowSelectionResult {
    */
   getCheckboxProps: (id: string) => RowSelectionCheckboxProps;
   /**
+   * Spread on the `Table.Cell` holding a row checkbox. Carries the pointer
+   * gestures while `trigger` is `cell`, so a press anywhere in that column
+   * toggles the row and a drag paints down it. Empty otherwise.
+   */
+  getSelectionCellProps: (id: string) => {
+    onPointerDown?: (event: React.PointerEvent<HTMLElement>) => void;
+  };
+  /**
    * Spread on a `Checkbox` in the header row: checked when every row is
    * selected, indeterminate when some are. Toggling selects all or clears.
    * Multiple mode only — there is nothing to select all of otherwise.
@@ -90,7 +107,15 @@ export interface UseRowSelectionResult {
  * server component and the consumer decides what a row is.
  */
 export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectionResult {
-  const { rowIds, mode = 'multiple', value, defaultValue, onValueChange } = options;
+  const {
+    rowIds,
+    mode = 'multiple',
+    trigger = 'row',
+    value,
+    defaultValue,
+    onValueChange,
+  } = options;
+  const cellTrigger = trigger === 'cell';
 
   const [selected, setSelected] = useControllableState<readonly string[]>({
     value,
@@ -101,7 +126,13 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
   // The anchor and the in-flight drag never need to paint, so they stay in refs
   // and a sweep repaints only when the resulting selection actually changes.
   const anchorRef = useRef<string | null>(null);
-  const dragRef = useRef<{ from: string; base: readonly string[]; last: string } | null>(null);
+  const dragRef = useRef<{
+    from: string;
+    base: readonly string[];
+    last: string;
+    /** Null sweeps a range; a boolean paints that state down the column. */
+    paint: boolean | null;
+  } | null>(null);
   // Teardown for the listeners of the drag in flight. A pointerup that lands
   // outside the document never reaches us, so the next press and unmount both
   // have to be able to cancel a drag that was left open.
@@ -137,12 +168,19 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
       // Let the platform keep secondary and middle clicks for context menus
       // and new tabs, and let interactive cell content win outright.
       if (event.button !== 0) return;
-      const row = event.currentTarget;
+      // With a cell trigger the handler sits on the checkbox cell, so walk up
+      // to the row that carries the id.
+      const row = cellTrigger
+        ? event.currentTarget.closest(`[${ROW_ID_ATTR}]`)
+        : event.currentTarget;
+      if (row === null) return;
       const id = row.getAttribute(ROW_ID_ATTR);
       if (id === null) return;
       if (isInteractiveTarget(event.target, row)) return;
 
-      const intent = intentOf(event);
+      // A press in the checkbox column reads as ticking a box: it toggles and
+      // never clears the rest. Shift still extends from the anchor.
+      const intent = cellTrigger ? { additive: true, range: event.shiftKey } : intentOf(event);
       const next = resolveClick(
         { selected: selectedRef.current, anchor: anchorRef.current },
         id,
@@ -154,9 +192,13 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
 
       if (mode !== 'multiple' || intent.range) return;
 
-      // A plain drag replaces, so it sweeps from an empty base; a Cmd-drag
-      // keeps what was already selected and adds to it.
-      dragRef.current = { from: id, base: intent.additive ? next.selected : [], last: id };
+      dragRef.current = cellTrigger
+        ? // The press already toggled this row; the drag writes that same
+          // result across everything it crosses.
+          { from: id, base: next.selected, last: id, paint: next.selected.includes(id) }
+        : // A plain drag replaces, so it sweeps from an empty base; a Cmd-drag
+          // keeps what was already selected and adds to it.
+          { from: id, base: intent.additive ? next.selected : [], last: id, paint: null };
 
       const ownerDocument = row.ownerDocument;
       const onMove = (moveEvent: PointerEvent) => {
@@ -170,7 +212,11 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
         const overId = overRow?.getAttribute(ROW_ID_ATTR);
         if (overId == null || overId === drag.last) return;
         drag.last = overId;
-        setSelected(resolveSweep(drag.base, drag.from, overId, rowIdsRef.current));
+        setSelected(
+          drag.paint === null
+            ? resolveSweep(drag.base, drag.from, overId, rowIdsRef.current)
+            : resolvePaint(drag.base, rowIdsRef.current, drag.from, overId, drag.paint),
+        );
       };
       const onUp = () => {
         dragRef.current = null;
@@ -184,7 +230,7 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
       ownerDocument.addEventListener('pointerup', onUp);
       ownerDocument.addEventListener('pointercancel', onUp);
     },
-    [cancelDrag, commit, mode, setSelected],
+    [cancelDrag, cellTrigger, commit, mode, setSelected],
   );
 
   const onKeyDown = useCallback(
@@ -254,11 +300,18 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
       [ROW_ID_ATTR]: id,
       selected: selectedSet.has(id),
       tabIndex: id === rovingId ? 0 : -1,
-      onPointerDown,
+      // With a cell trigger the row keeps the keyboard but gives up the
+      // pointer, so the rest of the row stays clickable for its own purposes.
+      ...(cellTrigger ? {} : { onPointerDown }),
       onKeyDown,
       onFocus: () => setFocused(id),
     }),
-    [onKeyDown, onPointerDown, rovingId, selectedSet],
+    [cellTrigger, onKeyDown, onPointerDown, rovingId, selectedSet],
+  );
+
+  const getSelectionCellProps = useCallback(
+    (_id: string) => (cellTrigger ? { onPointerDown } : {}),
+    [cellTrigger, onPointerDown],
   );
 
   const getTableProps = useCallback(
@@ -320,6 +373,7 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
     isSelected,
     getTableProps,
     getRowProps,
+    getSelectionCellProps,
     getCheckboxProps,
     getHeaderCheckboxProps,
     clear,

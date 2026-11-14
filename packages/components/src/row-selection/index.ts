@@ -11,6 +11,7 @@ export {
   isInteractiveTarget,
   rangeBetween,
   resolveClick,
+  resolvePaint,
   resolveSweep,
 } from './selection';
 export type { SelectionIntent, SelectionMode, SelectionState } from './selection';

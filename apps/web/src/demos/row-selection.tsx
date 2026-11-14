@@ -28,25 +28,26 @@ const TRACKS: Track[] = [
 ];
 
 export function RowSelectionDefault() {
-  const selection = useRowSelection({ rowIds: TRACKS.map((track) => track.id) });
+  const selection = useRowSelection({
+    rowIds: TRACKS.map((track) => track.id),
+    trigger: 'cell',
+  });
 
   return (
-    <div {...stylex.props(layout.wFull, layout.col, layout.gap2)}>
-      <span {...stylex.props(styles.count)}>
-        {selection.selected.length === 0
-          ? 'Click a row, Shift-click a range, Cmd-click to toggle, or drag'
-          : `${selection.selected.length} of ${TRACKS.length} selected`}
-      </span>
-
+    <div {...stylex.props(layout.wFull)}>
       <Table {...selection.getTableProps()}>
         <Table.Head>
           <Table.Row hoverable={false}>
             <Table.Header sx={styles.selectCell}>
               {/* Header checkbox: checked when all are selected, a dash when
                   some are. Clicking it selects all or clears. */}
-              <Checkbox {...selection.getHeaderCheckboxProps()} aria-label="Select all tracks" />
+              <Checkbox
+                {...selection.getHeaderCheckboxProps()}
+                sx={styles.selectControl}
+                aria-label="Select all tracks"
+              />
             </Table.Header>
-            <Table.Header>Name</Table.Header>
+            <Table.Header sx={styles.firstDataCell}>Name</Table.Header>
             <Table.Header>Artist</Table.Header>
             <Table.Header>Kind</Table.Header>
             <Table.Header>Actions</Table.Header>
@@ -55,13 +56,16 @@ export function RowSelectionDefault() {
         <Table.Body>
           {TRACKS.map((track) => (
             <Table.Row key={track.id} {...selection.getRowProps(track.id)}>
-              <Table.Cell sx={styles.selectCell}>
+              {/* The gestures live on this cell, so the rest of the row is
+                  free for its own clicks. */}
+              <Table.Cell sx={styles.selectCell} {...selection.getSelectionCellProps(track.id)}>
                 <Checkbox
                   {...selection.getCheckboxProps(track.id)}
+                  sx={styles.selectControl}
                   aria-label={`Select ${track.name}`}
                 />
               </Table.Cell>
-              <Table.Cell>{track.name}</Table.Cell>
+              <Table.Cell sx={styles.firstDataCell}>{track.name}</Table.Cell>
               <Table.Cell>{track.artist}</Table.Cell>
               <Table.Cell>
                 <Badge variant={track.kind === 'Song' ? 'soft' : 'info'} size="sm">
@@ -93,7 +97,8 @@ const tracks = [
 ];
 
 function Demo() {
-  const selection = useRowSelection({ rowIds: tracks.map((t) => t.id) });
+  // 'cell' keeps the gestures in the checkbox column.
+  const selection = useRowSelection({ rowIds: tracks.map((t) => t.id), trigger: 'cell' });
 
   return (
     <Table {...selection.getTableProps()}>
@@ -109,7 +114,7 @@ function Demo() {
       <Table.Body>
         {tracks.map((track) => (
           <Table.Row key={track.id} {...selection.getRowProps(track.id)}>
-            <Table.Cell>
+            <Table.Cell {...selection.getSelectionCellProps(track.id)}>
               <Checkbox
                 {...selection.getCheckboxProps(track.id)}
                 aria-label={\`Select \${track.name}\`}

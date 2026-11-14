@@ -100,6 +100,26 @@ export function resolveSweep(
 }
 
 /**
+ * Selection while a drag paints across the checkbox column.
+ *
+ * The press toggles one row; the drag then writes that same result to every
+ * row it crosses, the way dragging down a column of checkboxes behaves. `base`
+ * is the selection straight after the press, so dragging back undoes the paint
+ * rather than compounding it.
+ */
+export function resolvePaint(
+  base: readonly string[],
+  rowIds: readonly string[],
+  from: string,
+  to: string,
+  select: boolean,
+): string[] {
+  const range = new Set(rangeBetween(rowIds, from, to));
+  if (!select) return base.filter((id) => !range.has(id));
+  return union(base, [...range]);
+}
+
+/**
  * Elements that own their own click. A selectable row would otherwise swallow
  * the press before a button, link or field inside a cell ever sees it.
  * `data-row-interactive` extends the list to custom widgets.

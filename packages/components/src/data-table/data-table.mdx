@@ -342,6 +342,8 @@ function Demo() {
       column.columns([
         column.display({
           id: 'select',
+          // selectionCell routes the drag gestures to a cell DataTable renders.
+          meta: { selectionCell: true },
           header: () => (
             <Checkbox {...selectionRef.current?.getHeaderCheckboxProps()} aria-label="Select all" />
           ),
@@ -359,6 +361,7 @@ function Demo() {
 
   const selection = useRowSelection({
     rowIds: rows.map((row) => row.id),
+    trigger: 'cell',
     value: rows.filter((row) => row.getIsSelected()).map((row) => row.id),
     onValueChange: (next) => {
       table.setRowSelection(Object.fromEntries(next.map((id) => [id, true])));
@@ -395,12 +398,13 @@ it, so prefer the controlled form here.
 
 ### Column meta
 
-| Key        | Type                           | Default   | Description                            |
-| ---------- | ------------------------------ | --------- | -------------------------------------- |
-| `align`    | `'start' \| 'center' \| 'end'` | `'start'` | Alignment of the header and body cells |
-| `headerSx` | `StyleXStyles`                 | —         | StyleX styles for the `<th>`           |
-| `cellSx`   | `StyleXStyles`                 | —         | StyleX styles for the `<td>`           |
-| `label`    | `string`                       | —         | Column name in the sort button label   |
+| Key             | Type                           | Default   | Description                                                     |
+| --------------- | ------------------------------ | --------- | --------------------------------------------------------------- |
+| `align`         | `'start' \| 'center' \| 'end'` | `'start'` | Alignment of the header and body cells                          |
+| `headerSx`      | `StyleXStyles`                 | —         | StyleX styles for the `<th>`                                    |
+| `cellSx`        | `StyleXStyles`                 | —         | StyleX styles for the `<td>`                                    |
+| `label`         | `string`                       | —         | Column name in the sort button label                            |
+| `selectionCell` | `boolean`                      | `false`   | Marks the checkbox column so selection gestures reach its cells |
 
 If `renderBody` returns `undefined`, `DataTable` renders the default body.
 

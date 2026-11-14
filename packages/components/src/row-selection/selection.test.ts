@@ -4,6 +4,7 @@ import {
   isInteractiveTarget,
   rangeBetween,
   resolveClick,
+  resolvePaint,
   resolveSweep,
   type SelectionState,
 } from './selection';
@@ -116,6 +117,24 @@ describe('resolveSweep', () => {
 
   it('does not duplicate rows already in the base', () => {
     expect(resolveSweep(['b'], 'b', 'c', IDS)).toEqual(['b', 'c']);
+  });
+});
+
+describe('resolvePaint', () => {
+  it('adds the swept range when painting selection on', () => {
+    expect(resolvePaint(['b'], IDS, 'b', 'd', true)).toEqual(['b', 'c', 'd']);
+  });
+
+  it('removes the swept range when painting selection off', () => {
+    expect(resolvePaint(['a', 'b', 'c', 'd'], IDS, 'b', 'c', false)).toEqual(['a', 'd']);
+  });
+
+  it('leaves rows outside the range alone', () => {
+    expect(resolvePaint(['e'], IDS, 'a', 'b', true)).toEqual(['e', 'a', 'b']);
+  });
+
+  it('shrinks back when the drag returns toward the origin', () => {
+    expect(resolvePaint(['b'], IDS, 'b', 'b', true)).toEqual(['b']);
   });
 });
 
