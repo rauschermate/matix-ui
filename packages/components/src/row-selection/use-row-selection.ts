@@ -76,7 +76,7 @@ export interface UseRowSelectionResult {
   getTableProps: () => {
     role: 'grid';
     'aria-multiselectable'?: true;
-    selectable: true;
+    selectable?: true;
   };
   /** Spread on `Table.Row`. */
   getRowProps: (id: string) => RowSelectionRowProps & Record<string, unknown>;
@@ -141,9 +141,6 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
   // outside the document never reaches us, so the next press and unmount both
   // have to be able to cancel a drag that was left open.
   const cancelDragRef = useRef<(() => void) | null>(null);
-  // A drag that began on the checkbox ends in a click, which would undo the
-  // paint. Set once the pointer actually moved, and read by the change handler.
-  const draggedRef = useRef(false);
   const [focused, setFocused] = useState<string | null>(null);
 
   const rowIdsRef = useRef(rowIds);
@@ -171,12 +168,13 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
   /**
    * Shared by the two pointer entry points.
    *
-   * `commitPress` is false when the press landed on the checkbox itself: the
-   * control's own click applies the toggle, so committing here as well would
-   * double it. The drag still arms, aimed at the state that click will produce.
+   * `suppressTextSelection` is set for presses in the checkbox column, where a
+   * drag means "select these rows" and a text highlight trailing behind it is
+   * noise. Elsewhere the table stays selectable, so cell text can still be
+   * highlighted and copied.
    */
   const startGesture = useCallback(
-    (event: React.PointerEvent<HTMLElement>, options: { commitPress: boolean }) => {
+    (event: React.PointerEvent<HTMLElement>, options: { suppressTextSelection: boolean }) => {
       if (mode === 'none') return;
       cancelDrag();
       // Let the platform keep secondary and middle clicks for context menus
@@ -187,36 +185,40 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
       const id = row.getAttribute(ROW_ID_ATTR);
       if (id === null) return;
 
+      if (options.suppressTextSelection) {
+        // Stops the browser starting a text selection from this press. It also
+        // suppresses the focus a press would bring, so place that by hand.
+        event.preventDefault();
+        row.ownerDocument.getSelection()?.removeAllRanges();
+        if (row instanceof HTMLElement) row.focus({ preventScroll: true });
+      }
+
       // A press in the checkbox column reads as ticking a box: it toggles and
       // never clears the rest. Shift still extends from the anchor.
       const intent = cellTrigger ? { additive: true, range: event.shiftKey } : intentOf(event);
       const before = selectedRef.current;
-      let settled = before;
-      if (options.commitPress) {
-        const next = resolveClick({ selected: before, anchor: anchorRef.current }, id, intent, {
-          mode,
-          rowIds: rowIdsRef.current,
-        });
-        commit(next);
-        settled = next.selected;
-      }
+      const next = resolveClick({ selected: before, anchor: anchorRef.current }, id, intent, {
+        mode,
+        rowIds: rowIdsRef.current,
+      });
+      commit(next);
+      const settled = next.selected;
       setFocused(id);
 
       if (mode !== 'multiple' || intent.range) return;
 
-      draggedRef.current = false;
       dragRef.current = cellTrigger
-        ? // Paint whatever this press resolves to — already applied when the
-          // press committed, still pending when the checkbox will apply it.
-          {
-            from: id,
-            base: before,
-            last: id,
-            paint: options.commitPress ? settled.includes(id) : !before.includes(id),
-          }
+        ? // Paint whatever this press resolved to across the swept rows.
+          { from: id, base: before, last: id, paint: settled.includes(id) }
         : // A plain drag replaces, so it sweeps from an empty base; a Cmd-drag
           // keeps what was already selected and adds to it.
           { from: id, base: intent.additive ? settled : [], last: id, paint: null };
+
+      // A pointer that leaves the control mid-drag can still seed a selection,
+      // so hold it off for the whole gesture rather than only at the press.
+      const body = row.ownerDocument.body;
+      const restoreUserSelect = options.suppressTextSelection ? body.style.userSelect : null;
+      if (options.suppressTextSelection) body.style.userSelect = 'none';
 
       const ownerDocument = row.ownerDocument;
       const onMove = (moveEvent: PointerEvent) => {
@@ -230,7 +232,6 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
         const overId = overRow?.getAttribute(ROW_ID_ATTR);
         if (overId == null || overId === drag.last) return;
         drag.last = overId;
-        draggedRef.current = true;
         setSelected(
           drag.paint === null
             ? resolveSweep(drag.base, drag.from, overId, rowIdsRef.current)
@@ -240,6 +241,7 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
       const onUp = () => {
         dragRef.current = null;
         cancelDragRef.current = null;
+        if (restoreUserSelect !== null) body.style.userSelect = restoreUserSelect;
         ownerDocument.removeEventListener('pointermove', onMove);
         ownerDocument.removeEventListener('pointerup', onUp);
         ownerDocument.removeEventListener('pointercancel', onUp);
@@ -259,16 +261,16 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
     (event: React.PointerEvent<HTMLElement>) => {
       const row = event.currentTarget.closest(`[${ROW_ID_ATTR}]`);
       if (row !== null && isInteractiveTarget(event.target, row)) return;
-      startGesture(event, { commitPress: true });
+      startGesture(event, { suppressTextSelection: cellTrigger });
     },
-    [startGesture],
+    [cellTrigger, startGesture],
   );
 
   const onCheckboxPointerDown = useCallback(
     (event: React.PointerEvent<HTMLElement>) => {
       // The cell wraps this control, so stop the bubble or the gesture runs twice.
       event.stopPropagation();
-      startGesture(event, { commitPress: false });
+      startGesture(event, { suppressTextSelection: true });
     },
     [startGesture],
   );
@@ -358,9 +360,12 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
     () => ({
       role: 'grid' as const,
       ...(mode === 'multiple' ? { 'aria-multiselectable': true as const } : {}),
-      selectable: true as const,
+      // Only a row trigger makes the whole table a drag surface, so only then
+      // does blanket text selection fight it. A cell trigger leaves the table
+      // selectable and holds selection off for the length of the gesture.
+      ...(cellTrigger ? {} : { selectable: true as const }),
     }),
-    [mode],
+    [cellTrigger, mode],
   );
 
   const getCheckboxProps = useCallback(
@@ -370,12 +375,9 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
       // of the tab order and its change can only ever come from a pointer.
       ...(cellTrigger ? { onPointerDown: onCheckboxPointerDown, tabIndex: -1 } : {}),
       onCheckedChange: (_checked, details) => {
-        if (mode === 'none') return;
-        // A drag already painted this row; the click that ends it would undo it.
-        if (draggedRef.current) {
-          draggedRef.current = false;
-          return;
-        }
+        // With a cell trigger the press already applied the change, and the
+        // control is out of the tab order, so nothing should reach this.
+        if (mode === 'none' || cellTrigger) return;
         // A checkbox is additive by nature, so it never clears the rest; Shift
         // adds the anchor range on top.
         const range = shiftHeld(details);

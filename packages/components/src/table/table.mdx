@@ -294,11 +294,16 @@ The keyboard works the same under both, because the row keeps focus either way.
 | Cmd-A           | Select all           |
 | Escape          | Clear                |
 
-The hook keeps no markup of its own. `getTableProps()` sets the grid role and
-suppresses text selection, `getRowProps(id)` supplies `selected` and the roving
-`tabIndex`, and `getSelectionCellProps(id)` carries the pointer gestures when
-`trigger` is `cell` — so `Table` stays a server component and ships no
-JavaScript of its own.
+The hook keeps no markup of its own. `getTableProps()` sets the grid role,
+`getRowProps(id)` supplies `selected` and the roving `tabIndex`, and
+`getSelectionCellProps(id)` carries the pointer gestures when `trigger` is
+`cell` — so `Table` stays a server component and ships no JavaScript of its own.
+
+Text selection is handled differently per trigger. A `row` trigger makes the
+whole table a drag surface, so `getTableProps()` also sets `selectable`, which
+turns text selection off across the table. A `cell` trigger leaves the table
+selectable — cell text stays highlightable and copyable — and suppresses
+selection only for the length of a drag in the checkbox column.
 
 ### Checkbox column
 

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, screen } from '@testing-library/react';
+import { createEvent, fireEvent, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { render } from '../test-utils';
 import { Table } from '../table';
@@ -468,6 +468,33 @@ describe('useRowSelection cell trigger', () => {
     expect(screen.getByRole('checkbox', { name: 'Select Bob' })).toHaveAttribute('tabindex', '-1');
   });
 
+  it('blocks the native text selection a press would start', () => {
+    render(<CellHarness />);
+    const event = createEvent.pointerDown(screen.getByTestId('pick-r2'), { button: 0 });
+    fireEvent(screen.getByTestId('pick-r2'), event);
+    expect(event.defaultPrevented).toBe(true);
+  });
+
+  it('holds text selection off for the length of the drag', () => {
+    render(<CellHarness />);
+    Object.defineProperty(document, 'elementFromPoint', {
+      configurable: true,
+      value: (_x: number, y: number) => rowOf(PEOPLE[y]?.name ?? 'Alice'),
+    });
+    expect(document.body.style.userSelect).toBe('');
+    pressCell('r2');
+    expect(document.body.style.userSelect).toBe('none');
+    fireEvent.pointerUp(document);
+    expect(document.body.style.userSelect).toBe('');
+  });
+
+  it('leaves the table itself selectable, so cell text can still be copied', () => {
+    render(<CellHarness />);
+    // `selectable` would put user-select: none on the whole table; a cell
+    // trigger must not, or the table stops being copyable.
+    expect(screen.getByRole('grid').className).not.toMatch(/tableSelectable/);
+  });
+
   it('keeps the row keyboard working', () => {
     render(<CellHarness />);
     pressCell('r2');
@@ -566,6 +593,21 @@ describe('useRowSelection imperative API', () => {
     render(<Unknown />);
     fireEvent.pointerDown(screen.getByText('Ghost').closest('tr')!, { button: 0 });
     expect(selectedNames()).toEqual([]);
+  });
+});
+
+describe('useRowSelection row trigger text selection', () => {
+  it('marks the table unselectable, because the row is the drag surface', () => {
+    render(<Harness />);
+    expect(screen.getByRole('grid').className).toMatch(/tableSelectable/);
+  });
+
+  it('does not preventDefault, so a press on a row can still select text', () => {
+    render(<Harness />);
+    const row = rowOf('Bob');
+    const event = createEvent.pointerDown(row, { button: 0 });
+    fireEvent(row, event);
+    expect(event.defaultPrevented).toBe(false);
   });
 });
 
