@@ -12,9 +12,10 @@ export const styles = stylex.create({
     lineHeight: 0,
     whiteSpace: 'nowrap',
   },
-  // Pulls the first data column back toward the checkbox.
+  // The checkbox column already supplies the 8px gap with its trailing
+  // padding, so the first data column adds none of its own.
   firstDataCell: {
-    paddingInlineStart: spacing['2'],
+    paddingInlineStart: 0,
   },
   count: {
     fontSize: 13,
