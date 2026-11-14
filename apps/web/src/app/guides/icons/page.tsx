@@ -1,14 +1,8 @@
 import Link from 'next/link';
-import { Check, ChevronsUpDown, CircleCheckBig, MoveLeft, MoveRight, X } from 'lucide-react';
 import { CodeBlock } from '@/components/code-block';
-import { AlertBanner } from '@matix/components/alert-banner';
-import { Checkbox } from '@matix/components/checkbox';
-import { Pagination } from '@matix/components/pagination';
-import { Select } from '@matix/components/select';
 import { Separator } from '@matix/components/separator';
 import { Table } from '@matix/components/table';
-import * as stylex from '@stylexjs/stylex';
-import { styles } from './page.styles';
+import { IconsDemo } from './icons-demo';
 
 export const metadata = {
   title: 'Icons — matix/ui',
@@ -94,12 +88,6 @@ const slots: [string, string, string][] = [
   ['ToastProvider', 'info, success, warning, error, loading, close', '16, close 14'],
 ];
 
-const demoOptions = [
-  { value: 'lucide', label: 'Lucide' },
-  { value: 'heroicons', label: 'Heroicons' },
-  { value: 'phosphor', label: 'Phosphor' },
-];
-
 export default function IconsGuidePage() {
   return (
     <article>
@@ -154,36 +142,11 @@ export default function IconsGuidePage() {
         </ul>
 
         <h3 className="md-h3">Example</h3>
-        <p className="md-p">These components use Lucide icons that differ from the built-in set.</p>
-        <div {...stylex.props(styles.demo)}>
-          <Select
-            aria-label="Icon library"
-            defaultValue="lucide"
-            options={demoOptions}
-            position="below"
-            icons={{ trigger: <ChevronsUpDown size="1em" />, selected: <Check size="1em" /> }}
-          />
-          <Checkbox
-            label="Replace the built-in icons"
-            defaultChecked
-            icons={{ checked: <X size="1em" /> }}
-          />
-          <AlertBanner
-            variant="success"
-            title="The icons match your library"
-            icons={{ success: <CircleCheckBig size="1em" /> }}
-          />
-          <Pagination>
-            <Pagination.List>
-              <Pagination.Item>
-                <Pagination.Previous href="#" icons={{ previous: <MoveLeft size="1em" /> }} />
-              </Pagination.Item>
-              <Pagination.Item>
-                <Pagination.Next href="#" icons={{ next: <MoveRight size="1em" /> }} />
-              </Pagination.Item>
-            </Pagination.List>
-          </Pagination>
-        </div>
+        <p className="md-p">
+          Select a library. Each component below gets its icons from that library through the{' '}
+          {ic('icons')} prop.
+        </p>
+        <IconsDemo />
 
         <h3 className="md-h3">Slots</h3>
         <Table>
