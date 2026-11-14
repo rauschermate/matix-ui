@@ -337,7 +337,14 @@ import { KbdDefault, KbdDefaultCode } from './kbd';
 import { CodeDefault, CodeDefaultCode } from './code';
 
 // ── Table ───────────────────────────────────────────────────────────────────
-import { TableDefault, TableDefaultCode } from './table';
+import {
+  TableDefault,
+  TableDefaultCode,
+  TableSortableHeaders,
+  TableSortableHeadersCode,
+  TableWithFooter,
+  TableWithFooterCode,
+} from './table';
 
 // ── Data Table ──────────────────────────────────────────────────────────────
 import {
@@ -347,6 +354,12 @@ import {
   RowSelectionSingleCode,
 } from './row-selection';
 import { DataTableSelection, DataTableSelectionCode } from './data-table-selection';
+import {
+  DataTableEmptyState,
+  DataTableEmptyStateCode,
+  DataTablePagination,
+  DataTablePaginationCode,
+} from './data-table-extras';
 import {
   DataTableDefault,
   DataTableDefaultCode,
@@ -785,9 +798,23 @@ export const demoRegistry: Record<string, Demo[]> = {
       name: 'multi-select',
       title: 'Multi-Select',
       description:
-        'Finder-style selection: click, Shift-click a range, Cmd-click to toggle, or press and drag.',
+        'Click a checkbox, Shift-click a range, or drag down the column. The rest of the row stays clickable.',
       component: RowSelectionDefault,
       code: RowSelectionDefaultCode,
+    },
+    {
+      name: 'sortable-headers',
+      title: 'Sortable Headers',
+      description: 'The `sortable` prop styles the header; the sort itself stays yours.',
+      component: TableSortableHeaders,
+      code: TableSortableHeadersCode,
+    },
+    {
+      name: 'with-footer',
+      title: 'With Footer',
+      description: 'A `Table.Foot` row for totals.',
+      component: TableWithFooter,
+      code: TableWithFooterCode,
     },
     {
       name: 'single-select',
@@ -806,11 +833,26 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: DataTableDefaultCode,
     },
     {
+      name: 'multi-select',
+      title: 'Multi-Select',
+      description:
+        'Finder-style selection backed by TanStack rowSelectionFeature. Sort, then select across the new order.',
+      component: DataTableSelection,
+      code: DataTableSelectionCode,
+    },
+    {
       name: 'toolbar',
       title: 'Toolbar & Pagination',
       description: 'Slot search and pagination controls around the table.',
       component: DataTableWithToolbar,
       code: DataTableWithToolbarCode,
+    },
+    {
+      name: 'pagination',
+      title: 'With Pagination',
+      description: 'Real paging through rowPaginationFeature.',
+      component: DataTablePagination,
+      code: DataTablePaginationCode,
     },
     {
       name: 'alignment',
@@ -821,12 +863,11 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: DataTableAlignmentCode,
     },
     {
-      name: 'multi-select',
-      title: 'Multi-Select',
-      description:
-        'Finder-style selection backed by TanStack rowSelectionFeature. Sort, then select across the new order.',
-      component: DataTableSelection,
-      code: DataTableSelectionCode,
+      name: 'empty-state',
+      title: 'Empty State',
+      description: 'One full-width row when nothing matches.',
+      component: DataTableEmptyState,
+      code: DataTableEmptyStateCode,
     },
   ],
   toast: [
