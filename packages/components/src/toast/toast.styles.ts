@@ -194,30 +194,11 @@ export const styles = stylex.create({
   },
 
   close: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flexShrink: 0,
     alignSelf: 'flex-start',
+    flexShrink: 0,
     width: '24px',
     height: '24px',
     padding: 0,
-    borderStyle: 'none',
-    borderRadius: radii.sm,
-    backgroundColor: {
-      default: 'transparent',
-      ':hover': colors.bgSubtle,
-    },
-    color: {
-      default: colors.fgMuted,
-      ':hover': colors.fgBase,
-    },
-    cursor: 'pointer',
-    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
-    boxShadow: {
-      default: null,
-      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
-    },
   },
 });
 

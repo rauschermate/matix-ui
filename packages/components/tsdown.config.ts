@@ -35,6 +35,11 @@ export default defineConfig({
   dts: true,
   clean: true,
   plugins: [stylexCompilePlugin(), preserveClientDirectivesPlugin()],
+  // StyleX inlines each token at compile time, and the CSS ships in globals.css.
+  // Without this rule, each chunk keeps a bare import per token file.
+  treeshake: {
+    moduleSideEffects: [{ test: /^@matix\/tokens\//, external: true, sideEffects: false }],
+  },
   onSuccess: extractStylexCss('components'),
   deps: {
     neverBundle: [
