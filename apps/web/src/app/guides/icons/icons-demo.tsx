@@ -17,10 +17,10 @@ import {
 } from '@phosphor-icons/react';
 import { Check, ChevronsUpDown, CircleCheckBig, MoveLeft, MoveRight } from 'lucide-react';
 import { AlertBanner } from '@matix/components/alert-banner';
+import { Card } from '@matix/components/card';
 import { Checkbox } from '@matix/components/checkbox';
 import { Pagination } from '@matix/components/pagination';
 import { Select } from '@matix/components/select';
-import * as stylex from '@stylexjs/stylex';
 import { styles } from './page.styles';
 
 type IconSet = Record<'trigger' | 'check' | 'success' | 'previous' | 'next', ReactNode>;
@@ -64,31 +64,35 @@ export function IconsDemo() {
   const set = sets[library];
 
   return (
-    <div {...stylex.props(styles.demo)}>
-      <Select
-        aria-label="Icon library"
-        value={library}
-        onValueChange={(value) => value != null && setLibrary(value)}
-        options={options}
-        position="below"
-        icons={{ trigger: set?.trigger, selected: set?.check }}
-      />
-      <Checkbox label="Replace the built-in icons" defaultChecked icons={{ checked: set?.check }} />
-      <AlertBanner
-        variant="success"
-        title="The icons match your library"
-        icons={{ success: set?.success }}
-      />
-      <Pagination>
-        <Pagination.List>
-          <Pagination.Item>
-            <Pagination.Previous href="#" icons={{ previous: set?.previous }} />
-          </Pagination.Item>
-          <Pagination.Item>
-            <Pagination.Next href="#" icons={{ next: set?.next }} />
-          </Pagination.Item>
-        </Pagination.List>
-      </Pagination>
-    </div>
+    <Card sx={styles.demo}>
+      <Card.Header>
+        <Select
+          aria-label="Icon library"
+          value={library}
+          onValueChange={(value) => value != null && setLibrary(value)}
+          options={options}
+          position="below"
+          icons={{ trigger: set?.trigger, selected: set?.check }}
+        />
+      </Card.Header>
+      <Card.Body sx={styles.examples}>
+        <Checkbox label="Example checkbox" defaultChecked icons={{ checked: set?.check }} />
+        <AlertBanner
+          variant="success"
+          title="The icons match your library"
+          icons={{ success: set?.success }}
+        />
+        <Pagination>
+          <Pagination.List>
+            <Pagination.Item>
+              <Pagination.Previous href="#" icons={{ previous: set?.previous }} />
+            </Pagination.Item>
+            <Pagination.Item>
+              <Pagination.Next href="#" icons={{ next: set?.next }} />
+            </Pagination.Item>
+          </Pagination.List>
+        </Pagination>
+      </Card.Body>
+    </Card>
   );
 }
