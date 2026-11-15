@@ -161,6 +161,8 @@ export const styles = stylex.create({
 
   itemIndicator: {
     fontSize: '14px',
+    // A flex box keeps the SVG off the text baseline, which pushes it down.
+    display: 'flex',
     marginInlineStart: 'auto',
     color: colors.primary,
     width: '14px',
