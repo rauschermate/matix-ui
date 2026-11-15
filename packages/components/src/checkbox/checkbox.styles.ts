@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 import { spacing } from '@matix/tokens/spacing.stylex';
 import { radii } from '@matix/tokens/radii.stylex';
 import { fontSize, lineHeight } from '@matix/tokens/typography.stylex';
@@ -28,8 +29,11 @@ export const styles = stylex.create({
     height: '16px',
     borderWidth: '1px',
     borderStyle: 'solid',
+    // Same hook the Input and Textarea border reads, so a theme that restyles
+    // field edges moves this boundary with them instead of leaving it behind
+    // on the raw token.
     borderColor: {
-      default: colors.border,
+      default: `var(${hooks.fieldBorderColor}, ${String(colors.border)})`,
     },
     borderRadius: radii.sm,
     backgroundColor: {
