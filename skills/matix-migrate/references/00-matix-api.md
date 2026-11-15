@@ -183,15 +183,15 @@ There is no context menu, hover card, menubar, command palette, or non-modal
 
 ### Feedback and display
 
-| Component     | Import                           | Props and parts                                                                                                                                                                                                                  |
-| ------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `AlertBanner` | `@matix/components/alert-banner` | `variant`: `info` (default) `warning` `error` `success`; `title`, `description`; `srLabel` (hidden variant text, for example "Warning:"); children = action slot; HTML attributes (`role="status"`) go to the root               |
-| `Progress`    | `@matix/components/progress`     | `value` (omit for indeterminate), `max`, `size`: `sm` `md` `lg`; `label`, `showValue`. Linear only                                                                                                                               |
-| `Card`        | `@matix/components/card`         | `variant`: `default` `elevated` `ghost`; parts `Header` (`divider`), `Title` (`as`, default h3), `Description`, `Action` (top-right header slot), `Body`, `Footer` (`divider`)                                                   |
-| `Table`       | `@matix/components/table`        | `contained` (border and surface, default true; the scroll container stays), `headerVariant`: `plain` (default) `banded`, `caption`; parts `Head`, `Body`, `Foot`, `Row` (`hoverable`, `selected`), `Header` (`sortable`), `Cell` |
-| `DataTable`   | `@matix/components/data-table`   | `table` (TanStack v9 instance from `useTable()`, typed `Table<TFeatures, TData>`), `toolbar`, `pagination`, `renderBody`, `emptyState`, `tableProps`, `sortLabel`; column `meta`: `align`, `headerSx`, `cellSx`, `label`         |
-| `Kbd`         | `@matix/components/kbd`          | `Kbd`; `Kbd.Group` (`keys`, `separator`, `label` = spoken name such as "Command K")                                                                                                                                              |
-| `Code`        | `@matix/components/code`         | inline `Code` (`size`); `Code.Block`                                                                                                                                                                                             |
+| Component     | Import                           | Props and parts                                                                                                                                                                                                                                                                                                      |
+| ------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `AlertBanner` | `@matix/components/alert-banner` | `variant`: `info` (default) `warning` `error` `success`; `title`, `description`; `srLabel` (hidden variant text, for example "Warning:"); children = action slot; HTML attributes (`role="status"`) go to the root                                                                                                   |
+| `Progress`    | `@matix/components/progress`     | `value` (omit for indeterminate), `max`, `size`: `sm` `md` `lg`; `label`, `showValue`. Linear only                                                                                                                                                                                                                   |
+| `Card`        | `@matix/components/card`         | `variant`: `default` `elevated` `ghost`; parts `Header` (`divider`), `Title` (`as`, default h3), `Description`, `Action` (top-right header slot), `Body`, `Footer` (`divider`)                                                                                                                                       |
+| `Table`       | `@matix/components/table`        | `contained` (border and surface, default true; the scroll container stays), `caption`, `selectable` (suppresses text selection for row dragging); parts `Head`, `Body`, `Foot`, `Row` (`hoverable`, `selected`), `Header` (`sortable`), `Cell`. Headers restyle through the `--mtx-table-header-*` custom properties |
+| `DataTable`   | `@matix/components/data-table`   | `table` (TanStack v9 instance from `useTable()`, typed `Table<TFeatures, TData>`), `toolbar`, `pagination`, `renderBody`, `emptyState`, `tableProps`, `sortLabel`, `selection` (a `useRowSelection()` result); column `meta`: `align`, `headerSx`, `cellSx`, `label`, `selectionCell`                                |
+| `Kbd`         | `@matix/components/kbd`          | `Kbd`; `Kbd.Group` (`keys`, `separator`, `label` = spoken name such as "Command K")                                                                                                                                                                                                                                  |
+| `Code`        | `@matix/components/code`         | inline `Code` (`size`); `Code.Block`                                                                                                                                                                                                                                                                                 |
 
 ### Charts (`@matix/charts`)
 
@@ -391,6 +391,38 @@ Set `dir="rtl"` on `<html>` and wrap the app in `<DirectionProvider direction="r
 it, arrow keys in Tabs, RadioGroup, Menu, and Accordion move the wrong way, the Slider drags
 backward, and popups use LTR sides. Drawer `side` and Toast `position` stay physical. `Code`
 renders `dir="ltr"`.
+
+## `useRowSelection` (`@matix/components/row-selection`)
+
+Row multi-select for `Table` and `DataTable`. A separate entry point, so a table
+without selection carries none of the interaction code.
+
+```tsx
+import { useRowSelection } from '@matix/components/row-selection';
+
+const selection = useRowSelection({
+  rowIds, // row ids in display order
+  mode, // 'none' | 'single' | 'multiple' (default)
+  trigger, // 'row' (default) | 'cell'
+  value, // controlled; omit for uncontrolled
+  defaultValue,
+  onValueChange,
+});
+```
+
+Returns `selected`, `isSelected(id)`, `clear()`, `selectAll()` and the prop getters
+`getTableProps()`, `getRowProps(id)`, `getSelectionCellProps(id)`,
+`getCheckboxProps(id)` and `getHeaderCheckboxProps()`.
+
+`trigger: 'cell'` keeps the pointer gestures in the checkbox column and reads a press
+as a toggle; `row` makes the whole row the target and follows Finder, where a plain
+click replaces the selection. Both support Shift ranges, drag, and the arrow keys /
+Cmd-A / Escape on the row.
+
+Pair it with `Checkbox`: `getCheckboxProps(id)` per row, `getHeaderCheckboxProps()` in
+the header (checked when all are selected, `aria-checked="mixed"` when some). With
+`DataTable`, mark the checkbox column `meta: { selectionCell: true }` so the gestures
+reach the cells it renders.
 
 ## `sx()` helper (`@matix/core`)
 
