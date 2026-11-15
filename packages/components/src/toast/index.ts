@@ -9,4 +9,5 @@ export type {
   ToastPosition,
   ToastProviderProps,
   ToastLabels,
+  ToastIcons,
 } from './toast';

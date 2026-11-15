@@ -1,4 +1,5 @@
 import type { ThemeDefinition } from './types';
+import { iconStrokeControl } from './icon-stroke';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 import { neutralDeriveMap, primaryDeriveMap, primaryStates } from '../derive';
 
@@ -344,6 +345,7 @@ export const modernTheme: ThemeDefinition = {
       tokens: { '--mtx-mod-elevation': (v) => `${v}` },
       format: (v) => (v === 0 ? 'None' : v <= 1 ? 'Low' : v <= 2 ? 'Med' : 'High'),
     },
+    iconStrokeControl,
   ],
   // Presets pin the primary seed and nothing else. The neutrals in `tokens`
   // already stand for every preset, so restating them here would be dead

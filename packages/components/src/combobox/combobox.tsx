@@ -37,6 +37,8 @@ interface ComboboxProps extends Omit<
     /** Name of the button that opens the list. Default "Show options" */
     trigger?: string;
   };
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: { trigger?: ReactNode; selected?: ReactNode };
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -54,6 +56,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
     emptyMessage = 'No options found.',
     disabled = false,
     labels,
+    icons,
     sx: overrideSx,
     ...inputProps
   },
@@ -104,7 +107,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
             ).className
           }
         >
-          <ChevronDownIcon size={16} />
+          {icons?.trigger ?? <ChevronDownIcon />}
         </ComboboxPrimitive.Trigger>
       </div>
 
@@ -136,7 +139,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
                   <ComboboxPrimitive.ItemIndicator
                     className={stylex.props(styles.itemIndicator).className}
                   >
-                    <CheckIcon size={14} />
+                    {icons?.selected ?? <CheckIcon size={14} />}
                   </ComboboxPrimitive.ItemIndicator>
                 </ComboboxPrimitive.Item>
               )}

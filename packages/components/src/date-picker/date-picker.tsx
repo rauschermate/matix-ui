@@ -1,6 +1,14 @@
 'use client';
 
-import { forwardRef, useCallback, useId, useRef, useState, type ButtonHTMLAttributes } from 'react';
+import {
+  forwardRef,
+  useCallback,
+  useId,
+  useRef,
+  useState,
+  type ButtonHTMLAttributes,
+  type ReactNode,
+} from 'react';
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -9,6 +17,7 @@ import { Calendar } from '../calendar';
 import type { CalendarLabels } from '../calendar/calendar';
 import { activeDayCell, formatShortDate } from '../calendar/date-utils';
 import { CalendarIcon } from '../_icons/icons';
+import type { CalendarIcons } from '../calendar/calendar';
 import { styles as popoverStyles, overlayAnimations } from '../popover/popover.styles';
 import { styles } from './date-picker.styles';
 
@@ -52,6 +61,8 @@ export interface DatePickerProps extends Omit<
   size?: 'sm' | 'md' | 'lg';
   /** Screen-reader text, for translation */
   labels?: DatePickerLabels;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: CalendarIcons & { trigger?: ReactNode };
   /** StyleX override for the trigger */
   sx?: StyleXStyles;
 }
@@ -74,6 +85,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     'aria-labelledby': ariaLabelledBy,
     size = 'md',
     labels,
+    icons,
     sx: overrideSx,
     ...triggerProps
   },
@@ -112,7 +124,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
         <span id={valueId} {...stylex.props(selected ? undefined : styles.placeholder)}>
           {selected ? formatValue(selected) : placeholder}
         </span>
-        <CalendarIcon size={14} {...stylex.props(styles.icon)} />
+        <span {...stylex.props(styles.icon)}>{icons?.trigger ?? <CalendarIcon size={14} />}</span>
       </PopoverPrimitive.Trigger>
 
       <PopoverPrimitive.Portal>
@@ -136,6 +148,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
               weekStartsOn={weekStartsOn}
               aria-label={labels?.grid}
               labels={labels}
+              icons={icons}
               sx={styles.calendarBare}
             />
           </PopoverPrimitive.Popup>

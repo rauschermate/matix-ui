@@ -14,6 +14,8 @@ import { cx } from '../_utils/cx';
 interface CheckboxProps extends Omit<CheckboxPrimitive.Root.Props, 'className'> {
   /** Label content rendered next to the checkbox */
   label?: ReactNode;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: { checked?: ReactNode; indeterminate?: ReactNode };
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -21,7 +23,7 @@ interface CheckboxProps extends Omit<CheckboxPrimitive.Root.Props, 'className'> 
 // ── Component ──────────────────────────────────────────────────────
 
 export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox(
-  { label, sx: overrideSx, disabled, ...props },
+  { label, icons, sx: overrideSx, disabled, ...props },
   ref,
 ) {
   // The root renders role="checkbox" on a non-labelable element, so the
@@ -50,7 +52,9 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
           className={() => stylex.props(styles.indicator).className}
           render={(indicatorProps, state) => (
             <span {...indicatorProps}>
-              {state.indeterminate ? <MinusIcon size={10} /> : <CheckIcon size={10} />}
+              {state.indeterminate
+                ? (icons?.indeterminate ?? <MinusIcon size={10} />)
+                : (icons?.checked ?? <CheckIcon size={10} />)}
             </span>
           )}
         />

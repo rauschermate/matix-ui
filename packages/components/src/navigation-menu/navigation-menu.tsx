@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -23,6 +24,8 @@ interface ItemProps extends Omit<NavigationMenuPrimitive.Item.Props, 'className'
 }
 
 interface TriggerProps extends Omit<NavigationMenuPrimitive.Trigger.Props, 'className' | 'render'> {
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: { indicator?: ReactNode };
   sx?: StyleXStyles;
 }
 
@@ -60,7 +63,7 @@ function Item({ sx: overrideSx, ...props }: ItemProps) {
   return <NavigationMenuPrimitive.Item {...props} className={cx(props, styles.item, overrideSx)} />;
 }
 
-function Trigger({ sx: overrideSx, children, ...props }: TriggerProps) {
+function Trigger({ sx: overrideSx, children, icons, ...props }: TriggerProps) {
   return (
     <NavigationMenuPrimitive.Trigger
       // `render` gives us the trigger's open state so the chevron can react
@@ -68,10 +71,9 @@ function Trigger({ sx: overrideSx, children, ...props }: TriggerProps) {
       render={(triggerProps, state) => (
         <button {...triggerProps}>
           {children}
-          <ChevronDownIcon
-            size={12}
-            {...stylex.props(styles.icon, state.open && styles.iconOpen)}
-          />
+          <span {...stylex.props(styles.icon, state.open && styles.iconOpen)}>
+            {icons?.indicator ?? <ChevronDownIcon size={12} />}
+          </span>
         </button>
       )}
       {...props}

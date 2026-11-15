@@ -68,14 +68,15 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop          | Type                                          | Default  | Description                                               |
-| ------------- | --------------------------------------------- | -------- | --------------------------------------------------------- |
-| `variant`     | `'info' \| 'warning' \| 'error' \| 'success'` | `'info'` | Semantic color variant                                    |
-| `title`       | `ReactNode`                                   | —        | Banner heading                                            |
-| `description` | `ReactNode`                                   | —        | Optional body text                                        |
-| `children`    | `ReactNode`                                   | —        | Optional action slot (buttons, links)                     |
-| `srLabel`     | `string`                                      | —        | Hidden text read before the title, for example "Warning:" |
-| `sx`          | `StyleXStyles`                                | —        | StyleX style override                                     |
+| Prop          | Type                                          | Default  | Description                                                       |
+| ------------- | --------------------------------------------- | -------- | ----------------------------------------------------------------- |
+| `variant`     | `'info' \| 'warning' \| 'error' \| 'success'` | `'info'` | Semantic color variant                                            |
+| `title`       | `ReactNode`                                   | —        | Banner heading                                                    |
+| `description` | `ReactNode`                                   | —        | Optional body text                                                |
+| `children`    | `ReactNode`                                   | —        | Optional action slot (buttons, links)                             |
+| `srLabel`     | `string`                                      | —        | Hidden text read before the title, for example "Warning:"         |
+| `icons`       | `{ info?, warning?, error?, success? }`       | —        | Replaces the built-in icons. See the [Icons guide](/guides/icons) |
+| `sx`          | `StyleXStyles`                                | —        | StyleX style override                                             |
 
 All other HTML attributes, such as `id` and `role`, go to the root element.
 

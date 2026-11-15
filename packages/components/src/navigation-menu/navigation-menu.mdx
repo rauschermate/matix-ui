@@ -77,21 +77,22 @@ In a client component, both forms work.
 
 ## API Reference
 
-| Component                   | Prop            | Type                      | Default | Description                         |
-| --------------------------- | --------------- | ------------------------- | ------- | ----------------------------------- |
-| `NavigationMenu.Root`       | `defaultValue`  | `string`                  | —       | Initially open item value           |
-| `NavigationMenu.Root`       | `value`         | `string`                  | —       | Controlled open item value          |
-| `NavigationMenu.Root`       | `onValueChange` | `(value: string) => void` | —       | Called when open item changes       |
-| `NavigationMenu.Root`       | `delay`         | `number`                  | `50`    | Delay in ms before opening on hover |
-| `NavigationMenu.Root`       | `sx`            | `StyleXStyles`            | —       | StyleX override                     |
-| `NavigationMenu.Trigger`    | `sx`            | `StyleXStyles`            | —       | StyleX override                     |
-| `NavigationMenu.Content`    | `sx`            | `StyleXStyles`            | —       | StyleX override                     |
-| `NavigationMenu.Link`       | `href`          | `string`                  | —       | Link destination                    |
-| `NavigationMenu.Link`       | `active`        | `boolean`                 | —       | Applies active styling              |
-| `NavigationMenu.Link`       | `sx`            | `StyleXStyles`            | —       | StyleX override                     |
-| `NavigationMenu.Positioner` | `sideOffset`    | `number`                  | `0`     | Gap between trigger and popup       |
-| `NavigationMenu.Popup`      | `sx`            | `StyleXStyles`            | —       | StyleX override                     |
-| `NavigationMenu.Viewport`   | `sx`            | `StyleXStyles`            | —       | StyleX override                     |
+| Component                   | Prop            | Type                        | Default | Description                                                       |
+| --------------------------- | --------------- | --------------------------- | ------- | ----------------------------------------------------------------- |
+| `NavigationMenu.Root`       | `defaultValue`  | `string`                    | —       | Initially open item value                                         |
+| `NavigationMenu.Root`       | `value`         | `string`                    | —       | Controlled open item value                                        |
+| `NavigationMenu.Root`       | `onValueChange` | `(value: string) => void`   | —       | Called when open item changes                                     |
+| `NavigationMenu.Root`       | `delay`         | `number`                    | `50`    | Delay in ms before opening on hover                               |
+| `NavigationMenu.Root`       | `sx`            | `StyleXStyles`              | —       | StyleX override                                                   |
+| `NavigationMenu.Trigger`    | `icons`         | `{ indicator?: ReactNode }` | —       | Replaces the built-in icons. See the [Icons guide](/guides/icons) |
+| `NavigationMenu.Trigger`    | `sx`            | `StyleXStyles`              | —       | StyleX override                                                   |
+| `NavigationMenu.Content`    | `sx`            | `StyleXStyles`              | —       | StyleX override                                                   |
+| `NavigationMenu.Link`       | `href`          | `string`                    | —       | Link destination                                                  |
+| `NavigationMenu.Link`       | `active`        | `boolean`                   | —       | Applies active styling                                            |
+| `NavigationMenu.Link`       | `sx`            | `StyleXStyles`              | —       | StyleX override                                                   |
+| `NavigationMenu.Positioner` | `sideOffset`    | `number`                    | `0`     | Gap between trigger and popup                                     |
+| `NavigationMenu.Popup`      | `sx`            | `StyleXStyles`              | —       | StyleX override                                                   |
+| `NavigationMenu.Viewport`   | `sx`            | `StyleXStyles`              | —       | StyleX override                                                   |
 
 All other props are forwarded to the underlying Base UI element.
 

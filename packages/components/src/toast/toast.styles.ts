@@ -18,7 +18,7 @@ const NARROW = '@media (max-width: 599px)';
 const DIR = 'var(--mtx-toast-dir)';
 const SWIPE_X = 'var(--toast-swipe-movement-x, 0px)';
 const SWIPE_Y = 'var(--toast-swipe-movement-y, 0px)';
-const EXPANDED_Y = `calc(${SWIPE_Y} + ${DIR} * (var(--toast-offset-y) + var(--toast-index) * var(--mtx-toast-gap)))`;
+const EXPANDED_Y = `calc(${SWIPE_Y} + ${DIR} * (var(--toast-offset-y) + var(--toast-index) * 14px))`;
 
 const spin = stylex.keyframes({
   to: { transform: 'rotate(360deg)' },
@@ -59,10 +59,7 @@ export const styles = stylex.create({
   },
 
   toast: {
-    '--mtx-toast-gap': '14px',
-    '--mtx-toast-peek': '14px',
     '--mtx-toast-scale': 'max(0, 1 - var(--toast-index) * 0.05)',
-    '--mtx-toast-shrink': 'calc(1 - var(--mtx-toast-scale))',
     // Toasts behind the front one take its height, so they peek out evenly.
     '--mtx-toast-height': 'var(--toast-frontmost-height, var(--toast-height))',
     '--mtx-toast-expanded-y': EXPANDED_Y,
@@ -71,7 +68,7 @@ export const styles = stylex.create({
     boxSizing: 'border-box',
     zIndex: 'calc(1000 - var(--toast-index))',
     height: 'var(--mtx-toast-height)',
-    transform: `translateX(${SWIPE_X}) translateY(calc(${SWIPE_Y} + ${DIR} * (var(--toast-index) * var(--mtx-toast-peek) + var(--mtx-toast-shrink) * var(--mtx-toast-height)))) scale(var(--mtx-toast-scale))`,
+    transform: `translateX(${SWIPE_X}) translateY(calc(${SWIPE_Y} + ${DIR} * (var(--toast-index) * 14px + (1 - var(--mtx-toast-scale)) * var(--mtx-toast-height)))) scale(var(--mtx-toast-scale))`,
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
     backdropFilter: surface.blur,
@@ -101,7 +98,7 @@ export const styles = stylex.create({
       content: '""',
       position: 'absolute',
       insetInline: 0,
-      height: 'calc(var(--mtx-toast-gap) + 1px)',
+      height: '15px',
     },
   },
 
@@ -139,7 +136,6 @@ export const styles = stylex.create({
   },
 
   content: {
-    boxSizing: 'border-box',
     display: 'flex',
     alignItems: 'center',
     gap: spacing['3'],
@@ -151,6 +147,7 @@ export const styles = stylex.create({
   },
 
   icon: {
+    fontSize: '16px',
     display: 'inline-flex',
     flexShrink: 0,
     alignSelf: 'flex-start',
@@ -183,7 +180,6 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
     fontWeight: fontWeight.medium,
     lineHeight: '20px',
-    color: colors.fgBase,
   },
 
   description: {
@@ -194,6 +190,7 @@ export const styles = stylex.create({
   },
 
   close: {
+    fontSize: '14px',
     alignSelf: 'flex-start',
     flexShrink: 0,
     width: '24px',

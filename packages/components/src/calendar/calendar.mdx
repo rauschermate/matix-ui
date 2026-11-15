@@ -45,18 +45,19 @@ Defaults to Sunday (`0`). Pass `weekStartsOn={1}` to start on Monday.
 
 ## API Reference
 
-| Prop             | Type                                             | Default      | Description                                              |
-| ---------------- | ------------------------------------------------ | ------------ | -------------------------------------------------------- |
-| `value`          | `Date \| null`                                   | —            | Controlled selected date                                 |
-| `defaultValue`   | `Date \| null`                                   | `null`       | Uncontrolled initial value                               |
-| `onValueChange`  | `(date: Date \| null) => void`                   | —            | Fires when a new day is picked                           |
-| `minDate`        | `Date`                                           | —            | Earliest selectable date (inclusive)                     |
-| `maxDate`        | `Date`                                           | —            | Latest selectable date (inclusive)                       |
-| `isDateDisabled` | `(date: Date) => boolean`                        | —            | Return `true` to disable a specific date                 |
-| `weekStartsOn`   | `0 \| 1`                                         | `0`          | `0` = Sunday, `1` = Monday                               |
-| `aria-label`     | `string`                                         | `'Calendar'` | Accessible label for the grid                            |
-| `labels`         | `{ previousMonth?: string; nextMonth?: string }` | —            | Screen-reader text of the month buttons, for translation |
-| `sx`             | `StyleXStyles`                                   | —            | StyleX override for the root                             |
+| Prop             | Type                                             | Default      | Description                                                       |
+| ---------------- | ------------------------------------------------ | ------------ | ----------------------------------------------------------------- |
+| `value`          | `Date \| null`                                   | —            | Controlled selected date                                          |
+| `defaultValue`   | `Date \| null`                                   | `null`       | Uncontrolled initial value                                        |
+| `onValueChange`  | `(date: Date \| null) => void`                   | —            | Fires when a new day is picked                                    |
+| `minDate`        | `Date`                                           | —            | Earliest selectable date (inclusive)                              |
+| `maxDate`        | `Date`                                           | —            | Latest selectable date (inclusive)                                |
+| `isDateDisabled` | `(date: Date) => boolean`                        | —            | Return `true` to disable a specific date                          |
+| `weekStartsOn`   | `0 \| 1`                                         | `0`          | `0` = Sunday, `1` = Monday                                        |
+| `aria-label`     | `string`                                         | `'Calendar'` | Accessible label for the grid                                     |
+| `labels`         | `{ previousMonth?: string; nextMonth?: string }` | —            | Screen-reader text of the month buttons, for translation          |
+| `icons`          | `{ previous?: ReactNode; next?: ReactNode }`     | —            | Replaces the built-in icons. See the [Icons guide](/guides/icons) |
+| `sx`             | `StyleXStyles`                                   | —            | StyleX override for the root                                      |
 
 ## Accessibility
 

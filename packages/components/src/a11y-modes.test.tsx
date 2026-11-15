@@ -187,7 +187,10 @@ describe('RTL', () => {
       </Pagination>,
     );
     for (const svg of p.container.querySelectorAll('svg')) {
-      expect(rulesFor(svg, pagination)).toMatch(/\[dir="rtl"\] \*\)[^{]*\{transform:scaleX\(-1\)/);
+      // The flip sits on the wrapper, so an icon from the `icons` prop flips too.
+      expect(rulesFor(svg.parentElement as Element, pagination)).toMatch(
+        /\[dir="rtl"\] \*\)[^{]*\{transform:scaleX\(-1\)/,
+      );
     }
 
     const breadcrumb = await rules('breadcrumb');

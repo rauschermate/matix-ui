@@ -60,6 +60,7 @@ export const styles = stylex.create({
   },
 
   indicator: {
+    fontSize: '10px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',

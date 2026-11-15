@@ -72,8 +72,8 @@ export const styles = stylex.create({
   },
 
   icon: {
-    width: '12px',
-    height: '12px',
+    display: 'inline-flex',
+    fontSize: '12px',
     transitionProperty: 'transform',
     transitionDuration: { default: motion.durationFast, [NO_MOTION]: '0s' },
     transitionTimingFunction: motion.easingDefault,

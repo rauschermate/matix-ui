@@ -1,4 +1,5 @@
 import type { ThemeDefinition } from './types';
+import { iconStrokeControl } from './icon-stroke';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 
 /**
@@ -432,6 +433,7 @@ export const skeuomorphicTheme: ThemeDefinition = {
       tokens: radiusScale,
       format: (v) => `${v}px`,
     },
+    iconStrokeControl,
   ],
   // Presets seed the two literals only — a primary, and a light tint of it for
   // the surface. Everything else re-derives. Override the surface to #ffffff
