@@ -29,7 +29,7 @@ export const styles = stylex.create({
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: {
-      default: colors.borderStrong,
+      default: colors.border,
     },
     borderRadius: radii.sm,
     backgroundColor: {

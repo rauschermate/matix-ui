@@ -89,7 +89,7 @@ export const colors = stylex.defineVars({
   bgBase:       { default: '#ffffff', [DARK]: '#09090b', [HC]: 'Canvas'     },
   fgBase:       { default: '#09090b', [DARK]: '#fafafa', [HC]: 'CanvasText' },
   border:       { default: '#e4e4e7', [DARK]: '#27272a', [HC]: 'CanvasText' },
-  borderStrong: { default: '#71717a', [DARK]: '#71717a', [HC]: 'CanvasText' },
+  borderStrong: { default: '#a1a1aa', [DARK]: '#52525b', [HC]: 'CanvasText' },
   // ... all color tokens follow this shape
 });
 `}</CodeBlock>
