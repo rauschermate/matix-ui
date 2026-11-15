@@ -67,6 +67,19 @@ for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-style
   booleans are `checked` / `defaultChecked` / `onCheckedChange(checked, event)`.
 - **Icons.** matix does not ship icons. Use any SVG icon set (lucide-react is used in the
   docs). Pass `size="1em"` so the icon follows the component font size.
+- **Built-in icons.** Some components render their own icon in the Lucide style. Replace
+  them with the `icons` prop, an object of elements: `<Select icons={{ trigger:
+  <ChevronDown size="1em" />, selected: <Check size="1em" /> }} />`. Keys: Accordion.Trigger
+  and NavigationMenu.Trigger `indicator`; AlertBanner `info` `warning` `error` `success`;
+  Calendar `previous` `next`; Checkbox `checked` `indeterminate`; Combobox and Select
+  `trigger` `selected`; SelectItem `selected`; DataTable `sortAscending` `sortDescending`
+  `unsorted`; DatePicker and DateRangePicker `trigger` `previous` `next`; NumberField
+  `decrement` `increment`; Pagination.Previous `previous`; Pagination.Next `next`;
+  ToastProvider `info` `success` `warning` `error` `loading` `close`. Parts that are only
+  an icon (`Dialog.Close`, `Drawer.Close`, `Popover.Close`, Menu indicators,
+  `Breadcrumb.Separator`) take the icon as children. There is no global icon setting: wrap
+  the component one time in the app. `--mtx-icon-stroke-width` (default `1.75`) sets the
+  stroke weight of the built-in icons.
 - **Server components.** These have no `"use client"` and ship no JS: Badge, Card,
   Separator, Skeleton, Spinner, Kbd, Code, Avatar, AlertBanner, Table, VisuallyHidden.
 - **Compound client components in a Server Component.** A Server Component cannot read

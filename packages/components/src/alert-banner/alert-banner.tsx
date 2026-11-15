@@ -2,14 +2,8 @@
 
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import type { ComponentType, HTMLAttributes, ReactNode } from 'react';
-import {
-  InfoIcon,
-  TriangleAlertIcon,
-  CircleAlertIcon,
-  CircleCheckIcon,
-  type IconProps,
-} from '../_icons/icons';
+import type { HTMLAttributes, ReactNode } from 'react';
+import { InfoIcon, TriangleAlertIcon, CircleAlertIcon, CircleCheckIcon } from '../_icons/icons';
 import { styles } from './alert-banner.styles';
 import { cx } from '../_utils/cx';
 
@@ -30,17 +24,19 @@ interface AlertBannerProps extends Omit<
   srLabel?: string;
   description?: ReactNode;
   children?: ReactNode;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: Partial<Record<AlertVariant, ReactNode>>;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
 
 // ── Variant icon mapping ───────────────────────────────────────────
 
-const variantIcons: Record<AlertVariant, ComponentType<IconProps>> = {
-  info: InfoIcon,
-  warning: TriangleAlertIcon,
-  error: CircleAlertIcon,
-  success: CircleCheckIcon,
+const variantIcons: Record<AlertVariant, ReactNode> = {
+  info: <InfoIcon />,
+  warning: <TriangleAlertIcon />,
+  error: <CircleAlertIcon />,
+  success: <CircleCheckIcon />,
 };
 
 const variantIconStyles: Record<AlertVariant, StyleXStyles> = {
@@ -65,11 +61,10 @@ export function AlertBanner({
   description,
   children,
   srLabel,
+  icons,
   sx: overrideSx,
   ...props
 }: AlertBannerProps) {
-  const Icon = variantIcons[variant];
-
   return (
     <div
       role={roleMap[variant]}
@@ -77,7 +72,7 @@ export function AlertBanner({
       className={cx(props, styles.root, styles[variant], overrideSx)}
     >
       <span {...stylex.props(styles.iconWrapper, variantIconStyles[variant])}>
-        <Icon size={16} />
+        {icons?.[variant] ?? variantIcons[variant]}
       </span>
       <div {...stylex.props(styles.content)}>
         {srLabel != null && <span {...stylex.props(styles.srLabel)}>{srLabel} </span>}

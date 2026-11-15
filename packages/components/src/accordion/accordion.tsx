@@ -1,5 +1,6 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { Accordion as AccordionPrimitive } from '@base-ui/react/accordion';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -24,6 +25,8 @@ interface AccordionHeaderProps extends Omit<AccordionPrimitive.Header.Props, 'cl
 }
 
 interface AccordionTriggerProps extends Omit<AccordionPrimitive.Trigger.Props, 'className'> {
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: { indicator?: ReactNode };
   sx?: StyleXStyles;
 }
 
@@ -45,17 +48,15 @@ function AccordionHeader({ sx: overrideSx, ...props }: AccordionHeaderProps) {
   return <AccordionPrimitive.Header {...props} className={cx(props, styles.header, overrideSx)} />;
 }
 
-function AccordionTrigger({ sx: overrideSx, children, ...props }: AccordionTriggerProps) {
+function AccordionTrigger({ sx: overrideSx, children, icons, ...props }: AccordionTriggerProps) {
   return (
     <AccordionPrimitive.Trigger
       render={(renderProps, state) => (
         <button {...renderProps}>
           {renderProps.children}
-          <ChevronDownIcon
-            size={16}
-            data-accordion-icon
-            {...stylex.props(styles.icon, state.open && styles.iconOpen)}
-          />
+          <span data-accordion-icon {...stylex.props(styles.icon, state.open && styles.iconOpen)}>
+            {icons?.indicator ?? <ChevronDownIcon />}
+          </span>
         </button>
       )}
       {...props}

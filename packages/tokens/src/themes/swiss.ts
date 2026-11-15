@@ -1,4 +1,5 @@
 import type { ThemeDefinition } from './types';
+import { iconStrokeControl } from './icon-stroke';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 import { neutralDeriveMap, primaryDeriveMap } from '../derive';
 
@@ -127,6 +128,7 @@ export const swissTheme: ThemeDefinition = {
       },
       format: (v) => (v === 0 ? 'None' : v <= 1 ? 'Low' : v <= 2 ? 'Med' : 'High'),
     },
+    iconStrokeControl,
   ],
   // Presets pin seeds + designed neutrals. Interactive states, the on-color
   // and the primary scale are derived from the seeds — the old hand-authored

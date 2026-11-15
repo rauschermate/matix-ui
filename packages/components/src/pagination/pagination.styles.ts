@@ -95,6 +95,8 @@ export const styles = stylex.create({
   },
 
   icon: {
+    display: 'inline-flex',
+    fontSize: '14px',
     flexShrink: 0,
     transform: { default: 'none', [RTL]: 'scaleX(-1)' },
   },

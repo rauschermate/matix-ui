@@ -150,19 +150,20 @@ In a client component, both forms work.
 
 ## API Reference
 
-| Component           | Prop            | Type                        | Default | Description                                       |
-| ------------------- | --------------- | --------------------------- | ------- | ------------------------------------------------- |
-| `Accordion.Root`    | `multiple`      | `boolean`                   | `false` | Allows more than one item open at a time          |
-| `Accordion.Root`    | `defaultValue`  | `string[]`                  | —       | `value` of each item that starts open             |
-| `Accordion.Root`    | `value`         | `string[]`                  | —       | Controlled `value` of each open item              |
-| `Accordion.Root`    | `onValueChange` | `(value: string[]) => void` | —       | Called when the open items change                 |
-| `Accordion.Root`    | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
-| `Accordion.Item`    | `value`         | `string`                    | —       | Identifies the item in `value` and `defaultValue` |
-| `Accordion.Item`    | `disabled`      | `boolean`                   | `false` | Disables the item                                 |
-| `Accordion.Item`    | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
-| `Accordion.Header`  | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
-| `Accordion.Trigger` | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
-| `Accordion.Panel`   | `sx`            | `StyleXStyles`              | —       | StyleX style override                             |
+| Component           | Prop            | Type                        | Default | Description                                                       |
+| ------------------- | --------------- | --------------------------- | ------- | ----------------------------------------------------------------- |
+| `Accordion.Root`    | `multiple`      | `boolean`                   | `false` | Allows more than one item open at a time                          |
+| `Accordion.Root`    | `defaultValue`  | `string[]`                  | —       | `value` of each item that starts open                             |
+| `Accordion.Root`    | `value`         | `string[]`                  | —       | Controlled `value` of each open item                              |
+| `Accordion.Root`    | `onValueChange` | `(value: string[]) => void` | —       | Called when the open items change                                 |
+| `Accordion.Root`    | `sx`            | `StyleXStyles`              | —       | StyleX style override                                             |
+| `Accordion.Item`    | `value`         | `string`                    | —       | Identifies the item in `value` and `defaultValue`                 |
+| `Accordion.Item`    | `disabled`      | `boolean`                   | `false` | Disables the item                                                 |
+| `Accordion.Item`    | `sx`            | `StyleXStyles`              | —       | StyleX style override                                             |
+| `Accordion.Header`  | `sx`            | `StyleXStyles`              | —       | StyleX style override                                             |
+| `Accordion.Trigger` | `icons`         | `{ indicator?: ReactNode }` | —       | Replaces the built-in icons. See the [Icons guide](/guides/icons) |
+| `Accordion.Trigger` | `sx`            | `StyleXStyles`              | —       | StyleX style override                                             |
+| `Accordion.Panel`   | `sx`            | `StyleXStyles`              | —       | StyleX style override                                             |
 
 Without `multiple`, an open item closes when you click it again. All other props on each sub-component are forwarded to the underlying Base UI element.
 

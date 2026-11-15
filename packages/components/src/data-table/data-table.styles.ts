@@ -59,6 +59,7 @@ export const styles = stylex.create({
   },
 
   sortIcon: {
+    fontSize: '14px',
     display: 'inline-flex',
     marginInlineStart: spacing['1'],
     color: colors.fgMuted,

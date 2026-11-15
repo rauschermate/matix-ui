@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef } from 'react';
+import { forwardRef, type ReactNode } from 'react';
 import { NumberField as NumberFieldPrimitive } from '@base-ui/react/number-field';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -23,6 +23,8 @@ interface NumberFieldLabels {
 interface NumberFieldProps extends Omit<NumberFieldPrimitive.Root.Props, 'className'> {
   /** Screen-reader text, for translation */
   labels?: NumberFieldLabels;
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: { decrement?: ReactNode; increment?: ReactNode };
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
 }
@@ -37,6 +39,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
     'aria-labelledby': ariaLabelledBy,
     'aria-describedby': ariaDescribedBy,
     labels,
+    icons,
     ...props
   },
   ref,
@@ -52,7 +55,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
           className={stylex.props(styles.button).className}
           aria-label={labels?.decrement ?? 'Decrease value'}
         >
-          <MinusIcon size={14} />
+          {icons?.decrement ?? <MinusIcon size={14} />}
         </NumberFieldPrimitive.Decrement>
         <NumberFieldPrimitive.Input
           aria-label={ariaLabel}
@@ -65,7 +68,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
           className={stylex.props(styles.button).className}
           aria-label={labels?.increment ?? 'Increase value'}
         >
-          <PlusIcon size={14} />
+          {icons?.increment ?? <PlusIcon size={14} />}
         </NumberFieldPrimitive.Increment>
       </NumberFieldPrimitive.Group>
     </NumberFieldPrimitive.Root>

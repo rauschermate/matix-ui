@@ -384,17 +384,18 @@ function Demo() {
 
 ## API Reference
 
-| Prop         | Type                                           | Default | Description                                                                         |
-| ------------ | ---------------------------------------------- | ------- | ----------------------------------------------------------------------------------- |
-| `table`      | `Table<TFeatures, TData>`                      | —       | TanStack Table instance from `useTable()` (required)                                |
-| `toolbar`    | `ReactNode`                                    | —       | Slot rendered above the table                                                       |
-| `pagination` | `ReactNode`                                    | —       | Slot rendered below the table                                                       |
-| `renderBody` | `(rows: Row<TFeatures, TData>[]) => ReactNode` | —       | Replaces the default `<Table.Body>` with your own — see [Performance](#performance) |
-| `emptyState` | `ReactNode`                                    | —       | Content of one full-width row that shows when there are no rows                     |
-| `tableProps` | `Omit<TableProps, 'children'>`                 | —       | Props passed to the inner `Table`, for example `contained`                          |
-| `sortLabel`  | `(info) => string`                             | —       | Text of the sort button `aria-label`. `info` has `column`, `label`, `nextDirection` |
-| `selection`  | `UseRowSelectionResult`                        | —       | Result of `useRowSelection()` — see [Multi-Select](#multi-select)                   |
-| `sx`         | `StyleXStyles`                                 | —       | StyleX style override                                                               |
+| Prop         | Type                                             | Default | Description                                                                         |
+| ------------ | ------------------------------------------------ | ------- | ----------------------------------------------------------------------------------- |
+| `table`      | `Table<TFeatures, TData>`                        | —       | TanStack Table instance from `useTable()` (required)                                |
+| `toolbar`    | `ReactNode`                                      | —       | Slot rendered above the table                                                       |
+| `pagination` | `ReactNode`                                      | —       | Slot rendered below the table                                                       |
+| `renderBody` | `(rows: Row<TFeatures, TData>[]) => ReactNode`   | —       | Replaces the default `<Table.Body>` with your own — see [Performance](#performance) |
+| `emptyState` | `ReactNode`                                      | —       | Content of one full-width row that shows when there are no rows                     |
+| `tableProps` | `Omit<TableProps, 'children'>`                   | —       | Props passed to the inner `Table`, for example `contained`                          |
+| `sortLabel`  | `(info) => string`                               | —       | Text of the sort button `aria-label`. `info` has `column`, `label`, `nextDirection` |
+| `selection`  | `UseRowSelectionResult`                          | —       | Result of `useRowSelection()` — see [Multi-Select](#multi-select)                   |
+| `icons`      | `{ sortAscending?, sortDescending?, unsorted? }` | —       | Replaces the built-in icons. See the [Icons guide](/guides/icons)                   |
+| `sx`         | `StyleXStyles`                                   | —       | StyleX style override                                                               |
 
 ### Column meta
 

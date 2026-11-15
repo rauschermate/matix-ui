@@ -59,6 +59,13 @@ const STATIC_ENTRIES: SearchEntry[] = [
     keywords: 'rtl direction arabic hebrew dir DirectionProvider',
   },
   {
+    title: 'Icons',
+    description: 'Use your icon library and replace the built-in icons',
+    url: '/guides/icons',
+    section: 'Guides',
+    keywords: 'icon lucide heroicons phosphor svg chevron stroke custom',
+  },
+  {
     title: 'Performance',
     description: 'Bundle size, runtime cost, and optimization patterns',
     url: '/guides/performance',

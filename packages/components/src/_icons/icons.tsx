@@ -5,6 +5,7 @@
 // the sole accessible name.
 
 import type { ReactElement, SVGProps } from 'react';
+import { strokeClass } from './icons.styles';
 
 export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
   size?: number | string;
@@ -14,20 +15,19 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
 // The PURE mark lets an app bundler drop the icons that it does not render.
 const icon =
   (d: string) =>
-  ({ size = 16, strokeWidth = 1.75, ...props }: IconProps): ReactElement => (
+  ({ size = 16, ...props }: IconProps): ReactElement => (
     <svg
       width={size}
       height={size}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"
       {...props}
     >
-      <path d={d} />
+      <path d={d} className={strokeClass} />
     </svg>
   );
 

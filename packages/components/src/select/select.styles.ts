@@ -90,6 +90,7 @@ export const styles = stylex.create({
   // Zero height: the 16px chevron must not make the trigger taller than the
   // text line, or a small Select stands taller than a small Input.
   icon: {
+    fontSize: '16px',
     display: 'inline-flex',
     alignItems: 'center',
     color: colors.fgMuted,
@@ -159,6 +160,9 @@ export const styles = stylex.create({
   },
 
   itemIndicator: {
+    fontSize: '14px',
+    // A flex box keeps the SVG off the text baseline, which pushes it down.
+    display: 'flex',
     marginInlineStart: 'auto',
     color: colors.primary,
     width: '14px',

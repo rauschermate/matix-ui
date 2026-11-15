@@ -1,4 +1,5 @@
 import type { ThemeDefinition } from './types';
+import { iconStrokeControl } from './icon-stroke';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 
 /**
@@ -245,6 +246,7 @@ export const claymorphicTheme: ThemeDefinition = {
       },
       format: (v) => `${v}px`,
     },
+    iconStrokeControl,
   ],
   presets: {
     terracotta: {
