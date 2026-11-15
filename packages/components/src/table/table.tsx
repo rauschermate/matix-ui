@@ -14,24 +14,22 @@ interface SxProps {
 
 // ── Table ──────────────────────────────────────────────────────────
 
-type TableHeaderVariant = 'plain' | 'banded';
-
 interface TableProps
   extends Omit<HTMLAttributes<HTMLTableElement>, 'className' | 'style'>, SxProps {
   /** Draw a border and surface around the scroll container. Defaults to `true`. */
   contained?: boolean;
-  /**
-   * `plain` (default): headers in the body font size and color, with no band.
-   * `banded`: small uppercase headers on a tinted band.
-   */
-  headerVariant?: TableHeaderVariant;
   caption?: ReactNode;
+  /**
+   * Suppresses text selection so a drag across rows selects rows instead of
+   * text. `useRowSelection().getTableProps()` sets this for you.
+   */
+  selectable?: boolean;
 }
 
 export function Table({
   contained = true,
-  headerVariant = 'plain',
   caption,
+  selectable = false,
   sx: overrideSx,
   children,
   ...props
@@ -40,12 +38,7 @@ export function Table({
     <div {...stylex.props(styles.scroll, contained && styles.contained)}>
       <table
         {...props}
-        className={cx(
-          props,
-          styles.table,
-          headerVariant === 'banded' && styles.bandedHeaders,
-          overrideSx,
-        )}
+        className={cx(props, styles.table, selectable && styles.tableSelectable, overrideSx)}
       >
         {caption != null && <caption {...stylex.props(styles.caption)}>{caption}</caption>}
         {children}
@@ -115,6 +108,9 @@ function TableRow({
   children,
   ...props
 }: TableRowProps) {
+  // A row the consumer made focusable is a selectable row: it carries the
+  // grid's focus ring and must not show a text caret.
+  const selectable = props.tabIndex !== undefined;
   return (
     <tr
       aria-selected={selected || undefined}
@@ -123,6 +119,7 @@ function TableRow({
         props,
         styles.tr,
         hoverable && styles.trHoverable,
+        selectable && styles.trSelectable,
         selected && styles.trSelected,
         overrideSx,
       )}

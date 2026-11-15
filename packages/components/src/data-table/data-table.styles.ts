@@ -23,7 +23,6 @@ export const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: spacing['2'],
-    paddingBlock: spacing['2'],
   },
 
   paginationInfo: {

@@ -16,6 +16,7 @@ import { flexRender } from '@tanstack/react-table';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { Table } from '../table';
+import type { UseRowSelectionResult } from '../row-selection';
 import { ChevronUpIcon, ChevronDownIcon, ChevronsUpDownIcon } from '../_icons/icons';
 import { styles } from './data-table.styles';
 
@@ -34,6 +35,12 @@ interface DataTableColumnMeta {
   cellSx?: StyleXStyles;
   /** Column name for the sort button label. Defaults to a string header, then the column id. */
   label?: string;
+  /**
+   * Marks the column that holds the row checkboxes. `DataTable` renders the
+   * cells itself, so this is how the selection gestures reach them when
+   * `useRowSelection` runs with `trigger: 'cell'`.
+   */
+  selectionCell?: boolean;
 }
 
 declare module '@tanstack/react-table' {
@@ -116,6 +123,13 @@ interface DataTableProps<TFeatures extends TableFeatures, TData extends RowData>
   tableProps?: DataTableTableProps;
   /** Text for the accessible label of each sort button. Default: `Sort by {label}, {direction}`. */
   sortLabel?: (info: SortLabelInfo<TFeatures, TData>) => string;
+  /**
+   * Result of `useRowSelection()`, which adds row multi-select. Passed in
+   * rather than created here so a table without selection does not carry the
+   * interaction code, and so the selection state stays the consumer's — wire
+   * it to `rowSelectionFeature` or hold it yourself.
+   */
+  selection?: UseRowSelectionResult;
   /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
   icons?: DataTableIcons;
   /** StyleX style override for the root container */
@@ -182,6 +196,7 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
     emptyState,
     tableProps,
     sortLabel = defaultSortLabel,
+    selection,
     icons,
     sx: overrideSx,
   }: DataTableProps<TFeatures, TData>,
@@ -197,7 +212,7 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
     <div ref={ref} {...stylex.props(styles.root, overrideSx)}>
       {toolbar != null && <div {...stylex.props(styles.toolbar)}>{toolbar}</div>}
 
-      <Table {...tableProps}>
+      <Table {...selection?.getTableProps()} {...tableProps}>
         <Table.Head>
           {table.getHeaderGroups().map((headerGroup) => (
             <Table.Row key={headerGroup.id} hoverable={false}>
@@ -266,13 +281,20 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
                 const visibilityRow = featureView<VisibilityRow<TFeatures, TData>>(row);
                 const cells = visibilityRow.getVisibleCells?.() ?? row.getAllCells();
                 return (
-                  <Table.Row key={row.id} selected={selectable.getIsSelected?.() ?? false}>
+                  <Table.Row
+                    key={row.id}
+                    selected={selectable.getIsSelected?.() ?? false}
+                    {...selection?.getRowProps(row.id)}
+                  >
                     {cells.map((cell) => {
                       const meta = metaOf(cell.column.columnDef);
                       return (
                         <Table.Cell
                           key={cell.id}
                           sx={[alignStyles[meta?.align ?? 'start'], meta?.cellSx]}
+                          {...(meta?.selectionCell === true
+                            ? selection?.getSelectionCellProps(row.id)
+                            : undefined)}
                         >
                           {flexRender(cell.column.columnDef.cell, cell.getContext())}
                         </Table.Cell>

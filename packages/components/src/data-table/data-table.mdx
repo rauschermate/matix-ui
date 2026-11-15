@@ -17,7 +17,7 @@ import { DataTable } from '@matix/components/data-table';
 
 v9 makes features opt-in. Build a feature set with `tableFeatures()` and pass it to `useTable()`. `DataTable` reads sorting, column visibility and row selection when the set includes them, and falls back to the core row API when it does not.
 
-```tsx live
+```tsx live=default
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 
 const features = tableFeatures({});
@@ -44,41 +44,83 @@ function Demo() {
 <Demo />;
 ```
 
-## With Toolbar
+## Multi-Select
 
-Pass a `toolbar` slot to render content above the table (filters, search, actions).
+Pass the result of `useRowSelection` as `selection`. `DataTable` only reads it,
+so a table without selection carries none of the interaction code.
 
-```tsx live=toolbar
-import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
-import { Input } from '@matix/components/input';
+Keep `rowSelectionFeature` in the feature set and run the hook controlled
+against it. TanStack then stays the single source of truth, which matters once
+the table sorts: the ids stay attached to rows rather than to positions.
 
-const features = tableFeatures({});
-const columnHelper = createColumnHelper();
+Add a leading display column for the checkboxes. Build the columns once and let
+the cells read the selection through a ref — a cell that closed over
+`selection` would go stale, and putting it in the `useMemo` deps would rebuild
+the table on every render. Cells re-render whenever the selection changes, so
+the ref is always fresh when read.
 
-const columns = [
-  columnHelper.accessor('name', { header: 'Name' }),
-  columnHelper.accessor('status', { header: 'Status' }),
-];
+```tsx live=multi-select
+import { useMemo, useRef } from 'react';
+import { rowSelectionFeature, tableFeatures, useTable } from '@tanstack/react-table';
+import { DataTable } from '@matix/components/data-table';
+import { Checkbox } from '@matix/components/checkbox';
+import { useRowSelection } from '@matix/components/row-selection';
 
-const data = [
-  { name: 'Project Alpha', status: 'Active' },
-  { name: 'Project Beta', status: 'Archived' },
-];
+const features = tableFeatures({ rowSelectionFeature });
 
 function Demo() {
-  const table = useTable({ features, data, columns });
+  const selectionRef = useRef(null);
 
-  return <DataTable table={table} toolbar={<Input placeholder="Search projects…" />} />;
+  const columns = useMemo(
+    () =>
+      column.columns([
+        column.display({
+          id: 'select',
+          // selectionCell routes the drag gestures to a cell DataTable renders.
+          meta: { selectionCell: true },
+          header: () => (
+            <Checkbox {...selectionRef.current?.getHeaderCheckboxProps()} aria-label="Select all" />
+          ),
+          cell: ({ row }) => (
+            <Checkbox {...selectionRef.current?.getCheckboxProps(row.id)} aria-label="Select row" />
+          ),
+        }),
+        column.accessor('service', { header: 'Service' }),
+      ]),
+    [],
+  );
+
+  const table = useTable({ features, data, columns, enableRowSelection: true });
+  const rows = table.getRowModel().rows;
+
+  const selection = useRowSelection({
+    rowIds: rows.map((row) => row.id),
+    trigger: 'cell',
+    value: rows.filter((row) => row.getIsSelected()).map((row) => row.id),
+    onValueChange: (next) => {
+      table.setRowSelection(Object.fromEntries(next.map((id) => [id, true])));
+    },
+  });
+  selectionRef.current = selection;
+
+  return <DataTable table={table} selection={selection} />;
 }
 
 <Demo />;
 ```
 
+The gesture table, the checkbox column, the rules for clickable cell content
+and the full option reference live on the
+[Table page](/docs/table#multi-select). Selection also
+works with the hook's own uncontrolled state — drop `value` and
+`onValueChange` — but then sorting the table will not carry the selection with
+it, so prefer the controlled form here.
+
 ## With Sorting
 
 Add `rowSortingFeature` and a `sortedRowModel` to the feature set. Column headers become interactive automatically.
 
-```tsx live
+```tsx
 import {
   createColumnHelper,
   createSortedRowModel,
@@ -124,11 +166,41 @@ function Demo() {
 <Demo />;
 ```
 
+## With Toolbar
+
+Pass a `toolbar` slot to render content above the table (filters, search, actions).
+
+```tsx live=toolbar
+import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
+import { Input } from '@matix/components/input';
+
+const features = tableFeatures({});
+const columnHelper = createColumnHelper();
+
+const columns = [
+  columnHelper.accessor('name', { header: 'Name' }),
+  columnHelper.accessor('status', { header: 'Status' }),
+];
+
+const data = [
+  { name: 'Project Alpha', status: 'Active' },
+  { name: 'Project Beta', status: 'Archived' },
+];
+
+function Demo() {
+  const table = useTable({ features, data, columns });
+
+  return <DataTable table={table} toolbar={<Input placeholder="Search projects…" />} />;
+}
+
+<Demo />;
+```
+
 ## With Pagination
 
 Pass a `pagination` slot for a pagination control below the table.
 
-```tsx live
+```tsx live=pagination
 import * as stylex from '@stylexjs/stylex';
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 import { Button } from '@matix/components/button';
@@ -175,7 +247,7 @@ function Demo() {
 
 The first click on a column sorts in the order that TanStack picks. For number columns, this order is descending. Set `sortDescFirst: false` on the column to sort ascending first. Set it on the table to change every column.
 
-```tsx live
+```tsx
 import {
   createColumnHelper,
   createSortedRowModel,
@@ -255,7 +327,7 @@ function Demo() {
 
 Pass `emptyState` to show one full-width row when the table has no rows.
 
-```tsx live
+```tsx live=empty-state
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 
 const features = tableFeatures({});
@@ -276,11 +348,11 @@ function Demo() {
 
 ## Table Props
 
-Pass `tableProps` to forward props to the inner `Table`. For example, `tableProps={{ contained: false }}` removes the bordered wrapper. Pass `tableProps={{ headerVariant: 'banded' }}` for small uppercase headers on a tinted band.
+Pass `tableProps` to forward props to the inner `Table`. For example, `tableProps={{ contained: false }}` removes the bordered wrapper.
 
 ## Custom Styles
 
-```tsx live
+```tsx
 import * as stylex from '@stylexjs/stylex';
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
 
@@ -321,17 +393,19 @@ function Demo() {
 | `emptyState` | `ReactNode`                                      | —       | Content of one full-width row that shows when there are no rows                     |
 | `tableProps` | `Omit<TableProps, 'children'>`                   | —       | Props passed to the inner `Table`, for example `contained`                          |
 | `sortLabel`  | `(info) => string`                               | —       | Text of the sort button `aria-label`. `info` has `column`, `label`, `nextDirection` |
+| `selection`  | `UseRowSelectionResult`                          | —       | Result of `useRowSelection()` — see [Multi-Select](#multi-select)                   |
 | `icons`      | `{ sortAscending?, sortDescending?, unsorted? }` | —       | Replaces the built-in icons. See the [Icons guide](/guides/icons)                   |
 | `sx`         | `StyleXStyles`                                   | —       | StyleX style override                                                               |
 
 ### Column meta
 
-| Key        | Type                           | Default   | Description                            |
-| ---------- | ------------------------------ | --------- | -------------------------------------- |
-| `align`    | `'start' \| 'center' \| 'end'` | `'start'` | Alignment of the header and body cells |
-| `headerSx` | `StyleXStyles`                 | —         | StyleX styles for the `<th>`           |
-| `cellSx`   | `StyleXStyles`                 | —         | StyleX styles for the `<td>`           |
-| `label`    | `string`                       | —         | Column name in the sort button label   |
+| Key             | Type                           | Default   | Description                                                     |
+| --------------- | ------------------------------ | --------- | --------------------------------------------------------------- |
+| `align`         | `'start' \| 'center' \| 'end'` | `'start'` | Alignment of the header and body cells                          |
+| `headerSx`      | `StyleXStyles`                 | —         | StyleX styles for the `<th>`                                    |
+| `cellSx`        | `StyleXStyles`                 | —         | StyleX styles for the `<td>`                                    |
+| `label`         | `string`                       | —         | Column name in the sort button label                            |
+| `selectionCell` | `boolean`                      | `false`   | Marks the checkbox column so selection gestures reach its cells |
 
 If `renderBody` returns `undefined`, `DataTable` renders the default body.
 

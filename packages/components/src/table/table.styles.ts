@@ -42,14 +42,6 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
   },
 
-  bandedHeaders: {
-    [HEAD_BG]: colors.bgSubtle,
-    [HEADER_COLOR]: colors.fgMuted,
-    [HEADER_SIZE]: fontSize.xs,
-    [HEADER_CASE]: 'uppercase',
-    [HEADER_TRACKING]: '0.05em',
-  },
-
   thead: {
     backgroundColor: `var(${HEAD_BG}, transparent)`,
   },
@@ -58,7 +50,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['2.5'],
     paddingInline: spacing['4'],
     textAlign: 'start',
-    fontWeight: fontWeight.medium,
+    fontWeight: fontWeight.semibold,
     fontSize: `var(${HEADER_SIZE}, ${String(fontSize.sm)})`,
     color: `var(${HEADER_COLOR}, ${String(colors.fgBase)})`,
     textTransform: `var(${HEADER_CASE}, none)`,
@@ -98,6 +90,25 @@ export const styles = stylex.create({
   trSelected: {
     backgroundColor: {
       default: `color-mix(in srgb, ${String(colors.primary)} 4%, transparent)`,
+    },
+  },
+
+  // A drag that sweeps rows would otherwise paint a text selection across
+  // every cell it crosses.
+  tableSelectable: {
+    userSelect: 'none',
+  },
+
+  trSelectable: {
+    cursor: 'default',
+    outlineStyle: 'none',
+    // The row owns the focus ring because it is the grid's focusable unit;
+    // `:focus-visible` keeps it off pointer presses.
+    ':focus-visible': {
+      outlineWidth: '2px',
+      outlineStyle: 'solid',
+      outlineColor: colors.primary,
+      outlineOffset: '-2px',
     },
   },
 

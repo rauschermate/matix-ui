@@ -5,12 +5,15 @@ import { describe, it, expect } from 'vitest';
 import {
   columnVisibilityFeature,
   createSortedRowModel,
+  rowSelectionFeature,
   rowSortingFeature,
   sortFns,
   tableFeatures,
   useTable,
   type ColumnDef,
 } from '@tanstack/react-table';
+import { fireEvent } from '@testing-library/react';
+import { useRowSelection } from '../row-selection';
 import { flexRender } from '@tanstack/react-table';
 import { DataTable } from './data-table';
 import { Table } from '../table';
@@ -283,5 +286,71 @@ describe('DataTable options', () => {
     }
     render(<Custom />);
     expect(screen.getByRole('button', { name: 'Name: asc' })).toBeInTheDocument();
+  });
+});
+
+describe('DataTable row selection', () => {
+  const selectionFeatures = tableFeatures({ columnVisibilityFeature, rowSelectionFeature });
+  type SelectionFeatures = typeof selectionFeatures;
+
+  const selectionColumns: ColumnDef<SelectionFeatures, Person>[] = [
+    { accessorKey: 'name', header: 'Name' },
+    {
+      id: 'actions',
+      header: 'Actions',
+      cell: ({ row }) => (
+        <button type="button" onClick={() => undefined}>
+          Edit {row.original.name}
+        </button>
+      ),
+    },
+  ];
+
+  function Selectable() {
+    const table = useTable({
+      features: selectionFeatures,
+      data,
+      columns: selectionColumns,
+      enableRowSelection: true,
+    });
+    const rows = table.getRowModel().rows;
+    const selection = useRowSelection({
+      rowIds: rows.map((row) => row.id),
+      value: rows.filter((row) => row.getIsSelected()).map((row) => row.id),
+      onValueChange: (next) => {
+        table.setRowSelection(Object.fromEntries(next.map((id) => [id, true])));
+      },
+    });
+    return <DataTable table={table} selection={selection} />;
+  }
+
+  const press = (name: string, init: MouseEventInit = {}) =>
+    fireEvent.pointerDown(screen.getByText(name).closest('tr')!, { button: 0, ...init });
+  const selectedRows = () =>
+    screen.getAllByRole('row').filter((row) => row.getAttribute('aria-selected') === 'true');
+
+  it('writes the selection back through TanStack state', () => {
+    render(<Selectable />);
+    press('Alice');
+    expect(selectedRows()).toHaveLength(1);
+    press('Carol', { shiftKey: true });
+    expect(selectedRows()).toHaveLength(3);
+  });
+
+  it('marks the table as a multi-selectable grid', () => {
+    render(<Selectable />);
+    expect(screen.getByRole('grid')).toHaveAttribute('aria-multiselectable', 'true');
+  });
+
+  it('leaves a button inside a cell clickable', () => {
+    render(<Selectable />);
+    press('Alice');
+    fireEvent.pointerDown(screen.getByRole('button', { name: 'Edit Bob' }), { button: 0 });
+    expect(selectedRows()).toHaveLength(1);
+  });
+
+  it('renders no grid role when no selection is passed', () => {
+    render(<TestDataTable />);
+    expect(screen.queryByRole('grid')).not.toBeInTheDocument();
   });
 });

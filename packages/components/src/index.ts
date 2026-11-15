@@ -39,6 +39,8 @@ export { AlertBanner } from './alert-banner';
 export { Card } from './card';
 export { Table } from './table';
 export { DataTable } from './data-table';
+export { useRowSelection } from './row-selection';
+export type { SelectionMode, UseRowSelectionOptions, UseRowSelectionResult } from './row-selection';
 export { Kbd } from './kbd';
 export { Code } from './code';
 
