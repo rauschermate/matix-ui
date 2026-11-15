@@ -10,13 +10,11 @@ export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'children'> {
   size?: number | string;
 }
 
-function Svg({
-  size = 16,
-  strokeWidth = 1.75,
-  children,
-  ...props
-}: IconProps & { children: React.ReactNode }) {
-  return (
+// Each icon is one path string, so an icon costs its path data and no more.
+// The PURE mark lets an app bundler drop the icons that it does not render.
+const icon =
+  (d: string) =>
+  ({ size = 16, strokeWidth = 1.75, ...props }: IconProps): ReactElement => (
     <svg
       width={size}
       height={size}
@@ -29,102 +27,28 @@ function Svg({
       aria-hidden="true"
       {...props}
     >
-      {children}
+      <path d={d} />
     </svg>
   );
-}
 
-export const XIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="M18 6 6 18M6 6l12 12" />
-  </Svg>
+const CIRCLE = 'M2 12a10 10 0 1 0 20 0 10 10 0 1 0-20 0z';
+
+export const XIcon = /* @__PURE__ */ icon('M18 6 6 18M6 6l12 12');
+export const CheckIcon = /* @__PURE__ */ icon('M20 6 9 17l-5-5');
+export const MinusIcon = /* @__PURE__ */ icon('M5 12h14');
+export const PlusIcon = /* @__PURE__ */ icon('M5 12h14M12 5v14');
+export const ChevronDownIcon = /* @__PURE__ */ icon('m6 9 6 6 6-6');
+export const ChevronUpIcon = /* @__PURE__ */ icon('m18 15-6-6-6 6');
+export const ChevronLeftIcon = /* @__PURE__ */ icon('m15 18-6-6 6-6');
+export const ChevronRightIcon = /* @__PURE__ */ icon('m9 18 6-6-6-6');
+export const ChevronsUpDownIcon = /* @__PURE__ */ icon('m7 15 5 5 5-5M7 9l5-5 5 5');
+export const InfoIcon = /* @__PURE__ */ icon(`${CIRCLE}M12 16v-4M12 8h.01`);
+export const TriangleAlertIcon = /* @__PURE__ */ icon(
+  'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3zM12 9v4M12 17h.01',
 );
-
-export const CheckIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="M20 6 9 17l-5-5" />
-  </Svg>
-);
-
-export const MinusIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="M5 12h14" />
-  </Svg>
-);
-
-export const PlusIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="M5 12h14M12 5v14" />
-  </Svg>
-);
-
-export const ChevronDownIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="m6 9 6 6 6-6" />
-  </Svg>
-);
-
-export const ChevronUpIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="m18 15-6-6-6 6" />
-  </Svg>
-);
-
-export const ChevronLeftIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="m15 18-6-6 6-6" />
-  </Svg>
-);
-
-export const ChevronRightIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="m9 18 6-6-6-6" />
-  </Svg>
-);
-
-export const ChevronsUpDownIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="m7 15 5 5 5-5M7 9l5-5 5 5" />
-  </Svg>
-);
-
-export const InfoIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <circle cx="12" cy="12" r="10" />
-    <path d="M12 16v-4M12 8h.01" />
-  </Svg>
-);
-
-export const TriangleAlertIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z" />
-    <path d="M12 9v4M12 17h.01" />
-  </Svg>
-);
-
-export const CircleAlertIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <circle cx="12" cy="12" r="10" />
-    <path d="M12 8v4M12 16h.01" />
-  </Svg>
-);
-
-export const CircleCheckIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <circle cx="12" cy="12" r="10" />
-    <path d="m9 12 2 2 4-4" />
-  </Svg>
-);
-
-export const LoaderCircleIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
-  </Svg>
-);
-
-export const CalendarIcon = (props: IconProps): ReactElement => (
-  <Svg {...props}>
-    <path d="M8 2v4M16 2v4M3 10h18" />
-    <rect x="3" y="4" width="18" height="18" rx="2" />
-  </Svg>
+export const CircleAlertIcon = /* @__PURE__ */ icon(`${CIRCLE}M12 8v4M12 16h.01`);
+export const CircleCheckIcon = /* @__PURE__ */ icon(`${CIRCLE}M9 12l2 2 4-4`);
+export const LoaderCircleIcon = /* @__PURE__ */ icon('M21 12a9 9 0 1 1-6.219-8.56');
+export const CalendarIcon = /* @__PURE__ */ icon(
+  'M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z',
 );

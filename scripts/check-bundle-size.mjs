@@ -13,18 +13,12 @@ const LIBRARY_BUDGET_PER_COMPONENT = 1.5 * 1024;
 const NON_COMPONENT_ENTRIES = new Set(['direction-provider', 'row-selection']);
 
 // Documented exceptions to the 5KB default. Calendar rendering makes the date
-// pickers inherently heavier. Toast carries its own close button, action
-// button, and the logical positions with an RTL swipe direction. Ratchet these
-// down, never up.
+// pickers inherently heavier. Ratchet these down, never up.
 // TODO: date-range-picker duplicates calendar logic instead of sharing the
 // calendar chunk — fixing that should bring it close to the default budget.
 const BUDGET_EXCEPTIONS = {
   'date-picker': 7 * 1024,
   'date-range-picker': 6.5 * 1024,
-  // Toast measured 4.97 KB under tsdown 0.21 and 5.03 KB under 0.23 with
-  // identical source. The 0.25 KB here is codegen headroom, not a licence to
-  // grow the component; ratchet it back to the 5 KB default when it fits.
-  toast: 5.25 * 1024,
 };
 // The budgets count only our files, so they miss Base UI code that the app
 // bundler keeps. If a chunk that uses a Base UI namespace exports more than one

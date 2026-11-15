@@ -227,7 +227,10 @@ function ToastList({
               if (!event.defaultPrevented) close(toast.id);
             }}
           />
-          <ToastPrimitive.Close aria-label={closeLabel} {...stylex.props(styles.close)}>
+          <ToastPrimitive.Close
+            aria-label={closeLabel}
+            render={<Button variant="ghost" size="xs" sx={styles.close} />}
+          >
             <XIcon size={14} />
           </ToastPrimitive.Close>
         </ToastPrimitive.Content>
