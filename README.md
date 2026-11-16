@@ -10,7 +10,7 @@ A modern React component library built on [Base UI](https://base-ui.com) and [St
 | `@matix/core`       | Shared utilities — `sx()` style helper, animation keyframes, `MatixProvider`, hooks                  |
 | `@matix/components` | 35+ styled components built on Base UI headless primitives                                           |
 | `@matix/charts`     | Accessible, zero-dependency SVG charts with StyleX theming                                           |
-| `@matix/cli`        | Planned scaffolding CLI; currently a private stub                                                    |
+| `@matix/cli`        | Copies component source into your project, like shadcn (`npx @matix/cli add button`)                 |
 
 ## Components
 

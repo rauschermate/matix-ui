@@ -882,37 +882,38 @@ The `@matix/charts` package depends on `@matix/tokens` and `@matix/core` but is 
 
 ### 4.5 @matix/cli
 
-Registry-based distribution. Consumers run `npx @matix/cli add button` to copy component source directly into their project.
+Registry-based distribution. Consumers run `npx @matix/cli add button` to copy component source directly into their project. The usage guide is `packages/cli/README.md`.
 
 ```
 packages/cli/src/
-├── commands/
-│   ├── init.ts          Initialize matix in a project
-│   ├── add.ts           Add a component
-│   └── diff.ts          Show changes since last pull
-├── registry/
-│   ├── fetch.ts         Fetch component from registry
-│   ├── resolve.ts       Resolve dependencies between components
-│   └── transform.ts     Rewrite imports for target project
-├── config/
-│   ├── schema.ts        matix.config.ts schema
-│   └── detect.ts        Auto-detect project setup
-└── index.ts
+├── index.ts             Argument parsing and command dispatch
+├── commands.ts          init, add, list, diff, appearance
+├── build-registry.ts    Scans the package sources into dist/registry.json at build time
+├── registry.ts          Registry types and dependency resolution
+├── plan.ts              Rewrites @matix/* imports to relative paths
+├── project.ts           matix.json, package manager detection, installs
+├── compile-tokens.ts    Compiles the copied tokens for appearance.css
+├── appearance.ts        Force-light and force-dark CSS (shared with the repo generator)
+└── diff.ts              Unified line diff
 ```
+
+The registry ships inside the CLI package, so each CLI version copies the source of the same release. There is no registry server.
 
 #### Registry Config
 
-```typescript
-// matix.config.ts (in consumer's project)
-export default {
-  /** Where to place components */
-  componentsDir: './src/components/ui',
-  /** Where to place tokens */
-  tokensDir: './src/tokens',
-  /** StyleX file extension */
-  styleExtension: '.stylex.ts',
-};
+```json
+// matix.json (in the consumer's project)
+{
+  "paths": {
+    "tokens": "src/tokens",
+    "lib": "src/lib/matix",
+    "components": "src/components/ui",
+    "charts": "src/components/charts"
+  }
+}
 ```
+
+JSON, not `matix.config.ts`: the CLI reads it without a TypeScript loader.
 
 ---
 
@@ -1495,9 +1496,10 @@ npx @matix/cli init
 
 This scaffolds:
 
-- `matix.config.ts` in project root
+- `matix.json` in project root
 - Copies `@matix/tokens` source into the configured tokens directory
 - Copies `@matix/core` utilities into the project
+- Generates `appearance.css` from the copied tokens
 
 Add components:
 
@@ -1506,47 +1508,54 @@ npx @matix/cli add button
 npx @matix/cli add dialog select combobox
 ```
 
-This copies component source files into the project, rewriting imports to match the local directory structure. The consumer now owns the code and can modify it freely.
+This copies component source files into the project and rewrites each `@matix/*` import to a relative path. Relative paths need no bundler or StyleX alias, so every token file resolves to one path and hashes to one set of variable names. The consumer now owns the code and can modify it freely.
 
 ```
 src/
 ├── components/
-│   └── ui/
-│       ├── button/
-│       │   ├── button.tsx
-│       │   ├── button.styles.ts
-│       │   └── index.ts
-│       └── dialog/
-│           ├── dialog.tsx
-│           ├── dialog.styles.ts
-│           └── index.ts
+│   ├── ui/
+│   │   ├── _utils/
+│   │   ├── button/
+│   │   │   ├── button.tsx
+│   │   │   ├── button.styles.ts
+│   │   │   └── index.ts
+│   │   └── dialog/
+│   └── charts/
 ├── tokens/
 │   ├── colors.stylex.ts
 │   ├── spacing.stylex.ts
+│   ├── appearance.css
 │   └── ...
 └── lib/
     └── matix/
-        ├── sx.ts
-        └── matix-provider.tsx
+        ├── utils/sx.ts
+        └── context/matix-provider.tsx
 ```
 
-### Registry API
+`appearance.css` holds hashed variable names, and StyleX hashes them from the token file paths. A copied file sits at a new path, so the CLI compiles the copied tokens and writes a new `appearance.css`. `matix appearance` regenerates it.
 
-The registry is a simple HTTP endpoint (deployed as an edge function) that serves component source files.
+### Registry
+
+`build-registry.ts` runs when the CLI builds. It scans the four package sources and writes `dist/registry.json`:
 
 ```
-GET /api/registry/components/button
-→ {
-    files: [
-      { path: "button.tsx", content: "..." },
-      { path: "button.styles.ts", content: "..." },
-      { path: "index.ts", content: "..." }
-    ],
-    dependencies: { npm: ["@base-ui/react"], internal: [] }
-  }
+{
+  version: "0.1.0",
+  dependencies: { "@base-ui/react": "^1.9.0", ... },
+  aliases: { "@matix/core": { target: "lib", path: "index" }, ... },
+  items: [
+    {
+      name: "dialog",
+      target: "components",
+      files: [{ path: "dialog/dialog.tsx", content: "..." }, ...],
+      registryDependencies: ["components/_icons", "components/_utils", "core", "tokens"],
+      dependencies: ["@base-ui/react", "@stylexjs/stylex"]
+    }
+  ]
+}
 ```
 
-The CLI resolves the dependency graph — if `Dialog` depends on `Button`, adding `Dialog` automatically adds `Button` too.
+The CLI resolves the dependency graph from the imports — if `Toast` depends on `Button`, adding `Toast` automatically adds `Button` too. Internal directories such as `_utils` are hidden items: `add` pulls them in, but never by name.
 
 ---
 
