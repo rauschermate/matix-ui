@@ -48,6 +48,13 @@ describe('buildRegistry', () => {
     );
   });
 
+  it('marks a barrel as client code when its directory has client modules', () => {
+    const file = (name: string, path: string) =>
+      registry.items.find((item) => item.name === name)!.files.find((f) => f.path === path)!;
+    expect(file('dialog', 'dialog/index.ts').content).toMatch(/^'use client';\n\n/);
+    expect(file('card', 'card/index.ts').content).not.toContain('use client');
+  });
+
   it('records internal and npm dependencies from the imports', () => {
     const dialog = registry.items.find((item) => item.name === 'dialog')!;
     expect(dialog.registryDependencies).toEqual(

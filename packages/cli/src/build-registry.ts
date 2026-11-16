@@ -67,6 +67,28 @@ export function caretRange(range: string): string {
   return same ? `^${major}.${minor}.${patch}` : range;
 }
 
+const CLIENT_DIRECTIVE = /^\s*(['"])use client\1;?/;
+
+/**
+ * A barrel such as `dialog/index.ts` reads `Dialog.Root` off a client module.
+ * On the server that is a client reference with no properties, so the read is
+ * `undefined`. The library build marks such an entry as a client module
+ * (`preserveClientDirectivesPlugin`); copied source needs the same directive.
+ */
+function markClientBarrels(item: RegistryItem): void {
+  for (const barrel of item.files) {
+    if (!/(^|\/)index\.tsx?$/.test(barrel.path) || CLIENT_DIRECTIVE.test(barrel.content)) continue;
+    const directory = path.posix.dirname(barrel.path);
+    const hasClientSibling = item.files.some(
+      (file) =>
+        path.posix.dirname(file.path) === directory &&
+        /\.tsx?$/.test(file.path) &&
+        CLIENT_DIRECTIVE.test(file.content),
+    );
+    if (hasClientSibling) barrel.content = `'use client';\n\n${barrel.content}`;
+  }
+}
+
 function importSpecifiers(content: string): string[] {
   return [...content.matchAll(IMPORT_SPECIFIER)].map((match) => match[1] ?? match[2]);
 }
@@ -172,6 +194,7 @@ export function buildRegistry(packagesRoot: string, version: string): Registry {
   for (const item of items.values()) {
     item.registryDependencies.sort();
     item.dependencies.sort();
+    markClientBarrels(item);
   }
 
   const dependencies: Record<string, string> = {};
