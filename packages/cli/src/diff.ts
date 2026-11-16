@@ -24,10 +24,10 @@ export function unifiedDiff(before: string, after: string, label: string, contex
   while (i < a.length || j < b.length) {
     if (i < a.length && j < b.length && a[i] === b[j]) {
       lines.push({ kind: ' ', text: a[i], aLine: i++, bLine: j++ });
-    } else if (j < b.length && (i === a.length || lcs[i][j + 1] >= lcs[i + 1][j])) {
-      lines.push({ kind: '+', text: b[j], aLine: i, bLine: j++ });
-    } else {
+    } else if (i < a.length && (j === b.length || lcs[i + 1][j] >= lcs[i][j + 1])) {
       lines.push({ kind: '-', text: a[i], aLine: i++, bLine: j });
+    } else {
+      lines.push({ kind: '+', text: b[j], aLine: i, bLine: j++ });
     }
   }
 

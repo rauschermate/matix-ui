@@ -244,6 +244,9 @@ jobs:
       - name: Check bundle sizes
         run: node scripts/check-bundle-size.mjs
 
+      - name: Test copied registry source
+        run: bun run registry:smoke
+
   distribution:
     name: Packed consumer (React ${{ matrix.react }}, ${{ matrix.framework }})
     runs-on: ubuntu-latest
