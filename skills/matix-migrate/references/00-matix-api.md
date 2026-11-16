@@ -265,12 +265,8 @@ A seeds theme works only on `<html>`. The derived tokens resolve once at `:root`
 | Foreground | `fgBase`, `fgSubtle`, `fgMuted`, `fgInverse`                                                                                                               | `#09090b`, `#3f3f46`, `#71717a`, `#fafafa` |
 | Primary    | `primary`, `onPrimary`, `primaryHover`, `primaryActive`                                                                                                    | derived from `seeds.primary`               |
 | Semantic   | `destructive`, `destructiveHover`, `destructiveActive`, `onDestructive`, `destructiveBg`, `success`, `successBg`, `warning`, `warningBg`, `info`, `infoBg` | derived from seeds; `*Bg` is an 8% tint    |
-| Border     | `border`, `borderSubtle`, `borderStrong`, `borderFocus`                                                                                                    | `#e4e4e7`, `#f4f4f5`, `#71717a`, `#18181b` |
+| Border     | `border`, `borderSubtle`, `borderStrong`, `borderFocus`                                                                                                    | `#e4e4e7`, `#f4f4f5`, `#a1a1aa`, `#18181b` |
 | Overlay    | `overlay`                                                                                                                                                  | `rgba(0,0,0,0.5)` (dark `0.75`)            |
-
-`borderStrong` is the boundary of a control: the unchecked Checkbox and Radio ring and the
-off Switch track. It keeps 3:1 against `bgBase`, `bgSubtle`, and `surface.bg` in both
-modes (WCAG 1.4.11). Keep that ratio when you override it.
 
 Pin a derived token (for example `primaryHover`) only when the design needs a value the
 derivation does not produce.
@@ -344,21 +340,21 @@ Progress through plain CSS custom properties that components read with `var()`. 
 theme can set them in a stylesheet scoped to `[data-theme='<id>']`. The full manifest is
 `hooks` in `@matix/tokens/hooks.stylex`. The ones a "keep my look" migration uses most:
 
-| Hook                                                                                                                                                           | What it paints                                  |
-| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
-| `--mtx-btn-soft-bg`, `--mtx-btn-soft-bg-hover`, `--mtx-btn-soft-bg-active`, `--mtx-btn-soft-color`, `--mtx-btn-soft-border`                                    | the `soft` button (use for "secondary" buttons) |
-| `--mtx-btn-destructive-bg`, `--mtx-btn-destructive-bg-hover`, `--mtx-btn-destructive-bg-active`, `--mtx-btn-destructive-color`, `--mtx-btn-destructive-border` | the `destructive` button (a tint, as in shadcn) |
-| `--mtx-btn-outline-border`, `--mtx-btn-outline-color`                                                                                                          | the `outline` button                            |
-| `--mtx-btn-ghost-color`                                                                                                                                        | the `ghost` button                              |
-| `--mtx-btn-link-color`, `--mtx-btn-link-decoration`                                                                                                            | the `link` button                               |
-| `--mtx-btn-shadow`, `--mtx-btn-shadow-hover`, `--mtx-btn-image`                                                                                                | button elevation and gradient                   |
-| `--mtx-field-border-color`, `--mtx-field-border-width`, `--mtx-field-ring`, `--mtx-field-shadow`                                                               | inputs and textareas                            |
-| `--mtx-switch-image-checked`, `--mtx-switch-shadow`                                                                                                            | switch                                          |
-| `--mtx-slider-track-image`, `--mtx-slider-thumb-shadow`                                                                                                        | slider                                          |
-| `--mtx-progress-image`                                                                                                                                         | progress bar fill                               |
-| `--mtx-tabs-pill-list-image`, `--mtx-tabs-pill-list-shadow`, `--mtx-tabs-pill-list-backdrop`                                                                   | the `pill` tabs trough                          |
-| `--mtx-tabs-pill-image`, `--mtx-tabs-pill-shadow`                                                                                                              | the selected `pill` tab                         |
-| `--mtx-overlay-backdrop-filter`                                                                                                                                | Dialog, AlertDialog, Drawer backdrop blur       |
+| Hook                                                                                                                                                           | What it paints                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `--mtx-btn-soft-bg`, `--mtx-btn-soft-bg-hover`, `--mtx-btn-soft-bg-active`, `--mtx-btn-soft-color`, `--mtx-btn-soft-border`                                    | the `soft` button (use for "secondary" buttons)                             |
+| `--mtx-btn-destructive-bg`, `--mtx-btn-destructive-bg-hover`, `--mtx-btn-destructive-bg-active`, `--mtx-btn-destructive-color`, `--mtx-btn-destructive-border` | the `destructive` button (a tint, as in shadcn)                             |
+| `--mtx-btn-outline-border`, `--mtx-btn-outline-color`                                                                                                          | the `outline` button                                                        |
+| `--mtx-btn-ghost-color`                                                                                                                                        | the `ghost` button                                                          |
+| `--mtx-btn-link-color`, `--mtx-btn-link-decoration`                                                                                                            | the `link` button                                                           |
+| `--mtx-btn-shadow`, `--mtx-btn-shadow-hover`, `--mtx-btn-image`                                                                                                | button elevation and gradient                                               |
+| `--mtx-field-border-color`, `--mtx-field-border-width`, `--mtx-field-ring`, `--mtx-field-shadow`                                                               | inputs, textareas, the unchecked Checkbox box and the unselected Radio ring |
+| `--mtx-switch-image-checked`, `--mtx-switch-shadow`                                                                                                            | switch                                                                      |
+| `--mtx-slider-track-image`, `--mtx-slider-thumb-shadow`                                                                                                        | slider                                                                      |
+| `--mtx-progress-image`                                                                                                                                         | progress bar fill                                                           |
+| `--mtx-tabs-pill-list-image`, `--mtx-tabs-pill-list-shadow`, `--mtx-tabs-pill-list-backdrop`                                                                   | the `pill` tabs trough                                                      |
+| `--mtx-tabs-pill-image`, `--mtx-tabs-pill-shadow`                                                                                                              | the selected `pill` tab                                                     |
+| `--mtx-overlay-backdrop-filter`                                                                                                                                | Dialog, AlertDialog, Drawer backdrop blur                                   |
 
 Set `--mtx-overlay-backdrop-filter` (for example `blur(4px)`) on `:root` to blur the page
 behind modal backdrops. The default is `none`. `colors.overlay` sets the backdrop color.

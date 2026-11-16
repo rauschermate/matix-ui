@@ -23,7 +23,7 @@ export const styles = stylex.create({
     height: '22px',
     borderRadius: radii.full,
     backgroundColor: {
-      default: colors.borderStrong,
+      default: colors.bgMuted,
     },
     // Theme-driven hooks — themes set --mtx-switch-* on :root[data-theme="..."].
     backgroundImage: {

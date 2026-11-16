@@ -4,10 +4,13 @@ import { describe, it, expect, vi } from 'vitest';
 import { RadioGroup, RadioItem } from './radio-group';
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 
-// WCAG 1.4.11 needs 3:1 for the boundary of an unchecked control. `border`
-// and `bgMuted` sit near 1.3:1 on the page; `borderStrong` meets it.
-const boundary = stylex.create({ ref: { borderColor: colors.borderStrong } });
+// The unselected ring reads the same expression the Input border reads — see
+// the matching test in checkbox.test.tsx.
+const boundary = stylex.create({
+  ref: { borderColor: `var(${hooks.fieldBorderColor}, ${String(colors.border)})` },
+});
 const boundaryClass = String(stylex.props(boundary.ref).className).split(' ').pop();
 
 const options = [
@@ -67,7 +70,8 @@ describe('RadioGroup', () => {
     await user.keyboard('{ArrowDown}');
     expect(radios[1]).toBeChecked();
   });
-  it('draws the unchecked ring with the 3:1 control boundary token', () => {
+
+  it('draws the unselected ring with the field-edge expression', () => {
     render(<RadioGroup aria-label="Fruit" options={options} />);
     expect(screen.getAllByRole('radio')[0].className).toContain(boundaryClass);
   });

@@ -2,12 +2,17 @@ import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Checkbox } from './checkbox';
+import { Input } from '../input';
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matix/tokens/colors.stylex';
+import { hooks } from '@matix/tokens/hooks.stylex';
 
-// WCAG 1.4.11 needs 3:1 for the boundary of an unchecked control. `border`
-// and `bgMuted` sit near 1.3:1 on the page; `borderStrong` meets it.
-const boundary = stylex.create({ ref: { borderColor: colors.borderStrong } });
+// The unchecked boundary reads the same expression the Input border reads, so
+// one theme hook moves both. StyleX hashes a class from the property and the
+// value, so a shared class name is what proves the two agree.
+const boundary = stylex.create({
+  ref: { borderColor: `var(${hooks.fieldBorderColor}, ${String(colors.border)})` },
+});
 const boundaryClass = String(stylex.props(boundary.ref).className).split(' ').pop();
 
 describe('Checkbox', () => {
@@ -82,8 +87,14 @@ describe('Checkbox', () => {
     );
     expect(ref).toBeInstanceOf(HTMLElement);
   });
-  it('draws the unchecked box with the 3:1 control boundary token', () => {
+
+  it('draws the unchecked box with the field-edge expression', () => {
     render(<Checkbox label="Option" />);
     expect(screen.getByRole('checkbox').className).toContain(boundaryClass);
+  });
+
+  it('shares that expression with the Input border', () => {
+    render(<Input aria-label="Field" />);
+    expect(screen.getByRole('textbox').className).toContain(boundaryClass);
   });
 });

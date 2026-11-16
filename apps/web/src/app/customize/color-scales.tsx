@@ -26,8 +26,7 @@ const USAGE: Record<string, string> = {
   'colors.fgInverse': 'Text on inverted surfaces — tooltip and avatar',
   'colors.border': 'Default borders — inputs, cards, buttons, tables',
   'colors.borderSubtle': 'Separator lines',
-  'colors.borderStrong':
-    'Control boundaries — unchecked checkbox and radio, switch track, scrollbar thumb',
+  'colors.borderStrong': 'Scrollbar thumb',
   '--mtx-base': 'The neutral seed every background, text and border derives from',
   'surface.bg': 'Elevated surface background — dialog, popover, menu, toast',
   'surface.bgSubtle': 'Secondary fill inside an elevated surface',
