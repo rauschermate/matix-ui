@@ -1,7 +1,13 @@
 {
   "name": "@matix/cli",
   "version": "0.1.0",
-  "private": true,
+  "description": "Copy matix/ui component source into your project.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rauschermate/matix-ui.git",
+    "directory": "packages/cli"
+  },
   "bin": {
     "matix": "./dist/index.js"
   },
@@ -9,14 +15,25 @@
     "dist"
   ],
   "type": "module",
-  "exports": {
-    ".": {
-      "import": "./dist/index.js",
-      "types": "./dist/index.d.ts"
-    }
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "cd ../.. && vitest run packages/cli/src"
+  },
+  "dependencies": {
+    "@babel/core": "^7.29.13",
+    "@babel/preset-typescript": "^7.29.7",
+    "@stylexjs/babel-plugin": "~0.19.2",
+    "postcss": "^8.5.32"
+  },
+  "devDependencies": {
+    "@types/babel__core": "^7.20.5"
+  },
+  "engines": {
+    "node": ">=18.18"
   }
 }

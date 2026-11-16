@@ -19,6 +19,7 @@
     "package:types": "node scripts/check-package-types.mjs",
     "package:check": "bun run package:validate && bun run package:types",
     "package:smoke": "node scripts/smoke-test-packages.mjs",
+    "registry:smoke": "node scripts/smoke-test-registry.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "bun run build:packages && bun run package:check && changeset publish",
