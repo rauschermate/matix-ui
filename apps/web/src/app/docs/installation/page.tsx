@@ -401,7 +401,11 @@ export default function InstallationPage() {
           <InlineCode>aliases</InlineCode> option: the copied files import each other through
           relative paths. Then import the components from your project, for example{' '}
           <InlineCode>./components/ui/button</InlineCode>. For the commands and the light and dark
-          setup, read the <a href={cliReadme}>CLI README</a>.
+          setup, read the{' '}
+          <a href={cliReadme} target="_blank" rel="noreferrer">
+            CLI README
+          </a>
+          .
         </p>
       </section>
 
