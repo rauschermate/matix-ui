@@ -42,12 +42,8 @@ function requireConfig(cwd: string): Config {
   return config;
 }
 
-function writeFiles(
-  cwd: string,
-  files: PlannedFile[],
-  options: WriteOptions,
-  log: CommandContext['log'],
-) {
+function writeFiles(context: CommandContext, files: PlannedFile[], options: WriteOptions) {
+  const { cwd, registry, log } = context;
   const statuses = new Map<FileStatus, string[]>();
   for (const file of files) {
     let status: FileStatus;
@@ -71,7 +67,8 @@ function writeFiles(
   const skipped = statuses.get('skipped') ?? [];
   if (skipped.length > 0) {
     log(
-      `Kept ${skipped.length} files that you changed:\n${skipped.map((f) => `  ${f}`).join('\n')}\n` +
+      `Kept ${skipped.length} files that differ from matix ${registry.version}, because you changed them or an older version wrote them:\n` +
+        `${skipped.map((f) => `  ${f}`).join('\n')}\n` +
         'Run `matix diff` to compare them, or `matix add --overwrite` to replace them.',
     );
   }
@@ -87,7 +84,7 @@ async function addItems(
   const { cwd, registry, log } = context;
   const items = resolveItems(registry, names);
   const roots = targetRoots(cwd, config);
-  const statuses = writeFiles(cwd, planFiles(items, registry, roots), options, log);
+  const statuses = writeFiles(context, planFiles(items, registry, roots), options);
 
   const packages = [...new Set(items.flatMap((item) => item.dependencies))].sort();
   const missing = missingDependencies(cwd, packages);

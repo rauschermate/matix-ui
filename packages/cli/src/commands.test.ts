@@ -73,7 +73,7 @@ describe('add', () => {
 
     await add(context, ['badge'], { install: false });
     expect(readFileSync(file, 'utf8')).toBe('local');
-    expect(context.output.join('\n')).toContain('Kept 1 files that you changed');
+    expect(context.output.join('\n')).toContain('Kept 1 files that differ from matix');
 
     await add(context, ['badge'], { install: false, overwrite: true });
     expect(readFileSync(file, 'utf8')).not.toBe('local');

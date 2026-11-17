@@ -43,8 +43,9 @@ paths and no StyleX `aliases`.
 Options: `--cwd <dir>`, `--overwrite`, `--dry-run`, `--no-install`. `init` also takes
 `--tokens`, `--lib`, `--components` and `--charts` to choose the directories.
 
-If you change a copied file, `add` keeps your version. Run `matix diff` to see the
-changes, and `matix add <name> --overwrite` to take the new version.
+If a copied file differs from the CLI version, `add` keeps your file. The file differs if
+you changed it or an older CLI version wrote it. Run `matix diff` to see the changes, and
+`matix add <name> --overwrite` to take the new version.
 
 ## Set up StyleX
 

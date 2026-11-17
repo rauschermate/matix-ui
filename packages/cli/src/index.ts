@@ -15,7 +15,7 @@ Commands:
 
 Options:
   --cwd <dir>          Project root (default: the current directory)
-  --overwrite          Replace files that you changed
+  --overwrite          Replace files that differ from this version
   --all                Add every component and chart
   --dry-run            Show what would change, write nothing
   --no-install         Do not install npm packages

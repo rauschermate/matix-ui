@@ -247,6 +247,9 @@ jobs:
       - name: Test copied registry source
         run: bun run registry:smoke
 
+      - name: Test the CLI changeset sync
+        run: bun run changeset:sync:test
+
   distribution:
     name: Packed consumer (React ${{ matrix.react }}, ${{ matrix.framework }})
     runs-on: ubuntu-latest

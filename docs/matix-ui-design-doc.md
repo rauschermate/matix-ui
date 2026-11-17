@@ -897,7 +897,7 @@ packages/cli/src/
 └── diff.ts              Unified line diff
 ```
 
-The registry ships inside the CLI package, so each CLI version copies the source of the same release. There is no registry server.
+The registry ships inside the CLI package, so each CLI version copies the source of the same release. There is no registry server. The CLI does not depend on the source packages, so changesets would not release it with them. `bun run version-packages` first runs `scripts/sync-cli-changeset.mjs`, which adds a CLI patch changeset when a source package has a release and the CLI has none.
 
 #### Registry Config
 
