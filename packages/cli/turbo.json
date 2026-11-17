@@ -1,0 +1,21 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "inputs": [
+        "src/**",
+        "tsdown.config.ts",
+        "package.json",
+        "$TURBO_ROOT$/packages/tokens/src/**",
+        "$TURBO_ROOT$/packages/tokens/package.json",
+        "$TURBO_ROOT$/packages/core/src/**",
+        "$TURBO_ROOT$/packages/core/package.json",
+        "$TURBO_ROOT$/packages/components/src/**",
+        "$TURBO_ROOT$/packages/components/package.json",
+        "$TURBO_ROOT$/packages/charts/src/**",
+        "$TURBO_ROOT$/packages/charts/package.json"
+      ]
+    }
+  }
+}

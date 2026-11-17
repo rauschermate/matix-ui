@@ -87,6 +87,9 @@ const config = {
 };
 
 export default config;`;
+const copySourceExample = `npx matix init
+npx matix add button dialog`;
+const cliReadme = 'https://github.com/rauschermate/matix-ui/tree/master/packages/cli#readme';
 const globalsCssExample = `/* app/globals.css */
 @stylex;`;
 const layoutExample = `// app/layout.tsx
@@ -207,6 +210,22 @@ const pageMarkdown = [
   '',
   "- Recommended: `import { Button } from '@matix/components/button'`",
   "- Barrel (larger bundle): `import { Button } from '@matix/components'`",
+  '',
+  '## Copy the source instead',
+  '',
+  'To own and change the component code, copy the source into the project with the CLI,',
+  'as with shadcn/ui. The CLI installs the npm packages, so skip steps 1 and 2.',
+  '',
+  '```bash',
+  copySourceExample,
+  '```',
+  '',
+  'The app compiles the copied source. Set up StyleX as in step 4, without the `aliases`',
+  'option: the copied files import each other through relative paths. Then import the',
+  'components from the project, for example `./components/ui/button`.',
+  'If you copy a chart and the project has no `@types/node`, add it as a dev dependency.',
+  'The charts read `process.env.NODE_ENV`.',
+  `For the commands and the light and dark setup, read the CLI README: ${cliReadme}`,
   '',
   '## Requirements',
   '',
@@ -370,6 +389,28 @@ export default function InstallationPage() {
             </Table.Body>
           </Table>
         </div>
+      </section>
+
+      <section className="docs-section">
+        <h2 className="docs-section-title">Copy the source instead</h2>
+        <p className="docs-section-description">
+          To own and change the component code, copy the source into your project with the CLI, as
+          with shadcn/ui. The CLI installs the npm packages, so skip steps 1 and 2.
+        </p>
+        <Snippet code={copySourceExample} lang="bash" />
+        <p className="docs-section-description md-content">
+          Your app compiles the copied source. Set up StyleX as in step 4, without the{' '}
+          <InlineCode>aliases</InlineCode> option: the copied files import each other through
+          relative paths. Then import the components from your project, for example{' '}
+          <InlineCode>./components/ui/button</InlineCode>. If you copy a chart and your project has
+          no <InlineCode>@types/node</InlineCode>, add it as a dev dependency. The charts read{' '}
+          <InlineCode>process.env.NODE_ENV</InlineCode>. For the commands and the light and dark
+          setup, read the{' '}
+          <a href={cliReadme} target="_blank" rel="noreferrer">
+            CLI README
+          </a>
+          .
+        </p>
       </section>
 
       <section className="docs-section">
