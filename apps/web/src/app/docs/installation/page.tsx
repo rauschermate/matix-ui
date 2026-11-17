@@ -9,6 +9,7 @@ import { Table } from '@matix/components/table';
 import { styles as copyButtonStyles } from '@/components/copy-button.styles';
 import { CopyPageButton } from '@/components/copy-page-button';
 import { CodeBlock } from '@/components/code-block';
+import { QUICKSTART_PROMPT } from '@/lib/quickstart';
 import { styles } from './page.styles';
 
 export const metadata: Metadata = {
@@ -280,6 +281,21 @@ export default function InstallationPage() {
       </header>
 
       <section className={`docs-section ${stylex.props(styles.firstSection).className ?? ''}`}>
+        <h2 className="docs-section-title">Quickstart with your coding agent</h2>
+        <p className="docs-section-description">
+          Paste this prompt into Claude Code, Cursor, Codex, or another coding agent. The agent
+          creates the app if the folder is empty, installs matix and its agent skills, configures
+          StyleX, and checks the result. To set up by hand, follow the steps below.
+        </p>
+        <div {...stylex.props(styles.snippet)}>
+          <Code.Block size="sm" sx={styles.prompt}>
+            {QUICKSTART_PROMPT}
+          </Code.Block>
+          <CopyButton text={QUICKSTART_PROMPT} />
+        </div>
+      </section>
+
+      <section className="docs-section">
         <h2 className="docs-section-title">1. Install dependencies</h2>
         <Command cmd={installCmd} />
         <p className="docs-section-description md-content">

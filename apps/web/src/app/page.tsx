@@ -5,12 +5,10 @@ import { Button } from '@matix/components/button';
 import { Badge } from '@matix/components/badge';
 import { Code } from '@matix/components/code';
 import { CopyButton } from '@/components/copy-button';
-import { styles as copyButtonStyles } from '@/components/copy-button.styles';
 import { StyleXIcon } from '@/components/stylex-icon';
 import { HomeShowcase } from '@/components/home-showcase';
+import { QUICKSTART_PROMPT } from '@/lib/quickstart';
 import { styles } from './page.styles';
-
-const INSTALL_CMD = 'bun add @matix/components';
 
 export default function HomePage() {
   return (
@@ -43,11 +41,16 @@ export default function HomePage() {
             Browse components
           </Button>
         </div>
-        <div {...stylex.props(styles.heroInstall)}>
-          <Code.Block size="sm" sx={styles.heroInstallCode}>
-            {INSTALL_CMD}
-          </Code.Block>
-          <CopyButton text={INSTALL_CMD} sx={copyButtonStyles.centered} />
+        <div {...stylex.props(styles.quickstart)}>
+          <p {...stylex.props(styles.quickstartLabel)}>
+            Quickstart: paste this prompt into your coding agent
+          </p>
+          <div {...stylex.props(styles.quickstartPrompt)}>
+            <Code.Block size="sm" sx={styles.quickstartCode}>
+              {QUICKSTART_PROMPT}
+            </Code.Block>
+            <CopyButton text={QUICKSTART_PROMPT} />
+          </div>
         </div>
       </section>
 
