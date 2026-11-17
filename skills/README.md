@@ -6,35 +6,43 @@ plus instructions) and optional `references/` and `scripts/`. Coding agents load
 
 | Skill                              | Purpose                                                                                                           |
 | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| [`matix`](./matix)                 | Set up matix/ui in a new or existing app, check the result, and keep later UI work on matix                       |
 | [`matix-migrate`](./matix-migrate) | Migrate an app from shadcn/ui, MUI, Ant Design, Chakra, Mantine, Emotion, Tailwind, and other systems to matix/ui |
+
+`matix` reads the references of `matix-migrate`, so install both.
 
 ## Install into your project
 
 With the `skills` CLI (Claude Code, Cursor, Codex, OpenCode, Cline, and others):
 
 ```bash
-npx skills add rauschermate/matix-ui --skill matix-migrate
+bunx skills add rauschermate/matix-ui --skill matix matix-migrate -y
 ```
 
-Add `-g` to install for every project. Or copy the folder by hand:
+Name the skills. Without `--skill`, the CLI also offers the internal skills of this repo.
+
+Add `-g` to install for every project. Or copy the folders by hand:
 
 ```bash
 # Claude Code
-cp -r skills/matix-migrate .claude/skills/matix-migrate
+cp -r skills/matix skills/matix-migrate .claude/skills/
 # Cursor
-cp -r skills/matix-migrate .cursor/skills/matix-migrate
+cp -r skills/matix skills/matix-migrate .cursor/skills/
 # Codex
-cp -r skills/matix-migrate .agents/skills/matix-migrate
+cp -r skills/matix skills/matix-migrate .agents/skills/
 ```
 
-Then ask your agent: "Migrate this app to matix/ui." The docs page **Getting Started →
-Migrate to matix** (`apps/web/src/app/docs/migrate`) has copy-and-paste prompts.
+The home page and **Getting Started → Installation** show the quickstart prompt that
+installs both skills and runs `matix` (`apps/web/src/lib/quickstart.ts`). The page
+**Getting Started → Migrate to matix** (`apps/web/src/app/docs/migrate`) has prompts for
+a full migration.
 
 ## Run the scripts by hand
 
 The scripts need Node 18 or later and no dependencies.
 
 ```bash
+node skills/matix/scripts/check-page.mjs http://localhost:3000   # do the matix and app styles reach the page?
 node skills/matix-migrate/scripts/detect.mjs --root .            # what is this app built with?
 node skills/matix-migrate/scripts/inventory.mjs --root .         # which components, how often, and the matix target
 node skills/matix-migrate/scripts/inventory.mjs --root . --progress

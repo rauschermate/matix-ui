@@ -71,4 +71,5 @@ The following Claude Code skills are available in `.claude/skills/`:
 
 Public skills that ship with the library live in `skills/` (not `.claude/skills/`):
 
+- **matix** (`skills/matix/`) — sets up matix/ui in a new or existing app, checks the result with `scripts/check-page.mjs`, and keeps later UI work on matix. It reads the `matix-migrate` references. The quickstart prompt on the home page and the installation page (`apps/web/src/lib/quickstart.ts`) installs and runs it. The prompt and the skill were tuned in test rounds with coding agents; after a change, run a new round on an empty folder, a shadcn/ui app, and a Vite app, and check each result in a real browser.
 - **matix-migrate** (`skills/matix-migrate/`) — guides a consumer's coding agent through a migration from shadcn/ui, MUI, Ant Design, Chakra, Mantine, Radix Themes, HeroUI, Bootstrap, Tailwind, Emotion, or styled-components to matix/ui. Its `references/00-matix-api.md` mirrors the public component and token API — update it in the same PR as any API change. The docs page `apps/web/src/app/docs/migrate` links to it.
