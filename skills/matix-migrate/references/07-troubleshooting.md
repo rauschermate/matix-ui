@@ -36,6 +36,12 @@ The StyleX option `dev` is `true` for development. See `01-setup-stylex.md` § T
 option. Set `dev: false` in every config, then restart the dev server. If the old
 classes stay, delete `.next` and restart again.
 
+## `next dev` keeps an old StyleX error or style after you fix the source
+
+The StyleX PostCSS plugin reads source files outside the CSS import graph, so the
+Turbopack cache does not always see the change. Stop the dev server, delete `.next`,
+and start it again.
+
 ## An `sx` `padding` or `margin` has no effect
 
 matix sets longhands (`paddingBlock`, `paddingInline`, `marginBottom`). StyleX treats a

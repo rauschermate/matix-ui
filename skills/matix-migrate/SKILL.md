@@ -37,7 +37,8 @@ the phase needs it. `<skill-dir>` is the folder that contains this file.
 
 Do not change application code in this phase.
 
-1. Create `.matix-migrate/` at the repo root and add it to `.gitignore`.
+1. If `node_modules` is missing, install the dependencies. Create `.matix-migrate/` at
+   the repo root and add it to `.gitignore`.
 2. Detect the stack:
    `node <skill-dir>/scripts/detect.mjs --root . --json > .matix-migrate/detect.json`
    Then run it again without `--json` and read the summary. It reports the framework,
