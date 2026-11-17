@@ -113,6 +113,12 @@ Turbopack support for Babel configs needs Next.js 16.0.3 or later. Upgrade or ru
 - A wrapper narrowed `sx` with `StyleXStylesWithout<…>`: the property you set is locked
   by that wrapper.
 
+## TypeScript: `Cannot find name 'process'` in copied charts
+
+The CLI copied the chart source, and the app has no Node types. The charts read
+`process.env.NODE_ENV`. Run `bun add -d @types/node`. If the `tsconfig` has a `types`
+list, add `node` to it.
+
 ## TypeScript: prop name collisions in an adapter
 
 The old `size` union (`'small' | 'medium'`) and the matix union (`'sm' | 'md'`) clash

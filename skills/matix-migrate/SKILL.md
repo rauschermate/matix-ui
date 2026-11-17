@@ -104,6 +104,10 @@ Follow `references/01-setup-stylex.md`.
    dev server, and run a production build. Fix every problem before you continue. See
    `references/07-troubleshooting.md`.
 
+If the user wants to own the component code, copy the source with `@matix/cli` instead
+of steps 1 and 2. See `references/01-setup-stylex.md` § Copy the source instead. Copied
+charts need the Node types (`@types/node`, and `node` in any `tsconfig` `types` list).
+
 ## Phase 3 — Tokens and theme
 
 Follow `references/02-tokens-and-themes.md`.

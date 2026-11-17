@@ -103,7 +103,8 @@ Keep `unstable_moduleResolution` as `commonJS`. StyleX names each token variable
 the path of its file. `matix appearance` computes the names the same way, so a different
 resolution breaks the light and dark toggle.
 
-The charts read `process.env.NODE_ENV`. If your project has no `@types/node`, add it.
+The charts read `process.env.NODE_ENV`. If your project has no `@types/node`, add it. If
+your `tsconfig` has a `types` list, add `node` to it.
 
 ## Light and dark
 

@@ -40,6 +40,32 @@ Compiler packages depend on the bundler:
 Pin the compiler packages to the same minor as `@stylexjs/stylex` (0.19.x today). Mixed
 minors produce class names the stylesheet does not define.
 
+### Copy the source instead
+
+If the user wants to own and change the component code, use the matix CLI instead of
+the packages above. It copies the source into the app, as shadcn/ui does, and installs
+the npm packages:
+
+```bash
+bunx @matix/cli init
+bunx @matix/cli add button dialog line-chart
+```
+
+Then change the rest of this phase:
+
+- Skip § 2. The copied source has no precompiled CSS. The app compiler builds it.
+- In § 3, keep `unstable_moduleResolution` as `commonJS`, and make the PostCSS `include`
+  cover the copied directories. You need no `aliases` for the copied files.
+- Import the components from the copied directories, for example
+  `./components/ui/button`, not from `@matix/components`.
+- If the app copies a chart and has no `@types/node`, run `bun add -d @types/node`. The
+  charts read `process.env.NODE_ENV`, so `tsc` fails without the Node types. If the app
+  `tsconfig` has a `types` list (Vite apps often list only `vite/client`), add `node`
+  to it. Next.js apps need no change.
+
+The CLI README (`packages/cli/README.md` in the matix repo) has the commands and the
+light and dark setup.
+
 ## 2. Import the matix CSS
 
 Import the precompiled CSS once, in the root layout or the app entry, before the app's

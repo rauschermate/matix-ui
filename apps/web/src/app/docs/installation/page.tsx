@@ -223,6 +223,8 @@ const pageMarkdown = [
   'The app compiles the copied source. Set up StyleX as in step 4, without the `aliases`',
   'option: the copied files import each other through relative paths. Then import the',
   'components from the project, for example `./components/ui/button`.',
+  'If you copy a chart and the project has no `@types/node`, add it as a dev dependency.',
+  'The charts read `process.env.NODE_ENV`.',
   `For the commands and the light and dark setup, read the CLI README: ${cliReadme}`,
   '',
   '## Requirements',
@@ -400,7 +402,9 @@ export default function InstallationPage() {
           Your app compiles the copied source. Set up StyleX as in step 4, without the{' '}
           <InlineCode>aliases</InlineCode> option: the copied files import each other through
           relative paths. Then import the components from your project, for example{' '}
-          <InlineCode>./components/ui/button</InlineCode>. For the commands and the light and dark
+          <InlineCode>./components/ui/button</InlineCode>. If you copy a chart and your project has
+          no <InlineCode>@types/node</InlineCode>, add it as a dev dependency. The charts read{' '}
+          <InlineCode>process.env.NODE_ENV</InlineCode>. For the commands and the light and dark
           setup, read the{' '}
           <a href={cliReadme} target="_blank" rel="noreferrer">
             CLI README
