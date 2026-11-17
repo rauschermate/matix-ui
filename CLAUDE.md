@@ -15,7 +15,7 @@ Always run `bun`, never `npm`.
 
 ## Architecture
 
-- **Monorepo:** `@matix/tokens` → `@matix/core` → `@matix/components` (+ `@matix/charts`, `@matix/cli`)
+- **Monorepo:** `@matix/tokens` → `@matix/core` → `@matix/components` (+ `@matix/charts`, the `matix` CLI)
 - **Styling:** StyleX only. Zero runtime CSS. Themeable tokens via `defineVars` (colors, spacing, radii, typography, shadows, surface); `motion` and `z-index` are `defineConsts` (inlined, never themed).
 - **Headless:** Base UI primitives (`@base-ui/react`). We add StyleX styles on top. Use `className` function pattern for state-aware styling.
 - **Docs site:** Next.js 16 App Router in `apps/web/`. StyleX via PostCSS plugin. Prefers port 3000, and takes the next free port when 3000 is busy.

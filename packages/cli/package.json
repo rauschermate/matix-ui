@@ -1,5 +1,5 @@
 {
-  "name": "@matix/cli",
+  "name": "matix",
   "version": "0.1.0",
   "description": "Copy matix/ui component source into your project.",
   "license": "MIT",

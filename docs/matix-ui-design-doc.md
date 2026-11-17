@@ -42,7 +42,7 @@ matix/ui is a high-performance, accessible React component library built on Base
 │  ├── @matix/core          Hooks, utilities, animation primitives    │
 │  ├── @matix/components    Styled Base UI components                 │
 │  ├── @matix/charts        Zero-dependency SVG charts               │
-│  └── @matix/cli           Registry CLI (matix add button)           │
+│  └── matix                Registry CLI (matix add button)           │
 │                                                                     │
 │  apps/                                                              │
 │  ├── web                  Documentation site (Next.js + App Router) │
@@ -880,9 +880,9 @@ export const styles = stylex.create({
 
 The `@matix/charts` package depends on `@matix/tokens` and `@matix/core` but is fully independent of `@matix/components`. It is published as a separate npm package and a separate registry entry.
 
-### 4.5 @matix/cli
+### 4.5 matix (CLI)
 
-Registry-based distribution. Consumers run `npx @matix/cli add button` to copy component source directly into their project. The usage guide is `packages/cli/README.md`.
+Registry-based distribution. Consumers run `npx matix add button` to copy component source directly into their project. The usage guide is `packages/cli/README.md`.
 
 ```
 packages/cli/src/
@@ -1491,7 +1491,7 @@ const brandTheme = stylex.createTheme(colors, {
 Initialize in a project:
 
 ```bash
-npx @matix/cli init
+npx matix init
 ```
 
 This scaffolds:
@@ -1504,8 +1504,8 @@ This scaffolds:
 Add components:
 
 ```bash
-npx @matix/cli add button
-npx @matix/cli add dialog select combobox
+npx matix add button
+npx matix add dialog select combobox
 ```
 
 This copies component source files into the project and rewrites each `@matix/*` import to a relative path. Relative paths need no bundler or StyleX alias, so every token file resolves to one path and hashes to one set of variable names. The consumer now owns the code and can modify it freely.
@@ -1909,18 +1909,18 @@ bun add @matix/components@next
 | Metric | Target | Measurement |
 | -------------------------------- | --------------- | ------------------------ | ----------------- |
 
-| Metric                           | Target                         | Type                     | Measurement       |
-| -------------------------------- | ------------------------------ | ------------------------ | ----------------- |
-| Bundle size (full library)       | < 1.5 KB × components, gzipped | Hard — blocks CI         | CI size check     |
-| Bundle size (per component)      | < 5 KB gzipped                 | Hard — blocks CI         | CI size check     |
-| Time to Interactive (docs site)  | < 1.5s on 3G                   | Aspirational             | Lighthouse CI     |
-| Component render time (single)   | < 1ms                          | Aspirational (ratcheted) | Vitest benchmarks |
-| Lighthouse Performance (docs)    | 100                            | Aspirational             | Lighthouse CI     |
-| INP (Interaction to Next Paint)  | < 50ms                         | Aspirational (ratcheted) | Web Vitals        |
-| npm install time                 | < 3s                           | Aspirational             | Manual benchmark  |
-| `npx @matix/cli add button` time | < 2s                           | Aspirational             | Manual benchmark  |
-| Accessibility audit pass rate    | 100%                           | Hard — blocks CI         | axe-core in CI    |
-| Test coverage                    | > 90%                          | Hard — blocks CI         | Vitest coverage   |
+| Metric                          | Target                         | Type                     | Measurement       |
+| ------------------------------- | ------------------------------ | ------------------------ | ----------------- |
+| Bundle size (full library)      | < 1.5 KB × components, gzipped | Hard — blocks CI         | CI size check     |
+| Bundle size (per component)     | < 5 KB gzipped                 | Hard — blocks CI         | CI size check     |
+| Time to Interactive (docs site) | < 1.5s on 3G                   | Aspirational             | Lighthouse CI     |
+| Component render time (single)  | < 1ms                          | Aspirational (ratcheted) | Vitest benchmarks |
+| Lighthouse Performance (docs)   | 100                            | Aspirational             | Lighthouse CI     |
+| INP (Interaction to Next Paint) | < 50ms                         | Aspirational (ratcheted) | Web Vitals        |
+| npm install time                | < 3s                           | Aspirational             | Manual benchmark  |
+| `npx matix add button` time     | < 2s                           | Aspirational             | Manual benchmark  |
+| Accessibility audit pass rate   | 100%                           | Hard — blocks CI         | axe-core in CI    |
+| Test coverage                   | > 90%                          | Hard — blocks CI         | Vitest coverage   |
 
 ---
 

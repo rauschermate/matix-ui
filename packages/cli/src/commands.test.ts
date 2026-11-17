@@ -35,7 +35,7 @@ describe('init', () => {
 
   it('generates appearance.css from the copied tokens', () => {
     const css = read(context.cwd, 'src/tokens/appearance.css');
-    expect(css).toContain('Regenerate: npx @matix/cli appearance');
+    expect(css).toContain('Regenerate: npx matix appearance');
     expect(css).toMatch(/:root\.dark/);
     expect(css).toMatch(/--x[0-9a-z]+:/);
   });

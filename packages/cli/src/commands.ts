@@ -145,7 +145,7 @@ export async function init(context: CommandContext, options: InitOptions = {}): 
       '',
       'Next steps:',
       `  1. Set up the StyleX compiler for your bundler: ${DOCS_URL}`,
-      `  2. Add components: npx @matix/cli add button dialog`,
+      `  2. Add components: npx matix add button dialog`,
       `  3. For a light or dark toggle, import ${config.paths.tokens}/appearance.css once.`,
     ].join('\n'),
   );

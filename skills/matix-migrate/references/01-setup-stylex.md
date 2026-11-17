@@ -47,8 +47,8 @@ the packages above. It copies the source into the app, as shadcn/ui does, and in
 the npm packages:
 
 ```bash
-bunx @matix/cli init
-bunx @matix/cli add button dialog line-chart
+bunx matix init
+bunx matix add button dialog line-chart
 ```
 
 Then change the rest of this phase:

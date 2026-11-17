@@ -1,5 +1,5 @@
 ---
-'@matix/cli': minor
+'matix': minor
 ---
 
 Copy matix/ui source into your project, like shadcn/ui. `matix init` copies the tokens

@@ -3,7 +3,7 @@
  * check that the copy typechecks and compiles under the StyleX setup the CLI
  * README documents.
  *
- *   bun run build --filter=@matix/cli && bun run registry:smoke
+ *   bun run build --filter=matix && bun run registry:smoke
  */
 
 import assert from 'node:assert/strict';

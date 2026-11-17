@@ -1,4 +1,4 @@
-# @matix/cli
+# matix
 
 Copy the matix/ui source into your project. You own the copied code and can change it.
 If you prefer to install packages instead, use `@matix/components` from npm.
@@ -8,8 +8,8 @@ If you prefer to install packages instead, use `@matix/components` from npm.
 Run these commands from the root of your project:
 
 ```bash
-npx @matix/cli init
-npx @matix/cli add button dialog
+npx matix init
+npx matix add button dialog
 ```
 
 `init` writes `matix.json` and copies the design tokens and the core utilities. `add`
