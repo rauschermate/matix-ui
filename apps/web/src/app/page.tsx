@@ -3,8 +3,7 @@ import { Heart } from 'lucide-react';
 import * as stylex from '@stylexjs/stylex';
 import { Button } from '@matix/components/button';
 import { Badge } from '@matix/components/badge';
-import { Code } from '@matix/components/code';
-import { CopyButton } from '@/components/copy-button';
+import { CopyPageButton } from '@/components/copy-page-button';
 import { StyleXIcon } from '@/components/stylex-icon';
 import { HomeShowcase } from '@/components/home-showcase';
 import { QUICKSTART_PROMPT } from '@/lib/quickstart';
@@ -32,25 +31,7 @@ export default function HomePage() {
           >
             Customize
           </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            nativeButton={false}
-            render={<Link href="/docs/button" />}
-          >
-            Browse components
-          </Button>
-        </div>
-        <div {...stylex.props(styles.quickstart)}>
-          <p {...stylex.props(styles.quickstartLabel)}>
-            Quickstart: paste this prompt into your coding agent
-          </p>
-          <div {...stylex.props(styles.quickstartPrompt)}>
-            <Code.Block size="sm" sx={styles.quickstartCode}>
-              {QUICKSTART_PROMPT}
-            </Code.Block>
-            <CopyButton text={QUICKSTART_PROMPT} />
-          </div>
+          <CopyPageButton text={QUICKSTART_PROMPT} label="Copy setup prompt" size="lg" />
         </div>
       </section>
 

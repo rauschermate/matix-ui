@@ -38,27 +38,7 @@ export const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing['3'],
-    marginBottom: spacing['6'],
-  },
-  quickstart: {
-    maxWidth: '720px',
-    marginInline: 'auto',
     marginBottom: '72px',
-    textAlign: 'left',
-  },
-  quickstartLabel: {
-    fontSize: fontSize.sm,
-    fontWeight: fontWeight.medium,
-    color: colors.fgMuted,
-    textAlign: 'center',
-    marginBlock: `0 ${spacing['3']}`,
-  },
-  quickstartPrompt: {
-    position: 'relative',
-  },
-  // Leaves a 32px IconButton plus breathing room clear of the prompt text.
-  quickstartCode: {
-    paddingInlineEnd: spacing['14'],
   },
   footer: {
     borderTopWidth: '1px',
