@@ -14,4 +14,8 @@ export const styles = stylex.create({
   snippet: {
     position: 'relative',
   },
+  // Leaves a 32px IconButton plus breathing room clear of the prompt text.
+  prompt: {
+    paddingInlineEnd: spacing['14'],
+  },
 });

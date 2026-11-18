@@ -37,8 +37,9 @@ Compiler packages depend on the bundler:
 | Vitest                                   | `@babel/core @babel/preset-typescript @stylexjs/babel-plugin`                                      |
 | Jest                                     | `babel-jest @babel/preset-env @babel/preset-react @babel/preset-typescript @stylexjs/babel-plugin` |
 
-Pin the compiler packages to the same minor as `@stylexjs/stylex` (0.19.x today). Mixed
-minors produce class names the stylesheet does not define.
+Install the compiler packages at the same version as the `@stylexjs/stylex` that you
+installed (0.19.x today). Mixed minors produce class names the stylesheet does not
+define.
 
 ### Copy the source instead
 
@@ -194,7 +195,8 @@ when build time with Babel is a problem. It does not work with Turbopack.
 ```ts
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import stylex from '@stylexjs/unplugin';
+// The named export type-checks under `module: nodenext`; the default export does not.
+import { unplugin as stylex } from '@stylexjs/unplugin';
 
 export default defineConfig({
   plugins: [
@@ -202,14 +204,10 @@ export default defineConfig({
       dev: false, // see § The `dev` option
       runtimeInjection: false,
       useCSSLayers: false, // see 03-coexistence.md
-      unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname },
+      unstable_moduleResolution: { type: 'commonJS', rootDir: import.meta.dirname },
     }),
     react(),
   ],
-  optimizeDeps: {
-    // Pre-bundling would hide matix source from the StyleX plugin.
-    exclude: ['@matix/components', '@matix/core', '@matix/tokens', '@matix/charts'],
-  },
   ssr: {
     // SSR frameworks: compile matix instead of externalizing it.
     noExternal: ['@matix/components', '@matix/core', '@matix/tokens', '@matix/charts'],
@@ -218,8 +216,15 @@ export default defineConfig({
 ```
 
 Import the matix CSS (§ 2) and one CSS entry from the root component. Vite appends the
-generated StyleX CSS to its CSS assets. Keep the app's existing `index.css`; the
+generated StyleX CSS to its CSS assets. Keep the app's `index.css` file and its import; the
 unplugin needs no `@stylex;` directive.
+
+Do not add `@matix/*` to `optimizeDeps.exclude`. The packages ship compiled JavaScript,
+and an excluded package skips the pre-bundling of its CommonJS dependencies
+(`use-sync-external-store`). `vite build` still passes, but `vite dev` renders a blank
+page with a `SyntaxError` in the browser console.
+
+In a CommonJS config file, write `__dirname` instead of `import.meta.dirname`.
 
 Astro: add the same `stylex.vite(...)` under `vite.plugins` in `astro.config.mjs`.
 
@@ -262,6 +267,9 @@ const styles = stylex.create({
 
 // <body {...stylex.props(styles.body)}>{children}</body>
 ```
+
+Vite has no layout component. In `src/main.tsx`, add the class to `<body>` before you
+render: `document.body.classList.add(...(stylex.props(styles.body).className ?? '').split(' '))`.
 
 The token values follow the theme and dark mode, so the page changes with the
 components.
@@ -370,7 +378,7 @@ module.exports = {
 
 - No extra TypeScript config. Type declarations resolve from the packages.
 - Optional: `@stylexjs/eslint-plugin` validates style objects at lint time.
-- Add `.matix-migrate/` to `.gitignore`.
+- During a migration, add `.matix-migrate/` to `.gitignore`.
 
 ## 7. Smoke test
 

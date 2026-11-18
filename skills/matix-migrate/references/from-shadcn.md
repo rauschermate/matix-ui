@@ -41,6 +41,10 @@ working.
 | `--sidebar-*`                                 | app-level styles with tokens                               | no matix sidebar                                                                                                     |
 | `--font-sans`, `--font-mono`                  | `fontFamily.sans`, `fontFamily.mono`                       |                                                                                                                      |
 
+To keep the look, the simplest theme points each matix token at the shadcn variable:
+`bgBase: 'var(--background)'`, `fgBase: 'var(--foreground)'`, and so on. The shadcn
+`.dark` block then switches both systems, and you need no second light and dark table.
+
 HSL triplets need conversion to a color string: `hsl(0 0% 100%)`. OKLCH values can be
 used as they are. `scripts/contrast.mjs` accepts hex, `rgb()`, `hsl()`, `oklch()`, and
 `oklab()`.
@@ -108,12 +112,19 @@ or at a literal color. Some theme presets also make `--chart-*` gray. A plain
 Adapter example (`components/ui/button.tsx`):
 
 ```tsx
-import { forwardRef, type ComponentProps } from 'react';
+import {
+  Children,
+  cloneElement,
+  isValidElement,
+  type ComponentProps,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { Button as MatixButton } from '@matix/components/button';
 import { IconButton } from '@matix/components/icon-button';
 
 type ShadcnVariant = 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
-type ShadcnSize = 'default' | 'sm' | 'lg' | 'icon';
+type ShadcnSize = 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg';
 
 const variantMap = {
   default: 'solid',
@@ -124,38 +135,83 @@ const variantMap = {
   link: 'link',
 } as const;
 
-const sizeMap = { default: 'md', sm: 'sm', lg: 'lg', icon: 'md' } as const;
+const sizeMap = { default: 'md', xs: 'xs', sm: 'sm', lg: 'lg' } as const;
+const iconSizeMap = { icon: 'md', 'icon-xs': 'xs', 'icon-sm': 'sm', 'icon-lg': 'lg' } as const;
 
-type Props = Omit<ComponentProps<typeof MatixButton>, 'variant' | 'size'> & {
+// Omitting `className` makes TypeScript list every call site that still passes Tailwind.
+type Props = Omit<ComponentProps<typeof MatixButton>, 'variant' | 'size' | 'className'> & {
   variant?: ShadcnVariant;
   size?: ShadcnSize;
-  asChild?: boolean; // accepted for compatibility; use `render` instead
+  asChild?: boolean;
 };
 
-export const Button = forwardRef<HTMLButtonElement, Props>(function Button(
-  { variant = 'default', size = 'default', asChild: _asChild, ...props },
-  ref,
-) {
-  if (size === 'icon') {
-    const { 'aria-label': label = 'Button', ...rest } = props;
+// shadcn sizes every icon in a button to 16px with `[&_svg]:size-4`. matix does not, so
+// lucide icons would render at 24px. Lucide icons set a `displayName` and have no
+// children; other components (an Avatar) do not match. Adjust for another icon set.
+function isIcon(child: ReactNode): child is ReactElement<{ size?: unknown }> {
+  return (
+    isValidElement<{ size?: unknown; children?: unknown }>(child) &&
+    typeof child.type !== 'string' &&
+    Boolean((child.type as { displayName?: string }).displayName) &&
+    child.props.children === undefined &&
+    child.props.size === undefined
+  );
+}
+
+function sizeIcons(children: ReactNode) {
+  return Children.map(children, (child) =>
+    isIcon(child) ? cloneElement(child, { size: 16 }) : child,
+  );
+}
+
+export function Button({
+  variant = 'default',
+  size = 'default',
+  asChild = false,
+  children,
+  render,
+  ...props
+}: Props) {
+  // `asChild` renders the child element as the button: matix does this with `render`.
+  const child = asChild && isValidElement(children) ? children : undefined;
+  const content = child ? undefined : sizeIcons(children);
+  if (size in iconSizeMap) {
+    const iconVariant = variantMap[variant];
     return (
       <IconButton
-        ref={ref}
-        aria-label={label}
-        variant={variantMap[variant] === 'destructive' ? 'solid' : (variantMap[variant] as never)}
-        {...rest}
-      />
+        {...props}
+        aria-label={props['aria-label'] as string}
+        variant={iconVariant === 'destructive' || iconVariant === 'link' ? 'ghost' : iconVariant}
+        size={iconSizeMap[size as keyof typeof iconSizeMap]}
+        render={child ?? render}
+      >
+        {content}
+      </IconButton>
     );
   }
-  return <MatixButton ref={ref} variant={variantMap[variant]} size={sizeMap[size]} {...props} />;
-});
+  return (
+    <MatixButton
+      {...props}
+      variant={variantMap[variant]}
+      size={sizeMap[size as keyof typeof sizeMap]}
+      render={child ?? render}
+    >
+      {content}
+    </MatixButton>
+  );
+}
 
 export { buttonVariants } from './button-variants'; // keep only if app code imports it; otherwise delete
 ```
 
-`asChild` has no matix equivalent: convert `<Button asChild><Link/></Button>` call sites
-to `<Button render={<Link href="…" />}>`. The link keeps its link role, and Button infers
-`nativeButton={false}`.
+With `asChild`, the child element becomes the button, so `<Button asChild><Link href="…" /></Button>`
+keeps working. In new code, write `<Button render={<Link href="…" />}>`. The link keeps its
+link role, and Button infers `nativeButton={false}`. Radix triggers with `asChild`
+(`DialogTrigger asChild`, `AlertDialogAction asChild`) also work with the adapter, because
+the matix Button forwards its ref and props.
+
+shadcn v4 marks icons with `data-icon="inline-start"`. matix Button needs no marker: it
+tightens the padding on the side that holds an icon. Remove the attribute.
 
 shadcn's `destructive` button is a 10% tint with red text. matix's is a solid fill. To
 keep the shadcn look, set the destructive hooks once in `globals.css`:
@@ -167,6 +223,16 @@ keep the shadcn look, set the destructive hooks once in `globals.css`:
   --mtx-btn-destructive-color: #b91c1c;
 }
 ```
+
+IconButton requires an accessible name. The adapter passes the call site's `aria-label`
+through, and the cast hides a missing one from TypeScript. Grep the icon-size call sites
+(`size="icon`): if one names itself with an `sr-only` span, move that text into
+`aria-label`.
+
+Other files in `components/ui/` build on the Button too: `sidebar.tsx` has
+`ComponentProps<typeof Button>` with `className`, and the dialog, sheet, and sidebar
+files render `<Button className=…>`. Grep `components/ui/` for `typeof Button` and
+`<Button`, and fix them when you change the Button.
 
 Any `className` passed by app code to a shadcn component is Tailwind. matix components
 have no `className`. The adapter must not forward it. Grep the call sites, translate

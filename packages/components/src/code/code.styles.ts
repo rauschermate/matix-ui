@@ -33,7 +33,8 @@ export const styles = stylex.create({
     fontWeight: fontWeight.normal,
     color: colors.fgBase,
     lineHeight: lineHeight.relaxed,
-    wordBreak: 'break-all',
+    // Wrap at spaces first, and break a long token (a URL, a hash) only when it must.
+    overflowWrap: 'anywhere',
     whiteSpace: 'pre-wrap',
   },
 

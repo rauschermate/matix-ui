@@ -3,14 +3,11 @@ import { Heart } from 'lucide-react';
 import * as stylex from '@stylexjs/stylex';
 import { Button } from '@matix/components/button';
 import { Badge } from '@matix/components/badge';
-import { Code } from '@matix/components/code';
-import { CopyButton } from '@/components/copy-button';
-import { styles as copyButtonStyles } from '@/components/copy-button.styles';
+import { CopyPageButton } from '@/components/copy-page-button';
 import { StyleXIcon } from '@/components/stylex-icon';
 import { HomeShowcase } from '@/components/home-showcase';
+import { QUICKSTART_PROMPT } from '@/lib/quickstart';
 import { styles } from './page.styles';
-
-const INSTALL_CMD = 'bun add @matix/components';
 
 export default function HomePage() {
   return (
@@ -34,20 +31,7 @@ export default function HomePage() {
           >
             Customize
           </Button>
-          <Button
-            variant="outline"
-            size="lg"
-            nativeButton={false}
-            render={<Link href="/docs/button" />}
-          >
-            Browse components
-          </Button>
-        </div>
-        <div {...stylex.props(styles.heroInstall)}>
-          <Code.Block size="sm" sx={styles.heroInstallCode}>
-            {INSTALL_CMD}
-          </Code.Block>
-          <CopyButton text={INSTALL_CMD} sx={copyButtonStyles.centered} />
+          <CopyPageButton text={QUICKSTART_PROMPT} label="Copy setup prompt" size="lg" />
         </div>
       </section>
 

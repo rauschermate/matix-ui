@@ -216,6 +216,14 @@ export default function RootLayout({ children }) {
 }
 ```
 
+If `<html>` already has a `className` (for example the `next/font` variables), merge the
+two. A second `className` from the spread replaces the first:
+
+```tsx
+const theme = stylex.props(...brandTheme);
+<html lang="en" data-theme="brand" className={`${geist.variable} ${theme.className}`}>
+```
+
 The theme must go on `<html>`. It contains `seeds`, and the derived colors resolve once at `:root`. A seeds theme on `<body>` or a `<div>` changes the seed but not `primary`, `primaryHover`, or the Badge fill. Portalled overlays render in `<body>`, so a subtree theme does not reach them either.
 
 Vite: in `main.tsx`, add the theme class to `<html>` before you render: `document.documentElement.classList.add(...stylex.props(...brandTheme).className.split(' '))`.

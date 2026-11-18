@@ -38,18 +38,7 @@ export const styles = stylex.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing['3'],
-    marginBottom: spacing['6'],
-  },
-  heroInstall: {
-    position: 'relative',
-    display: 'inline-block',
     marginBottom: '72px',
-  },
-  // Leaves a 32px IconButton plus breathing room clear of the command text.
-  heroInstallCode: {
-    paddingBlock: spacing['2.5'],
-    paddingInline: `${spacing['4']} ${spacing['14']}`,
-    textAlign: 'left',
   },
   footer: {
     borderTopWidth: '1px',
