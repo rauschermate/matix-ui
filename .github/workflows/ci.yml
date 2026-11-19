@@ -11,6 +11,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Picks the jobs a diff needs: docs-only changes skip the package tests, and
+  # the benchmarks run only the bench files whose import graph the diff touches.
+  # A job skipped by `if` reports success, so it never blocks a merge.
+  scope:
+    name: Scope
+    runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.scope.outputs.packages }}
+      bench-files: ${{ steps.scope.outputs.bench-files }}
+      base-sha: ${{ steps.scope.outputs.base-sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Decide what to run
+        id: scope
+        env:
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            git fetch origin master
+            base=$(git merge-base HEAD origin/master)
+          else
+            base="$PUSH_BEFORE"
+          fi
+          echo "base-sha=$base" >> "$GITHUB_OUTPUT"
+          node scripts/ci-scope.mjs "$base" HEAD | tee -a "$GITHUB_OUTPUT"
+
   quality:
     name: Lint & Typecheck
     runs-on: ubuntu-latest
@@ -58,7 +87,9 @@ jobs:
   test:
     name: Test
     runs-on: ubuntu-latest
-    needs: quality
+    # No `needs: quality`: this is the longest job after the benchmarks.
+    needs: scope
+    if: needs.scope.outputs.packages == 'true'
     steps:
       - uses: actions/checkout@v4
 
@@ -75,7 +106,7 @@ jobs:
 
       - name: Build packages
         # StyleX cross-package imports resolve through each package's dist
-        run: bun run build
+        run: bun run build:packages
 
       - name: Run tests
         run: bunx vitest run --coverage
@@ -83,75 +114,58 @@ jobs:
   bench:
     name: Benchmarks
     runs-on: ubuntu-latest
-    # No `needs: quality`: the benchmarks are the slowest job, so they start at once.
+    needs: scope
+    if: needs.scope.outputs.bench-files != ''
     permissions:
       contents: read
       pull-requests: read
+    env:
+      BENCH_FILES: ${{ needs.scope.outputs.bench-files }}
+      BASE_SHA: ${{ needs.scope.outputs.base-sha }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          # Full history so we can find the merge-base with master for the
-          # PR comparison below.
-          fetch-depth: 0
-
-      # The job still runs and reports success when it skips, because a
-      # workflow-level `paths` filter would leave a required check pending.
-      - name: Skip if no benchmarked code changed
-        if: github.event_name == 'pull_request'
-        run: |
-          git fetch origin master
-          base=$(git merge-base HEAD origin/master)
-          echo "BASE_SHA=$base" >> "$GITHUB_ENV"
-          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-          if [ "$(node scripts/check-bench-regression.mjs --can-skip "$base" HEAD)" = skip ]; then
-            echo 'No benchmarked package changed; skipping the benchmarks.'
-            echo 'BENCH_UNCHANGED=1' >> "$GITHUB_ENV"
-          fi
 
       - uses: actions/setup-node@v4
-        if: env.BENCH_UNCHANGED != '1'
         with:
           node-version: 26
 
       - uses: oven-sh/setup-bun@v2
-        if: env.BENCH_UNCHANGED != '1'
         with:
           bun-version: latest
 
       - name: Install dependencies
-        if: env.BENCH_UNCHANGED != '1'
         run: bun install --frozen-lockfile
 
       - name: Build packages
-        if: env.BENCH_UNCHANGED != '1'
-        run: bun run build
+        run: bun run build:packages
 
       # Push to master: no baseline to compare against here, just run the
-      # suite so failures/crashes in a bench file are still surfaced.
+      # affected bench files so a failure or crash still shows.
       - name: Run benchmarks
         if: github.event_name == 'push'
-        run: bunx vitest bench --run
+        run: bunx vitest bench --run $BENCH_FILES
 
       # Pull request: benchmark head and the merge-base with master on the
       # *same runner*, back-to-back, then diff them. A committed baseline
       # would be compared against numbers from a different, differently
-      # loaded runner, which is not a reliable comparison.
+      # loaded runner, which is not a reliable comparison. Both sides run the
+      # same bench files; a file that is new in the PR runs on head only.
       - name: Install & build base in a worktree
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1'
+        if: github.event_name == 'pull_request'
         run: |
+          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          git fetch --depth=1 origin "$BASE_SHA"
           git worktree add "$RUNNER_TEMP/base" "$BASE_SHA"
           cd "$RUNNER_TEMP/base"
-          # Vitest 5 dropped --outputJson, so the JSON comes from a reporter in
-          # the repo. A base commit from before that reporter landed cannot
-          # produce a comparable report; compare nothing rather than fail. This
-          # condition stops firing once the reporter is on master.
-          if [ ! -f scripts/bench-json-reporter.mjs ]; then
-            echo 'Base commit predates scripts/bench-json-reporter.mjs — skipping the base/head comparison.'
+          base_files=$(for file in $BENCH_FILES; do [ -f "$file" ] && echo "$file"; done | tr '\n' ' ')
+          if [ -z "$base_files" ]; then
+            echo 'Every affected bench file is new in this PR, so there is no base to compare.'
             echo 'BENCH_NO_BASE=1' >> "$GITHUB_ENV"
             exit 0
           fi
+          echo "BASE_BENCH_FILES=$base_files" >> "$GITHUB_ENV"
           bun install --frozen-lockfile
-          bun run build
+          bun run build:packages
 
       # Two measurements per side, in the order head, base, base, head. The
       # checker fails a benchmark only if it regresses in BOTH pairings, so
@@ -159,47 +173,45 @@ jobs:
       # order also replaces the old discarded warmup pass: the first pass
       # runs cold and favours base, the last pass favours head, so a cold
       # runner biases only one pairing.
-      # When the base cannot be measured there is nothing to compare, but the
-      # bench files should still be executed so a broken one fails the job.
       - name: Run benchmarks (no comparable base)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE == '1'
-        run: bunx vitest bench --run
+        if: github.event_name == 'pull_request' && env.BENCH_NO_BASE == '1'
+        run: bunx vitest bench --run $BENCH_FILES
 
       - name: Benchmark PR head (pass 1)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_NO_BASE != '1'
         run: >-
           bunx vitest bench --run --reporter=default
           --reporter=./scripts/bench-json-reporter.mjs
-          --outputFile=bench-head-1.json
+          --outputFile=bench-head-1.json $BENCH_FILES
 
       - name: Benchmark base (pass 1)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_NO_BASE != '1'
         working-directory: ${{ runner.temp }}/base
         run: >-
           bunx vitest bench --run --reporter=default
           --reporter=./scripts/bench-json-reporter.mjs
-          --outputFile="$GITHUB_WORKSPACE/bench-base-1.json"
+          --outputFile="$GITHUB_WORKSPACE/bench-base-1.json" $BASE_BENCH_FILES
 
       - name: Benchmark base (pass 2)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_NO_BASE != '1'
         working-directory: ${{ runner.temp }}/base
         run: >-
           bunx vitest bench --run --reporter=default
           --reporter=./scripts/bench-json-reporter.mjs
-          --outputFile="$GITHUB_WORKSPACE/bench-base-2.json"
+          --outputFile="$GITHUB_WORKSPACE/bench-base-2.json" $BASE_BENCH_FILES
 
       - name: Benchmark PR head (pass 2)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_NO_BASE != '1'
         run: >-
           bunx vitest bench --run --reporter=default
           --reporter=./scripts/bench-json-reporter.mjs
-          --outputFile=bench-head-2.json
+          --outputFile=bench-head-2.json $BENCH_FILES
 
       # Read labels at execution time so a failed benchmark job can be labeled
       # and rerun without requiring another source commit. The pull_request
       # event payload itself remains frozen when GitHub reruns a job.
       - name: Resolve benchmark override
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_NO_BASE != '1'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -211,7 +223,7 @@ jobs:
           fi
 
       - name: Compare benchmarks (base vs. head)
-        if: github.event_name == 'pull_request' && env.BENCH_UNCHANGED != '1' && env.BENCH_NO_BASE != '1'
+        if: github.event_name == 'pull_request' && env.BENCH_NO_BASE != '1'
         run: |
           node scripts/check-bench-regression.mjs \
             bench-base-1.json bench-head-1.json \
@@ -250,10 +262,14 @@ jobs:
       - name: Test the CLI changeset sync
         run: bun run changeset:sync:test
 
+      - name: Test the CI scope and benchmark checker
+        run: bun run ci-scope:test && bun run bench:check:test
+
   distribution:
     name: Packed consumer (React ${{ matrix.react }}, ${{ matrix.framework }})
     runs-on: ubuntu-latest
-    needs: quality
+    needs: [quality, scope]
+    if: needs.scope.outputs.packages == 'true'
     strategy:
       fail-fast: false
       matrix:

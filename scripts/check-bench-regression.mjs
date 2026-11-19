@@ -123,6 +123,8 @@
  *   node scripts/check-bench-regression.mjs <base.json> <head.json>
  */
 
+import path from 'node:path';
+
 const REGRESSION_THRESHOLD_PCT = 10;
 const MIN_ABS_DELTA_MS = 0.02;
 const CI_SCALE_K = 2;
@@ -169,14 +171,73 @@ export function detectAffectedBenchmarkPackages(allChangedFiles) {
   return affected;
 }
 
+// Over-matches on purpose: a `from '…'` inside a comment only adds a file to
+// the import graph. Missing a real import would hide an affected benchmark.
+const IMPORT_SPECIFIER = /\bfrom\s*['"]([^'"]+)['"]|\bimport\s*\(?\s*['"]([^'"]+)['"]/g;
+const SOURCE_EXTENSIONS = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'];
+
+function resolveRelativeImport(fromFile, specifier, trackedFiles) {
+  const base = path.posix.join(path.posix.dirname(fromFile), specifier.replace(/\.js$/, ''));
+  return SOURCE_EXTENSIONS.map((ext) => base + ext).find((file) => trackedFiles.has(file));
+}
+
 /**
- * True when the diff touches no package that has benchmarks, so CI can skip
- * the benchmark passes. `benchmarkPackages` lists the packages with bench files.
+ * The bench files whose import graph contains a changed file. Returns every
+ * bench file when a shared input changed, or when an import cannot be
+ * resolved, so an unknown dependency always runs the benchmark.
  */
-export function canSkipBenchmarks(changedFiles, benchmarkPackages) {
-  const affected = detectAffectedBenchmarkPackages(changedFiles);
-  if (affected === null) return false;
-  return ![...affected].some((name) => benchmarkPackages.has(name));
+export function affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, readSource) {
+  const all = [...benchFiles].sort();
+  const affectedPackages = detectAffectedBenchmarkPackages(changedFiles);
+  if (affectedPackages === null) return all;
+
+  const changed = new Set(changedFiles);
+  // A package's config (package.json, tsconfig) can change how all of its
+  // source runs. The tsdown config only shapes dist/, which benchmarks skip.
+  const configChanged = new Set(
+    changedFiles
+      .filter(
+        (file) =>
+          /^packages\/[^/]+\/(?!src\/)/.test(file) &&
+          !DOCS_FILE.test(file) &&
+          !file.endsWith('/tsdown.config.ts'),
+      )
+      .map(benchmarkPackage),
+  );
+
+  const affected = [];
+  for (const benchFile of all) {
+    const pkg = benchmarkPackage(benchFile);
+    if (configChanged.has(pkg)) {
+      affected.push(benchFile);
+      continue;
+    }
+    const seen = new Set();
+    const queue = [benchFile];
+    let hit = false;
+    while (queue.length > 0 && !hit) {
+      const file = queue.pop();
+      if (seen.has(file)) continue;
+      seen.add(file);
+      if (changed.has(file)) {
+        hit = true;
+        break;
+      }
+      for (const match of readSource(file).matchAll(IMPORT_SPECIFIER)) {
+        const specifier = match[1] ?? match[2];
+        if (specifier.startsWith('.')) {
+          const resolved = resolveRelativeImport(file, specifier, trackedFiles);
+          if (resolved === undefined) return all;
+          queue.push(resolved);
+        } else if (/^@matix\/(components|charts)(\/|$)/.test(specifier)) {
+          const target = specifier.split('/')[1];
+          if (affectedPackages.has(target)) hit = true;
+        }
+      }
+    }
+    if (hit) affected.push(benchFile);
+  }
+  return affected;
 }
 
 /** Flatten a vitest bench JSON report into Map<key, benchmark stats>. */
@@ -512,23 +573,7 @@ export function formatReport(comparison) {
   return lines.join('\n');
 }
 
-// `--can-skip <base-sha> <head-sha>` prints `skip` or `run` for the CI job.
-async function printSkipDecision(baseSha, headSha) {
-  const { execFileSync } = await import('node:child_process');
-  const git = (...args) =>
-    execFileSync('git', args, { encoding: 'utf8' }).split('\n').filter(Boolean);
-  const changedFiles = git('diff', '--name-only', baseSha, headSha);
-  const benchmarkPackages = new Set(
-    git('ls-files', '*.bench.ts', '*.bench.tsx').map(benchmarkPackage).filter(Boolean),
-  );
-  console.log(canSkipBenchmarks(changedFiles, benchmarkPackages) ? 'skip' : 'run');
-}
-
 async function main() {
-  if (process.argv[2] === '--can-skip') {
-    await printSkipDecision(process.argv[3], process.argv[4]);
-    return;
-  }
   const files = process.argv.slice(2);
   if (files.length < 2 || files.length % 2 !== 0) {
     console.error(

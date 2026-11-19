@@ -32,7 +32,8 @@
     "gen:appearance-css:check": "bun scripts/generate-appearance-css.mjs --check",
     "bench:check": "node scripts/check-bench-regression.mjs",
     "bench:check:test": "node scripts/check-bench-regression.test.mjs",
-    "changeset:sync:test": "node scripts/sync-cli-changeset.test.mjs"
+    "changeset:sync:test": "node scripts/sync-cli-changeset.test.mjs",
+    "ci-scope:test": "node scripts/ci-scope.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
