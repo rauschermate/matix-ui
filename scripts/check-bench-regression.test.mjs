@@ -486,6 +486,8 @@ test('shared inputs run every benchmark', () => {
   assert.deepEqual(affected(['tooling/build/stylex-resolution.cjs']), ALL_BENCHES);
   assert.deepEqual(affected(['bun.lock']), ALL_BENCHES);
   assert.deepEqual(affected(['.github/workflows/ci.yml']), ALL_BENCHES);
+  assert.deepEqual(affected(['scripts/bench-json-reporter.mjs']), ALL_BENCHES);
+  assert.deepEqual(affected(['scripts/ci-scope.mjs']), ALL_BENCHES);
 });
 
 test('a package config change runs every benchmark of that package', () => {
@@ -500,6 +502,17 @@ test('an unresolvable import runs every benchmark', () => {
     'packages/components/src/badge/badge.tsx': "import { gone } from './missing';",
   };
   assert.deepEqual(affected(['packages/charts/src/core/layout.ts'], sources), ALL_BENCHES);
+});
+
+test('an import the scanner cannot follow runs every benchmark', () => {
+  for (const source of [
+    'const m = await import(`./${name}`);',
+    "const m = require('./badge');",
+    "const all = import.meta.glob('./*.tsx');",
+  ]) {
+    const sources = { ...SOURCES, 'packages/components/src/badge/badge.tsx': source };
+    assert.deepEqual(affected(['packages/charts/src/core/layout.ts'], sources), ALL_BENCHES);
+  }
 });
 
 test('a package-name import of a changed package counts as a dependency', () => {

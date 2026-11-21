@@ -12,6 +12,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { affectedBenchmarkFiles } from './check-bench-regression.mjs';
 
 // Files that no package test, bench or packed consumer reads. The docs site
@@ -29,14 +30,16 @@ export function needsPackageChecks(changedFiles) {
   return changedFiles.some((file) => !PACKAGE_IRRELEVANT.some((pattern) => pattern.test(file)));
 }
 
-function git(...args) {
+function gitRaw(...args) {
   return execFileSync('git', args, {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'pipe'],
-  })
-    .split('\n')
-    .filter(Boolean);
+  });
+}
+
+function git(...args) {
+  return gitRaw(...args).split('\n').filter(Boolean);
 }
 
 export function scope(baseSha, headSha) {
@@ -45,20 +48,21 @@ export function scope(baseSha, headSha) {
 
   let changedFiles;
   try {
-    changedFiles = git('diff', '--name-only', baseSha, headSha);
+    // A rename must list the old path too: moving a shared input away is a
+    // change to that input.
+    changedFiles = git('diff', '--name-only', '--no-renames', baseSha, headSha);
   } catch {
     return { packages: true, benchFiles: benchFiles.sort() };
   }
 
-  const readSource = (file) =>
-    execFileSync('git', ['show', `${headSha}:${file}`], { encoding: 'utf8' });
+  const readSource = (file) => gitRaw('show', `${headSha}:${file}`);
   return {
     packages: needsPackageChecks(changedFiles),
     benchFiles: affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, readSource),
   };
 }
 
-const isMain = import.meta.url === `file://${process.argv[1]}`;
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   const [baseSha, headSha = 'HEAD'] = process.argv.slice(2);
   const result = scope(baseSha, headSha);

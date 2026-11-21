@@ -124,6 +124,7 @@
  */
 
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const REGRESSION_THRESHOLD_PCT = 10;
 const MIN_ABS_DELTA_MS = 0.02;
@@ -134,7 +135,9 @@ const SHARED_BENCHMARK_INPUTS = new Set([
   '.github/workflows/ci.yml',
   'bun.lock',
   'package.json',
+  'scripts/bench-json-reporter.mjs',
   'scripts/check-bench-regression.mjs',
+  'scripts/ci-scope.mjs',
   'tsconfig.json',
   'vitest.config.ts',
   'vitest.setup.ts',
@@ -174,6 +177,8 @@ export function detectAffectedBenchmarkPackages(allChangedFiles) {
 // Over-matches on purpose: a `from '…'` inside a comment only adds a file to
 // the import graph. Missing a real import would hide an affected benchmark.
 const IMPORT_SPECIFIER = /\bfrom\s*['"]([^'"]+)['"]|\bimport\s*\(?\s*['"]([^'"]+)['"]/g;
+// Imports the scanner cannot follow. A file that uses one runs every benchmark.
+const UNFOLLOWABLE_IMPORT = /\brequire\s*\(|\bimport\s*\(\s*[^'"\s]|\bimport\.meta\.glob/;
 const SOURCE_EXTENSIONS = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'];
 
 function resolveRelativeImport(fromFile, specifier, trackedFiles) {
@@ -223,7 +228,9 @@ export function affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, r
         hit = true;
         break;
       }
-      for (const match of readSource(file).matchAll(IMPORT_SPECIFIER)) {
+      const source = readSource(file);
+      if (UNFOLLOWABLE_IMPORT.test(source)) return all;
+      for (const match of source.matchAll(IMPORT_SPECIFIER)) {
         const specifier = match[1] ?? match[2];
         if (specifier.startsWith('.')) {
           const resolved = resolveRelativeImport(file, specifier, trackedFiles);
@@ -665,7 +672,7 @@ async function main() {
   );
 }
 
-const isMain = import.meta.url === `file://${process.argv[1]}`;
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
 if (isMain) {
   main().catch((err) => {
     console.error(err);

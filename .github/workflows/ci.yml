@@ -6,8 +6,10 @@ on:
   pull_request:
     branches: [master]
 
+# A push run is scoped to its own diff, so a cancelled or replaced push run
+# leaves its commits untested. Each push gets its own group.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -28,6 +30,10 @@ jobs:
 
       - name: Decide what to run
         id: scope
+        # `shell: bash` adds pipefail. Without it, a crash in the script
+        # passes through `tee`, no outputs are written, and every gated job
+        # skips green.
+        shell: bash
         env:
           PUSH_BEFORE: ${{ github.event.before }}
         run: |
@@ -38,7 +44,9 @@ jobs:
             base="$PUSH_BEFORE"
           fi
           echo "base-sha=$base" >> "$GITHUB_OUTPUT"
-          node scripts/ci-scope.mjs "$base" HEAD | tee -a "$GITHUB_OUTPUT"
+          node scripts/ci-scope.mjs "$base" HEAD | tee scope.txt
+          grep -q '^packages=' scope.txt
+          cat scope.txt >> "$GITHUB_OUTPUT"
 
   quality:
     name: Lint & Typecheck
