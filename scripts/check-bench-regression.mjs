@@ -104,14 +104,17 @@
  * file/transform caches, un-ramped CPU) while base (benched second) is
  * warm — that asymmetry made every comparison drift toward flagging head.
  *
- * Changed-package scope (v4):
- * Even after the statistical guards above, repeated CI runs can flag
- * different unchanged sub-millisecond component benchmarks. When CI
- * provides BASE_SHA and HEAD_SHA, regressions only fail packages touched by
- * the diff. Changes to shared runtime inputs (`@matix/core`, tokens, the root
- * package manifest, lockfile, or Vitest config) keep the full suite in scope.
- * All measurements remain visible in the report; out-of-scope regressions
- * are explicitly classified as noise rather than silently discarded.
+ * Scoped runs and control benchmarks (v5):
+ * CI runs only the bench files whose import graph the diff touches (see
+ * affectedBenchmarkFiles and scripts/ci-scope.mjs). Every one of those can
+ * be affected, so their median delta is not drift: a real slowdown across
+ * all of them would be divided out. A scoped run therefore also runs a few
+ * control bench files that the diff cannot reach, and names them in
+ * BENCH_CONTROL_FILES. Drift is then estimated from the controls only, and
+ * the controls are reported but never gated. A drift of the controls is
+ * runner noise by construction, so the [GLOBAL DRIFT] guard stays off.
+ * With fewer than MIN_BENCHES_FOR_DRIFT control benchmarks there is no
+ * normalization. A full-suite run (no controls) keeps the v3 behavior.
  *
  * Override:
  * Set BENCH_SKIP=1 (local escape hatch) or BENCH_REGRESSION_OK=1 (set by
@@ -120,7 +123,8 @@
  * justified regression.
  *
  * Usage:
- *   node scripts/check-bench-regression.mjs <base.json> <head.json>
+ *   [BENCH_CONTROL_FILES="a.bench.tsx b.bench.tsx"] \
+ *     node scripts/check-bench-regression.mjs <base.json> <head.json>
  */
 
 import path from 'node:path';
@@ -146,8 +150,8 @@ const SHARED_BENCHMARK_INPUTS = new Set([
 const SHARED_BENCHMARK_PREFIXES = ['packages/core/', 'packages/tokens/', 'tooling/'];
 const DOCS_FILE = /\.(md|mdx)$/;
 
-function benchmarkPackage(key) {
-  return key.match(/^packages\/([^/]+)\//)?.[1];
+function packageOf(file) {
+  return file.match(/^packages\/([^/]+)\//)?.[1];
 }
 
 /**
@@ -207,12 +211,12 @@ export function affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, r
           !DOCS_FILE.test(file) &&
           !file.endsWith('/tsdown.config.ts'),
       )
-      .map(benchmarkPackage),
+      .map(packageOf),
   );
 
   const affected = [];
   for (const benchFile of all) {
-    const pkg = benchmarkPackage(benchFile);
+    const pkg = packageOf(benchFile);
     if (configChanged.has(pkg)) {
       affected.push(benchFile);
       continue;
@@ -255,6 +259,7 @@ function flattenBenchmarks(report) {
       for (const b of group.benchmarks ?? []) {
         const key = `${group.fullName} > ${b.name}`;
         out.set(key, {
+          file: file.filepath,
           mean: b.mean,
           median: b.median,
           moe: b.moe,
@@ -290,17 +295,20 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
   const ciScaleK = options.ciScaleK ?? CI_SCALE_K;
   const suiteDriftThresholdPct = options.suiteDriftThresholdPct ?? SUITE_DRIFT_THRESHOLD_PCT;
   const minBenchesForDrift = options.minBenchesForDrift ?? MIN_BENCHES_FOR_DRIFT;
+  const controlFiles = options.controlFiles ?? new Set();
+  const scoped = controlFiles.size > 0;
+  const isControl = (benchmark) => controlFiles.has(benchmark.file);
 
   const baseBenchmarks = flattenBenchmarks(baseReport);
   const headBenchmarks = flattenBenchmarks(headReport);
 
   // Pass 1: pair benchmarks and estimate suite-wide drift (the robust
   // median of per-bench relative deltas — from the means, and from the
-  // medians where available).
+  // medians where available). A scoped run estimates it from the controls.
   const pairs = [];
   for (const [key, head] of headBenchmarks) {
     const base = baseBenchmarks.get(key);
-    if (base) pairs.push({ key, base, head });
+    if (base && (!scoped || isControl(head))) pairs.push({ key, base, head });
   }
 
   const meanDeltas = pairs
@@ -327,6 +335,7 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
   // suite median itself regressed past the threshold (mean AND median
   // estimates, mirroring gate 4), that is a failure in its own right.
   const globalDrift =
+    !scoped &&
     driftApplied &&
     meanDriftPct > suiteDriftThresholdPct &&
     medianDriftPct > suiteDriftThresholdPct;
@@ -337,6 +346,10 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
     const base = baseBenchmarks.get(key);
     if (!base) {
       results.push({ key, status: 'new', head });
+      continue;
+    }
+    if (isControl(head)) {
+      results.push({ key, status: 'control', base, head });
       continue;
     }
 
@@ -404,6 +417,8 @@ export function compareBenchmarks(baseReport, headReport, options = {}) {
     minAbsDeltaMs,
     ciScaleK,
     driftApplied,
+    driftSource: scoped ? 'controls' : 'suite',
+    driftSampleSize: pairs.length,
     meanDriftPct,
     medianDriftPct,
     globalDrift,
@@ -457,49 +472,6 @@ export function confirmRegressions(comparisons) {
   };
 }
 
-/**
- * Keeps measurements for the full suite but prevents an unchanged package's
- * noisy sample from failing an unrelated PR.
- */
-export function scopeBenchmarkComparison(comparison, affectedPackages) {
-  if (affectedPackages === null) {
-    return { ...comparison, affectedPackages: null };
-  }
-
-  const results = comparison.results.map((result) => {
-    const packageName = benchmarkPackage(result.key);
-    if (
-      result.status !== 'regression' ||
-      packageName === undefined ||
-      affectedPackages.has(packageName)
-    ) {
-      return result;
-    }
-    return {
-      ...result,
-      status: 'ok',
-      noise: [...result.noise, 'outside changed package scope'],
-    };
-  });
-  const comparedPackages = new Set(
-    results
-      .filter((result) => result.status === 'ok' || result.status === 'regression')
-      .map((result) => benchmarkPackage(result.key))
-      .filter(Boolean),
-  );
-  const globalDriftRelevant = [...comparedPackages].some((packageName) =>
-    affectedPackages.has(packageName),
-  );
-
-  return {
-    ...comparison,
-    results,
-    regressions: results.filter((result) => result.status === 'regression'),
-    globalDrift: comparison.globalDrift && globalDriftRelevant,
-    affectedPackages: [...affectedPackages].sort(),
-  };
-}
-
 const formatMs = (ms) => `${ms.toFixed(4)}ms`;
 const formatPct = (pct) => `${pct >= 0 ? '+' : ''}${pct.toFixed(1)}%`;
 
@@ -509,6 +481,8 @@ export function formatReport(comparison) {
     regressions,
     thresholdPct,
     driftApplied,
+    driftSource,
+    driftSampleSize,
     meanDriftPct,
     medianDriftPct,
     globalDrift,
@@ -517,22 +491,26 @@ export function formatReport(comparison) {
   const lines = [];
   const compared = results.filter((r) => r.status === 'ok' || r.status === 'regression');
   lines.push(`Compared ${compared.length} benchmark(s).`);
-  if (Array.isArray(comparison.affectedPackages)) {
-    const scope = comparison.affectedPackages.length
-      ? comparison.affectedPackages.join(', ')
-      : 'no benchmark packages';
+  if (driftSource === 'controls') {
     lines.push(
-      `Changed-package scope: ${scope}; regressions outside this scope are informational.`,
+      driftApplied
+        ? `Runner drift from ${driftSampleSize} control benchmark(s): mean ${formatPct(meanDriftPct)}, ` +
+            `median ${formatPct(medianDriftPct)} — gates use drift-adjusted deltas.`
+        : `Only ${driftSampleSize} control benchmark(s), too few to estimate drift — gates use raw deltas.`,
     );
-  }
-  if (driftApplied) {
+  } else if (driftApplied) {
     lines.push(
       `Suite drift (suite-median relative delta): mean ${formatPct(meanDriftPct)}, ` +
         `median ${formatPct(medianDriftPct)} — gates use drift-adjusted deltas.`,
     );
   }
   for (const r of results) {
-    if (r.status === 'new') {
+    if (r.status === 'control') {
+      lines.push(
+        `  [control]    ${r.key}: ${formatMs(r.base.mean)} -> ${formatMs(r.head.mean)} ` +
+          `(${formatPct(((r.head.mean - r.base.mean) / r.base.mean) * 100)})`,
+      );
+    } else if (r.status === 'new') {
       lines.push(`  [new]        ${r.key}`);
     } else if (r.status === 'removed') {
       lines.push(`  [removed]    ${r.key}`);
@@ -593,31 +571,13 @@ async function main() {
   const { readFile } = await import('node:fs/promises');
   const reports = await Promise.all(files.map((f) => readFile(f, 'utf8').then(JSON.parse)));
 
-  // Scope every pass the same way, so a package the PR did not touch cannot
-  // fail it in one pass and pass in another.
-  let affectedPackages;
-  const { BASE_SHA: baseSha, HEAD_SHA: headSha } = process.env;
-  if (baseSha && headSha) {
-    try {
-      const { execFileSync } = await import('node:child_process');
-      const changedFiles = execFileSync('git', ['diff', '--name-only', baseSha, headSha], {
-        encoding: 'utf8',
-      })
-        .split('\n')
-        .filter(Boolean);
-      affectedPackages = detectAffectedBenchmarkPackages(changedFiles);
-    } catch (error) {
-      console.warn(`Could not determine benchmark package scope: ${error.message}`);
-    }
-  }
+  const controlFiles = new Set(
+    (process.env.BENCH_CONTROL_FILES ?? '').split(/\s+/).filter(Boolean),
+  );
 
   const comparisons = [];
   for (let i = 0; i < reports.length; i += 2) {
-    let comparison = compareBenchmarks(reports[i], reports[i + 1]);
-    if (affectedPackages !== undefined) {
-      comparison = scopeBenchmarkComparison(comparison, affectedPackages);
-    }
-    comparisons.push(comparison);
+    comparisons.push(compareBenchmarks(reports[i], reports[i + 1], { controlFiles }));
   }
 
   // The first pass carries the detail; later passes only confirm or clear it.

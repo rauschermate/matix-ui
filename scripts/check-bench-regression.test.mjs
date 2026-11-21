@@ -21,7 +21,6 @@ import {
   affectedBenchmarkFiles,
   detectAffectedBenchmarkPackages,
   formatReport,
-  scopeBenchmarkComparison,
 } from './check-bench-regression.mjs';
 
 const SCRIPT = fileURLToPath(new URL('./check-bench-regression.mjs', import.meta.url));
@@ -30,7 +29,7 @@ function report(benchmarks, file = 'button/button.bench.tsx') {
   return {
     files: [
       {
-        filepath: `/repo/packages/components/src/${file}`,
+        filepath: `packages/components/src/${file}`,
         groups: [
           {
             fullName: `packages/components/src/${file} > Button SSR benchmark`,
@@ -175,45 +174,85 @@ test('formatReport lists regressions by key and labels noise', () => {
   assert.match(noisyText, /median stable/);
 });
 
-// --- changed-package scope (v4) ---------------------------------------
+// --- scoped runs: drift from control benchmarks (v5) ------------------
 
-test('charts-only changes scope regressions to chart benchmarks', () => {
-  const affected = detectAffectedBenchmarkPackages([
-    'packages/charts/src/core/cartesian.bench.ts',
-    'docs/charts-implementation-review.md',
-  ]);
-  assert.deepEqual([...affected], ['charts']);
+const GATED = 'packages/components/src/input/input.bench.tsx';
+const CONTROL = 'packages/components/src/kbd/kbd.bench.tsx';
+const CONTROLS = new Set([CONTROL]);
 
-  const base = report([bench('render', 1.0)]);
-  const head = report([bench('render', 1.5)]);
-  const comparison = scopeBenchmarkComparison(compareBenchmarks(base, head), affected);
-  assert.equal(comparison.regressions.length, 0);
-  assert.deepEqual(comparison.results[0].noise, ['outside changed package scope']);
-  assert.match(formatReport(comparison), /Changed-package scope: charts/);
+/** Head mean = base mean * factor, for `gated` affected and `controls` control benchmarks. */
+function scopedPair({ gated, gatedFactor, controls, controlFactor }) {
+  const side = (gf, cf) => ({
+    files: [
+      {
+        filepath: GATED,
+        groups: [
+          {
+            fullName: 'Input SSR benchmark',
+            benchmarks: Array.from({ length: gated }, (_, i) => bench(`input ${i}`, 0.5 * gf)),
+          },
+        ],
+      },
+      {
+        filepath: CONTROL,
+        groups: [
+          {
+            fullName: 'Kbd SSR benchmark',
+            benchmarks: Array.from({ length: controls }, (_, i) => bench(`kbd ${i}`, 0.5 * cf)),
+          },
+        ],
+      },
+    ],
+  });
+  return { base: side(1, 1), head: side(gatedFactor, controlFactor) };
+}
+
+test('a slowdown of every affected benchmark is not divided out as drift', () => {
+  const { base, head } = scopedPair({ gated: 10, gatedFactor: 1.3, controls: 8, controlFactor: 1 });
+  const comparison = compareBenchmarks(base, head, { controlFiles: CONTROLS });
+  assert.equal(comparison.driftSource, 'controls');
+  assert.ok(Math.abs(comparison.meanDriftPct) < 1e-9);
+  assert.equal(comparison.regressions.length, 10);
+  assert.equal(comparison.results.filter((r) => r.status === 'control').length, 8);
+  assert.match(formatReport(comparison), /Runner drift from 8 control benchmark/);
 });
 
-test('component changes keep component regressions in scope', () => {
-  const affected = detectAffectedBenchmarkPackages(['packages/components/src/button/button.tsx']);
-  const base = report([bench('render', 1.0)]);
-  const head = report([bench('render', 1.5)]);
-  const comparison = scopeBenchmarkComparison(compareBenchmarks(base, head), affected);
-  assert.equal(comparison.regressions.length, 1);
+test('control drift adjusts the affected benchmarks, without global drift', () => {
+  const { base, head } = scopedPair({
+    gated: 4,
+    gatedFactor: 1.2,
+    controls: 8,
+    controlFactor: 1.2,
+  });
+  const comparison = compareBenchmarks(base, head, { controlFiles: CONTROLS });
+  assert.ok(Math.abs(comparison.meanDriftPct - 20) < 1e-9);
+  assert.equal(comparison.globalDrift, false);
+  assert.equal(comparison.regressions.length, 0);
+});
+
+test('a regression on top of control drift is still flagged', () => {
+  const { base, head } = scopedPair({
+    gated: 4,
+    gatedFactor: 1.35,
+    controls: 8,
+    controlFactor: 1.08,
+  });
+  const comparison = compareBenchmarks(base, head, { controlFiles: CONTROLS });
+  assert.equal(comparison.regressions.length, 4);
+});
+
+test('too few controls turn drift normalization off', () => {
+  const { base, head } = scopedPair({ gated: 10, gatedFactor: 1.3, controls: 2, controlFactor: 1 });
+  const comparison = compareBenchmarks(base, head, { controlFiles: CONTROLS });
+  assert.equal(comparison.driftApplied, false);
+  assert.equal(comparison.regressions.length, 10);
+  assert.match(formatReport(comparison), /too few to estimate drift/);
 });
 
 test('shared runtime changes keep every benchmark package in scope', () => {
   assert.equal(detectAffectedBenchmarkPackages(['packages/core/src/index.ts']), null);
   assert.equal(detectAffectedBenchmarkPackages(['packages/tokens/src/colors.stylex.ts']), null);
   assert.equal(detectAffectedBenchmarkPackages(['bun.lock']), null);
-});
-
-test('docs-only changes cannot fail benchmark noise', () => {
-  const affected = detectAffectedBenchmarkPackages(['docs/matix-ui-design-doc.md']);
-  assert.equal(affected.size, 0);
-
-  const { base, head } = suitePair(10, 0.5, () => 1.2);
-  const comparison = scopeBenchmarkComparison(compareBenchmarks(base, head), affected);
-  assert.equal(comparison.globalDrift, false);
-  assert.equal(comparison.regressions.length, 0);
 });
 
 // --- suite-wide drift normalization (v3) -------------------------------
@@ -354,6 +393,17 @@ test('CLI exits 0 on global drift with the label override, but still prints it',
   assert.equal(result.status, 0);
   assert.match(result.stdout, /GLOBAL DRIFT/);
   assert.match(result.stdout, /Override active/);
+});
+
+test('CLI reads BENCH_CONTROL_FILES and fails a scoped slowdown', () => {
+  const { base, head } = scopedPair({ gated: 10, gatedFactor: 1.3, controls: 8, controlFactor: 1 });
+  const baseFile = writeReport('base-scoped.json', base);
+  const headFile = writeReport('head-scoped.json', head);
+  const env = { BENCH_SKIP: '', BENCH_REGRESSION_OK: '' };
+  const result = runCli(baseFile, headFile, { ...env, BENCH_CONTROL_FILES: CONTROL });
+  assert.equal(result.status, 1);
+  assert.match(result.stdout, /\[REGRESSION\] Input SSR benchmark/);
+  assert.match(result.stdout, /\[control\] {4}Kbd SSR benchmark/);
 });
 
 // --- confirmRegressions() — two-run agreement -------------------------

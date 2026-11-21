@@ -22,6 +22,8 @@ jobs:
     outputs:
       packages: ${{ steps.scope.outputs.packages }}
       bench-files: ${{ steps.scope.outputs.bench-files }}
+      control-files: ${{ steps.scope.outputs.control-files }}
+      base-bench-files: ${{ steps.scope.outputs.base-bench-files }}
       base-sha: ${{ steps.scope.outputs.base-sha }}
     steps:
       - uses: actions/checkout@v4
@@ -129,6 +131,8 @@ jobs:
       pull-requests: read
     env:
       BENCH_FILES: ${{ needs.scope.outputs.bench-files }}
+      BENCH_CONTROL_FILES: ${{ needs.scope.outputs.control-files }}
+      BASE_BENCH_FILES: ${{ needs.scope.outputs.base-bench-files }}
       BASE_SHA: ${{ needs.scope.outputs.base-sha }}
     steps:
       - uses: actions/checkout@v4
@@ -157,21 +161,19 @@ jobs:
       # *same runner*, back-to-back, then diff them. A committed baseline
       # would be compared against numbers from a different, differently
       # loaded runner, which is not a reliable comparison. Both sides run the
-      # same bench files; a file that is new in the PR runs on head only.
+      # same bench files, plus the control files that measure runner drift;
+      # a file that is new in the PR runs on head only.
       - name: Install & build base in a worktree
         if: github.event_name == 'pull_request'
         run: |
-          echo "HEAD_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
-          git fetch --depth=1 origin "$BASE_SHA"
-          git worktree add "$RUNNER_TEMP/base" "$BASE_SHA"
-          cd "$RUNNER_TEMP/base"
-          base_files=$(for file in $BENCH_FILES; do [ -f "$file" ] && echo "$file"; done | tr '\n' ' ')
-          if [ -z "$base_files" ]; then
+          if [ -z "$BASE_BENCH_FILES" ]; then
             echo 'Every affected bench file is new in this PR, so there is no base to compare.'
             echo 'BENCH_NO_BASE=1' >> "$GITHUB_ENV"
             exit 0
           fi
-          echo "BASE_BENCH_FILES=$base_files" >> "$GITHUB_ENV"
+          git fetch --depth=1 origin "$BASE_SHA"
+          git worktree add "$RUNNER_TEMP/base" "$BASE_SHA"
+          cd "$RUNNER_TEMP/base"
           bun install --frozen-lockfile
           bun run build:packages
 
@@ -190,7 +192,7 @@ jobs:
         run: >-
           bunx vitest bench --run --reporter=default
           --reporter=./scripts/bench-json-reporter.mjs
-          --outputFile=bench-head-1.json $BENCH_FILES
+          --outputFile=bench-head-1.json $BENCH_FILES $BENCH_CONTROL_FILES
 
       - name: Benchmark base (pass 1)
         if: github.event_name == 'pull_request' && env.BENCH_NO_BASE != '1'
@@ -213,7 +215,7 @@ jobs:
         run: >-
           bunx vitest bench --run --reporter=default
           --reporter=./scripts/bench-json-reporter.mjs
-          --outputFile=bench-head-2.json $BENCH_FILES
+          --outputFile=bench-head-2.json $BENCH_FILES $BENCH_CONTROL_FILES
 
       # Read labels at execution time so a failed benchmark job can be labeled
       # and rerun without requiring another source commit. The pull_request
