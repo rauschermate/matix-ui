@@ -4,6 +4,8 @@ Accessible SVG charts for React, from [matix/ui](https://github.com/rauschermate
 The charts use no third-party chart library. The matix tokens drive their colors, so
 they follow your theme and dark mode.
 
+Docs and live examples: [matixui.com/charts](https://matixui.com/charts)
+
 ## Install
 
 ```bash

@@ -3,6 +3,8 @@
 Shared utilities for [matix/ui](https://github.com/rauschermate/matix-ui). The matix
 component and chart packages use it. `@matix/components` installs it for you.
 
+Docs: [matixui.com](https://matixui.com)
+
 ## Install
 
 ```bash

@@ -3,6 +3,8 @@
 Copy the matix/ui source into your project. You own the copied code and can change it.
 If you prefer to install packages instead, use `@matix/components` from npm.
 
+Docs: [matixui.com](https://matixui.com)
+
 ## Start
 
 Run these commands from the root of your project:

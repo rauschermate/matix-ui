@@ -2,6 +2,8 @@
 
 A modern React component library built on [Base UI](https://base-ui.com) and [StyleX](https://stylexjs.com). Zero runtime CSS, fully typed, accessible by default.
 
+Docs: [matixui.com](https://matixui.com)
+
 ## Packages
 
 | Package             | Description                                                                                          |
@@ -208,7 +210,7 @@ Token categories: `seeds`, `colors`, `spacing`, `radii`, `typography`, `motion`,
 
 `motion`, `z-index` and `hooks` are compile-time constants. The published package ships their string values, so use them at runtime or in theme CSS, not inside your own `stylex.create()`.
 
-Use the interactive [Customize](http://localhost:3000/customize) page in the docs to
+Use the interactive [Customize](https://matixui.com/customize) page in the docs to
 preview matix themes and token changes.
 
 ### Experimental themes

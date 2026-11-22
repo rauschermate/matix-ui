@@ -2,6 +2,7 @@
   "name": "@matix/charts",
   "version": "0.1.0",
   "description": "Accessible, performant SVG chart components for React.",
+  "homepage": "https://matixui.com",
   "license": "MIT",
   "repository": {
     "type": "git",

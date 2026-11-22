@@ -2,6 +2,7 @@
   "name": "@matix/core",
   "version": "0.1.0",
   "description": "Shared StyleX utilities, providers, hooks, and animations for matix/ui.",
+  "homepage": "https://matixui.com",
   "license": "MIT",
   "repository": {
     "type": "git",

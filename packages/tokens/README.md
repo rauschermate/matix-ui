@@ -4,6 +4,8 @@ Design tokens and themes for [matix/ui](https://github.com/rauschermate/matix-ui
 tokens are StyleX variables, so you can read them in your own styles and replace them
 with `stylex.createTheme()`.
 
+Docs: [matixui.com/guides/theming](https://matixui.com/guides/theming)
+
 ## Install
 
 ```bash

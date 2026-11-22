@@ -5,6 +5,8 @@ Accessible React components for [matix/ui](https://github.com/rauschermate/matix
 gives the styles, compiled at build time. The package ships precompiled CSS, so the
 components need no compiler and no runtime CSS.
 
+Docs and live examples: [matixui.com](https://matixui.com)
+
 ## Install
 
 ```bash
@@ -61,7 +63,7 @@ client.
 
 Change the look with component props, a theme from `@matix/tokens`, or the typed `sx`
 prop. The components have no root `className`. Your own StyleX styles need the StyleX
-compiler. The installation guide in the docs site shows the setup.
+compiler. The [installation guide](https://matixui.com/docs/installation) shows the setup.
 
 ## Requirements
 
