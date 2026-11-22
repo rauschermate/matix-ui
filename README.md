@@ -8,23 +8,25 @@ A modern React component library built on [Base UI](https://base-ui.com) and [St
 | ------------------- | ---------------------------------------------------------------------------------------------------- |
 | `@matix/tokens`     | Design tokens via StyleX `defineVars` — colors, spacing, radii, typography, motion, shadows, z-index |
 | `@matix/core`       | Shared utilities — `sx()` style helper, animation keyframes, `MatixProvider`, hooks                  |
-| `@matix/components` | 35+ styled components built on Base UI headless primitives                                           |
+| `@matix/components` | 45 styled components built on Base UI headless primitives                                            |
 | `@matix/charts`     | Accessible, zero-dependency SVG charts with StyleX theming                                           |
 | `matix` (CLI)       | Copies component source into your project, like shadcn (`npx matix add button`)                      |
 
 ## Components
 
-**Foundation** — Avatar, Badge, Button, Separator, Skeleton, Spinner, Toggle, VisuallyHidden
+**Foundation** — Avatar, Badge, Button, IconButton, Separator, Skeleton, Spinner, Toggle, VisuallyHidden
 
-**Form** — Checkbox, Combobox, Field, Form, Input, NumberField, RadioGroup, Select, Slider, Switch, Textarea
+**Forms** — Calendar, Checkbox, Combobox, DatePicker, DateRangePicker, Field, Fieldset, Form, Input, NumberField, RadioGroup, Select, Slider, Switch, Textarea
 
-**Overlay** — AlertDialog, Dialog, Menu, Popover, Tooltip
+**Overlays** — AlertDialog, Dialog, Drawer, Menu, Popover, Tooltip
 
-**Layout** — Accordion, Collapsible, ScrollArea, Tabs
+**Navigation** — Accordion, Breadcrumb, Collapsible, NavigationMenu, Pagination, ScrollArea, Tabs
 
 **Feedback** — AlertBanner, Progress, Toast
 
-**Data** — Card, Code, DataTable, Kbd, Table
+**Display** — Card, Code, DataTable, Kbd, Table
+
+**Charts** (`@matix/charts`) — AreaChart, BarChart, FunnelChart, LineChart, PieChart, RadarChart, RadialBarChart, Sankey, Sparkline, Treemap
 
 ## Getting started
 
@@ -108,7 +110,7 @@ turbo typecheck
 Install the packages you need:
 
 ```bash
-bun add @matix/components @base-ui/react @stylexjs/stylex
+bun add @matix/components @matix/tokens @base-ui/react @stylexjs/stylex
 ```
 
 Import the precompiled styles once from your application entry point:
@@ -252,7 +254,6 @@ only. `@matix/tokens` still exports every theme.
 ```
 apps/
   web/              Next.js 16 docs site
-  registry/         Component registry
 packages/
   tokens/           StyleX design tokens
   core/             Shared utilities and hooks

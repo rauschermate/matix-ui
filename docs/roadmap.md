@@ -109,7 +109,7 @@ valuable either way.
 
 ## P2 — canonical registry and agent tooling
 
-**Status:** deferred. The `matix` CLI copies the source, but `apps/registry` is empty.
+**Status:** deferred. The `matix` CLI copies the source, but no hosted registry exists yet.
 
 The minimal hosted MCP surface can be small, but it depends on trustworthy component,
 documentation, and template data. Build one source of truth before separate CLI/MCP
@@ -136,20 +136,3 @@ versioning are stable.
   contracts are versioned and publishable.
 - Do not copy Astryx's decision to ship all tests and source documentation in the core
   package without measuring install footprint and establishing a user need.
-
-## Component Fix — Button focus style nulls resting shadows
-
-**Status:** ready to implement (small component fix, found during PR #16 review and
-confirmed twice).
-
-`styles.focusVisible` in `packages/components/src/button/button.tsx` is merged after
-the variant styles and declares
-`boxShadow: { default: null, ':focus-visible': ... }`. The `default: null` clobbers
-every variant's resting box-shadow, so all `--mtx-btn-*-shadow` theme hooks are inert
-on matix Buttons at rest. Themed shadows only appear on hover, and only bare
-`<button>` elements show them at rest.
-
-**Scope:** restructure the merge so the focus ring contributes only the
-`:focus-visible` state, or reorder/compose the variant and focus styles. Add tests for
-the resting shadow of each variant, run the bundle-size check, and inspect IconButton
-for the same pattern.
