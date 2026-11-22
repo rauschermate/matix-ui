@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+
+/**
+ * Decides which CI jobs a diff needs. Prints `key=value` lines for
+ * $GITHUB_OUTPUT:
+ *
+ *   packages=true|false      run the package tests and the packed-consumer smoke
+ *   bench-files=<list>       space-separated bench files to gate; empty skips them
+ *   control-files=<list>     unaffected bench files that measure runner drift
+ *   base-bench-files=<list>  the same files at their base paths; empty if none
+ *                            of the gated files exists in the base
+ *
+ * Usage: node scripts/ci-scope.mjs <base-sha> <head-sha>
+ * With no usable base (a new branch, a force push), everything runs.
+ */
+
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import { affectedBenchmarkFiles } from './check-bench-regression.mjs';
+
+// Files that no package test, bench or packed consumer reads. The docs site
+// has its own build in the "Build, Package & Size Check" job.
+const PACKAGE_IRRELEVANT = [
+  /^apps\//,
+  /^skills\//,
+  /^docs\//,
+  /^\.changeset\//,
+  /^\.claude\//,
+  /\.mdx?$/,
+];
+
+export function needsPackageChecks(changedFiles) {
+  return changedFiles.some((file) => !PACKAGE_IRRELEVANT.some((pattern) => pattern.test(file)));
+}
+
+// Simple components with 3 stable benchmarks each (rme under 0.5% locally).
+// A scoped run takes the first CONTROL_COUNT that the diff does not reach.
+const CONTROL_CANDIDATES = [
+  'packages/components/src/skeleton/skeleton.bench.tsx',
+  'packages/components/src/card/card.bench.tsx',
+  'packages/components/src/avatar/avatar.bench.tsx',
+  'packages/components/src/progress/progress.bench.tsx',
+  'packages/components/src/badge/badge.bench.tsx',
+  'packages/components/src/code/code.bench.tsx',
+];
+const CONTROL_COUNT = 3;
+
+/**
+ * A full-suite run needs no controls: most of its benchmarks are unchanged,
+ * so their median delta measures drift.
+ */
+export function pickControlFiles(benchFiles, selected) {
+  if (selected.length === 0 || selected.length === benchFiles.length) return [];
+  const available = new Set(benchFiles);
+  return CONTROL_CANDIDATES.filter((file) => available.has(file) && !selected.includes(file)).slice(
+    0,
+    CONTROL_COUNT,
+  );
+}
+
+/**
+ * Maps head paths to base paths, so a moved bench file still has a base.
+ * Returns [] when no gated file exists in the base: there is nothing to compare.
+ */
+export function baseBenchFiles(gated, controls, renames, baseTracked) {
+  const toBase = (file) => renames.get(file) ?? file;
+  const inBase = (file) => baseTracked.has(toBase(file));
+  if (!gated.some(inBase)) return [];
+  return [...gated, ...controls].filter(inBase).map(toBase);
+}
+
+function gitRaw(...args) {
+  return execFileSync('git', args, {
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+}
+
+function git(...args) {
+  return gitRaw(...args)
+    .split('\n')
+    .filter(Boolean);
+}
+
+export function scope(baseSha, headSha) {
+  const trackedFiles = new Set(git('ls-tree', '-r', '--name-only', headSha));
+  const benchFiles = [...trackedFiles].filter((file) => /\.bench\.tsx?$/.test(file));
+
+  let changedFiles;
+  try {
+    // A rename must list the old path too: moving a shared input away is a
+    // change to that input.
+    changedFiles = git('diff', '--name-only', '--no-renames', baseSha, headSha);
+  } catch {
+    return { packages: true, benchFiles: benchFiles.sort(), controlFiles: [], baseFiles: [] };
+  }
+
+  const readSource = (file) => gitRaw('show', `${headSha}:${file}`);
+  const selected = affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, readSource);
+  const controlFiles = pickControlFiles(benchFiles, selected);
+
+  const renames = new Map();
+  for (const line of git('diff', '--name-status', '-M', '--diff-filter=R', baseSha, headSha)) {
+    const [, from, to] = line.split('\t');
+    renames.set(to, from);
+  }
+  const baseTracked = new Set(git('ls-tree', '-r', '--name-only', baseSha));
+
+  return {
+    packages: needsPackageChecks(changedFiles),
+    benchFiles: selected,
+    controlFiles,
+    baseFiles: baseBenchFiles(selected, controlFiles, renames, baseTracked),
+  };
+}
+
+const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
+  const [baseSha, headSha = 'HEAD'] = process.argv.slice(2);
+  const result = scope(baseSha, headSha);
+  console.log(`packages=${result.packages}`);
+  console.log(`bench-files=${result.benchFiles.join(' ')}`);
+  console.log(`control-files=${result.controlFiles.join(' ')}`);
+  console.log(`base-bench-files=${result.baseFiles.join(' ')}`);
+}

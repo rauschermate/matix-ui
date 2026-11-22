@@ -20,7 +20,7 @@
  */
 
 import { mkdir, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import { dirname, relative, resolve } from 'node:path';
 
 /** A group keyed by its describe chain, so repeated runs of one file merge. */
 function groupKeyOf(testCase) {
@@ -38,7 +38,9 @@ export default class BenchJsonReporter {
   }
 
   onTestCaseBenchmark(testCase, benchmark) {
-    const filepath = testCase.module.moduleId;
+    // Relative, so head and the base worktree name a file the same way, and the
+    // checker can match it against BENCH_CONTROL_FILES.
+    const filepath = relative(this.vitest.config.root, testCase.module.moduleId);
     if (!this.files.has(filepath)) this.files.set(filepath, new Map());
     const groups = this.files.get(filepath);
 
