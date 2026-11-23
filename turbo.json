@@ -3,8 +3,15 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**"],
-      "inputs": ["src/**", "tsdown.config.ts", "package.json", "$TURBO_ROOT$/tooling/build/**"]
+      "outputs": ["dist/**", ".next/**", "out/**"],
+      "inputs": [
+        "src/**",
+        "public/**",
+        "tsdown.config.ts",
+        "next.config.ts",
+        "package.json",
+        "$TURBO_ROOT$/tooling/build/**"
+      ]
     },
     "typecheck": {
       "dependsOn": ["^build"]

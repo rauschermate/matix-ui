@@ -7,6 +7,7 @@ const monoRoot = path.resolve(__dirname, '../..');
 const StyleXCompilePlugin = require('./stylex-webpack-plugin.cjs');
 
 const nextConfig: NextConfig = {
+  output: 'export',
   transpilePackages: ['@matix/charts', '@matix/components', '@matix/core', '@matix/tokens'],
   outputFileTracingRoot: monoRoot,
   turbopack: {

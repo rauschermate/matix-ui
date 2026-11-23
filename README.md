@@ -107,6 +107,18 @@ oxfmt --check .
 turbo typecheck
 ```
 
+### Deploy the docs
+
+The docs site is a static export, served by the Cloudflare Worker `matix-docs` at
+[matixui.com](https://matixui.com). The config is `apps/web/wrangler.jsonc`.
+
+```bash
+cd apps/web
+bun run deploy
+```
+
+`bun run start` serves the last export on `http://localhost:8787`, as the Worker does.
+
 ## Usage
 
 Install the packages you need:
