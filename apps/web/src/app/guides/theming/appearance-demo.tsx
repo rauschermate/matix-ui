@@ -1,13 +1,13 @@
 import * as stylex from '@stylexjs/stylex';
-import { Card } from '@matix/components/card';
-import { Checkbox } from '@matix/components/checkbox';
-import { RadioGroup } from '@matix/components/radio-group';
-import { Switch } from '@matix/components/switch';
+import { Card } from '@matixui/components/card';
+import { Checkbox } from '@matixui/components/checkbox';
+import { RadioGroup } from '@matixui/components/radio-group';
+import { Switch } from '@matixui/components/switch';
 import { ComponentPreview } from '@/components/component-preview';
 import { styles } from './appearance-demo.styles';
 
-const code = `import '@matix/components/globals.css';
-import '@matix/tokens/appearance.css';
+const code = `import '@matixui/components/globals.css';
+import '@matixui/tokens/appearance.css';
 
 <div className="light">
   <Card>…</Card>

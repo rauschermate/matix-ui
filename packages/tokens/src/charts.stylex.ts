@@ -5,7 +5,7 @@ const DARK = '@media (prefers-color-scheme: dark)';
 const HC = '@media (forced-colors: active)';
 
 /**
- * Categorical series palette for @matix/charts.
+ * Categorical series palette for @matixui/charts.
  *
  * Slot ordering is the color-vision-deficiency safety mechanism, not
  * cosmetic: it maximizes the minimum adjacent-pair CVD ΔE. Assign slots in

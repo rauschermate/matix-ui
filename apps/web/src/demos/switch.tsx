@@ -1,6 +1,6 @@
 'use client';
 
-import { Switch } from '@matix/components/switch';
+import { Switch } from '@matixui/components/switch';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -13,7 +13,7 @@ export function SwitchDefault() {
     </div>
   );
 }
-export const SwitchDefaultCode = `import { Switch } from '@matix/components/switch';
+export const SwitchDefaultCode = `import { Switch } from '@matixui/components/switch';
 
 <Switch label="Airplane mode" />
 <Switch defaultChecked label="Dark mode" />

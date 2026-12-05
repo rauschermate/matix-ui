@@ -1,7 +1,7 @@
 'use client';
 
 import { Sun, Moon } from 'lucide-react';
-import { IconButton } from '@matix/components/icon-button';
+import { IconButton } from '@matixui/components/icon-button';
 import { useAppearance } from '@/lib/use-appearance';
 
 export function AppearanceSwitcher() {

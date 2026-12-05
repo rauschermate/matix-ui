@@ -2,8 +2,8 @@
 
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { useMatixConfig } from '@matix/core';
-import { animationStyles } from '@matix/core/animation/styles';
+import { useMatixConfig } from '@matixui/core';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './popover.styles';

@@ -11,12 +11,12 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
-import { DataTable } from '@matix/components/data-table';
-import { Badge } from '@matix/components/badge';
-import { Button } from '@matix/components/button';
-import { Checkbox } from '@matix/components/checkbox';
-import { useRowSelection } from '@matix/components/row-selection';
-import type { UseRowSelectionResult } from '@matix/components/row-selection';
+import { DataTable } from '@matixui/components/data-table';
+import { Badge } from '@matixui/components/badge';
+import { Button } from '@matixui/components/button';
+import { Checkbox } from '@matixui/components/checkbox';
+import { useRowSelection } from '@matixui/components/row-selection';
+import type { UseRowSelectionResult } from '@matixui/components/row-selection';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles, styles as selectStyles } from './row-selection.styles';
@@ -144,9 +144,9 @@ export function DataTableSelection() {
 
 export const DataTableSelectionCode = `import { useRef } from 'react';
 import { rowSelectionFeature, tableFeatures, useTable } from '@tanstack/react-table';
-import { DataTable } from '@matix/components/data-table';
-import { Checkbox } from '@matix/components/checkbox';
-import { useRowSelection } from '@matix/components/row-selection';
+import { DataTable } from '@matixui/components/data-table';
+import { Checkbox } from '@matixui/components/checkbox';
+import { useRowSelection } from '@matixui/components/row-selection';
 
 const features = tableFeatures({ rowSelectionFeature });
 

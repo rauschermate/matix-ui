@@ -159,7 +159,7 @@ be promoted from an engineering goal to a measured product claim.
 6. **Productize the material/effect themes.** Build a gallery-quality showcase and
    add cross-theme visual, browser axe, and keyboard regression coverage. The product
    advantage is sustained design execution, not the mere existence of theme names.
-7. **Run a bounded interoperability spike.** Render `@matix/charts` under an Astryx
+7. **Run a bounded interoperability spike.** Render `@matixui/charts` under an Astryx
    theme and map one theme through an explicit semantic-token adapter. Use the result
    to decide whether an adapter is valuable; do not redesign matix as an Astryx layer
    in the abstract.
@@ -192,9 +192,9 @@ be promoted from an engineering goal to a measured product claim.
 
 The previous “standalone versus aesthetic layer” framing was a false binary.
 
-- **`@matix/components` remains standalone.** It owns its design contract and does not
+- **`@matixui/components` remains standalone.** It owns its design contract and does not
   depend on Astryx.
-- **`@matix/charts` remains independently consumable.** It can work inside matix,
+- **`@matixui/charts` remains independently consumable.** It can work inside matix,
   Astryx, or application-owned design systems without forcing component-library
   adoption.
 - **Adapters are optional products, not the architecture.** A token/theme adapter must

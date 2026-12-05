@@ -1,6 +1,6 @@
 'use client';
 
-import { Slider } from '@matix/components/slider';
+import { Slider } from '@matixui/components/slider';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles } from './slider.styles';
@@ -12,7 +12,7 @@ export function SliderDefault() {
     </div>
   );
 }
-export const SliderDefaultCode = `import { Slider } from '@matix/components/slider';
+export const SliderDefaultCode = `import { Slider } from '@matixui/components/slider';
 
 <Slider aria-label="Volume" defaultValue={50} />`;
 

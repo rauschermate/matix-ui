@@ -1,8 +1,8 @@
 'use client';
 
-import type { AreaFill } from '@matix/charts/area-chart';
-import { AreaChart } from '@matix/charts/area-chart';
-import type { CurveType } from '@matix/charts';
+import type { AreaFill } from '@matixui/charts/area-chart';
+import { AreaChart } from '@matixui/charts/area-chart';
+import type { CurveType } from '@matixui/charts';
 import { cartesianControls } from '@/components/charts-playground/cartesian-controls';
 import { buildChartCode, renderSeriesJsx } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
@@ -100,7 +100,7 @@ const jsxProps = renderSeriesJsx([
 function buildCode(values: ControlValues) {
   return buildChartCode({
     importName: 'AreaChart',
-    importPath: '@matix/charts/area-chart',
+    importPath: '@matixui/charts/area-chart',
     datasetCode,
     jsxProps,
     controls,

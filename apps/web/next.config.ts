@@ -8,7 +8,7 @@ const StyleXCompilePlugin = require('./stylex-webpack-plugin.cjs');
 
 const nextConfig: NextConfig = {
   output: 'export',
-  transpilePackages: ['@matix/charts', '@matix/components', '@matix/core', '@matix/tokens'],
+  transpilePackages: ['@matixui/charts', '@matixui/components', '@matixui/core', '@matixui/tokens'],
   outputFileTracingRoot: monoRoot,
   turbopack: {
     root: monoRoot,
@@ -18,10 +18,10 @@ const nextConfig: NextConfig = {
     // to the package export maps that npm consumers receive.
     config.resolve.alias = {
       ...config.resolve.alias,
-      '@matix/charts': path.join(monoRoot, 'packages/charts/src'),
-      '@matix/components': path.join(monoRoot, 'packages/components/src'),
-      '@matix/core': path.join(monoRoot, 'packages/core/src'),
-      '@matix/tokens': path.join(monoRoot, 'packages/tokens/src'),
+      '@matixui/charts': path.join(monoRoot, 'packages/charts/src'),
+      '@matixui/components': path.join(monoRoot, 'packages/components/src'),
+      '@matixui/core': path.join(monoRoot, 'packages/core/src'),
+      '@matixui/tokens': path.join(monoRoot, 'packages/tokens/src'),
     };
 
     // Plugin that injects the StyleX Babel plugin into the loader chain for

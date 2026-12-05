@@ -4,7 +4,7 @@ import type { ReactNode } from 'react';
 import { NavigationMenu as NavigationMenuPrimitive } from '@base-ui/react/navigation-menu';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { ChevronDownIcon } from '../_icons/icons';
 import { styles } from './navigation-menu.styles';
 import { cx } from '../_utils/cx';

@@ -1,10 +1,10 @@
 'use client';
 
-import { Checkbox } from '@matix/components/checkbox';
-import { Field } from '@matix/components/field';
-import { Input } from '@matix/components/input';
-import { Select } from '@matix/components/select';
-import { Slider } from '@matix/components/slider';
+import { Checkbox } from '@matixui/components/checkbox';
+import { Field } from '@matixui/components/field';
+import { Input } from '@matixui/components/input';
+import { Select } from '@matixui/components/select';
+import { Slider } from '@matixui/components/slider';
 import type { ControlSpec, ControlValue, ControlValues } from './types';
 
 interface ControlsProps {

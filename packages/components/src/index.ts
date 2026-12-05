@@ -1,6 +1,6 @@
-// @matix/components — barrel export
+// @matixui/components — barrel export
 // Prefer per-component imports for tree-shaking:
-//   import { Button } from '@matix/components/button';
+//   import { Button } from '@matixui/components/button';
 
 // Compound parts alias the object, like the component entries do. A re-export from
 // './menu' would put the aliases in the shared chunk, and Turbopack then bundles

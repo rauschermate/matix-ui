@@ -3,7 +3,7 @@
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { useMatixConfig } from '@matix/core';
+import { useMatixConfig } from '@matixui/core';
 import { CheckIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './menu.styles';
 import { cx } from '../_utils/cx';

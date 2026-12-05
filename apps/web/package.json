@@ -1,5 +1,5 @@
 {
-  "name": "@matix/web",
+  "name": "@matixui/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -8,15 +8,15 @@
     "build": "./node_modules/.bin/next build --webpack",
     "start": "wrangler dev",
     "typecheck": "tsc --noEmit",
-    "deploy": "turbo build --filter=@matix/web && wrangler deploy"
+    "deploy": "turbo build --filter=@matixui/web && wrangler deploy"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@heroicons/react": "^2.2.0",
-    "@matix/charts": "workspace:*",
-    "@matix/components": "workspace:*",
-    "@matix/core": "workspace:*",
-    "@matix/tokens": "workspace:*",
+    "@matixui/charts": "workspace:*",
+    "@matixui/components": "workspace:*",
+    "@matixui/core": "workspace:*",
+    "@matixui/tokens": "workspace:*",
     "@phosphor-icons/react": "^2.1.10",
     "@stylexjs/stylex": "^0.19.2",
     "lucide-react": "^1.72.0",

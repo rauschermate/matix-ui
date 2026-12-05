@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
 
 const TABLET = '@media (min-width: 720px)';
 const DESKTOP = '@media (min-width: 1080px)';

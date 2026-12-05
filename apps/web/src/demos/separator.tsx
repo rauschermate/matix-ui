@@ -1,6 +1,6 @@
 'use client';
 
-import { Separator } from '@matix/components/separator';
+import { Separator } from '@matixui/components/separator';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles } from './separator.styles';
@@ -16,7 +16,7 @@ export function SeparatorDefault() {
     </div>
   );
 }
-export const SeparatorDefaultCode = `import { Separator } from '@matix/components/separator';
+export const SeparatorDefaultCode = `import { Separator } from '@matixui/components/separator';
 
 <p>Content above</p>
 <Separator />

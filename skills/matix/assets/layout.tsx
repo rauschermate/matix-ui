@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { fontFamily, fontSize, lineHeight } from '@matix/tokens/typography.stylex';
-import '@matix/components/globals.css';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { fontFamily, fontSize, lineHeight } from '@matixui/tokens/typography.stylex';
+import '@matixui/components/globals.css';
 import './globals.css';
 
 export const metadata: Metadata = {

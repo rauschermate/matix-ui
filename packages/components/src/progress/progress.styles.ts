@@ -1,9 +1,9 @@
 import * as stylex from '@stylexjs/stylex';
-import { hooks } from '@matix/tokens/hooks.stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { fontSize, fontWeight } from '@matixui/tokens/typography.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 const HC = '@media (forced-colors: active)';

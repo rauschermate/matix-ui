@@ -3,8 +3,8 @@ import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { RadioGroup, RadioItem } from './radio-group';
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { hooks } from '@matix/tokens/hooks.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 
 // The unselected ring reads the same expression the Input border reads — see
 // the matching test in checkbox.test.tsx.

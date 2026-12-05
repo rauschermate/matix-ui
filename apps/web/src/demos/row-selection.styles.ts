@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 export const styles = stylex.create({
   // `width: 1` makes a table cell shrink to its content, so the column is only

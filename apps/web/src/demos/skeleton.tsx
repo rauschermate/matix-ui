@@ -1,6 +1,6 @@
 'use client';
 
-import { Skeleton } from '@matix/components/skeleton';
+import { Skeleton } from '@matixui/components/skeleton';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -18,7 +18,7 @@ export function SkeletonDefault() {
     </div>
   );
 }
-export const SkeletonDefaultCode = `import { Skeleton } from '@matix/components/skeleton';
+export const SkeletonDefaultCode = `import { Skeleton } from '@matixui/components/skeleton';
 
 <Skeleton variant="circular" width={40} height={40} />
 <Skeleton width="60%" height={14} />

@@ -1,6 +1,6 @@
 import { CodeBlock } from '@/components/code-block';
-import { Table } from '@matix/components/table';
-import { Separator } from '@matix/components/separator';
+import { Table } from '@matixui/components/table';
+import { Separator } from '@matixui/components/separator';
 
 export const metadata = {
   title: 'Performance — matix/ui',
@@ -47,13 +47,13 @@ export default function PerformancePage() {
             <Table.Body>
               <Table.Row>
                 <Table.Cell>
-                  <code className="md-inline-code">@matix/tokens</code>
+                  <code className="md-inline-code">@matixui/tokens</code>
                 </Table.Cell>
                 <Table.Cell>0 KB (compiles away entirely)</Table.Cell>
               </Table.Row>
               <Table.Row>
                 <Table.Cell>
-                  <code className="md-inline-code">@matix/core</code>
+                  <code className="md-inline-code">@matixui/core</code>
                 </Table.Cell>
                 <Table.Cell>&lt; 2.5 KB</Table.Cell>
               </Table.Row>
@@ -63,7 +63,7 @@ export default function PerformancePage() {
               </Table.Row>
               <Table.Row>
                 <Table.Cell>
-                  <code className="md-inline-code">@matix/charts</code> (per chart)
+                  <code className="md-inline-code">@matixui/charts</code> (per chart)
                 </Table.Cell>
                 <Table.Cell>
                   &lt; 5 KB each; 37.5 KB for all charts and the shared engine
@@ -112,13 +112,13 @@ export default function PerformancePage() {
         </p>
 
         <CodeBlock>{`// ✓ GOOD — imports only the Button module
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 
 // ✓ GOOD — imports only the Badge module
-import { Badge } from '@matix/components/badge';
+import { Badge } from '@matixui/components/badge';
 
 // ✗ AVOID — may pull in all components depending on bundler and tree-shaking
-import { Button, Badge } from '@matix/components';`}</CodeBlock>
+import { Button, Badge } from '@matixui/components';`}</CodeBlock>
 
         <p className="md-p">
           The tsdown config generates separate entry points for every component:
@@ -137,7 +137,7 @@ export default defineConfig({
 });`}</CodeBlock>
 
         <p className="md-p">
-          When you import from <code className="md-inline-code">@matix/components/button</code>,
+          When you import from <code className="md-inline-code">@matixui/components/button</code>,
           your bundler only processes that entry point and its transitive imports. No other
           component code is included.
         </p>
@@ -169,17 +169,17 @@ export default defineConfig({
         </p>
 
         <CodeBlock>{`// These components are RSC-safe — no client bundle impact
-import { Badge }         from '@matix/components/badge';
-import { Separator }     from '@matix/components/separator';
-import { Skeleton }      from '@matix/components/skeleton';
-import { Spinner }       from '@matix/components/spinner';
-import { Avatar }        from '@matix/components/avatar';
-import { VisuallyHidden } from '@matix/components/visually-hidden';
-import { Kbd }           from '@matix/components/kbd';
-import { Code }          from '@matix/components/code';
-import { Card }          from '@matix/components/card';
-import { AlertBanner }   from '@matix/components/alert-banner';
-import { Table }         from '@matix/components/table';`}</CodeBlock>
+import { Badge }         from '@matixui/components/badge';
+import { Separator }     from '@matixui/components/separator';
+import { Skeleton }      from '@matixui/components/skeleton';
+import { Spinner }       from '@matixui/components/spinner';
+import { Avatar }        from '@matixui/components/avatar';
+import { VisuallyHidden } from '@matixui/components/visually-hidden';
+import { Kbd }           from '@matixui/components/kbd';
+import { Code }          from '@matixui/components/code';
+import { Card }          from '@matixui/components/card';
+import { AlertBanner }   from '@matixui/components/alert-banner';
+import { Table }         from '@matixui/components/table';`}</CodeBlock>
 
         <h3 className="md-h3">Minimizing the client boundary</h3>
         <p className="md-p">
@@ -202,7 +202,7 @@ export default function ProductPage({ product }) {
 
 // ✓ GOOD — only the interactive part is a client component
 // app/product/page.tsx (server component)
-import { Badge } from '@matix/components/badge';
+import { Badge } from '@matixui/components/badge';
 import { AddToCartButton } from './add-to-cart-button';  // client component
 
 export default function ProductPage({ product }) {
@@ -217,7 +217,7 @@ export default function ProductPage({ product }) {
 
 // app/product/add-to-cart-button.tsx
 'use client';
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 
 export function AddToCartButton({ productId }: { productId: string }) {
   return (
@@ -236,7 +236,7 @@ export function AddToCartButton({ productId }: { productId: string }) {
         </p>
 
         <CodeBlock>{`// app/settings/page.tsx (server component)
-import { TabsRoot, TabsList, TabsTab, TabsPanel } from '@matix/components/tabs';
+import { TabsRoot, TabsList, TabsTab, TabsPanel } from '@matixui/components/tabs';
 
 export default function SettingsPage() {
   return (
@@ -273,7 +273,7 @@ export default function SettingsPage() {
 
         <CodeBlock>{`import { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { Select } from '@matix/components/select';
+import { Select } from '@matixui/components/select';
 
 interface Item {
   id: string;
@@ -329,7 +329,7 @@ function VirtualizedSelect({ items }: { items: Item[] }) {
 
         <CodeBlock>{`import { useRef, useMemo } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { Combobox } from '@matix/components/combobox';
+import { Combobox } from '@matixui/components/combobox';
 
 function VirtualizedCombobox({
   items,
@@ -394,7 +394,7 @@ function VirtualizedCombobox({
 
         <CodeBlock>{`import { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { Menu } from '@matix/components/menu';
+import { Menu } from '@matixui/components/menu';
 
 function VirtualizedMenu({ actions }: { actions: { id: string; label: string }[] }) {
   const parentRef = useRef<HTMLDivElement>(null);
@@ -635,13 +635,13 @@ ANALYZE=true bun run build
 
         <h3 className="md-h3">bundlephobia for individual packages</h3>
         <p className="md-p">
-          Visit bundlephobia.com and enter any <code className="md-inline-code">@matix/*</code>{' '}
+          Visit bundlephobia.com and enter any <code className="md-inline-code">@matixui/*</code>{' '}
           package name to see its minified + gzipped size and its install size tree.
         </p>
 
         <h3 className="md-h3">Manual size check with gzip</h3>
 
-        <CodeBlock>{`# After building @matix/components:
+        <CodeBlock>{`# After building @matixui/components:
 ls -lh packages/components/dist/button/index.js
 # Then check gzipped size:
 gzip -c packages/components/dist/button/index.js | wc -c

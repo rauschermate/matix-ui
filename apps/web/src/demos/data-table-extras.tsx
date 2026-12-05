@@ -8,9 +8,9 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
-import { DataTable } from '@matix/components/data-table';
-import { Button } from '@matix/components/button';
-import { Input } from '@matix/components/input';
+import { DataTable } from '@matixui/components/data-table';
+import { Button } from '@matixui/components/button';
+import { Input } from '@matixui/components/input';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles } from './data-table.styles';

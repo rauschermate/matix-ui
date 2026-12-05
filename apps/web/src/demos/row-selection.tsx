@@ -1,10 +1,10 @@
 'use client';
 
-import { Table } from '@matix/components/table';
-import { Badge } from '@matix/components/badge';
-import { Button } from '@matix/components/button';
-import { Checkbox } from '@matix/components/checkbox';
-import { useRowSelection } from '@matix/components/row-selection';
+import { Table } from '@matixui/components/table';
+import { Badge } from '@matixui/components/badge';
+import { Button } from '@matixui/components/button';
+import { Checkbox } from '@matixui/components/checkbox';
+import { useRowSelection } from '@matixui/components/row-selection';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles } from './row-selection.styles';
@@ -88,9 +88,9 @@ export function RowSelectionDefault() {
   );
 }
 
-export const RowSelectionDefaultCode = `import { Table } from '@matix/components/table';
-import { Checkbox } from '@matix/components/checkbox';
-import { useRowSelection } from '@matix/components/row-selection';
+export const RowSelectionDefaultCode = `import { Table } from '@matixui/components/table';
+import { Checkbox } from '@matixui/components/checkbox';
+import { useRowSelection } from '@matixui/components/row-selection';
 
 const tracks = [
   { id: 't1', name: 'Blue Monday', artist: 'New Order' },

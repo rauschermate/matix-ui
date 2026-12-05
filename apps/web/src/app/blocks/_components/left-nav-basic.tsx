@@ -12,15 +12,15 @@ import {
   Plus,
   type LucideProps,
 } from 'lucide-react';
-import { Avatar } from '@matix/components/avatar';
-import { Badge } from '@matix/components/badge';
-import { Button } from '@matix/components/button';
-import { IconButton } from '@matix/components/icon-button';
-import { Input } from '@matix/components/input';
-import { Separator } from '@matix/components/separator';
-import { Menu } from '@matix/components/menu';
-import { Collapsible } from '@matix/components/collapsible';
-import { ScrollArea } from '@matix/components/scroll-area';
+import { Avatar } from '@matixui/components/avatar';
+import { Badge } from '@matixui/components/badge';
+import { Button } from '@matixui/components/button';
+import { IconButton } from '@matixui/components/icon-button';
+import { Input } from '@matixui/components/input';
+import { Separator } from '@matixui/components/separator';
+import { Menu } from '@matixui/components/menu';
+import { Collapsible } from '@matixui/components/collapsible';
+import { ScrollArea } from '@matixui/components/scroll-area';
 import { Logo } from '@/components/logo';
 import { styles } from './left-nav-basic.styles';
 

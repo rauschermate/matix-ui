@@ -1,8 +1,8 @@
 'use client';
 
-import { Treemap } from '@matix/charts/treemap';
-import type { TreemapColorBy, TreemapFill } from '@matix/charts/treemap';
-import type { ChartFormatters } from '@matix/charts';
+import { Treemap } from '@matixui/charts/treemap';
+import type { TreemapColorBy, TreemapFill } from '@matixui/charts/treemap';
+import type { ChartFormatters } from '@matixui/charts';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -94,7 +94,7 @@ const jsxProps = `data={data}
 function buildCode(values: ControlValues) {
   return buildChartCode({
     importName: 'Treemap',
-    importPath: '@matix/charts/treemap',
+    importPath: '@matixui/charts/treemap',
     datasetCode,
     jsxProps,
     controls,

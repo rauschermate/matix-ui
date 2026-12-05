@@ -2,9 +2,9 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import * as stylex from '@stylexjs/stylex';
-import type { ThemeDefinition } from '@matix/tokens/themes/types';
+import type { ThemeDefinition } from '@matixui/tokens/themes/types';
 import { resolveTokens, generateCssExport } from './token-resolver';
-import { Separator } from '@matix/components/separator';
+import { Separator } from '@matixui/components/separator';
 import { ControlsPanel } from './controls-panel';
 import { styles as dockStyles } from './controls-panel.styles';
 import { ComponentPreview } from './component-preview';

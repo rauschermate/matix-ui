@@ -16,19 +16,22 @@ function packageName(packageDir) {
 }
 
 /**
- * Every `@matix/tokens/<name>.stylex` import maps to its source file. Derived
+ * Every `@matixui/tokens/<name>.stylex` import maps to its source file. Derived
  * from the directory so a new token file cannot be forgotten here.
  */
 const tokenAliases = Object.fromEntries(
   fs
     .readdirSync(tokensSrc)
     .filter((file) => file.endsWith('.stylex.ts'))
-    .map((file) => [`@matix/tokens/${file.slice(0, -'.ts'.length)}`, [path.join(tokensSrc, file)]]),
+    .map((file) => [
+      `@matixui/tokens/${file.slice(0, -'.ts'.length)}`,
+      [path.join(tokensSrc, file)],
+    ]),
 );
 
 const aliases = {
   ...tokenAliases,
-  '@matix/core/*': [path.join(packagesRoot, 'core/src/*')],
+  '@matixui/core/*': [path.join(packagesRoot, 'core/src/*')],
 };
 
 function aliasTargets(importPath, aliasMap) {
@@ -57,7 +60,7 @@ function existingFile(candidate) {
 
 /**
  * StyleX's built-in `commonJS` resolver tries the bare specifier before any
- * alias, so `@matix/tokens/spacing.stylex` lands on `dist/spacing.stylex.js`
+ * alias, so `@matixui/tokens/spacing.stylex` lands on `dist/spacing.stylex.js`
  * whenever tokens are already built and on `src/spacing.stylex.ts` when they
  * are not. Variable names hash from that path, so the result depended on build
  * order. This resolver only knows relative paths and aliases.
@@ -75,9 +78,9 @@ function filePathResolver(importPath, sourceFilePath, aliasMap) {
 
 /**
  * Hash every workspace source file under the path it is published at. A
- * consumer's StyleX compiler resolves `@matix/tokens/colors.stylex` to
- * `node_modules/@matix/tokens/dist/colors.stylex.js` and hashes
- * `@matix/tokens:dist/colors.stylex.js`; the library must produce the same
+ * consumer's StyleX compiler resolves `@matixui/tokens/colors.stylex` to
+ * `node_modules/@matixui/tokens/dist/colors.stylex.js` and hashes
+ * `@matixui/tokens:dist/colors.stylex.js`; the library must produce the same
  * variable names or the consumer's `createTheme` targets nothing.
  */
 function getCanonicalFilePath(filePath) {

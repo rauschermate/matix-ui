@@ -1,4 +1,4 @@
-# @matix/tokens
+# @matixui/tokens
 
 Design tokens and themes for [matix/ui](https://github.com/rauschermate/matix-ui). The
 tokens are StyleX variables, so you can read them in your own styles and replace them
@@ -9,10 +9,10 @@ Docs: [matixui.com/guides/theming](https://matixui.com/guides/theming)
 ## Install
 
 ```bash
-bun add @matix/tokens @stylexjs/stylex
+bun add @matixui/tokens @stylexjs/stylex
 ```
 
-`@matix/components` and `@matix/charts` install this package for you. Add it yourself
+`@matixui/components` and `@matixui/charts` install this package for you. Add it yourself
 when your app code imports tokens.
 
 ## Use the tokens
@@ -21,8 +21,8 @@ Import each token group from its exact path, not from the barrel:
 
 ```ts
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const styles = stylex.create({
   panel: {
@@ -45,7 +45,7 @@ text colors follow. Put `createTheme()` calls in a `.stylex.ts` file.
 ```ts
 // brand.stylex.ts
 import * as stylex from '@stylexjs/stylex';
-import { seeds } from '@matix/tokens/seeds.stylex';
+import { seeds } from '@matixui/tokens/seeds.stylex';
 
 export const brand = stylex.createTheme(seeds, { primary: '#2563eb' });
 ```
@@ -59,8 +59,8 @@ Swiss is the default. The base tokens are the Swiss theme, so you install nothin
 Modern needs its stylesheet and its token overrides on the same element:
 
 ```tsx
-import '@matix/tokens/themes/modern.css';
-import { modernTokens } from '@matix/tokens/themes/modern.theme';
+import '@matixui/tokens/themes/modern.css';
+import { modernTokens } from '@matixui/tokens/themes/modern.theme';
 import * as stylex from '@stylexjs/stylex';
 
 <html lang="en" data-theme="modern" {...stylex.props(...modernTokens)}>
@@ -75,7 +75,7 @@ The tokens follow the `prefers-color-scheme` setting of the OS. For a manual tog
 import the appearance stylesheet once:
 
 ```tsx
-import '@matix/tokens/appearance.css';
+import '@matixui/tokens/appearance.css';
 ```
 
 Then put the class `dark` or `light` on `<html>`.

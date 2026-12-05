@@ -1,6 +1,6 @@
 'use client';
 
-import { RadarChart } from '@matix/charts/radar-chart';
+import { RadarChart } from '@matixui/charts/radar-chart';
 
 export function RadarChartDefault() {
   return (
@@ -13,7 +13,7 @@ export function RadarChartDefault() {
     />
   );
 }
-export const RadarChartDefaultCode = `import { RadarChart } from '@matix/charts/radar-chart';
+export const RadarChartDefaultCode = `import { RadarChart } from '@matixui/charts/radar-chart';
 
 <RadarChart
   categories={['Speed', 'Reliability', 'Comfort', 'Safety', 'Efficiency', 'Style']}

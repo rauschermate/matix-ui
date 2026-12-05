@@ -1,7 +1,7 @@
 'use client';
 
-import type { BarFill } from '@matix/charts/bar-chart';
-import { BarChart } from '@matix/charts/bar-chart';
+import type { BarFill } from '@matixui/charts/bar-chart';
+import { BarChart } from '@matixui/charts/bar-chart';
 import {
   barShapeControls,
   cartesianControls,
@@ -77,7 +77,7 @@ const jsxProps = `categories={categories}\n  ${renderSeriesJsx([
 function buildCode(values: ControlValues) {
   return buildChartCode({
     importName: 'BarChart',
-    importPath: '@matix/charts/bar-chart',
+    importPath: '@matixui/charts/bar-chart',
     datasetCode,
     jsxProps,
     controls,

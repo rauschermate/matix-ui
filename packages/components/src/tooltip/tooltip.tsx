@@ -2,7 +2,7 @@
 
 import { Tooltip as TooltipPrimitive } from '@base-ui/react/tooltip';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { useMatixConfig } from '@matix/core';
+import { useMatixConfig } from '@matixui/core';
 import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { styles, overlayAnimations } from './tooltip.styles';
 import { cx } from '../_utils/cx';

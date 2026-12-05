@@ -48,7 +48,7 @@ export function renderSeriesJsx(series: SeriesMeta[]): string {
 interface BuildChartCodeOptions {
   /** Component name, e.g. `'LineChart'`. */
   importName: string;
-  /** Subpath import used in the generated code, e.g. `'@matix/charts/line-chart'`. */
+  /** Subpath import used in the generated code, e.g. `'@matixui/charts/line-chart'`. */
   importPath: string;
   /** Dataset `const` declarations, rendered above the JSX. */
   datasetCode: string;

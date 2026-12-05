@@ -1,7 +1,7 @@
 'use client';
 
-import { Field } from '@matix/components/field';
-import { Input } from '@matix/components/input';
+import { Field } from '@matixui/components/field';
+import { Input } from '@matixui/components/input';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -14,8 +14,8 @@ export function FieldDefault() {
     </div>
   );
 }
-export const FieldDefaultCode = `import { Field } from '@matix/components/field';
-import { Input } from '@matix/components/input';
+export const FieldDefaultCode = `import { Field } from '@matixui/components/field';
+import { Input } from '@matixui/components/input';
 
 <Field label="Email" description="We'll never share your email.">
   <Input type="email" placeholder="you@example.com" />

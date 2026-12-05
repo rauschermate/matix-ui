@@ -37,7 +37,7 @@ function cssClassNames(css) {
   return new Set([...css.matchAll(/\.([mx][0-9a-z]+)(?![0-9a-z-])/g)].map((match) => match[1]));
 }
 
-const sheetImport = /^@import "@matix\/([a-z]+)\/globals\.css";\n/;
+const sheetImport = /^@import "@matixui\/([a-z]+)\/globals\.css";\n/;
 
 // Each sheet holds its own rules and imports the sheet below it; a consumer
 // bundler follows the imports, so the checks must too.
@@ -166,7 +166,7 @@ for (const packageName of packageNames) {
     }
   }
 
-  // A consumer's StyleX compiler hashes `@matix/tokens/<name>.stylex` from the
+  // A consumer's StyleX compiler hashes `@matixui/tokens/<name>.stylex` from the
   // dist path it resolves to. Every variable file must therefore publish at
   // `dist/<name>.js` under the subpath `./<name>` — nothing else matches the
   // names compiled into the library.

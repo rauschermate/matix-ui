@@ -23,55 +23,55 @@
   .dark,
   [data-appearance='dark'] {
     color-scheme: dark;
-    --x18q17oh: 0 1px 2px 0 rgba(0,0,0,0.40);
-    --x1e9iobt: 0 0 0 1px rgba(255,255,255,0.10), 0 1px 3px 0 rgba(0,0,0,0.55), 0 1px 2px -1px rgba(0,0,0,0.40);
-    --x1si5ae6: 0 4px 6px -1px rgba(0,0,0,0.55), 0 2px 4px -2px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
-    --xjvvjai: 0 10px 15px -3px rgba(0,0,0,0.60), 0 4px 6px -4px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
-    --xf5c7k4: 0 20px 25px -5px rgba(0,0,0,0.65), 0 8px 10px -6px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.06);
-    --x3yrkpn: 0 0 0 2px #09090b, 0 0 0 4px #fafafa;
-    --xs5mrms: 0 0 0 2px #09090b, 0 0 0 4px #f87171;
-    --x1y8bsnd: #3987e5;
-    --xq1qb25: #199e70;
-    --x1v0nwye: #c98500;
-    --x1ila5jh: #008300;
-    --xe0qkt5: #9085e9;
-    --x1jc46yq: #e66767;
-    --xfoupvj: #d55181;
-    --xnlv3r9: #d95926;
-    --x737ofx: #09090b;
-    --x1ae939i: #18181b;
-    --x1uypyoe: none;
-    --x1nez0fc: #27272a;
-    --x1cxu8i2: none;
-    --x8i9u6l: #fafafa;
-    --x1a34ofa: #f87171;
-    --x1u9w7uw: #4ade80;
-    --xnku8b5: #fbbf24;
-    --x1id3kk0: #60a5fa;
-    --x9pqqsj: #09090b;
-    --xj1gyp: #18181b;
-    --x1r3hbi2: #27272a;
-    --x97i976: #fafafa;
-    --x10ktfim: #fafafa;
-    --x1wjr7l5: #d4d4d8;
-    --x1hjjk7x: #a1a1aa;
-    --x8pm6av: #09090b;
-    --x159nwmh: color-mix(in oklab, var(--x8i9u6l) 88%, oklch(from var(--x8i9u6l) clamp(0, (0.80 - l) * infinity, 1) 0 h));
-    --xm5v3qv: oklch(from var(--x8i9u6l) calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h);
-    --x1aftfvp: color-mix(in oklab, var(--x8i9u6l) 78%, oklch(from var(--x8i9u6l) clamp(0, (0.80 - l) * infinity, 1) 0 h));
-    --x1acph7a: color-mix(in oklab, var(--x8i9u6l) 68%, oklch(from var(--x8i9u6l) clamp(0, (0.80 - l) * infinity, 1) 0 h));
-    --x1ii5zw5: color-mix(in oklab, var(--x1a34ofa) 88%, oklch(from var(--x1a34ofa) clamp(0, (0.80 - l) * infinity, 1) 0 h));
-    --xiodkgx: color-mix(in oklab, var(--x1a34ofa) 76%, oklch(from var(--x1a34ofa) clamp(0, (0.80 - l) * infinity, 1) 0 h));
-    --xgt7tmq: oklch(from var(--x1a34ofa) calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h);
-    --x1b9pezw: color-mix(in oklab, var(--x1a34ofa) 32%, #000000);
-    --x1mkgrks: color-mix(in oklab, var(--x1u9w7uw) 32%, #000000);
-    --x11fed68: color-mix(in oklab, var(--xnku8b5) 32%, #000000);
-    --x1o7g8ca: color-mix(in oklab, var(--x1id3kk0) 32%, #000000);
-    --xolth7b: #27272a;
-    --x175bp67: #18181b;
-    --xkajcw4: #52525b;
-    --x1t828li: #fafafa;
-    --x1ibf412: rgba(0,0,0,0.75);
+    --x1669fck: #09090b;
+    --xbalr7g: #18181b;
+    --xkkmvn6: #27272a;
+    --xinh5g3: #fafafa;
+    --x1e6po1v: #fafafa;
+    --xvbklo6: #d4d4d8;
+    --x1t2eqva: #a1a1aa;
+    --xriydhi: #09090b;
+    --x1rvrn4j: color-mix(in oklab, var(--x1es1im5) 88%, oklch(from var(--x1es1im5) clamp(0, (0.80 - l) * infinity, 1) 0 h));
+    --x7plwo4: oklch(from var(--x1es1im5) calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h);
+    --xf19xva: color-mix(in oklab, var(--x1es1im5) 78%, oklch(from var(--x1es1im5) clamp(0, (0.80 - l) * infinity, 1) 0 h));
+    --xmld6te: color-mix(in oklab, var(--x1es1im5) 68%, oklch(from var(--x1es1im5) clamp(0, (0.80 - l) * infinity, 1) 0 h));
+    --xrnrhnl: color-mix(in oklab, var(--xip1kuv) 88%, oklch(from var(--xip1kuv) clamp(0, (0.80 - l) * infinity, 1) 0 h));
+    --x1jxn12t: color-mix(in oklab, var(--xip1kuv) 76%, oklch(from var(--xip1kuv) clamp(0, (0.80 - l) * infinity, 1) 0 h));
+    --x14a5r9z: oklch(from var(--xip1kuv) calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h);
+    --x1p3sz3h: color-mix(in oklab, var(--xip1kuv) 32%, #000000);
+    --xy0xhyw: color-mix(in oklab, var(--x1qai9xm) 32%, #000000);
+    --x162687j: color-mix(in oklab, var(--x1dsajqd) 32%, #000000);
+    --x1gye64j: color-mix(in oklab, var(--x89poim) 32%, #000000);
+    --xpnw46n: #27272a;
+    --x1pzxhse: #18181b;
+    --x1tlcyg9: #52525b;
+    --xv7nz3f: #fafafa;
+    --x45o336: rgba(0,0,0,0.75);
+    --x1ciywe8: #09090b;
+    --x16758c2: #18181b;
+    --xjqdbvh: none;
+    --xpqa7ww: #27272a;
+    --xeq9nbd: none;
+    --x1es1im5: #fafafa;
+    --xip1kuv: #f87171;
+    --x1qai9xm: #4ade80;
+    --x1dsajqd: #fbbf24;
+    --x89poim: #60a5fa;
+    --x1m5fxcp: 0 1px 2px 0 rgba(0,0,0,0.40);
+    --x1sqbjhd: 0 0 0 1px rgba(255,255,255,0.10), 0 1px 3px 0 rgba(0,0,0,0.55), 0 1px 2px -1px rgba(0,0,0,0.40);
+    --x142s7xs: 0 4px 6px -1px rgba(0,0,0,0.55), 0 2px 4px -2px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04);
+    --x7x34zd: 0 10px 15px -3px rgba(0,0,0,0.60), 0 4px 6px -4px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+    --x1h2fjs0: 0 20px 25px -5px rgba(0,0,0,0.65), 0 8px 10px -6px rgba(0,0,0,0.50), inset 0 1px 0 rgba(255,255,255,0.06);
+    --xkvtd3e: 0 0 0 2px #09090b, 0 0 0 4px #fafafa;
+    --xah03y6: 0 0 0 2px #09090b, 0 0 0 4px #f87171;
+    --x8wqhhe: #3987e5;
+    --x11ch0vf: #199e70;
+    --x1dc79qs: #c98500;
+    --x17aounw: #008300;
+    --xv0zyvj: #9085e9;
+    --x36w7ho: #e66767;
+    --x1u595r7: #d55181;
+    --xgotsj7: #d95926;
   }
 
   :root.light,
@@ -79,431 +79,431 @@
   .light,
   [data-appearance='light'] {
     color-scheme: light;
-    --x18q17oh: 0 1px 2px 0 rgba(0,0,0,0.06);
-    --x1e9iobt: 0 1px 3px 0 rgba(0,0,0,0.10), 0 1px 2px -1px rgba(0,0,0,0.06);
-    --x1si5ae6: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
-    --xjvvjai: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
-    --xf5c7k4: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
-    --x3yrkpn: 0 0 0 2px #ffffff, 0 0 0 4px #18181b;
-    --xs5mrms: 0 0 0 2px #ffffff, 0 0 0 4px #c41c1c;
-    --x1y8bsnd: #2a78d6;
-    --xq1qb25: #1baf7a;
-    --x1v0nwye: #eda100;
-    --x1ila5jh: #008300;
-    --xe0qkt5: #4a3aa7;
-    --x1jc46yq: #e34948;
-    --xfoupvj: #e87ba4;
-    --xnlv3r9: #eb6834;
-    --x737ofx: #ffffff;
-    --x1ae939i: #f4f4f5;
-    --x1uypyoe: none;
-    --x1nez0fc: #e4e4e7;
-    --x1cxu8i2: none;
-    --x8i9u6l: #18181b;
-    --x1a34ofa: #c41c1c;
-    --x1u9w7uw: #166534;
-    --xnku8b5: #92400e;
-    --x1id3kk0: #1e40af;
-    --x9pqqsj: #ffffff;
-    --xj1gyp: #f4f4f5;
-    --x1r3hbi2: #e4e4e7;
-    --x97i976: #09090b;
-    --x10ktfim: #09090b;
-    --x1wjr7l5: #3f3f46;
-    --x1hjjk7x: #71717a;
-    --x8pm6av: #fafafa;
-    --x159nwmh: color-mix(in oklab, var(--x8i9u6l) 88%, oklch(from var(--x8i9u6l) clamp(0, (0.35 - l) * infinity, 1) 0 h));
-    --xm5v3qv: oklch(from var(--x8i9u6l) calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h);
-    --x1aftfvp: color-mix(in oklab, var(--x8i9u6l) 78%, oklch(from var(--x8i9u6l) clamp(0, (0.35 - l) * infinity, 1) 0 h));
-    --x1acph7a: color-mix(in oklab, var(--x8i9u6l) 68%, oklch(from var(--x8i9u6l) clamp(0, (0.35 - l) * infinity, 1) 0 h));
-    --x1ii5zw5: color-mix(in oklab, var(--x1a34ofa) 88%, oklch(from var(--x1a34ofa) clamp(0, (0.35 - l) * infinity, 1) 0 h));
-    --xiodkgx: color-mix(in oklab, var(--x1a34ofa) 76%, oklch(from var(--x1a34ofa) clamp(0, (0.35 - l) * infinity, 1) 0 h));
-    --xgt7tmq: oklch(from var(--x1a34ofa) calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h);
-    --x1b9pezw: color-mix(in oklab, var(--x1a34ofa) 8%, #ffffff);
-    --x1mkgrks: color-mix(in oklab, var(--x1u9w7uw) 8%, #ffffff);
-    --x11fed68: color-mix(in oklab, var(--xnku8b5) 8%, #ffffff);
-    --x1o7g8ca: color-mix(in oklab, var(--x1id3kk0) 8%, #ffffff);
-    --xolth7b: #e4e4e7;
-    --x175bp67: #f4f4f5;
-    --xkajcw4: #a1a1aa;
-    --x1t828li: #18181b;
-    --x1ibf412: rgba(0,0,0,0.5);
+    --x1669fck: #ffffff;
+    --xbalr7g: #f4f4f5;
+    --xkkmvn6: #e4e4e7;
+    --xinh5g3: #09090b;
+    --x1e6po1v: #09090b;
+    --xvbklo6: #3f3f46;
+    --x1t2eqva: #71717a;
+    --xriydhi: #fafafa;
+    --x1rvrn4j: color-mix(in oklab, var(--x1es1im5) 88%, oklch(from var(--x1es1im5) clamp(0, (0.35 - l) * infinity, 1) 0 h));
+    --x7plwo4: oklch(from var(--x1es1im5) calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h);
+    --xf19xva: color-mix(in oklab, var(--x1es1im5) 78%, oklch(from var(--x1es1im5) clamp(0, (0.35 - l) * infinity, 1) 0 h));
+    --xmld6te: color-mix(in oklab, var(--x1es1im5) 68%, oklch(from var(--x1es1im5) clamp(0, (0.35 - l) * infinity, 1) 0 h));
+    --xrnrhnl: color-mix(in oklab, var(--xip1kuv) 88%, oklch(from var(--xip1kuv) clamp(0, (0.35 - l) * infinity, 1) 0 h));
+    --x1jxn12t: color-mix(in oklab, var(--xip1kuv) 76%, oklch(from var(--xip1kuv) clamp(0, (0.35 - l) * infinity, 1) 0 h));
+    --x14a5r9z: oklch(from var(--xip1kuv) calc(0.145 + clamp(0, (0.58 - l) * infinity, 1) * 0.84) 0 h);
+    --x1p3sz3h: color-mix(in oklab, var(--xip1kuv) 8%, #ffffff);
+    --xy0xhyw: color-mix(in oklab, var(--x1qai9xm) 8%, #ffffff);
+    --x162687j: color-mix(in oklab, var(--x1dsajqd) 8%, #ffffff);
+    --x1gye64j: color-mix(in oklab, var(--x89poim) 8%, #ffffff);
+    --xpnw46n: #e4e4e7;
+    --x1pzxhse: #f4f4f5;
+    --x1tlcyg9: #a1a1aa;
+    --xv7nz3f: #18181b;
+    --x45o336: rgba(0,0,0,0.5);
+    --x1ciywe8: #ffffff;
+    --x16758c2: #f4f4f5;
+    --xjqdbvh: none;
+    --xpqa7ww: #e4e4e7;
+    --xeq9nbd: none;
+    --x1es1im5: #18181b;
+    --xip1kuv: #c41c1c;
+    --x1qai9xm: #166534;
+    --x1dsajqd: #92400e;
+    --x89poim: #1e40af;
+    --x1m5fxcp: 0 1px 2px 0 rgba(0,0,0,0.06);
+    --x1sqbjhd: 0 1px 3px 0 rgba(0,0,0,0.10), 0 1px 2px -1px rgba(0,0,0,0.06);
+    --x142s7xs: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
+    --x7x34zd: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.05);
+    --x1h2fjs0: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+    --xkvtd3e: 0 0 0 2px #ffffff, 0 0 0 4px #18181b;
+    --xah03y6: 0 0 0 2px #ffffff, 0 0 0 4px #c41c1c;
+    --x8wqhhe: #2a78d6;
+    --x11ch0vf: #1baf7a;
+    --x1dc79qs: #eda100;
+    --x17aounw: #008300;
+    --xv0zyvj: #4a3aa7;
+    --x36w7ho: #e34948;
+    --x1u595r7: #e87ba4;
+    --xgotsj7: #eb6834;
   }
 
-  .dark .xdzi27r.xdzi27r,
-  [data-appearance='dark'] .xdzi27r.xdzi27r,
-  .xdzi27r.xdzi27r.dark,
-  .xdzi27r.xdzi27r[data-appearance='dark'],
-  .xdzi27r.xdzi27r.dark:root,
-  .xdzi27r.xdzi27r[data-appearance='dark']:root {
-    --x1y8bsnd: #3987e5;
-    --xq1qb25: #199e70;
-    --x1v0nwye: #c98500;
-    --xe0qkt5: #9085e9;
-    --x1jc46yq: #e66767;
-    --xfoupvj: #d55181;
-    --xnlv3r9: #d95926;
+  .dark .xdz4l1t.xdz4l1t,
+  [data-appearance='dark'] .xdz4l1t.xdz4l1t,
+  .xdz4l1t.xdz4l1t.dark,
+  .xdz4l1t.xdz4l1t[data-appearance='dark'],
+  .xdz4l1t.xdz4l1t.dark:root,
+  .xdz4l1t.xdz4l1t[data-appearance='dark']:root {
+    --x1669fck: #272a3c;
+    --x1e6po1v: #eef0f7;
+    --x1t2eqva: #9ca3b8;
+    --x7plwo4: #1a1c24;
+    --x45o336: color-mix(in srgb, #000000 55%, transparent);
+    --x1rvrn4j: #818cf8;
+    --xmld6te: color-mix(in oklab, #818cf8 76%, var(--mtx-skeu-shift));
+    --xf19xva: color-mix(in oklab, #818cf8 88%, var(--mtx-skeu-shift));
   }
 
-  .light .xdzi27r.xdzi27r,
-  [data-appearance='light'] .xdzi27r.xdzi27r,
-  .xdzi27r.xdzi27r.light,
-  .xdzi27r.xdzi27r[data-appearance='light'],
-  .xdzi27r.xdzi27r.light:root,
-  .xdzi27r.xdzi27r[data-appearance='light']:root {
-    --x1y8bsnd: #2a78d6;
-    --xq1qb25: #1baf7a;
-    --x1v0nwye: #eda100;
-    --xe0qkt5: #4a3aa7;
-    --x1jc46yq: #e34948;
-    --xfoupvj: #e87ba4;
-    --xnlv3r9: #eb6834;
+  .light .xdz4l1t.xdz4l1t,
+  [data-appearance='light'] .xdz4l1t.xdz4l1t,
+  .xdz4l1t.xdz4l1t.light,
+  .xdz4l1t.xdz4l1t[data-appearance='light'],
+  .xdz4l1t.xdz4l1t.light:root,
+  .xdz4l1t.xdz4l1t[data-appearance='light']:root {
+    --x1669fck: #e6e9f0;
+    --x1e6po1v: #2d3142;
+    --x1t2eqva: #6c7293;
+    --x7plwo4: #ffffff;
+    --x45o336: color-mix(in srgb, #2d3142 35%, transparent);
+    --x1rvrn4j: #5a67d8;
+    --xmld6te: color-mix(in oklab, #5a67d8 76%, var(--mtx-skeu-shift));
+    --xf19xva: color-mix(in oklab, #5a67d8 88%, var(--mtx-skeu-shift));
   }
 
-  .dark .xqdnpwo.xqdnpwo,
-  [data-appearance='dark'] .xqdnpwo.xqdnpwo,
-  .xqdnpwo.xqdnpwo.dark,
-  .xqdnpwo.xqdnpwo[data-appearance='dark'],
-  .xqdnpwo.xqdnpwo.dark:root,
-  .xqdnpwo.xqdnpwo[data-appearance='dark']:root {
-    --x737ofx: #09090b;
-    --x1ae939i: #18181b;
-    --x1nez0fc: #27272a;
+  .dark .x1rmndfr.x1rmndfr,
+  [data-appearance='dark'] .x1rmndfr.x1rmndfr,
+  .x1rmndfr.x1rmndfr.dark,
+  .x1rmndfr.x1rmndfr[data-appearance='dark'],
+  .x1rmndfr.x1rmndfr.dark:root,
+  .x1rmndfr.x1rmndfr[data-appearance='dark']:root {
+    --x1669fck: #2c1d14;
+    --xbalr7g: #22150e;
+    --xpnw46n: rgba(255, 220, 190, 0.08);
+    --x1e6po1v: #f7ead9;
+    --x1t2eqva: #bda28c;
+    --x7plwo4: #1a0e07;
+    --x45o336: rgba(0, 0, 0, 0.6);
+    --x1rvrn4j: #e88564;
+    --xmld6te: #d4724f;
+    --xf19xva: #ee9778;
   }
 
-  .light .xqdnpwo.xqdnpwo,
-  [data-appearance='light'] .xqdnpwo.xqdnpwo,
-  .xqdnpwo.xqdnpwo.light,
-  .xqdnpwo.xqdnpwo[data-appearance='light'],
-  .xqdnpwo.xqdnpwo.light:root,
-  .xqdnpwo.xqdnpwo[data-appearance='light']:root {
-    --x737ofx: #ffffff;
-    --x1ae939i: #f4f4f5;
-    --x1nez0fc: #e4e4e7;
+  .light .x1rmndfr.x1rmndfr,
+  [data-appearance='light'] .x1rmndfr.x1rmndfr,
+  .x1rmndfr.x1rmndfr.light,
+  .x1rmndfr.x1rmndfr[data-appearance='light'],
+  .x1rmndfr.x1rmndfr.light:root,
+  .x1rmndfr.x1rmndfr[data-appearance='light']:root {
+    --x1669fck: #f5ece1;
+    --xbalr7g: #ebdfd0;
+    --xpnw46n: rgba(120, 70, 45, 0.18);
+    --x1e6po1v: #3a2a1f;
+    --x1t2eqva: #7a5e4d;
+    --x7plwo4: #ffffff;
+    --x45o336: rgba(58, 42, 31, 0.4);
+    --x1rvrn4j: #c96a4e;
+    --xmld6te: #b35a40;
+    --xf19xva: #d57a5f;
   }
 
-  .dark .x1pn5257.x1pn5257,
-  [data-appearance='dark'] .x1pn5257.x1pn5257,
-  .x1pn5257.x1pn5257.dark,
-  .x1pn5257.x1pn5257[data-appearance='dark'],
-  .x1pn5257.x1pn5257.dark:root,
-  .x1pn5257.x1pn5257[data-appearance='dark']:root {
-    --x737ofx: #18181b;
-    --x1ae939i: #111114;
-    --x1nez0fc: rgba(255, 255, 255, 0.1);
-    --xlp446f: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
-    --x1cxu8i2: 0 1px 2px 0 rgba(0, 0, 0, 0.32), 0 0 1px 0.5px rgba(255, 255, 255, 0.06);
+  .dark .x16d3xjv.x16d3xjv,
+  [data-appearance='dark'] .x16d3xjv.x16d3xjv,
+  .x16d3xjv.x16d3xjv.dark,
+  .x16d3xjv.x16d3xjv[data-appearance='dark'],
+  .x16d3xjv.x16d3xjv.dark:root,
+  .x16d3xjv.x16d3xjv[data-appearance='dark']:root {
+    --x1669fck: #1c1c1e;
+    --xbalr7g: #2c2c2e;
+    --xpnw46n: rgba(255, 255, 255, 0.08);
+    --x1e6po1v: #f5f5f7;
+    --x1t2eqva: #98989d;
+    --x45o336: rgba(0, 0, 0, 0.4);
+    --x1rvrn4j: #0a84ff;
+    --xmld6te: #64b5f6;
+    --xf19xva: #409cff;
   }
 
-  .light .x1pn5257.x1pn5257,
-  [data-appearance='light'] .x1pn5257.x1pn5257,
-  .x1pn5257.x1pn5257.light,
-  .x1pn5257.x1pn5257[data-appearance='light'],
-  .x1pn5257.x1pn5257.light:root,
-  .x1pn5257.x1pn5257[data-appearance='light']:root {
-    --x737ofx: #ffffff;
-    --x1ae939i: #f4f4f5;
-    --x1nez0fc: rgba(10, 10, 10, 0.1);
-    --xlp446f: inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
-    --x1cxu8i2: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 0 1px 0.5px rgba(0, 0, 0, 0.06);
+  .light .x16d3xjv.x16d3xjv,
+  [data-appearance='light'] .x16d3xjv.x16d3xjv,
+  .x16d3xjv.x16d3xjv.light,
+  .x16d3xjv.x16d3xjv[data-appearance='light'],
+  .x16d3xjv.x16d3xjv.light:root,
+  .x16d3xjv.x16d3xjv[data-appearance='light']:root {
+    --x1669fck: #f5f5f7;
+    --xbalr7g: #ebebed;
+    --xpnw46n: rgba(0, 0, 0, 0.08);
+    --x1e6po1v: #1d1d1f;
+    --x1t2eqva: #6e6e73;
+    --x45o336: rgba(0, 0, 0, 0.2);
+    --x1rvrn4j: #0071e3;
+    --xmld6te: #006edb;
+    --xf19xva: #0077ed;
   }
 
-  .dark .x152zm7q.x152zm7q,
-  [data-appearance='dark'] .x152zm7q.x152zm7q,
-  .x152zm7q.x152zm7q.dark,
-  .x152zm7q.x152zm7q[data-appearance='dark'],
-  .x152zm7q.x152zm7q.dark:root,
-  .x152zm7q.x152zm7q[data-appearance='dark']:root {
-    --x737ofx: linear-gradient(180deg, #3d2a20 0%, #261810 100%);
-    --x1ae939i: linear-gradient(180deg, #34241b 0%, #1f130c 100%);
-    --x1nez0fc: rgba(255, 220, 190, 0.08);
-    --xlp446f: inset 0 2px 3px rgba(255, 200, 160, 0.12), inset 0 -3px 4px rgba(0, 0, 0, 0.5);
-    --x1cxu8i2: 0 12px 24px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 2px 3px rgba(255, 200, 160, 0.12), inset 0 -3px 4px rgba(0, 0, 0, 0.5);
+  .dark .x1yvkbhe.x1yvkbhe,
+  [data-appearance='dark'] .x1yvkbhe.x1yvkbhe,
+  .x1yvkbhe.x1yvkbhe.dark,
+  .x1yvkbhe.x1yvkbhe[data-appearance='dark'],
+  .x1yvkbhe.x1yvkbhe.dark:root,
+  .x1yvkbhe.x1yvkbhe[data-appearance='dark']:root {
+    --x1669fck: #09090b;
+    --xbalr7g: #131316;
+    --xpnw46n: #27272a;
+    --x1e6po1v: #f4f4f5;
+    --x1t2eqva: #9f9fa9;
+    --x7plwo4: #09090b;
+    --x1rvrn4j: #fafafa;
+    --xmld6te: #fafafa;
+    --xf19xva: #fafafa;
   }
 
-  .light .x152zm7q.x152zm7q,
-  [data-appearance='light'] .x152zm7q.x152zm7q,
-  .x152zm7q.x152zm7q.light,
-  .x152zm7q.x152zm7q[data-appearance='light'],
-  .x152zm7q.x152zm7q.light:root,
-  .x152zm7q.x152zm7q[data-appearance='light']:root {
-    --x737ofx: linear-gradient(180deg, #fbf3e9 0%, #efe2d1 100%);
-    --x1ae939i: linear-gradient(180deg, #f4e8d8 0%, #e7d6c0 100%);
-    --x1nez0fc: rgba(120, 70, 45, 0.22);
-    --xlp446f: inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 4px rgba(120, 70, 45, 0.18);
-    --x1cxu8i2: 0 10px 22px rgba(168, 110, 78, 0.32), 0 3px 6px rgba(168, 110, 78, 0.18), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 4px rgba(120, 70, 45, 0.18);
+  .light .x1yvkbhe.x1yvkbhe,
+  [data-appearance='light'] .x1yvkbhe.x1yvkbhe,
+  .x1yvkbhe.x1yvkbhe.light,
+  .x1yvkbhe.x1yvkbhe[data-appearance='light'],
+  .x1yvkbhe.x1yvkbhe.light:root,
+  .x1yvkbhe.x1yvkbhe[data-appearance='light']:root {
+    --x1669fck: #fafafa;
+    --xbalr7g: #f4f4f5;
+    --xpnw46n: #e4e4e7;
+    --x1e6po1v: #09090b;
+    --x1t2eqva: #71717b;
+    --x7plwo4: #fafafa;
+    --x1rvrn4j: #18181b;
+    --xmld6te: #18181b;
+    --xf19xva: #18181b;
   }
 
-  .dark .x18k489t.x18k489t,
-  [data-appearance='dark'] .x18k489t.x18k489t,
-  .x18k489t.x18k489t.dark,
-  .x18k489t.x18k489t[data-appearance='dark'],
-  .x18k489t.x18k489t.dark:root,
-  .x18k489t.x18k489t[data-appearance='dark']:root {
-    --x737ofx: rgba(28, 28, 30, 0.52);
-    --x1ae939i: rgba(44, 44, 46, 0.4);
-    --x1uypyoe: blur(14px) saturate(1.25);
-    --x1nez0fc: rgba(255, 255, 255, 0.12);
-    --xlp446f: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-    --x1cxu8i2: 0 10px 40px rgba(0, 0, 0, 0.35);
+  .dark .x1ic1tba.x1ic1tba,
+  [data-appearance='dark'] .x1ic1tba.x1ic1tba,
+  .x1ic1tba.x1ic1tba.dark,
+  .x1ic1tba.x1ic1tba[data-appearance='dark'],
+  .x1ic1tba.x1ic1tba.dark:root,
+  .x1ic1tba.x1ic1tba[data-appearance='dark']:root {
+    --x1669fck: #09090b;
+    --xbalr7g: #18181b;
+    --xpnw46n: #27272a;
+    --x1e6po1v: #fafafa;
+    --x1t2eqva: #a1a1aa;
+    --x7plwo4: #09090b;
+    --x1rvrn4j: #fafafa;
+    --xmld6te: #d4d4d8;
+    --xf19xva: #e4e4e7;
   }
 
-  .light .x18k489t.x18k489t,
-  [data-appearance='light'] .x18k489t.x18k489t,
-  .x18k489t.x18k489t.light,
-  .x18k489t.x18k489t[data-appearance='light'],
-  .x18k489t.x18k489t.light:root,
-  .x18k489t.x18k489t[data-appearance='light']:root {
-    --x737ofx: rgba(255, 255, 255, 0.45);
-    --x1ae939i: rgba(255, 255, 255, 0.3);
-    --x1uypyoe: blur(10px) saturate(1.25);
-    --x1nez0fc: rgba(255, 255, 255, 0.5);
-    --xlp446f: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
-    --x1cxu8i2: 0 10px 40px rgba(0, 0, 0, 0.1);
+  .light .x1ic1tba.x1ic1tba,
+  [data-appearance='light'] .x1ic1tba.x1ic1tba,
+  .x1ic1tba.x1ic1tba.light,
+  .x1ic1tba.x1ic1tba[data-appearance='light'],
+  .x1ic1tba.x1ic1tba.light:root,
+  .x1ic1tba.x1ic1tba[data-appearance='light']:root {
+    --x1669fck: #ffffff;
+    --xbalr7g: #f4f4f5;
+    --xpnw46n: #e4e4e7;
+    --x1e6po1v: #09090b;
+    --x1t2eqva: #71717a;
+    --x7plwo4: #fafafa;
+    --x1rvrn4j: #18181b;
+    --xmld6te: #52525b;
+    --xf19xva: #3f3f46;
   }
 
-  .dark .x1ijo9dh.x1ijo9dh,
-  [data-appearance='dark'] .x1ijo9dh.x1ijo9dh,
-  .x1ijo9dh.x1ijo9dh.dark,
-  .x1ijo9dh.x1ijo9dh[data-appearance='dark'],
-  .x1ijo9dh.x1ijo9dh.dark:root,
-  .x1ijo9dh.x1ijo9dh[data-appearance='dark']:root {
-    --x9pqqsj: #272a3c;
-    --x10ktfim: #eef0f7;
-    --x1hjjk7x: #9ca3b8;
-    --xm5v3qv: #1a1c24;
-    --x1ibf412: color-mix(in srgb, #000000 55%, transparent);
-    --x159nwmh: #818cf8;
-    --x1acph7a: color-mix(in oklab, #818cf8 76%, var(--mtx-skeu-shift));
-    --x1aftfvp: color-mix(in oklab, #818cf8 88%, var(--mtx-skeu-shift));
+  .dark .xbu4qf3.xbu4qf3,
+  [data-appearance='dark'] .xbu4qf3.xbu4qf3,
+  .xbu4qf3.xbu4qf3.dark,
+  .xbu4qf3.xbu4qf3[data-appearance='dark'],
+  .xbu4qf3.xbu4qf3.dark:root,
+  .xbu4qf3.xbu4qf3[data-appearance='dark']:root {
+    --x1ciywe8: #09090b;
+    --x16758c2: #18181b;
+    --xpqa7ww: #27272a;
   }
 
-  .light .x1ijo9dh.x1ijo9dh,
-  [data-appearance='light'] .x1ijo9dh.x1ijo9dh,
-  .x1ijo9dh.x1ijo9dh.light,
-  .x1ijo9dh.x1ijo9dh[data-appearance='light'],
-  .x1ijo9dh.x1ijo9dh.light:root,
-  .x1ijo9dh.x1ijo9dh[data-appearance='light']:root {
-    --x9pqqsj: #e6e9f0;
-    --x10ktfim: #2d3142;
-    --x1hjjk7x: #6c7293;
-    --xm5v3qv: #ffffff;
-    --x1ibf412: color-mix(in srgb, #2d3142 35%, transparent);
-    --x159nwmh: #5a67d8;
-    --x1acph7a: color-mix(in oklab, #5a67d8 76%, var(--mtx-skeu-shift));
-    --x1aftfvp: color-mix(in oklab, #5a67d8 88%, var(--mtx-skeu-shift));
+  .light .xbu4qf3.xbu4qf3,
+  [data-appearance='light'] .xbu4qf3.xbu4qf3,
+  .xbu4qf3.xbu4qf3.light,
+  .xbu4qf3.xbu4qf3[data-appearance='light'],
+  .xbu4qf3.xbu4qf3.light:root,
+  .xbu4qf3.xbu4qf3[data-appearance='light']:root {
+    --x1ciywe8: #ffffff;
+    --x16758c2: #f4f4f5;
+    --xpqa7ww: #e4e4e7;
   }
 
-  .dark .xsnxqc3.xsnxqc3,
-  [data-appearance='dark'] .xsnxqc3.xsnxqc3,
-  .xsnxqc3.xsnxqc3.dark,
-  .xsnxqc3.xsnxqc3[data-appearance='dark'],
-  .xsnxqc3.xsnxqc3.dark:root,
-  .xsnxqc3.xsnxqc3[data-appearance='dark']:root {
-    --x9pqqsj: #2c1d14;
-    --xj1gyp: #22150e;
-    --xolth7b: rgba(255, 220, 190, 0.08);
-    --x10ktfim: #f7ead9;
-    --x1hjjk7x: #bda28c;
-    --xm5v3qv: #1a0e07;
-    --x1ibf412: rgba(0, 0, 0, 0.6);
-    --x159nwmh: #e88564;
-    --x1acph7a: #d4724f;
-    --x1aftfvp: #ee9778;
+  .dark .x1677yat.x1677yat,
+  [data-appearance='dark'] .x1677yat.x1677yat,
+  .x1677yat.x1677yat.dark,
+  .x1677yat.x1677yat[data-appearance='dark'],
+  .x1677yat.x1677yat.dark:root,
+  .x1677yat.x1677yat[data-appearance='dark']:root {
+    --x1ciywe8: #18181b;
+    --x16758c2: #111114;
+    --xpqa7ww: rgba(255, 255, 255, 0.1);
+    --x1vv8nob: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    --xeq9nbd: 0 1px 2px 0 rgba(0, 0, 0, 0.32), 0 0 1px 0.5px rgba(255, 255, 255, 0.06);
   }
 
-  .light .xsnxqc3.xsnxqc3,
-  [data-appearance='light'] .xsnxqc3.xsnxqc3,
-  .xsnxqc3.xsnxqc3.light,
-  .xsnxqc3.xsnxqc3[data-appearance='light'],
-  .xsnxqc3.xsnxqc3.light:root,
-  .xsnxqc3.xsnxqc3[data-appearance='light']:root {
-    --x9pqqsj: #f5ece1;
-    --xj1gyp: #ebdfd0;
-    --xolth7b: rgba(120, 70, 45, 0.18);
-    --x10ktfim: #3a2a1f;
-    --x1hjjk7x: #7a5e4d;
-    --xm5v3qv: #ffffff;
-    --x1ibf412: rgba(58, 42, 31, 0.4);
-    --x159nwmh: #c96a4e;
-    --x1acph7a: #b35a40;
-    --x1aftfvp: #d57a5f;
+  .light .x1677yat.x1677yat,
+  [data-appearance='light'] .x1677yat.x1677yat,
+  .x1677yat.x1677yat.light,
+  .x1677yat.x1677yat[data-appearance='light'],
+  .x1677yat.x1677yat.light:root,
+  .x1677yat.x1677yat[data-appearance='light']:root {
+    --x1ciywe8: #ffffff;
+    --x16758c2: #f4f4f5;
+    --xpqa7ww: rgba(10, 10, 10, 0.1);
+    --x1vv8nob: inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+    --xeq9nbd: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 0 1px 0.5px rgba(0, 0, 0, 0.06);
   }
 
-  .dark .x1w9l35a.x1w9l35a,
-  [data-appearance='dark'] .x1w9l35a.x1w9l35a,
-  .x1w9l35a.x1w9l35a.dark,
-  .x1w9l35a.x1w9l35a[data-appearance='dark'],
-  .x1w9l35a.x1w9l35a.dark:root,
-  .x1w9l35a.x1w9l35a[data-appearance='dark']:root {
-    --x9pqqsj: #1c1c1e;
-    --xj1gyp: #2c2c2e;
-    --xolth7b: rgba(255, 255, 255, 0.08);
-    --x10ktfim: #f5f5f7;
-    --x1hjjk7x: #98989d;
-    --x1ibf412: rgba(0, 0, 0, 0.4);
-    --x159nwmh: #0a84ff;
-    --x1acph7a: #64b5f6;
-    --x1aftfvp: #409cff;
+  .dark .x16920ck.x16920ck,
+  [data-appearance='dark'] .x16920ck.x16920ck,
+  .x16920ck.x16920ck.dark,
+  .x16920ck.x16920ck[data-appearance='dark'],
+  .x16920ck.x16920ck.dark:root,
+  .x16920ck.x16920ck[data-appearance='dark']:root {
+    --x1ciywe8: linear-gradient(180deg, #3d2a20 0%, #261810 100%);
+    --x16758c2: linear-gradient(180deg, #34241b 0%, #1f130c 100%);
+    --xpqa7ww: rgba(255, 220, 190, 0.08);
+    --x1vv8nob: inset 0 2px 3px rgba(255, 200, 160, 0.12), inset 0 -3px 4px rgba(0, 0, 0, 0.5);
+    --xeq9nbd: 0 12px 24px rgba(0, 0, 0, 0.55), 0 3px 6px rgba(0, 0, 0, 0.4), inset 0 2px 3px rgba(255, 200, 160, 0.12), inset 0 -3px 4px rgba(0, 0, 0, 0.5);
   }
 
-  .light .x1w9l35a.x1w9l35a,
-  [data-appearance='light'] .x1w9l35a.x1w9l35a,
-  .x1w9l35a.x1w9l35a.light,
-  .x1w9l35a.x1w9l35a[data-appearance='light'],
-  .x1w9l35a.x1w9l35a.light:root,
-  .x1w9l35a.x1w9l35a[data-appearance='light']:root {
-    --x9pqqsj: #f5f5f7;
-    --xj1gyp: #ebebed;
-    --xolth7b: rgba(0, 0, 0, 0.08);
-    --x10ktfim: #1d1d1f;
-    --x1hjjk7x: #6e6e73;
-    --x1ibf412: rgba(0, 0, 0, 0.2);
-    --x159nwmh: #0071e3;
-    --x1acph7a: #006edb;
-    --x1aftfvp: #0077ed;
+  .light .x16920ck.x16920ck,
+  [data-appearance='light'] .x16920ck.x16920ck,
+  .x16920ck.x16920ck.light,
+  .x16920ck.x16920ck[data-appearance='light'],
+  .x16920ck.x16920ck.light:root,
+  .x16920ck.x16920ck[data-appearance='light']:root {
+    --x1ciywe8: linear-gradient(180deg, #fbf3e9 0%, #efe2d1 100%);
+    --x16758c2: linear-gradient(180deg, #f4e8d8 0%, #e7d6c0 100%);
+    --xpqa7ww: rgba(120, 70, 45, 0.22);
+    --x1vv8nob: inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 4px rgba(120, 70, 45, 0.18);
+    --xeq9nbd: 0 10px 22px rgba(168, 110, 78, 0.32), 0 3px 6px rgba(168, 110, 78, 0.18), inset 0 2px 3px rgba(255, 255, 255, 0.6), inset 0 -3px 4px rgba(120, 70, 45, 0.18);
   }
 
-  .dark .x9c00s6.x9c00s6,
-  [data-appearance='dark'] .x9c00s6.x9c00s6,
-  .x9c00s6.x9c00s6.dark,
-  .x9c00s6.x9c00s6[data-appearance='dark'],
-  .x9c00s6.x9c00s6.dark:root,
-  .x9c00s6.x9c00s6[data-appearance='dark']:root {
-    --x9pqqsj: #09090b;
-    --xj1gyp: #131316;
-    --xolth7b: #27272a;
-    --x10ktfim: #f4f4f5;
-    --x1hjjk7x: #9f9fa9;
-    --xm5v3qv: #09090b;
-    --x159nwmh: #fafafa;
-    --x1acph7a: #fafafa;
-    --x1aftfvp: #fafafa;
+  .dark .x1l5tv87.x1l5tv87,
+  [data-appearance='dark'] .x1l5tv87.x1l5tv87,
+  .x1l5tv87.x1l5tv87.dark,
+  .x1l5tv87.x1l5tv87[data-appearance='dark'],
+  .x1l5tv87.x1l5tv87.dark:root,
+  .x1l5tv87.x1l5tv87[data-appearance='dark']:root {
+    --x1ciywe8: rgba(28, 28, 30, 0.52);
+    --x16758c2: rgba(44, 44, 46, 0.4);
+    --xjqdbvh: blur(14px) saturate(1.25);
+    --xpqa7ww: rgba(255, 255, 255, 0.12);
+    --x1vv8nob: inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --xeq9nbd: 0 10px 40px rgba(0, 0, 0, 0.35);
   }
 
-  .light .x9c00s6.x9c00s6,
-  [data-appearance='light'] .x9c00s6.x9c00s6,
-  .x9c00s6.x9c00s6.light,
-  .x9c00s6.x9c00s6[data-appearance='light'],
-  .x9c00s6.x9c00s6.light:root,
-  .x9c00s6.x9c00s6[data-appearance='light']:root {
-    --x9pqqsj: #fafafa;
-    --xj1gyp: #f4f4f5;
-    --xolth7b: #e4e4e7;
-    --x10ktfim: #09090b;
-    --x1hjjk7x: #71717b;
-    --xm5v3qv: #fafafa;
-    --x159nwmh: #18181b;
-    --x1acph7a: #18181b;
-    --x1aftfvp: #18181b;
+  .light .x1l5tv87.x1l5tv87,
+  [data-appearance='light'] .x1l5tv87.x1l5tv87,
+  .x1l5tv87.x1l5tv87.light,
+  .x1l5tv87.x1l5tv87[data-appearance='light'],
+  .x1l5tv87.x1l5tv87.light:root,
+  .x1l5tv87.x1l5tv87[data-appearance='light']:root {
+    --x1ciywe8: rgba(255, 255, 255, 0.45);
+    --x16758c2: rgba(255, 255, 255, 0.3);
+    --xjqdbvh: blur(10px) saturate(1.25);
+    --xpqa7ww: rgba(255, 255, 255, 0.5);
+    --x1vv8nob: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+    --xeq9nbd: 0 10px 40px rgba(0, 0, 0, 0.1);
   }
 
-  .dark .xjrkp1r.xjrkp1r,
-  [data-appearance='dark'] .xjrkp1r.xjrkp1r,
-  .xjrkp1r.xjrkp1r.dark,
-  .xjrkp1r.xjrkp1r[data-appearance='dark'],
-  .xjrkp1r.xjrkp1r.dark:root,
-  .xjrkp1r.xjrkp1r[data-appearance='dark']:root {
-    --x9pqqsj: #09090b;
-    --xj1gyp: #18181b;
-    --xolth7b: #27272a;
-    --x10ktfim: #fafafa;
-    --x1hjjk7x: #a1a1aa;
-    --xm5v3qv: #09090b;
-    --x159nwmh: #fafafa;
-    --x1acph7a: #d4d4d8;
-    --x1aftfvp: #e4e4e7;
+  .dark .xeztg45.xeztg45,
+  [data-appearance='dark'] .xeztg45.xeztg45,
+  .xeztg45.xeztg45.dark,
+  .xeztg45.xeztg45[data-appearance='dark'],
+  .xeztg45.xeztg45.dark:root,
+  .xeztg45.xeztg45[data-appearance='dark']:root {
+    --x7x34zd: 0 12px 24px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.45);
+    --x142s7xs: 0 6px 14px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4);
+    --x1sqbjhd: 0 2px 6px rgba(0, 0, 0, 0.5);
+    --x1h2fjs0: 0 20px 36px rgba(0, 0, 0, 0.65), 0 8px 14px rgba(0, 0, 0, 0.45);
   }
 
-  .light .xjrkp1r.xjrkp1r,
-  [data-appearance='light'] .xjrkp1r.xjrkp1r,
-  .xjrkp1r.xjrkp1r.light,
-  .xjrkp1r.xjrkp1r[data-appearance='light'],
-  .xjrkp1r.xjrkp1r.light:root,
-  .xjrkp1r.xjrkp1r[data-appearance='light']:root {
-    --x9pqqsj: #ffffff;
-    --xj1gyp: #f4f4f5;
-    --xolth7b: #e4e4e7;
-    --x10ktfim: #09090b;
-    --x1hjjk7x: #71717a;
-    --xm5v3qv: #fafafa;
-    --x159nwmh: #18181b;
-    --x1acph7a: #52525b;
-    --x1aftfvp: #3f3f46;
+  .light .xeztg45.xeztg45,
+  [data-appearance='light'] .xeztg45.xeztg45,
+  .xeztg45.xeztg45.light,
+  .xeztg45.xeztg45[data-appearance='light'],
+  .xeztg45.xeztg45.light:root,
+  .xeztg45.xeztg45[data-appearance='light']:root {
+    --x7x34zd: 0 12px 24px rgba(168, 110, 78, 0.38), 0 4px 8px rgba(168, 110, 78, 0.22);
+    --x142s7xs: 0 6px 14px rgba(168, 110, 78, 0.32), 0 2px 4px rgba(168, 110, 78, 0.2);
+    --x1sqbjhd: 0 2px 6px rgba(168, 110, 78, 0.28);
+    --x1h2fjs0: 0 20px 36px rgba(168, 110, 78, 0.42), 0 8px 14px rgba(168, 110, 78, 0.24);
   }
 
-  .dark .xny9869.xny9869,
-  [data-appearance='dark'] .xny9869.xny9869,
-  .xny9869.xny9869.dark,
-  .xny9869.xny9869[data-appearance='dark'],
-  .xny9869.xny9869.dark:root,
-  .xny9869.xny9869[data-appearance='dark']:root {
-    --xjvvjai: 0 12px 24px rgba(0, 0, 0, 0.6), 0 4px 8px rgba(0, 0, 0, 0.45);
-    --x1si5ae6: 0 6px 14px rgba(0, 0, 0, 0.55), 0 2px 4px rgba(0, 0, 0, 0.4);
-    --x1e9iobt: 0 2px 6px rgba(0, 0, 0, 0.5);
-    --xf5c7k4: 0 20px 36px rgba(0, 0, 0, 0.65), 0 8px 14px rgba(0, 0, 0, 0.45);
+  .dark .x1xogvwu.x1xogvwu,
+  [data-appearance='dark'] .x1xogvwu.x1xogvwu,
+  .x1xogvwu.x1xogvwu.dark,
+  .x1xogvwu.x1xogvwu[data-appearance='dark'],
+  .x1xogvwu.x1xogvwu.dark:root,
+  .x1xogvwu.x1xogvwu[data-appearance='dark']:root {
+    --x7x34zd: 0 4px 8px -2px rgba(0, 0, 0, 0.4), 0 12px 20px -6px rgba(0, 0, 0, 0.35);
+    --x142s7xs: 0 2px 4px -1px rgba(0, 0, 0, 0.35), 0 4px 8px -2px rgba(0, 0, 0, 0.3);
+    --x1sqbjhd: 0 0 1px 0.5px rgba(255, 255, 255, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+    --x1h2fjs0: 0 8px 16px -4px rgba(0, 0, 0, 0.45), 0 20px 25px -5px rgba(0, 0, 0, 0.35);
+    --x1m5fxcp: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   }
 
-  .light .xny9869.xny9869,
-  [data-appearance='light'] .xny9869.xny9869,
-  .xny9869.xny9869.light,
-  .xny9869.xny9869[data-appearance='light'],
-  .xny9869.xny9869.light:root,
-  .xny9869.xny9869[data-appearance='light']:root {
-    --xjvvjai: 0 12px 24px rgba(168, 110, 78, 0.38), 0 4px 8px rgba(168, 110, 78, 0.22);
-    --x1si5ae6: 0 6px 14px rgba(168, 110, 78, 0.32), 0 2px 4px rgba(168, 110, 78, 0.2);
-    --x1e9iobt: 0 2px 6px rgba(168, 110, 78, 0.28);
-    --xf5c7k4: 0 20px 36px rgba(168, 110, 78, 0.42), 0 8px 14px rgba(168, 110, 78, 0.24);
+  .light .x1xogvwu.x1xogvwu,
+  [data-appearance='light'] .x1xogvwu.x1xogvwu,
+  .x1xogvwu.x1xogvwu.light,
+  .x1xogvwu.x1xogvwu[data-appearance='light'],
+  .x1xogvwu.x1xogvwu.light:root,
+  .x1xogvwu.x1xogvwu[data-appearance='light']:root {
+    --x7x34zd: 0 4px 8px -2px rgba(0, 0, 0, 0.06), 0 12px 20px -6px rgba(0, 0, 0, 0.06);
+    --x142s7xs: 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 4px 8px -2px rgba(0, 0, 0, 0.05);
+    --x1sqbjhd: 0 0 1px 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    --x1h2fjs0: 0 8px 16px -4px rgba(0, 0, 0, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.04);
+    --x1m5fxcp: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
 
-  .dark .x1hmln7t.x1hmln7t,
-  [data-appearance='dark'] .x1hmln7t.x1hmln7t,
-  .x1hmln7t.x1hmln7t.dark,
-  .x1hmln7t.x1hmln7t[data-appearance='dark'],
-  .x1hmln7t.x1hmln7t.dark:root,
-  .x1hmln7t.x1hmln7t[data-appearance='dark']:root {
-    --xjvvjai: 0 4px 8px -2px rgba(0, 0, 0, 0.4), 0 12px 20px -6px rgba(0, 0, 0, 0.35);
-    --x1si5ae6: 0 2px 4px -1px rgba(0, 0, 0, 0.35), 0 4px 8px -2px rgba(0, 0, 0, 0.3);
-    --x1e9iobt: 0 0 1px 0.5px rgba(255, 255, 255, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.3);
-    --xf5c7k4: 0 8px 16px -4px rgba(0, 0, 0, 0.45), 0 20px 25px -5px rgba(0, 0, 0, 0.35);
-    --x18q17oh: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  .dark .x1yc8ksq.x1yc8ksq,
+  [data-appearance='dark'] .x1yc8ksq.x1yc8ksq,
+  .x1yc8ksq.x1yc8ksq.dark,
+  .x1yc8ksq.x1yc8ksq[data-appearance='dark'],
+  .x1yc8ksq.x1yc8ksq.dark:root,
+  .x1yc8ksq.x1yc8ksq[data-appearance='dark']:root {
+    --x7x34zd: 0 8px 32px rgba(0, 0, 0, 0.3);
+    --x142s7xs: 0 4px 24px rgba(0, 0, 0, 0.25);
+    --x1sqbjhd: 0 2px 16px rgba(0, 0, 0, 0.2);
+    --x1h2fjs0: 0 16px 48px rgba(0, 0, 0, 0.3);
   }
 
-  .light .x1hmln7t.x1hmln7t,
-  [data-appearance='light'] .x1hmln7t.x1hmln7t,
-  .x1hmln7t.x1hmln7t.light,
-  .x1hmln7t.x1hmln7t[data-appearance='light'],
-  .x1hmln7t.x1hmln7t.light:root,
-  .x1hmln7t.x1hmln7t[data-appearance='light']:root {
-    --xjvvjai: 0 4px 8px -2px rgba(0, 0, 0, 0.06), 0 12px 20px -6px rgba(0, 0, 0, 0.06);
-    --x1si5ae6: 0 2px 4px -1px rgba(0, 0, 0, 0.06), 0 4px 8px -2px rgba(0, 0, 0, 0.05);
-    --x1e9iobt: 0 0 1px 0.5px rgba(0, 0, 0, 0.06), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
-    --xf5c7k4: 0 8px 16px -4px rgba(0, 0, 0, 0.05), 0 20px 25px -5px rgba(0, 0, 0, 0.04);
-    --x18q17oh: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  .light .x1yc8ksq.x1yc8ksq,
+  [data-appearance='light'] .x1yc8ksq.x1yc8ksq,
+  .x1yc8ksq.x1yc8ksq.light,
+  .x1yc8ksq.x1yc8ksq[data-appearance='light'],
+  .x1yc8ksq.x1yc8ksq.light:root,
+  .x1yc8ksq.x1yc8ksq[data-appearance='light']:root {
+    --x7x34zd: 0 8px 32px rgba(0, 0, 0, 0.06);
+    --x142s7xs: 0 4px 24px rgba(0, 0, 0, 0.06);
+    --x1sqbjhd: 0 2px 16px rgba(0, 0, 0, 0.04);
+    --x1h2fjs0: 0 16px 48px rgba(0, 0, 0, 0.06);
   }
 
-  .dark .xif8fj5.xif8fj5,
-  [data-appearance='dark'] .xif8fj5.xif8fj5,
-  .xif8fj5.xif8fj5.dark,
-  .xif8fj5.xif8fj5[data-appearance='dark'],
-  .xif8fj5.xif8fj5.dark:root,
-  .xif8fj5.xif8fj5[data-appearance='dark']:root {
-    --xjvvjai: 0 8px 32px rgba(0, 0, 0, 0.3);
-    --x1si5ae6: 0 4px 24px rgba(0, 0, 0, 0.25);
-    --x1e9iobt: 0 2px 16px rgba(0, 0, 0, 0.2);
-    --xf5c7k4: 0 16px 48px rgba(0, 0, 0, 0.3);
+  .dark .x170ypig.x170ypig,
+  [data-appearance='dark'] .x170ypig.x170ypig,
+  .x170ypig.x170ypig.dark,
+  .x170ypig.x170ypig[data-appearance='dark'],
+  .x170ypig.x170ypig.dark:root,
+  .x170ypig.x170ypig[data-appearance='dark']:root {
+    --x8wqhhe: #3987e5;
+    --x11ch0vf: #199e70;
+    --x1dc79qs: #c98500;
+    --xv0zyvj: #9085e9;
+    --x36w7ho: #e66767;
+    --x1u595r7: #d55181;
+    --xgotsj7: #d95926;
   }
 
-  .light .xif8fj5.xif8fj5,
-  [data-appearance='light'] .xif8fj5.xif8fj5,
-  .xif8fj5.xif8fj5.light,
-  .xif8fj5.xif8fj5[data-appearance='light'],
-  .xif8fj5.xif8fj5.light:root,
-  .xif8fj5.xif8fj5[data-appearance='light']:root {
-    --xjvvjai: 0 8px 32px rgba(0, 0, 0, 0.06);
-    --x1si5ae6: 0 4px 24px rgba(0, 0, 0, 0.06);
-    --x1e9iobt: 0 2px 16px rgba(0, 0, 0, 0.04);
-    --xf5c7k4: 0 16px 48px rgba(0, 0, 0, 0.06);
+  .light .x170ypig.x170ypig,
+  [data-appearance='light'] .x170ypig.x170ypig,
+  .x170ypig.x170ypig.light,
+  .x170ypig.x170ypig[data-appearance='light'],
+  .x170ypig.x170ypig.light:root,
+  .x170ypig.x170ypig[data-appearance='light']:root {
+    --x8wqhhe: #2a78d6;
+    --x11ch0vf: #1baf7a;
+    --x1dc79qs: #eda100;
+    --xv0zyvj: #4a3aa7;
+    --x36w7ho: #e34948;
+    --x1u595r7: #e87ba4;
+    --xgotsj7: #eb6834;
   }
 
   @supports not (color: oklch(from red l c h)) {
@@ -511,26 +511,26 @@
     :root[data-appearance='dark'],
     .dark,
     [data-appearance='dark'] {
-      --x159nwmh: #d3d3d3;
-      --xm5v3qv: #0a0a0a;
-      --x1aftfvp: #b4b4b4;
-      --x1acph7a: #959595;
-      --x1ii5zw5: #fb8482;
-      --xiodkgx: #fe9692;
-      --xgt7tmq: #0a0a0a;
+      --x1rvrn4j: #d3d3d3;
+      --x7plwo4: #0a0a0a;
+      --xf19xva: #b4b4b4;
+      --xmld6te: #959595;
+      --xrnrhnl: #fb8482;
+      --x1jxn12t: #fe9692;
+      --x14a5r9z: #0a0a0a;
     }
 
     :root.light,
     :root[data-appearance='light'],
     .light,
     [data-appearance='light'] {
-      --x159nwmh: #2f2f32;
-      --xm5v3qv: #fafafa;
-      --x1aftfvp: #434346;
-      --x1acph7a: #58585b;
-      --x1ii5zw5: #a51616;
-      --xiodkgx: #871010;
-      --xgt7tmq: #fafafa;
+      --x1rvrn4j: #2f2f32;
+      --x7plwo4: #fafafa;
+      --xf19xva: #434346;
+      --xmld6te: #58585b;
+      --xrnrhnl: #a51616;
+      --x1jxn12t: #871010;
+      --x14a5r9z: #fafafa;
     }
   }
 }

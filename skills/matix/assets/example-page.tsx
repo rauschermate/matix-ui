@@ -1,13 +1,13 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
-import { Button } from '@matix/components/button';
-import { Card } from '@matix/components/card';
-import { Dialog } from '@matix/components/dialog';
-import { Input } from '@matix/components/input';
-import { Select } from '@matix/components/select';
-import { Switch } from '@matix/components/switch';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { Button } from '@matixui/components/button';
+import { Card } from '@matixui/components/card';
+import { Dialog } from '@matixui/components/dialog';
+import { Input } from '@matixui/components/input';
+import { Select } from '@matixui/components/select';
+import { Switch } from '@matixui/components/switch';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const styles = stylex.create({
   page: {

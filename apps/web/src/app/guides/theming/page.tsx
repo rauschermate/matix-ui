@@ -1,6 +1,6 @@
 import { CodeBlock } from '@/components/code-block';
-import { Table } from '@matix/components/table';
-import { Separator } from '@matix/components/separator';
+import { Table } from '@matixui/components/table';
+import { Separator } from '@matixui/components/separator';
 import { AppearanceDemo } from './appearance-demo';
 
 export const metadata = {
@@ -59,7 +59,7 @@ export default function ThemingPage() {
         <p className="md-p">
           All color tokens are defined with{' '}
           <code className="md-inline-code">stylex.defineVars()</code> in{' '}
-          <code className="md-inline-code">@matix/tokens</code>. Each token has three values:
+          <code className="md-inline-code">@matixui/tokens</code>. Each token has three values:
         </p>
         <ul className="md-ul">
           <li className="md-li">
@@ -79,7 +79,7 @@ export default function ThemingPage() {
           </li>
         </ul>
 
-        <CodeBlock>{`// @matix/tokens — colors.stylex.ts (abbreviated)
+        <CodeBlock>{`// @matixui/tokens — colors.stylex.ts (abbreviated)
 import * as stylex from '@stylexjs/stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
@@ -113,7 +113,7 @@ export const colors = stylex.defineVars({
         <h2 className="md-h2">Seeds and Derived Tokens</h2>
         <p className="md-p">
           Each color family grows from one seed. The seeds live in{' '}
-          <code className="md-inline-code">@matix/tokens/seeds.stylex</code> — one each for{' '}
+          <code className="md-inline-code">@matixui/tokens/seeds.stylex</code> — one each for{' '}
           <code className="md-inline-code">primary</code>,{' '}
           <code className="md-inline-code">destructive</code>,{' '}
           <code className="md-inline-code">success</code>,{' '}
@@ -124,7 +124,7 @@ export const colors = stylex.defineVars({
         </p>
 
         <CodeBlock>{`import * as stylex from '@stylexjs/stylex';
-import { seeds } from '@matix/tokens/seeds.stylex';
+import { seeds } from '@matixui/tokens/seeds.stylex';
 
 // One value. Hover, active, the tinted soft background and the text
 // that sits on the fill all follow.
@@ -241,7 +241,7 @@ primaryHover: {
 // NOTE: createTheme() calls must be in .stylex.ts files.
 // The StyleX compiler requires static analysis of these files.
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
 
 export const brandTheme = stylex.createTheme(colors, {
   primary:        '#6366f1',  // Indigo 500
@@ -258,7 +258,7 @@ export const brandTheme = stylex.createTheme(colors, {
         <p className="md-p">Apply the theme by spreading it onto any wrapping element:</p>
 
         <CodeBlock>{`// app/layout.tsx (Next.js App Router)
-import '@matix/components/globals.css';
+import '@matixui/components/globals.css';
 import * as stylex from '@stylexjs/stylex';
 import { brandTheme } from '../tokens/brand-theme.stylex';
 
@@ -315,8 +315,8 @@ export function MarketingSection({ children }: { children: React.ReactNode }) {
           import the appearance stylesheet once, next to the component styles:
         </p>
 
-        <CodeBlock>{`import '@matix/components/globals.css';
-import '@matix/tokens/appearance.css';
+        <CodeBlock>{`import '@matixui/components/globals.css';
+import '@matixui/tokens/appearance.css';
 `}</CodeBlock>
 
         <p className="md-p">
@@ -426,8 +426,8 @@ import '@matix/tokens/appearance.css';
         </p>
 
         <CodeBlock>{`// app/layout.tsx
-import '@matix/components/globals.css';
-import '@matix/tokens/appearance.css';
+import '@matixui/components/globals.css';
+import '@matixui/tokens/appearance.css';
 import { ThemeProvider } from 'next-themes';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -448,7 +448,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 'use client';
 
 import { useTheme } from 'next-themes';
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 
 export function AppearanceToggle() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -502,7 +502,7 @@ function setAppearance(next: 'light' | 'dark') {
 
         <CodeBlock>{`// brand-theme.stylex.ts
 import * as stylex from '@stylexjs/stylex';
-import { seeds } from '@matix/tokens/seeds.stylex';
+import { seeds } from '@matixui/tokens/seeds.stylex';
 
 export const brandSeeds = stylex.createTheme(seeds, {
   primary: 'var(--brand-primary)',
@@ -528,8 +528,8 @@ export const brandSeeds = stylex.createTheme(seeds, {
 
         <h2 className="md-h2">Brand Token Customization</h2>
         <p className="md-p">
-          The token shape in <code className="md-inline-code">@matix/tokens</code> is intentionally
-          minimal. Every token that varies between light and dark mode is a{' '}
+          The token shape in <code className="md-inline-code">@matixui/tokens</code> is
+          intentionally minimal. Every token that varies between light and dark mode is a{' '}
           <code className="md-inline-code">defineVars</code> CSS variable. All you need to do to
           apply a brand color is override <code className="md-inline-code">primary</code>,{' '}
           <code className="md-inline-code">onPrimary</code>,{' '}
@@ -653,7 +653,7 @@ export const roseTheme = stylex.createTheme(colors, {
 
         <CodeBlock>{`// brand-theme.stylex.ts — with forced-colors support
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
 
 const HC = '@media (forced-colors: active)';
 
@@ -684,7 +684,7 @@ export const brandTheme = stylex.createTheme(colors, {
 
         <CodeBlock>{`import { useSyncExternalStore } from 'react';
 import * as stylex from '@stylexjs/stylex';
-import { highContrastTokens } from '@matix/tokens/themes/high-contrast';
+import { highContrastTokens } from '@matixui/tokens/themes/high-contrast';
 
 const query = '(prefers-contrast: more) and (not (forced-colors: active))';
 
@@ -722,8 +722,8 @@ export function ContrastRoot({ children }: { children: React.ReactNode }) {
           <li className="md-li">
             <strong>Import paths must be exact across package boundaries.</strong> StyleX's static
             analysis is strict. If you import tokens as{' '}
-            <code className="md-inline-code">@matix/tokens</code> in one file and as a relative path
-            in another, <code className="md-inline-code">createTheme()</code> may not correctly
+            <code className="md-inline-code">@matixui/tokens</code> in one file and as a relative
+            path in another, <code className="md-inline-code">createTheme()</code> may not correctly
             associate the theme with the token object.
           </li>
           <li className="md-li">
@@ -764,7 +764,7 @@ export function ContrastRoot({ children }: { children: React.ReactNode }) {
               <Table.Row>
                 <Table.Cell>Manual dark mode toggle</Table.Cell>
                 <Table.Cell>
-                  <code className="md-inline-code">@matix/tokens/appearance.css</code>, then{' '}
+                  <code className="md-inline-code">@matixui/tokens/appearance.css</code>, then{' '}
                   <code className="md-inline-code">class=&quot;dark&quot;</code> or{' '}
                   <code className="md-inline-code">class=&quot;light&quot;</code> on{' '}
                   <code className="md-inline-code">&lt;html&gt;</code>

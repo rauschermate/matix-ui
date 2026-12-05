@@ -149,7 +149,7 @@ mapping notes that differ from that guide. Use the master token table in
 - **Yamada UI** (`@yamada-ui/react`), **Saas UI** (`@saas-ui/react`): Chakra-shaped (Saas UI is built on Chakra). Follow `from-chakra.md`; theme keys and component names match Chakra. Saas UI `DataGrid`, `Form` (auto-form), `Stepper`, `Sidebar`, `Command` → gaps.
 - **Tremor** (`@tremor/react`): Tailwind + Recharts dashboard kit. Follow `from-tailwind.md` for tokens (`tremor-brand` → `seeds.primary`, `tremor-background` → `bgBase`, `tremor-content` → `fgMuted`, `tremor-border` → `border`, `tremor-default` radius 8px) and this file's Charts section for `AreaChart`/`BarChart`/`LineChart`/`DonutChart`/`BarList`/`SparkAreaChart`; `Card` → `Card`; `Badge` → `Badge`; `Button` → `Button`; `Select`/`SearchSelect`/`MultiSelect` → `Select`/`Combobox`/gap; `TabGroup` → `Tabs`; `Table` → `Table`; `ProgressBar`/`ProgressCircle` → `Progress`/gap; `Metric`/`Text`/`Title` → semantic + `sx`; `Grid`/`Flex`/`Col` → `stylex`; `Callout` → `AlertBanner`; `Dialog` → `Dialog`; `DatePicker`/`DateRangePicker` → same names; `Legend`, `Tracker`, `CategoryBar`, `DeltaBar`, `MarkerBar`, `NumberInput`, `Switch`, `Textarea`, `TextInput` → map or gap.
 
-## Chart libraries → `@matix/charts`
+## Chart libraries → `@matixui/charts`
 
 Migrate charts after the UI components. Each chart is rebuilt, not translated; the
 data model differs. matix charts are React/SVG, responsive, animated, and take

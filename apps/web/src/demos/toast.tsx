@@ -1,7 +1,7 @@
 'use client';
 
-import { ToastProvider, useToast, type ToastPosition } from '@matix/components/toast';
-import { Button } from '@matix/components/button';
+import { ToastProvider, useToast, type ToastPosition } from '@matixui/components/toast';
+import { Button } from '@matixui/components/button';
 
 const row = { display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center' } as const;
 
@@ -25,8 +25,8 @@ function DefaultTrigger() {
 export function ToastDefault() {
   return <DefaultTrigger />;
 }
-export const ToastDefaultCode = `import { ToastProvider, useToast } from '@matix/components/toast';
-import { Button } from '@matix/components/button';
+export const ToastDefaultCode = `import { ToastProvider, useToast } from '@matixui/components/toast';
+import { Button } from '@matixui/components/button';
 
 function Demo() {
   const { toast } = useToast();

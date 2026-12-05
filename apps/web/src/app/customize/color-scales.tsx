@@ -1,8 +1,8 @@
 'use client';
 
-import { SCALE_STEPS } from '@matix/tokens/derive';
-import { Tooltip } from '@matix/components/tooltip';
-import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
+import { SCALE_STEPS } from '@matixui/tokens/derive';
+import { Tooltip } from '@matixui/components/tooltip';
+import type { ThemeDefinition, ThemeControl } from '@matixui/tokens/themes/types';
 import { InfoTip } from './info-tip';
 import { scaleSx } from './color-scales.styles';
 

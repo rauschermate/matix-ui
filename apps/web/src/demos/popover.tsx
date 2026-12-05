@@ -1,9 +1,9 @@
 'use client';
 
-import { Popover } from '@matix/components/popover';
-import { Button } from '@matix/components/button';
-import { Input } from '@matix/components/input';
-import { Field } from '@matix/components/field';
+import { Popover } from '@matixui/components/popover';
+import { Button } from '@matixui/components/button';
+import { Input } from '@matixui/components/input';
+import { Field } from '@matixui/components/field';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -22,8 +22,8 @@ export function PopoverDefault() {
     </Popover.Root>
   );
 }
-export const PopoverDefaultCode = `import { Popover } from '@matix/components/popover';
-import { Button } from '@matix/components/button';
+export const PopoverDefaultCode = `import { Popover } from '@matixui/components/popover';
+import { Button } from '@matixui/components/button';
 
 <Popover.Root>
   <Popover.Trigger render={<Button variant="outline" />}>Open popover</Popover.Trigger>
@@ -136,7 +136,7 @@ export function PopoverWithForm() {
   );
 }
 export const PopoverWithFormCode = `import * as stylex from '@stylexjs/stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const styles = stylex.create({
   actions: { display: 'flex', justifyContent: 'flex-end', gap: spacing['2'] },

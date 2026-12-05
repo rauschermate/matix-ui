@@ -1,8 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu } from '@matix/components/menu';
-import { Button } from '@matix/components/button';
+import { Menu } from '@matixui/components/menu';
+import { Button } from '@matixui/components/button';
 
 export function MenuDefault() {
   return (
@@ -22,8 +22,8 @@ export function MenuDefault() {
     </Menu.Root>
   );
 }
-export const MenuDefaultCode = `import { Menu } from '@matix/components/menu';
-import { Button } from '@matix/components/button';
+export const MenuDefaultCode = `import { Menu } from '@matixui/components/menu';
+import { Button } from '@matixui/components/button';
 
 <Menu.Root>
   <Menu.Trigger render={<Button variant="outline" />}>Open menu</Menu.Trigger>

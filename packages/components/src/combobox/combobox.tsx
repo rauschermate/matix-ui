@@ -4,7 +4,7 @@ import { forwardRef, type ReactNode, type InputHTMLAttributes } from 'react';
 import { Combobox as ComboboxPrimitive } from '@base-ui/react/combobox';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { ChevronDownIcon, CheckIcon } from '../_icons/icons';
 import { styles } from './combobox.styles';
 import { cx } from '../_utils/cx';

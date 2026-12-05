@@ -1,7 +1,7 @@
 'use client';
 
 import { Info } from 'lucide-react';
-import { Tooltip } from '@matix/components/tooltip';
+import { Tooltip } from '@matixui/components/tooltip';
 
 /**
  * Info icon + tooltip. Shared by the controls panel and the colour scales.

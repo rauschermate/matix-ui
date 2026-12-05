@@ -1,7 +1,7 @@
 'use client';
 
-import { RadialBarChart } from '@matix/charts/radial-bar-chart';
-import type { RadialBarFill } from '@matix/charts/radial-bar-chart';
+import { RadialBarChart } from '@matixui/charts/radial-bar-chart';
+import type { RadialBarFill } from '@matixui/charts/radial-bar-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -103,7 +103,7 @@ export const radialBarChartConfig: PlaygroundConfig = {
   buildCode: (values) =>
     buildChartCode({
       importName: 'RadialBarChart',
-      importPath: '@matix/charts/radial-bar-chart',
+      importPath: '@matixui/charts/radial-bar-chart',
       datasetCode,
       jsxProps: 'data={data}',
       controls,

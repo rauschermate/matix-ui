@@ -1,6 +1,6 @@
 'use client';
 
-import { Tabs } from '@matix/components/tabs';
+import { Tabs } from '@matixui/components/tabs';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles } from './tabs.styles';
@@ -27,7 +27,7 @@ export function TabsDefault() {
     </div>
   );
 }
-export const TabsDefaultCode = `import { Tabs } from '@matix/components/tabs';
+export const TabsDefaultCode = `import { Tabs } from '@matixui/components/tabs';
 
 <Tabs.Root defaultValue="account">
   <Tabs.List>

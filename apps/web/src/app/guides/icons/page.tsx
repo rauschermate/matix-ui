@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { CodeBlock } from '@/components/code-block';
-import { Separator } from '@matix/components/separator';
-import { Table } from '@matix/components/table';
+import { Separator } from '@matixui/components/separator';
+import { Table } from '@matixui/components/table';
 import { IconsDemo } from './icons-demo';
 
 export const metadata = {
@@ -11,8 +11,8 @@ export const metadata = {
 };
 
 const contentExample = `import { Trash2 } from 'lucide-react';
-import { Button } from '@matix/components/button';
-import { IconButton } from '@matix/components/icon-button';
+import { Button } from '@matixui/components/button';
+import { IconButton } from '@matixui/components/icon-button';
 
 <Button variant="destructive">
   <Trash2 size="1em" />
@@ -36,7 +36,7 @@ const librariesExample = `// Lucide and Phosphor take a size prop.
 </svg>`;
 
 const slotExample = `import { ChevronsUpDown, Check } from 'lucide-react';
-import { Select } from '@matix/components/select';
+import { Select } from '@matixui/components/select';
 
 <Select
   options={options}
@@ -48,7 +48,7 @@ import { Select } from '@matix/components/select';
 
 const wrapperExample = `// components/select.tsx
 import { ChevronDownIcon, CheckIcon } from '@heroicons/react/16/solid';
-import { Select as MatixSelect } from '@matix/components/select';
+import { Select as MatixSelect } from '@matixui/components/select';
 import type { ComponentProps } from 'react';
 
 const icons = {

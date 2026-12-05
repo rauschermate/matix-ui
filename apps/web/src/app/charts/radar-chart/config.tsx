@@ -1,6 +1,6 @@
 'use client';
 
-import { RadarChart } from '@matix/charts/radar-chart';
+import { RadarChart } from '@matixui/charts/radar-chart';
 import { buildChartCode, renderSeriesJsx } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -89,7 +89,7 @@ const jsxProps = `categories={categories}\n  ${renderSeriesJsx([
 function buildCode(values: ControlValues) {
   return buildChartCode({
     importName: 'RadarChart',
-    importPath: '@matix/charts/radar-chart',
+    importPath: '@matixui/charts/radar-chart',
     datasetCode,
     jsxProps,
     controls,

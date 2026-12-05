@@ -1,8 +1,8 @@
 'use client';
 
 import { Palette, Check } from 'lucide-react';
-import { IconButton } from '@matix/components/icon-button';
-import { Menu } from '@matix/components/menu';
+import { IconButton } from '@matixui/components/icon-button';
+import { Menu } from '@matixui/components/menu';
 import { useSiteTheme } from '@/lib/use-site-theme';
 import { styles } from './theme-picker.styles';
 

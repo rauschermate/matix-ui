@@ -1,4 +1,4 @@
-import { Code } from '@matix/components/code';
+import { Code } from '@matixui/components/code';
 import { highlight } from '@/lib/highlight';
 import { styles } from './code-block.styles';
 

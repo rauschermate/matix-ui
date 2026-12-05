@@ -5,7 +5,7 @@ import { gzipSync } from 'node:zlib';
 import { basename, dirname, join, resolve } from 'node:path';
 
 const COMPONENT_BUDGET = 5 * 1024; // 5KB gzipped per component (hard budget)
-const CORE_BUDGET = 2.5 * 1024; // all of @matix/core; components only pull the ~0.9KB animation chunk
+const CORE_BUDGET = 2.5 * 1024; // all of @matixui/core; components only pull the ~0.9KB animation chunk
 // The full-library budget grows with the library, so a new component does not need a manual bump.
 // It still catches growth in the shared chunks, which no per-component budget sees.
 const LIBRARY_BUDGET_PER_COMPONENT = 1.5 * 1024;
@@ -33,7 +33,7 @@ const CHARTS_DIST = 'packages/charts/dist';
 // Per-chart budget applies to the MARGINAL cost (files reachable only from
 // that chart); the shared engine is governed by the package-total budget.
 const CHART_MARGINAL_BUDGET = 5 * 1024;
-// Whole @matix/charts package. The v1 budget (15KB) covered four cartesian
+// Whole @matixui/charts package. The v1 budget (15KB) covered four cartesian
 // charts; v1.1 adds pie/donut, radial bar/gauge, radar, funnel, treemap, and
 // sankey — eleven charts sharing one scale/arc/layout engine. The July 2026
 // contract adds accessible data, SSR sizing, contextual formatting, stable
@@ -177,12 +177,12 @@ async function main() {
       const chartsSize = await gzipped(chartsFiles);
       const chartsOver = chartsSize > CHARTS_TOTAL_BUDGET;
       console.log(
-        `${chartsOver ? '❌ OVER' : '✅'} @matix/charts total (engine + all charts): ${kb(chartsSize)} gzipped (budget ${kb(CHARTS_TOTAL_BUDGET)})`,
+        `${chartsOver ? '❌ OVER' : '✅'} @matixui/charts total (engine + all charts): ${kb(chartsSize)} gzipped (budget ${kb(CHARTS_TOTAL_BUDGET)})`,
       );
       if (chartsOver) failed = true;
     }
   } catch {
-    console.warn('⚠️  @matix/charts dist not found — run turbo build first');
+    console.warn('⚠️  @matixui/charts dist not found — run turbo build first');
     failed = true;
   }
 
@@ -191,11 +191,11 @@ async function main() {
     const coreSize = await gzipped(coreFiles);
     const coreOver = coreSize > CORE_BUDGET;
     console.log(
-      `${coreOver ? '❌ OVER' : '✅'} @matix/core: ${kb(coreSize)} gzipped (budget ${kb(CORE_BUDGET)})`,
+      `${coreOver ? '❌ OVER' : '✅'} @matixui/core: ${kb(coreSize)} gzipped (budget ${kb(CORE_BUDGET)})`,
     );
     if (coreOver) failed = true;
   } catch {
-    console.warn('⚠️  @matix/core dist not found — run turbo build first');
+    console.warn('⚠️  @matixui/core dist not found — run turbo build first');
     failed = true;
   }
 

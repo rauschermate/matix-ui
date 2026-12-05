@@ -84,7 +84,9 @@ const hasMatix = target.css.includes('--mtx-');
 const hasStylexEntry = !/@stylex\s*;/.test(target.css);
 
 console.log(`Checked ${target.source}`);
-console.log(`- matix CSS: ${hasMatix ? 'found' : 'MISSING: import @matix/components/globals.css'}`);
+console.log(
+  `- matix CSS: ${hasMatix ? 'found' : 'MISSING: import @matixui/components/globals.css'}`,
+);
 console.log(
   `- @stylex; entry: ${hasStylexEntry ? 'compiled' : 'NOT COMPILED: check the PostCSS config'}`,
 );

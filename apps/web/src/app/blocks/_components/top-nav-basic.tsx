@@ -2,14 +2,14 @@
 
 import { useState } from 'react';
 import { Search, Menu as MenuIcon, Bell } from 'lucide-react';
-import { Avatar } from '@matix/components/avatar';
-import { Badge } from '@matix/components/badge';
-import { IconButton } from '@matix/components/icon-button';
-import { Input } from '@matix/components/input';
-import { Menu } from '@matix/components/menu';
-import { Drawer } from '@matix/components/drawer';
-import { NavigationMenu } from '@matix/components/navigation-menu';
-import { Separator } from '@matix/components/separator';
+import { Avatar } from '@matixui/components/avatar';
+import { Badge } from '@matixui/components/badge';
+import { IconButton } from '@matixui/components/icon-button';
+import { Input } from '@matixui/components/input';
+import { Menu } from '@matixui/components/menu';
+import { Drawer } from '@matixui/components/drawer';
+import { NavigationMenu } from '@matixui/components/navigation-menu';
+import { Separator } from '@matixui/components/separator';
 import { Logo } from '@/components/logo';
 import { styles } from './top-nav-basic.styles';
 

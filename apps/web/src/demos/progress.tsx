@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Progress } from '@matix/components/progress';
+import { Progress } from '@matixui/components/progress';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -25,7 +25,7 @@ export function ProgressDefault() {
   );
 }
 export const ProgressDefaultCode = `import { useEffect, useState } from 'react';
-import { Progress } from '@matix/components/progress';
+import { Progress } from '@matixui/components/progress';
 
 function Example() {
   const [value, setValue] = useState(0);

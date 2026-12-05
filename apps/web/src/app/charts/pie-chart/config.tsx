@@ -1,7 +1,7 @@
 'use client';
 
-import { PieChart } from '@matix/charts/pie-chart';
-import type { PieFill } from '@matix/charts/pie-chart';
+import { PieChart } from '@matixui/charts/pie-chart';
+import type { PieFill } from '@matixui/charts/pie-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -123,7 +123,7 @@ export const pieChartConfig: PlaygroundConfig = {
   buildCode: (values) =>
     buildChartCode({
       importName: 'PieChart',
-      importPath: '@matix/charts/pie-chart',
+      importPath: '@matixui/charts/pie-chart',
       datasetCode,
       jsxProps: 'data={data}',
       controls,

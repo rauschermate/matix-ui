@@ -38,10 +38,10 @@ matix/ui is a high-performance, accessible React component library built on Base
 ├─────────────────────────────────────────────────────────────────────┤
 │                                                                     │
 │  packages/                                                          │
-│  ├── @matix/tokens        Design tokens (defineVars, defineConsts)  │
-│  ├── @matix/core          Hooks, utilities, animation primitives    │
-│  ├── @matix/components    Styled Base UI components                 │
-│  ├── @matix/charts        Zero-dependency SVG charts               │
+│  ├── @matixui/tokens        Design tokens (defineVars, defineConsts)  │
+│  ├── @matixui/core          Hooks, utilities, animation primitives    │
+│  ├── @matixui/components    Styled Base UI components                 │
+│  ├── @matixui/charts        Zero-dependency SVG charts               │
 │  └── matix                Registry CLI (matix add button)           │
 │                                                                     │
 │  apps/                                                              │
@@ -59,16 +59,16 @@ matix/ui is a high-performance, accessible React component library built on Base
 ### Dependency Graph
 
 ```
-@matix/tokens          (zero dependencies, pure StyleX vars/consts)
+@matixui/tokens          (zero dependencies, pure StyleX vars/consts)
      ↓
-@matix/core            (depends on: tokens, react)
+@matixui/core            (depends on: tokens, react)
      ↓
-@matix/components      (depends on: core, tokens, @base-ui/react)
+@matixui/components      (depends on: core, tokens, @base-ui/react)
      ↓
-@matix/charts          (depends on: core, tokens)
+@matixui/charts          (depends on: core, tokens)
 ```
 
-Each layer depends only on the layers above it. `@matix/tokens` has zero runtime dependencies — it compiles away entirely.
+Each layer depends only on the layers above it. `@matixui/tokens` has zero runtime dependencies — it compiles away entirely.
 
 ---
 
@@ -191,7 +191,7 @@ For quick reference during code review:
 
 ## 4. Package Design
 
-### 4.1 @matix/tokens
+### 4.1 @matixui/tokens
 
 The token package defines the entire visual language. All values are consumed by components via StyleX's `defineVars` (themeable) and `defineConsts` (inlined at compile time).
 
@@ -307,7 +307,7 @@ Consumers create custom themes via `stylex.createTheme()`:
 ```typescript
 // consumer's brand-theme.ts
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matixui/tokens';
 
 export const brandTheme = stylex.createTheme(colors, {
   primary:      '#6366f1',
@@ -329,7 +329,7 @@ For consumers who need a manual dark mode toggle (e.g., a toggle button on their
 ```typescript
 // consumer's dark-override.ts
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matixui/tokens';
 
 export const forceDark = stylex.createTheme(colors, {
   bgBase:   '#09090b',
@@ -347,7 +347,7 @@ export const forceDark = stylex.createTheme(colors, {
 
 This is opt-in. By default, the library simply follows the OS preference via CSS.
 
-### 4.2 @matix/core
+### 4.2 @matixui/core
 
 Shared hooks, utilities, and the animation system.
 
@@ -412,7 +412,7 @@ Components check the provider **only if they are overlay or heavy-animation comp
 
 Internal utilities that connect StyleX's `stylex.props()` output to Base UI's `className` function pattern.
 
-> **API Visibility:** `sx()` is exported from `@matix/core` for consumer use (e.g., composing styles outside components). `sxState()` and `sxMerge()` are **internal-only** — they are not exported from the public API and should not appear in documentation. They exist to bridge Base UI's state-aware `className` function with StyleX, and they couple the caller to Base UI's state object shape. If Base UI changes its state keys, only our internal code needs to change — not consumer code. Registry users will see these in the source (they own the code), but npm consumers never interact with them.
+> **API Visibility:** `sx()` is exported from `@matixui/core` for consumer use (e.g., composing styles outside components). `sxState()` and `sxMerge()` are **internal-only** — they are not exported from the public API and should not appear in documentation. They exist to bridge Base UI's state-aware `className` function with StyleX, and they couple the caller to Base UI's state object shape. If Base UI changes its state keys, only our internal code needs to change — not consumer code. Registry users will see these in the source (they own the code), but npm consumers never interact with them.
 
 ```typescript
 // utils/sx.ts
@@ -421,7 +421,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 
 /**
  * PUBLIC: Convert StyleX styles to a className string.
- * Exported from @matix/core for consumer use.
+ * Exported from @matixui/core for consumer use.
  */
 export function sx(...styles: (StyleXStyles | false | null | undefined)[]): string | undefined {
   return stylex.props(...styles.filter(Boolean)).className ?? undefined;
@@ -459,7 +459,7 @@ export function sxMerge(internal: StyleXStyles, override?: StyleXStyles): StyleX
 }
 ```
 
-The public export from `@matix/core/index.ts` exports only `sx`. Internal utilities are imported directly by component source files via relative paths.
+The public export from `@matixui/core/index.ts` exports only `sx`. Internal utilities are imported directly by component source files via relative paths.
 
 #### Animation System
 
@@ -498,7 +498,7 @@ export const slideInFromBottom = stylex.keyframes({
 ```typescript
 // animation/styles.ts
 import * as stylex from '@stylexjs/stylex';
-import { motion } from '@matix/tokens';
+import { motion } from '@matixui/tokens';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -556,7 +556,7 @@ const shouldAnimate = animate !== false; // undefined = defer to CSS
 />
 ```
 
-### 4.3 @matix/components
+### 4.3 @matixui/components
 
 The main component library. Each component wraps a Base UI primitive with StyleX styling.
 
@@ -640,7 +640,7 @@ import { forwardRef } from 'react';
 import { Button as BaseButton } from '@base-ui/react/button';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { styles } from './button.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -698,8 +698,8 @@ Overlay components are the **only** components that read from `MatixProvider`. T
 import { Dialog as BaseDialog } from '@base-ui/react/dialog';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { useMatixConfig } from '@matix/core';
-import { animationStyles } from '@matix/core/animation/styles';
+import { useMatixConfig } from '@matixui/core';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { styles, overlayAnimations } from './dialog.styles';
 
 interface DialogContentProps {
@@ -780,7 +780,7 @@ export function Badge({
 ```typescript
 // button/button.styles.ts
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matixui/tokens';
 
 export const styles = stylex.create({
   base: {
@@ -866,7 +866,7 @@ export const styles = stylex.create({
 });
 ```
 
-### 4.4 @matix/charts
+### 4.4 @matixui/charts
 
 > **Architecture decision record:** `docs/research/charting-library-evaluation.md`
 >
@@ -878,7 +878,7 @@ export const styles = stylex.create({
 > update-animation API must be opt-in and define interruption, reduced-motion,
 > bundle-size, and frame-time behavior before it enters the core package.
 
-The `@matix/charts` package depends on `@matix/tokens` and `@matix/core` but is fully independent of `@matix/components`. It is published as a separate npm package and a separate registry entry.
+The `@matixui/charts` package depends on `@matixui/tokens` and `@matixui/core` but is fully independent of `@matixui/components`. It is published as a separate npm package and a separate registry entry.
 
 ### 4.5 matix (CLI)
 
@@ -890,7 +890,7 @@ packages/cli/src/
 ├── commands.ts          init, add, list, diff, appearance
 ├── build-registry.ts    Scans the package sources into dist/registry.json at build time
 ├── registry.ts          Registry types and dependency resolution
-├── plan.ts              Rewrites @matix/* imports to relative paths
+├── plan.ts              Rewrites @matixui/* imports to relative paths
 ├── project.ts           matix.json, package manager detection, installs
 ├── compile-tokens.ts    Compiles the copied tokens for appearance.css
 ├── appearance.ts        Force-light and force-dark CSS (shared with the repo generator)
@@ -980,12 +980,12 @@ These are the building blocks that other components depend on.
 
 ### Priority 5 — Charts (Separate Design Doc)
 
-Charts are covered in `matix-charts-design-doc.md`. They are developed independently in `@matix/charts` and do not block the core component library release.
+Charts are covered in `matix-charts-design-doc.md`. They are developed independently in `@matixui/charts` and do not block the core component library release.
 
 ### Parallelization Plan
 
 ```
-Week 1–2:  @matix/tokens + @matix/core + infrastructure (build, test, CI)
+Week 1–2:  @matixui/tokens + @matixui/core + infrastructure (build, test, CI)
            ↓ unblocks everything below
 Week 2–4:  [Team A] Priority 1 components    [Team B] Priority 2 components
 Week 4–6:  [Team A] Priority 3 components    [Team B] Priority 2 continued
@@ -994,7 +994,7 @@ Week 8–10: [Team A] Documentation site       [Team B] Polish + benchmarks
 Week 10+:  Alpha release
 ```
 
-Teams A and B can work fully in parallel after Week 1 because all components depend only on `@matix/tokens` and `@matix/core`, never on each other.
+Teams A and B can work fully in parallel after Week 1 because all components depend only on `@matixui/tokens` and `@matixui/core`, never on each other.
 
 ---
 
@@ -1025,8 +1025,8 @@ export default defineConfig({
     'react-dom',
     '@stylexjs/stylex',
     '@base-ui/react',
-    '@matix/tokens',
-    '@matix/core',
+    '@matixui/tokens',
+    '@matixui/core',
   ],
 });
 ```
@@ -1038,7 +1038,7 @@ StyleX requires a Babel transform to extract CSS. For the npm distribution, the 
 1. tsdown compiles TypeScript to JavaScript, running the StyleX Babel plugin.
 2. The plugin extracts all atomic CSS into a single `globals.css` file.
 3. The JavaScript output contains only className string references — zero runtime style computation.
-4. Consumers import the CSS once: `import '@matix/components/globals.css'`.
+4. Consumers import the CSS once: `import '@matixui/components/globals.css'`.
 
 For the registry distribution, consumers have StyleX configured in their own build, so no pre-extraction is needed — the consumer's build extracts the CSS.
 
@@ -1047,7 +1047,7 @@ For the registry distribution, consumers have StyleX configured in their own bui
 ```jsonc
 // packages/components/package.json
 {
-  "name": "@matix/components",
+  "name": "@matixui/components",
   "version": "0.1.0",
   "type": "module",
   "sideEffects": ["*.css"],
@@ -1152,7 +1152,7 @@ jobs:
 
 > **Amended 2026-07:** budgets recalibrated for 44 components and eleven charts (the original table predates
 > the date pickers, drawer, navigation and pagination components): full library < 60 KB,
-> `@matix/core` < 2.5 KB, and `@matix/charts` < 34 KB total. The chart budget includes
+> `@matixui/core` < 2.5 KB, and `@matixui/charts` < 34 KB total. The chart budget includes
 > accessible data, deterministic SSR sizing, contextual formatting, stable color
 > slots, development validation, categorical fill treatments, and Treemap's
 > secondary-value channel across all eleven charts. The 5 KB per-component and
@@ -1163,16 +1163,16 @@ jobs:
 > grows with the library (66 KB for 44 components). The fixed 45 KB and 60 KB totals both
 > came from about 1.3 KB per component, and each new component forced a manual bump.
 > Provider re-exports such as `direction-provider` do not count as components. The
-> `@matix/charts` total is 37.5 KB: the compiled build measured 35.04 KB, the November
+> `@matixui/charts` total is 37.5 KB: the compiled build measured 35.04 KB, the November
 > chart fixes added 1.2 KB, tsdown 0.23's codegen added 0.42 KB on unchanged source,
 > and translatable chart labels added 0.41 KB.
 
 | Package                       | Budget (minified + gzipped)                         |
 | ----------------------------- | --------------------------------------------------- |
-| `@matix/tokens`               | < 0 KB (compiles away)                              |
-| `@matix/core`                 | < 2.5 KB                                            |
+| `@matixui/tokens`             | < 0 KB (compiles away)                              |
+| `@matixui/core`               | < 2.5 KB                                            |
 | Any single component          | < 5 KB (excluding peers)                            |
-| `@matix/charts` (per chart)   | < 5 KB marginal; 37.5 KB package total incl. engine |
+| `@matixui/charts` (per chart) | < 5 KB marginal; 37.5 KB package total incl. engine |
 | Full library (all components) | < 1.5 KB × number of components                     |
 
 ---
@@ -1260,7 +1260,7 @@ rsc: false
 ## Import
 
 \`\`\`tsx
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 \`\`\`
 
 ## Usage
@@ -1382,7 +1382,7 @@ apps/web/
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  transpilePackages: ['@matix/tokens', '@matix/core', '@matix/components'],
+  transpilePackages: ['@matixui/tokens', '@matixui/core', '@matixui/components'],
   // StyleX is handled via PostCSS plugin (officially supported path)
 };
 
@@ -1397,7 +1397,7 @@ module.exports = {
       include: [
         'src/**/*.{ts,tsx}',
         // Include matix packages for dev mode
-        'node_modules/@matix/**/*.{js,ts,tsx}',
+        'node_modules/@matixui/**/*.{js,ts,tsx}',
       ],
     },
   },
@@ -1435,14 +1435,14 @@ This means a docs page like `/docs/button` ships essentially zero JavaScript exc
 Standard installation:
 
 ```bash
-bun add @matix/components @matix/tokens @stylexjs/stylex @base-ui/react
+bun add @matixui/components @matixui/tokens @stylexjs/stylex @base-ui/react
 ```
 
 Consumer setup:
 
 ```tsx
 // app/layout.tsx (Next.js) or root entry
-import '@matix/components/globals.css';
+import '@matixui/components/globals.css';
 
 export default function RootLayout({ children }) {
   return (
@@ -1456,8 +1456,8 @@ export default function RootLayout({ children }) {
 Consumer usage:
 
 ```tsx
-import { Button } from '@matix/components/button';
-import { Badge } from '@matix/components/badge';
+import { Button } from '@matixui/components/button';
+import { Badge } from '@matixui/components/badge';
 
 export default function Page() {
   return (
@@ -1473,7 +1473,7 @@ Custom theming:
 
 ```tsx
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matixui/tokens';
 
 const brandTheme = stylex.createTheme(colors, {
   primary: '#6366f1',
@@ -1497,8 +1497,8 @@ npx matix init
 This scaffolds:
 
 - `matix.json` in project root
-- Copies `@matix/tokens` source into the configured tokens directory
-- Copies `@matix/core` utilities into the project
+- Copies `@matixui/tokens` source into the configured tokens directory
+- Copies `@matixui/core` utilities into the project
 - Generates `appearance.css` from the copied tokens
 
 Add components:
@@ -1508,7 +1508,7 @@ npx matix add button
 npx matix add dialog select combobox
 ```
 
-This copies component source files into the project and rewrites each `@matix/*` import to a relative path. Relative paths need no bundler or StyleX alias, so every token file resolves to one path and hashes to one set of variable names. The consumer now owns the code and can modify it freely.
+This copies component source files into the project and rewrites each `@matixui/*` import to a relative path. Relative paths need no bundler or StyleX alias, so every token file resolves to one path and hashes to one set of variable names. The consumer now owns the code and can modify it freely.
 
 ```
 src/
@@ -1542,7 +1542,7 @@ src/
 {
   version: "0.1.0",
   dependencies: { "@base-ui/react": "^1.9.0", ... },
-  aliases: { "@matix/core": { target: "lib", path: "index" }, ... },
+  aliases: { "@matixui/core": { target: "lib", path: "index" }, ... },
   items: [
     {
       name: "dialog",
@@ -1812,9 +1812,9 @@ Example of a platform team's wrapper:
 
 ```typescript
 // design-system/button.tsx
-// This is what product teams import — NOT @matix/components/button directly
+// This is what product teams import — NOT @matixui/components/button directly
 
-import { Button as MatixButton } from '@matix/components/button';
+import { Button as MatixButton } from '@matixui/components/button';
 import type { StyleXStylesWithout } from '@stylexjs/stylex';
 
 type AllowedVariant = 'primary' | 'secondary' | 'danger';
@@ -1856,7 +1856,7 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
 }
 ```
 
-Product engineers import `Button` from their design system package, never from `@matix/components` directly. The TypeScript compiler prevents them from changing colors, fonts, or border radii. Spacing overrides (margin, padding) are allowed because layout context varies. This is **enforced at build time** — no runtime checks, no code review burden, no ESLint rules to maintain.
+Product engineers import `Button` from their design system package, never from `@matixui/components` directly. The TypeScript compiler prevents them from changing colors, fonts, or border radii. Spacing overrides (margin, padding) are allowed because layout context varies. This is **enforced at build time** — no runtime checks, no code review burden, no ESLint rules to maintain.
 
 ---
 
@@ -1866,7 +1866,7 @@ Product engineers import `Button` from their design system package, never from `
 
 - **Semantic versioning** for all packages.
 - **Changesets** for managing version bumps and changelog generation.
-- **Synchronized versions** across `@matix/*` packages (same major/minor, independent patches).
+- **Synchronized versions** across `@matixui/*` packages (same major/minor, independent patches).
 
 ### Release Process
 
@@ -1887,7 +1887,7 @@ Product engineers import `Button` from their design system package, never from `
 Alpha and beta releases available via:
 
 ```bash
-bun add @matix/components@next
+bun add @matixui/components@next
 ```
 
 ---

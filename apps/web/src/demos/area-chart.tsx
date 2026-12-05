@@ -1,6 +1,6 @@
 'use client';
 
-import { AreaChart } from '@matix/charts/area-chart';
+import { AreaChart } from '@matixui/charts/area-chart';
 
 export function AreaChartDefault() {
   return (
@@ -21,7 +21,7 @@ export function AreaChartDefault() {
     />
   );
 }
-export const AreaChartDefaultCode = `import { AreaChart } from '@matix/charts/area-chart';
+export const AreaChartDefaultCode = `import { AreaChart } from '@matixui/charts/area-chart';
 
 <AreaChart
   series={[

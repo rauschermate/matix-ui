@@ -11,12 +11,12 @@ import {
   ArrowLeftRight,
   type LucideProps,
 } from 'lucide-react';
-import { Avatar } from '@matix/components/avatar';
-import { Badge } from '@matix/components/badge';
-import { Button } from '@matix/components/button';
-import { Card } from '@matix/components/card';
-import { Menu } from '@matix/components/menu';
-import { Separator } from '@matix/components/separator';
+import { Avatar } from '@matixui/components/avatar';
+import { Badge } from '@matixui/components/badge';
+import { Button } from '@matixui/components/button';
+import { Card } from '@matixui/components/card';
+import { Menu } from '@matixui/components/menu';
+import { Separator } from '@matixui/components/separator';
 import { styles } from './left-nav-floating.styles';
 
 type IconComponent = ComponentType<LucideProps>;

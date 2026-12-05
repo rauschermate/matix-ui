@@ -2,7 +2,7 @@ import { render, screen } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { NumberField } from './number-field';
-import { lineHeight } from '@matix/tokens/typography.stylex';
+import { lineHeight } from '@matixui/tokens/typography.stylex';
 import { rulesFor, stylexRules } from '../test-stylex';
 
 describe('NumberField', () => {

@@ -1,4 +1,4 @@
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 import { Logo } from '@/components/logo';
 
 export function TopNavMinimalBlock() {

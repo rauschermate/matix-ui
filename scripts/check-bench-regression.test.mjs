@@ -480,7 +480,7 @@ const SOURCES = {
   'packages/components/src/button/button.tsx':
     "import { styles } from './button.styles';\nimport { Icon } from '../_icons';",
   'packages/components/src/button/button.styles.ts':
-    "import { colors } from '@matix/tokens/colors.stylex';",
+    "import { colors } from '@matixui/tokens/colors.stylex';",
   'packages/components/src/_icons/index.tsx': '',
   'packages/components/src/badge/badge.bench.tsx': "import { Badge } from './badge';",
   'packages/components/src/badge/badge.tsx': '',
@@ -568,7 +568,7 @@ test('an import the scanner cannot follow runs every benchmark', () => {
 test('a package-name import of a changed package counts as a dependency', () => {
   const sources = {
     ...SOURCES,
-    'packages/charts/src/core/layout.ts': "import { Badge } from '@matix/components/badge';",
+    'packages/charts/src/core/layout.ts': "import { Badge } from '@matixui/components/badge';",
   };
   assert.deepEqual(affected(['packages/components/src/kbd/kbd.tsx'], sources), [
     'packages/charts/src/core/layout.bench.ts',

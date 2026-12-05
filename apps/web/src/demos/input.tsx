@@ -1,13 +1,13 @@
 'use client';
 
-import { Input } from '@matix/components/input';
+import { Input } from '@matixui/components/input';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
 export function InputDefault() {
   return <Input aria-label="Email" placeholder="Enter your email..." type="email" />;
 }
-export const InputDefaultCode = `import { Input } from '@matix/components/input';
+export const InputDefaultCode = `import { Input } from '@matixui/components/input';
 
 <Input aria-label="Email" placeholder="Enter your email..." type="email" />`;
 

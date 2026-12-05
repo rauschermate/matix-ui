@@ -16,11 +16,11 @@ import {
   CheckCircle as PhCheckCircle,
 } from '@phosphor-icons/react';
 import { Check, ChevronsUpDown, CircleCheckBig, MoveLeft, MoveRight } from 'lucide-react';
-import { AlertBanner } from '@matix/components/alert-banner';
-import { Card } from '@matix/components/card';
-import { Checkbox } from '@matix/components/checkbox';
-import { Pagination } from '@matix/components/pagination';
-import { Select } from '@matix/components/select';
+import { AlertBanner } from '@matixui/components/alert-banner';
+import { Card } from '@matixui/components/card';
+import { Checkbox } from '@matixui/components/checkbox';
+import { Pagination } from '@matixui/components/pagination';
+import { Select } from '@matixui/components/select';
 import { styles } from './page.styles';
 
 type IconSet = Record<'trigger' | 'check' | 'success' | 'previous' | 'next', ReactNode>;

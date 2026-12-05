@@ -1,6 +1,6 @@
 'use client';
 
-import { RadioGroup, RadioItem } from '@matix/components/radio-group';
+import { RadioGroup, RadioItem } from '@matixui/components/radio-group';
 
 export function RadioGroupDefault() {
   return (
@@ -11,7 +11,7 @@ export function RadioGroupDefault() {
     </RadioGroup>
   );
 }
-export const RadioGroupDefaultCode = `import { RadioGroup, RadioItem } from '@matix/components/radio-group';
+export const RadioGroupDefaultCode = `import { RadioGroup, RadioItem } from '@matixui/components/radio-group';
 
 <RadioGroup aria-label="Density" defaultValue="comfortable">
   <RadioItem value="default" label="Default" />

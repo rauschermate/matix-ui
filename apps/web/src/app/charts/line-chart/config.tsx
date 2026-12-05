@@ -1,7 +1,7 @@
 'use client';
 
-import type { CurveType } from '@matix/charts';
-import { LineChart } from '@matix/charts/line-chart';
+import type { CurveType } from '@matixui/charts';
+import { LineChart } from '@matixui/charts/line-chart';
 import { cartesianControls } from '@/components/charts-playground/cartesian-controls';
 import { buildChartCode, renderSeriesJsx } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
@@ -77,7 +77,7 @@ const jsxProps = renderSeriesJsx([
 function buildCode(values: ControlValues) {
   return buildChartCode({
     importName: 'LineChart',
-    importPath: '@matix/charts/line-chart',
+    importPath: '@matixui/charts/line-chart',
     datasetCode,
     jsxProps,
     controls,

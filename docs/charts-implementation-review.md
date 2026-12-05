@@ -28,7 +28,7 @@ I reviewed the implementation against the project's stated goals in:
 - [Benchmark findings](benchmarks/findings.md)
 - [Component-set research](research/component-set-comparison.md)
 
-I also reviewed the complete `@matix/charts` source, tests, MDX documentation, demo/playground integrations, tokens, package entry points, bundle-size checker, and CI configuration.
+I also reviewed the complete `@matixui/charts` source, tests, MDX documentation, demo/playground integrations, tokens, package entry points, bundle-size checker, and CI configuration.
 
 Verification performed:
 

@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
-import { motion } from '@matix/tokens/motion.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { fontSize } from '@matixui/tokens/typography.stylex';
+import { motion } from '@matixui/tokens/motion.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 

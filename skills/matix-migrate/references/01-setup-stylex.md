@@ -17,14 +17,14 @@ Use the package manager the repo already uses (lockfile tells you). Examples use
 swap for `npm install`, `pnpm add`, or `yarn add`.
 
 ```bash
-bun add @matix/components @matix/tokens @matix/core @stylexjs/stylex @base-ui/react
+bun add @matixui/components @matixui/tokens @matixui/core @stylexjs/stylex @base-ui/react
 # optional
-bun add @matix/charts            # only if the app has charts
+bun add @matixui/charts            # only if the app has charts
 bun add @tanstack/react-table            # only for DataTable (v9)
 ```
 
-`@matix/components` already depends on `@matix/tokens` and `@matix/core`. Add them
-directly anyway: app code imports the tokens (`@matix/tokens/colors.stylex`), and strict
+`@matixui/components` already depends on `@matixui/tokens` and `@matixui/core`. Add them
+directly anyway: app code imports the tokens (`@matixui/tokens/colors.stylex`), and strict
 package managers (pnpm) do not let an app import a package that it does not declare.
 
 Compiler packages depend on the bundler:
@@ -58,7 +58,7 @@ Then change the rest of this phase:
 - In § 3, keep `unstable_moduleResolution` as `commonJS`, and make the PostCSS `include`
   cover the copied directories. You need no `aliases` for the copied files.
 - Import the components from the copied directories, for example
-  `./components/ui/button`, not from `@matix/components`.
+  `./components/ui/button`, not from `@matixui/components`.
 - If the app copies a chart and has no `@types/node`, run `bun add -d @types/node`. The
   charts read `process.env.NODE_ENV`, so `tsc` fails without the Node types. If the app
   `tsconfig` has a `types` list (Vite apps often list only `vite/client`), add `node`
@@ -74,14 +74,14 @@ own stylesheets:
 
 ```tsx
 // app/layout.tsx (Next.js) or src/main.tsx (Vite)
-import '@matix/components/globals.css';
-import '@matix/charts/globals.css'; // only with @matix/charts
+import '@matixui/components/globals.css';
+import '@matixui/charts/globals.css'; // only with @matixui/charts
 import './globals.css'; // the app's own CSS, which holds `@stylex;` (§ 3)
 ```
 
 If you forget these imports, the components render unstyled, and you get no error. If
-app code uses `animationStyles` or `overlayAnimations` from `@matix/core`, also import
-`@matix/core/globals.css`.
+app code uses `animationStyles` or `overlayAnimations` from `@matixui/core`, also import
+`@matixui/core/globals.css`.
 
 ## 3. Configure the compiler
 
@@ -157,7 +157,7 @@ const config = {
 export default config;
 ```
 
-Do not add `@matix/*` to `transpilePackages` or `node_modules/@matix/**` to the
+Do not add `@matixui/*` to `transpilePackages` or `node_modules/@matixui/**` to the
 `include`. The packages ship compiled JavaScript and CSS, so the compiler finds nothing
 to extract there.
 
@@ -184,7 +184,7 @@ paths for `aliases` and `rootDir`.
 
 **Alternative that keeps SWC:** the matix docs site uses a small webpack rule that runs
 `babel-loader` with the StyleX plugin only on `*.stylex.ts` / `*.styles.ts` files and on
-`node_modules/@matix`, `enforce: 'pre'`, plus the same PostCSS plugin. Copy it from
+`node_modules/@matixui`, `enforce: 'pre'`, plus the same PostCSS plugin. Copy it from
 `apps/web/stylex-webpack-plugin.cjs` and `apps/web/postcss.config.cjs` in the matix repo
 when build time with Babel is a problem. It does not work with Turbopack.
 
@@ -210,7 +210,7 @@ export default defineConfig({
   ],
   ssr: {
     // SSR frameworks: compile matix instead of externalizing it.
-    noExternal: ['@matix/components', '@matix/core', '@matix/tokens', '@matix/charts'],
+    noExternal: ['@matixui/components', '@matixui/core', '@matixui/tokens', '@matixui/charts'],
   },
 });
 ```
@@ -219,7 +219,7 @@ Import the matix CSS (§ 2) and one CSS entry from the root component. Vite appe
 generated StyleX CSS to its CSS assets. Keep the app's `index.css` file and its import; the
 unplugin needs no `@stylex;` directive.
 
-Do not add `@matix/*` to `optimizeDeps.exclude`. The packages ship compiled JavaScript,
+Do not add `@matixui/*` to `optimizeDeps.exclude`. The packages ship compiled JavaScript,
 and an excluded package skips the pre-bundling of its CommonJS dependencies
 (`use-sync-external-store`). `vite build` still passes, but `vite dev` renders a blank
 page with a `SyntaxError` in the browser console.
@@ -232,7 +232,7 @@ Astro: add the same `stylex.vite(...)` under `vite.plugins` in `astro.config.mjs
 
 `@stylexjs/unplugin` exposes `stylex.webpack(...)`, `stylex.rspack(...)`,
 `stylex.rollup(...)`, `stylex.esbuild(...)` with the same options as above. Ensure the
-loader chain does not exclude `node_modules/@matix`. Create React App (`react-scripts`)
+loader chain does not exclude `node_modules/@matixui`. Create React App (`react-scripts`)
 cannot add plugins without `craco` or `react-app-rewired`; propose a move to Vite when
 the app is on CRA, and ask before doing it.
 
@@ -251,8 +251,8 @@ reset), keep that CSS until Phase 7, and then move it here.
 ```tsx
 // app/layout.tsx
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { fontFamily, fontSize, lineHeight } from '@matix/tokens/typography.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { fontFamily, fontSize, lineHeight } from '@matixui/tokens/typography.stylex';
 
 const styles = stylex.create({
   body: {
@@ -278,7 +278,7 @@ components.
 
 ### Vitest
 
-Add a `pre` transform that runs the StyleX Babel plugin over app files and `@matix/*`.
+Add a `pre` transform that runs the StyleX Babel plugin over app files and `@matixui/*`.
 This mirrors the plugin the matix repo uses for its own tests:
 
 ```ts
@@ -331,7 +331,7 @@ export default defineConfig({
   plugins: [stylexPlugin()],
   test: {
     environment: 'jsdom',
-    server: { deps: { inline: [/@matix\//] } },
+    server: { deps: { inline: [/@matixui\//] } },
   },
 });
 ```
@@ -341,14 +341,14 @@ Tests query by role, label, and text. They do not need the CSS.
 ### Jest
 
 Add the StyleX plugin to the Babel config Jest uses, and stop Jest from ignoring
-`@matix` in `transformIgnorePatterns`:
+`@matixui` in `transformIgnorePatterns`:
 
 ```js
 // jest.config.js
 module.exports = {
   testEnvironment: 'jsdom',
   transform: { '^.+\\.[jt]sx?$': 'babel-jest' },
-  transformIgnorePatterns: ['/node_modules/(?!@matix/)'],
+  transformIgnorePatterns: ['/node_modules/(?!@matixui/)'],
 };
 ```
 
@@ -387,11 +387,11 @@ module.exports = {
 
 ```tsx
 import * as stylex from '@stylexjs/stylex';
-import { Button } from '@matix/components/button';
-import { Input } from '@matix/components/input';
-import { Card } from '@matix/components/card';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { Button } from '@matixui/components/button';
+import { Input } from '@matixui/components/input';
+import { Card } from '@matixui/components/card';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const styles = stylex.create({
   probe: {

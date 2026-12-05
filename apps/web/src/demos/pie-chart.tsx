@@ -1,6 +1,6 @@
 'use client';
 
-import { PieChart } from '@matix/charts/pie-chart';
+import { PieChart } from '@matixui/charts/pie-chart';
 
 export function PieChartDefault() {
   return (
@@ -13,7 +13,7 @@ export function PieChartDefault() {
     />
   );
 }
-export const PieChartDefaultCode = `import { PieChart } from '@matix/charts/pie-chart';
+export const PieChartDefaultCode = `import { PieChart } from '@matixui/charts/pie-chart';
 
 <PieChart
   data={[

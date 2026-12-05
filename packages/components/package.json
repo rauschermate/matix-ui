@@ -1,5 +1,5 @@
 {
-  "name": "@matix/components",
+  "name": "@matixui/components",
   "version": "0.1.0",
   "description": "Accessible, pre-styled React components for matix/ui.",
   "homepage": "https://matixui.com",
@@ -269,8 +269,8 @@
     "test": "cd ../.. && vitest run packages/components/src"
   },
   "dependencies": {
-    "@matix/core": "^0.1.0",
-    "@matix/tokens": "^0.1.0"
+    "@matixui/core": "^0.1.0",
+    "@matixui/tokens": "^0.1.0"
   },
   "devDependencies": {
     "@tanstack/react-table": "^9.3.1"

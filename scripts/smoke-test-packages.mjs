@@ -67,7 +67,7 @@ async function assertBundledCss(directory, label) {
   // The components and charts sheets both import the token sheet. The bundler
   // must load it once, not once per importer.
   const tokensCss = await readFile(
-    path.join(consumer, 'node_modules/@matix/tokens/dist/globals.css'),
+    path.join(consumer, 'node_modules/@matixui/tokens/dist/globals.css'),
     'utf8',
   );
   const variable = tokensCss.match(/(--x[0-9a-z]+):/)[1];
@@ -105,10 +105,10 @@ try {
   const dependencies = {
     '@babel/core': '7.29.7',
     '@base-ui/react': '1.9.0',
-    '@matix/charts': `file:${tarballs.charts}`,
-    '@matix/components': `file:${tarballs.components}`,
-    '@matix/core': `file:${tarballs.core}`,
-    '@matix/tokens': `file:${tarballs.tokens}`,
+    '@matixui/charts': `file:${tarballs.charts}`,
+    '@matixui/components': `file:${tarballs.components}`,
+    '@matixui/core': `file:${tarballs.core}`,
+    '@matixui/tokens': `file:${tarballs.tokens}`,
     // Must match the StyleX that compiled the packed globals.css, or the
     // consumer's class names will not match the shipped stylesheet.
     '@stylexjs/babel-plugin': '0.19.2',
@@ -168,7 +168,7 @@ try {
   );
   await writeFile(
     path.join(viteRoot, 'src/main.tsx'),
-    `import '@matix/components/globals.css';\nimport '@matix/charts/globals.css';\nimport * as stylex from '@stylexjs/stylex';\nimport { Button } from '@matix/components/button';\nimport { Card } from '@matix/components/card';\nimport { LineChart } from '@matix/charts/line-chart';\nimport { densityCompact } from '@matix/tokens/themes/density-compact';\nimport { createRoot } from 'react-dom/client';\n\nconst series = [{ id: 'revenue', data: [{ x: 0, y: 12 }, { x: 1, y: 19 }] }];\n\nfunction App() {\n  return (\n    <main {...stylex.props(...densityCompact)}>\n      <Card><Card.Body><Button>Continue</Button></Card.Body></Card>\n      <LineChart width={640} series={series} />\n    </main>\n  );\n}\n\ncreateRoot(document.getElementById('root')!).render(<App />);\n`,
+    `import '@matixui/components/globals.css';\nimport '@matixui/charts/globals.css';\nimport * as stylex from '@stylexjs/stylex';\nimport { Button } from '@matixui/components/button';\nimport { Card } from '@matixui/components/card';\nimport { LineChart } from '@matixui/charts/line-chart';\nimport { densityCompact } from '@matixui/tokens/themes/density-compact';\nimport { createRoot } from 'react-dom/client';\n\nconst series = [{ id: 'revenue', data: [{ x: 0, y: 12 }, { x: 1, y: 19 }] }];\n\nfunction App() {\n  return (\n    <main {...stylex.props(...densityCompact)}>\n      <Card><Card.Body><Button>Continue</Button></Card.Body></Card>\n      <LineChart width={640} series={series} />\n    </main>\n  );\n}\n\ncreateRoot(document.getElementById('root')!).render(<App />);\n`,
   );
 
   if (framework === 'all') {
@@ -176,11 +176,11 @@ try {
     await mkdir(appRoot);
     await writeFile(
       path.join(appRoot, 'layout.tsx'),
-      `import '@matix/components/globals.css';\nimport '@matix/charts/globals.css';\nimport type { ReactNode } from 'react';\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return <html><body>{children}</body></html>;\n}\n`,
+      `import '@matixui/components/globals.css';\nimport '@matixui/charts/globals.css';\nimport type { ReactNode } from 'react';\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return <html><body>{children}</body></html>;\n}\n`,
     );
     await writeFile(
       path.join(appRoot, 'page.tsx'),
-      `import { Button } from '@matix/components/button';\nimport { Card } from '@matix/components/card';\nimport { LineChart } from '@matix/charts/line-chart';\nimport { Sparkline } from '@matix/charts/sparkline';\n\nconst series = [{ id: 'revenue', data: [{ x: 0, y: 12 }, { x: 1, y: 19 }] }];\n\nexport default function Page() {\n  return (\n    <main>\n      <Card><Card.Body><Button>Continue</Button></Card.Body></Card>\n      <LineChart width={640} series={series} />\n      <Sparkline data={[{ x: 0, y: 1 }, { x: 1, y: 3 }, { x: 2, y: 2 }]} />\n    </main>\n  );\n}\n`,
+      `import { Button } from '@matixui/components/button';\nimport { Card } from '@matixui/components/card';\nimport { LineChart } from '@matixui/charts/line-chart';\nimport { Sparkline } from '@matixui/charts/sparkline';\n\nconst series = [{ id: 'revenue', data: [{ x: 0, y: 12 }, { x: 1, y: 19 }] }];\n\nexport default function Page() {\n  return (\n    <main>\n      <Card><Card.Body><Button>Continue</Button></Card.Body></Card>\n      <LineChart width={640} series={series} />\n      <Sparkline data={[{ x: 0, y: 1 }, { x: 1, y: 3 }, { x: 2, y: 2 }]} />\n    </main>\n  );\n}\n`,
     );
     await writeFile(
       path.join(consumer, 'next.config.mjs'),
@@ -188,17 +188,17 @@ try {
     );
   }
 
-  // A consumer that compiles its own StyleX resolves `@matix/tokens/*.stylex`
+  // A consumer that compiles its own StyleX resolves `@matixui/tokens/*.stylex`
   // through the packed tarball. Its variable names must match the ones the
   // library was compiled with, or `createTheme` and token references target
   // variables that nothing defines.
   await writeFile(
     path.join(consumer, 'stylex-consumer.mjs'),
-    `import * as stylex from '@stylexjs/stylex';\nimport { colors } from '@matix/tokens/colors.stylex';\nimport { seeds } from '@matix/tokens/seeds.stylex';\nimport { spacing } from '@matix/tokens/spacing.stylex';\n\nexport const brand = stylex.createTheme(seeds, { primary: '#2563eb' });\nexport const styles = stylex.create({ card: { color: colors.primary, padding: spacing['4'] } });\n`,
+    `import * as stylex from '@stylexjs/stylex';\nimport { colors } from '@matixui/tokens/colors.stylex';\nimport { seeds } from '@matixui/tokens/seeds.stylex';\nimport { spacing } from '@matixui/tokens/spacing.stylex';\n\nexport const brand = stylex.createTheme(seeds, { primary: '#2563eb' });\nexport const styles = stylex.create({ card: { color: colors.primary, padding: spacing['4'] } });\n`,
   );
   await writeFile(
     path.join(consumer, 'stylex-check.mjs'),
-    `import assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { createRequire } from 'node:module';\nimport { transformAsync } from '@babel/core';\nimport stylexPlugin from '@stylexjs/babel-plugin';\n\nconst require = createRequire(import.meta.url);\nconst filename = new URL('./stylex-consumer.mjs', import.meta.url).pathname;\nconst result = await transformAsync(readFileSync(filename, 'utf8'), {\n  filename,\n  babelrc: false,\n  configFile: false,\n  plugins: [[stylexPlugin, { dev: false, runtimeInjection: false, unstable_moduleResolution: { type: 'commonJS', rootDir: process.cwd() } }]],\n});\nconst css = readFileSync(require.resolve('@matix/tokens/globals.css'), 'utf8');\nconst defined = new Set([...css.matchAll(/(--x[0-9a-z]+)\\s*:/g)].map((m) => m[1]));\nconst rules = result.metadata.stylex.map(([, rule]) => rule.ltr);\nassert(rules.length >= 3, 'consumer compile produced no StyleX rules');\nfor (const rule of rules) {\n  for (const [, variable] of rule.matchAll(/var\\((--x[0-9a-z]+)/g)) {\n    assert(defined.has(variable), rule + ' references ' + variable + ', which @matix/tokens/globals.css never defines');\n  }\n  for (const [, variable] of rule.matchAll(/\\{(--x[0-9a-z]+):/g)) {\n    assert(defined.has(variable), rule + ' themes ' + variable + ', which @matix/tokens/globals.css never defines');\n  }\n}\nassert(rules.some((rule) => rule.includes('#2563eb')), 'createTheme did not compile');\nconsole.log('Consumer StyleX compile matched ' + rules.length + ' rules against the packed tokens.');\n`,
+    `import assert from 'node:assert/strict';\nimport { readFileSync } from 'node:fs';\nimport { createRequire } from 'node:module';\nimport { transformAsync } from '@babel/core';\nimport stylexPlugin from '@stylexjs/babel-plugin';\n\nconst require = createRequire(import.meta.url);\nconst filename = new URL('./stylex-consumer.mjs', import.meta.url).pathname;\nconst result = await transformAsync(readFileSync(filename, 'utf8'), {\n  filename,\n  babelrc: false,\n  configFile: false,\n  plugins: [[stylexPlugin, { dev: false, runtimeInjection: false, unstable_moduleResolution: { type: 'commonJS', rootDir: process.cwd() } }]],\n});\nconst css = readFileSync(require.resolve('@matixui/tokens/globals.css'), 'utf8');\nconst defined = new Set([...css.matchAll(/(--x[0-9a-z]+)\\s*:/g)].map((m) => m[1]));\nconst rules = result.metadata.stylex.map(([, rule]) => rule.ltr);\nassert(rules.length >= 3, 'consumer compile produced no StyleX rules');\nfor (const rule of rules) {\n  for (const [, variable] of rule.matchAll(/var\\((--x[0-9a-z]+)/g)) {\n    assert(defined.has(variable), rule + ' references ' + variable + ', which @matixui/tokens/globals.css never defines');\n  }\n  for (const [, variable] of rule.matchAll(/\\{(--x[0-9a-z]+):/g)) {\n    assert(defined.has(variable), rule + ' themes ' + variable + ', which @matixui/tokens/globals.css never defines');\n  }\n}\nassert(rules.some((rule) => rule.includes('#2563eb')), 'createTheme did not compile');\nconsole.log('Consumer StyleX compile matched ' + rules.length + ' rules against the packed tokens.');\n`,
   );
 
   await run('npm', ['install', '--no-audit', '--no-fund', '--loglevel=error'], consumer);

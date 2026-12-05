@@ -15,15 +15,15 @@ import {
   Wind,
   type LucideProps,
 } from 'lucide-react';
-import { Avatar } from '@matix/components/avatar';
-import { Breadcrumb } from '@matix/components/breadcrumb';
-import { Button } from '@matix/components/button';
-import { Drawer } from '@matix/components/drawer';
-import { IconButton } from '@matix/components/icon-button';
-import { Menu } from '@matix/components/menu';
-import { Separator } from '@matix/components/separator';
-import { Tooltip } from '@matix/components/tooltip';
-import { VisuallyHidden } from '@matix/components/visually-hidden';
+import { Avatar } from '@matixui/components/avatar';
+import { Breadcrumb } from '@matixui/components/breadcrumb';
+import { Button } from '@matixui/components/button';
+import { Drawer } from '@matixui/components/drawer';
+import { IconButton } from '@matixui/components/icon-button';
+import { Menu } from '@matixui/components/menu';
+import { Separator } from '@matixui/components/separator';
+import { Tooltip } from '@matixui/components/tooltip';
+import { VisuallyHidden } from '@matixui/components/visually-hidden';
 import { styles } from './app-shell-sidebar.styles';
 
 type NavItem = { id: string; label: string; icon: ComponentType<LucideProps> };

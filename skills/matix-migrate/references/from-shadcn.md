@@ -106,7 +106,7 @@ or at a literal color. Some theme presets also make `--chart-*` gray. A plain
 1. For each file in `components/ui/`, replace the body with a re-export or a thin
    adapter over matix that keeps the shadcn export names and prop names.
 2. App code keeps importing `@/components/ui/button`; nothing else changes on day one.
-3. Later (or per screen), rewrite imports to `@matix/components/*` and delete the
+3. Later (or per screen), rewrite imports to `@matixui/components/*` and delete the
    adapter. For a wrapped design-system layer, keep the adapters and narrow their types.
 
 Adapter example (`components/ui/button.tsx`):
@@ -120,8 +120,8 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-import { Button as MatixButton } from '@matix/components/button';
-import { IconButton } from '@matix/components/icon-button';
+import { Button as MatixButton } from '@matixui/components/button';
+import { IconButton } from '@matixui/components/icon-button';
 
 type ShadcnVariant = 'default' | 'destructive' | 'outline' | 'secondary' | 'ghost' | 'link';
 type ShadcnSize = 'default' | 'xs' | 'sm' | 'lg' | 'icon' | 'icon-xs' | 'icon-sm' | 'icon-lg';
@@ -255,7 +255,7 @@ prop.
 | `calendar` (react-day-picker)  | `Calendar` / `DateRangeCalendar`                                                                                             | `mode="single" selected onSelect` → `value onValueChange`; `mode="range"` → `DateRangeCalendar`; multiple selection not supported                                                                                                          |
 | `card`                         | `Card` + `Header/Title/Description/Action/Body/Footer`                                                                       | `CardContent` → `Card.Body`; `CardAction` → `Card.Action`; pick the title level with `Card.Title as`                                                                                                                                       |
 | `carousel` (embla)             | keep                                                                                                                         | log as a gap                                                                                                                                                                                                                               |
-| `chart` (Recharts)             | `@matix/charts`                                                                                                              | rebuild per chart; see `from-other-systems.md` § Charts; colors: § Chart colors above                                                                                                                                                      |
+| `chart` (Recharts)             | `@matixui/charts`                                                                                                            | rebuild per chart; see `from-other-systems.md` § Charts; colors: § Chart colors above                                                                                                                                                      |
 | `checkbox`                     | `Checkbox`                                                                                                                   | `checked`/`onCheckedChange` same; the separate `<Label>` becomes the `label` prop                                                                                                                                                          |
 | `collapsible`                  | `Collapsible.Root/Trigger/Panel`                                                                                             | `CollapsibleContent` → `Panel`                                                                                                                                                                                                             |
 | `combobox` (Popover + Command) | `Combobox`                                                                                                                   | `options`, `value`, `onValueChange`                                                                                                                                                                                                        |
@@ -392,7 +392,7 @@ Every shadcn call site carries Tailwind classes. Use the utility table in
 ## Dark mode
 
 `next-themes` with `attribute="class"`: keep it as the signal and import
-`@matix/tokens/appearance.css` (see `02-tokens-and-themes.md` § Dark mode). The `dark` /
+`@matixui/tokens/appearance.css` (see `02-tokens-and-themes.md` § Dark mode). The `dark` /
 `light` class that next-themes sets on `<html>` then drives every matix token, with no
 flash and no client wrapper. shadcn's own `.dark { --background: … }` variables keep
 working for the parts that are not migrated yet. Alternatively drop `next-themes` and let

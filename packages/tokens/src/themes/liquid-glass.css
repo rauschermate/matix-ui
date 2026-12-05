@@ -6,14 +6,14 @@
  *
  * Component hooks for the Liquid Glass theme. Import alongside the theme definition:
  *
- *   import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
- *   import '@matix/tokens/themes/liquid-glass.css';
+ *   import { liquidGlassTheme } from '@matixui/tokens/themes/liquid-glass';
+ *   import '@matixui/tokens/themes/liquid-glass.css';
  *
  * The theme object alone leaves every control flat — the hooks below are what
  * Button, Field, Switch, Slider and Progress actually read.
  *
  * The dark hooks follow the OS, and `class="dark"` / `class="light"` or
- * `data-appearance` override it, the same as @matix/tokens/appearance.css.
+ * `data-appearance` override it, the same as @matixui/tokens/appearance.css.
  */
 
 [data-theme='liquid-glass'] {

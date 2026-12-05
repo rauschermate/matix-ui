@@ -7,7 +7,7 @@ interface SourcePackage {
   target: Target;
   /** One item for the whole package, or one item per top-level directory. */
   item?: string;
-  /** The file a bare `@matix/<package>` import means. */
+  /** The file a bare `@matixui/<package>` import means. */
   entry: string;
 }
 
@@ -95,7 +95,7 @@ function importSpecifiers(content: string): string[] {
 
 /**
  * Build the registry from the package sources in `packagesRoot`. Each source
- * file keeps its `@matix/*` imports; `add` rewrites them to relative paths for
+ * file keeps its `@matixui/*` imports; `add` rewrites them to relative paths for
  * the consumer's directory layout.
  */
 export function buildRegistry(packagesRoot: string, version: string): Registry {
@@ -161,12 +161,12 @@ export function buildRegistry(packagesRoot: string, version: string): Registry {
     const isCode = /\.tsx?$/.test(relative);
 
     for (const specifier of importSpecifiers(content)) {
-      if (!isCode && !specifier.startsWith('@matix/')) continue;
+      if (!isCode && !specifier.startsWith('@matixui/')) continue;
       let owner;
       if (specifier.startsWith('.')) {
         const file = resolveFile(path.resolve(path.dirname(absolute), specifier));
         owner = ownerOf(file, specifier, absolute);
-      } else if (specifier.startsWith('@matix/')) {
+      } else if (specifier.startsWith('@matixui/')) {
         const [, packageDir, ...subpath] = specifier.split('/');
         const source = sources.find((candidate) => candidate.dir === packageDir);
         if (!source) throw new Error(`${absolute} imports unknown package "${specifier}".`);

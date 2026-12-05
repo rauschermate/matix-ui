@@ -3,7 +3,7 @@
 import { forwardRef, type TextareaHTMLAttributes } from 'react';
 import { Input as InputPrimitive } from '@base-ui/react/input';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { styles } from './textarea.styles';
 import { cx } from '../_utils/cx';
 

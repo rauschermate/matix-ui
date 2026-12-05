@@ -1,7 +1,7 @@
 /**
  * Shared categorical series palette for theme definitions.
  *
- * The @matix/charts `charts` VarGroup (charts.stylex.ts) keys its dark values
+ * The @matixui/charts `charts` VarGroup (charts.stylex.ts) keys its dark values
  * on `@media (prefers-color-scheme: dark)` — correct for library consumers, but
  * the docs site drives dark mode through the appearance toggle (data-appearance),
  * which overrides tokens inline via applyThemeVars. Those inline overrides win

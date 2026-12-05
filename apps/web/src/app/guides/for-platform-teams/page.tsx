@@ -1,6 +1,6 @@
 import { CodeBlock } from '@/components/code-block';
-import { Table } from '@matix/components/table';
-import { Separator } from '@matix/components/separator';
+import { Table } from '@matixui/components/table';
+import { Separator } from '@matixui/components/separator';
 
 export const metadata = {
   title: 'For Platform Teams — matix/ui',
@@ -70,7 +70,7 @@ export default function ForPlatformTeamsPage() {
         </p>
 
         <CodeBlock>{`// packages/design-system/src/button.tsx
-import { Button as MatixButton } from '@matix/components/button';
+import { Button as MatixButton } from '@matixui/components/button';
 import type { StyleXStylesWithout } from '@stylexjs/stylex';
 
 interface DSButtonProps {
@@ -117,8 +117,8 @@ export function Button({ variant, size = 'md', sx, ...props }: DSButtonProps) {
         <p className="md-p">
           With this wrapper in place, product engineers import{' '}
           <code className="md-inline-code">Button</code> from your design system package, never from{' '}
-          <code className="md-inline-code">@matix/components/button</code> directly. If they try to
-          write:
+          <code className="md-inline-code">@matixui/components/button</code> directly. If they try
+          to write:
         </p>
 
         <CodeBlock>{`// This is a compile-time error — not a runtime surprise or a lint rule
@@ -165,7 +165,7 @@ interface DSCardProps {
         <h2 className="md-h2">2. Token Lockdown</h2>
         <p className="md-p">
           By default, any consumer with access to{' '}
-          <code className="md-inline-code">@matix/tokens</code> and{' '}
+          <code className="md-inline-code">@matixui/tokens</code> and{' '}
           <code className="md-inline-code">stylex.createTheme()</code> can create an ad-hoc theme
           override. Platform teams often want to publish a single, approved theme and prevent
           product teams from creating their own.
@@ -176,7 +176,7 @@ interface DSCardProps {
         <CodeBlock>{`// packages/design-system/src/tokens/brand-theme.stylex.ts
 // NOTE: Must be in a .stylex.ts file — the StyleX compiler requires it.
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
 
 /**
  * The official brand theme. Product teams apply this at the app root.
@@ -198,7 +198,7 @@ export const brandTheme = stylex.createTheme(colors, {
         <h3 className="md-h3">Step 2: Apply it once at the app root</h3>
 
         <CodeBlock>{`// apps/my-product/src/app/layout.tsx
-import '@matix/components/globals.css';
+import '@matixui/components/globals.css';
 import * as stylex from '@stylexjs/stylex';
 import { brandTheme } from '@my-design-system/tokens/brand-theme.stylex';
 
@@ -213,11 +213,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 `}</CodeBlock>
 
-        <h3 className="md-h3">Step 3: Block direct imports from @matix/tokens in product code</h3>
+        <h3 className="md-h3">Step 3: Block direct imports from @matixui/tokens in product code</h3>
         <p className="md-p">
           Add an ESLint rule (or use a module boundary tool) to prevent product engineers from
-          importing <code className="md-inline-code">@matix/tokens</code> directly. This ensures all
-          theme customization goes through your design system package.
+          importing <code className="md-inline-code">@matixui/tokens</code> directly. This ensures
+          all theme customization goes through your design system package.
         </p>
 
         <CodeBlock>{`// .eslintrc.js (in your product app or monorepo)
@@ -226,13 +226,13 @@ module.exports = {
     'no-restricted-imports': ['error', {
       patterns: [
         {
-          group: ['@matix/tokens'],
+          group: ['@matixui/tokens'],
           message:
             'Import tokens from @my-design-system/tokens instead. ' +
             'Direct token access is reserved for the platform team.',
         },
         {
-          group: ['@matix/components/*'],
+          group: ['@matixui/components/*'],
           message:
             'Import components from @my-design-system/components instead. ' +
             'Direct matix imports bypass design system constraints.',
@@ -257,7 +257,7 @@ module.exports = {
         </p>
 
         <CodeBlock>{`// packages/design-system/src/button.tsx
-import { Button as MatixButton } from '@matix/components/button';
+import { Button as MatixButton } from '@matixui/components/button';
 import type { StyleXStylesWithout } from '@stylexjs/stylex';
 
 // Only three variants are part of our design language.
@@ -422,10 +422,10 @@ tsc --noEmit --project packages/design-system/tsconfig.json
         <CodeBlock>{`// packages/design-system/src/button.tsx
 'use client';
 
-import { Button as MatixButton } from '@matix/components/button';
+import { Button as MatixButton } from '@matixui/components/button';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStylesWithout } from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
 
 // ── Sanctioned variants only ──────────────────────────────────────────────
 

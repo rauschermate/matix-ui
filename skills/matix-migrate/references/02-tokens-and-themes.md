@@ -26,7 +26,7 @@ Read `00-matix-api.md` § Tokens first.
   A custom theme may use the same mechanism for button, field, switch, slider, and
   progress details.
 - `createTheme` calls must sit in a `*.stylex.ts` file, and the token group must be
-  imported from its exact path (`@matix/tokens/colors.stylex`), not a barrel.
+  imported from its exact path (`@matixui/tokens/colors.stylex`), not a barrel.
 
 ## Path A — keep the current look
 
@@ -105,13 +105,13 @@ the stylesheet or from `getComputedStyle(document.documentElement)` in the brows
 
 ```ts
 import * as stylex from '@stylexjs/stylex';
-import { seeds } from '@matix/tokens/seeds.stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { surface } from '@matix/tokens/surface.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { shadows } from '@matix/tokens/shadows.stylex';
-import { fontFamily, fontSize } from '@matix/tokens/typography.stylex';
-import { charts } from '@matix/tokens/charts.stylex';
+import { seeds } from '@matixui/tokens/seeds.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { surface } from '@matixui/tokens/surface.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { shadows } from '@matixui/tokens/shadows.stylex';
+import { fontFamily, fontSize } from '@matixui/tokens/typography.stylex';
+import { charts } from '@matixui/tokens/charts.stylex';
 
 const DARK = '@media (prefers-color-scheme: dark)';
 const HC = '@media (forced-colors: active)';
@@ -253,8 +253,8 @@ density as in Path C.
 ### Modern, Liquid Glass, Skeuomorphic, Claymorphic
 
 ```tsx
-import '@matix/tokens/themes/skeuomorphic.css';
-import { skeuomorphicTokens } from '@matix/tokens/themes/skeuomorphic.theme';
+import '@matixui/tokens/themes/skeuomorphic.css';
+import { skeuomorphicTokens } from '@matixui/tokens/themes/skeuomorphic.theme';
 import * as stylex from '@stylexjs/stylex';
 
 <html lang="en" data-theme="skeuomorphic" {...stylex.props(...skeuomorphicTokens)}>
@@ -270,16 +270,16 @@ Create `src/theme/matix-theme.stylex.ts` with only the groups the user asked for
 
 ```ts
 import * as stylex from '@stylexjs/stylex';
-import { seeds } from '@matix/tokens/seeds.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
+import { seeds } from '@matixui/tokens/seeds.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
 
 export const appSeeds = stylex.createTheme(seeds, { primary: '#7c3aed' });
 export const appRadii = stylex.createTheme(radii, { md: '10px', lg: '14px', xl: '18px' });
 export const appTheme = [appSeeds, appRadii] as const;
 ```
 
-Density: `<MatixProvider density="compact">` from `@matix/core` around the app, or spread
-`densityCompact` from `@matix/tokens/themes/density-compact` into the same
+Density: `<MatixProvider density="compact">` from `@matixui/core` around the app, or spread
+`densityCompact` from `@matixui/tokens/themes/density-compact` into the same
 `stylex.props` call.
 
 ## Dark mode
@@ -297,8 +297,8 @@ Pick the strategy with the user (Question 1). Implement one of:
 
 ```ts
 // app/layout.tsx (or main.tsx)
-import '@matix/components/globals.css';
-import '@matix/tokens/appearance.css';
+import '@matixui/components/globals.css';
+import '@matixui/tokens/appearance.css';
 ```
 
 The stylesheet pins every token that has a dark branch: all `seeds`, all `colors`,

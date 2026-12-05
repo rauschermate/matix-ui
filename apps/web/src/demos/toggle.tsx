@@ -1,6 +1,6 @@
 'use client';
 
-import { Toggle } from '@matix/components/toggle';
+import { Toggle } from '@matixui/components/toggle';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -17,7 +17,7 @@ export function ToggleDefault() {
     </div>
   );
 }
-export const ToggleDefaultCode = `import { Toggle } from '@matix/components/toggle';
+export const ToggleDefaultCode = `import { Toggle } from '@matixui/components/toggle';
 
 <Toggle aria-label="Toggle bold">B</Toggle>
 <Toggle aria-label="Toggle italic"><em>I</em></Toggle>

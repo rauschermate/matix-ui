@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useControllableState } from '@matix/core';
+import { useControllableState } from '@matixui/core';
 import {
   intentOf,
   isInteractiveTarget,

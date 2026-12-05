@@ -3,7 +3,7 @@
 import { forwardRef } from 'react';
 import { Toggle as TogglePrimitive } from '@base-ui/react/toggle';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { styles } from './toggle.styles';
 import { cx } from '../_utils/cx';
 

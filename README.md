@@ -6,13 +6,13 @@ Docs: [matixui.com](https://matixui.com)
 
 ## Packages
 
-| Package             | Description                                                                                          |
-| ------------------- | ---------------------------------------------------------------------------------------------------- |
-| `@matix/tokens`     | Design tokens via StyleX `defineVars` — colors, spacing, radii, typography, motion, shadows, z-index |
-| `@matix/core`       | Shared utilities — `sx()` style helper, animation keyframes, `MatixProvider`, hooks                  |
-| `@matix/components` | 45 styled components built on Base UI headless primitives                                            |
-| `@matix/charts`     | Accessible, zero-dependency SVG charts with StyleX theming                                           |
-| `matix` (CLI)       | Copies component source into your project, like shadcn (`npx matix add button`)                      |
+| Package               | Description                                                                                          |
+| --------------------- | ---------------------------------------------------------------------------------------------------- |
+| `@matixui/tokens`     | Design tokens via StyleX `defineVars` — colors, spacing, radii, typography, motion, shadows, z-index |
+| `@matixui/core`       | Shared utilities — `sx()` style helper, animation keyframes, `MatixProvider`, hooks                  |
+| `@matixui/components` | 45 styled components built on Base UI headless primitives                                            |
+| `@matixui/charts`     | Accessible, zero-dependency SVG charts with StyleX theming                                           |
+| `matix` (CLI)         | Copies component source into your project, like shadcn (`npx matix add button`)                      |
 
 ## Components
 
@@ -28,7 +28,7 @@ Docs: [matixui.com](https://matixui.com)
 
 **Display** — Card, Code, DataTable, Kbd, Table
 
-**Charts** (`@matix/charts`) — AreaChart, BarChart, FunnelChart, LineChart, PieChart, RadarChart, RadialBarChart, Sankey, Sparkline, Treemap
+**Charts** (`@matixui/charts`) — AreaChart, BarChart, FunnelChart, LineChart, PieChart, RadarChart, RadialBarChart, Sankey, Sparkline, Treemap
 
 ## Getting started
 
@@ -124,21 +124,21 @@ bun run deploy
 Install the packages you need:
 
 ```bash
-bun add @matix/components @matix/tokens @base-ui/react @stylexjs/stylex
+bun add @matixui/components @matixui/tokens @base-ui/react @stylexjs/stylex
 ```
 
 Import the precompiled styles once from your application entry point:
 
 ```tsx
-import '@matix/components/globals.css';
+import '@matixui/components/globals.css';
 ```
 
 Import components individually (tree-shakeable):
 
 ```tsx
-import { Button } from '@matix/components/button';
-import { Card } from '@matix/components/card';
-import { Input } from '@matix/components/input';
+import { Button } from '@matixui/components/button';
+import { Card } from '@matixui/components/card';
+import { Input } from '@matixui/components/input';
 
 export function LoginCard() {
   return (
@@ -158,12 +158,12 @@ export function LoginCard() {
 Charts are distributed separately and have their own compiled stylesheet:
 
 ```bash
-bun add @matix/charts @stylexjs/stylex
+bun add @matixui/charts @stylexjs/stylex
 ```
 
 ```tsx
-import '@matix/charts/globals.css';
-import { LineChart } from '@matix/charts/line-chart';
+import '@matixui/charts/globals.css';
+import { LineChart } from '@matixui/charts/line-chart';
 ```
 
 ## Migrate to matix
@@ -189,7 +189,7 @@ Each color family derives from a single seed, so recoloring one means overriding
 
 ```ts
 import * as stylex from '@stylexjs/stylex';
-import { seeds } from '@matix/tokens/seeds.stylex';
+import { seeds } from '@matixui/tokens/seeds.stylex';
 
 const blueTheme = stylex.createTheme(seeds, {
   primary: '#2563eb',
@@ -199,7 +199,7 @@ const blueTheme = stylex.createTheme(seeds, {
 Pin a derived token when a design needs a specific value instead of the derived one:
 
 ```ts
-import { colors } from '@matix/tokens/colors.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
 
 const pinned = stylex.createTheme(colors, {
   primaryHover: '#1d4ed8',
@@ -243,23 +243,23 @@ Next.js inlines the value at build time, so a bundle keeps the setting it was bu
 with.
 
 The flag lives in `apps/web/src/lib/feature-flags.ts` and controls the docs site
-only. `@matix/tokens` still exports every theme.
+only. `@matixui/tokens` still exports every theme.
 
 ## Architecture
 
 ```
-@matix/tokens        Design tokens (defineVars)
+@matixui/tokens        Design tokens (defineVars)
     |
-@matix/core          sx() helper, animations, MatixProvider
+@matixui/core          sx() helper, animations, MatixProvider
     |
-@matix/components    Styled components (Base UI + StyleX)
+@matixui/components    Styled components (Base UI + StyleX)
    / \
-@matix/charts     matix (CLI)
+@matixui/charts     matix (CLI)
 ```
 
 - **StyleX only** — no runtime CSS-in-JS, no Tailwind, no CSS modules
 - **Base UI headless** — accessibility and behavior from `@base-ui/react`, styling from StyleX
-- **Per-component entry points** — `@matix/components/button`, not barrel imports
+- **Per-component entry points** — `@matixui/components/button`, not barrel imports
 - **Server components** where possible — Badge, Card, Separator, Skeleton, Kbd, Code require no client JS
 - **< 5KB gzipped** per component budget
 

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 import { AppearanceSwitcher } from './appearance-switcher';
 import { ThemePicker } from './theme-picker';
 import { GitHubStars } from './github-stars';

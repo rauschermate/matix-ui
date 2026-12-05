@@ -133,7 +133,7 @@ for (const file of walkSourceFiles(root)) {
 
 // shadcn copies its components into components/ui. Their imports (radix-ui, cva, …) are
 // the implementation, not app usage, so the files are listed once and skipped below.
-// A file there that imports @matix and no implementation package is a migrated adapter:
+// A file there that imports @matixui and no implementation package is a migrated adapter:
 // app imports of it count as matix imports.
 const uiFiles = new Map(); // slug → { rel, adapter }
 if (!customPackages && (!onlySystem || onlySystem === 'shadcn')) {
@@ -143,7 +143,7 @@ if (!customPackages && (!onlySystem || onlySystem === 'shadcn')) {
     if (!slug) continue;
     const pkgs = imports.map(({ specifier }) => packageOf(specifier) ?? '');
     const usesMatix =
-      pkgs.some((p) => p.startsWith('@matix/')) || /\bfrom\s+['"]@matix\//.test(source);
+      pkgs.some((p) => p.startsWith('@matixui/')) || /\bfrom\s+['"]@matixui\//.test(source);
     const usesImpl = pkgs.some((p) => SHADCN_IMPL_RE.test(p));
     if (!hasComponentsJson && !usesMatix && !usesImpl) continue;
     uiFiles.set(slug, { rel, adapter: usesMatix && !usesImpl });
@@ -156,7 +156,7 @@ for (const { rel, source, imports } of sources) {
   for (const { specifier, bindings } of imports) {
     const pkg = packageOf(specifier);
     const uiSlug = specifier.match(SHADCN_PATH_RE)?.[1];
-    if ((pkg && pkg.startsWith('@matix/')) || (uiSlug && uiFiles.get(uiSlug)?.adapter)) {
+    if ((pkg && pkg.startsWith('@matixui/')) || (uiSlug && uiFiles.get(uiSlug)?.adapter)) {
       matixBindings += bindings.length;
       if (bindings.length > 0) matixFiles.add(rel);
       for (const b of bindings)
