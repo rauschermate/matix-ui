@@ -1,4 +1,4 @@
-import { Breadcrumb } from '@matix/components/breadcrumb';
+import { Breadcrumb } from '@matixui/components/breadcrumb';
 
 export function BreadcrumbDefault() {
   return (
@@ -19,7 +19,7 @@ export function BreadcrumbDefault() {
     </Breadcrumb>
   );
 }
-export const BreadcrumbDefaultCode = `import { Breadcrumb } from '@matix/components/breadcrumb';
+export const BreadcrumbDefaultCode = `import { Breadcrumb } from '@matixui/components/breadcrumb';
 
 <Breadcrumb>
   <Breadcrumb.List>

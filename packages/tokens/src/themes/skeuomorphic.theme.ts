@@ -13,8 +13,8 @@
  * both are needed, and the values here reference variables the stylesheet
  * defines:
  *
- *   import '@matix/tokens/themes/skeuomorphic.css';
- *   import { skeuomorphicTokens } from '@matix/tokens/themes/skeuomorphic.theme';
+ *   import '@matixui/tokens/themes/skeuomorphic.css';
+ *   import { skeuomorphicTokens } from '@matixui/tokens/themes/skeuomorphic.theme';
  *
  *   <div data-theme="skeuomorphic" {...stylex.props(...skeuomorphicTokens)}>
  *

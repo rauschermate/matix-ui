@@ -4,7 +4,7 @@ import { forwardRef, isValidElement } from 'react';
 import { Button as ButtonPrimitive } from '@base-ui/react/button';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { styles } from './icon-button.styles';
 import { cx } from '../_utils/cx';
 

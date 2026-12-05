@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
-import { hooks } from '@matix/tokens/hooks.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 
 const styles = stylex.create({
   // A theme sets the stroke weight, so the built-in icons can match the weight

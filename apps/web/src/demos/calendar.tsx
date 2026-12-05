@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Calendar } from '@matix/components/calendar';
+import { Calendar } from '@matixui/components/calendar';
 
 export function CalendarDefault() {
   const [date, setDate] = useState<Date | null>(null);
@@ -9,7 +9,7 @@ export function CalendarDefault() {
 }
 
 export const CalendarDefaultCode = `import { useState } from 'react';
-import { Calendar } from '@matix/components/calendar';
+import { Calendar } from '@matixui/components/calendar';
 
 export function CalendarDemo() {
   const [date, setDate] = useState<Date | null>(null);

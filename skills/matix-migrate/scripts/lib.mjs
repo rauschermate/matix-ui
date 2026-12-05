@@ -320,7 +320,7 @@ export const SYSTEMS = [
     id: 'matix',
     name: 'matix/ui (already present)',
     kind: 'target',
-    packages: ['@matix/', '@stylexjs/'],
+    packages: ['@matixui/', '@stylexjs/'],
     guide: '00-matix-api.md',
   },
 ];

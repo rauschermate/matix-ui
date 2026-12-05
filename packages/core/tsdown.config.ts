@@ -23,8 +23,8 @@ export default defineConfig({
       'react',
       'react-dom',
       '@stylexjs/stylex',
-      '@matix/tokens',
-      '@matix/tokens/index.stylex',
+      '@matixui/tokens',
+      '@matixui/tokens/index.stylex',
     ],
   },
 });

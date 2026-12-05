@@ -3,8 +3,8 @@
 import { AlertDialog as AlertDialogPrimitive } from '@base-ui/react/alert-dialog';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { useMatixConfig } from '@matix/core';
-import { animationStyles } from '@matix/core/animation/styles';
+import { useMatixConfig } from '@matixui/core';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './alert-dialog.styles';
 import { cx } from '../_utils/cx';

@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { fontSize, fontWeight } from '@matixui/tokens/typography.stylex';
 
 // Mirrors the `.mobile-nav-row` / `.mobile-nav-back` rhythm (globals.css) so
 // the two Button-based rows sit flush with their raw-button siblings.

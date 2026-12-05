@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Combobox } from './combobox';
-import { lineHeight } from '@matix/tokens/typography.stylex';
+import { lineHeight } from '@matixui/tokens/typography.stylex';
 import { rulesFor, stylexRules } from '../test-stylex';
 
 const options = [

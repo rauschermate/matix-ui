@@ -1,10 +1,10 @@
 import path from 'node:path';
 import type { Registry, RegistryItem, Target } from './registry';
 
-const MATIX_SPECIFIER = /(\bfrom\s+|\bimport\s*\(?\s*)(['"])(@matix\/[^'"]+)\2/g;
+const MATIX_SPECIFIER = /(\bfrom\s+|\bimport\s*\(?\s*)(['"])(@matixui\/[^'"]+)\2/g;
 
 /**
- * Rewrite `@matix/*` imports to relative paths. Relative imports need no
+ * Rewrite `@matixui/*` imports to relative paths. Relative imports need no
  * bundler or tsconfig alias, and StyleX resolves them on its own, so each
  * token file hashes to one set of variable names everywhere it is imported.
  */

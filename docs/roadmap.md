@@ -25,7 +25,7 @@ The package build now produces conventional npm artifacts:
 
 Before the first release can run, the repository needs:
 
-- an `NPM_TOKEN` secret with publish access to the `@matix` scope;
+- an `NPM_TOKEN` secret with publish access to the `@matixui` scope;
 - public visibility — npm provenance only attests packages published from a public
   repository, so publishing must wait for the open-source release (or provenance must be
   turned off in `publishConfig` and `release.yml`);
@@ -70,7 +70,7 @@ apples-to-apples result.
 **Status:** chart v1 and v1.1 are on master; material/effect themes exist; browser-level
 cross-theme regression coverage is incomplete.
 
-`@matix/charts` is a custom zero-dependency React/SVG engine (the uPlot plan was
+`@matixui/charts` is a custom zero-dependency React/SVG engine (the uPlot plan was
 dropped; see `docs/research/charting-library-evaluation.md`). It now covers the ten
 public chart entry points planned for the SVG tier. The next gain is contract quality,
 not an indiscriminate chart-count race.
@@ -92,7 +92,7 @@ not an indiscriminate chart-count race.
 **Status:** not started; this is evidence gathering, not a commitment to reposition
 matix as an Astryx layer.
 
-`@matix/charts` is independent of `@matix/components`, so standalone components and
+`@matixui/charts` is independent of `@matixui/components`, so standalone components and
 interoperable charts are compatible strategies. A full theme layer over another
 component system is harder: resets, token namespaces, CSS layers, and component
 styling all overlap.

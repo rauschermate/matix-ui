@@ -1,8 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { surface } from '@matix/tokens/surface.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { surface } from '@matixui/tokens/surface.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 /**
  * The swatch card reads as a surface rather than the tooltip's inverted chip —

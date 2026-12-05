@@ -1,6 +1,6 @@
 'use client';
 
-import { Avatar } from '@matix/components/avatar';
+import { Avatar } from '@matixui/components/avatar';
 import { avatarStyles } from './avatar.styles';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
@@ -18,7 +18,7 @@ export function AvatarDefault() {
     </div>
   );
 }
-export const AvatarDefaultCode = `import { Avatar } from '@matix/components/avatar';
+export const AvatarDefaultCode = `import { Avatar } from '@matixui/components/avatar';
 
 <Avatar
   src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
@@ -51,7 +51,7 @@ export function AvatarSizes() {
     </div>
   );
 }
-export const AvatarSizesCode = `import { Avatar } from '@matix/components/avatar';
+export const AvatarSizesCode = `import { Avatar } from '@matixui/components/avatar';
 
 <Avatar size="sm" src="..." alt="Mate Rauscher" fallback="MR" />
 <Avatar size="md" src="..." alt="Alex Kim" fallback="AK" />
@@ -66,8 +66,8 @@ export function AvatarCustomFallback() {
   );
 }
 export const AvatarCustomFallbackCode = `import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
 
 const styles = stylex.create({
   square: { borderRadius: radii.md },

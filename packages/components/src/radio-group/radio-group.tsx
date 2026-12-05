@@ -5,7 +5,7 @@ import { RadioGroup as RadioGroupPrimitive } from '@base-ui/react/radio-group';
 import { Radio as RadioPrimitive } from '@base-ui/react/radio';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { styles } from './radio-group.styles';
 import { cx } from '../_utils/cx';
 

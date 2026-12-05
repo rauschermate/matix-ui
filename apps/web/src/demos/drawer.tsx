@@ -1,7 +1,7 @@
 'use client';
 
-import { Drawer } from '@matix/components/drawer';
-import { Button } from '@matix/components/button';
+import { Drawer } from '@matixui/components/drawer';
+import { Button } from '@matixui/components/button';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -20,7 +20,7 @@ export function DrawerDefault() {
     </Drawer.Root>
   );
 }
-export const DrawerDefaultCode = `import { Drawer } from '@matix/components/drawer';
+export const DrawerDefaultCode = `import { Drawer } from '@matixui/components/drawer';
 
 <Drawer.Root>
   <Drawer.Trigger>Open drawer</Drawer.Trigger>

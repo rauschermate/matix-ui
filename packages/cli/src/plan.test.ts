@@ -13,19 +13,19 @@ const registry: Registry = {
   version: '0.0.0',
   dependencies: {},
   aliases: {
-    '@matix/core': { target: 'lib', path: 'index' },
-    '@matix/core/animation/styles': { target: 'lib', path: 'animation/styles' },
-    '@matix/tokens/colors.stylex': { target: 'tokens', path: 'colors.stylex' },
+    '@matixui/core': { target: 'lib', path: 'index' },
+    '@matixui/core/animation/styles': { target: 'lib', path: 'animation/styles' },
+    '@matixui/tokens/colors.stylex': { target: 'tokens', path: 'colors.stylex' },
   },
   items: [],
 };
 
 describe('rewriteImports', () => {
-  it('turns @matix imports into relative paths', () => {
+  it('turns @matixui imports into relative paths', () => {
     const source = [
-      "import { useMatixConfig } from '@matix/core';",
-      "import { animationStyles } from '@matix/core/animation/styles';",
-      'import { colors } from "@matix/tokens/colors.stylex";',
+      "import { useMatixConfig } from '@matixui/core';",
+      "import { animationStyles } from '@matixui/core/animation/styles';",
+      'import { colors } from "@matixui/tokens/colors.stylex";',
       "import { cx } from '../_utils/cx';",
     ].join('\n');
 
@@ -44,7 +44,7 @@ describe('rewriteImports', () => {
   it('prefixes a path in the same directory with ./', () => {
     expect(
       rewriteImports(
-        "export { colors } from '@matix/tokens/colors.stylex';",
+        "export { colors } from '@matixui/tokens/colors.stylex';",
         '/app/src/tokens/index.ts',
         registry,
         roots,
@@ -53,16 +53,16 @@ describe('rewriteImports', () => {
   });
 
   it('rewrites dynamic and side-effect imports', () => {
-    const source = "import('@matix/core');\nimport '@matix/tokens/colors.stylex';";
+    const source = "import('@matixui/core');\nimport '@matixui/tokens/colors.stylex';";
     expect(rewriteImports(source, '/app/src/lib/matix/hooks/x.ts', registry, roots)).toBe(
       "import('..');\nimport '../../../tokens/colors.stylex';",
     );
   });
 
-  it('fails on a @matix import that the registry does not know', () => {
+  it('fails on a @matixui import that the registry does not know', () => {
     expect(() =>
-      rewriteImports("import { x } from '@matix/unknown';", '/app/src/a.ts', registry, roots),
-    ).toThrow('@matix/unknown');
+      rewriteImports("import { x } from '@matixui/unknown';", '/app/src/a.ts', registry, roots),
+    ).toThrow('@matixui/unknown');
   });
 });
 
@@ -75,7 +75,7 @@ describe('planFiles', () => {
       files: [
         {
           path: 'badge/badge.tsx',
-          content: "import { colors } from '@matix/tokens/colors.stylex';",
+          content: "import { colors } from '@matixui/tokens/colors.stylex';",
         },
       ],
       registryDependencies: [],

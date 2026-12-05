@@ -1,12 +1,12 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
-import { motion } from '@matix/tokens/motion.stylex';
-import { zIndex } from '@matix/tokens/z-index.stylex';
-import { hooks } from '@matix/tokens/hooks.stylex';
-import { surface } from '@matix/tokens/surface.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
+import { motion } from '@matixui/tokens/motion.stylex';
+import { zIndex } from '@matixui/tokens/z-index.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
+import { surface } from '@matixui/tokens/surface.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 const RTL = ':is([dir="rtl"], [dir="rtl"] *)';

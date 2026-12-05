@@ -21,7 +21,7 @@
  *
  * Nothing in the packages applies theme values at runtime — only the docs app
  * does, via inline styles. Without both artifacts a consumer installing
- * @matix/tokens gets a theme object nobody applies: flat controls from the
+ * @matixui/tokens gets a theme object nobody applies: flat controls from the
  * first gap, white surfaces from the second.
  *
  * The theme definition stays the single source of truth for both.
@@ -49,14 +49,14 @@ const BANNER = `/**
  *
  * Component hooks for the %NAME% theme. Import alongside the theme definition:
  *
- *   import { %EXPORT% } from '@matix/tokens/themes/%ID%';
- *   import '@matix/tokens/themes/%ID%.css';
+ *   import { %EXPORT% } from '@matixui/tokens/themes/%ID%';
+ *   import '@matixui/tokens/themes/%ID%.css';
  *
  * The theme object alone leaves every control flat — the hooks below are what
  * Button, Field, Switch, Slider and Progress actually read.
  *
  * The dark hooks follow the OS, and \`class="dark"\` / \`class="light"\` or
- * \`data-appearance\` override it, the same as @matix/tokens/appearance.css.
+ * \`data-appearance\` override it, the same as @matixui/tokens/appearance.css.
  */`;
 
 /** Wrap a long declaration across lines at top-level commas, for readability. */
@@ -122,7 +122,7 @@ function render(theme, sourceFile, exportName) {
   return `${parts.join('\n')}\n`;
 }
 
-/** The same markers as `@matix/tokens/appearance.css`. */
+/** The same markers as `@matixui/tokens/appearance.css`. */
 const APPEARANCES = {
   dark: { cls: 'dark', attr: "[data-appearance='dark']" },
   light: { cls: 'light', attr: "[data-appearance='light']" },
@@ -239,8 +239,8 @@ function renderTheme(theme, moduleName) {
  * both are needed, and the values here reference variables the stylesheet
  * defines:
  *
- *   import '@matix/tokens/themes/${theme.id}.css';
- *   import { ${name}Tokens } from '@matix/tokens/themes/${theme.id}.theme';
+ *   import '@matixui/tokens/themes/${theme.id}.css';
+ *   import { ${name}Tokens } from '@matixui/tokens/themes/${theme.id}.theme';
  *
  *   <div data-theme="${theme.id}" {...stylex.props(...${name}Tokens)}>
  *
@@ -251,7 +251,7 @@ function renderTheme(theme, moduleName) {
  * and there is nothing to import alongside — these token overrides are the
  * whole theme. Apply them on the element or an ancestor:
  *
- *   import { ${name}Tokens } from '@matix/tokens/themes/${theme.id}.theme';
+ *   import { ${name}Tokens } from '@matixui/tokens/themes/${theme.id}.theme';
  *
  *   <div {...stylex.props(...${name}Tokens)}>
  *

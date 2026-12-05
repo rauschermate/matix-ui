@@ -1,6 +1,6 @@
 'use client';
 
-import { BarChart } from '@matix/charts/bar-chart';
+import { BarChart } from '@matixui/charts/bar-chart';
 
 export function BarChartDefault() {
   return (
@@ -10,7 +10,7 @@ export function BarChartDefault() {
     />
   );
 }
-export const BarChartDefaultCode = `import { BarChart } from '@matix/charts/bar-chart';
+export const BarChartDefaultCode = `import { BarChart } from '@matixui/charts/bar-chart';
 
 <BarChart
   categories={['Jan', 'Feb', 'Mar', 'Apr', 'May']}

@@ -12,7 +12,7 @@ import {
 import { Popover as PopoverPrimitive } from '@base-ui/react/popover';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { useMatixConfig } from '@matix/core';
+import { useMatixConfig } from '@matixui/core';
 import type { CalendarLabels } from '../calendar/calendar';
 import { activeDayCell, formatShortDate } from '../calendar/date-utils';
 import { CalendarIcon } from '../_icons/icons';

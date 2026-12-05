@@ -13,8 +13,8 @@
  * both are needed, and the values here reference variables the stylesheet
  * defines:
  *
- *   import '@matix/tokens/themes/liquid-glass.css';
- *   import { liquidGlassTokens } from '@matix/tokens/themes/liquid-glass.theme';
+ *   import '@matixui/tokens/themes/liquid-glass.css';
+ *   import { liquidGlassTokens } from '@matixui/tokens/themes/liquid-glass.theme';
  *
  *   <div data-theme="liquid-glass" {...stylex.props(...liquidGlassTokens)}>
  *

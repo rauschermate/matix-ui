@@ -1,14 +1,14 @@
 'use client';
 
 import { Plus, ArrowRight, Trash2 } from 'lucide-react';
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
 export function ButtonDefault() {
   return <Button variant="solid">Click me</Button>;
 }
-export const ButtonDefaultCode = `import { Button } from '@matix/components/button';
+export const ButtonDefaultCode = `import { Button } from '@matixui/components/button';
 
 <Button variant="solid">Click me</Button>`;
 

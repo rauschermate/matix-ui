@@ -13,8 +13,8 @@
  * both are needed, and the values here reference variables the stylesheet
  * defines:
  *
- *   import '@matix/tokens/themes/modern.css';
- *   import { modernTokens } from '@matix/tokens/themes/modern.theme';
+ *   import '@matixui/tokens/themes/modern.css';
+ *   import { modernTokens } from '@matixui/tokens/themes/modern.theme';
  *
  *   <div data-theme="modern" {...stylex.props(...modernTokens)}>
  *

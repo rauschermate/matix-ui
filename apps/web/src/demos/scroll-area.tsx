@@ -1,6 +1,6 @@
 'use client';
 
-import { ScrollArea } from '@matix/components/scroll-area';
+import { ScrollArea } from '@matixui/components/scroll-area';
 import * as stylex from '@stylexjs/stylex';
 import { styles } from './scroll-area.styles';
 
@@ -24,7 +24,7 @@ export function ScrollAreaDefault() {
     </div>
   );
 }
-export const ScrollAreaDefaultCode = `import { ScrollArea } from '@matix/components/scroll-area';
+export const ScrollAreaDefaultCode = `import { ScrollArea } from '@matixui/components/scroll-area';
 
 <ScrollArea.Root>
   <ScrollArea.Viewport>

@@ -1,14 +1,14 @@
 'use client';
 
 import { Search, Bell, Plus, CircleHelp } from 'lucide-react';
-import { Avatar } from '@matix/components/avatar';
-import { Badge } from '@matix/components/badge';
-import { Button } from '@matix/components/button';
-import { IconButton } from '@matix/components/icon-button';
-import { Input } from '@matix/components/input';
-import { Kbd } from '@matix/components/kbd';
-import { Menu } from '@matix/components/menu';
-import { Breadcrumb } from '@matix/components/breadcrumb';
+import { Avatar } from '@matixui/components/avatar';
+import { Badge } from '@matixui/components/badge';
+import { Button } from '@matixui/components/button';
+import { IconButton } from '@matixui/components/icon-button';
+import { Input } from '@matixui/components/input';
+import { Kbd } from '@matixui/components/kbd';
+import { Menu } from '@matixui/components/menu';
+import { Breadcrumb } from '@matixui/components/breadcrumb';
 import { Logo } from '@/components/logo';
 import { styles } from './top-nav-dashboard.styles';
 

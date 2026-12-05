@@ -42,7 +42,7 @@ packages/components/src/{component}/
 
 - `'use client'` directive
 - Use `forwardRef`
-- Import `animationStyles.transition` from `@matix/core/animation/styles`
+- Import `animationStyles.transition` from `@matixui/core/animation/styles`
 - Use Base UI's `className` function pattern with `stylex.props()`
 - NO `useMatixConfig()` — animation is pure CSS
 
@@ -55,7 +55,7 @@ packages/components/src/{component}/
 ### Overlay Component (Dialog, Popover, Tooltip, Menu, Collapsible, Accordion)
 
 - `'use client'` directive
-- Import `useMatixConfig` from `@matix/core`
+- Import `useMatixConfig` from `@matixui/core`
 - Check `animate !== false` for enter/exit animations
 - Use `data-starting-style` / `data-ending-style` selectors for enter/exit
 - Use `prefers-reduced-motion` in CSS for duration override

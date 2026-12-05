@@ -13,8 +13,8 @@
  * both are needed, and the values here reference variables the stylesheet
  * defines:
  *
- *   import '@matix/tokens/themes/claymorphic.css';
- *   import { claymorphicTokens } from '@matix/tokens/themes/claymorphic.theme';
+ *   import '@matixui/tokens/themes/claymorphic.css';
+ *   import { claymorphicTokens } from '@matixui/tokens/themes/claymorphic.theme';
  *
  *   <div data-theme="claymorphic" {...stylex.props(...claymorphicTokens)}>
  *

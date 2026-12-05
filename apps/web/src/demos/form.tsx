@@ -1,10 +1,10 @@
 'use client';
 
-import { Form } from '@matix/components/form';
-import { Field } from '@matix/components/field';
-import { Input } from '@matix/components/input';
-import { Textarea } from '@matix/components/textarea';
-import { Button } from '@matix/components/button';
+import { Form } from '@matixui/components/form';
+import { Field } from '@matixui/components/field';
+import { Input } from '@matixui/components/input';
+import { Textarea } from '@matixui/components/textarea';
+import { Button } from '@matixui/components/button';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -33,13 +33,13 @@ export function FormDefault() {
     </div>
   );
 }
-export const FormDefaultCode = `import { Form } from '@matix/components/form';
-import { Field } from '@matix/components/field';
-import { Input } from '@matix/components/input';
-import { Textarea } from '@matix/components/textarea';
-import { Button } from '@matix/components/button';
+export const FormDefaultCode = `import { Form } from '@matixui/components/form';
+import { Field } from '@matixui/components/field';
+import { Input } from '@matixui/components/input';
+import { Textarea } from '@matixui/components/textarea';
+import { Button } from '@matixui/components/button';
 import * as stylex from '@stylexjs/stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const styles = stylex.create({
   actions: { display: 'flex', gap: spacing['2'], justifyContent: 'flex-end' },

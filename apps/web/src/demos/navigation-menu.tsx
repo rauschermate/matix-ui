@@ -1,6 +1,6 @@
 'use client';
 
-import { NavigationMenu } from '@matix/components/navigation-menu';
+import { NavigationMenu } from '@matixui/components/navigation-menu';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -46,7 +46,7 @@ export function NavigationMenuDefault() {
     </NavigationMenu.Root>
   );
 }
-export const NavigationMenuDefaultCode = `import { NavigationMenu } from '@matix/components/navigation-menu';
+export const NavigationMenuDefaultCode = `import { NavigationMenu } from '@matixui/components/navigation-menu';
 
 <NavigationMenu.Root>
   <NavigationMenu.List>

@@ -1,7 +1,7 @@
 'use client';
 
-import { Card } from '@matix/components/card';
-import { Button } from '@matix/components/button';
+import { Card } from '@matixui/components/card';
+import { Button } from '@matixui/components/button';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -18,7 +18,7 @@ export function CardDefault() {
     </div>
   );
 }
-export const CardDefaultCode = `import { Card } from '@matix/components/card';
+export const CardDefaultCode = `import { Card } from '@matixui/components/card';
 
 <Card>
   <Card.Header>

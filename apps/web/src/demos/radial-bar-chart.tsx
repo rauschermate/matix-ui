@@ -1,6 +1,6 @@
 'use client';
 
-import { RadialBarChart } from '@matix/charts/radial-bar-chart';
+import { RadialBarChart } from '@matixui/charts/radial-bar-chart';
 
 export function RadialBarChartDefault() {
   return (
@@ -13,7 +13,7 @@ export function RadialBarChartDefault() {
     />
   );
 }
-export const RadialBarChartDefaultCode = `import { RadialBarChart } from '@matix/charts/radial-bar-chart';
+export const RadialBarChartDefaultCode = `import { RadialBarChart } from '@matixui/charts/radial-bar-chart';
 
 <RadialBarChart
   data={[

@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { Heart } from 'lucide-react';
 import * as stylex from '@stylexjs/stylex';
-import { Button } from '@matix/components/button';
-import { Badge } from '@matix/components/badge';
+import { Button } from '@matixui/components/button';
+import { Badge } from '@matixui/components/badge';
 import { CopyPageButton } from '@/components/copy-page-button';
 import { StyleXIcon } from '@/components/stylex-icon';
 import { HomeShowcase } from '@/components/home-showcase';

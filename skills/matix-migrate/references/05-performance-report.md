@@ -103,8 +103,8 @@ Put this at the end of `MIGRATION.md` and post it in chat.
 
 ### Dependencies
 
-Removed: <list with the sizes from `.matix-migrate/before-deps.txt`>. Added: `@matix/components`, `@matix/tokens`, `@matix/core`,
-`@stylexjs/stylex`, `@base-ui/react` (+ `@matix/charts`, `@tanstack/react-table`).
+Removed: <list with the sizes from `.matix-migrate/before-deps.txt`>. Added: `@matixui/components`, `@matixui/tokens`, `@matixui/core`,
+`@stylexjs/stylex`, `@base-ui/react` (+ `@matixui/charts`, `@tanstack/react-table`).
 
 ### Components
 

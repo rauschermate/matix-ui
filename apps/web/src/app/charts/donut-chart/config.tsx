@@ -22,7 +22,7 @@ export const donutChartConfig: PlaygroundConfig = {
   buildCode: (values) =>
     buildChartCode({
       importName: 'PieChart',
-      importPath: '@matix/charts/pie-chart',
+      importPath: '@matixui/charts/pie-chart',
       datasetCode,
       // What makes this page a donut is a non-default innerRadius, so the
       // generated code must always carry the current ring props — they go

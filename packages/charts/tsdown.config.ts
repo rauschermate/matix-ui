@@ -7,7 +7,7 @@ import {
   stylexCompilePlugin,
 } from '../../tooling/build/stylex.ts';
 
-// Auto-discover chart entry points (same pattern as @matix/components)
+// Auto-discover chart entry points (same pattern as @matixui/components)
 const srcDir = 'src';
 const entry: Record<string, string> = {
   index: 'src/index.ts',
@@ -37,6 +37,6 @@ export default defineConfig({
   plugins: [stylexCompilePlugin(), preserveClientDirectivesPlugin()],
   onSuccess: extractStylexCss('charts'),
   deps: {
-    neverBundle: ['react', 'react-dom', '@stylexjs/stylex', '@matix/tokens', '@matix/core'],
+    neverBundle: ['react', 'react-dom', '@stylexjs/stylex', '@matixui/tokens', '@matixui/core'],
   },
 });

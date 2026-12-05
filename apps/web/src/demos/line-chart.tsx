@@ -1,6 +1,6 @@
 'use client';
 
-import { LineChart } from '@matix/charts/line-chart';
+import { LineChart } from '@matixui/charts/line-chart';
 
 const signups = [
   { x: 0, y: 12 },
@@ -14,7 +14,7 @@ const signups = [
 export function LineChartDefault() {
   return <LineChart series={[{ id: 'signups', label: 'Signups', data: signups }]} />;
 }
-export const LineChartDefaultCode = `import { LineChart } from '@matix/charts/line-chart';
+export const LineChartDefaultCode = `import { LineChart } from '@matixui/charts/line-chart';
 
 <LineChart
   series={[

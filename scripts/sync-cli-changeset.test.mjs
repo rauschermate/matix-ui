@@ -13,15 +13,15 @@ import { join } from 'node:path';
 import { releasedPackages, syncCliChangeset } from './sync-cli-changeset.mjs';
 
 assert.deepEqual(
-  releasedPackages(`---\n'@matix/components': patch\n"matix": minor\n---\n\nText: here.\n`),
-  ['@matix/components', 'matix'],
+  releasedPackages(`---\n'@matixui/components': patch\n"matix": minor\n---\n\nText: here.\n`),
+  ['@matixui/components', 'matix'],
 );
 assert.deepEqual(releasedPackages('No frontmatter.'), []);
 
 function run(changesets) {
   const directory = mkdtempSync(join(tmpdir(), 'changesets-'));
   try {
-    writeFileSync(join(directory, 'README.md'), '---\n@matix/components: patch\n---\n');
+    writeFileSync(join(directory, 'README.md'), '---\n@matixui/components: patch\n---\n');
     for (const [file, content] of Object.entries(changesets)) {
       writeFileSync(join(directory, file), content);
     }
@@ -33,13 +33,13 @@ function run(changesets) {
   }
 }
 
-const sourceOnly = run({ 'a.md': `---\n'@matix/charts': minor\n---\n\nNew chart.\n` });
+const sourceOnly = run({ 'a.md': `---\n'@matixui/charts': minor\n---\n\nNew chart.\n` });
 assert.equal(sourceOnly.added, true);
 assert.deepEqual(releasedPackages(sourceOnly.content), ['matix']);
 
 assert.equal(
   run({
-    'a.md': `---\n'@matix/components': patch\n---\n\nFix.\n`,
+    'a.md': `---\n'@matixui/components': patch\n---\n\nFix.\n`,
     'b.md': `---\n'matix': minor\n---\n\nCLI change.\n`,
   }).added,
   false,

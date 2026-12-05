@@ -17,7 +17,7 @@ rsc: true|false
 ## Import
 
 \`\`\`tsx
-import { ComponentName } from '@matix/components/component-name';
+import { ComponentName } from '@matixui/components/component-name';
 \`\`\`
 
 ## Usage

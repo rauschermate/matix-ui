@@ -40,7 +40,7 @@ export default defineConfig({
   // holds for the StyleX runtime in a chunk whose styles all resolve at compile time.
   treeshake: {
     moduleSideEffects: [
-      { test: /^@matix\/tokens\/|^@stylexjs\/stylex$/, external: true, sideEffects: false },
+      { test: /^@matixui\/tokens\/|^@stylexjs\/stylex$/, external: true, sideEffects: false },
     ],
   },
   onSuccess: extractStylexCss('components'),
@@ -50,8 +50,8 @@ export default defineConfig({
       'react-dom',
       '@stylexjs/stylex',
       '@base-ui/react',
-      '@matix/tokens',
-      '@matix/core',
+      '@matixui/tokens',
+      '@matixui/core',
       '@tanstack/react-table',
     ],
   },

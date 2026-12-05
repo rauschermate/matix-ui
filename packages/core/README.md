@@ -1,14 +1,14 @@
-# @matix/core
+# @matixui/core
 
 Shared utilities for [matix/ui](https://github.com/rauschermate/matix-ui). The matix
-component and chart packages use it. `@matix/components` installs it for you.
+component and chart packages use it. `@matixui/components` installs it for you.
 
 Docs: [matixui.com](https://matixui.com)
 
 ## Install
 
 ```bash
-bun add @matix/core @stylexjs/stylex
+bun add @matixui/core @stylexjs/stylex
 ```
 
 ## Exports
@@ -23,7 +23,7 @@ bun add @matix/core @stylexjs/stylex
 - The types `SxProp`, `HTMLProps`, and `ForwardRefComponent`.
 
 ```tsx
-import { MatixProvider } from '@matix/core';
+import { MatixProvider } from '@matixui/core';
 
 export function App({ children }: { children: React.ReactNode }) {
   return <MatixProvider density="compact">{children}</MatixProvider>;

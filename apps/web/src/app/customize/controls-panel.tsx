@@ -2,17 +2,17 @@
 
 import type { ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
-import { Select } from '@matix/components/select';
+import { Select } from '@matixui/components/select';
 import { Copy } from 'lucide-react';
-import { Button } from '@matix/components/button';
-import { IconButton } from '@matix/components/icon-button';
-import { Input } from '@matix/components/input';
-import { NumberField } from '@matix/components/number-field';
-import { ScrollArea } from '@matix/components/scroll-area';
-import { Switch } from '@matix/components/switch';
+import { Button } from '@matixui/components/button';
+import { IconButton } from '@matixui/components/icon-button';
+import { Input } from '@matixui/components/input';
+import { NumberField } from '@matixui/components/number-field';
+import { ScrollArea } from '@matixui/components/scroll-area';
+import { Switch } from '@matixui/components/switch';
 import { InfoTip } from './info-tip';
 import { styles } from './controls-panel.styles';
-import type { ThemeDefinition, ThemeControl } from '@matix/tokens/themes/types';
+import type { ThemeDefinition, ThemeControl } from '@matixui/tokens/themes/types';
 import type { ThemeState } from './customize-page';
 
 const fontOptions = {

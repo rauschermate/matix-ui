@@ -1,6 +1,6 @@
 'use client';
 
-import { Spinner } from '@matix/components/spinner';
+import { Spinner } from '@matixui/components/spinner';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -11,6 +11,6 @@ export function SpinnerDefault() {
     </div>
   );
 }
-export const SpinnerDefaultCode = `import { Spinner } from '@matix/components/spinner';
+export const SpinnerDefaultCode = `import { Spinner } from '@matixui/components/spinner';
 
 <Spinner />`;

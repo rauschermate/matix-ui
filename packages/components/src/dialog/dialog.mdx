@@ -8,7 +8,7 @@ rsc: false
 ## Import
 
 ```tsx
-import { Dialog } from '@matix/components/dialog';
+import { Dialog } from '@matixui/components/dialog';
 ```
 
 ## Usage
@@ -59,7 +59,7 @@ Dialogs work well for collecting user input via forms. A Select inside the dialo
 
 ```tsx live
 import * as stylex from '@stylexjs/stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const styles = stylex.create({
   footer: { display: 'flex', gap: spacing['2'], justifyContent: 'flex-end' },
@@ -178,7 +178,7 @@ const custom = stylex.create({
 
 ## Stacking
 
-The overlays use the `zIndex` scale from `@matix/tokens/z-index.stylex`. Backdrops use `overlay` (1300) and modal popups use `modal` (1400). Select, Menu, Popover, Combobox, NavigationMenu, and DatePicker popups use `popover` (1500), and tooltips use `tooltip` (1600). Thus a popup that opens from inside a modal shows above it.
+The overlays use the `zIndex` scale from `@matixui/tokens/z-index.stylex`. Backdrops use `overlay` (1300) and modal popups use `modal` (1400). Select, Menu, Popover, Combobox, NavigationMenu, and DatePicker popups use `popover` (1500), and tooltips use `tooltip` (1600). Thus a popup that opens from inside a modal shows above it.
 
 ## Server Components
 
@@ -194,7 +194,7 @@ import {
   DialogTitle,
   DialogDescription,
   DialogClose,
-} from '@matix/components/dialog';
+} from '@matixui/components/dialog';
 ```
 
 In a client component, both forms work.

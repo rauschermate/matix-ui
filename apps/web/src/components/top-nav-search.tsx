@@ -3,8 +3,8 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search } from 'lucide-react';
-import { Input } from '@matix/components/input';
-import { Kbd } from '@matix/components/kbd';
+import { Input } from '@matixui/components/input';
+import { Kbd } from '@matixui/components/kbd';
 import type { SearchEntry } from '@/lib/search-index';
 
 interface TopNavSearchProps {

@@ -1,9 +1,9 @@
-import { swissTheme } from '@matix/tokens/themes/swiss';
-import { modernTheme } from '@matix/tokens/themes/modern';
-import { liquidGlassTheme } from '@matix/tokens/themes/liquid-glass';
-import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
-import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
-import type { ThemeDefinition } from '@matix/tokens/themes/types';
+import { swissTheme } from '@matixui/tokens/themes/swiss';
+import { modernTheme } from '@matixui/tokens/themes/modern';
+import { liquidGlassTheme } from '@matixui/tokens/themes/liquid-glass';
+import { skeuomorphicTheme } from '@matixui/tokens/themes/skeuomorphic';
+import { claymorphicTheme } from '@matixui/tokens/themes/claymorphic';
+import type { ThemeDefinition } from '@matixui/tokens/themes/types';
 import { visibleThemes } from '@/lib/feature-flags';
 
 /**

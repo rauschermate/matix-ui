@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { Button } from './button';
 import { styles } from './button.styles';
 import * as stylex from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 
 const testSx = stylex.create({ custom: { opacity: 0.9 } });
 const variants = ['solid', 'outline', 'ghost', 'soft', 'link', 'destructive'] as const;

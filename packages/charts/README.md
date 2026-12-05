@@ -1,4 +1,4 @@
-# @matix/charts
+# @matixui/charts
 
 Accessible SVG charts for React, from [matix/ui](https://github.com/rauschermate/matix-ui).
 The charts use no third-party chart library. The matix tokens drive their colors, so
@@ -9,7 +9,7 @@ Docs and live examples: [matixui.com/charts](https://matixui.com/charts)
 ## Install
 
 ```bash
-bun add @matix/charts @stylexjs/stylex
+bun add @matixui/charts @stylexjs/stylex
 ```
 
 ## Use
@@ -17,13 +17,13 @@ bun add @matix/charts @stylexjs/stylex
 Import the CSS once, in your root layout or entry file:
 
 ```tsx
-import '@matix/charts/globals.css';
+import '@matixui/charts/globals.css';
 ```
 
 Import each chart from its own entry point:
 
 ```tsx
-import { LineChart } from '@matix/charts/line-chart';
+import { LineChart } from '@matixui/charts/line-chart';
 
 export function Signups() {
   return (
@@ -49,7 +49,7 @@ export function Signups() {
 AreaChart, BarChart, FunnelChart, LineChart, PieChart, RadarChart, RadialBarChart,
 Sankey, Sparkline, and Treemap.
 
-The charts do not need `@matix/components`. You can use them in any React app.
+The charts do not need `@matixui/components`. You can use them in any React app.
 
 ## Requirements
 

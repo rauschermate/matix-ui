@@ -8,7 +8,7 @@ rsc: false
 ## Import
 
 ```tsx
-import { DataTable } from '@matix/components/data-table';
+import { DataTable } from '@matixui/components/data-table';
 ```
 
 ## Usage
@@ -62,9 +62,9 @@ the ref is always fresh when read.
 ```tsx live=multi-select
 import { useMemo, useRef } from 'react';
 import { rowSelectionFeature, tableFeatures, useTable } from '@tanstack/react-table';
-import { DataTable } from '@matix/components/data-table';
-import { Checkbox } from '@matix/components/checkbox';
-import { useRowSelection } from '@matix/components/row-selection';
+import { DataTable } from '@matixui/components/data-table';
+import { Checkbox } from '@matixui/components/checkbox';
+import { useRowSelection } from '@matixui/components/row-selection';
 
 const features = tableFeatures({ rowSelectionFeature });
 
@@ -172,7 +172,7 @@ Pass a `toolbar` slot to render content above the table (filters, search, action
 
 ```tsx live=toolbar
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
-import { Input } from '@matix/components/input';
+import { Input } from '@matixui/components/input';
 
 const features = tableFeatures({});
 const columnHelper = createColumnHelper();
@@ -203,7 +203,7 @@ Pass a `pagination` slot for a pagination control below the table.
 ```tsx live=pagination
 import * as stylex from '@stylexjs/stylex';
 import { createColumnHelper, tableFeatures, useTable } from '@tanstack/react-table';
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 
 const pager = stylex.create({
   root: { display: 'flex', gap: '8px', justifyContent: 'flex-end' },
@@ -438,8 +438,8 @@ import {
   useTable,
 } from '@tanstack/react-table';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { DataTable } from '@matix/components/data-table';
-import { Table } from '@matix/components/table';
+import { DataTable } from '@matixui/components/data-table';
+import { Table } from '@matixui/components/table';
 
 const ROW_HEIGHT = 40; // px — must match the rendered row height
 

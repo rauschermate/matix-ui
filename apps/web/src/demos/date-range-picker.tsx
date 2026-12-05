@@ -1,6 +1,6 @@
 'use client';
 
-import { DateRangePicker } from '@matix/components/date-range-picker';
+import { DateRangePicker } from '@matixui/components/date-range-picker';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -11,7 +11,7 @@ export function DateRangePickerDefault() {
     </div>
   );
 }
-export const DateRangePickerDefaultCode = `import { DateRangePicker } from '@matix/components/date-range-picker';
+export const DateRangePickerDefaultCode = `import { DateRangePicker } from '@matixui/components/date-range-picker';
 
 <DateRangePicker aria-label="Trip dates" />`;
 

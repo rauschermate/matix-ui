@@ -1,6 +1,6 @@
 'use client';
 
-import { Sparkline } from '@matix/charts/sparkline';
+import { Sparkline } from '@matixui/charts/sparkline';
 
 export function SparklineDefault() {
   return (
@@ -17,7 +17,7 @@ export function SparklineDefault() {
     />
   );
 }
-export const SparklineDefaultCode = `import { Sparkline } from '@matix/charts/sparkline';
+export const SparklineDefaultCode = `import { Sparkline } from '@matixui/charts/sparkline';
 
 <Sparkline
   data={[

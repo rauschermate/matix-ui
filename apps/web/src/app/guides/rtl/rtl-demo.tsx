@@ -1,11 +1,11 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
-import { Card } from '@matix/components/card';
-import { DirectionProvider } from '@matix/components/direction-provider';
-import { Tabs } from '@matix/components/tabs';
-import { Slider } from '@matix/components/slider';
-import { Calendar } from '@matix/components/calendar';
+import { Card } from '@matixui/components/card';
+import { DirectionProvider } from '@matixui/components/direction-provider';
+import { Tabs } from '@matixui/components/tabs';
+import { Slider } from '@matixui/components/slider';
+import { Calendar } from '@matixui/components/calendar';
 import { styles } from './rtl-demo.styles';
 
 export function RtlDemo() {

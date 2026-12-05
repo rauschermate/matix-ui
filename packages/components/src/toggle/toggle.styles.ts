@@ -1,8 +1,8 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
 
 export const styles = stylex.create({
   base: {

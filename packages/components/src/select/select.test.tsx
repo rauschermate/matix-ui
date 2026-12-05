@@ -4,7 +4,7 @@ import { describe, it, expect, vi } from 'vitest';
 import * as stylex from '@stylexjs/stylex';
 import { Select, SelectItem } from './select';
 import { styles } from './select.styles';
-import { lineHeight } from '@matix/tokens/typography.stylex';
+import { lineHeight } from '@matixui/tokens/typography.stylex';
 import { rulesFor, stylexRules } from '../test-stylex';
 
 const options = [

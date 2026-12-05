@@ -3,7 +3,7 @@
 import { useMemo, type MouseEvent, type ReactNode } from 'react';
 import { Toast as ToastPrimitive } from '@base-ui/react/toast';
 import * as stylex from '@stylexjs/stylex';
-import { useMatixConfig } from '@matix/core';
+import { useMatixConfig } from '@matixui/core';
 import { Button } from '../button';
 import {
   XIcon,

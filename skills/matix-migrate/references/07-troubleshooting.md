@@ -4,8 +4,8 @@ Symptoms first, then the cause and the fix.
 
 ## Components render unstyled
 
-- **The matix CSS is not imported.** Import `@matix/components/globals.css` (and
-  `@matix/charts/globals.css` with charts) once in the root layout or the app entry.
+- **The matix CSS is not imported.** Import `@matixui/components/globals.css` (and
+  `@matixui/charts/globals.css` with charts) once in the root layout or the app entry.
   The precompiled classes live only in these files. `01-setup-stylex.md` § 2.
 - **No CSS entry.** Next.js/PostCSS: `@stylex;` is missing from the global stylesheet,
   or that stylesheet is not imported in the root layout. Vite: no CSS file is imported
@@ -70,8 +70,8 @@ StyleX output after the old stylesheet. See `03-coexistence.md` § 1.
 ## Theme does not apply
 
 - `createTheme` is not in a `*.stylex.ts` file.
-- The token group is imported through a barrel (`@matix/tokens`) instead of the exact
-  path (`@matix/tokens/colors.stylex`).
+- The token group is imported through a barrel (`@matixui/tokens`) instead of the exact
+  path (`@matixui/tokens/colors.stylex`).
 - The theme is spread on an element outside the subtree you look at.
 - The theme values are computed (template strings with variables, function calls).
   StyleX needs static values or imports of static constants.
@@ -131,10 +131,10 @@ The old `size` union (`'small' | 'medium'`) and the matix union (`'sm' | 'md'`) 
 when an adapter extends both. Omit the old prop from the base type and map it
 explicitly.
 
-## Tests: `Cannot find module '@matix/tokens/colors.stylex'`
+## Tests: `Cannot find module '@matixui/tokens/colors.stylex'`
 
-Jest needs `transformIgnorePatterns: ['/node_modules/(?!@matix/)']` and the StyleX Babel
-plugin in the Babel config Jest reads. Vitest needs `server.deps.inline: [/@matix\//]`
+Jest needs `transformIgnorePatterns: ['/node_modules/(?!@matixui/)']` and the StyleX Babel
+plugin in the Babel config Jest reads. Vitest needs `server.deps.inline: [/@matixui\//]`
 and the `pre` transform from `01-setup-stylex.md`.
 
 ## Tests: class name is empty or `undefined`

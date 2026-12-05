@@ -1,14 +1,14 @@
 'use client';
 
 import { Check, Star } from 'lucide-react';
-import { Badge } from '@matix/components/badge';
+import { Badge } from '@matixui/components/badge';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
 export function BadgeDefault() {
   return <Badge>Badge</Badge>;
 }
-export const BadgeDefaultCode = `import { Badge } from '@matix/components/badge';
+export const BadgeDefaultCode = `import { Badge } from '@matixui/components/badge';
 
 <Badge>Badge</Badge>`;
 

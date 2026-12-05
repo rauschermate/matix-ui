@@ -2,7 +2,7 @@
 
 import { Check, Copy, X } from 'lucide-react';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { IconButton } from '@matix/components/icon-button';
+import { IconButton } from '@matixui/components/icon-button';
 import { COPY_MESSAGES, useCopy } from '@/lib/use-copy';
 import { styles } from './copy-button.styles';
 

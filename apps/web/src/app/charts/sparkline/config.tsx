@@ -1,7 +1,7 @@
 'use client';
 
-import type { CurveType } from '@matix/charts';
-import { Sparkline } from '@matix/charts/sparkline';
+import type { CurveType } from '@matixui/charts';
+import { Sparkline } from '@matixui/charts/sparkline';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -84,7 +84,7 @@ const datasetCode = renderDataset([[{ name: 'data', data }]]);
 function buildCode(values: ControlValues) {
   return buildChartCode({
     importName: 'Sparkline',
-    importPath: '@matix/charts/sparkline',
+    importPath: '@matixui/charts/sparkline',
     datasetCode,
     jsxProps: 'data={data}',
     controls,

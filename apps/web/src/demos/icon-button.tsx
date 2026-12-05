@@ -1,7 +1,7 @@
 'use client';
 
 import { Plus, ArrowRight, Trash2, Star, Bell, Inbox } from 'lucide-react';
-import { IconButton } from '@matix/components/icon-button';
+import { IconButton } from '@matixui/components/icon-button';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -13,7 +13,7 @@ export function IconButtonUsage() {
   );
 }
 export const IconButtonUsageCode = `import { Plus } from 'lucide-react';
-import { IconButton } from '@matix/components/icon-button';
+import { IconButton } from '@matixui/components/icon-button';
 
 <IconButton aria-label="Add item">
   <Plus size="1em" aria-hidden="true" />
@@ -38,7 +38,7 @@ export function IconButtonVariants() {
   );
 }
 export const IconButtonVariantsCode = `import { Plus, ArrowRight, Trash2 } from 'lucide-react';
-import { IconButton } from '@matix/components/icon-button';
+import { IconButton } from '@matixui/components/icon-button';
 
 <IconButton variant="solid" aria-label="Add item">
   <Plus size="1em" aria-hidden="true" />

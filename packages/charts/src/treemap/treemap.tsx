@@ -3,7 +3,7 @@
 import { useId, useMemo } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
 import {
   formatChartCategory,
   formatChartSecondaryValue,

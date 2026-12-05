@@ -1,4 +1,4 @@
-# @matix/components
+# @matixui/components
 
 Accessible React components for [matix/ui](https://github.com/rauschermate/matix-ui).
 [Base UI](https://base-ui.com) gives the behavior and the accessibility. [StyleX](https://stylexjs.com)
@@ -10,7 +10,7 @@ Docs and live examples: [matixui.com](https://matixui.com)
 ## Install
 
 ```bash
-bun add @matix/components @matix/tokens @stylexjs/stylex @base-ui/react
+bun add @matixui/components @matixui/tokens @stylexjs/stylex @base-ui/react
 ```
 
 `DataTable` also needs `@tanstack/react-table` 9.
@@ -21,15 +21,15 @@ Import the CSS once, in your root layout or entry file. Without it, the componen
 render unstyled, with no error.
 
 ```tsx
-import '@matix/components/globals.css';
+import '@matixui/components/globals.css';
 ```
 
-Import each component from its own entry point. The barrel `@matix/components` works,
+Import each component from its own entry point. The barrel `@matixui/components` works,
 but it ships more code.
 
 ```tsx
-import { Button } from '@matix/components/button';
-import { Card } from '@matix/components/card';
+import { Button } from '@matixui/components/button';
+import { Card } from '@matixui/components/card';
 
 export function Welcome() {
   return (
@@ -61,7 +61,7 @@ client.
 
 ## Custom styles
 
-Change the look with component props, a theme from `@matix/tokens`, or the typed `sx`
+Change the look with component props, a theme from `@matixui/tokens`, or the typed `sx`
 prop. The components have no root `className`. Your own StyleX styles need the StyleX
 compiler. The [installation guide](https://matixui.com/docs/installation) shows the setup.
 

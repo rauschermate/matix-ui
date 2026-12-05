@@ -4,7 +4,7 @@ import { forwardRef, type ReactNode } from 'react';
 import { Input as InputPrimitive } from '@base-ui/react/input';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { styles } from './input.styles';
 import { cx } from '../_utils/cx';
 

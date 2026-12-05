@@ -6,14 +6,14 @@
  * This module bridges the two at runtime.
  */
 
-import { colors } from '@matix/tokens/colors.stylex';
-import { seeds } from '@matix/tokens/seeds.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { shadows } from '@matix/tokens/shadows.stylex';
-import { fontSize, fontFamily } from '@matix/tokens/typography.stylex';
-import { surface } from '@matix/tokens/surface.stylex';
-import { charts } from '@matix/tokens/charts.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { seeds } from '@matixui/tokens/seeds.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { shadows } from '@matixui/tokens/shadows.stylex';
+import { fontSize, fontFamily } from '@matixui/tokens/typography.stylex';
+import { surface } from '@matixui/tokens/surface.stylex';
+import { charts } from '@matixui/tokens/charts.stylex';
 
 /** Extract CSS custom property name from a StyleX var reference */
 function varName(token: string): string {

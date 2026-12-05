@@ -1,7 +1,7 @@
 'use client';
 
-import { AlertDialog } from '@matix/components/alert-dialog';
-import { Button } from '@matix/components/button';
+import { AlertDialog } from '@matixui/components/alert-dialog';
+import { Button } from '@matixui/components/button';
 
 export function AlertDialogDefault() {
   return (
@@ -30,7 +30,7 @@ export function AlertDialogDefault() {
     </AlertDialog.Root>
   );
 }
-export const AlertDialogDefaultCode = `import { AlertDialog } from '@matix/components/alert-dialog';
+export const AlertDialogDefaultCode = `import { AlertDialog } from '@matixui/components/alert-dialog';
 
 <AlertDialog.Root>
   <AlertDialog.Trigger render={<Button variant="outline" />}>

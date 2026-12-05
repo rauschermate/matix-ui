@@ -4,7 +4,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { IconButton } from './icon-button';
 import { styles } from './icon-button.styles';
 import * as stylex from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 
 const variants = ['solid', 'outline', 'ghost', 'soft'] as const;
 

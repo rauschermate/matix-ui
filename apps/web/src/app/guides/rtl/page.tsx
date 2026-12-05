@@ -7,7 +7,7 @@ export const metadata = {
 };
 
 const layoutExample = `// app/layout.tsx
-import { DirectionProvider } from '@matix/components/direction-provider';
+import { DirectionProvider } from '@matixui/components/direction-provider';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

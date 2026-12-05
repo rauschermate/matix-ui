@@ -1,6 +1,6 @@
 'use client';
 
-import { Sankey } from '@matix/charts/sankey';
+import { Sankey } from '@matixui/charts/sankey';
 
 export function SankeyDefault() {
   return (
@@ -21,7 +21,7 @@ export function SankeyDefault() {
     />
   );
 }
-export const SankeyDefaultCode = `import { Sankey } from '@matix/charts/sankey';
+export const SankeyDefaultCode = `import { Sankey } from '@matixui/charts/sankey';
 
 <Sankey
   nodes={[

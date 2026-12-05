@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type MouseEvent } from 'react';
-import { Pagination } from '@matix/components/pagination';
+import { Pagination } from '@matixui/components/pagination';
 
 const TOTAL_PAGES = 10;
 
@@ -43,7 +43,7 @@ export function PaginationDefault() {
     </Pagination>
   );
 }
-export const PaginationDefaultCode = `import { Pagination } from '@matix/components/pagination';
+export const PaginationDefaultCode = `import { Pagination } from '@matixui/components/pagination';
 
 <Pagination>
   <Pagination.List>

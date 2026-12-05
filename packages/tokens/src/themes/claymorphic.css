@@ -6,14 +6,14 @@
  *
  * Component hooks for the Claymorphic theme. Import alongside the theme definition:
  *
- *   import { claymorphicTheme } from '@matix/tokens/themes/claymorphic';
- *   import '@matix/tokens/themes/claymorphic.css';
+ *   import { claymorphicTheme } from '@matixui/tokens/themes/claymorphic';
+ *   import '@matixui/tokens/themes/claymorphic.css';
  *
  * The theme object alone leaves every control flat — the hooks below are what
  * Button, Field, Switch, Slider and Progress actually read.
  *
  * The dark hooks follow the OS, and `class="dark"` / `class="light"` or
- * `data-appearance` override it, the same as @matix/tokens/appearance.css.
+ * `data-appearance` override it, the same as @matixui/tokens/appearance.css.
  */
 
 [data-theme='claymorphic'] {

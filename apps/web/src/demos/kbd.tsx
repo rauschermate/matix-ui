@@ -1,6 +1,6 @@
 'use client';
 
-import { Kbd } from '@matix/components/kbd';
+import { Kbd } from '@matixui/components/kbd';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles } from './kbd.styles';
@@ -15,7 +15,7 @@ export function KbdDefault() {
     </div>
   );
 }
-export const KbdDefaultCode = `import { Kbd } from '@matix/components/kbd';
+export const KbdDefaultCode = `import { Kbd } from '@matixui/components/kbd';
 
 <Kbd>Ctrl</Kbd> + <Kbd>C</Kbd> to copy
 <Kbd>Ctrl</Kbd> + <Kbd>V</Kbd> to paste`;

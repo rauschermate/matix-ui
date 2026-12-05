@@ -1,9 +1,9 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { surface } from '@matix/tokens/surface.stylex';
-import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { surface } from '@matixui/tokens/surface.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
 
 // Table.Head and Table.Header read these, so one prop on Table restyles every header.
 const HEAD_BG = '--mtx-table-head-bg';
