@@ -12,7 +12,7 @@ Docs: [matixui.com](https://matixui.com)
 | `@matixui/core`       | Shared utilities — `sx()` style helper, animation keyframes, `MatixProvider`, hooks                  |
 | `@matixui/components` | 45 styled components built on Base UI headless primitives                                            |
 | `@matixui/charts`     | Accessible, zero-dependency SVG charts with StyleX theming                                           |
-| `matix` (CLI)         | Copies component source into your project, like shadcn (`npx matix add button`)                      |
+| `matixui` (CLI)       | Copies component source into your project, like shadcn (`npx matixui add button`)                    |
 
 ## Components
 

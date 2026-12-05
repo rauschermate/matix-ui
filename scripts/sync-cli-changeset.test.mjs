@@ -13,8 +13,8 @@ import { join } from 'node:path';
 import { releasedPackages, syncCliChangeset } from './sync-cli-changeset.mjs';
 
 assert.deepEqual(
-  releasedPackages(`---\n'@matixui/components': patch\n"matix": minor\n---\n\nText: here.\n`),
-  ['@matixui/components', 'matix'],
+  releasedPackages(`---\n'@matixui/components': patch\n"matixui": minor\n---\n\nText: here.\n`),
+  ['@matixui/components', 'matixui'],
 );
 assert.deepEqual(releasedPackages('No frontmatter.'), []);
 
@@ -35,12 +35,12 @@ function run(changesets) {
 
 const sourceOnly = run({ 'a.md': `---\n'@matixui/charts': minor\n---\n\nNew chart.\n` });
 assert.equal(sourceOnly.added, true);
-assert.deepEqual(releasedPackages(sourceOnly.content), ['matix']);
+assert.deepEqual(releasedPackages(sourceOnly.content), ['matixui']);
 
 assert.equal(
   run({
     'a.md': `---\n'@matixui/components': patch\n---\n\nFix.\n`,
-    'b.md': `---\n'matix': minor\n---\n\nCLI change.\n`,
+    'b.md': `---\n'matixui': minor\n---\n\nCLI change.\n`,
   }).added,
   false,
 );

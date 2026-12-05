@@ -42,7 +42,7 @@ matix/ui is a high-performance, accessible React component library built on Base
 │  ├── @matixui/core          Hooks, utilities, animation primitives    │
 │  ├── @matixui/components    Styled Base UI components                 │
 │  ├── @matixui/charts        Zero-dependency SVG charts               │
-│  └── matix                Registry CLI (matix add button)           │
+│  └── matix                Registry CLI (matixui add button)           │
 │                                                                     │
 │  apps/                                                              │
 │  ├── web                  Documentation site (Next.js + App Router) │
@@ -882,7 +882,7 @@ The `@matixui/charts` package depends on `@matixui/tokens` and `@matixui/core` b
 
 ### 4.5 matix (CLI)
 
-Registry-based distribution. Consumers run `npx matix add button` to copy component source directly into their project. The usage guide is `packages/cli/README.md`.
+Registry-based distribution. Consumers run `npx matixui add button` to copy component source directly into their project. The usage guide is `packages/cli/README.md`.
 
 ```
 packages/cli/src/
@@ -1491,7 +1491,7 @@ const brandTheme = stylex.createTheme(colors, {
 Initialize in a project:
 
 ```bash
-npx matix init
+npx matixui init
 ```
 
 This scaffolds:
@@ -1504,8 +1504,8 @@ This scaffolds:
 Add components:
 
 ```bash
-npx matix add button
-npx matix add dialog select combobox
+npx matixui add button
+npx matixui add dialog select combobox
 ```
 
 This copies component source files into the project and rewrites each `@matixui/*` import to a relative path. Relative paths need no bundler or StyleX alias, so every token file resolves to one path and hashes to one set of variable names. The consumer now owns the code and can modify it freely.
@@ -1532,7 +1532,7 @@ src/
         └── context/matix-provider.tsx
 ```
 
-`appearance.css` holds hashed variable names, and StyleX hashes them from the token file paths. A copied file sits at a new path, so the CLI compiles the copied tokens and writes a new `appearance.css`. `matix appearance` regenerates it.
+`appearance.css` holds hashed variable names, and StyleX hashes them from the token file paths. A copied file sits at a new path, so the CLI compiles the copied tokens and writes a new `appearance.css`. `matixui appearance` regenerates it.
 
 ### Registry
 
@@ -1918,7 +1918,7 @@ bun add @matixui/components@next
 | Lighthouse Performance (docs)   | 100                            | Aspirational             | Lighthouse CI     |
 | INP (Interaction to Next Paint) | < 50ms                         | Aspirational (ratcheted) | Web Vitals        |
 | npm install time                | < 3s                           | Aspirational             | Manual benchmark  |
-| `npx matix add button` time     | < 2s                           | Aspirational             | Manual benchmark  |
+| `npx matixui add button` time   | < 2s                           | Aspirational             | Manual benchmark  |
 | Accessibility audit pass rate   | 100%                           | Hard — blocks CI         | axe-core in CI    |
 | Test coverage                   | > 90%                          | Hard — blocks CI         | Vitest coverage   |
 

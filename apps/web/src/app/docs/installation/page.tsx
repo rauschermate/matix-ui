@@ -88,8 +88,8 @@ const config = {
 };
 
 export default config;`;
-const copySourceExample = `npx matix init
-npx matix add button dialog`;
+const copySourceExample = `npx matixui init
+npx matixui add button dialog`;
 const cliReadme = 'https://github.com/rauschermate/matix-ui/tree/master/packages/cli#readme';
 const globalsCssExample = `/* app/globals.css */
 @stylex;`;

@@ -57,7 +57,7 @@ export function resolveItems(registry: Registry, names: string[]): RegistryItem[
       throw new Error(
         requestedBy
           ? `Registry item "${requestedBy}" depends on "${name}", which does not exist.`
-          : `Unknown component "${name}". Run \`matix list\` to see the names.`,
+          : `Unknown component "${name}". Run \`matixui list\` to see the names.`,
       );
     }
     seen.add(name);

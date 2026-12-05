@@ -1,4 +1,4 @@
-# matix
+# matixui
 
 Copy the matix/ui source into your project. You own the copied code and can change it.
 If you prefer to install packages instead, use `@matixui/components` from npm.
@@ -10,8 +10,8 @@ Docs: [matixui.com](https://matixui.com)
 Run these commands from the root of your project:
 
 ```bash
-npx matix init
-npx matix add button dialog
+npx matixui init
+npx matixui add button dialog
 ```
 
 `init` writes `matix.json` and copies the design tokens and the core utilities. `add`
@@ -33,21 +33,21 @@ paths and no StyleX `aliases`.
 
 ## Commands
 
-| Command                 | What it does                                                  |
-| ----------------------- | ------------------------------------------------------------- |
-| `matix init`            | Writes `matix.json`, copies the tokens and the core utilities |
-| `matix add <names...>`  | Copies components and charts, with their dependencies         |
-| `matix add --all`       | Copies every component and chart                              |
-| `matix list`            | Lists the component and chart names                           |
-| `matix diff [names...]` | Shows how your copies differ from this CLI version            |
-| `matix appearance`      | Regenerates `appearance.css` from your tokens                 |
+| Command                   | What it does                                                  |
+| ------------------------- | ------------------------------------------------------------- |
+| `matixui init`            | Writes `matix.json`, copies the tokens and the core utilities |
+| `matixui add <names...>`  | Copies components and charts, with their dependencies         |
+| `matixui add --all`       | Copies every component and chart                              |
+| `matixui list`            | Lists the component and chart names                           |
+| `matixui diff [names...]` | Shows how your copies differ from this CLI version            |
+| `matixui appearance`      | Regenerates `appearance.css` from your tokens                 |
 
 Options: `--cwd <dir>`, `--overwrite`, `--dry-run`, `--no-install`. `init` also takes
 `--tokens`, `--lib`, `--components` and `--charts` to choose the directories.
 
 If a copied file differs from the CLI version, `add` keeps your file. The file differs if
-you changed it or an older CLI version wrote it. Run `matix diff` to see the changes, and
-`matix add <name> --overwrite` to take the new version.
+you changed it or an older CLI version wrote it. Run `matixui diff` to see the changes, and
+`matixui add <name> --overwrite` to take the new version.
 
 ## Set up StyleX
 
@@ -103,7 +103,7 @@ export default {
 ```
 
 Keep `unstable_moduleResolution` as `commonJS`. StyleX names each token variable from
-the path of its file. `matix appearance` computes the names the same way, so a different
+the path of its file. `matixui appearance` computes the names the same way, so a different
 resolution breaks the light and dark toggle.
 
 The charts read `process.env.NODE_ENV`. If your project has no `@types/node`, add it. If
@@ -117,7 +117,7 @@ or on a subtree.
 
 `appearance.css` holds the hashed names of your token variables. `init` writes it. If
 you change a token file, move the tokens directory, or rename your package, run
-`matix appearance` again.
+`matixui appearance` again.
 
 ## Server components
 
