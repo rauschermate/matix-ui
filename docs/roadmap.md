@@ -1,9 +1,7 @@
 # Roadmap
 
-Deferred and upcoming work in dependency order. Each item should become a MATIX issue
-in Linear once workspace access is restored. The priorities incorporate the July 2026
-[Astryx source audit](./astryx-competitive-analysis.md); competitor breadth alone is
-not a reason to add surface area.
+Deferred and upcoming work in dependency order. The priorities incorporate a July 2026
+review of Astryx; competitor breadth alone is not a reason to add surface area.
 
 ## P0.1 — npm distribution and compatibility
 

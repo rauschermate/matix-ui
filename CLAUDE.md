@@ -21,13 +21,6 @@ Always run `bun`, never `npm`.
 - **Docs site:** Next.js 16 App Router in `apps/web/`. StyleX via PostCSS plugin. Prefers port 3000, and takes the next free port when 3000 is busy.
 - **Library build:** tsdown with per-component entry points. Output is ESM + `.d.ts`.
 
-## Issue tracking
-
-- **Linear team:** `MATIX` (workspace `matixui`)
-- **Backlog board:** https://linear.app/matixui/team/MATIX/backlog
-- Use the `linear-implement` skill (`/linear-implement`) to work the backlog. With no argument it defaults to this board.
-- Commit messages reference the issue ID, e.g. `MATIX-42 add date range picker component`.
-
 ## Git
 
 - Commit messages: very short, a few words only (e.g. `fix checkbox rendering`)
