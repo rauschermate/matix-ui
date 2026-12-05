@@ -1,6 +1,6 @@
 ---
 name: matix
-description: Set up matix/ui in a new or existing React project, and build UI with it. Use when asked to install, set up, add, start with, or try matix/ui, or when you write UI code in a project that depends on @matix/components.
+description: Set up matix/ui in a new or existing React project, and build UI with it. Use when asked to install, set up, add, start with, or try matix/ui, or when you write UI code in a project that depends on @matixui/components.
 ---
 
 # matix/ui
@@ -48,12 +48,12 @@ For Vite, use `bun create vite . --template react-ts`.
 Follow `../matix-migrate/references/01-setup-stylex.md` § 1, 2, 3 (only the part for your
 bundler), 4, and 6. Do § 5 only if the project has tests. The parts that break most often:
 
-- Install `@matix/components @matix/tokens @matix/core @stylexjs/stylex @base-ui/react`.
+- Install `@matixui/components @matixui/tokens @matixui/core @stylexjs/stylex @base-ui/react`.
   Then install the StyleX compiler at the version of `@stylexjs/stylex` in `package.json`
   (`<v>` below, for example `0.19.2`):
   - Next.js: `bun add -d @stylexjs/babel-plugin@<v> @stylexjs/postcss-plugin@<v> postcss autoprefixer`
   - Vite: `bun add -d @stylexjs/unplugin@<v>`
-- Import `@matix/components/globals.css` once in the root layout, before the app CSS. It
+- Import `@matixui/components/globals.css` once in the root layout, before the app CSS. It
   also holds the token and core CSS. Without it, the components render unstyled, and
   you get no error.
 - Set `dev: false` and `useCSSLayers: false` in every StyleX config.
@@ -107,9 +107,9 @@ a `CLAUDE.md` that does not import `AGENTS.md`, add the section there too.
 
 This app uses matix/ui. Use the `matix` skill for all UI work.
 
-- Import each component from its entry point: `@matix/components/button`.
+- Import each component from its entry point: `@matixui/components/button`.
 - If matix has a component, use it. Do not build a replacement from raw elements.
-- Style with StyleX and the matix tokens (`@matix/tokens/*.stylex`). Override a matix
+- Style with StyleX and the matix tokens (`@matixui/tokens/*.stylex`). Override a matix
   component only through its props and its `sx` prop.
 ```
 
@@ -117,10 +117,10 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
 
 1. If matix has a component, use it. The list and the props are in
    `../matix-migrate/references/00-matix-api.md`. Read it before you write UI code.
-2. Import each component from its entry point (`@matix/components/dialog`), never from
-   the barrel `@matix/components`.
+2. Import each component from its entry point (`@matixui/components/dialog`), never from
+   the barrel `@matixui/components`.
 3. Style with `stylex.create` and the tokens: `colors`, `spacing`, `radii`, `fontSize`,
-   and the others in `@matix/tokens`. Do not hard-code colors or sizes.
+   and the others in `@matixui/tokens`. Do not hard-code colors or sizes.
 4. Override a matix component only with its props and its `sx` prop. Do not target it
    with `className`, plain CSS, CSS Modules, or Tailwind.
 5. In a Server Component, use the named parts of a compound component (`DialogRoot`,
@@ -128,7 +128,7 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
 6. Give icons `size="1em"`, so they follow the font size of the component.
 7. Themes, dark mode, and custom brand colors: read
    `../matix-migrate/references/02-tokens-and-themes.md`.
-8. Charts: install `@matix/charts` and import `@matix/charts/globals.css`.
+8. Charts: install `@matixui/charts` and import `@matixui/charts/globals.css`.
 
 ## Finish
 

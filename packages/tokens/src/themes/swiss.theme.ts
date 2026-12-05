@@ -13,7 +13,7 @@
  * and there is nothing to import alongside — these token overrides are the
  * whole theme. Apply them on the element or an ancestor:
  *
- *   import { swissTokens } from '@matix/tokens/themes/swiss.theme';
+ *   import { swissTokens } from '@matixui/tokens/themes/swiss.theme';
  *
  *   <div {...stylex.props(...swissTokens)}>
  *

@@ -2,8 +2,8 @@
 
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { useMatixConfig } from '@matix/core';
-import { animationStyles } from '@matix/core/animation/styles';
+import { useMatixConfig } from '@matixui/core';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { styles, overlayAnimations } from './collapsible.styles';
 import { cx } from '../_utils/cx';
 

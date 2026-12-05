@@ -2,7 +2,7 @@
 
 **Date:** 2026-03-23
 **Author:** Design Engineer
-**Scope:** @matix/tokens refinement, high-contrast theme, animation keyframes/styles
+**Scope:** @matixui/tokens refinement, high-contrast theme, animation keyframes/styles
 
 ---
 

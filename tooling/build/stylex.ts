@@ -136,9 +136,9 @@ type StyledPackage = 'tokens' | 'core' | 'components' | 'charts';
 // components and charts gets the tokens and core rules one time.
 const sheetDependency: Record<StyledPackage, string | null> = {
   tokens: null,
-  core: '@matix/tokens/globals.css',
-  components: '@matix/core/globals.css',
-  charts: '@matix/core/globals.css',
+  core: '@matixui/tokens/globals.css',
+  components: '@matixui/core/globals.css',
+  charts: '@matixui/core/globals.css',
 };
 
 const lowerPackages: Record<StyledPackage, StyledPackage[]> = {
@@ -226,7 +226,7 @@ export function extractStylexCss(packageName: StyledPackage): () => Promise<void
     }
 
     if (rules.length === 0) {
-      throw new Error(`StyleX extracted no CSS for @matix/${packageName}`);
+      throw new Error(`StyleX extracted no CSS for @matixui/${packageName}`);
     }
 
     const dependency = sheetDependency[packageName];

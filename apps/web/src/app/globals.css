@@ -850,7 +850,7 @@ h4 {
 /* Site-chrome hooks only — the page surface and headings. The
    component hooks (`--mtx-btn-*`, `--mtx-field-*`, `--mtx-switch-*`,
    `--mtx-slider-*`, `--mtx-progress-*`) now ship with the package, generated
-   from the theme's `hooks` map into `@matix/tokens/themes/liquid-glass.css` and
+   from the theme's `hooks` map into `@matixui/tokens/themes/liquid-glass.css` and
    imported in layout.tsx. They're attribute-scoped, so the customize preview
    picks them up from its own `data-theme` and needs no mirror here.
 

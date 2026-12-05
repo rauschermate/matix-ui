@@ -125,9 +125,9 @@ No matix layout or text components. Convert to semantic HTML plus StyleX:
 ```ts
 // src/components/layout.styles.ts
 import * as stylex from '@stylexjs/stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
-import { colors } from '@matix/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
 
 export const layout = stylex.create({
   stack: { display: 'flex', flexDirection: 'column', gap: spacing['4'] },

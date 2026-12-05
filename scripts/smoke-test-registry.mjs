@@ -64,8 +64,8 @@ try {
   for (const file of files) {
     const content = await readFile(file, 'utf8');
     assert(
-      !/\bfrom\s+['"]@matix\//.test(content),
-      `${path.relative(consumer, file)} still imports a @matix package`,
+      !/\bfrom\s+['"]@matixui\//.test(content),
+      `${path.relative(consumer, file)} still imports a @matixui package`,
     );
   }
 

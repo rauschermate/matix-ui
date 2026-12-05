@@ -110,7 +110,7 @@ Dark mode: `algorithm: theme.darkAlgorithm` toggled by app state → `forceDark`
 | `Anchor`, `Affix`, `BackTop`, `FloatButton`                                                                                | none                                                          | app-level                                                                                                                                                                                                                    |
 | `ConfigProvider locale`                                                                                                    | none                                                          | matix formats dates through `formatValue`; strings are your own                                                                                                                                                              |
 | `@ant-design/icons`                                                                                                        | keep, or lucide-react                                         | Ant icons scale with `fontSize`; wrap in a `span` with `sx` `{ fontSize: '1em' }`                                                                                                                                            |
-| `@ant-design/charts`, `@ant-design/plots`                                                                                  | `@matix/charts`                                               | `from-other-systems.md` § Charts                                                                                                                                                                                             |
+| `@ant-design/charts`, `@ant-design/plots`                                                                                  | `@matixui/charts`                                             | `from-other-systems.md` § Charts                                                                                                                                                                                             |
 
 ## Imperative APIs
 
@@ -119,7 +119,7 @@ matix has `createToaster()`, which works outside React:
 
 ```tsx
 // src/lib/toast.ts
-import { createToaster } from '@matix/components/toast';
+import { createToaster } from '@matixui/components/toast';
 
 export const toaster = createToaster();
 

@@ -1,7 +1,7 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
 
 export const styles = stylex.create({
   // Card.root already supplies border, radius and shadow — only the

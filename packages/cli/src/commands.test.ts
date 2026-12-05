@@ -59,7 +59,7 @@ describe('add', () => {
 
     const dialog = read(context.cwd, 'src/components/ui/dialog/dialog.tsx');
     expect(dialog).toContain("from '../../../lib/matix'");
-    expect(dialog).not.toContain('@matix/');
+    expect(dialog).not.toContain('@matixui/');
     expect(existsSync(path.join(context.cwd, 'src/components/ui/_icons/icons.tsx'))).toBe(true);
     expect(context.output.at(-1)).toContain('@base-ui/react@^1.9.0');
   }, 30_000);

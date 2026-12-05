@@ -1,6 +1,6 @@
 'use client';
 
-import { Accordion } from '@matix/components/accordion';
+import { Accordion } from '@matixui/components/accordion';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -31,7 +31,7 @@ export function AccordionDefault() {
     </div>
   );
 }
-export const AccordionDefaultCode = `import { Accordion } from '@matix/components/accordion';
+export const AccordionDefaultCode = `import { Accordion } from '@matixui/components/accordion';
 
 <Accordion.Root defaultValue={['item-1']}>
   <Accordion.Item value="item-1">

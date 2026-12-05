@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "matix-docs",
+  "compatibility_date": "2026-11-22",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "matixui.com", "custom_domain": true }],
+}

@@ -1,22 +1,22 @@
 'use client';
 
 import { useEffect, useState, type ReactNode } from 'react';
-import { Card } from '@matix/components/card';
-import { Code } from '@matix/components/code';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { shadows } from '@matix/tokens/shadows.stylex';
-import { surface } from '@matix/tokens/surface.stylex';
+import { Card } from '@matixui/components/card';
+import { Code } from '@matixui/components/code';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { shadows } from '@matixui/tokens/shadows.stylex';
+import { surface } from '@matixui/tokens/surface.stylex';
 import {
   fontSize,
   fontWeight,
   lineHeight,
   letterSpacing,
   fontFamily,
-} from '@matix/tokens/typography.stylex';
-import { motion } from '@matix/tokens/motion.stylex';
-import { zIndex } from '@matix/tokens/z-index.stylex';
+} from '@matixui/tokens/typography.stylex';
+import { motion } from '@matixui/tokens/motion.stylex';
+import { zIndex } from '@matixui/tokens/z-index.stylex';
 
 function varName(token: string): string {
   const s = String(token);

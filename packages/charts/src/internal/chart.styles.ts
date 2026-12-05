@@ -1,11 +1,11 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { charts } from '@matix/tokens/charts.stylex';
-import { fontSize, fontWeight } from '@matix/tokens/typography.stylex';
-import { motion } from '@matix/tokens/motion.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { shadows } from '@matix/tokens/shadows.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { charts } from '@matixui/tokens/charts.stylex';
+import { fontSize, fontWeight } from '@matixui/tokens/typography.stylex';
+import { motion } from '@matixui/tokens/motion.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { shadows } from '@matixui/tokens/shadows.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 

@@ -12,19 +12,19 @@ import {
   type SortingState,
 } from '@tanstack/react-table';
 import { KeyRound } from 'lucide-react';
-import { AreaChart } from '@matix/charts/area-chart';
-import { Avatar } from '@matix/components/avatar';
-import { Badge } from '@matix/components/badge';
-import { Button } from '@matix/components/button';
-import { Calendar } from '@matix/components/calendar';
-import { Card } from '@matix/components/card';
-import { DataTable } from '@matix/components/data-table';
-import { Field } from '@matix/components/field';
-import { Input } from '@matix/components/input';
-import { RadioGroup } from '@matix/components/radio-group';
-import { Select } from '@matix/components/select';
-import { Separator } from '@matix/components/separator';
-import { Switch } from '@matix/components/switch';
+import { AreaChart } from '@matixui/charts/area-chart';
+import { Avatar } from '@matixui/components/avatar';
+import { Badge } from '@matixui/components/badge';
+import { Button } from '@matixui/components/button';
+import { Calendar } from '@matixui/components/calendar';
+import { Card } from '@matixui/components/card';
+import { DataTable } from '@matixui/components/data-table';
+import { Field } from '@matixui/components/field';
+import { Input } from '@matixui/components/input';
+import { RadioGroup } from '@matixui/components/radio-group';
+import { Select } from '@matixui/components/select';
+import { Separator } from '@matixui/components/separator';
+import { Switch } from '@matixui/components/switch';
 import { styles } from './home-showcase.styles';
 
 const ROLES = [

@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertBanner } from '@matix/components/alert-banner';
+import { AlertBanner } from '@matixui/components/alert-banner';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -14,7 +14,7 @@ export function AlertBannerDefault() {
     </div>
   );
 }
-export const AlertBannerDefaultCode = `import { AlertBanner } from '@matix/components/alert-banner';
+export const AlertBannerDefaultCode = `import { AlertBanner } from '@matixui/components/alert-banner';
 
 <AlertBanner variant="info">Informational message.</AlertBanner>
 <AlertBanner variant="success">Changes saved.</AlertBanner>

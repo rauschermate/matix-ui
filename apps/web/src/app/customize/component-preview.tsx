@@ -1,21 +1,21 @@
 'use client';
 
-import { Button } from '@matix/components/button';
-import { Input } from '@matix/components/input';
-import { Textarea } from '@matix/components/textarea';
-import { Switch } from '@matix/components/switch';
-import { Checkbox } from '@matix/components/checkbox';
-import { Slider } from '@matix/components/slider';
-import { Field } from '@matix/components/field';
-import { Badge } from '@matix/components/badge';
-import { Card } from '@matix/components/card';
-import { Separator } from '@matix/components/separator';
-import { Tabs } from '@matix/components/tabs';
-import { Avatar } from '@matix/components/avatar';
-import { Progress } from '@matix/components/progress';
-import { Table } from '@matix/components/table';
-import { Kbd } from '@matix/components/kbd';
-import { BarChart } from '@matix/charts/bar-chart';
+import { Button } from '@matixui/components/button';
+import { Input } from '@matixui/components/input';
+import { Textarea } from '@matixui/components/textarea';
+import { Switch } from '@matixui/components/switch';
+import { Checkbox } from '@matixui/components/checkbox';
+import { Slider } from '@matixui/components/slider';
+import { Field } from '@matixui/components/field';
+import { Badge } from '@matixui/components/badge';
+import { Card } from '@matixui/components/card';
+import { Separator } from '@matixui/components/separator';
+import { Tabs } from '@matixui/components/tabs';
+import { Avatar } from '@matixui/components/avatar';
+import { Progress } from '@matixui/components/progress';
+import { Table } from '@matixui/components/table';
+import { Kbd } from '@matixui/components/kbd';
+import { BarChart } from '@matixui/charts/bar-chart';
 import { previewSx } from './component-preview.styles';
 
 const revenueCategories = ['Jan', 'Feb', 'Mar', 'Apr', 'May'];

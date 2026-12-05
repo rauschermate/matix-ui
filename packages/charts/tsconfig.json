@@ -3,7 +3,7 @@
   "compilerOptions": {
     "outDir": "dist",
     "rootDir": "src",
-    // Same exemption as @matix/components: stylex.create exports make
+    // Same exemption as @matixui/components: stylex.create exports make
     // isolatedDeclarations annotations impractical.
     "isolatedDeclarations": false
   },

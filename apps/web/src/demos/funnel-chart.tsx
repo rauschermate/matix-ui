@@ -1,6 +1,6 @@
 'use client';
 
-import { FunnelChart } from '@matix/charts/funnel-chart';
+import { FunnelChart } from '@matixui/charts/funnel-chart';
 
 export function FunnelChartDefault() {
   return (
@@ -14,7 +14,7 @@ export function FunnelChartDefault() {
     />
   );
 }
-export const FunnelChartDefaultCode = `import { FunnelChart } from '@matix/charts/funnel-chart';
+export const FunnelChartDefaultCode = `import { FunnelChart } from '@matixui/charts/funnel-chart';
 
 <FunnelChart
   data={[

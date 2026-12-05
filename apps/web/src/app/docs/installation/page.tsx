@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { CopyButton } from '@/components/copy-button';
-import { Code } from '@matix/components/code';
-import { Table } from '@matix/components/table';
+import { Code } from '@matixui/components/code';
+import { Table } from '@matixui/components/table';
 // Imported straight from the .styles.ts file: StyleX only compiles those, and
 // re-exporting the object through copy-button.tsx breaks its static analysis.
 import { styles as copyButtonStyles } from '@/components/copy-button.styles';
@@ -28,12 +28,12 @@ const REQUIREMENTS: { name: string; version: string }[] = [
 
 // The setup below mirrors skills/matix-migrate/references/01-setup-stylex.md.
 // Change both in the same PR.
-const installCmd = 'bun add @matix/components @matix/tokens @stylexjs/stylex @base-ui/react';
+const installCmd = 'bun add @matixui/components @matixui/tokens @stylexjs/stylex @base-ui/react';
 const importExample = `// app/layout.tsx
-import '@matix/components/globals.css';`;
-const chartImportExample = `// Add this too when using @matix/charts
-import '@matix/charts/globals.css';`;
-const usageExample = `import { Button } from '@matix/components/button';
+import '@matixui/components/globals.css';`;
+const chartImportExample = `// Add this too when using @matixui/charts
+import '@matixui/charts/globals.css';`;
+const usageExample = `import { Button } from '@matixui/components/button';
 
 export function MyComponent() {
   return (
@@ -95,9 +95,9 @@ const globalsCssExample = `/* app/globals.css */
 @stylex;`;
 const layoutExample = `// app/layout.tsx
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { fontFamily, fontSize, lineHeight } from '@matix/tokens/typography.stylex';
-import '@matix/components/globals.css';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { fontFamily, fontSize, lineHeight } from '@matixui/tokens/typography.stylex';
+import '@matixui/components/globals.css';
 import './globals.css';
 
 const styles = stylex.create({
@@ -131,7 +131,7 @@ const pageMarkdown = [
   '## 1. Install dependencies',
   '',
   'matix/ui has peer dependencies on `@stylexjs/stylex` and `@base-ui/react`,',
-  'plus React 18+ and React DOM. `@matix/tokens` holds the design tokens that app code',
+  'plus React 18+ and React DOM. `@matixui/tokens` holds the design tokens that app code',
   'imports.',
   '',
   '```bash',
@@ -150,7 +150,7 @@ const pageMarkdown = [
   importExample,
   '```',
   '',
-  'When using `@matix/charts`, import its compiled stylesheet too:',
+  'When using `@matixui/charts`, import its compiled stylesheet too:',
   '',
   '```tsx',
   chartImportExample,
@@ -209,8 +209,8 @@ const pageMarkdown = [
   'Always prefer per-component imports for the best tree-shaking. The barrel export works',
   'but ships more code.',
   '',
-  "- Recommended: `import { Button } from '@matix/components/button'`",
-  "- Barrel (larger bundle): `import { Button } from '@matix/components'`",
+  "- Recommended: `import { Button } from '@matixui/components/button'`",
+  "- Barrel (larger bundle): `import { Button } from '@matixui/components'`",
   '',
   '## Copy the source instead',
   '',
@@ -236,12 +236,12 @@ const pageMarkdown = [
   '',
   '- matix/ui is StyleX-based with zero runtime CSS. Do not add another CSS-in-JS runtime.',
   '- Components are headless (built on Base UI primitives) with StyleX styling on top.',
-  '- Import `@matix/components/globals.css` exactly once in the app entry point.',
-  '- Also import `@matix/charts/globals.css` when the application uses charts.',
-  '- Prefer per-component imports (e.g. `@matix/components/button`) over the barrel export.',
+  '- Import `@matixui/components/globals.css` exactly once in the app entry point.',
+  '- Also import `@matixui/charts/globals.css` when the application uses charts.',
+  '- Prefer per-component imports (e.g. `@matixui/components/button`) over the barrel export.',
   '- In `sx` styles, write padding and margin as longhands (`paddingBlock`, `paddingInline`).',
   '  matix sets longhands, and a `padding` shorthand loses to them.',
-  '- Import tokens from exact paths (`@matix/tokens/colors.stylex`), not from the barrel.',
+  '- Import tokens from exact paths (`@matixui/tokens/colors.stylex`), not from the barrel.',
   '',
 ].join('\n');
 
@@ -301,7 +301,7 @@ export default function InstallationPage() {
         <p className="docs-section-description md-content">
           matix/ui has peer dependencies on <InlineCode>@stylexjs/stylex</InlineCode> and{' '}
           <InlineCode>@base-ui/react</InlineCode>. You also need React 18+ and React DOM.{' '}
-          <InlineCode>@matix/tokens</InlineCode> holds the design tokens that your own styles
+          <InlineCode>@matixui/tokens</InlineCode> holds the design tokens that your own styles
           import.
         </p>
       </section>
@@ -315,7 +315,7 @@ export default function InstallationPage() {
         </p>
         <Snippet code={importExample} />
         <p className="docs-section-description md-content">
-          When using <InlineCode>@matix/charts</InlineCode>, import its compiled stylesheet too.
+          When using <InlineCode>@matixui/charts</InlineCode>, import its compiled stylesheet too.
         </p>
         <Snippet code={chartImportExample} />
       </section>
@@ -388,18 +388,18 @@ export default function InstallationPage() {
             <Table.Body>
               <Table.Row>
                 <Table.Cell>
-                  <Code>{`import { Button } from '@matix/components/button'`}</Code>
+                  <Code>{`import { Button } from '@matixui/components/button'`}</Code>
                 </Table.Cell>
                 <Table.Cell>
-                  <Code>{`import { Button } from '@matix/components'`}</Code>
+                  <Code>{`import { Button } from '@matixui/components'`}</Code>
                 </Table.Cell>
               </Table.Row>
               <Table.Row>
                 <Table.Cell>
-                  <Code>{`import { Dialog } from '@matix/components/dialog'`}</Code>
+                  <Code>{`import { Dialog } from '@matixui/components/dialog'`}</Code>
                 </Table.Cell>
                 <Table.Cell>
-                  <Code>{`import { Dialog } from '@matix/components'`}</Code>
+                  <Code>{`import { Dialog } from '@matixui/components'`}</Code>
                 </Table.Cell>
               </Table.Row>
             </Table.Body>

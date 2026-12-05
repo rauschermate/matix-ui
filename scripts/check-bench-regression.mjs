@@ -240,7 +240,7 @@ export function affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, r
           const resolved = resolveRelativeImport(file, specifier, trackedFiles);
           if (resolved === undefined) return all;
           queue.push(resolved);
-        } else if (/^@matix\/(components|charts)(\/|$)/.test(specifier)) {
+        } else if (/^@matixui\/(components|charts)(\/|$)/.test(specifier)) {
           const target = specifier.split('/')[1];
           if (affectedPackages.has(target)) hit = true;
         }

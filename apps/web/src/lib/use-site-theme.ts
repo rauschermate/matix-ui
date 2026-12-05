@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect, useState, useCallback, useRef } from 'react';
-import { baseColorPalette } from '@matix/tokens/base-palette';
-import { primaryScale, baseScale } from '@matix/tokens/derive';
+import { baseColorPalette } from '@matixui/tokens/base-palette';
+import { primaryScale, baseScale } from '@matixui/tokens/derive';
 import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
 import { SITE_THEMES, DEFAULT_THEME_ID, normalizeThemeId } from '@/lib/site-themes';
 

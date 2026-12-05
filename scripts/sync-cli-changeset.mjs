@@ -12,7 +12,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const CLI = 'matix';
-const SOURCES = ['@matix/tokens', '@matix/core', '@matix/components', '@matix/charts'];
+const SOURCES = ['@matixui/tokens', '@matixui/core', '@matixui/components', '@matixui/charts'];
 const SYNC_FILE = 'matix-cli-source-sync.md';
 
 export function releasedPackages(changeset) {

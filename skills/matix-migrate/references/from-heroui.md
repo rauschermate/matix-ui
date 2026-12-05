@@ -45,7 +45,7 @@ borderWidth, fontSize, lineHeight, boxShadow, disabledOpacity, dividerWeight).
 | `layout.boxShadow.small/medium/large`                            | `shadows.sm/md/lg`                                          |                                             |
 | `layout.disabledOpacity` (.5)                                    | not themeable (matix uses its own disabled treatment)       |                                             |
 
-Dark mode: `next-themes` `class="dark"` → import `@matix/tokens/appearance.css`; the class drives matix too.
+Dark mode: `next-themes` `class="dark"` → import `@matixui/tokens/appearance.css`; the class drives matix too.
 
 ## Components → matix
 

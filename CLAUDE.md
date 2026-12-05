@@ -15,18 +15,11 @@ Always run `bun`, never `npm`.
 
 ## Architecture
 
-- **Monorepo:** `@matix/tokens` → `@matix/core` → `@matix/components` (+ `@matix/charts`, the `matix` CLI)
+- **Monorepo:** `@matixui/tokens` → `@matixui/core` → `@matixui/components` (+ `@matixui/charts`, the `matix` CLI)
 - **Styling:** StyleX only. Zero runtime CSS. Themeable tokens via `defineVars` (colors, spacing, radii, typography, shadows, surface); `motion` and `z-index` are `defineConsts` (inlined, never themed).
 - **Headless:** Base UI primitives (`@base-ui/react`). We add StyleX styles on top. Use `className` function pattern for state-aware styling.
 - **Docs site:** Next.js 16 App Router in `apps/web/`. StyleX via PostCSS plugin. Prefers port 3000, and takes the next free port when 3000 is busy.
 - **Library build:** tsdown with per-component entry points. Output is ESM + `.d.ts`.
-
-## Issue tracking
-
-- **Linear team:** `MATIX` (workspace `matixui`)
-- **Backlog board:** https://linear.app/matixui/team/MATIX/backlog
-- Use the `linear-implement` skill (`/linear-implement`) to work the backlog. With no argument it defaults to this board.
-- Commit messages reference the issue ID, e.g. `MATIX-42 add date range picker component`.
 
 ## Git
 
@@ -34,7 +27,7 @@ Always run `bun`, never `npm`.
 
 ## Docs site (`apps/web/`)
 
-- **Dogfood the library.** Anywhere the docs site needs a UI primitive that exists in `@matix/components` (tabs, buttons, selects, dialogs, badges, etc.), use it. Never hand-roll a replacement with raw divs/buttons and bespoke styles. If the component is missing a feature the docs need, add the feature to the component — don't work around it in the docs app. This is both a consistency guarantee and the best way to surface gaps in our own API.
+- **Dogfood the library.** Anywhere the docs site needs a UI primitive that exists in `@matixui/components` (tabs, buttons, selects, dialogs, badges, etc.), use it. Never hand-roll a replacement with raw divs/buttons and bespoke styles. If the component is missing a feature the docs need, add the feature to the component — don't work around it in the docs app. This is both a consistency guarantee and the best way to surface gaps in our own API.
   - Past mistake to avoid: the ComponentPreview had custom Preview/Code buttons instead of using `Tabs`. Check before building.
 - **Never patch theme bugs with custom CSS overrides in `globals.css`.** If a button looks wrong under Liquid Glass / Skeuomorphic / Claymorphic, the answer is _always_ "use the right component variant" — not a `:root[data-theme="..."] .my-class { ... }` reset. Component styles are the contract; themes drive them through tokens. If the docs site is rendering raw `<button>` with bespoke styles, replace it with the actual `Button` component (with the appropriate `variant` and `size`) so theme switches flow through automatically. Custom override blocks are a code smell — they mean we've forked styling for one element and now have to maintain it across every theme.
   - Past mistake to avoid: top-nav icon triggers (theme picker, appearance switcher, hamburger) were raw `<button>` with `.theme-picker-trigger` / `.appearance-switcher` / `.mobile-nav-trigger` classes. Under Liquid Glass they got the frosted treatment from the global `:root[data-theme="liquid-glass"] button` rule, looking outlined instead of ghost. The fix was to swap them for `<Button variant="ghost" size="sm">`, not to add a `:root[data-theme="liquid-glass"] .theme-picker-trigger { backdrop-filter: none; ... }` reset block.
@@ -65,7 +58,6 @@ Always run `bun`, never `npm`.
 
 The following Claude Code skills are available in `.claude/skills/`:
 
-- **emilkowal-animations** — animation best practices (easing, transitions, gestures)
 - **next-best-practices** — Next.js patterns (RSC, data fetching, metadata, error handling)
 - **vercel-react-best-practices** — React/Next.js performance optimization
 

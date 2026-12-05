@@ -1,7 +1,8 @@
 {
-  "name": "@matix/core",
+  "name": "@matixui/core",
   "version": "0.1.0",
   "description": "Shared StyleX utilities, providers, hooks, and animations for matix/ui.",
+  "homepage": "https://matixui.com",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -43,7 +44,7 @@
     "test": "cd ../.. && vitest run packages/core/src"
   },
   "dependencies": {
-    "@matix/tokens": "^0.1.0"
+    "@matixui/tokens": "^0.1.0"
   },
   "peerDependencies": {
     "@stylexjs/stylex": ">=0.19.0 <0.20.0",

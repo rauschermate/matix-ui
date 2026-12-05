@@ -2,10 +2,10 @@
 
 import { useState, type ComponentType } from 'react';
 import { Home, Inbox, Calendar, Folder, BarChart3, Settings, type LucideProps } from 'lucide-react';
-import { Avatar } from '@matix/components/avatar';
-import { IconButton } from '@matix/components/icon-button';
-import { Tooltip } from '@matix/components/tooltip';
-import { Separator } from '@matix/components/separator';
+import { Avatar } from '@matixui/components/avatar';
+import { IconButton } from '@matixui/components/icon-button';
+import { Tooltip } from '@matixui/components/tooltip';
+import { Separator } from '@matixui/components/separator';
 import { Logo } from '@/components/logo';
 
 type IconComponent = ComponentType<LucideProps>;

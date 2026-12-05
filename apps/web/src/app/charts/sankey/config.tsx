@@ -1,6 +1,6 @@
 'use client';
 
-import { Sankey } from '@matix/charts/sankey';
+import { Sankey } from '@matixui/charts/sankey';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -93,7 +93,7 @@ const datasetCode = renderDataset([
 function buildCode(values: ControlValues) {
   return buildChartCode({
     importName: 'Sankey',
-    importPath: '@matix/charts/sankey',
+    importPath: '@matixui/charts/sankey',
     datasetCode,
     jsxProps: 'nodes={nodes}\n  links={links}',
     controls,

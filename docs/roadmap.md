@@ -1,9 +1,7 @@
 # Roadmap
 
-Deferred and upcoming work in dependency order. Each item should become a MATIX issue
-in Linear once workspace access is restored. The priorities incorporate the July 2026
-[Astryx source audit](./astryx-competitive-analysis.md); competitor breadth alone is
-not a reason to add surface area.
+Deferred and upcoming work in dependency order. The priorities incorporate a July 2026
+review of Astryx; competitor breadth alone is not a reason to add surface area.
 
 ## P0.1 — npm distribution and compatibility
 
@@ -25,7 +23,7 @@ The package build now produces conventional npm artifacts:
 
 Before the first release can run, the repository needs:
 
-- an `NPM_TOKEN` secret with publish access to the `@matix` scope;
+- an `NPM_TOKEN` secret with publish access to the `@matixui` scope;
 - public visibility — npm provenance only attests packages published from a public
   repository, so publishing must wait for the open-source release (or provenance must be
   turned off in `publishConfig` and `release.yml`);
@@ -70,7 +68,7 @@ apples-to-apples result.
 **Status:** chart v1 and v1.1 are on master; material/effect themes exist; browser-level
 cross-theme regression coverage is incomplete.
 
-`@matix/charts` is a custom zero-dependency React/SVG engine (the uPlot plan was
+`@matixui/charts` is a custom zero-dependency React/SVG engine (the uPlot plan was
 dropped; see `docs/research/charting-library-evaluation.md`). It now covers the ten
 public chart entry points planned for the SVG tier. The next gain is contract quality,
 not an indiscriminate chart-count race.
@@ -92,7 +90,7 @@ not an indiscriminate chart-count race.
 **Status:** not started; this is evidence gathering, not a commitment to reposition
 matix as an Astryx layer.
 
-`@matix/charts` is independent of `@matix/components`, so standalone components and
+`@matixui/charts` is independent of `@matixui/components`, so standalone components and
 interoperable charts are compatible strategies. A full theme layer over another
 component system is harder: resets, token namespaces, CSS layers, and component
 styling all overlap.
@@ -109,7 +107,7 @@ valuable either way.
 
 ## P2 — canonical registry and agent tooling
 
-**Status:** deferred. The `matix` CLI copies the source, but `apps/registry` is empty.
+**Status:** deferred. The `matix` CLI copies the source, but no hosted registry exists yet.
 
 The minimal hosted MCP surface can be small, but it depends on trustworthy component,
 documentation, and template data. Build one source of truth before separate CLI/MCP
@@ -136,20 +134,3 @@ versioning are stable.
   contracts are versioned and publishable.
 - Do not copy Astryx's decision to ship all tests and source documentation in the core
   package without measuring install footprint and establishing a user need.
-
-## Component Fix — Button focus style nulls resting shadows
-
-**Status:** ready to implement (small component fix, found during PR #16 review and
-confirmed twice).
-
-`styles.focusVisible` in `packages/components/src/button/button.tsx` is merged after
-the variant styles and declares
-`boxShadow: { default: null, ':focus-visible': ... }`. The `default: null` clobbers
-every variant's resting box-shadow, so all `--mtx-btn-*-shadow` theme hooks are inert
-on matix Buttons at rest. Themed shadows only appear on hover, and only bare
-`<button>` elements show them at rest.
-
-**Scope:** restructure the merge so the focus ring contributes only the
-`:focus-visible` state, or reorder/compose the variant and focus styles. Add tests for
-the resting shadow of each variant, run the bundle-size check, and inspect IconButton
-for the same pattern.

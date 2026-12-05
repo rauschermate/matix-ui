@@ -1,10 +1,10 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
-import { fontSize, fontWeight, lineHeight } from '@matix/tokens/typography.stylex';
-import { surface } from '@matix/tokens/surface.stylex';
-import { zIndex } from '@matix/tokens/z-index.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
+import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
+import { surface } from '@matixui/tokens/surface.stylex';
+import { zIndex } from '@matixui/tokens/z-index.stylex';
 
 export const styles = stylex.create({
   trigger: {

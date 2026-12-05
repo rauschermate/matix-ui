@@ -1,12 +1,12 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
-import { Dialog } from '@matix/components/dialog';
-import { Button } from '@matix/components/button';
-import { Input } from '@matix/components/input';
-import { Form } from '@matix/components/form';
-import { Field } from '@matix/components/field';
-import { Select } from '@matix/components/select';
+import { Dialog } from '@matixui/components/dialog';
+import { Button } from '@matixui/components/button';
+import { Input } from '@matixui/components/input';
+import { Form } from '@matixui/components/form';
+import { Field } from '@matixui/components/field';
+import { Select } from '@matixui/components/select';
 import { styles } from './dialog.styles';
 
 const roles = [
@@ -30,7 +30,7 @@ export function DialogDefault() {
     </Dialog.Root>
   );
 }
-export const DialogDefaultCode = `import { Dialog } from '@matix/components/dialog';
+export const DialogDefaultCode = `import { Dialog } from '@matixui/components/dialog';
 
 <Dialog.Root>
   <Dialog.Trigger>Open Dialog</Dialog.Trigger>

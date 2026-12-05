@@ -3,7 +3,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 
 /**
  * PUBLIC: Convert StyleX styles to a className string.
- * Exported from @matix/core for consumer use.
+ * Exported from @matixui/core for consumer use.
  */
 export function sx(...styles: (StyleXStyles | false | null | undefined)[]): string | undefined {
   return stylex.props(...styles.filter(Boolean)).className ?? undefined;

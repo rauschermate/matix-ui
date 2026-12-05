@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CodeBlock } from '@/components/code-block';
 import { LiveScales } from './live-scales';
-import { Table } from '@matix/components/table';
+import { Table } from '@matixui/components/table';
 
 export const metadata: Metadata = {
   title: 'Color — matix/ui',

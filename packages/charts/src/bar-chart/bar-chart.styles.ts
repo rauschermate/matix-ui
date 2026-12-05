@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { fontSize } from '@matixui/tokens/typography.stylex';
 
 // The hover highlight sits behind the marks and reads as a soft column
 // wash, not a selection outline, so it borrows the recessive bgSubtle

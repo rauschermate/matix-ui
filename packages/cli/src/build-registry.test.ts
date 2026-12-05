@@ -81,9 +81,9 @@ describe('buildRegistry', () => {
     }
   });
 
-  it('maps every @matix import to a shipped file', () => {
-    expect(registry.aliases['@matix/core']).toEqual({ target: 'lib', path: 'index' });
-    expect(registry.aliases['@matix/tokens/colors.stylex']).toEqual({
+  it('maps every @matixui import to a shipped file', () => {
+    expect(registry.aliases['@matixui/core']).toEqual({ target: 'lib', path: 'index' });
+    expect(registry.aliases['@matixui/tokens/colors.stylex']).toEqual({
       target: 'tokens',
       path: 'colors.stylex',
     });

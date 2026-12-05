@@ -22,9 +22,9 @@
 
 import { highlight } from '@/lib/highlight';
 import { demoRegistry, type Demo } from '@/demos/registry';
-import { Code } from '@matix/components/code';
-import { Separator } from '@matix/components/separator';
-import { Table } from '@matix/components/table';
+import { Code } from '@matixui/components/code';
+import { Separator } from '@matixui/components/separator';
+import { Table } from '@matixui/components/table';
 import { ComponentPreview } from './component-preview';
 import { CopyButton } from './copy-button';
 import { styles as codeBlockStyles } from './code-block.styles';

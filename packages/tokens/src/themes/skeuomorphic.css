@@ -6,14 +6,14 @@
  *
  * Component hooks for the Skeuomorphic theme. Import alongside the theme definition:
  *
- *   import { skeuomorphicTheme } from '@matix/tokens/themes/skeuomorphic';
- *   import '@matix/tokens/themes/skeuomorphic.css';
+ *   import { skeuomorphicTheme } from '@matixui/tokens/themes/skeuomorphic';
+ *   import '@matixui/tokens/themes/skeuomorphic.css';
  *
  * The theme object alone leaves every control flat — the hooks below are what
  * Button, Field, Switch, Slider and Progress actually read.
  *
  * The dark hooks follow the OS, and `class="dark"` / `class="light"` or
- * `data-appearance` override it, the same as @matix/tokens/appearance.css.
+ * `data-appearance` override it, the same as @matixui/tokens/appearance.css.
  */
 
 [data-theme='skeuomorphic'] {

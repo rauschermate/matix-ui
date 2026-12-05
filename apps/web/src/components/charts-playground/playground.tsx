@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Card } from '@matix/components/card';
+import { Card } from '@matixui/components/card';
 import { ComponentPreview } from '../component-preview';
 import { Controls } from './controls';
 import { defaultValues } from './types';

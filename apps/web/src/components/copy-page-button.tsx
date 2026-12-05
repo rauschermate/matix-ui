@@ -2,7 +2,7 @@
 
 import { Check, Copy, X } from 'lucide-react';
 import type { ComponentProps } from 'react';
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 import { COPY_MESSAGES, useCopy } from '@/lib/use-copy';
 
 interface CopyPageButtonProps {

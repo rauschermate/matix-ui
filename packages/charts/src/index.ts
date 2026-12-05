@@ -1,7 +1,7 @@
-// @matix/charts — zero-dependency SVG charts.
+// @matixui/charts — zero-dependency SVG charts.
 // Architecture decision record: docs/research/charting-library-evaluation.md
 //
-// Prefer the per-chart subpath imports (`@matix/charts/line-chart`) so
+// Prefer the per-chart subpath imports (`@matixui/charts/line-chart`) so
 // consumers only pull the charts they use.
 
 export { LineChart } from './line-chart';

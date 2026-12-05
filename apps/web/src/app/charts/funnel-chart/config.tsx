@@ -1,7 +1,7 @@
 'use client';
 
-import { FunnelChart } from '@matix/charts/funnel-chart';
-import type { FunnelFill } from '@matix/charts/funnel-chart';
+import { FunnelChart } from '@matixui/charts/funnel-chart';
+import type { FunnelFill } from '@matixui/charts/funnel-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
 import type {
@@ -75,7 +75,7 @@ export const funnelChartConfig: PlaygroundConfig = {
   buildCode: (values) =>
     buildChartCode({
       importName: 'FunnelChart',
-      importPath: '@matix/charts/funnel-chart',
+      importPath: '@matixui/charts/funnel-chart',
       datasetCode,
       jsxProps: 'data={data}',
       controls,

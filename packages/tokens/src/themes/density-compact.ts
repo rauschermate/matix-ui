@@ -5,14 +5,14 @@ import { fontSize } from '../typography.stylex';
 import { lineHeight } from '../typography.stylex';
 
 /**
- * Compact density theme for @matix/ui.
+ * Compact density theme for @matixui/ui.
  *
  * Reduces spacing by 25%, tightens body font sizes by ~1px, and compresses
  * line heights. Ideal for data-dense UIs like dashboards, admin panels,
  * and developer tools.
  *
  * Usage:
- *   import { densityCompact } from '@matix/tokens/themes/density-compact';
+ *   import { densityCompact } from '@matixui/tokens/themes/density-compact';
  *
  *   // Apply to a subtree:
  *   <div {...stylex.props(...densityCompact)}>...</div>

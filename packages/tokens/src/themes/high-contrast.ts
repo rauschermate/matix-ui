@@ -7,7 +7,7 @@ import { surface } from '../surface.stylex';
 const HC = '@media (forced-colors: active)';
 
 /**
- * High-contrast theme for @matix/ui. It is light-only and targets WCAG AAA (7:1 for text).
+ * High-contrast theme for @matixui/ui. It is light-only and targets WCAG AAA (7:1 for text).
  *
  * This is a voluntary high-contrast mode. Forced colors (`forced-colors: active`, for
  * example Windows contrast themes) is a separate feature: the base tokens map to system
@@ -19,7 +19,7 @@ const HC = '@media (forced-colors: active)';
  *   - You need AAA compliance beyond the base AA guarantee
  *
  * Usage:
- *   import { highContrastTokens } from '@matix/tokens/themes/high-contrast';
+ *   import { highContrastTokens } from '@matixui/tokens/themes/high-contrast';
  *
  *   // Apply to a subtree:
  *   <div {...stylex.props(...highContrastTokens)}>...</div>

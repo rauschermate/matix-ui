@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
-import { fontSize, lineHeight } from '@matix/tokens/typography.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { fontSize, lineHeight } from '@matixui/tokens/typography.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 import { Button } from './button';
 import { IconButton } from './icon-button';
 import { Toggle } from './toggle';

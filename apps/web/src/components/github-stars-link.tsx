@@ -1,4 +1,4 @@
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 
 interface Props {
   href: string;

@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { radii } from '@matix/tokens/radii.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { radii } from '@matixui/tokens/radii.stylex';
 
 export const styles = stylex.create({
   // Menu.Trigger renders a bare <button> with no default styling. The full

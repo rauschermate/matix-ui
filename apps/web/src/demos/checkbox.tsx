@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Checkbox } from '@matix/components/checkbox';
+import { Checkbox } from '@matixui/components/checkbox';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles } from './checkbox.styles';
@@ -15,7 +15,7 @@ export function CheckboxDefault() {
     </div>
   );
 }
-export const CheckboxDefaultCode = `import { Checkbox } from '@matix/components/checkbox';
+export const CheckboxDefaultCode = `import { Checkbox } from '@matixui/components/checkbox';
 
 <Checkbox defaultChecked label="Accept terms and conditions" />
 <Checkbox label="Send me marketing emails" />

@@ -48,7 +48,7 @@ Pin the derived tokens as well if you need to support them:
 
 ```ts
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
 
 const pinned = stylex.createTheme(colors, {
   primaryHover: '#1d4ed8',

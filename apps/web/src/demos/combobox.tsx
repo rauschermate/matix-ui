@@ -1,6 +1,6 @@
 'use client';
 
-import { Combobox } from '@matix/components/combobox';
+import { Combobox } from '@matixui/components/combobox';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -26,7 +26,7 @@ export function ComboboxDefault() {
     </div>
   );
 }
-export const ComboboxDefaultCode = `import { Combobox } from '@matix/components/combobox';
+export const ComboboxDefaultCode = `import { Combobox } from '@matixui/components/combobox';
 
 const fruits = [
   { value: 'apple', label: 'Apple' },

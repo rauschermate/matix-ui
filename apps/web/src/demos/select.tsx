@@ -1,10 +1,10 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
-import { Button } from '@matix/components/button';
-import { DatePicker } from '@matix/components/date-picker';
-import { Input } from '@matix/components/input';
-import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matix/components/select';
+import { Button } from '@matixui/components/button';
+import { DatePicker } from '@matixui/components/date-picker';
+import { Input } from '@matixui/components/input';
+import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matixui/components/select';
 import { toolbar } from './select.styles';
 import { layout } from './layout.styles';
 
@@ -21,7 +21,7 @@ export function SelectDefault() {
     </div>
   );
 }
-export const SelectDefaultCode = `import { Select, SelectItem } from '@matix/components/select';
+export const SelectDefaultCode = `import { Select, SelectItem } from '@matixui/components/select';
 
 <Select aria-label="Fruit" placeholder="Select a fruit...">
   <SelectItem value="apple">Apple</SelectItem>

@@ -8,7 +8,7 @@ rsc: true
 ## Import
 
 ```tsx
-import { Table } from '@matix/components/table';
+import { Table } from '@matixui/components/table';
 ```
 
 ## Usage
@@ -40,14 +40,14 @@ import { Table } from '@matix/components/table';
 ## Multi-Select
 
 `Table` renders the highlight; `useRowSelection` from
-`@matix/components/row-selection` supplies the interaction. Add a `Checkbox`
+`@matixui/components/row-selection` supplies the interaction. Add a `Checkbox`
 column for an explicit affordance — the highlight alone is easy to miss, and the
 header checkbox doubles as select-all.
 
 ```tsx live=multi-select
-import { Table } from '@matix/components/table';
-import { Checkbox } from '@matix/components/checkbox';
-import { useRowSelection } from '@matix/components/row-selection';
+import { Table } from '@matixui/components/table';
+import { Checkbox } from '@matixui/components/checkbox';
+import { useRowSelection } from '@matixui/components/row-selection';
 
 const tracks = [
   { id: 't1', name: 'Blue Monday', artist: 'New Order' },

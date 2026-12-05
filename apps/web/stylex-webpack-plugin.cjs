@@ -17,7 +17,7 @@ class StyleXCompilePlugin {
       test: STYLEX_FILE_RE,
       include: [
         path.resolve(monoRoot, 'packages'),
-        path.resolve(monoRoot, 'node_modules/@matix'),
+        path.resolve(monoRoot, 'node_modules/@matixui'),
         path.resolve(__dirname, 'src'),
       ],
       enforce: 'pre',

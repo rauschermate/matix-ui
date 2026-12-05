@@ -4,7 +4,7 @@ import { forwardRef, type ReactNode } from 'react';
 import { NumberField as NumberFieldPrimitive } from '@base-ui/react/number-field';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { MinusIcon, PlusIcon } from '../_icons/icons';
 import { styles } from './number-field.styles';
 import { cx } from '../_utils/cx';

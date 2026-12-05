@@ -2,7 +2,7 @@
 
 ## d3 (github.com/d3/d3-array, d3-scale, d3-shape, d3-hierarchy, d3-sankey)
 
-Portions of `@matix/charts` port algorithms from d3 modules:
+Portions of `@matixui/charts` port algorithms from d3 modules:
 
 - `packages/charts/src/core/ticks.ts` — nice-tick generation (`ticks`, `tickIncrement`, `nice`), ported from `d3-array`
 - `packages/charts/src/core/band-scale.ts` — band step/padding math, ported from `d3-scale`

@@ -3,16 +3,16 @@ import { SiteHeader } from '@/components/site-header';
 import { GlassRefractDefs } from '@/components/glass-refract-defs';
 import { LogoShadowDefs } from '@/components/logo-shadow-defs';
 import { SITE_THEMES } from '@/lib/site-themes';
-import { ToastProvider } from '@matix/components/toast';
+import { ToastProvider } from '@matixui/components/toast';
 // Theme component hooks, generated from each theme's `hooks` map. Attribute-
 // scoped, so the customize preview picks them up from its own `data-theme`.
-import '@matix/tokens/themes/modern.css';
-import '@matix/tokens/themes/liquid-glass.css';
-import '@matix/tokens/themes/skeuomorphic.css';
-import '@matix/tokens/themes/claymorphic.css';
+import '@matixui/tokens/themes/modern.css';
+import '@matixui/tokens/themes/liquid-glass.css';
+import '@matixui/tokens/themes/skeuomorphic.css';
+import '@matixui/tokens/themes/claymorphic.css';
 // Pins every token to the data-appearance toggle, including the chart and
 // shadow tokens that the inline base palette leaves on the OS setting.
-import '@matix/tokens/appearance.css';
+import '@matixui/tokens/appearance.css';
 import './globals.css';
 
 // Inline, render-blocking theme bootstrap to avoid a flash of the wrong theme.

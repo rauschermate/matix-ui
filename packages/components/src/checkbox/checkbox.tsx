@@ -4,7 +4,7 @@ import { forwardRef, useId, type ReactNode } from 'react';
 import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { animationStyles } from '@matix/core/animation/styles';
+import { animationStyles } from '@matixui/core/animation/styles';
 import { CheckIcon, MinusIcon } from '../_icons/icons';
 import { styles } from './checkbox.styles';
 import { cx } from '../_utils/cx';

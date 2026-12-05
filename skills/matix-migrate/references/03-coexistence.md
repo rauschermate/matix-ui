@@ -16,7 +16,7 @@ preflight, Chakra `CSSReset`, Mantine `styles.css`) until Phase 7. matix needs o
 `box-sizing: border-box`, which every reset provides.
 
 The cascade rule that bites: **unlayered CSS beats layered CSS**, whatever the
-specificity. The precompiled matix CSS (`@matix/*/globals.css`) is unlayered. Its rules
+specificity. The precompiled matix CSS (`@matixui/*/globals.css`) is unlayered. Its rules
 use ID-level specificity (`:not(#\#)`), so they also beat unlayered old resets such as
 `button { background: transparent }`.
 
@@ -58,7 +58,7 @@ The fix has two parts:
 
    ```tsx
    // app/layout.tsx
-   import '@matix/components/globals.css';
+   import '@matixui/components/globals.css';
    import './globals.css'; // @import "tailwindcss"; and the old tokens
    import './stylex.css';
    ```
@@ -207,7 +207,7 @@ lint so the old system cannot creep back in:
 }
 ```
 
-Add the reverse rule (no `@matix/*` outside the scope) only when the user wants a strict
+Add the reverse rule (no `@matixui/*` outside the scope) only when the user wants a strict
 boundary.
 
 ## 11. Bundle size while both systems live

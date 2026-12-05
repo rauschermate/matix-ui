@@ -1,9 +1,9 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
-import { Checkbox } from '@matix/components/checkbox';
-import { Fieldset } from '@matix/components/fieldset';
-import { RadioGroup } from '@matix/components/radio-group';
+import { Checkbox } from '@matixui/components/checkbox';
+import { Fieldset } from '@matixui/components/fieldset';
+import { RadioGroup } from '@matixui/components/radio-group';
 import { layout } from './layout.styles';
 
 const plans = [
@@ -21,8 +21,8 @@ export function FieldsetDefault() {
     </div>
   );
 }
-export const FieldsetDefaultCode = `import { Fieldset } from '@matix/components/fieldset';
-import { RadioGroup } from '@matix/components/radio-group';
+export const FieldsetDefaultCode = `import { Fieldset } from '@matixui/components/fieldset';
+import { RadioGroup } from '@matixui/components/radio-group';
 
 <Fieldset legend="Plan" description="You can change the plan later.">
   <RadioGroup name="plan" defaultValue="pro" options={plans} />

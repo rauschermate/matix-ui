@@ -10,10 +10,10 @@ import {
   useTable,
   type SortingState,
 } from '@tanstack/react-table';
-import { DataTable } from '@matix/components/data-table';
-import { Badge } from '@matix/components/badge';
-import { Input } from '@matix/components/input';
-import { Button } from '@matix/components/button';
+import { DataTable } from '@matixui/components/data-table';
+import { Badge } from '@matixui/components/badge';
+import { Input } from '@matixui/components/input';
+import { Button } from '@matixui/components/button';
 import * as stylex from '@stylexjs/stylex';
 import { styles } from './data-table.styles';
 
@@ -89,8 +89,8 @@ import {
   tableFeatures,
   useTable,
 } from '@tanstack/react-table';
-import { DataTable } from '@matix/components/data-table';
-import { Badge } from '@matix/components/badge';
+import { DataTable } from '@matixui/components/data-table';
+import { Badge } from '@matixui/components/badge';
 
 const features = tableFeatures({
   rowSortingFeature,
@@ -181,12 +181,12 @@ export function DataTableWithToolbar() {
     />
   );
 }
-export const DataTableWithToolbarCode = `import { DataTable } from '@matix/components/data-table';
-import { Input } from '@matix/components/input';
-import { Button } from '@matix/components/button';
+export const DataTableWithToolbarCode = `import { DataTable } from '@matixui/components/data-table';
+import { Input } from '@matixui/components/input';
+import { Button } from '@matixui/components/button';
 import { styles } from './data-table.styles';
 import * as stylex from '@stylexjs/stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const layout = stylex.create({
   row: { display: 'flex', gap: spacing['2'] },

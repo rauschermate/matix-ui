@@ -8,7 +8,7 @@ rsc: false
 ## Import
 
 ```tsx
-import { Drawer } from '@matix/components/drawer';
+import { Drawer } from '@matixui/components/drawer';
 ```
 
 ## Usage
@@ -49,8 +49,8 @@ Drawer is the canonical mobile nav primitive — hidden on desktop, triggered by
 
 ```tsx live
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { spacing } from '@matix/tokens/spacing.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 
 const styles = stylex.create({
   nav: { display: 'flex', flexDirection: 'column', gap: spacing['2'], marginTop: spacing['6'] },
@@ -108,7 +108,7 @@ Each side uses its own slide-in and slide-out keyframes. Animations respect `pre
 
 ## Stacking
 
-The overlays use the `zIndex` scale from `@matix/tokens/z-index.stylex`. Backdrops use `overlay` (1300) and modal popups use `modal` (1400). Select, Menu, Popover, Combobox, NavigationMenu, and DatePicker popups use `popover` (1500), and tooltips use `tooltip` (1600). Thus a popup that opens from inside a modal shows above it.
+The overlays use the `zIndex` scale from `@matixui/tokens/z-index.stylex`. Backdrops use `overlay` (1300) and modal popups use `modal` (1400). Select, Menu, Popover, Combobox, NavigationMenu, and DatePicker popups use `popover` (1500), and tooltips use `tooltip` (1600). Thus a popup that opens from inside a modal shows above it.
 
 ## Server Components
 
@@ -124,7 +124,7 @@ import {
   DrawerTitle,
   DrawerDescription,
   DrawerClose,
-} from '@matix/components/drawer';
+} from '@matixui/components/drawer';
 ```
 
 In a client component, both forms work.

@@ -4,7 +4,7 @@ import { Field } from '../field';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import { Input } from './input';
-import { lineHeight } from '@matix/tokens/typography.stylex';
+import { lineHeight } from '@matixui/tokens/typography.stylex';
 import { rulesFor, stylexRules } from '../test-stylex';
 
 const probe = stylex.create({

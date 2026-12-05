@@ -5,14 +5,14 @@ import { fontSize } from '../typography.stylex';
 import { lineHeight } from '../typography.stylex';
 
 /**
- * Comfortable density theme for @matix/ui.
+ * Comfortable density theme for @matixui/ui.
  *
  * Increases spacing by 25%, bumps body font sizes by ~1px, and relaxes
  * line heights. Ideal for content-focused UIs, marketing pages, and
  * accessibility-sensitive contexts where breathing room aids readability.
  *
  * Usage:
- *   import { densityComfortable } from '@matix/tokens/themes/density-comfortable';
+ *   import { densityComfortable } from '@matixui/tokens/themes/density-comfortable';
  *
  *   // Apply to a subtree:
  *   <div {...stylex.props(...densityComfortable)}>...</div>

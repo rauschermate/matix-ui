@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
-import { Card } from '@matix/components/card';
+import { Card } from '@matixui/components/card';
 import { CopyButton } from '@/components/copy-button';
 import { CopyPageButton } from '@/components/copy-page-button';
-import { Code } from '@matix/components/code';
-import { Table } from '@matix/components/table';
+import { Code } from '@matixui/components/code';
+import { Table } from '@matixui/components/table';
 
 export const metadata: Metadata = {
   title: 'Migrate to matix — matix/ui',

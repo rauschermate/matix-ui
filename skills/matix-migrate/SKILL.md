@@ -17,8 +17,8 @@ the phase needs it. `<skill-dir>` is the folder that contains this file.
 1. StyleX is the only styling system for matix components. Never target matix internals
    with plain CSS, CSS Modules, Tailwind, or `className`. Use component props, themes,
    and the typed `sx` prop.
-2. Import each component from its entry point: `@matix/components/button`. Never import
-   from the barrel `@matix/components`.
+2. Import each component from its entry point: `@matixui/components/button`. Never import
+   from the barrel `@matixui/components`.
 3. If matix has a component, use it. Do not hand-roll a replacement from raw elements.
 4. Preserve behavior. A migrated screen must do the same thing with the same data flow.
    Change visuals only within the answer to Question 1.
@@ -91,10 +91,10 @@ Confirm the package manager and the commit cadence only if they are unclear.
 
 Follow `references/01-setup-stylex.md`.
 
-1. Install `@matix/components`, `@matix/tokens`, `@matix/core`, `@stylexjs/stylex`,
-   and `@base-ui/react`. Add `@matix/charts` when the app has charts and
+1. Install `@matixui/components`, `@matixui/tokens`, `@matixui/core`, `@stylexjs/stylex`,
+   and `@base-ui/react`. Add `@matixui/charts` when the app has charts and
    `@tanstack/react-table` when it needs `DataTable`. v9 is the supported line.
-2. Import `@matix/components/globals.css` (and `@matix/charts/globals.css`) once in the
+2. Import `@matixui/components/globals.css` (and `@matixui/charts/globals.css`) once in the
    app entry. These precompiled stylesheets style the components.
 3. Install the StyleX compiler for the bundler in use and configure it, with `dev: false`.
    The compiler is for the app's own styles: the theme, the layout, and `sx`. Add the

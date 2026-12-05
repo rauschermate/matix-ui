@@ -8,7 +8,7 @@ rsc: true
 ## Import
 
 ```tsx
-import { Card } from '@matix/components/card';
+import { Card } from '@matixui/components/card';
 ```
 
 ## Usage
@@ -55,7 +55,7 @@ import { Card } from '@matix/components/card';
 Use all sub-components together for a complete card layout.
 
 ```tsx live
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 
 <Card>
   <Card.Header>
@@ -81,7 +81,7 @@ import { Button } from '@matix/components/button';
 Put a button or menu in `Card.Action`. It sits at the top right of the header, next to the title and the description.
 
 ```tsx live=action
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 
 <Card>
   <Card.Header>
@@ -102,7 +102,7 @@ import { Button } from '@matix/components/button';
 `Card.Header` and `Card.Footer` draw a divider by default. Set `divider={false}` to remove it.
 
 ```tsx live=no-dividers
-import { Button } from '@matix/components/button';
+import { Button } from '@matixui/components/button';
 
 <Card>
   <Card.Header divider={false}>
@@ -122,7 +122,7 @@ import { Button } from '@matix/components/button';
 
 ```tsx live
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens';
+import { colors } from '@matixui/tokens';
 
 const custom = stylex.create({
   primary: { borderColor: colors.primary, borderWidth: '2px' },

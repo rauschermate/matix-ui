@@ -1,6 +1,6 @@
 'use client';
 
-import { Treemap } from '@matix/charts/treemap';
+import { Treemap } from '@matixui/charts/treemap';
 
 export function TreemapDefault() {
   return (
@@ -14,7 +14,7 @@ export function TreemapDefault() {
     />
   );
 }
-export const TreemapDefaultCode = `import { Treemap } from '@matix/charts/treemap';
+export const TreemapDefaultCode = `import { Treemap } from '@matixui/charts/treemap';
 
 <Treemap
   data={[

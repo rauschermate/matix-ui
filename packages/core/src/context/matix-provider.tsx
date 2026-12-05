@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, type ReactElement, type ReactNode } from 'react';
-import { spacing } from '@matix/tokens/spacing.stylex';
-import { fontSize } from '@matix/tokens/typography.stylex';
-import { lineHeight } from '@matix/tokens/typography.stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
+import { fontSize } from '@matixui/tokens/typography.stylex';
+import { lineHeight } from '@matixui/tokens/typography.stylex';
 
 export type Density = 'compact' | 'regular' | 'comfortable';
 

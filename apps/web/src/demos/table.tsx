@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Table } from '@matix/components/table';
+import { Table } from '@matixui/components/table';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 import { styles as sortStyles } from './table.styles';
@@ -70,7 +70,7 @@ export function TableDefault() {
     </div>
   );
 }
-export const TableDefaultCode = `import { Table } from '@matix/components/table';
+export const TableDefaultCode = `import { Table } from '@matixui/components/table';
 
 <Table>
   <Table.Head>

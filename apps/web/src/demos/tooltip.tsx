@@ -1,7 +1,7 @@
 'use client';
 
-import { Tooltip } from '@matix/components/tooltip';
-import { Button } from '@matix/components/button';
+import { Tooltip } from '@matixui/components/tooltip';
+import { Button } from '@matixui/components/button';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -19,8 +19,8 @@ export function TooltipDefault() {
     </div>
   );
 }
-export const TooltipDefaultCode = `import { Tooltip } from '@matix/components/tooltip';
-import { Button } from '@matix/components/button';
+export const TooltipDefaultCode = `import { Tooltip } from '@matixui/components/tooltip';
+import { Button } from '@matixui/components/button';
 
 <Tooltip.Root>
   <Tooltip.Trigger>

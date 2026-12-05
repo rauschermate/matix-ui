@@ -32,7 +32,7 @@ export interface Registry {
   version: string;
   /** Version range for every npm package that an item lists. */
   dependencies: Record<string, string>;
-  /** Every `@matix/*` specifier in the sources, and the file it means. */
+  /** Every `@matixui/*` specifier in the sources, and the file it means. */
   aliases: Record<string, AliasTarget>;
   items: RegistryItem[];
 }

@@ -4,8 +4,8 @@ import { describe, it, expect, vi } from 'vitest';
 import { Checkbox } from './checkbox';
 import { Input } from '../input';
 import * as stylex from '@stylexjs/stylex';
-import { colors } from '@matix/tokens/colors.stylex';
-import { hooks } from '@matix/tokens/hooks.stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 
 // The unchecked boundary reads the same expression the Input border reads, so
 // one theme hook moves both. StyleX hashes a class from the property and the

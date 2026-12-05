@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { DatePicker } from '@matix/components/date-picker';
+import { DatePicker } from '@matixui/components/date-picker';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -15,7 +15,7 @@ export function DatePickerDefault() {
 }
 
 export const DatePickerDefaultCode = `import { useState } from 'react';
-import { DatePicker } from '@matix/components/date-picker';
+import { DatePicker } from '@matixui/components/date-picker';
 
 export function DatePickerDemo() {
   const [date, setDate] = useState<Date | null>(null);

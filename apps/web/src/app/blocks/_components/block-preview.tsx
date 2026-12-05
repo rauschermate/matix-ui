@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, type ReactNode } from 'react';
-import { Tabs } from '@matix/components/tabs';
+import { Tabs } from '@matixui/components/tabs';
 import { CopyButton } from '@/components/copy-button';
 import { highlight } from '@/lib/highlight';
 
