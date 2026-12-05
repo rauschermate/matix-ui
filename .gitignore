@@ -8,6 +8,7 @@ out/
 .env
 .env.*
 .DS_Store
+.claude/settings.local.json
 coverage/
 
 # Next.js writes this on every dev/build run, and flips its route-types import

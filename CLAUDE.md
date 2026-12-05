@@ -65,7 +65,6 @@ Always run `bun`, never `npm`.
 
 The following Claude Code skills are available in `.claude/skills/`:
 
-- **emilkowal-animations** — animation best practices (easing, transitions, gestures)
 - **next-best-practices** — Next.js patterns (RSC, data fetching, metadata, error handling)
 - **vercel-react-best-practices** — React/Next.js performance optimization
 
