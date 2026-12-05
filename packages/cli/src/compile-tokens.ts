@@ -52,6 +52,6 @@ export async function compileTokens(cwd: string, tokensRoot: string): Promise<st
 export async function appearanceCss(cwd: string, tokensRoot: string): Promise<string> {
   return renderAppearanceCss(await compileTokens(cwd, tokensRoot), {
     source: path.relative(cwd, tokensRoot).split(path.sep).join('/') || '.',
-    regenerate: 'npx matix appearance',
+    regenerate: 'npx matixui appearance',
   });
 }

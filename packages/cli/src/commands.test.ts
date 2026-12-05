@@ -35,7 +35,7 @@ describe('init', () => {
 
   it('generates appearance.css from the copied tokens', () => {
     const css = read(context.cwd, 'src/tokens/appearance.css');
-    expect(css).toContain('Regenerate: npx matix appearance');
+    expect(css).toContain('Regenerate: npx matixui appearance');
     expect(css).toMatch(/:root\.dark/);
     expect(css).toMatch(/--x[0-9a-z]+:/);
   });
@@ -73,7 +73,7 @@ describe('add', () => {
 
     await add(context, ['badge'], { install: false });
     expect(readFileSync(file, 'utf8')).toBe('local');
-    expect(context.output.join('\n')).toContain('Kept 1 files that differ from matix');
+    expect(context.output.join('\n')).toContain('Kept 1 files that differ from matixui');
 
     await add(context, ['badge'], { install: false, overwrite: true });
     expect(readFileSync(file, 'utf8')).not.toBe('local');
@@ -110,7 +110,7 @@ describe('add', () => {
   }, 30_000);
 
   it('needs matix.json', async () => {
-    await expect(add(project(), ['button'], { install: false })).rejects.toThrow('matix init');
+    await expect(add(project(), ['button'], { install: false })).rejects.toThrow('matixui init');
   });
 });
 
@@ -120,7 +120,7 @@ describe('diff', () => {
     await init(context, { install: false });
     await add(context, ['button'], { install: false });
     expect(diff(context, [])).toBe(0);
-    expect(context.output.at(-1)).toContain('Your files match matix 0.0.0-test');
+    expect(context.output.at(-1)).toContain('Your files match matixui 0.0.0-test');
 
     const file = path.join(context.cwd, 'src/components/ui/button/button.tsx');
     writeFileSync(file, `${readFileSync(file, 'utf8')}// mine\n`);

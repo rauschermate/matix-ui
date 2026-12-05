@@ -38,7 +38,7 @@ function relative(cwd: string, file: string): string {
 
 function requireConfig(cwd: string): Config {
   const config = readConfig(cwd);
-  if (!config) throw new Error(`No ${CONFIG_FILE} here. Run \`matix init\` first.`);
+  if (!config) throw new Error(`No ${CONFIG_FILE} here. Run \`matixui init\` first.`);
   return config;
 }
 
@@ -67,9 +67,9 @@ function writeFiles(context: CommandContext, files: PlannedFile[], options: Writ
   const skipped = statuses.get('skipped') ?? [];
   if (skipped.length > 0) {
     log(
-      `Kept ${skipped.length} files that differ from matix ${registry.version}, because you changed them or an older version wrote them:\n` +
+      `Kept ${skipped.length} files that differ from matixui ${registry.version}, because you changed them or an older version wrote them:\n` +
         `${skipped.map((f) => `  ${f}`).join('\n')}\n` +
-        'Run `matix diff` to compare them, or `matix add --overwrite` to replace them.',
+        'Run `matixui diff` to compare them, or `matixui add --overwrite` to replace them.',
     );
   }
   return statuses;
@@ -121,7 +121,7 @@ export interface InitOptions extends WriteOptions {
 export async function init(context: CommandContext, options: InitOptions = {}): Promise<void> {
   const { cwd, log } = context;
   if (!readPackageJson(cwd)) {
-    throw new Error('No package.json here. Run `matix init` from the root of your project.');
+    throw new Error('No package.json here. Run `matixui init` from the root of your project.');
   }
 
   let config = readConfig(cwd);
@@ -142,7 +142,7 @@ export async function init(context: CommandContext, options: InitOptions = {}): 
       '',
       'Next steps:',
       `  1. Set up the StyleX compiler for your bundler: ${DOCS_URL}`,
-      `  2. Add components: npx matix add button dialog`,
+      `  2. Add components: npx matixui add button dialog`,
       `  3. For a light or dark toggle, import ${config.paths.tokens}/appearance.css once.`,
     ].join('\n'),
   );
@@ -158,12 +158,14 @@ export async function add(
     ? context.registry.items.filter((item) => !item.hidden).map((item) => item.name)
     : names;
   if (requested.length === 0) {
-    throw new Error('Name at least one component, for example `matix add button`, or pass --all.');
+    throw new Error(
+      'Name at least one component, for example `matixui add button`, or pass --all.',
+    );
   }
   for (const name of requested) {
     const item = findItem(context.registry, name);
     if (!item || item.hidden) {
-      throw new Error(`Unknown component "${name}". Run \`matix list\` to see the names.`);
+      throw new Error(`Unknown component "${name}". Run \`matixui list\` to see the names.`);
     }
   }
   await addItems(context, config, requested, options);
@@ -203,8 +205,8 @@ export function diff(context: CommandContext, names: string[]): number {
   }
   log(
     changed === 0
-      ? `Your files match matix ${registry.version}.`
-      : `${changed} files differ from matix ${registry.version}.`,
+      ? `Your files match matixui ${registry.version}.`
+      : `${changed} files differ from matixui ${registry.version}.`,
   );
   return changed;
 }

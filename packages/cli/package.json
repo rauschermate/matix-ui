@@ -1,5 +1,5 @@
 {
-  "name": "matix",
+  "name": "matixui",
   "version": "0.1.0",
   "description": "Copy matix/ui component source into your project.",
   "homepage": "https://matixui.com",
@@ -10,7 +10,7 @@
     "directory": "packages/cli"
   },
   "bin": {
-    "matix": "./dist/index.js"
+    "matixui": "./dist/index.js"
   },
   "files": [
     "dist"

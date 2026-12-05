@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * The `matix` CLI bundles the source of the other packages, but it does not
+ * The `matixui` CLI bundles the source of the other packages, but it does not
  * depend on them, so changesets never releases it when only they change. Run
  * before `changeset version`: if a pending changeset releases a source
  * package and none releases the CLI, add a patch changeset for the CLI.
@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const CLI = 'matix';
+const CLI = 'matixui';
 const SOURCES = ['@matixui/tokens', '@matixui/core', '@matixui/components', '@matixui/charts'];
 const SYNC_FILE = 'matix-cli-source-sync.md';
 

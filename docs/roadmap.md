@@ -107,7 +107,7 @@ valuable either way.
 
 ## P2 — canonical registry and agent tooling
 
-**Status:** deferred. The `matix` CLI copies the source, but no hosted registry exists yet.
+**Status:** deferred. The `matixui` CLI copies the source, but no hosted registry exists yet.
 
 The minimal hosted MCP surface can be small, but it depends on trustworthy component,
 documentation, and template data. Build one source of truth before separate CLI/MCP

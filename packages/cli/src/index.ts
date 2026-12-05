@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 import { add, appearance, diff, init, list, type CommandContext } from './commands';
 import { loadRegistry, TARGETS, type Target } from './registry';
 
-const HELP = `Usage: matix <command> [options]
+const HELP = `Usage: matixui <command> [options]
 
 Commands:
   init                 Write matix.json and copy the tokens and core utilities
