@@ -5,7 +5,7 @@ review of Astryx; competitor breadth alone is not a reason to add surface area.
 
 ## P0.1 — npm distribution and compatibility
 
-**Status:** implemented.
+**Status:** released. Version 0.1.0 of all five packages went to npm on 2026-12-05.
 
 The package build now produces conventional npm artifacts:
 
@@ -21,14 +21,10 @@ The package build now produces conventional npm artifacts:
 - Changesets creates version PRs and publishes public packages with npm provenance
   after rebuilding and revalidating their artifacts.
 
-Before the first release can run, the repository needs:
-
-- an `NPM_TOKEN` secret with publish access to the `@matixui` scope;
-- public visibility — npm provenance only attests packages published from a public
-  repository, so publishing must wait for the open-source release (or provenance must be
-  turned off in `publishConfig` and `release.yml`);
-- the "Allow GitHub Actions to create and approve pull requests" setting, which the
-  Changesets action needs to open the version PR.
+The Release workflow publishes through npm trusted publishing (OIDC), with no stored
+token. Each package on npmjs.com trusts `rauschermate/matix-ui` and `release.yml`, and
+disallows tokens that bypass 2FA. npm lets you add a trusted publisher only to a package that
+exists, so a new package needs its first publish by token or by hand.
 
 Design doc §6 (CSS Extraction) remains the architectural starting point, but the
 packed-consumer tests are the acceptance contract.
