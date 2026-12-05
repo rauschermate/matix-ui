@@ -1,25 +1,42 @@
 import * as stylex from '@stylexjs/stylex';
 
 export const DOCK_HEIGHT = 96;
+export const PANEL_WIDTH = 300;
 const NARROW = '@media (max-width: 639px)';
+// Wide screens keep the controls in a left sidebar; narrower ones use the bottom dock.
+const WIDE = '@media (min-width: 1024px)';
 
 export const styles = stylex.create({
   // The preview runs under the translucent dock; this keeps its end in view.
   previewInset: {
-    paddingBottom: `calc(32px + ${DOCK_HEIGHT}px + env(safe-area-inset-bottom))`,
+    paddingBottom: {
+      default: `calc(32px + ${DOCK_HEIGHT}px + env(safe-area-inset-bottom))`,
+      [WIDE]: 32,
+    },
+    paddingInlineStart: {
+      default: 32,
+      [WIDE]: 32 + PANEL_WIDTH,
+    },
   },
   dock: {
     position: 'fixed',
-    insetInline: 0,
+    insetInlineStart: 0,
+    insetInlineEnd: { default: 0, [WIDE]: 'auto' },
+    top: { default: 'auto', [WIDE]: 'var(--header-height)' },
     bottom: 0,
     zIndex: 40,
     display: 'flex',
+    flexDirection: { default: 'row', [WIDE]: 'column' },
     alignItems: 'stretch',
-    height: `calc(${DOCK_HEIGHT}px + env(safe-area-inset-bottom))`,
-    paddingBottom: 'env(safe-area-inset-bottom)',
-    borderTopWidth: 1,
+    width: { default: 'auto', [WIDE]: PANEL_WIDTH },
+    height: { default: `calc(${DOCK_HEIGHT}px + env(safe-area-inset-bottom))`, [WIDE]: 'auto' },
+    paddingBottom: { default: 'env(safe-area-inset-bottom)', [WIDE]: 0 },
+    borderTopWidth: { default: 1, [WIDE]: 0 },
     borderTopStyle: 'solid',
     borderTopColor: 'var(--border)',
+    borderInlineEndWidth: { default: 0, [WIDE]: 1 },
+    borderInlineEndStyle: 'solid',
+    borderInlineEndColor: 'var(--border)',
     // Matches the site header, so the dock reads as page chrome on every theme.
     backgroundColor: 'color-mix(in srgb, var(--bg-base) 80%, transparent)',
     backdropFilter: 'blur(12px)',
@@ -29,16 +46,19 @@ export const styles = stylex.create({
   scroll: {
     flex: 1,
     minWidth: 0,
+    minHeight: 0,
   },
   viewport: {
-    scrollSnapType: 'x proximity',
+    scrollSnapType: { default: 'x proximity', [WIDE]: 'none' },
     scrollPaddingInline: 16,
   },
   track: {
     display: 'flex',
-    width: 'max-content',
-    height: '100%',
-    paddingInline: 4,
+    flexDirection: { default: 'row', [WIDE]: 'column' },
+    width: { default: 'max-content', [WIDE]: '100%' },
+    height: { default: '100%', [WIDE]: 'auto' },
+    paddingInline: { default: 4, [WIDE]: 0 },
+    paddingBlock: { default: 0, [WIDE]: 8 },
   },
   tile: {
     display: 'flex',
@@ -46,16 +66,14 @@ export const styles = stylex.create({
     justifyContent: 'center',
     gap: 8,
     flexShrink: 0,
-    paddingInline: 16,
+    paddingInline: { default: 16, [WIDE]: 20 },
+    paddingTop: { default: 0, [WIDE]: 12 },
     // Room for the overlay scrollbar under the controls.
-    paddingBottom: 6,
+    paddingBottom: { default: 6, [WIDE]: 12 },
     scrollSnapAlign: 'start',
-    borderRightWidth: 1,
+    borderRightWidth: { default: 1, ':last-child': 0, [WIDE]: 0 },
     borderRightStyle: 'solid',
     borderRightColor: 'var(--border)',
-    ':last-child': {
-      borderRightWidth: 0,
-    },
   },
   tileLabel: {
     display: 'flex',
@@ -88,9 +106,12 @@ export const styles = stylex.create({
   actions: {
     display: 'flex',
     flexShrink: 0,
-    borderLeftWidth: 1,
+    borderLeftWidth: { default: 1, [WIDE]: 0 },
     borderLeftStyle: 'solid',
     borderLeftColor: 'var(--border)',
+    borderTopWidth: { default: 0, [WIDE]: 1 },
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--border)',
   },
   exportWide: {
     display: { default: 'flex', [NARROW]: 'none' },
@@ -103,10 +124,10 @@ export const styles = stylex.create({
     paddingTop: 18,
   },
   themeSelect: {
-    width: 168,
+    width: { default: 168, [WIDE]: '100%' },
   },
   presetSelect: {
-    width: 148,
+    width: { default: 148, [WIDE]: '100%' },
   },
   presetLabel: {
     display: 'inline-flex',
@@ -122,10 +143,10 @@ export const styles = stylex.create({
     boxShadow: 'inset 0 0 0 1px color-mix(in srgb, var(--fg-base) 25%, transparent)',
   },
   fontSelect: {
-    width: 176,
+    width: { default: 176, [WIDE]: '100%' },
   },
   stepper: {
-    width: 132,
+    width: { default: 132, [WIDE]: '100%' },
   },
   hexField: {
     width: 84,

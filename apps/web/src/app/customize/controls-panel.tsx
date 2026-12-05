@@ -86,7 +86,7 @@ export function ControlsPanel({
 
   return (
     <aside aria-label="Theme controls" {...stylex.props(styles.dock)}>
-      <ScrollArea.Root orientation="horizontal" sx={styles.scroll}>
+      <ScrollArea.Root sx={styles.scroll}>
         <ScrollArea.Viewport sx={styles.viewport}>
           <div {...stylex.props(styles.track)}>
             {themes.length > 1 && (
@@ -165,6 +165,10 @@ export function ControlsPanel({
           </div>
         </ScrollArea.Viewport>
         <ScrollArea.Scrollbar orientation="horizontal">
+          <ScrollArea.Thumb />
+        </ScrollArea.Scrollbar>
+        {/* The sidebar scrolls vertically. Base UI drops the scrollbar that has no overflow. */}
+        <ScrollArea.Scrollbar orientation="vertical">
           <ScrollArea.Thumb />
         </ScrollArea.Scrollbar>
       </ScrollArea.Root>
