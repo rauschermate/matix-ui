@@ -288,10 +288,11 @@ function DataTableInner<TFeatures extends TableFeatures, TData extends RowData>(
                   >
                     {cells.map((cell) => {
                       const meta = metaOf(cell.column.columnDef);
+                      const alignSx = alignStyles[meta?.align ?? 'start'];
                       return (
                         <Table.Cell
                           key={cell.id}
-                          sx={[alignStyles[meta?.align ?? 'start'], meta?.cellSx]}
+                          sx={meta?.cellSx === undefined ? alignSx : [alignSx, meta.cellSx]}
                           {...(meta?.selectionCell === true
                             ? selection?.getSelectionCellProps(row.id)
                             : undefined)}

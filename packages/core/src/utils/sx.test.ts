@@ -16,8 +16,18 @@ describe('sx', () => {
     expect(sx(styles.a, false, null, undefined)).toBe(sx(styles.a));
   });
 
+  it('ignores falsy entries in any position', () => {
+    const expected = sx(styles.a, styles.b);
+    expect(sx(false, styles.a, null, styles.b, undefined)).toBe(expected);
+    expect(sx(undefined, null, false, styles.a, styles.b)).toBe(expected);
+  });
+
   it('returns undefined for no styles', () => {
     expect(sx()).toBeUndefined();
+  });
+
+  it('returns undefined when every entry is falsy', () => {
+    expect(sx(false, null, undefined)).toBeUndefined();
   });
 });
 
