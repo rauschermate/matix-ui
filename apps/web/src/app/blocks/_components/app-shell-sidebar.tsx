@@ -5,6 +5,7 @@ import * as stylex from '@stylexjs/stylex';
 import {
   BarChart3,
   ChevronsUpDown,
+  Download,
   FileText,
   LayoutDashboard,
   Menu as MenuIcon,
@@ -15,13 +16,19 @@ import {
   Wind,
   type LucideProps,
 } from 'lucide-react';
+import { AreaChart } from '@matixui/charts/area-chart';
+import { BarChart } from '@matixui/charts/bar-chart';
+import { Sparkline } from '@matixui/charts/sparkline';
 import { Avatar } from '@matixui/components/avatar';
+import { Badge } from '@matixui/components/badge';
 import { Breadcrumb } from '@matixui/components/breadcrumb';
 import { Button } from '@matixui/components/button';
+import { Card } from '@matixui/components/card';
 import { Drawer } from '@matixui/components/drawer';
 import { IconButton } from '@matixui/components/icon-button';
 import { Menu } from '@matixui/components/menu';
 import { Separator } from '@matixui/components/separator';
+import { Table } from '@matixui/components/table';
 import { Tooltip } from '@matixui/components/tooltip';
 import { VisuallyHidden } from '@matixui/components/visually-hidden';
 import { styles } from './app-shell-sidebar.styles';
@@ -48,6 +55,81 @@ const groups: { label: string; items: NavItem[] }[] = [
 ];
 
 const user = { name: 'Mira Patel', email: 'mira@northwind.dev', initials: 'MP' };
+
+const trend = (values: number[]) => values.map((y, x) => ({ x, y }));
+
+const stats = [
+  {
+    label: 'Revenue',
+    value: '$48,290',
+    change: '+12.4%',
+    good: true,
+    trend: trend([31, 34, 33, 38, 41, 40, 45, 48]),
+  },
+  {
+    label: 'Orders',
+    value: '1,284',
+    change: '+8.1%',
+    good: true,
+    trend: trend([96, 104, 99, 112, 118, 115, 124, 128]),
+  },
+  {
+    label: 'New customers',
+    value: '312',
+    change: '+3.6%',
+    good: true,
+    trend: trend([28, 26, 30, 29, 33, 31, 34, 36]),
+  },
+  {
+    label: 'Refund rate',
+    value: '1.8%',
+    change: '+0.4%',
+    good: false,
+    trend: trend([12, 13, 12, 14, 15, 15, 17, 18]),
+  },
+];
+
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const byMonth = (values: number[]) => values.map((y, index) => ({ x: months[index], y }));
+
+const revenueSeries = [
+  {
+    id: 'this-year',
+    label: 'This year',
+    data: byMonth([28, 31, 30, 35, 39, 37, 42, 45, 43, 47, 52, 48]),
+  },
+  {
+    id: 'last-year',
+    label: 'Last year',
+    data: byMonth([22, 24, 27, 26, 30, 33, 31, 35, 38, 36, 40, 41]),
+  },
+];
+
+const channels = ['Direct', 'Search', 'Social', 'Referral', 'Email'];
+const ordersByChannel = [{ id: 'orders', label: 'Orders', data: [412, 356, 248, 164, 104] }];
+
+const statusVariant = {
+  Paid: 'success',
+  Pending: 'warning',
+  Refunded: 'destructive',
+} as const;
+
+const orders: {
+  id: string;
+  customer: string;
+  status: keyof typeof statusVariant;
+  date: string;
+  total: string;
+}[] = [
+  { id: '#4832', customer: 'Aiko Tanaka', status: 'Paid', date: 'Dec 4', total: '$248.00' },
+  { id: '#4831', customer: 'Lucas Moreau', status: 'Pending', date: 'Dec 4', total: '$96.50' },
+  { id: '#4830', customer: 'Priya Nair', status: 'Paid', date: 'Dec 3', total: '$1,120.00' },
+  { id: '#4829', customer: 'Jonas Weber', status: 'Refunded', date: 'Dec 3', total: '$64.00' },
+  { id: '#4828', customer: 'Sofia Rossi', status: 'Paid', date: 'Dec 2', total: '$412.75' },
+  { id: '#4827', customer: 'Noah Kim', status: 'Paid', date: 'Dec 2', total: '$189.20' },
+];
+
+const thousands = { value: (value: number) => `$${value}k` };
 
 export function AppShellSidebarBlock() {
   // In a real app, derive the active item from the router, e.g. usePathname().
@@ -130,11 +212,114 @@ export function AppShellSidebarBlock() {
         </header>
 
         <main {...stylex.props(styles.main)}>
-          <h1 {...stylex.props(styles.pageTitle)}>{current?.label}</h1>
-          <div {...stylex.props(styles.placeholder)} />
+          <div {...stylex.props(styles.pageHeader)}>
+            <div>
+              <h1 {...stylex.props(styles.pageTitle)}>{current?.label}</h1>
+              <p {...stylex.props(styles.pageSubtitle)}>The last 30 days of your store.</p>
+            </div>
+            <Button variant="outline" size="sm">
+              <Download size={14} aria-hidden="true" />
+              Export
+            </Button>
+          </div>
+          <DashboardContent />
         </main>
       </div>
     </div>
+  );
+}
+
+function DashboardContent() {
+  return (
+    <>
+      <div {...stylex.props(styles.statGrid)}>
+        {stats.map((stat) => (
+          <Card key={stat.label}>
+            <Card.Body sx={styles.stat}>
+              <span {...stylex.props(styles.statLabel)}>{stat.label}</span>
+              <span {...stylex.props(styles.statRow)}>
+                <span {...stylex.props(styles.statValue)}>{stat.value}</span>
+                <Badge variant={stat.good ? 'success' : 'destructive'} size="sm">
+                  {stat.change}
+                </Badge>
+              </span>
+              <Sparkline variant="area" data={stat.trend} width={160} height={36} />
+            </Card.Body>
+          </Card>
+        ))}
+      </div>
+
+      <div {...stylex.props(styles.chartGrid)}>
+        <Card>
+          <Card.Header divider={false}>
+            <Card.Title as="h2">Revenue</Card.Title>
+            <Card.Description>This year and last year, per month.</Card.Description>
+          </Card.Header>
+          <Card.Body sx={styles.chartBody}>
+            <AreaChart
+              series={revenueSeries}
+              height={260}
+              formatters={thousands}
+              label="Revenue per month, this year and last year"
+            />
+          </Card.Body>
+        </Card>
+        <Card>
+          <Card.Header divider={false}>
+            <Card.Title as="h2">Orders by channel</Card.Title>
+            <Card.Description>Where the orders come from.</Card.Description>
+          </Card.Header>
+          <Card.Body sx={styles.chartBody}>
+            <BarChart
+              orientation="horizontal"
+              categories={channels}
+              series={ordersByChannel}
+              height={260}
+              showGrid={false}
+              showValueLabels
+              label="Orders by channel"
+            />
+          </Card.Body>
+        </Card>
+      </div>
+
+      <section aria-labelledby="recent-orders" {...stylex.props(styles.tableSection)}>
+        <div {...stylex.props(styles.pageHeader)}>
+          <h2 id="recent-orders" {...stylex.props(styles.sectionTitle)}>
+            Recent orders
+          </h2>
+          <Button variant="ghost" size="sm">
+            View all
+          </Button>
+        </div>
+        <Table>
+          <Table.Head>
+            <Table.Row hoverable={false}>
+              <Table.Header>Order</Table.Header>
+              <Table.Header>Customer</Table.Header>
+              <Table.Header>Status</Table.Header>
+              <Table.Header>Date</Table.Header>
+              <Table.Header sx={styles.numeric}>Total</Table.Header>
+            </Table.Row>
+          </Table.Head>
+          <Table.Body>
+            {orders.map((order) => (
+              <Table.Row key={order.id}>
+                <Table.Cell sx={styles.orderId}>{order.id}</Table.Cell>
+                <Table.Cell>{order.customer}</Table.Cell>
+                <Table.Cell>
+                  <Badge variant={statusVariant[order.status]} size="sm">
+                    {order.status}
+                  </Badge>
+                </Table.Cell>
+                <Table.Cell>{order.date}</Table.Cell>
+                <Table.Cell sx={styles.numeric}>{order.total}</Table.Cell>
+              </Table.Row>
+            ))}
+          </Table.Body>
+        </Table>
+      </section>
+    </>
   );
 }
 

@@ -5,6 +5,7 @@ import { spacing } from '@matixui/tokens/spacing.stylex';
 import { fontSize, fontWeight, letterSpacing } from '@matixui/tokens/typography.stylex';
 
 const MOBILE = '@media (max-width: 767px)';
+const NARROW = '@media (max-width: 1100px)';
 const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 // The docs preview frame sets --shell-height. In your app, 100dvh applies.
 const SHELL_HEIGHT = 'var(--shell-height, 100dvh)';
@@ -170,6 +171,8 @@ export const styles = stylex.create({
   topBar: {
     position: 'sticky',
     top: 0,
+    // The charts create stacking contexts, so the bar needs its own layer above them.
+    zIndex: 1,
     display: 'flex',
     alignItems: 'center',
     gap: spacing['2'],
@@ -200,12 +203,73 @@ export const styles = stylex.create({
     fontWeight: fontWeight.semibold,
     letterSpacing: letterSpacing.tight,
   },
-  placeholder: {
-    height: '480px',
+  pageHeader: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing['4'],
+  },
+  pageSubtitle: {
+    margin: 0,
+    marginTop: spacing['1'],
+    fontSize: fontSize.sm,
+    color: colors.fgMuted,
+  },
+  statGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
+    gap: spacing['4'],
     marginTop: spacing['6'],
-    borderRadius: radii.lg,
-    borderWidth: '1px',
-    borderStyle: 'dashed',
-    borderColor: colors.border,
+  },
+  stat: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: spacing['2'],
+  },
+  statLabel: {
+    fontSize: fontSize.sm,
+    color: colors.fgMuted,
+  },
+  statRow: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing['2'],
+  },
+  statValue: {
+    fontSize: fontSize['2xl'],
+    fontWeight: fontWeight.semibold,
+    letterSpacing: letterSpacing.tight,
+    color: colors.fgBase,
+    fontVariantNumeric: 'tabular-nums',
+  },
+  chartGrid: {
+    display: 'grid',
+    gridTemplateColumns: { default: 'minmax(0, 3fr) minmax(0, 2fr)', [NARROW]: 'minmax(0, 1fr)' },
+    gap: spacing['4'],
+    marginTop: spacing['4'],
+  },
+  chartBody: {
+    paddingTop: 0,
+  },
+  tableSection: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: spacing['3'],
+    marginTop: spacing['8'],
+  },
+  sectionTitle: {
+    margin: 0,
+    fontSize: fontSize.lg,
+    fontWeight: fontWeight.semibold,
+    letterSpacing: letterSpacing.tight,
+  },
+  orderId: {
+    fontWeight: fontWeight.medium,
+    fontVariantNumeric: 'tabular-nums',
+  },
+  numeric: {
+    textAlign: 'end',
+    fontVariantNumeric: 'tabular-nums',
   },
 });
