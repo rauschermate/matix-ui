@@ -94,8 +94,13 @@ function buildDensityStyle(density: 'compact' | 'comfortable'): Record<string, s
   return s;
 }
 
-const compactStyle = buildDensityStyle('compact');
-const comfortableStyle = buildDensityStyle('comfortable');
+// Filled on first use: a module-level call is a side effect that keeps the
+// tables and token imports in every bundle that imports useMatixConfig.
+const densityStyles: Partial<Record<'compact' | 'comfortable', Record<string, string>>> = {};
+
+function densityStyle(density: 'compact' | 'comfortable'): Record<string, string> {
+  return (densityStyles[density] ??= buildDensityStyle(density));
+}
 
 export function MatixProvider({
   children,
@@ -106,12 +111,8 @@ export function MatixProvider({
 
   const content = <MatixContext.Provider value={config}>{children}</MatixContext.Provider>;
 
-  if (density === 'compact') {
-    return <div style={compactStyle}>{content}</div>;
-  }
-
-  if (density === 'comfortable') {
-    return <div style={comfortableStyle}>{content}</div>;
+  if (density === 'compact' || density === 'comfortable') {
+    return <div style={densityStyle(density)}>{content}</div>;
   }
 
   return content;
