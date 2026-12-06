@@ -63,7 +63,7 @@ function CopyForAgentButton({ prompt }: { prompt: string }) {
 
   return (
     <>
-      <Button variant="solid" size="sm" onClick={copy}>
+      <Button variant="outline" size="sm" onClick={copy}>
         <Icon size={14} aria-hidden="true" />
         {label}
       </Button>

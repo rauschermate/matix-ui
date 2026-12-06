@@ -1482,7 +1482,8 @@ h4 {
 .block-stack-nav {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  /* The ghost buttons have 12px of inline padding; this puts their text on the page edge. */
+  margin-left: -12px;
   gap: 4px;
   margin-top: -40px;
 }
