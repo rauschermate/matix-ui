@@ -350,8 +350,43 @@ function BarChartInner({
       }
     }
   }
-  const colorSlots = series.map((item, index) => resolveColorSlot(item, index));
+  const colorSlots = useMemo(
+    () => series.map((item, index) => resolveColorSlot(item, index)),
+    [series],
+  );
   const gradientSlots = Array.from(new Set(colorSlots));
+
+  // A stable element lets React skip all bars when only the hover index changes.
+  const barMarks = useMemo(
+    () => (
+      <g aria-hidden="true">
+        {bars.map((bar) => (
+          <path
+            key={bar.key}
+            d={bar.d}
+            fill={
+              fill === 'gradient'
+                ? `url(#${gradientId}-s${colorSlots[bar.seriesIndex]})`
+                : undefined
+            }
+            {...stylex.props(
+              styles.bar,
+              fill === 'solid' && fillSlot(colorSlots[bar.seriesIndex]),
+              fill === 'light' && lightSlot(colorSlots[bar.seriesIndex]),
+              fill !== 'solid' && strokeSlot(colorSlots[bar.seriesIndex]),
+              fill !== 'solid' && styles.barOutlined,
+              animate && (horizontal ? styles.barEnterX : styles.barEnter),
+              animate &&
+                bar.value < 0 &&
+                (horizontal ? styles.barEnterFromRight : styles.barEnterFromTop),
+              animate && styles.enterDelay(Math.min(bar.categoryIndex * 15, 300)),
+            )}
+          />
+        ))}
+      </g>
+    ),
+    [bars, fill, animate, horizontal, gradientId, colorSlots],
+  );
 
   return (
     <>
@@ -404,31 +439,7 @@ function BarChartInner({
               ))}
             </defs>
           )}
-          <g aria-hidden="true">
-            {bars.map((bar) => (
-              <path
-                key={bar.key}
-                d={bar.d}
-                fill={
-                  fill === 'gradient'
-                    ? `url(#${gradientId}-s${colorSlots[bar.seriesIndex]})`
-                    : undefined
-                }
-                {...stylex.props(
-                  styles.bar,
-                  fill === 'solid' && fillSlot(colorSlots[bar.seriesIndex]),
-                  fill === 'light' && lightSlot(colorSlots[bar.seriesIndex]),
-                  fill !== 'solid' && strokeSlot(colorSlots[bar.seriesIndex]),
-                  fill !== 'solid' && styles.barOutlined,
-                  animate && (horizontal ? styles.barEnterX : styles.barEnter),
-                  animate &&
-                    bar.value < 0 &&
-                    (horizontal ? styles.barEnterFromRight : styles.barEnterFromTop),
-                  animate && styles.enterDelay(Math.min(bar.categoryIndex * 15, 300)),
-                )}
-              />
-            ))}
-          </g>
+          {barMarks}
           {valueLabels.size > 0 && (
             <g aria-hidden="true">
               {bars.map((bar) => {
