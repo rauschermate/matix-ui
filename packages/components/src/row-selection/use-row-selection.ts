@@ -15,6 +15,9 @@ import {
 /** Marks a row element so a drag can identify what it is over. */
 const ROW_ID_ATTR = 'data-matix-row';
 
+const NO_CELL_PROPS: { onPointerDown?: (event: React.PointerEvent<HTMLElement>) => void } =
+  Object.freeze({});
+
 export interface UseRowSelectionOptions {
   /** Row ids in display order. Ranges and arrow keys follow this order. */
   rowIds: readonly string[];
@@ -352,7 +355,7 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
   );
 
   const getSelectionCellProps = useCallback(
-    (_id: string) => (cellTrigger ? { onPointerDown } : {}),
+    (_id: string) => (cellTrigger ? { onPointerDown } : NO_CELL_PROPS),
     [cellTrigger, onPointerDown],
   );
 
@@ -418,15 +421,28 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
     [commit],
   );
 
-  return {
-    selected,
-    isSelected,
-    getTableProps,
-    getRowProps,
-    getSelectionCellProps,
-    getCheckboxProps,
-    getHeaderCheckboxProps,
-    clear,
-    selectAll,
-  };
+  return useMemo(
+    () => ({
+      selected,
+      isSelected,
+      getTableProps,
+      getRowProps,
+      getSelectionCellProps,
+      getCheckboxProps,
+      getHeaderCheckboxProps,
+      clear,
+      selectAll,
+    }),
+    [
+      selected,
+      isSelected,
+      getTableProps,
+      getRowProps,
+      getSelectionCellProps,
+      getCheckboxProps,
+      getHeaderCheckboxProps,
+      clear,
+      selectAll,
+    ],
+  );
 }
