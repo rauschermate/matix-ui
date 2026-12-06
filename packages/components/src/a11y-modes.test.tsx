@@ -116,7 +116,8 @@ describe('forced colors', () => {
       ring,
     );
     const day = screen.getAllByRole('gridcell')[10];
-    expect(rulesFor(day, await rules('calendar'))).toMatch(ring);
+    const grid = await stylexRules(require.resolve('./calendar/calendar-grid.styles.ts'));
+    expect(rulesFor(day, grid)).toMatch(ring);
   });
 
   it('a pressed Toggle takes Highlight', async () => {

@@ -1,7 +1,44 @@
 import { render, screen, within, runAxe } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
+import * as stylex from '@stylexjs/stylex';
 import { DateRangePicker } from './date-range-picker';
+import { DateRangeCalendar } from './date-range-calendar';
+import { styles } from './date-range-picker.styles';
+
+const hasStyle = (el: HTMLElement, style: stylex.StyleXStyles) =>
+  (stylex.props(style).className ?? '').split(' ').every((c) => el.classList.contains(c));
+
+describe('DateRangeCalendar', () => {
+  it('previews the range on hover, but marks only the committed range as selected', async () => {
+    const { user } = render(
+      <DateRangeCalendar defaultValue={{ from: new Date(2026, 5, 10), to: null }} />,
+    );
+    const day = (n: number) =>
+      screen.getByRole('gridcell', { name: new RegExp(`June ${n}, 2026`) });
+
+    await user.hover(day(14));
+    expect(hasStyle(day(12), styles.cellInRange)).toBe(true);
+    expect(hasStyle(day(14), styles.cellRangeEnd)).toBe(true);
+    expect(screen.getAllByRole('gridcell', { selected: true })).toEqual([day(10)]);
+
+    await user.unhover(day(14));
+    expect(hasStyle(day(12), styles.cellInRange)).toBe(false);
+  });
+
+  it('swaps the endpoints when the second pick is before the first', async () => {
+    const onValueChange = vi.fn();
+    const { user } = render(
+      <DateRangeCalendar
+        defaultValue={{ from: new Date(2026, 5, 10), to: null }}
+        onValueChange={onValueChange}
+      />,
+    );
+    await user.click(screen.getByRole('gridcell', { name: /June 4, 2026/ }));
+    const range = onValueChange.mock.lastCall?.[0] as { from: Date; to: Date };
+    expect([range.from.getDate(), range.to.getDate()]).toEqual([4, 10]);
+  });
+});
 
 describe('DateRangePicker', () => {
   it('renders trigger with placeholder', () => {

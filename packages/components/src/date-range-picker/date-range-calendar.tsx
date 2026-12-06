@@ -3,7 +3,6 @@
 import { forwardRef, useState } from 'react';
 import type { CalendarIcons, CalendarLabels } from '../calendar/calendar';
 import { CalendarGrid } from '../calendar/calendar-grid';
-import { styles as calendarStyles } from '../calendar/calendar.styles';
 import { isAfter, isBefore, isSameDay } from '../calendar/date-utils';
 import { styles } from './date-range-picker.styles';
 
@@ -70,7 +69,6 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
       <CalendarGrid
         {...gridProps}
         rootRef={ref}
-        rootSx={calendarStyles.root}
         label={ariaLabel}
         anchor={from}
         onPick={pick}

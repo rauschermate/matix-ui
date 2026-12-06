@@ -14,11 +14,11 @@ const NON_COMPONENT_ENTRIES = new Set(['direction-provider', 'row-selection']);
 
 // Documented exceptions to the 5KB default. Calendar rendering makes the date
 // pickers inherently heavier. Ratchet these down, never up.
-// TODO: date-range-picker duplicates calendar logic instead of sharing the
-// calendar chunk — fixing that should bring it close to the default budget.
+// Both pickers share the calendar grid chunk with Calendar. Each entry counts
+// that chunk in full, so the share lowers the library total, not these sizes.
 const BUDGET_EXCEPTIONS = {
-  'date-picker': 7 * 1024,
-  'date-range-picker': 6.5 * 1024,
+  'date-picker': 6 * 1024,
+  'date-range-picker': 6 * 1024,
 };
 // The budgets count only our files, so they miss Base UI code that the app
 // bundler keeps. If a chunk that uses a Base UI namespace exports more than one

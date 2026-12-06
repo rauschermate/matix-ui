@@ -1,12 +1,20 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type Ref } from 'react';
+import {
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+  type Ref,
+} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { ChevronLeftIcon, ChevronRightIcon } from '../_icons/icons';
 import { isRtl } from '../_utils/is-rtl';
 import type { CalendarIcons, CalendarLabels } from './calendar';
-import { styles } from './calendar.styles';
+import { styles } from './calendar-grid.styles';
 import {
   addDays,
   addMonths,
@@ -35,7 +43,7 @@ export interface CalendarCell {
 /** The month header, the day grid, and the keyboard navigation of Calendar and DateRangeCalendar. */
 export interface CalendarGridProps {
   rootRef: Ref<HTMLDivElement>;
-  rootSx: StyleXStyles;
+  sx?: StyleXStyles;
   label: string;
   /** The day that sets the first month and the first focusable day */
   anchor: Date | null;
@@ -58,7 +66,7 @@ export interface CalendarGridProps {
 
 export function CalendarGrid({
   rootRef,
-  rootSx,
+  sx,
   label,
   anchor,
   minDate,
@@ -157,40 +165,39 @@ export function CalendarGrid({
   const weekdayLabels = useMemo(() => getWeekdayLabels(weekStartsOn), [weekStartsOn]);
   const cells = useMemo(() => buildMonthGrid(viewMonth, weekStartsOn), [viewMonth, weekStartsOn]);
 
-  const prevDisabled =
-    !range && minDate !== undefined && isBefore(addMonths(viewMonth, -1), startOfMonth(minDate));
-  const nextDisabled =
-    !range && maxDate !== undefined && isAfter(addMonths(viewMonth, 1), startOfMonth(maxDate));
-  const navButton = stylex.props(styles.navButton, !range && styles.fade);
-  const navIcon = stylex.props(styles.navIcon, range && styles.navIconRange);
+  const navButton = (delta: -1 | 1, name: string, icon: ReactNode, disabled: boolean) => (
+    <button
+      type="button"
+      aria-label={name}
+      disabled={!range && disabled}
+      onClick={() => changeMonth(delta)}
+      {...stylex.props(styles.navButton, !range && styles.fade)}
+    >
+      <span {...stylex.props(styles.navIcon, range && styles.navIconRange)}>{icon}</span>
+    </button>
+  );
   const row = stylex.props(styles.row, range && styles.rowRange);
 
   return (
-    <div ref={rootRef} {...stylex.props(rootSx)}>
+    <div ref={rootRef} {...stylex.props(styles.root, sx)}>
       <div {...stylex.props(styles.header)}>
-        <button
-          type="button"
-          aria-label={labels?.previousMonth ?? 'Previous month'}
-          disabled={prevDisabled}
-          onClick={() => changeMonth(-1)}
-          {...navButton}
-        >
-          <span {...navIcon}>{icons?.previous ?? <ChevronLeftIcon size={14} />}</span>
-        </button>
+        {navButton(
+          -1,
+          labels?.previousMonth ?? 'Previous month',
+          icons?.previous ?? <ChevronLeftIcon size={14} />,
+          minDate !== undefined && isBefore(addMonths(viewMonth, -1), startOfMonth(minDate)),
+        )}
 
         <div aria-live="polite" aria-atomic="true" {...stylex.props(styles.title)}>
           {formatMonthYear(viewMonth)}
         </div>
 
-        <button
-          type="button"
-          aria-label={labels?.nextMonth ?? 'Next month'}
-          disabled={nextDisabled}
-          onClick={() => changeMonth(1)}
-          {...navButton}
-        >
-          <span {...navIcon}>{icons?.next ?? <ChevronRightIcon size={14} />}</span>
-        </button>
+        {navButton(
+          1,
+          labels?.nextMonth ?? 'Next month',
+          icons?.next ?? <ChevronRightIcon size={14} />,
+          maxDate !== undefined && isAfter(addMonths(viewMonth, 1), startOfMonth(maxDate)),
+        )}
       </div>
 
       <div

@@ -66,7 +66,7 @@ export const Calendar = forwardRef<HTMLDivElement, CalendarProps>(function Calen
     <CalendarGrid
       {...gridProps}
       rootRef={ref}
-      rootSx={[styles.root, styles.framed, overrideSx]}
+      sx={[styles.framed, overrideSx]}
       label={ariaLabel}
       anchor={selected}
       onPick={(date) => {
