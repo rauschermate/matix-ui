@@ -6,7 +6,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
  * Exported from @matixui/core for consumer use.
  */
 export function sx(...styles: (StyleXStyles | false | null | undefined)[]): string | undefined {
-  return stylex.props(...styles.filter(Boolean)).className ?? undefined;
+  return stylex.props(...styles).className ?? undefined;
 }
 
 /**
@@ -18,10 +18,9 @@ export function sxState<S extends Record<string, boolean>>(
   base: StyleXStyles,
   stateMap: Partial<Record<keyof S, StyleXStyles>>,
 ): (state: S) => string | undefined {
+  const entries = Object.entries(stateMap);
   return (state: S) => {
-    const active = Object.entries(stateMap)
-      .filter(([key]) => state[key as keyof S])
-      .map(([, style]) => style);
+    const active = entries.filter(([key]) => state[key as keyof S]).map(([, style]) => style);
     return sx(base, ...active);
   };
 }
