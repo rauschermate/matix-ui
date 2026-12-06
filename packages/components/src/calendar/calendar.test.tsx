@@ -129,6 +129,26 @@ describe('Calendar constraints', () => {
     expect(tabbable[0]).toHaveAccessibleName(/February 28, 2026/);
   });
 
+  it('disables the month buttons at minDate and maxDate', () => {
+    render(
+      <Calendar
+        defaultValue={JUNE_10}
+        minDate={new Date(2026, 5, 1)}
+        maxDate={new Date(2026, 5, 30)}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Previous month' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Next month' })).toBeDisabled();
+  });
+
+  it('shows the month of a controlled value that moves to another month', () => {
+    const { rerender } = render(<Calendar value={JUNE_10} />);
+    rerender(<Calendar value={new Date(2026, 8, 3)} />);
+    const selected = screen.getByRole('gridcell', { selected: true });
+    expect(selected).toHaveAccessibleName(/September 3, 2026/);
+    expect(selected.tabIndex).toBe(0);
+  });
+
   it('starts focus on an enabled day when the initial day is disabled', () => {
     render(<Calendar defaultValue={null} minDate={new Date(Date.now() + 10 * 86_400_000)} />);
     const tabbable = screen.getAllByRole('gridcell').filter((c) => c.tabIndex === 0);

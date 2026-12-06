@@ -42,9 +42,9 @@ describe('browser default spacing', () => {
 
   it('Calendar navigation buttons have no button padding', () => {
     const { container } = render(<Calendar />);
-    for (const button of container.querySelectorAll('[class~="calendar__styles.navButton"]')) {
-      expect(button).toHaveClass(resetClass.padding);
-    }
+    const buttons = container.querySelectorAll('[class~="calendar-grid__styles.navButton"]');
+    expect(buttons.length).toBeGreaterThan(0);
+    for (const button of buttons) expect(button).toHaveClass(resetClass.padding);
   });
 
   it('DatePicker and DateRangePicker triggers have no block padding', () => {
@@ -62,7 +62,7 @@ describe('browser default spacing', () => {
   it('DateRangePicker navigation buttons have no button padding', async () => {
     const { user } = render(<DateRangePicker aria-label="Date range" />);
     await user.click(screen.getByRole('button', { name: 'Date range' }));
-    const buttons = document.querySelectorAll('[class~="date-range-picker__styles.navButton"]');
+    const buttons = document.querySelectorAll('[class~="calendar-grid__styles.navButton"]');
     expect(buttons.length).toBeGreaterThan(0);
     for (const button of buttons) expect(button).toHaveClass(resetClass.padding);
   });
