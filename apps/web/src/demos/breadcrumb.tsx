@@ -19,23 +19,6 @@ export function BreadcrumbDefault() {
     </Breadcrumb>
   );
 }
-export const BreadcrumbDefaultCode = `import { Breadcrumb } from '@matixui/components/breadcrumb';
-
-<Breadcrumb>
-  <Breadcrumb.List>
-    <Breadcrumb.Item>
-      <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
-    </Breadcrumb.Item>
-    <Breadcrumb.Separator />
-    <Breadcrumb.Item>
-      <Breadcrumb.Link href="/components">Components</Breadcrumb.Link>
-    </Breadcrumb.Item>
-    <Breadcrumb.Separator />
-    <Breadcrumb.Item>
-      <Breadcrumb.Page>Breadcrumb</Breadcrumb.Page>
-    </Breadcrumb.Item>
-  </Breadcrumb.List>
-</Breadcrumb>`;
 
 export function BreadcrumbCustomSeparator() {
   return (
@@ -56,21 +39,6 @@ export function BreadcrumbCustomSeparator() {
     </Breadcrumb>
   );
 }
-export const BreadcrumbCustomSeparatorCode = `<Breadcrumb>
-  <Breadcrumb.List>
-    <Breadcrumb.Item>
-      <Breadcrumb.Link href="/account">Account</Breadcrumb.Link>
-    </Breadcrumb.Item>
-    <Breadcrumb.Separator>/</Breadcrumb.Separator>
-    <Breadcrumb.Item>
-      <Breadcrumb.Link href="/account/billing">Billing</Breadcrumb.Link>
-    </Breadcrumb.Item>
-    <Breadcrumb.Separator>/</Breadcrumb.Separator>
-    <Breadcrumb.Item>
-      <Breadcrumb.Page>Invoices</Breadcrumb.Page>
-    </Breadcrumb.Item>
-  </Breadcrumb.List>
-</Breadcrumb>`;
 
 export function BreadcrumbCollapsed() {
   return (
@@ -95,22 +63,3 @@ export function BreadcrumbCollapsed() {
     </Breadcrumb>
   );
 }
-export const BreadcrumbCollapsedCode = `<Breadcrumb>
-  <Breadcrumb.List>
-    <Breadcrumb.Item>
-      <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
-    </Breadcrumb.Item>
-    <Breadcrumb.Separator />
-    <Breadcrumb.Item>
-      <Breadcrumb.Ellipsis />
-    </Breadcrumb.Item>
-    <Breadcrumb.Separator />
-    <Breadcrumb.Item>
-      <Breadcrumb.Link href="/docs/components">Components</Breadcrumb.Link>
-    </Breadcrumb.Item>
-    <Breadcrumb.Separator />
-    <Breadcrumb.Item>
-      <Breadcrumb.Page>Breadcrumb</Breadcrumb.Page>
-    </Breadcrumb.Item>
-  </Breadcrumb.List>
-</Breadcrumb>`;

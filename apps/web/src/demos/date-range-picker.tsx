@@ -11,9 +11,6 @@ export function DateRangePickerDefault() {
     </div>
   );
 }
-export const DateRangePickerDefaultCode = `import { DateRangePicker } from '@matixui/components/date-range-picker';
-
-<DateRangePicker aria-label="Trip dates" />`;
 
 export function DateRangePickerBounded() {
   const today = new Date();
@@ -30,4 +27,3 @@ export function DateRangePickerBounded() {
     </div>
   );
 }
-export const DateRangePickerBoundedCode = `<DateRangePicker aria-label="Trip dates" minDate={minDate} maxDate={maxDate} />`;
