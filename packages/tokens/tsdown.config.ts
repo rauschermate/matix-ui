@@ -29,6 +29,12 @@ export default defineConfig({
   dts: true,
   clean: true,
   plugins: [stylexCompilePlugin()],
+  // Each compiled token module keeps a bare StyleX runtime import that does
+  // nothing. The bare relative imports in the theme files stay: rolldown keeps
+  // a bare import of another entry chunk even when that module is pure.
+  treeshake: {
+    moduleSideEffects: [{ test: /^@stylexjs\/stylex$/, external: true, sideEffects: false }],
+  },
   // The generated `<id>.css` hook stylesheets are hand-authored CSS, not StyleX
   // output, so extraction never sees them — they need copying into dist.
   onSuccess: async () => {
