@@ -1,4 +1,4 @@
-import { useState, useCallback, useRef, useEffect, useLayoutEffect } from 'react';
+import { useState, useCallback, useRef, useEffect, useInsertionEffect } from 'react';
 
 /**
  * Manages controllable state — allows a component to be either
@@ -25,9 +25,11 @@ export function useControllableState<T>({
   });
 
   // Not a render-phase write: a render that React discards must not leak its
-  // value into the next functional update. The `value` dep stops an urgent
-  // render of the old value from undoing an uncontrolled update still queued.
-  useLayoutEffect(() => {
+  // value into the next functional update. An insertion effect runs before
+  // every layout effect, so a child layout effect already reads the new value,
+  // and React 18 does not warn about it on the server. The `value` dep stops
+  // an urgent render of the old value from undoing a queued uncontrolled update.
+  useInsertionEffect(() => {
     valueRef.current = value;
   }, [value]);
 

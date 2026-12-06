@@ -1,5 +1,5 @@
-import { StrictMode } from 'react';
-import { renderHook, act } from '@testing-library/react';
+import { StrictMode, createElement, useLayoutEffect } from 'react';
+import { render, renderHook, act } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { useControllableState } from './use-controllable-state';
 
@@ -123,4 +123,23 @@ describe('useControllableState', () => {
     expect(onChange).toHaveBeenLastCalledWith('b!');
     expect(result.current[0]).toBe('b!');
   });
+
+  it('gives a child layout effect the new controlled value', () => {
+    const onChange = vi.fn();
+    function Child({ value, setValue }: { value: number; setValue: SetValue }) {
+      useLayoutEffect(() => {
+        if (value === 2) setValue((prev) => prev + 10);
+      }, [value, setValue]);
+      return null;
+    }
+    function Parent({ value }: { value: number }) {
+      const [current, setValue] = useControllableState({ value, defaultValue: 0, onChange });
+      return createElement(Child, { value: current, setValue });
+    }
+    const { rerender } = render(createElement(Parent, { value: 1 }));
+    rerender(createElement(Parent, { value: 2 }));
+    expect(onChange).toHaveBeenCalledWith(12);
+  });
 });
+
+type SetValue = (next: number | ((prev: number) => number)) => void;
