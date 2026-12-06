@@ -176,7 +176,7 @@ export const MAPPINGS = {
     separator: 'Separator',
     sheet: 'Drawer',
     sidebar:
-      'App Shell block, https://matixui.com/blocks/app-shell (gap): from-shadcn.md § Sidebar',
+      'App Shell block, https://matixui.com/blocks#app-shell (gap): from-shadcn.md § Sidebar',
     spinner: 'Spinner',
     skeleton: 'Skeleton',
     slider: 'Slider',
