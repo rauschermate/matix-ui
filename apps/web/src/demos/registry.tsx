@@ -2,78 +2,60 @@
 // components (each demo file carries its own 'use client') plus code strings.
 // Keeping it server-importable lets the server-rendered docs page read demo
 // metadata and render demos inline within the MDX body.
+//
+// The code strings live in `*.code.ts` files without 'use client'. An export
+// of a 'use client' file reaches the server as a client reference, not as a
+// string, so the server could not highlight it.
 
 import type { ComponentType } from 'react';
 
 // ── Charts ──────────────────────────────────────────────────────────────────
-import {
-  LineChartDefault,
-  LineChartDefaultCode,
-  LineChartMultiple,
-  LineChartMultipleCode,
-  LineChartTime,
-  LineChartTimeCode,
-} from './line-chart';
+import { LineChartDefault, LineChartMultiple, LineChartTime } from './line-chart';
+import { LineChartDefaultCode, LineChartMultipleCode, LineChartTimeCode } from './line-chart.code';
 import {
   AreaChartCategories,
-  AreaChartCategoriesCode,
   AreaChartDefault,
-  AreaChartDefaultCode,
   AreaChartFillOpacity,
-  AreaChartFillOpacityCode,
   AreaChartFills,
-  AreaChartFillsCode,
   AreaChartStacked,
-  AreaChartStackedCode,
 } from './area-chart';
 import {
+  AreaChartCategoriesCode,
+  AreaChartDefaultCode,
+  AreaChartFillOpacityCode,
+  AreaChartFillsCode,
+  AreaChartStackedCode,
+} from './area-chart.code';
+import {
   BarChartDefault,
-  BarChartDefaultCode,
   BarChartFills,
-  BarChartFillsCode,
   BarChartGrouped,
-  BarChartGroupedCode,
   BarChartHorizontal,
-  BarChartHorizontalCode,
   BarChartStacked,
-  BarChartStackedCode,
   BarChartValueLabels,
-  BarChartValueLabelsCode,
 } from './bar-chart';
 import {
-  SparklineDefault,
-  SparklineDefaultCode,
-  SparklineArea,
-  SparklineAreaCode,
-} from './sparkline';
-import {
-  PieChartDefault,
-  PieChartDefaultCode,
-  PieChartDonut,
-  PieChartDonutCode,
-  PieChartHalf,
-  PieChartHalfCode,
-} from './pie-chart';
-import {
-  RadialBarChartDefault,
-  RadialBarChartDefaultCode,
-  RadialBarChartGauge,
-  RadialBarChartGaugeCode,
-} from './radial-bar-chart';
-import { TreemapDefault, TreemapDefaultCode, TreemapBare, TreemapBareCode } from './treemap';
-import {
-  FunnelChartDefault,
-  FunnelChartDefaultCode,
-  FunnelChartBare,
-  FunnelChartBareCode,
-} from './funnel-chart';
-import {
-  RadarChartDefault,
-  RadarChartDefaultCode,
-  RadarChartSingle,
-  RadarChartSingleCode,
-} from './radar-chart';
-import { SankeyDefault, SankeyDefaultCode, SankeyStages, SankeyStagesCode } from './sankey';
+  BarChartDefaultCode,
+  BarChartFillsCode,
+  BarChartGroupedCode,
+  BarChartHorizontalCode,
+  BarChartStackedCode,
+  BarChartValueLabelsCode,
+} from './bar-chart.code';
+import { SparklineDefault, SparklineArea } from './sparkline';
+import { SparklineDefaultCode, SparklineAreaCode } from './sparkline.code';
+import { PieChartDefault, PieChartDonut, PieChartHalf } from './pie-chart';
+import { PieChartDefaultCode, PieChartDonutCode, PieChartHalfCode } from './pie-chart.code';
+import { RadialBarChartDefault, RadialBarChartGauge } from './radial-bar-chart';
+import { RadialBarChartDefaultCode, RadialBarChartGaugeCode } from './radial-bar-chart.code';
+import { TreemapDefault, TreemapBare } from './treemap';
+import { TreemapDefaultCode, TreemapBareCode } from './treemap.code';
+import { FunnelChartDefault, FunnelChartBare } from './funnel-chart';
+import { FunnelChartDefaultCode, FunnelChartBareCode } from './funnel-chart.code';
+import { RadarChartDefault, RadarChartSingle } from './radar-chart';
+import { RadarChartDefaultCode, RadarChartSingleCode } from './radar-chart.code';
+import { SankeyDefault, SankeyStages } from './sankey';
+import { SankeyDefaultCode, SankeyStagesCode } from './sankey.code';
 
 export interface Demo {
   name: string;
@@ -86,330 +68,256 @@ export interface Demo {
 // ── Button ──────────────────────────────────────────────────────────────────
 import {
   ButtonDefault,
-  ButtonDefaultCode,
   ButtonVariants,
-  ButtonVariantsCode,
   ButtonSizes,
-  ButtonSizesCode,
   ButtonDisabled,
-  ButtonDisabledCode,
   ButtonWithIcon,
-  ButtonWithIconCode,
   ButtonAsLink,
-  ButtonAsLinkCode,
 } from './button';
+import {
+  ButtonDefaultCode,
+  ButtonVariantsCode,
+  ButtonSizesCode,
+  ButtonDisabledCode,
+  ButtonWithIconCode,
+  ButtonAsLinkCode,
+} from './button.code';
 
 // ── Icon Button ─────────────────────────────────────────────────────────────
 import {
   IconButtonUsage,
-  IconButtonUsageCode,
   IconButtonVariants,
-  IconButtonVariantsCode,
   IconButtonSizes,
-  IconButtonSizesCode,
   IconButtonDisabled,
-  IconButtonDisabledCode,
   IconButtonCount,
-  IconButtonCountCode,
 } from './icon-button';
+import {
+  IconButtonUsageCode,
+  IconButtonVariantsCode,
+  IconButtonSizesCode,
+  IconButtonDisabledCode,
+  IconButtonCountCode,
+} from './icon-button.code';
 
 // ── Input ───────────────────────────────────────────────────────────────────
+import { InputDefault, InputSizes, InputAdornments, InputDisabled } from './input';
 import {
-  InputDefault,
   InputDefaultCode,
-  InputSizes,
   InputSizesCode,
-  InputAdornments,
   InputAdornmentsCode,
-  InputDisabled,
   InputDisabledCode,
-} from './input';
+} from './input.code';
 
 // ── Badge ───────────────────────────────────────────────────────────────────
+import { BadgeDefault, BadgeVariants, BadgeSizes, BadgeWithIcon, BadgeStatus } from './badge';
 import {
-  BadgeDefault,
   BadgeDefaultCode,
-  BadgeVariants,
   BadgeVariantsCode,
-  BadgeSizes,
   BadgeSizesCode,
-  BadgeWithIcon,
   BadgeWithIconCode,
-  BadgeStatus,
   BadgeStatusCode,
-} from './badge';
+} from './badge.code';
 
 // ── Card ────────────────────────────────────────────────────────────────────
+import { CardDefault, CardVariants, CardStructured, CardWithAction, CardNoDividers } from './card';
 import {
-  CardDefault,
   CardDefaultCode,
-  CardVariants,
   CardVariantsCode,
-  CardStructured,
   CardStructuredCode,
-  CardWithAction,
   CardWithActionCode,
-  CardNoDividers,
   CardNoDividersCode,
-} from './card';
+} from './card.code';
 
 // ── Dialog ──────────────────────────────────────────────────────────────────
-import { DialogDefault, DialogDefaultCode, DialogWithForm, DialogWithFormCode } from './dialog';
+import { DialogDefault, DialogWithForm } from './dialog';
+import { DialogDefaultCode, DialogWithFormCode } from './dialog.code';
 
 // ── Tabs ────────────────────────────────────────────────────────────────────
-import {
-  TabsDefault,
-  TabsDefaultCode,
-  TabsPill,
-  TabsPillCode,
-  TabsVertical,
-  TabsVerticalCode,
-  TabsDisabled,
-  TabsDisabledCode,
-} from './tabs';
+import { TabsDefault, TabsPill, TabsVertical, TabsDisabled } from './tabs';
+import { TabsDefaultCode, TabsPillCode, TabsVerticalCode, TabsDisabledCode } from './tabs.code';
 
 // ── Select ──────────────────────────────────────────────────────────────────
+import { SelectDefault, SelectGrouped, SelectPosition, SelectSizes, SelectWidth } from './select';
 import {
-  SelectDefault,
   SelectDefaultCode,
-  SelectGrouped,
   SelectGroupedCode,
-  SelectPosition,
   SelectPositionCode,
-  SelectSizes,
   SelectSizesCode,
-  SelectWidth,
   SelectWidthCode,
-} from './select';
+} from './select.code';
 
 // ── Checkbox ────────────────────────────────────────────────────────────────
-import {
-  CheckboxDefault,
-  CheckboxDefaultCode,
-  CheckboxIndeterminate,
-  CheckboxIndeterminateCode,
-} from './checkbox';
+import { CheckboxDefault, CheckboxIndeterminate } from './checkbox';
+import { CheckboxDefaultCode, CheckboxIndeterminateCode } from './checkbox.code';
 
 // ── Switch ──────────────────────────────────────────────────────────────────
-import {
-  SwitchDefault,
-  SwitchDefaultCode,
-  SwitchDescription,
-  SwitchDescriptionCode,
-} from './switch';
+import { SwitchDefault, SwitchDescription } from './switch';
+import { SwitchDefaultCode, SwitchDescriptionCode } from './switch.code';
 
 // ── Accordion ───────────────────────────────────────────────────────────────
-import { AccordionDefault, AccordionDefaultCode } from './accordion';
+import { AccordionDefault } from './accordion';
+import { AccordionDefaultCode } from './accordion.code';
 
 // ── Tooltip ─────────────────────────────────────────────────────────────────
-import {
-  TooltipDefault,
-  TooltipDefaultCode,
-  TooltipPositions,
-  TooltipPositionsCode,
-  TooltipNoArrow,
-  TooltipNoArrowCode,
-} from './tooltip';
+import { TooltipDefault, TooltipPositions, TooltipNoArrow } from './tooltip';
+import { TooltipDefaultCode, TooltipPositionsCode, TooltipNoArrowCode } from './tooltip.code';
 
 // ── Slider ──────────────────────────────────────────────────────────────────
-import { SliderDefault, SliderDefaultCode, SliderRange, SliderRangeCode } from './slider';
+import { SliderDefault, SliderRange } from './slider';
+import { SliderDefaultCode, SliderRangeCode } from './slider.code';
 
 // ── Progress ────────────────────────────────────────────────────────────────
-import { ProgressDefault, ProgressDefaultCode, ProgressSizes, ProgressSizesCode } from './progress';
+import { ProgressDefault, ProgressSizes } from './progress';
+import { ProgressDefaultCode, ProgressSizesCode } from './progress.code';
 
 // ── Separator ───────────────────────────────────────────────────────────────
-import { SeparatorDefault, SeparatorDefaultCode } from './separator';
+import { SeparatorDefault } from './separator';
+import { SeparatorDefaultCode } from './separator.code';
 
 // ── Avatar ──────────────────────────────────────────────────────────────────
-import {
-  AvatarDefault,
-  AvatarDefaultCode,
-  AvatarSizes,
-  AvatarSizesCode,
-  AvatarCustomFallback,
-  AvatarCustomFallbackCode,
-} from './avatar';
+import { AvatarDefault, AvatarSizes, AvatarCustomFallback } from './avatar';
+import { AvatarDefaultCode, AvatarSizesCode, AvatarCustomFallbackCode } from './avatar.code';
 
 // ── Breadcrumb ──────────────────────────────────────────────────────────────
+import { BreadcrumbDefault, BreadcrumbCustomSeparator, BreadcrumbCollapsed } from './breadcrumb';
 import {
-  BreadcrumbDefault,
   BreadcrumbDefaultCode,
-  BreadcrumbCustomSeparator,
   BreadcrumbCustomSeparatorCode,
-  BreadcrumbCollapsed,
   BreadcrumbCollapsedCode,
-} from './breadcrumb';
+} from './breadcrumb.code';
 
 // ── Calendar ────────────────────────────────────────────────────────────────
-import {
-  CalendarDefault,
-  CalendarDefaultCode,
-  CalendarBounded,
-  CalendarBoundedCode,
-  CalendarMondayStart,
-  CalendarMondayStartCode,
-} from './calendar';
+import { CalendarDefault, CalendarBounded, CalendarMondayStart } from './calendar';
+import { CalendarDefaultCode, CalendarBoundedCode, CalendarMondayStartCode } from './calendar.code';
 
 // ── DatePicker ──────────────────────────────────────────────────────────────
+import { DatePickerDefault, DatePickerBounded, DatePickerDisabled } from './date-picker';
 import {
-  DatePickerDefault,
   DatePickerDefaultCode,
-  DatePickerBounded,
   DatePickerBoundedCode,
-  DatePickerDisabled,
   DatePickerDisabledCode,
-} from './date-picker';
+} from './date-picker.code';
 
 // ── DateRangePicker ─────────────────────────────────────────────────────────
-import {
-  DateRangePickerDefault,
-  DateRangePickerDefaultCode,
-  DateRangePickerBounded,
-  DateRangePickerBoundedCode,
-} from './date-range-picker';
+import { DateRangePickerDefault, DateRangePickerBounded } from './date-range-picker';
+import { DateRangePickerDefaultCode, DateRangePickerBoundedCode } from './date-range-picker.code';
 
 // ── Drawer ──────────────────────────────────────────────────────────────────
-import { DrawerDefault, DrawerDefaultCode, DrawerSides, DrawerSidesCode } from './drawer';
+import { DrawerDefault, DrawerSides } from './drawer';
+import { DrawerDefaultCode, DrawerSidesCode } from './drawer.code';
 
 // ── Navigation Menu ─────────────────────────────────────────────────────────
-import { NavigationMenuDefault, NavigationMenuDefaultCode } from './navigation-menu';
+import { NavigationMenuDefault } from './navigation-menu';
+import { NavigationMenuDefaultCode } from './navigation-menu.code';
 
 // ── Pagination ──────────────────────────────────────────────────────────────
-import {
-  PaginationDefault,
-  PaginationDefaultCode,
-  PaginationDisabled,
-  PaginationDisabledCode,
-} from './pagination';
+import { PaginationDefault, PaginationDisabled } from './pagination';
+import { PaginationDefaultCode, PaginationDisabledCode } from './pagination.code';
 
 // ── Spinner ─────────────────────────────────────────────────────────────────
-import { SpinnerDefault, SpinnerDefaultCode } from './spinner';
+import { SpinnerDefault } from './spinner';
+import { SpinnerDefaultCode } from './spinner.code';
 
 // ── Skeleton ────────────────────────────────────────────────────────────────
-import { SkeletonDefault, SkeletonDefaultCode } from './skeleton';
+import { SkeletonDefault } from './skeleton';
+import { SkeletonDefaultCode } from './skeleton.code';
 
 // ── Textarea ────────────────────────────────────────────────────────────────
-import { TextareaDefault, TextareaDefaultCode } from './textarea';
+import { TextareaDefault } from './textarea';
+import { TextareaDefaultCode } from './textarea.code';
 
 // ── Toggle ──────────────────────────────────────────────────────────────────
-import { ToggleDefault, ToggleDefaultCode } from './toggle';
+import { ToggleDefault } from './toggle';
+import { ToggleDefaultCode } from './toggle.code';
 
 // ── Popover ─────────────────────────────────────────────────────────────────
+import { PopoverDefault, PopoverWithArrow, PopoverPositions, PopoverWithForm } from './popover';
 import {
-  PopoverDefault,
   PopoverDefaultCode,
-  PopoverWithArrow,
   PopoverWithArrowCode,
-  PopoverPositions,
   PopoverPositionsCode,
-  PopoverWithForm,
   PopoverWithFormCode,
-} from './popover';
+} from './popover.code';
 
 // ── Menu ────────────────────────────────────────────────────────────────────
-import {
-  MenuDefault,
-  MenuDefaultCode,
-  MenuGrouped,
-  MenuGroupedCode,
-  MenuCheckboxes,
-  MenuCheckboxesCode,
-  MenuRadios,
-  MenuRadiosCode,
-} from './menu';
+import { MenuDefault, MenuGrouped, MenuCheckboxes, MenuRadios } from './menu';
+import { MenuDefaultCode, MenuGroupedCode, MenuCheckboxesCode, MenuRadiosCode } from './menu.code';
 
 // ── Radio Group ─────────────────────────────────────────────────────────────
-import { RadioGroupDefault, RadioGroupDefaultCode } from './radio-group';
+import { RadioGroupDefault } from './radio-group';
+import { RadioGroupDefaultCode } from './radio-group.code';
 
 // ── Alert Dialog ────────────────────────────────────────────────────────────
-import { AlertDialogDefault, AlertDialogDefaultCode } from './alert-dialog';
+import { AlertDialogDefault } from './alert-dialog';
+import { AlertDialogDefaultCode } from './alert-dialog.code';
 
 // ── Collapsible ─────────────────────────────────────────────────────────────
-import { CollapsibleDefault, CollapsibleDefaultCode } from './collapsible';
+import { CollapsibleDefault } from './collapsible';
+import { CollapsibleDefaultCode } from './collapsible.code';
 
 // ── Alert Banner ────────────────────────────────────────────────────────────
-import { AlertBannerDefault, AlertBannerDefaultCode } from './alert-banner';
+import { AlertBannerDefault } from './alert-banner';
+import { AlertBannerDefaultCode } from './alert-banner.code';
 
 // ── Kbd ─────────────────────────────────────────────────────────────────────
-import { KbdDefault, KbdDefaultCode } from './kbd';
+import { KbdDefault } from './kbd';
+import { KbdDefaultCode } from './kbd.code';
 
 // ── Code ────────────────────────────────────────────────────────────────────
-import { CodeDefault, CodeDefaultCode } from './code';
+import { CodeDefault } from './code';
+import { CodeDefaultCode } from './code.code';
 
 // ── Table ───────────────────────────────────────────────────────────────────
-import {
-  TableDefault,
-  TableDefaultCode,
-  TableSortableHeaders,
-  TableSortableHeadersCode,
-  TableWithFooter,
-  TableWithFooterCode,
-} from './table';
+import { TableDefault, TableSortableHeaders, TableWithFooter } from './table';
+import { TableDefaultCode, TableSortableHeadersCode, TableWithFooterCode } from './table.code';
 
 // ── Data Table ──────────────────────────────────────────────────────────────
+import { RowSelectionDefault, RowSelectionSingle } from './row-selection';
+import { RowSelectionDefaultCode, RowSelectionSingleCode } from './row-selection.code';
+import { DataTableSelection } from './data-table-selection';
+import { DataTableSelectionCode } from './data-table-selection.code';
+import { DataTableEmptyState, DataTablePagination } from './data-table-extras';
+import { DataTableEmptyStateCode, DataTablePaginationCode } from './data-table-extras.code';
+import { DataTableDefault, DataTableWithToolbar, DataTableAlignment } from './data-table';
 import {
-  RowSelectionDefault,
-  RowSelectionDefaultCode,
-  RowSelectionSingle,
-  RowSelectionSingleCode,
-} from './row-selection';
-import { DataTableSelection, DataTableSelectionCode } from './data-table-selection';
-import {
-  DataTableEmptyState,
-  DataTableEmptyStateCode,
-  DataTablePagination,
-  DataTablePaginationCode,
-} from './data-table-extras';
-import {
-  DataTableDefault,
   DataTableDefaultCode,
-  DataTableWithToolbar,
   DataTableWithToolbarCode,
-  DataTableAlignment,
   DataTableAlignmentCode,
-} from './data-table';
+} from './data-table.code';
 
 // ── Toast ───────────────────────────────────────────────────────────────────
+import { ToastDefault, ToastVariants, ToastAction, ToastPromise, ToastPositions } from './toast';
 import {
-  ToastDefault,
   ToastDefaultCode,
-  ToastVariants,
   ToastVariantsCode,
-  ToastAction,
   ToastActionCode,
-  ToastPromise,
   ToastPromiseCode,
-  ToastPositions,
   ToastPositionsCode,
-} from './toast';
+} from './toast.code';
 
 // ── Field ───────────────────────────────────────────────────────────────────
-import { FieldDefault, FieldDefaultCode, FieldWithError, FieldWithErrorCode } from './field';
+import { FieldDefault, FieldWithError } from './field';
+import { FieldDefaultCode, FieldWithErrorCode } from './field.code';
 
 // ── Fieldset ────────────────────────────────────────────────────────────────
-import {
-  FieldsetDefault,
-  FieldsetDefaultCode,
-  FieldsetCheckboxes,
-  FieldsetCheckboxesCode,
-} from './fieldset';
+import { FieldsetDefault, FieldsetCheckboxes } from './fieldset';
+import { FieldsetDefaultCode, FieldsetCheckboxesCode } from './fieldset.code';
 
 // ── Form ────────────────────────────────────────────────────────────────────
-import { FormDefault, FormDefaultCode } from './form';
+import { FormDefault } from './form';
+import { FormDefaultCode } from './form.code';
 
 // ── Combobox ────────────────────────────────────────────────────────────────
-import {
-  ComboboxDefault,
-  ComboboxDefaultCode,
-  ComboboxDisabled,
-  ComboboxDisabledCode,
-} from './combobox';
+import { ComboboxDefault, ComboboxDisabled } from './combobox';
+import { ComboboxDefaultCode, ComboboxDisabledCode } from './combobox.code';
 
 // ── Number Field ────────────────────────────────────────────────────────────
-import { NumberFieldDefault, NumberFieldDefaultCode } from './number-field';
+import { NumberFieldDefault } from './number-field';
+import { NumberFieldDefaultCode } from './number-field.code';
 
 // ── Scroll Area ─────────────────────────────────────────────────────────────
-import { ScrollAreaDefault, ScrollAreaDefaultCode } from './scroll-area';
+import { ScrollAreaDefault } from './scroll-area';
+import { ScrollAreaDefaultCode } from './scroll-area.code';
 
 // ── Registry ────────────────────────────────────────────────────────────────
 

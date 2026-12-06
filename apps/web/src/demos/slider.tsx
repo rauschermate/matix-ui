@@ -12,9 +12,6 @@ export function SliderDefault() {
     </div>
   );
 }
-export const SliderDefaultCode = `import { Slider } from '@matixui/components/slider';
-
-<Slider aria-label="Volume" defaultValue={50} />`;
 
 export function SliderRange() {
   return (
@@ -23,4 +20,3 @@ export function SliderRange() {
     </div>
   );
 }
-export const SliderRangeCode = `<Slider aria-label="Price range" defaultValue={[25, 75]} />`;

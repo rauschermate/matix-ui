@@ -33,30 +33,3 @@ export function FormDefault() {
     </div>
   );
 }
-export const FormDefaultCode = `import { Form } from '@matixui/components/form';
-import { Field } from '@matixui/components/field';
-import { Input } from '@matixui/components/input';
-import { Textarea } from '@matixui/components/textarea';
-import { Button } from '@matixui/components/button';
-import * as stylex from '@stylexjs/stylex';
-import { spacing } from '@matixui/tokens/spacing.stylex';
-
-const styles = stylex.create({
-  actions: { display: 'flex', gap: spacing['2'], justifyContent: 'flex-end' },
-});
-
-<Form onSubmit={(e) => e.preventDefault()}>
-  <Field label="Name">
-    <Input name="name" placeholder="Jane Doe" required />
-  </Field>
-  <Field label="Email" description="We'll never share your email.">
-    <Input name="email" type="email" placeholder="jane@example.com" required />
-  </Field>
-  <Field label="Message">
-    <Textarea name="message" placeholder="Tell us what's on your mind…" rows={3} />
-  </Field>
-  <div {...stylex.props(styles.actions)}>
-    <Button type="reset" variant="ghost">Reset</Button>
-    <Button type="submit" variant="solid">Submit</Button>
-  </div>
-</Form>`;
