@@ -3,18 +3,26 @@
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": ["dist/**", ".next/**", "out/**"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "out/**"],
       "inputs": [
         "src/**",
         "public/**",
         "tsdown.config.ts",
         "next.config.ts",
+        "postcss.config.cjs",
+        "stylex-aliases.cjs",
+        "stylex-webpack-plugin.cjs",
         "package.json",
+        "tsconfig.json",
+        "$TURBO_ROOT$/tsconfig.json",
+        // Next.js reads `browserslist` from the root manifest.
+        "$TURBO_ROOT$/package.json",
         "$TURBO_ROOT$/tooling/build/**"
       ]
     },
     "typecheck": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["^build"],
+      "inputs": ["$TURBO_DEFAULT$", "$TURBO_ROOT$/tsconfig.json"]
     },
     "test": {
       "dependsOn": ["^build"]
