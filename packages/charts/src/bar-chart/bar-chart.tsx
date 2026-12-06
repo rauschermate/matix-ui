@@ -19,11 +19,7 @@ import type {
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
-import {
-  chartLabels,
-  matrixAccessibleData,
-  useChartAccessibility,
-} from '../internal/accessibility';
+import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { estimateTextWidth, plotRect } from '../internal/layout';
 import type { PlotRect } from '../internal/layout';
 import { XAxis, YAxis, Grid } from '../internal/axes';
@@ -201,14 +197,15 @@ export function BarChart({
     description,
     describedBy,
     accessibleData,
-    generatedData: matrixAccessibleData({
-      caption: label ?? fallbackLabel,
-      rowHeader: chartLabels(labels).category,
-      labels,
-      rowLabels: categories,
+    generatedData: [
+      matrixAccessibleData,
+      'category',
+      categories,
       series,
+      label ?? fallbackLabel,
       formatters,
-    }),
+      labels,
+    ],
   });
 
   return (

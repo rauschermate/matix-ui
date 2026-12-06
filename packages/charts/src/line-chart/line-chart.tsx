@@ -71,12 +71,13 @@ export function LineChart(props: LineChartProps) {
     description: props.description,
     describedBy: props['aria-describedby'],
     accessibleData: props.accessibleData,
-    generatedData: seriesAccessibleData(
+    generatedData: [
+      seriesAccessibleData,
       props.series,
       props.label ?? fallbackLabel,
       props.formatters,
       props.labels,
-    ),
+    ],
   });
   return (
     <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), props.sx)}>

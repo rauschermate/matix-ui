@@ -1,6 +1,6 @@
 'use client';
 
-import { useId } from 'react';
+import { useId, useMemo } from 'react';
 import type { ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {
@@ -36,14 +36,18 @@ export function chartLabels(labels: ChartLabels | undefined): Required<ChartLabe
   return labels ? { ...DEFAULT_LABELS, ...labels } : DEFAULT_LABELS;
 }
 
-interface ChartAccessibilityOptions {
+interface ChartAccessibilityOptions<A extends unknown[]> {
   label?: string;
   fallbackLabel: string;
   showLabel?: boolean;
   description?: string;
   describedBy?: string;
   accessibleData?: ReactNode;
-  generatedData?: ReactNode;
+  /**
+   * A pure, module-level table generator and its arguments. The arguments are
+   * the memo dependencies, so the generator must read nothing else.
+   */
+  generatedData: readonly [(...args: A) => ReactNode, ...A];
 }
 
 interface ChartAccessibilityResult {
@@ -59,7 +63,7 @@ interface ChartAccessibilityResult {
  * Shared chart semantics. A chart stays one image target; richer data lives
  * in a visually hidden native representation or in consumer-owned content.
  */
-export function useChartAccessibility({
+export function useChartAccessibility<A extends unknown[]>({
   label,
   fallbackLabel,
   showLabel = false,
@@ -67,12 +71,18 @@ export function useChartAccessibility({
   describedBy,
   accessibleData,
   generatedData,
-}: ChartAccessibilityOptions): ChartAccessibilityResult {
+}: ChartAccessibilityOptions<A>): ChartAccessibilityResult {
   const titleId = useId();
   const descriptionId = useId();
   const dataId = useId();
   const hasVisibleTitle = Boolean(showLabel && label);
-  const dataContent = accessibleData === undefined ? generatedData : accessibleData;
+  const generate = accessibleData === undefined;
+  const [generator, ...args] = generatedData;
+  const generated = useMemo(
+    () => (generate ? generator(...(args as A)) : undefined),
+    [generate, ...generatedData],
+  );
+  const dataContent = generate ? generated : accessibleData;
   const hasDataContent = dataContent != null && dataContent !== false;
   const describedById = joinIds(
     description ? descriptionId : undefined,
@@ -144,8 +154,8 @@ export function categoricalAccessibleData(
   data: readonly (ChartDatum & { secondaryValue?: number })[],
   caption: string,
   formatters?: ChartFormatters,
-  secondaryValueLabel?: string,
   labels?: ChartLabels,
+  secondaryValueLabel?: string,
 ): ReactNode {
   const text = chartLabels(labels);
   const visible = data.filter((datum) => Number.isFinite(datum.value) && datum.value > 0);
@@ -233,21 +243,14 @@ export function seriesAccessibleData(
   );
 }
 
-export function matrixAccessibleData({
-  caption,
-  rowHeader,
-  rowLabels,
-  series,
-  formatters,
-  labels,
-}: {
-  caption: string;
-  rowHeader: string;
-  labels?: ChartLabels;
-  rowLabels: readonly string[];
-  series: readonly { id: string; label?: string; data: readonly (number | null)[] }[];
-  formatters?: ChartFormatters;
-}): ReactNode {
+export function matrixAccessibleData(
+  rowHeader: 'category' | 'metric',
+  rowLabels: readonly string[],
+  series: readonly { id: string; label?: string; data: readonly (number | null)[] }[],
+  caption: string,
+  formatters?: ChartFormatters,
+  labels?: ChartLabels,
+): ReactNode {
   if (!shouldGenerateTable(rowLabels.length, series.length + 1)) return undefined;
   const text = chartLabels(labels);
 
@@ -255,7 +258,7 @@ export function matrixAccessibleData({
     <AccessibleDataTable
       caption={text.tableCaption(caption)}
       columns={[
-        rowHeader,
+        text[rowHeader],
         ...series.map(
           (item, index) =>
             `${formatChartCategory(item.label ?? item.id, formatters, {

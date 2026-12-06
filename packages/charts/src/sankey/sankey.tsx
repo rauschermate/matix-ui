@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo } from 'react';
+import type { ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { formatChartCategory, formatChartValue } from '../core/format';
@@ -15,6 +16,7 @@ import type {
   ChartAccessibilityProps,
   ChartFormatters,
   ChartFormattingProps,
+  ChartLabels,
   ResponsiveChartSizeProps,
 } from '../core/types';
 import { chartLabels, rowsAccessibleData, useChartAccessibility } from '../internal/accessibility';
@@ -55,6 +57,48 @@ export interface SankeyProps
 
 // ── Component ──────────────────────────────────────────────────────
 
+function sankeyAccessibleData(
+  nodes: readonly SankeyNodeInput[],
+  links: readonly SankeyLinkInput[],
+  caption: string,
+  formatters?: ChartFormatters,
+  labels?: ChartLabels,
+): ReactNode {
+  const nodeLabels = new Map(nodes.map((node) => [node.id, node.label ?? node.id]));
+  const text = chartLabels(labels);
+  return rowsAccessibleData({
+    caption,
+    columns: [text.source, text.target, text.value],
+    labels,
+    rows: links
+      .filter(
+        (link) =>
+          nodeLabels.has(link.source) &&
+          nodeLabels.has(link.target) &&
+          link.source !== link.target &&
+          Number.isFinite(link.value) &&
+          link.value > 0,
+      )
+      .map((link, index) => [
+        `${formatChartCategory(nodeLabels.get(link.source) ?? link.source, formatters, {
+          location: 'accessibility',
+          seriesId: link.source,
+          index,
+        })}:`,
+        `${formatChartCategory(nodeLabels.get(link.target) ?? link.target, formatters, {
+          location: 'accessibility',
+          seriesId: link.target,
+          index,
+        })}.`,
+        `${formatChartValue(link.value, formatters, {
+          location: 'accessibility',
+          seriesId: link.source,
+          index,
+        })}.`,
+      ]),
+  });
+}
+
 /**
  * Sankey flow diagram: nodes as thin rects in layered columns, links as
  * value-weighted ribbons. Width is measured from the container; the layout
@@ -84,9 +128,6 @@ export function Sankey({
   validateSankeyData(nodes, links);
   const [ref, width] = useMeasuredWidth<HTMLDivElement>({ width: controlledWidth, initialWidth });
   const fallbackLabel = sankeyAriaLabel(undefined, nodes);
-  const nodeLabels = new Map(nodes.map((node) => [node.id, node.label ?? node.id]));
-  const validNodeIds = new Set(nodeLabels.keys());
-  const text = chartLabels(labels);
   const accessibility = useChartAccessibility({
     label,
     fallbackLabel,
@@ -94,37 +135,7 @@ export function Sankey({
     description,
     describedBy,
     accessibleData,
-    generatedData: rowsAccessibleData({
-      caption: label ?? fallbackLabel,
-      columns: [text.source, text.target, text.value],
-      labels,
-      rows: links
-        .filter(
-          (link) =>
-            validNodeIds.has(link.source) &&
-            validNodeIds.has(link.target) &&
-            link.source !== link.target &&
-            Number.isFinite(link.value) &&
-            link.value > 0,
-        )
-        .map((link, index) => [
-          `${formatChartCategory(nodeLabels.get(link.source) ?? link.source, formatters, {
-            location: 'accessibility',
-            seriesId: link.source,
-            index,
-          })}:`,
-          `${formatChartCategory(nodeLabels.get(link.target) ?? link.target, formatters, {
-            location: 'accessibility',
-            seriesId: link.target,
-            index,
-          })}.`,
-          `${formatChartValue(link.value, formatters, {
-            location: 'accessibility',
-            seriesId: link.source,
-            index,
-          })}.`,
-        ]),
-    }),
+    generatedData: [sankeyAccessibleData, nodes, links, label ?? fallbackLabel, formatters, labels],
   });
 
   return (

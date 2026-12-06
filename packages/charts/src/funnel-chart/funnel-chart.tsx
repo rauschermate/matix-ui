@@ -114,13 +114,7 @@ export function FunnelChart({
     description,
     describedBy,
     accessibleData,
-    generatedData: categoricalAccessibleData(
-      data,
-      label ?? fallbackLabel,
-      formatters,
-      undefined,
-      labels,
-    ),
+    generatedData: [categoricalAccessibleData, data, label ?? fallbackLabel, formatters, labels],
   });
 
   return (
