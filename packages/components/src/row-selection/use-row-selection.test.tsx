@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createEvent, fireEvent, screen } from '@testing-library/react';
+import { act, createEvent, fireEvent, renderHook, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { render } from '../test-utils';
 import { Table } from '../table';
@@ -628,5 +628,37 @@ describe('useRowSelection accessibility', () => {
     press('Bob');
     press('Dan', { shiftKey: true });
     expect(await axe(container)).toHaveNoViolations();
+  });
+});
+
+describe('useRowSelection identity', () => {
+  const rowIds = ['r1', 'r2', 'r3'];
+
+  it('keeps the handlers that do not read the selection stable across a change', () => {
+    const { result } = renderHook(() => useRowSelection({ rowIds }));
+    const before = result.current;
+    act(() => before.selectAll());
+    const after = result.current;
+    expect(after.selected).toEqual(rowIds);
+    expect(after.clear).toBe(before.clear);
+    expect(after.selectAll).toBe(before.selectAll);
+    expect(after.getTableProps).toBe(before.getTableProps);
+    expect(after.getSelectionCellProps).toBe(before.getSelectionCellProps);
+    expect(after.getRowProps('r1').onKeyDown).toBe(before.getRowProps('r1').onKeyDown);
+    expect(after.getRowProps('r1').onPointerDown).toBe(before.getRowProps('r1').onPointerDown);
+  });
+
+  it('returns the same object when nothing changes', () => {
+    const { result, rerender } = renderHook(() => useRowSelection({ rowIds }));
+    const before = result.current;
+    rerender();
+    expect(result.current).toBe(before);
+  });
+
+  it('returns one shared empty object from getSelectionCellProps under a row trigger', () => {
+    const { result } = renderHook(() => useRowSelection({ rowIds }));
+    const props = result.current.getSelectionCellProps('r1');
+    expect(props).toEqual({});
+    expect(result.current.getSelectionCellProps('r2')).toBe(props);
   });
 });
