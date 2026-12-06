@@ -98,15 +98,25 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     chartName = 'CartesianChart',
   } = options;
 
-  return useMemo(() => {
+  const data = useMemo(() => {
     validateCartesianData(chartName, series, Boolean(sharedSampling));
     const categories = categoryXs(series);
     const categoryIndex = categories ? new Map(categories.map((c, i) => [c, i])) : undefined;
     const fullColumns = series.map((s) => toColumnar(s.data, categoryIndex));
-    const isTime = !categories && hasDateX(series);
+    return {
+      categories,
+      fullColumns,
+      isTime: !categories && hasDateX(series),
+      xExtent: seriesExtent(fullColumns, 'x'),
+      // Computed even when yDomain is set, so an inline yDomain literal does
+      // not convert the data again on every render.
+      yExtent: seriesExtent(fullColumns, 'y'),
+    };
+  }, [series, sharedSampling, chartName]);
 
-    const xExtent = seriesExtent(fullColumns, 'x');
-    let [y0, y1] = yDomain ?? seriesExtent(fullColumns, 'y');
+  return useMemo(() => {
+    const { categories, fullColumns, isTime, xExtent, yExtent } = data;
+    let [y0, y1] = yDomain ?? yExtent;
     if (includeZero && !yDomain) {
       if (y0 > 0) y0 = 0;
       if (y1 < 0) y1 = 0;
@@ -185,7 +195,7 @@ export function useCartesian(options: CartesianOptions): CartesianState {
       snap,
     };
   }, [
-    series,
+    data,
     width,
     height,
     showXAxis,
@@ -195,7 +205,6 @@ export function useCartesian(options: CartesianOptions): CartesianState {
     includeZero,
     sharedSampling,
     formatters,
-    chartName,
   ]);
 }
 
