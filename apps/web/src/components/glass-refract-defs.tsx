@@ -1,3 +1,7 @@
+'use client';
+
+import { useEffect } from 'react';
+import { setRefractionDefsMounted } from '@/lib/use-site-theme';
 import { GLASS_REFRACT_SLICES, GLASS_SLICE } from './glass-refract-map';
 
 /**
@@ -33,12 +37,15 @@ import { GLASS_REFRACT_SLICES, GLASS_SLICE } from './glass-refract-map';
  * own plain-blur hook: a three-pass displacement chain is a lot of filter work
  * for an element that size, and the rim would be too thin to read.
  *
- * Rendered once in the root layout for ALL themes: it is defs-only (zero
- * size, aria-hidden) and costs nothing while unreferenced. A theme opts in
- * via `REFRACTION_FILTERS` in use-site-theme.ts, which appends
- * `url(#mtx-glass-refract)` to the theme's surface.blur token — ONLY when the
- * bootstrap script has set `data-bfurl="1"` (Blink sniff). Safari/Firefox
+ * Not part of the static HTML: there the slice map adds about 19 KB of
+ * base64 to each page, and the default theme never uses it. <GlassRefract />
+ * (glass-refract.tsx) imports this module on demand and mounts it only while
+ * a theme listed in `REFRACTION_FILTERS` (use-site-theme.ts) is active and
+ * the bootstrap script has set `data-bfurl="1"` (Blink sniff). Safari/Firefox
  * must never see the url(): there it invalidates the whole backdrop-filter.
+ * The mount effect tells the theme store that the filter exists; only then
+ * does the store append `url(#mtx-glass-refract)` to the theme's surface.blur
+ * token.
  *
  * Base scale 11px; dispersion 0.32 splits it ×1.0704 (R) / ×1.0352 (G) / ×1
  * (B), the reference's 0.22/0.11 spread ratios.
@@ -79,6 +86,11 @@ const TILES = [
 ] as const;
 
 export function GlassRefractDefs() {
+  useEffect(() => {
+    setRefractionDefsMounted(true);
+    return () => setRefractionDefsMounted(false);
+  }, []);
+
   return (
     <svg aria-hidden focusable="false" width={0} height={0} className="glass-refract-defs">
       <defs>

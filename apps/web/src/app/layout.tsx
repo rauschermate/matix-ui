@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { SiteHeader } from '@/components/site-header';
-import { GlassRefractDefs } from '@/components/glass-refract-defs';
+import { GlassRefract } from '@/components/glass-refract';
 import { LogoShadowDefs } from '@/components/logo-shadow-defs';
 import { SITE_THEMES } from '@/lib/site-themes';
 import { ToastProvider } from '@matixui/components/toast';
@@ -51,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body>
-        <GlassRefractDefs />
+        <GlassRefract />
         <LogoShadowDefs />
         <ToastProvider>
           <a href="#main" className="skip-link">

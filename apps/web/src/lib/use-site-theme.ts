@@ -13,20 +13,36 @@ const STORAGE_KEY = 'theme';
 let currentThemeId: string | undefined;
 let appliedVars: string[] = [];
 let appliedKey = '';
+let refractionDefsMounted = false;
 const listeners = new Set<() => void>();
 
 /**
  * Chromium-only refraction (progressive enhancement): themes listed here get
  * ` url(#<filterId>)` appended to their `surface.blur` backdrop-filter,
- * referencing the SVG displacement filter that <GlassRefractDefs /> renders
- * in the root layout. Gated on `data-bfurl="1"`, set by the layout's inline
- * bootstrap after a Blink sniff — url() in backdrop-filter is Blink-only and
- * INVALIDATES the whole property on Safari/Firefox, so it must never reach
- * them. Any theme can opt in by adding its id here.
+ * referencing the SVG displacement filter that <GlassRefractDefs /> renders.
+ * Gated on `data-bfurl="1"`, set by the layout's inline bootstrap after a
+ * Blink sniff — url() in backdrop-filter is Blink-only and INVALIDATES the
+ * whole property on Safari/Firefox, so it must never reach them. Any theme
+ * can opt in by adding its id here.
+ *
+ * <GlassRefract /> loads the defs only while such a theme is active, and the
+ * url() waits until they are in the DOM: in Blink, a url() that points to no
+ * element can drop the whole backdrop-filter, blur included.
  */
 const REFRACTION_FILTERS: Record<string, string> = {
   'liquid-glass': 'mtx-glass-refract',
 };
+
+/** The refraction filter id the theme uses in this browser, if any. */
+export function refractionFilterFor(themeId: string): string | undefined {
+  const filterId = REFRACTION_FILTERS[themeId];
+  return filterId && document.documentElement.dataset.bfurl === '1' ? filterId : undefined;
+}
+
+export function setRefractionDefsMounted(mounted: boolean) {
+  refractionDefsMounted = mounted;
+  reapply();
+}
 
 function detectAppearance(): 'light' | 'dark' {
   const attr = document.documentElement.getAttribute('data-appearance');
@@ -52,10 +68,11 @@ function applyThemeVars(themeId: string) {
   // so we don't clobber the OS-provided system colors (`Canvas`/`CanvasText`).
   const forcedColors = window.matchMedia('(forced-colors: active)').matches;
   const floor = forcedColors ? {} : isDark ? baseColorPalette.dark : baseColorPalette.light;
+  const refractionId = refractionDefsMounted ? refractionFilterFor(theme.id) : undefined;
 
   // `useAppearance` writes `data-appearance` on mount even when the value does
   // not change, and the observer fires for each write.
-  const key = `${themeId}:${isDark}:${forcedColors}`;
+  const key = `${themeId}:${isDark}:${forcedColors}:${refractionId}`;
   if (key === appliedKey) return;
   appliedKey = key;
 
@@ -75,8 +92,7 @@ function applyThemeVars(themeId: string) {
 
   const resolved = resolveTokens({ ...scales, ...merged });
 
-  const refractionId = REFRACTION_FILTERS[theme.id];
-  if (refractionId && html.dataset.bfurl === '1') {
+  if (refractionId) {
     const blurVar = TOKEN_MAP['surface.blur'];
     if (blurVar && resolved[blurVar]) {
       resolved[blurVar] += ` url(#${refractionId})`;
