@@ -1104,7 +1104,9 @@ h4 {
   padding: 4px 4px 12px;
 }
 
+/* The narrow-viewport rules that hide the header search also match this copy. */
 .mobile-nav-search .top-nav-search {
+  display: block;
   width: 100%;
 }
 

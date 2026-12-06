@@ -6,10 +6,7 @@ import { Search } from 'lucide-react';
 import { Input } from '@matixui/components/input';
 import { Kbd } from '@matixui/components/kbd';
 import type { SearchEntry } from '@/lib/search-index';
-
-interface TopNavSearchProps {
-  index: SearchEntry[];
-}
+import { loadSearchIndex, useSearchIndex } from '@/lib/search-client';
 
 function score(entry: SearchEntry, query: string): number {
   const q = query.toLowerCase();
@@ -25,7 +22,8 @@ function score(entry: SearchEntry, query: string): number {
   return 0;
 }
 
-export function TopNavSearch({ index }: TopNavSearchProps) {
+export function TopNavSearch() {
+  const index = useSearchIndex();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
@@ -38,7 +36,7 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
 
   const results = useMemo(() => {
     const q = query.trim();
-    if (!q) return [];
+    if (!q || !index) return [];
     return index
       .map((entry) => ({ entry, s: score(entry, q) }))
       .filter(({ s }) => s > 0)
@@ -107,6 +105,7 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
   }
 
   const showDropdown = open && query.trim().length > 0;
+  const pending = index === null;
 
   return (
     <div className="top-nav-search" ref={wrapRef}>
@@ -120,7 +119,10 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
           setQuery(e.target.value);
           setOpen(true);
         }}
-        onFocus={() => setOpen(true)}
+        onFocus={() => {
+          void loadSearchIndex();
+          setOpen(true);
+        }}
         onKeyDown={onKeyDown}
         role="combobox"
         aria-label="Search"
@@ -137,10 +139,18 @@ export function TopNavSearch({ index }: TopNavSearchProps) {
         }
       />
       <span role="status" className="sr-only">
-        {showDropdown ? `${results.length} ${results.length === 1 ? 'result' : 'results'}` : ''}
+        {!showDropdown
+          ? ''
+          : pending
+            ? 'Loading results'
+            : `${results.length} ${results.length === 1 ? 'result' : 'results'}`}
       </span>
       {showDropdown &&
-        (results.length === 0 ? (
+        (pending ? (
+          <div className="top-nav-search-results">
+            <div className="top-nav-search-empty">Loading&hellip;</div>
+          </div>
+        ) : results.length === 0 ? (
           <div className="top-nav-search-results">
             <div className="top-nav-search-empty">No results for &ldquo;{query}&rdquo;</div>
           </div>

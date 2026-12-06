@@ -7,19 +7,17 @@ import { TopNavSearch } from './top-nav-search';
 import { MobileNav } from './mobile-nav';
 import { Logo } from './logo';
 import { SiteNav } from './site-nav';
-import { getSearchIndex } from '@/lib/search-index';
-import { getDocsByCategory } from '@/lib/get-docs';
+import { getNavCategories } from '@/lib/get-docs';
 
 export function SiteHeader() {
-  const searchIndex = getSearchIndex();
-  const categories = getDocsByCategory();
+  const categories = getNavCategories();
 
   return (
     <header className="site-header">
       <div className="site-header-inner">
         <div className="site-header-left">
           <span className="site-header-mobile-nav">
-            <MobileNav categories={categories} index={searchIndex} />
+            <MobileNav categories={categories} />
           </span>
           <Link href="/" className="site-logo">
             <Logo size={22} />
@@ -29,7 +27,7 @@ export function SiteHeader() {
         </div>
         <div className="site-header-right">
           <span className="site-header-search">
-            <TopNavSearch index={searchIndex} />
+            <TopNavSearch />
           </span>
           <span className="site-header-theme-picker">
             <ThemePicker />
