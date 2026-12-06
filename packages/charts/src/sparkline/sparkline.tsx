@@ -8,7 +8,7 @@ import type { CurveType } from '../core/path';
 import { linePath, areaPath } from '../core/path';
 import { toColumnar, seriesExtent, downsampleIndices } from '../core/data';
 import { linearScale } from '../core/linear-scale';
-import { styles as chartStyles, strokeSlot, fillSlot } from '../internal/chart.styles';
+import { markStyles as chartStyles, strokeSlot, fillSlot } from '../internal/mark.styles';
 import { validateCartesianData } from '../internal/validation';
 import { styles as sparklineStyles } from './sparkline.styles';
 
