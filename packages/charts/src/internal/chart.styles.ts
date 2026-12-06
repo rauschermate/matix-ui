@@ -6,25 +6,18 @@ import { motion } from '@matixui/tokens/motion.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
 import { shadows } from '@matixui/tokens/shadows.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
+import { markStyles, normalizeSlot } from './mark.styles';
+
+export { SERIES_COUNT, fillSlot, strokeSlot } from './mark.styles';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 // Enter animations. Charts are content, not chrome — entry motion runs at
 // durationLazy (500ms), the ceiling of the motion scale, because the eye
 // follows the data; anything faster reads as a flicker.
-const drawIn = stylex.keyframes({
-  from: { strokeDashoffset: 1 },
-  to: { strokeDashoffset: 0 },
-});
-
 const revealX = stylex.keyframes({
   from: { transform: 'scaleX(0)' },
   to: { transform: 'scaleX(1)' },
-});
-
-const fadeIn = stylex.keyframes({
-  from: { opacity: 0 },
-  to: { opacity: 1 },
 });
 
 const growY = stylex.keyframes({
@@ -44,7 +37,7 @@ const bloomIn = stylex.keyframes({
   to: { transform: 'scale(1)', opacity: 1 },
 });
 
-export const styles = stylex.create({
+const chartStyles = stylex.create({
   // ── Layout ─────────────────────────────────────────────────────────
   container: {
     position: 'relative',
@@ -56,19 +49,6 @@ export const styles = stylex.create({
   containerHeight: (height: number) => ({
     minHeight: height,
   }),
-
-  visuallyHidden: {
-    position: 'absolute',
-    width: 1,
-    height: 1,
-    padding: 0,
-    margin: -1,
-    overflow: 'hidden',
-    clip: 'rect(0, 0, 0, 0)',
-    clipPath: 'inset(50%)',
-    whiteSpace: 'nowrap',
-    borderWidth: 0,
-  },
 
   svg: {
     display: 'block',
@@ -101,25 +81,6 @@ export const styles = stylex.create({
   },
 
   // ── Marks ──────────────────────────────────────────────────────────
-  line: {
-    fill: 'none',
-    strokeWidth: 2,
-    strokeLinejoin: 'round',
-    strokeLinecap: 'round',
-  },
-
-  // Requires pathLength={1} on the path so dash math is resolution-free.
-  lineEnter: {
-    strokeDasharray: 1,
-    animationName: drawIn,
-    animationDuration: {
-      default: motion.durationLazy,
-      [NO_MOTION]: '0s',
-    },
-    animationTimingFunction: motion.easingEnter,
-    animationFillMode: 'both',
-  },
-
   // Applied to a plot-sized rect inside a clipPath. Revealing through a clip
   // keeps line width stable and lets an area's fill + top edge move as one.
   cartesianRevealEnter: {
@@ -136,11 +97,6 @@ export const styles = stylex.create({
     animationFillMode: 'both',
   },
 
-  areaFill: {
-    fillOpacity: 0.15,
-    strokeWidth: 0,
-  },
-
   areaNoStroke: {
     strokeWidth: 0,
   },
@@ -152,16 +108,6 @@ export const styles = stylex.create({
 
   gradientStopBottom: {
     stopOpacity: 0,
-  },
-
-  fadeEnter: {
-    animationName: fadeIn,
-    animationDuration: {
-      default: motion.durationSlow,
-      [NO_MOTION]: '0s',
-    },
-    animationTimingFunction: motion.easingEnter,
-    animationFillMode: 'both',
   },
 
   // Bars render as <path> (rounded value ends), whose geometry lives in
@@ -339,18 +285,7 @@ export const styles = stylex.create({
   },
 });
 
-// Categorical slots in fixed order — identity follows the series, never its
-// rank. Callers index with `seriesIndex % SERIES_COUNT`.
-export const seriesStroke = stylex.create({
-  s1: { stroke: charts.series1 },
-  s2: { stroke: charts.series2 },
-  s3: { stroke: charts.series3 },
-  s4: { stroke: charts.series4 },
-  s5: { stroke: charts.series5 },
-  s6: { stroke: charts.series6 },
-  s7: { stroke: charts.series7 },
-  s8: { stroke: charts.series8 },
-});
+export const styles = { ...markStyles, ...chartStyles };
 
 export const seriesStrokeLight = stylex.create({
   s1: { stroke: `color-mix(in oklab, ${charts.series1} 80%, ${colors.bgBase})` },
@@ -361,17 +296,6 @@ export const seriesStrokeLight = stylex.create({
   s6: { stroke: `color-mix(in oklab, ${charts.series6} 80%, ${colors.bgBase})` },
   s7: { stroke: `color-mix(in oklab, ${charts.series7} 80%, ${colors.bgBase})` },
   s8: { stroke: `color-mix(in oklab, ${charts.series8} 80%, ${colors.bgBase})` },
-});
-
-export const seriesFill = stylex.create({
-  s1: { fill: charts.series1 },
-  s2: { fill: charts.series2 },
-  s3: { fill: charts.series3 },
-  s4: { fill: charts.series4 },
-  s5: { fill: charts.series5 },
-  s6: { fill: charts.series6 },
-  s7: { fill: charts.series7 },
-  s8: { fill: charts.series8 },
 });
 
 // Light fills — the series color nudged a step lighter, fully opaque.
@@ -489,17 +413,6 @@ const STOP_LIGHT_SLOTS = [
   seriesStopLight.s8,
 ];
 
-const STROKE_SLOTS = [
-  seriesStroke.s1,
-  seriesStroke.s2,
-  seriesStroke.s3,
-  seriesStroke.s4,
-  seriesStroke.s5,
-  seriesStroke.s6,
-  seriesStroke.s7,
-  seriesStroke.s8,
-];
-
 const STROKE_LIGHT_SLOTS = [
   seriesStrokeLight.s1,
   seriesStrokeLight.s2,
@@ -509,17 +422,6 @@ const STROKE_LIGHT_SLOTS = [
   seriesStrokeLight.s6,
   seriesStrokeLight.s7,
   seriesStrokeLight.s8,
-];
-
-const FILL_SLOTS = [
-  seriesFill.s1,
-  seriesFill.s2,
-  seriesFill.s3,
-  seriesFill.s4,
-  seriesFill.s5,
-  seriesFill.s6,
-  seriesFill.s7,
-  seriesFill.s8,
 ];
 
 const BG_SLOTS = [
@@ -533,27 +435,12 @@ const BG_SLOTS = [
   seriesBg.s8,
 ];
 
-export const SERIES_COUNT = STROKE_SLOTS.length;
-
-function normalizeSlot(index: number): number {
-  const integer = Number.isFinite(index) ? Math.trunc(index) : 0;
-  return ((integer % SERIES_COUNT) + SERIES_COUNT) % SERIES_COUNT;
-}
-
 export function resolveColorSlot(item: { colorIndex?: number }, fallbackIndex: number): number {
   return normalizeSlot(item.colorIndex ?? fallbackIndex);
 }
 
-export function strokeSlot(index: number): (typeof STROKE_SLOTS)[number] {
-  return STROKE_SLOTS[normalizeSlot(index)];
-}
-
 export function lightStrokeSlot(index: number): (typeof STROKE_LIGHT_SLOTS)[number] {
   return STROKE_LIGHT_SLOTS[normalizeSlot(index)];
-}
-
-export function fillSlot(index: number): (typeof FILL_SLOTS)[number] {
-  return FILL_SLOTS[normalizeSlot(index)];
 }
 
 export function bgSlot(index: number): (typeof BG_SLOTS)[number] {
