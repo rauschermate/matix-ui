@@ -4,7 +4,7 @@
  *
  * Rendered once in the root layout rather than inlined per mark: six instances
  * inlining the same filter would put six copies of `id="mtx-logo-shadow"` in
- * the DOM. Same reason GlassRefractDefs lives there.
+ * the DOM.
  *
  * Every primitive works off SourceAlpha, so the one filter serves both inks —
  * the shadows follow the shape, not its fill.
