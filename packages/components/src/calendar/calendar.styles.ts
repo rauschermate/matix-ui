@@ -15,12 +15,16 @@ export const styles = stylex.create({
     padding: spacing['3'],
     backgroundColor: colors.bgBase,
     borderRadius: radii.lg,
+    fontSize: fontSize.sm,
+    userSelect: 'none',
+  },
+
+  // Calendar only. The range calendar has no frame of its own.
+  framed: {
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: colors.border,
     color: colors.fgBase,
-    fontSize: fontSize.sm,
-    userSelect: 'none',
   },
 
   header: {
@@ -55,9 +59,6 @@ export const styles = stylex.create({
     cursor: 'pointer',
     // Forced colors drops the box-shadow ring and paints the transparent outline instead.
     outline: { default: 'none', ':focus-visible': '2px solid transparent' },
-    transitionProperty: 'background-color, color',
-    transitionDuration: '100ms',
-    transitionTimingFunction: 'ease',
     ':focus-visible': {
       boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
     },
@@ -73,6 +74,13 @@ export const styles = stylex.create({
     transform: { default: 'none', [RTL]: 'scaleX(-1)' },
   },
 
+  navIconRange: {
+    display: 'block',
+    width: '14px',
+    height: '14px',
+    fontSize: null,
+  },
+
   grid: {
     display: 'flex',
     flexDirection: 'column',
@@ -83,6 +91,12 @@ export const styles = stylex.create({
     display: 'grid',
     gridTemplateColumns: 'repeat(7, 1fr)',
     gap: '2px',
+  },
+
+  // No gap, so the range band runs unbroken across a week.
+  rowRange: {
+    gridTemplateColumns: 'repeat(7, 32px)',
+    gap: null,
   },
 
   weekday: {
@@ -115,12 +129,20 @@ export const styles = stylex.create({
     cursor: 'pointer',
     outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     padding: '0px',
-    transitionProperty: 'background-color, color',
-    transitionDuration: '100ms',
-    transitionTimingFunction: 'ease',
     ':focus-visible': {
       boxShadow: `0 0 0 2px ${String(colors.borderFocus)}`,
     },
+  },
+
+  cellRange: {
+    position: 'relative',
+  },
+
+  // Calendar only.
+  fade: {
+    transitionProperty: 'background-color, color',
+    transitionDuration: '100ms',
+    transitionTimingFunction: 'ease',
   },
 
   cellOutside: {
