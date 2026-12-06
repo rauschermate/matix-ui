@@ -141,19 +141,20 @@ export function areaPath(
 ): string {
   const out: string[] = [];
   const topRuns = splitRuns(top);
-  const bottomRuns =
-    typeof baseline === 'number'
-      ? topRuns.map((run) => run.map((p) => ({ x: p.x, y: baseline })))
-      : splitRuns(baseline);
-  if (typeof baseline !== 'number' && bottomRuns.length !== topRuns.length) {
-    // Top and bottom must gap together; mismatch means caller error.
-    return '';
-  }
+  const flat = typeof baseline === 'number';
+  const bottomRuns = flat ? topRuns : splitRuns(baseline);
+  // Top and bottom must gap together; mismatch means caller error.
+  if (bottomRuns.length !== topRuns.length) return '';
   for (let i = 0; i < topRuns.length; i++) {
-    const topRun = topRuns[i];
-    const bottomRun = bottomRuns[i].slice().reverse();
-    appendRun(out, topRun, curve, true);
-    appendRun(out, bottomRun, curve, false);
+    const run = topRuns[i];
+    appendRun(out, run, curve, true);
+    if (flat) {
+      const b = f(baseline);
+      out.push(`L${f(run[run.length - 1].x)},${b}`);
+      if (run.length > 1) out.push(`L${f(run[0].x)},${b}`);
+    } else {
+      appendRun(out, bottomRuns[i].slice().reverse(), curve, false);
+    }
     out.push('Z');
   }
   return out.join('');
