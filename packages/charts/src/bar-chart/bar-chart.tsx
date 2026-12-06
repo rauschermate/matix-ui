@@ -316,16 +316,20 @@ function BarChartInner({
   // Legend only reads `id`/`label` but is typed for the continuous-x
   // ChartSeries shape shared with line/area — adapt locally rather than
   // widen the shared component's type for a field it never uses.
-  const legendSeries: ChartSeries[] = series.map((s, index) => ({
-    id: s.id,
-    colorIndex: s.colorIndex,
-    label: formatChartCategory(s.label ?? s.id, formatters, {
-      location: 'legend',
-      seriesId: s.id,
-      index,
-    }),
-    data: [],
-  }));
+  const legendSeries = useMemo<ChartSeries[]>(
+    () =>
+      series.map((s, index) => ({
+        id: s.id,
+        colorIndex: s.colorIndex,
+        label: formatChartCategory(s.label ?? s.id, formatters, {
+          location: 'legend',
+          seriesId: s.id,
+          index,
+        }),
+        data: [],
+      })),
+    [series, formatters],
+  );
 
   const tooltipRows: TooltipRow[] = [];
   if (hoverIndex != null) {
@@ -407,20 +411,7 @@ function BarChartInner({
             {bars.map((bar) => (
               <path
                 key={bar.key}
-                d={barPath(
-                  bar.x,
-                  bar.y,
-                  bar.width,
-                  bar.height,
-                  bar.radius,
-                  horizontal
-                    ? bar.value >= 0
-                      ? 'right'
-                      : 'left'
-                    : bar.value >= 0
-                      ? 'top'
-                      : 'bottom',
-                )}
+                d={bar.d}
                 fill={
                   fill === 'gradient'
                     ? `url(#${gradientId}-s${colorSlots[bar.seriesIndex]})`
@@ -521,7 +512,7 @@ interface LayoutState {
   catBand: BandScale;
   yTicks: TickLabel[];
   xTicks: TickLabel[];
-  bars: BarMark[];
+  bars: (BarMark & { d: string })[];
   /** Label text and value per bar key, for the bars that carry a label. */
   valueLabels: Map<string, [text: string, value: number]>;
   snap: (pixelPosition: number) => number;
@@ -656,9 +647,19 @@ function computeLayout(options: LayoutOptions): LayoutState {
   // put zero — or the value itself — outside the plot, and nothing clips
   // the SVG. Clamp every mark to the plot rect (area charts clamp their
   // baseline the same way); a clipped value end loses its rounded cap.
-  const bars: BarMark[] = horizontal
-    ? clampHorizontalBars(rawBars, plot)
-    : clampVerticalBars(rawBars, plot);
+  const bars = (
+    horizontal ? clampHorizontalBars(rawBars, plot) : clampVerticalBars(rawBars, plot)
+  ).map((bar) => ({
+    ...bar,
+    d: barPath(
+      bar.x,
+      bar.y,
+      bar.width,
+      bar.height,
+      bar.radius,
+      horizontal ? (bar.value >= 0 ? 'right' : 'left') : bar.value >= 0 ? 'top' : 'bottom',
+    ),
+  }));
 
   return { plot, catBand, yTicks, xTicks, bars, valueLabels, snap };
 }
