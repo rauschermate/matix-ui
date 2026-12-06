@@ -1,6 +1,6 @@
 {
   "name": "@matixui/charts",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accessible, performant SVG chart components for React.",
   "homepage": "https://matixui.com",
   "license": "MIT",
@@ -85,8 +85,8 @@
     "test": "cd ../.. && vitest run packages/charts/src"
   },
   "dependencies": {
-    "@matixui/core": "^0.1.0",
-    "@matixui/tokens": "^0.1.0"
+    "@matixui/core": "^0.1.1",
+    "@matixui/tokens": "^0.1.1"
   },
   "peerDependencies": {
     "@stylexjs/stylex": ">=0.19.0 <0.20.0",

@@ -1,0 +1,17 @@
+# @matixui/charts
+
+## 0.1.1
+
+### Patch Changes
+
+- fc7249b: Areas with a constant baseline close each run with two straight segments, so the path string is shorter and faster to build.
+- c5c6d26: `BarChart` builds its bar paths and legend entries once per layout, so a hover change does less render work.
+- c4507fc: Line and area charts no longer validate and convert their data again when only the chart size changes.
+- dd5dd15: The build removes the bare imports of `@stylexjs/stylex` and the `@matixui/tokens` StyleX files that did nothing in the published JavaScript.
+- ca559b9: Charts build the hidden data table only when you do not supply `accessibleData`, and they build it again only when the data, the label, `formatters`, or `labels` change.
+- Updated dependencies [dd5dd15]
+- Updated dependencies [74854cf]
+- Updated dependencies [cba3f35]
+- Updated dependencies [b9de36e]
+  - @matixui/tokens@0.1.1
+  - @matixui/core@0.1.1
