@@ -1,18 +1,17 @@
 'use client';
 
-import { useMemo, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Tabs } from '@matixui/components/tabs';
 import { CopyButton } from '@/components/copy-button';
-import { highlight } from '@/lib/highlight';
 
-interface BlockPreviewProps {
+interface BlockPreviewTabsProps {
   children: ReactNode;
   code: string;
+  /** The highlighted `<code>` element for the Code tab. */
+  highlighted: ReactNode;
 }
 
-export function BlockPreview({ children, code }: BlockPreviewProps) {
-  const highlighted = useMemo(() => highlight(code, 'tsx'), [code]);
-
+export function BlockPreviewTabs({ children, code, highlighted }: BlockPreviewTabsProps) {
   return (
     <div className="preview-wrapper block-preview-wrapper">
       <Tabs.Root defaultValue="preview">
@@ -26,7 +25,7 @@ export function BlockPreview({ children, code }: BlockPreviewProps) {
         <Tabs.Panel value="code">
           <div className="preview-code-wrapper">
             <pre className="preview-code block-preview-code" tabIndex={0}>
-              <code dangerouslySetInnerHTML={{ __html: highlighted }} />
+              {highlighted}
             </pre>
             <CopyButton text={code} />
           </div>

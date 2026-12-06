@@ -1,14 +1,15 @@
 'use client';
 
-import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Card } from '@matixui/components/card';
 import { Tabs } from '@matixui/components/tabs';
 import { CopyButton } from './copy-button';
-import { highlight } from '@/lib/highlight';
 
-interface ComponentPreviewProps {
+interface ComponentPreviewTabsProps {
   children: ReactNode;
   code: string;
+  /** The highlighted `<code>` element for the Code tab. */
+  highlighted: ReactNode;
   /** Extra class applied to the preview area, e.g. for page-specific sizing. */
   previewClassName?: string;
   /** Overrides merged onto the default preview area style (centered, 200px min-height). */
@@ -23,14 +24,13 @@ const defaultPreviewStyle: CSSProperties = {
   padding: '40px 24px',
 };
 
-export function ComponentPreview({
+export function ComponentPreviewTabs({
   children,
   code,
+  highlighted,
   previewClassName,
   previewStyle,
-}: ComponentPreviewProps) {
-  const highlighted = useMemo(() => highlight(code, 'tsx'), [code]);
-
+}: ComponentPreviewTabsProps) {
   return (
     <div className="preview-wrapper">
       <Tabs.Root defaultValue="preview">
@@ -49,7 +49,7 @@ export function ComponentPreview({
           <Card>
             <div style={{ position: 'relative' }}>
               <pre className="preview-code" tabIndex={0}>
-                <code dangerouslySetInnerHTML={{ __html: highlighted }} />
+                {highlighted}
               </pre>
               <CopyButton text={code} />
             </div>
