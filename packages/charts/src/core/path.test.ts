@@ -185,4 +185,60 @@ describe('areaPath', () => {
   it('empty input produces an empty string', () => {
     expect(areaPath([], 10)).toBe('');
   });
+
+  const wave = [
+    { x: 0, y: 10 },
+    { x: 10, y: 60 },
+    { x: 20, y: 30 },
+    { x: 30, y: 80 },
+  ];
+
+  it('closes a straight run with two baseline segments', () => {
+    expect(areaPath(wave, 100)).toBe('M0,10L10,60L20,30L30,80L30,100L0,100Z');
+  });
+
+  it('closes a curved run with straight baseline segments, not curves', () => {
+    const d = areaPath(wave, 100, 'curved');
+    expect(d).toBe(`${linePath(wave, 'curved')}L30,100L0,100Z`);
+  });
+
+  it('single-point runs drop to the baseline once', () => {
+    expect(areaPath([{ x: 5, y: 5 }], 100)).toBe('M5,5L5,100Z');
+    expect(areaPath([{ x: 5, y: 5 }], 100, 'curved')).toBe('M5,5L5,100Z');
+  });
+
+  it('formats the baseline like other coordinates', () => {
+    expect(areaPath([{ x: 0.004, y: 1 }], 99.999)).toBe('M0,1L0,100Z');
+  });
+
+  // A flat polyline baseline takes the general path, which traces every point
+  // back along y = baseline. The straight closure must cover the same span.
+  it.each(['straight', 'curved'] as const)(
+    'matches the flat polyline closure for %s curves with gaps',
+    (curve) => {
+      const shifted = wave.map((p) => ({ x: p.x + 50, y: p.y }));
+      const runs = [wave, [{ x: 40, y: 20 }], shifted];
+      const top = [...wave, null, ...runs[1], null, ...shifted];
+      const base = 100;
+      const flatLine = top.map((p) => (p ? { x: p.x, y: base } : null));
+      const fast = areaPath(top, base, curve).split('Z').slice(0, -1);
+      const slow = areaPath(top, flatLine, curve).split('Z').slice(0, -1);
+      expect(fast).toHaveLength(runs.length);
+      expect(slow).toHaveLength(runs.length);
+      const coords = (s: string) =>
+        [...s.matchAll(/(-?[\d.]+),(-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+      runs.forEach((run, i) => {
+        const head = linePath(run, curve);
+        expect(fast[i].startsWith(head)).toBe(true);
+        expect(slow[i].startsWith(head)).toBe(true);
+        const fastTail = coords(fast[i].slice(head.length));
+        const slowTail = coords(slow[i].slice(head.length));
+        for (const [, y] of [...fastTail, ...slowTail]) expect(y).toBe(base);
+        expect(fastTail[0]).toEqual([run[run.length - 1].x, base]);
+        expect(fastTail.at(-1)).toEqual([run[0].x, base]);
+        expect(slowTail[0]).toEqual(fastTail[0]);
+        expect(slowTail.at(-1)).toEqual(fastTail.at(-1));
+      });
+    },
+  );
 });
