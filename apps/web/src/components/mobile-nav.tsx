@@ -12,18 +12,11 @@ import { useAppearance } from '@/lib/use-appearance';
 import { CHARTS } from './charts-playground/chart-nav';
 import { styles } from './mobile-nav.styles';
 import { TopNavSearch } from './top-nav-search';
-import type { DocCategory } from '@/lib/get-docs';
-import type { SearchEntry } from '@/lib/search-index';
+import type { NavCategory } from '@/lib/get-docs';
 
 type Level = 'root' | 'components' | 'charts';
 
-export function MobileNav({
-  categories,
-  index,
-}: {
-  categories: DocCategory[];
-  index: SearchEntry[];
-}) {
+export function MobileNav({ categories }: { categories: NavCategory[] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [level, setLevel] = useState<Level>('root');
@@ -69,7 +62,7 @@ export function MobileNav({
             {level === 'root' ? (
               <>
                 <div className="mobile-nav-search">
-                  <TopNavSearch index={index} />
+                  <TopNavSearch />
                 </div>
                 <ul className="mobile-nav-list">
                   <li>

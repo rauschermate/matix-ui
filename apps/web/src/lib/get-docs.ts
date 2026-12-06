@@ -16,6 +16,11 @@ export interface DocCategory {
   components: DocMeta[];
 }
 
+export interface NavCategory {
+  label: string;
+  components: Pick<DocMeta, 'slug' | 'title'>[];
+}
+
 export interface DocFull extends DocMeta {
   /** Full markdown body of the `.mdx` file, frontmatter stripped. */
   body: string;
@@ -202,4 +207,11 @@ export function getDocsByCategory(): DocCategory[] {
   }
 
   return categories;
+}
+
+export function getNavCategories(): NavCategory[] {
+  return getDocsByCategory().map(({ label, components }) => ({
+    label,
+    components: components.map(({ slug, title }) => ({ slug, title })),
+  }));
 }
