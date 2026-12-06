@@ -172,9 +172,12 @@ function ToastList({
   const { toasts, close } = ToastPrimitive.useToastManager();
   const animate = useMatixConfig().animate !== false;
   // Base UI takes physical swipe directions, so a logical side resolves through the
-  // page direction. The list renders only on the client, after a toast opens.
+  // page direction. An empty list skips the lookup: it forces a style
+  // recalculation, and the list renders at each hydration.
   const rtl =
-    typeof document !== 'undefined' && getComputedStyle(document.body).direction === 'rtl';
+    toasts.length > 0 &&
+    typeof document !== 'undefined' &&
+    getComputedStyle(document.body).direction === 'rtl';
   const side =
     logicalSide === 'start'
       ? rtl
