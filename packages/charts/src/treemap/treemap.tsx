@@ -140,13 +140,14 @@ export function Treemap({
     description,
     describedBy,
     accessibleData,
-    generatedData: categoricalAccessibleData(
+    generatedData: [
+      categoricalAccessibleData,
       data,
       label ?? fallbackLabel,
       formatters,
-      data.some((datum) => datum.secondaryValue != null) ? secondaryValueLabel : undefined,
       labels,
-    ),
+      data.some((datum) => datum.secondaryValue != null) ? secondaryValueLabel : undefined,
+    ],
   });
 
   return (

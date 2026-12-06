@@ -14,11 +14,7 @@ import type {
   ChartSeries,
   ResponsiveChartSizeProps,
 } from '../core/types';
-import {
-  chartLabels,
-  matrixAccessibleData,
-  useChartAccessibility,
-} from '../internal/accessibility';
+import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { useMeasuredWidth } from '../internal/use-measure';
 import { validateMatrixData } from '../internal/validation';
 import { Tooltip } from '../internal/tooltip';
@@ -142,14 +138,15 @@ export function RadarChart({
     description,
     describedBy,
     accessibleData,
-    generatedData: matrixAccessibleData({
-      caption: label ?? fallbackLabel,
-      rowHeader: chartLabels(labels).metric,
-      labels,
-      rowLabels: categories,
+    generatedData: [
+      matrixAccessibleData,
+      'metric',
+      categories,
       series,
+      label ?? fallbackLabel,
       formatters,
-    }),
+      labels,
+    ],
   });
 
   return (
