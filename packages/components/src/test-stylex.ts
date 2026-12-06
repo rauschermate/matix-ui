@@ -42,6 +42,25 @@ async function compile(file: string): Promise<StylexRule[]> {
   return (result?.metadata as { stylex?: StylexRule[] } | undefined)?.stylex ?? [];
 }
 
+let constsPromise: Promise<Map<string, string>> | undefined;
+
+function loadConsts(): Promise<Map<string, string>> {
+  constsPromise ??= (async () => {
+    const consts = new Map<string, string>();
+    for (const constFile of CONST_FILES) {
+      for (const [, rule] of await compile(constFile)) {
+        if (rule.constKey !== undefined) consts.set(rule.constKey, rule.constVal ?? '');
+      }
+    }
+    return consts;
+  })().catch((error: unknown) => {
+    // Forget the failure, so the next test compiles again instead of reusing a stale rejection.
+    constsPromise = undefined;
+    throw error;
+  });
+  return constsPromise;
+}
+
 /**
  * Compiles a `*.styles.ts` file with the same StyleX options as
  * `vitest.stylex-plugin.ts` and maps each atomic class name to its CSS rule.
@@ -50,12 +69,7 @@ async function compile(file: string): Promise<StylexRule[]> {
  * the production build inlines them, so this helper inlines them too.
  */
 export async function stylexRules(file: string): Promise<Map<string, string>> {
-  const consts = new Map<string, string>();
-  for (const constFile of CONST_FILES) {
-    for (const [, rule] of await compile(constFile)) {
-      if (rule.constKey !== undefined) consts.set(rule.constKey, rule.constVal ?? '');
-    }
-  }
+  const consts = await loadConsts();
   const inline = (css: string) =>
     css.replace(/var\(--([a-z0-9]+)\)/g, (match, key: string) => consts.get(key) ?? match);
   return new Map((await compile(file)).map(([className, rule]) => [className, inline(rule.ltr)]));
