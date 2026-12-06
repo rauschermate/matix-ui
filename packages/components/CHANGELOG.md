@@ -1,5 +1,11 @@
 # @matixui/components
 
+## 0.1.2
+
+### Patch Changes
+
+- d2de130: `ToastProvider` no longer reads the page direction when no toast is open, so hydration does not force a style recalculation.
+
 ## 0.1.1
 
 ### Patch Changes

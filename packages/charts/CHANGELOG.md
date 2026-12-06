@@ -1,5 +1,12 @@
 # @matixui/charts
 
+## 0.1.2
+
+### Patch Changes
+
+- f183bdc: `BarChart` no longer renders all bars again when the hover index changes. A hover change on a 500-bar chart is about 10 times faster.
+- 5bd53ce: `Sparkline` no longer imports the styles of the full charts. A production bundle with only `Sparkline` is about 1.6 KB gzipped smaller.
+
 ## 0.1.1
 
 ### Patch Changes
