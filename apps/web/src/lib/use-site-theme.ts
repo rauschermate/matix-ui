@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState, useCallback, useRef } from 'react';
+import { useSyncExternalStore } from 'react';
 import { baseColorPalette } from '@matixui/tokens/base-palette';
 import { primaryScale, baseScale } from '@matixui/tokens/derive';
 import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
@@ -9,7 +9,11 @@ import { SITE_THEMES, DEFAULT_THEME_ID, normalizeThemeId } from '@/lib/site-them
 const themes = SITE_THEMES;
 const DEFAULT_THEME = themes.find((t) => t.id === DEFAULT_THEME_ID) ?? themes[0];
 const STORAGE_KEY = 'theme';
-const PREV_VARS_KEY = 'siteThemeVars';
+
+let currentThemeId: string | undefined;
+let appliedVars: string[] = [];
+let appliedKey = '';
+const listeners = new Set<() => void>();
 
 /**
  * Chromium-only refraction (progressive enhancement): themes listed here get
@@ -48,6 +52,13 @@ function applyThemeVars(themeId: string) {
   // so we don't clobber the OS-provided system colors (`Canvas`/`CanvasText`).
   const forcedColors = window.matchMedia('(forced-colors: active)').matches;
   const floor = forcedColors ? {} : isDark ? baseColorPalette.dark : baseColorPalette.light;
+
+  // `useAppearance` writes `data-appearance` on mount even when the value does
+  // not change, and the observer fires for each write.
+  const key = `${themeId}:${isDark}:${forcedColors}`;
+  if (key === appliedKey) return;
+  appliedKey = key;
+
   const merged = { ...floor, ...tokens };
 
   // `--mtx-primary-*` / `--mtx-base-*` are a documented escape hatch for app
@@ -72,52 +83,74 @@ function applyThemeVars(themeId: string) {
     }
   }
 
-  const prev = html.dataset[PREV_VARS_KEY];
-  if (prev) {
-    for (const name of Object.keys(JSON.parse(prev))) {
-      html.style.removeProperty(name);
-    }
+  for (const name of appliedVars) {
+    if (!(name in resolved)) html.style.removeProperty(name);
   }
   for (const [name, value] of Object.entries(resolved)) {
     html.style.setProperty(name, value);
   }
-  html.dataset[PREV_VARS_KEY] = JSON.stringify(resolved);
+  appliedVars = Object.keys(resolved);
   html.setAttribute('data-theme', themeId);
 }
 
+function reapply() {
+  applyThemeVars(getSiteThemeId());
+}
+
+let stopWatching: (() => void) | null = null;
+
+function startWatching() {
+  reapply();
+  const observer = new MutationObserver(reapply);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-appearance'],
+  });
+  const mql = window.matchMedia('(prefers-color-scheme: dark)');
+  mql.addEventListener('change', reapply);
+  const forcedMql = window.matchMedia('(forced-colors: active)');
+  forcedMql.addEventListener('change', reapply);
+  stopWatching = () => {
+    observer.disconnect();
+    mql.removeEventListener('change', reapply);
+    forcedMql.removeEventListener('change', reapply);
+  };
+}
+
+/** The active site theme id. The default on the server. */
+export function getSiteThemeId(): string {
+  if (typeof window === 'undefined') return DEFAULT_THEME_ID;
+  currentThemeId ??= normalizeThemeId(localStorage.getItem(STORAGE_KEY));
+  return currentThemeId;
+}
+
+/**
+ * Calls `listener` after each theme change. The first subscriber applies the
+ * theme variables to <html> and keeps them in step with the appearance.
+ */
+export function subscribeSiteTheme(listener: () => void): () => void {
+  listeners.add(listener);
+  if (!stopWatching) startWatching();
+  return () => {
+    listeners.delete(listener);
+    if (listeners.size === 0 && stopWatching) {
+      stopWatching();
+      stopWatching = null;
+    }
+  };
+}
+
+function setSiteTheme(next: string) {
+  if (!themes.some((t) => t.id === next) || next === getSiteThemeId()) return;
+  currentThemeId = next;
+  localStorage.setItem(STORAGE_KEY, next);
+  applyThemeVars(next);
+  for (const listener of listeners) listener();
+}
+
+const getServerThemeId = () => DEFAULT_THEME_ID;
+
 export function useSiteTheme() {
-  const [themeId, setThemeId] = useState<string>(DEFAULT_THEME_ID);
-  const themeIdRef = useRef(themeId);
-  themeIdRef.current = themeId;
-
-  useEffect(() => {
-    const initial = normalizeThemeId(localStorage.getItem(STORAGE_KEY));
-    setThemeId(initial);
-    applyThemeVars(initial);
-
-    const reapply = () => applyThemeVars(themeIdRef.current);
-    const observer = new MutationObserver(reapply);
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['data-appearance'],
-    });
-    const mql = window.matchMedia('(prefers-color-scheme: dark)');
-    mql.addEventListener('change', reapply);
-    const forcedMql = window.matchMedia('(forced-colors: active)');
-    forcedMql.addEventListener('change', reapply);
-    return () => {
-      observer.disconnect();
-      mql.removeEventListener('change', reapply);
-      forcedMql.removeEventListener('change', reapply);
-    };
-  }, []);
-
-  const setTheme = useCallback((next: string) => {
-    if (!themes.some((t) => t.id === next)) return;
-    setThemeId(next);
-    localStorage.setItem(STORAGE_KEY, next);
-    applyThemeVars(next);
-  }, []);
-
-  return { themeId, setTheme, themes };
+  const themeId = useSyncExternalStore(subscribeSiteTheme, getSiteThemeId, getServerThemeId);
+  return { themeId, setTheme: setSiteTheme, themes };
 }
