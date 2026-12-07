@@ -4,7 +4,6 @@ import {
   createContext,
   useContext,
   useId,
-  useState,
   type ComponentProps,
   type HTMLAttributes,
   type ReactNode,
@@ -14,6 +13,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { Collapsible } from '../collapsible/collapsible';
 import { Trace, type TraceStatus } from '../trace/trace';
 import { styles as traceStyles } from '../trace/trace.styles';
+import { useOpenWhen } from '../trace/open-when';
 import { CodeBlock } from '../code-block/code-block';
 import { styles } from './tool.styles';
 import { formatValue } from './format-value';
@@ -107,9 +107,7 @@ const MAX_HEIGHT = 320;
 // a Tool or a Trace in the output, and only Context finds the nearest root.
 const StateContext = createContext<ToolState>('input-available');
 
-// Base UI reads `defaultOpen` only on mount. A state that becomes
-// `approval-requested` later must still open the panel, so the root keeps the
-// open state and the state it last saw.
+// An approval request opens the panel, at mount and when the state changes to it.
 function ToolRoot({
   state,
   defaultOpen,
@@ -118,15 +116,7 @@ function ToolRoot({
   sx: overrideSx,
   ...props
 }: ToolRootProps) {
-  const [seen, setSeen] = useState({
-    state,
-    open: defaultOpen ?? state === 'approval-requested',
-  });
-  let shown = seen.open;
-  if (seen.state !== state) {
-    shown ||= state === 'approval-requested';
-    setSeen({ state, open: shown });
-  }
+  const [shown, setShown] = useOpenWhen(state === 'approval-requested', defaultOpen);
 
   return (
     <StateContext.Provider value={state}>
@@ -135,7 +125,7 @@ function ToolRoot({
         {...props}
         open={open ?? shown}
         onOpenChange={(next, details) => {
-          setSeen((current) => ({ ...current, open: next }));
+          setShown(next);
           onOpenChange?.(next, details);
         }}
         sx={[styles.root, overrideSx]}

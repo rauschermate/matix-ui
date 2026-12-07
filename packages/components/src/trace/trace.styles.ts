@@ -14,6 +14,11 @@ const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 // only inline in `create`, hence the repetition.
 export const rowMarker = stylex.defaultMarker();
 
+// 1 in a list that is live, 0 elsewhere. A custom property, not an ancestor
+// selector: each list sets it, so the nearest list decides, and the lines of a
+// nested list that opens stay still.
+const ENTER = '--mtx-trace-enter';
+
 const ICON_SIZE = spacing['4'];
 
 const spin = stylex.keyframes({
@@ -34,6 +39,11 @@ export const styles = stylex.create({
     flexDirection: 'column',
     gap: spacing['1.5'],
     minWidth: 0,
+    [ENTER]: '0',
+  },
+
+  live: {
+    [ENTER]: { default: '0', ':is([data-live])': '1' },
   },
 
   // Icon, title, chevron, then free space. The description spans the last
@@ -48,6 +58,19 @@ export const styles = stylex.create({
     rowGap: spacing['0.5'],
     minWidth: 0,
     textAlign: 'start',
+  },
+
+  // A line that joins a live list rises into place. Under reduced motion it
+  // only fades: without a transition, the start transform has no effect.
+  enter: {
+    transitionProperty: { default: 'opacity, transform', [NO_MOTION]: 'opacity' },
+    transitionDuration: motion.durationModerate,
+    transitionTimingFunction: motion.easingEnter,
+    opacity: { default: null, '@starting-style': `calc(1 - var(${ENTER}, 0))` },
+    transform: {
+      default: null,
+      '@starting-style': `translateY(calc(var(${ENTER}, 0) * ${String(spacing['1'])}))`,
+    },
   },
 
   // The transparent outline is the ring in forced colors. See Button.

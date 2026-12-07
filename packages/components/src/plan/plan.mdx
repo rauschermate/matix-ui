@@ -1,0 +1,165 @@
+---
+title: Plan
+description: The steps that an agent decides on before it starts, in a card with the progress and actions.
+source: packages/components/src/plan
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Plan } from '@matixui/components/plan';
+```
+
+## Usage
+
+A plan is a card. The header holds the title, the description, the progress, and a button that opens and closes the steps. The footer holds the actions.
+
+```tsx live=default
+<Plan.Root completed={2} total={5}>
+  <Plan.Header>
+    <Plan.Title>Add dark mode to the settings page</Plan.Title>
+    <Plan.Description>Five steps. The theme tokens exist already.</Plan.Description>
+    <Plan.Trigger />
+  </Plan.Header>
+  <Plan.Content>
+    <Plan.Step status="done" label="Read the theme tokens" />
+    <Plan.Step status="running" label="Save the choice in local storage" />
+    <Plan.Step status="pending" label="Test both themes in the browser" />
+  </Plan.Content>
+  <Plan.Footer>
+    <Plan.Action variant="ghost">Stop</Plan.Action>
+    <Plan.Action variant="outline">Edit plan</Plan.Action>
+  </Plan.Footer>
+</Plan.Root>
+```
+
+## Anatomy
+
+```tsx
+<Plan.Root>
+  <Plan.Header>
+    <Plan.Title />
+    <Plan.Description />
+    <Plan.Trigger />
+  </Plan.Header>
+  <Plan.Content>
+    <Plan.Step />
+  </Plan.Content>
+  <Plan.Footer>
+    <Plan.Action />
+  </Plan.Footer>
+</Plan.Root>
+```
+
+- `Plan.Root` is the card. It holds the open state, the progress numbers, and the stream state.
+- `Plan.Header` places the title and the description on the left and the trigger on the right. It shows the progress under them.
+- `Plan.Trigger` is a ghost [IconButton](/docs/icon-button) with a chevron.
+- `Plan.Content` is the list of steps. `Plan.Step` is a `Trace.Line` with an icon, a `label`, and an optional `description`.
+- `Plan.Footer` holds the actions. `Plan.Action` is a small [Button](/docs/button).
+
+The card uses the [Card](/docs/card) tokens, so it follows each theme.
+
+## Streaming
+
+While the plan streams in, set `streaming`. The title and the description shimmer, and the root has `aria-busy="true"`. Add each step when it arrives: a step that joins the open list fades in. Disable the actions until the plan is complete.
+
+```tsx live=streaming
+<Plan.Root streaming={streaming}>
+  <Plan.Header>
+    <Plan.Title>Planning the API client</Plan.Title>
+    <Plan.Description>Reading the code that calls the orders API</Plan.Description>
+    <Plan.Trigger />
+  </Plan.Header>
+  <Plan.Content>
+    {steps.map((label) => (
+      <Plan.Step key={label} status="pending" label={label} />
+    ))}
+  </Plan.Content>
+</Plan.Root>
+```
+
+## Step Status
+
+`status` on a step takes `pending`, `running`, `done`, `error`, or `skipped`. These are the [Trace](/docs/trace) statuses: a pending step is dim, a running step turns and shimmers, a done step shows a check, a failed step shows the danger color, and a skipped step shows a crossed circle. A step without `status` is neutral.
+
+```tsx live=states
+<Plan.Content>
+  <Plan.Step status="done" label="Write the changelog" />
+  <Plan.Step status="skipped" label="Update the screenshots" description="No UI change" />
+  <Plan.Step status="error" label="Deploy to staging" description="The health check timed out" />
+  <Plan.Step status="pending" label="Tag the release" />
+</Plan.Content>
+```
+
+## Progress
+
+Pass `completed` and `total` to the root. The header shows "2 of 5 done" over a slim [Progress](/docs/progress) bar. You count the steps, so the numbers stay right when a step is skipped, is nested, or is not on screen yet. Without `total`, or with a `total` of 0, the header shows no progress.
+
+## Labels
+
+`labels.progress` on the root replaces the progress text, for example to translate it. `aria-label` on the trigger replaces its name, "Steps". `labels` on a step replaces its hidden status text.
+
+```tsx live=labels
+<Plan.Root
+  completed={1}
+  total={3}
+  labels={{ progress: (done, total) => `${done} von ${total} erledigt` }}
+>
+  <Plan.Header>
+    <Plan.Title>Rechnungen exportieren</Plan.Title>
+    <Plan.Trigger aria-label="Schritte" />
+  </Plan.Header>
+  …
+</Plan.Root>
+```
+
+## Open State
+
+The steps are open by default. `defaultOpen={false}` closes them at first, and `open` with `onOpenChange` controls them. The header and the footer stay in view when the steps are closed.
+
+## Server Components
+
+`Plan` is a client component. In a Server Component, import the named parts. Each `Plan.<Part>` is also exported as `Plan<Part>`, for example `PlanRoot` and `PlanStep`.
+
+## Accessibility
+
+- `Plan.Title` is an `h3`. Set `as` to the level that fits the page outline.
+- `Plan.Trigger` is a button named "Steps" with `aria-expanded`. `Enter` and `Space` open and close the steps.
+- The progress bar has `role="progressbar"`. Its name is the progress text, for example "2 of 5 done".
+- `Plan.Content` has `role="list"`, and each step has `role="listitem"` and starts with hidden status text, for example "Done,".
+- While `streaming` is set, the root has `aria-busy="true"`.
+- If the user prefers reduced motion, the title does not shimmer and a new step only fades in.
+
+## API Reference
+
+| Component          | Prop           | Type                                          | Default   | Description                                                |
+| ------------------ | -------------- | --------------------------------------------- | --------- | ---------------------------------------------------------- |
+| `Plan.Root`        | `streaming`    | `boolean`                                     | `false`   | The plan streams in. The title and the description shimmer |
+| `Plan.Root`        | `completed`    | `number`                                      | `0`       | The number of steps that are done                          |
+| `Plan.Root`        | `total`        | `number`                                      | —         | The number of steps. The header shows progress with it     |
+| `Plan.Root`        | `labels`       | `{ progress?: (completed, total) => string }` | —         | Replaces the progress text                                 |
+| `Plan.Root`        | `defaultOpen`  | `boolean`                                     | `true`    | Whether the steps are open at first (uncontrolled)         |
+| `Plan.Root`        | `open`         | `boolean`                                     | —         | Open state (controlled)                                    |
+| `Plan.Root`        | `onOpenChange` | `(open: boolean) => void`                     | —         | Called when the open state changes                         |
+| `Plan.Root`        | `sx`           | `StyleXStyles`                                | —         | StyleX style override                                      |
+| `Plan.Header`      | `sx`           | `StyleXStyles`                                | —         | StyleX style override                                      |
+| `Plan.Title`       | `as`           | `'h1'` … `'h6' \| 'p' \| 'div'`               | `'h3'`    | The element to render                                      |
+| `Plan.Title`       | `sx`           | `StyleXStyles`                                | —         | StyleX style override                                      |
+| `Plan.Description` | `sx`           | `StyleXStyles`                                | —         | StyleX style override                                      |
+| `Plan.Trigger`     | `aria-label`   | `string`                                      | `'Steps'` | The name of the button                                     |
+| `Plan.Trigger`     | `icon`         | `ReactNode`                                   | a chevron | Replaces the chevron                                       |
+| `Plan.Trigger`     | `sx`           | `StyleXStyles`                                | —         | StyleX style override                                      |
+| `Plan.Content`     | `keepMounted`  | `boolean`                                     | `false`   | Keeps the steps in the DOM while they are closed           |
+| `Plan.Content`     | `sx`           | `StyleXStyles`                                | —         | StyleX style override                                      |
+| `Plan.Step`        | `label`        | `ReactNode`                                   | —         | What the step does (required)                              |
+| `Plan.Step`        | `status`       | `PlanStepStatus`                              | —         | The state of the step. Without it, the step is neutral     |
+| `Plan.Step`        | `description`  | `ReactNode`                                   | —         | A line of detail under the label                           |
+| `Plan.Step`        | `icon`         | `ReactNode`                                   | —         | A custom icon in place of the default icon                 |
+| `Plan.Step`        | `labels`       | `Partial<Record<PlanStepStatus, string>>`     | —         | Replaces the status text that screen readers announce      |
+| `Plan.Step`        | `sx`           | `StyleXStyles`                                | —         | StyleX style override                                      |
+| `Plan.Footer`      | `sx`           | `StyleXStyles`                                | —         | StyleX style override                                      |
+| `Plan.Action`      | `variant`      | Button variants                               | `'solid'` | The look of the button                                     |
+| `Plan.Action`      | `size`         | Button sizes                                  | `'sm'`    | The size of the button                                     |
+
+`PlanStepStatus` is `'pending' | 'running' | 'done' | 'error' | 'skipped'`. `Plan.Action` takes all [Button](/docs/button) props. `Plan.Trigger` and `Plan.Content` forward the other props to the `Collapsible` parts. The other parts forward them to their element.

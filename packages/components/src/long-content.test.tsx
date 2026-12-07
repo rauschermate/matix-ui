@@ -22,6 +22,9 @@ import { Reasoning } from './reasoning';
 import { ChainOfThought } from './chain-of-thought';
 import { FileTree } from './file-tree';
 import { Subagent } from './subagent';
+import { Task } from './task';
+import { Queue } from './queue';
+import { StackTrace } from './stack-trace';
 
 // Breakathlon 30: an unbreakable id, email, or URL overflowed its part, and
 // dialog titles ran under the close button.
@@ -153,6 +156,41 @@ describe('long content', () => {
     expect(rulesFor(name, tree)).toContain('text-overflow:ellipsis');
     expect(name).toHaveAttribute('title', 'name.ts');
     expect(rulesFor(screen.getByText('Task'), subagent)).toContain(WRAP);
+  });
+
+  it('wraps a Task file name and the Queue item text', async () => {
+    const task = await stylexRules(styleFile('task'));
+    const queue = await stylexRules(styleFile('queue'));
+    render(
+      <>
+        <Task.ItemFile>src/a/very/long/path/to/a/file.ts</Task.ItemFile>
+        <ul>
+          <Queue.Item>
+            <Queue.ItemContent>Todo</Queue.ItemContent>
+            <Queue.ItemDescription>Detail</Queue.ItemDescription>
+          </Queue.Item>
+        </ul>
+        <Queue.Section>
+          <Queue.SectionTrigger count={1}>Section</Queue.SectionTrigger>
+        </Queue.Section>
+      </>,
+    );
+    expect(rulesFor(screen.getByText('src/a/very/long/path/to/a/file.ts'), task)).toContain(WRAP);
+    for (const text of ['Todo', 'Detail', 'Section']) {
+      expect(rulesFor(screen.getByText(text), queue), text).toContain(WRAP);
+    }
+  });
+
+  it('wraps the StackTrace error and frames', async () => {
+    const rules = await stylexRules(styleFile('stack-trace'));
+    render(
+      <StackTrace.Root trace={'Error: Message\n    at fn (/a/very/long/path.js:1:1)'} defaultOpen>
+        <StackTrace.Header />
+        <StackTrace.Content />
+      </StackTrace.Root>,
+    );
+    expect(rulesFor(screen.getByText('Message').parentElement!, rules)).toContain(WRAP);
+    expect(rulesFor(screen.getByText('fn').closest('li')!, rules)).toContain(WRAP);
   });
 
   it('wraps Field label, description, and error', async () => {

@@ -320,3 +320,128 @@ export const SubagentInstructions: typeof Subagent.Instructions = Subagent.Instr
 export const SubagentTools: typeof Subagent.Tools = Subagent.Tools;
 export const SubagentTool: typeof Subagent.Tool = Subagent.Tool;
 export const SubagentOutput: typeof Subagent.Output = Subagent.Output;
+import { Task } from './task/task';
+export { Task };
+export type {
+  TaskStatus,
+  TaskLabels,
+  TaskRootProps,
+  TaskTriggerProps,
+  TaskContentProps,
+  TaskItemProps,
+  TaskItemFileProps,
+} from './task/task';
+export const TaskRoot: typeof Task.Root = Task.Root;
+export const TaskTrigger: typeof Task.Trigger = Task.Trigger;
+export const TaskContent: typeof Task.Content = Task.Content;
+export const TaskItem: typeof Task.Item = Task.Item;
+export const TaskItemFile: typeof Task.ItemFile = Task.ItemFile;
+import { Plan } from './plan/plan';
+export { Plan };
+export type {
+  PlanStepStatus,
+  PlanLabels,
+  PlanRootProps,
+  PlanSectionProps,
+  PlanTitleProps,
+  PlanDescriptionProps,
+  PlanTriggerProps,
+  PlanContentProps,
+  PlanStepProps,
+  PlanActionProps,
+} from './plan/plan';
+export const PlanRoot: typeof Plan.Root = Plan.Root;
+export const PlanHeader: typeof Plan.Header = Plan.Header;
+export const PlanTitle: typeof Plan.Title = Plan.Title;
+export const PlanDescription: typeof Plan.Description = Plan.Description;
+export const PlanTrigger: typeof Plan.Trigger = Plan.Trigger;
+export const PlanContent: typeof Plan.Content = Plan.Content;
+export const PlanStep: typeof Plan.Step = Plan.Step;
+export const PlanFooter: typeof Plan.Footer = Plan.Footer;
+export const PlanAction: typeof Plan.Action = Plan.Action;
+import { Queue } from './queue/queue';
+export { Queue };
+export type {
+  QueueItemStatus,
+  QueueItemLabels,
+  QueuePartProps,
+  QueueSectionProps,
+  QueueSectionTriggerProps,
+  QueueSectionContentProps,
+  QueueListProps,
+  QueueItemProps,
+  QueueItemIndicatorProps,
+  QueueItemActionProps,
+} from './queue/queue';
+export const QueueRoot: typeof Queue.Root = Queue.Root;
+export const QueueSection: typeof Queue.Section = Queue.Section;
+export const QueueSectionTrigger: typeof Queue.SectionTrigger = Queue.SectionTrigger;
+export const QueueSectionContent: typeof Queue.SectionContent = Queue.SectionContent;
+export const QueueList: typeof Queue.List = Queue.List;
+export const QueueItem: typeof Queue.Item = Queue.Item;
+export const QueueItemIndicator: typeof Queue.ItemIndicator = Queue.ItemIndicator;
+export const QueueItemContent: typeof Queue.ItemContent = Queue.ItemContent;
+export const QueueItemDescription: typeof Queue.ItemDescription = Queue.ItemDescription;
+export const QueueItemActions: typeof Queue.ItemActions = Queue.ItemActions;
+export const QueueItemAction: typeof Queue.ItemAction = Queue.ItemAction;
+import { Terminal } from './terminal/terminal';
+export { Terminal };
+export type {
+  TerminalLabels,
+  TerminalRootProps,
+  TerminalHeaderProps,
+  TerminalTitleProps,
+  TerminalContentProps,
+} from './terminal/terminal';
+export const TerminalRoot: typeof Terminal.Root = Terminal.Root;
+export const TerminalHeader: typeof Terminal.Header = Terminal.Header;
+export const TerminalTitle: typeof Terminal.Title = Terminal.Title;
+export const TerminalStatus: typeof Terminal.Status = Terminal.Status;
+export const TerminalActions: typeof Terminal.Actions = Terminal.Actions;
+export const TerminalCopyButton: typeof Terminal.CopyButton = Terminal.CopyButton;
+export const TerminalContent: typeof Terminal.Content = Terminal.Content;
+import { StackTrace } from './stack-trace/stack-trace';
+export { StackTrace };
+export { parseStack } from './stack-trace/parse-stack';
+export type { ParsedStack, StackFrame } from './stack-trace/parse-stack';
+export type {
+  OnFilePathClick,
+  StackTraceRootProps,
+  StackTraceHeaderProps,
+  StackTraceContentProps,
+  StackTraceFramesProps,
+} from './stack-trace/stack-trace';
+export const StackTraceRoot: typeof StackTrace.Root = StackTrace.Root;
+export const StackTraceHeader: typeof StackTrace.Header = StackTrace.Header;
+export const StackTraceError: typeof StackTrace.Error = StackTrace.Error;
+export const StackTraceErrorType: typeof StackTrace.ErrorType = StackTrace.ErrorType;
+export const StackTraceErrorMessage: typeof StackTrace.ErrorMessage = StackTrace.ErrorMessage;
+export const StackTraceContent: typeof StackTrace.Content = StackTrace.Content;
+export const StackTraceFrames: typeof StackTrace.Frames = StackTrace.Frames;
+export const StackTraceCopyButton: typeof StackTrace.CopyButton = StackTrace.CopyButton;
+import { TestResults } from './test-results/test-results';
+export { TestResults };
+export type {
+  TestStatus,
+  TestLabels,
+  TestSummary,
+  TestResultsRootProps,
+  TestResultsSummaryProps,
+  TestResultsDurationProps,
+  TestResultsProgressProps,
+  TestResultsSuiteProps,
+  TestResultsSuiteNameProps,
+  TestResultsTestProps,
+  TestResultsErrorProps,
+} from './test-results/test-results';
+export const TestResultsRoot: typeof TestResults.Root = TestResults.Root;
+export const TestResultsHeader: typeof TestResults.Header = TestResults.Header;
+export const TestResultsSummary: typeof TestResults.Summary = TestResults.Summary;
+export const TestResultsDuration: typeof TestResults.Duration = TestResults.Duration;
+export const TestResultsProgress: typeof TestResults.Progress = TestResults.Progress;
+export const TestResultsContent: typeof TestResults.Content = TestResults.Content;
+export const TestResultsSuite: typeof TestResults.Suite = TestResults.Suite;
+export const TestResultsSuiteName: typeof TestResults.SuiteName = TestResults.SuiteName;
+export const TestResultsSuiteContent: typeof TestResults.SuiteContent = TestResults.SuiteContent;
+export const TestResultsTest: typeof TestResults.Test = TestResults.Test;
+export const TestResultsError: typeof TestResults.Error = TestResults.Error;

@@ -285,6 +285,13 @@ describe('Trace collapsible', () => {
     expect(screen.getByRole('button')).toHaveAttribute('aria-expanded', 'false');
   });
 
+  it('marks the list of an open panel live after the first paint', async () => {
+    render(<Summary defaultOpen />);
+    const list = within(screen.getAllByRole('listitem')[0]).getByRole('list');
+    expect(list).not.toHaveAttribute('data-live');
+    await waitFor(() => expect(list).toHaveAttribute('data-live', ''));
+  });
+
   it('keeps closed content in the DOM with `keepMounted`', () => {
     render(<Summary keepMounted />);
     expect(screen.getByText('Searched the web')).not.toBeVisible();
@@ -370,6 +377,21 @@ describe('Trace status styles', () => {
     expect(css).toMatch(/\[data-status="running"\][^{]*\{animation-name:/);
     expect(css).not.toMatch(/^\.[a-z0-9]+\{animation-name:/m);
     expect(css).toMatch(/reduce\)[^{]*\{[^}]*running[^}]*\{animation-name:none/);
+  });
+
+  it('lets a line enter only in a live list, and only fades it under reduced motion', async () => {
+    const trace = await rules();
+    render(<Summary defaultOpen />);
+    const css = rulesFor(screen.getAllByRole('listitem')[1], trace);
+    expect(css).toMatch(
+      /@starting-style\{[^{]*\{opacity:calc\(1 - var\(--mtx-trace-enter,0\)\)\}\}/,
+    );
+    expect(css).toMatch(
+      /@starting-style\{[^{]*\{transform:translateY\(calc\(var\(--mtx-trace-enter/,
+    );
+    expect(css).toMatch(/reduce\)[^{]*\{[^}]*transition-property:opacity\}/);
+    const list = within(screen.getAllByRole('listitem')[0]).getByRole('list');
+    expect(rulesFor(list, trace)).toMatch(/\[data-live\][^{]*\{--mtx-trace-enter:1\}/);
   });
 
   it('cross-fades the glyphs and stops the fade under reduced motion', async () => {

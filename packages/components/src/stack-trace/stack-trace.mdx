@@ -1,0 +1,121 @@
+---
+title: Stack Trace
+description: An error with its type, its message, and its frames, on a Trace line that opens.
+source: packages/components/src/stack-trace
+rsc: false
+---
+
+## Import
+
+```tsx
+import { StackTrace } from '@matixui/components/stack-trace';
+```
+
+## Usage
+
+Pass the stack as text, for example `error.stack`. The header shows the type and the message on an error line. The panel lists the frames. Select a file path to call `onFilePathClick`.
+
+```tsx live=default
+<StackTrace.Root
+  trace={error.stack}
+  defaultOpen
+  onFilePathClick={(path, line, column) => openInEditor(path, line, column)}
+>
+  <StackTrace.Header />
+  <StackTrace.CopyButton />
+  <StackTrace.Content />
+</StackTrace.Root>
+```
+
+## Anatomy
+
+```tsx
+<StackTrace.Root trace={trace}>
+  <StackTrace.Header>
+    <StackTrace.Error>
+      <StackTrace.ErrorType />
+      <StackTrace.ErrorMessage />
+    </StackTrace.Error>
+  </StackTrace.Header>
+  <StackTrace.CopyButton />
+  <StackTrace.Content>
+    <StackTrace.Frames />
+  </StackTrace.Content>
+</StackTrace.Root>
+```
+
+- `StackTrace.Root` parses the trace and holds the open state. The panel is closed by default.
+- `StackTrace.Header` is a `Trace.Trigger` with the `error` status. Without children, it shows `StackTrace.Error`.
+- `StackTrace.Error` shows the type, a colon, and the message. `StackTrace.ErrorType` and `StackTrace.ErrorMessage` let you build your own order.
+- `StackTrace.CopyButton` copies the trace as you passed it. It sits at the end of the header row, as a sibling of the header.
+- `StackTrace.Content` is the panel. Without children, it shows `StackTrace.Frames`.
+
+## Frames
+
+Each frame shows the function name and the file position. A frame without a function name shows only the position, and an `async` frame starts with "async".
+
+Frames from `node_modules` and from the runtime (`node:`, `bun:`, `internal/`) are dim, and so are frames with no file position, such as `Array.map (<anonymous>)`. Your own code stays in the base color, so the reader finds it first.
+
+Two or more internal frames in a row collapse into one line, for example "3 internal frames". Select it to show them. Set `collapseInternal={false}` on `StackTrace.Frames` to list every frame, and `labels={{ internalFrames: (count) => … }}` to translate the text.
+
+## File Paths
+
+With `onFilePathClick`, the position of each frame is a button. It calls the function with the path, the line, and the column. Without it, the position is plain text. A frame with no line number, such as `<anonymous>`, stays text.
+
+The path is the text of the trace, for example `/app/src/page.tsx`, `file:///app/src/page.ts`, or `webpack-internal:///./src/app.js`. Map it to your editor URL in the handler.
+
+## Formats
+
+The parser reads the V8 format of Node, Bun, Deno, Chrome, and Edge:
+
+- `at fn (file:line:column)` and `at file:line:column`
+- `at async fn (…)`, `at new Class (…)`, `at fn [as alias] (…)`, and `at eval (eval at …)`
+- `node:internal`, `file://`, and `webpack-internal://` locations, and Windows paths such as `C:\app\index.js:3:9`
+
+It also reads the `fn@file:line:column` lines of Firefox and Safari. Firefox and Safari do not put the message in `error.stack`, so pass `` `${error}\n${error.stack}` `` to show it.
+
+```tsx live=browser
+<StackTrace.Root trace={trace} defaultOpen>
+  <StackTrace.Header />
+  <StackTrace.CopyButton />
+  <StackTrace.Content />
+</StackTrace.Root>
+```
+
+The lines before the first frame are the message, so a message can have several lines. A line after the first frame that is not a frame, such as `[cause]: Error: …`, shows as it is. Text with no frames shows as the message. `parseStack(trace)` gives you the same result as data: `{ type, message, frames }`.
+
+## Server Components
+
+`StackTrace` is a client component. In a Server Component, import the named parts. Each `StackTrace.<Part>` is also exported as `StackTrace<Part>`.
+
+## Accessibility
+
+- `StackTrace.Header` is a button with `aria-expanded`. Its name is the type and the message, for example "TypeError: x is not a function". `Enter` and `Space` open and close the panel.
+- The frames are an ordered list. A collapsed run is a button with `aria-expanded`.
+- Each file path button is named by its path. `Tab` moves through them, and `Enter` opens one.
+- The dim color of an internal frame keeps the AA contrast of muted text.
+
+## API Reference
+
+| Component                 | Prop               | Type                                     | Default              | Description                                           |
+| ------------------------- | ------------------ | ---------------------------------------- | -------------------- | ----------------------------------------------------- |
+| `StackTrace.Root`         | `trace`            | `string`                                 | —                    | The stack trace as text                               |
+| `StackTrace.Root`         | `onFilePathClick`  | `(path, line?, column?) => void`         | —                    | Makes each file path a button                         |
+| `StackTrace.Root`         | `defaultOpen`      | `boolean`                                | `false`              | Whether the panel is open at first (uncontrolled)     |
+| `StackTrace.Root`         | `open`             | `boolean`                                | —                    | Open state (controlled)                               |
+| `StackTrace.Root`         | `onOpenChange`     | `(open: boolean) => void`                | —                    | Called when the open state changes                    |
+| `StackTrace.Root`         | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
+| `StackTrace.Header`       | `icon`             | `ReactNode`                              | —                    | Replaces the default error icon                       |
+| `StackTrace.Header`       | `children`         | `ReactNode`                              | `<StackTrace.Error>` | The text of the error line                            |
+| `StackTrace.Header`       | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
+| `StackTrace.Error`        | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
+| `StackTrace.ErrorType`    | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
+| `StackTrace.ErrorMessage` | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
+| `StackTrace.CopyButton`   | `labels`           | `{ copy?, copied? }`                     | `'Copy stack trace'` | The accessible name, and the text after a copy        |
+| `StackTrace.Content`      | `keepMounted`      | `boolean`                                | `false`              | Keeps the frames in the DOM while the panel is closed |
+| `StackTrace.Content`      | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
+| `StackTrace.Frames`       | `collapseInternal` | `boolean`                                | `true`               | Collapses each run of internal frames                 |
+| `StackTrace.Frames`       | `labels`           | `{ internalFrames?: (count) => string }` | —                    | Replaces the text of a collapsed run                  |
+| `StackTrace.Frames`       | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
+
+Each part forwards all other props to its element. `StackTrace.Root`, `StackTrace.Header`, and `StackTrace.Content` forward them to the `Collapsible` parts.

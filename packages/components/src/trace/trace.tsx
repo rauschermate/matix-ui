@@ -8,6 +8,7 @@ import { ChevronDownIcon } from '../_icons/icons';
 import { strokeClass } from '../_icons/icons.styles';
 import { runningStyles } from '../shimmer/shimmer.styles';
 import { rowMarker, styles } from './trace.styles';
+import { useLiveList } from './live';
 import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -99,7 +100,7 @@ function TraceLine({ status, labels, sx: overrideSx, children, ...props }: Trace
       role="listitem"
       data-status={status}
       {...props}
-      className={cx(props, rowMarker, styles.row, overrideSx)}
+      className={cx(props, rowMarker, styles.row, styles.enter, overrideSx)}
     >
       <StatusLabel status={status} labels={labels} />
       {children}
@@ -189,10 +190,18 @@ function TraceTrigger({
 function TraceContent({ sx: overrideSx, children, ...props }: TraceContentProps) {
   return (
     <Collapsible.Panel {...props} sx={overrideSx}>
-      <div role="list" {...stylex.props(styles.list)}>
-        {children}
-      </div>
+      <LiveList>{children}</LiveList>
     </Collapsible.Panel>
+  );
+}
+
+// Its own component, so the list is new each time the panel opens.
+function LiveList({ children }: { children?: ReactNode }) {
+  const ref = useLiveList<HTMLDivElement>();
+  return (
+    <div ref={ref} role="list" {...stylex.props(styles.list, styles.live)}>
+      {children}
+    </div>
   );
 }
 

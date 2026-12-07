@@ -332,6 +332,36 @@
       "import": "./dist/subagent/index.js",
       "default": "./dist/subagent/index.js"
     },
+    "./task": {
+      "types": "./dist/task/index.d.ts",
+      "import": "./dist/task/index.js",
+      "default": "./dist/task/index.js"
+    },
+    "./plan": {
+      "types": "./dist/plan/index.d.ts",
+      "import": "./dist/plan/index.js",
+      "default": "./dist/plan/index.js"
+    },
+    "./queue": {
+      "types": "./dist/queue/index.d.ts",
+      "import": "./dist/queue/index.js",
+      "default": "./dist/queue/index.js"
+    },
+    "./terminal": {
+      "types": "./dist/terminal/index.d.ts",
+      "import": "./dist/terminal/index.js",
+      "default": "./dist/terminal/index.js"
+    },
+    "./stack-trace": {
+      "types": "./dist/stack-trace/index.d.ts",
+      "import": "./dist/stack-trace/index.js",
+      "default": "./dist/stack-trace/index.js"
+    },
+    "./test-results": {
+      "types": "./dist/test-results/index.d.ts",
+      "import": "./dist/test-results/index.js",
+      "default": "./dist/test-results/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {
