@@ -926,6 +926,7 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: ChatNoAutoScroll,
       code: ChatNoAutoScrollCode,
     },
+  ],
   message: [
     { name: 'default', title: 'Usage', component: MessageDefault, code: MessageDefaultCode },
     {
