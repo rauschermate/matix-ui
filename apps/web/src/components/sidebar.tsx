@@ -29,6 +29,9 @@ export async function Sidebar() {
           <li>
             <SidebarLink href="/guides/icons">Icons</SidebarLink>
           </li>
+          <li>
+            <SidebarLink href="/guides/ai-chat">AI chat</SidebarLink>
+          </li>
         </ul>
       </section>
 

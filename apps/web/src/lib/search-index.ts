@@ -66,6 +66,13 @@ const STATIC_ENTRIES: SearchEntry[] = [
     keywords: 'icon lucide heroicons phosphor svg chevron stroke custom',
   },
   {
+    title: 'AI chat',
+    description: 'Build a chat screen from the AI Elements and connect it to a chat backend',
+    url: '/guides/ai-chat',
+    section: 'Guides',
+    keywords: 'ai chat llm assistant useChat sdk stream markdown model selector reasoning tool',
+  },
+  {
     title: 'Performance',
     description: 'Bundle size, runtime cost, and optimization patterns',
     url: '/guides/performance',
@@ -105,6 +112,13 @@ const STATIC_ENTRIES: SearchEntry[] = [
     url: '/blocks#app-shell',
     section: 'Blocks',
     keywords: 'sidebar app shell layout rail drawer dashboard chart table',
+  },
+  {
+    title: 'AI Chat Block',
+    description: 'A chat screen with a streamed reply, reasoning, a tool call, and sources',
+    url: '/blocks#ai-chat',
+    section: 'Blocks',
+    keywords: 'ai chat assistant conversation llm prompt stream reasoning tool sources model',
   },
   {
     title: 'Left Nav Blocks',
