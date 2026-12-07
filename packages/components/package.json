@@ -282,6 +282,31 @@
       "import": "./dist/trace/index.js",
       "default": "./dist/trace/index.js"
     },
+    "./tool": {
+      "types": "./dist/tool/index.d.ts",
+      "import": "./dist/tool/index.js",
+      "default": "./dist/tool/index.js"
+    },
+    "./confirmation": {
+      "types": "./dist/confirmation/index.d.ts",
+      "import": "./dist/confirmation/index.js",
+      "default": "./dist/confirmation/index.js"
+    },
+    "./reasoning": {
+      "types": "./dist/reasoning/index.d.ts",
+      "import": "./dist/reasoning/index.js",
+      "default": "./dist/reasoning/index.js"
+    },
+    "./sources": {
+      "types": "./dist/sources/index.d.ts",
+      "import": "./dist/sources/index.js",
+      "default": "./dist/sources/index.js"
+    },
+    "./chain-of-thought": {
+      "types": "./dist/chain-of-thought/index.d.ts",
+      "import": "./dist/chain-of-thought/index.js",
+      "default": "./dist/chain-of-thought/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {

@@ -4,6 +4,7 @@ import * as accordion from './accordion';
 import * as alertDialog from './alert-dialog';
 import * as codeBlock from './code-block';
 import * as collapsible from './collapsible';
+import * as confirmation from './confirmation';
 import * as dialog from './dialog';
 import * as drawer from './drawer';
 import * as menu from './menu';
@@ -13,8 +14,12 @@ import * as promptInput from './prompt-input';
 import * as scrollArea from './scroll-area';
 import * as suggestion from './suggestion';
 import * as tabs from './tabs';
+import * as tool from './tool';
 import * as tooltip from './tooltip';
 import * as trace from './trace';
+import * as reasoning from './reasoning';
+import * as sources from './sources';
+import * as chainOfThought from './chain-of-thought';
 
 // RSC cannot dot into a client reference, so every part of a "use client"
 // compound needs its own export in both the component entry and the barrel.
@@ -23,6 +28,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['AlertDialog', alertDialog],
   ['CodeBlock', codeBlock],
   ['Collapsible', collapsible],
+  ['Confirmation', confirmation],
   ['Dialog', dialog],
   ['Drawer', drawer],
   ['Menu', menu],
@@ -32,8 +38,12 @@ const entries: [string, Record<string, unknown>][] = [
   ['ScrollArea', scrollArea],
   ['Suggestion', suggestion],
   ['Tabs', tabs],
+  ['Tool', tool],
   ['Tooltip', tooltip],
   ['Trace', trace],
+  ['Reasoning', reasoning],
+  ['Sources', sources],
+  ['ChainOfThought', chainOfThought],
 ];
 
 describe('named part exports', () => {
