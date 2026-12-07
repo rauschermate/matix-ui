@@ -11,6 +11,7 @@ import { Field } from './field';
 import { Input } from './input';
 import { RadioGroup } from './radio-group';
 import { Switch } from './switch';
+import { Trace } from './trace';
 
 // Breakathlon 30: an unbreakable id, email, or URL overflowed its part, and
 // dialog titles ran under the close button.
@@ -39,6 +40,23 @@ describe('long content', () => {
     const content = rulesFor(screen.getByText('Title').parentElement!, rules);
     expect(content).toContain(WRAP);
     expect(content).toContain('min-width:0');
+  });
+
+  it('wraps Trace title and description', async () => {
+    const rules = await stylexRules(styleFile('trace'));
+    render(
+      <Trace.Root>
+        <Trace.Line status="error">
+          <Trace.Title>Title</Trace.Title>
+          <Trace.Description>Description</Trace.Description>
+        </Trace.Line>
+      </Trace.Root>,
+    );
+    for (const text of ['Title', 'Description']) {
+      const css = rulesFor(screen.getByText(text), rules);
+      expect(css).toContain(WRAP);
+      expect(css).toContain('min-width:0');
+    }
   });
 
   it('wraps Field label, description, and error', async () => {

@@ -81,11 +81,12 @@ for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-style
   the component one time in the app. `--mtx-icon-stroke-width` (default `1.75`) sets the
   stroke weight of the built-in icons.
 - **Server components.** These have no `"use client"` and ship no JS: Badge, Card,
-  Separator, Skeleton, Spinner, Kbd, Code, Avatar, AlertBanner, Table, VisuallyHidden.
+  Separator, Skeleton, Spinner, Kbd, Code, Avatar, AlertBanner, Table, VisuallyHidden,
+  Shimmer.
 - **Compound client components in a Server Component.** A Server Component cannot read
   a property of a client component, so `<Tabs.Root>` is `undefined` there. Each part of
   a client compound (Accordion, AlertDialog, Collapsible, Dialog, Drawer, Menu,
-  NavigationMenu, Popover, ScrollArea, Tabs, Tooltip) is also a named export:
+  NavigationMenu, Popover, ScrollArea, Tabs, Tooltip, Trace) is also a named export:
   `Tabs.Root` → `TabsRoot`, `Dialog.Close` → `DialogClose`, `Menu.CheckboxItem` →
   `MenuCheckboxItem`. Use the named parts in a Server Component. Both forms work in a
   client component. The entries and the `@matixui/components` barrel export both.
@@ -205,6 +206,13 @@ There is no context menu, hover card, menubar, command palette, or non-modal
 | `DataTable`   | `@matixui/components/data-table`   | `table` (TanStack v9 instance from `useTable()`, typed `Table<TFeatures, TData>`), `toolbar`, `pagination`, `renderBody`, `emptyState`, `tableProps`, `sortLabel`, `selection` (a `useRowSelection()` result); column `meta`: `align`, `headerSx`, `cellSx`, `label`, `selectionCell`                                |
 | `Kbd`         | `@matixui/components/kbd`          | `Kbd`; `Kbd.Group` (`keys`, `separator`, `label` = spoken name such as "Command K")                                                                                                                                                                                                                                  |
 | `Code`        | `@matixui/components/code`         | inline `Code` (`size`); `Code.Block`                                                                                                                                                                                                                                                                                 |
+
+### AI Elements
+
+| Component | Import                        | Props and parts                                                                                                                                                                                                                                                                                                                                                                                                                |
+| --------- | ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `Shimmer` | `@matixui/components/shimmer` | `as`: `span` (default) `p` `div`; `duration` (ms per pass, default 2000); `once` (one pass). Light moves across the text; plain text under reduced motion                                                                                                                                                                                                                                                                      |
+| `Trace`   | `@matixui/components/trace`   | `Root` (list); `Line` (row, `status`: `pending` `running` `done` `error` or none, `labels` = hidden status text); `Icon` (default icon per status, children = custom icon); `Title` (shimmers while `running`); `Description`; `Collapsible` (`open` / `defaultOpen` / `onOpenChange`); `Trigger` (row with chevron, `status`, `labels`, `icons.indicator`); `Content` (`keepMounted`, indented nested list with a guide line) |
 
 ### Charts (`@matixui/charts`)
 

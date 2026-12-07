@@ -7,6 +7,7 @@ import { Checkbox } from './checkbox';
 import { NumberField } from './number-field';
 import { Pagination } from './pagination';
 import { Select } from './select';
+import { Trace } from './trace';
 
 const mark = (name: string) => <svg data-testid={name} />;
 
@@ -82,5 +83,20 @@ describe('icons prop', () => {
     render(<Calendar icons={{ previous: mark('previous'), next: mark('next') }} />);
     expect(screen.getByTestId('previous')).toBeInTheDocument();
     expect(screen.getByTestId('next')).toBeInTheDocument();
+  });
+
+  it('replaces the Trace trigger chevron and keeps its turning wrapper', () => {
+    render(
+      <Trace.Root>
+        <Trace.Collapsible>
+          <Trace.Trigger icons={{ indicator: mark('indicator') }}>
+            <Trace.Title>Steps</Trace.Title>
+          </Trace.Trigger>
+        </Trace.Collapsible>
+      </Trace.Root>,
+    );
+    const wrapper = screen.getByTestId('indicator').parentElement!;
+    expect(wrapper).toHaveAttribute('aria-hidden', 'true');
+    expect(wrapper.className).toContain('trace__styles.chevron');
   });
 });
