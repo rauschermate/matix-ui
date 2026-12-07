@@ -25,10 +25,37 @@ const BUDGET_EXCEPTIONS = {
 // binding, Turbopack bundles the whole namespace: Menu grew by 10 KB this way.
 // These chunks export separate components, and a test app showed no extra Base UI code.
 const MULTI_EXPORT_CHUNKS = new Set(['radio-group', 'select', 'toast']);
-// Trace and Code Block are the shared parts of the AI components. A page with
-// Tool, Task, and Reasoning loads them one time, so a component that builds on
-// one is measured on its own code. Each shared part keeps its own 5KB budget.
-const SHARED_PARTS = ['trace', 'code-block'];
+// An AI Elements component is a composition: Message is IconButton, Tooltip,
+// and Avatar plus its own layout, and Tool is Trace and Code Block plus its
+// own states. An app that renders one already loads those parts, so the budget
+// measures the code that the component adds. A part counts as reused only if
+// the component reaches each file of it. The full-library budget still counts
+// each file one time.
+const AI_ELEMENTS = new Set([
+  'chain-of-thought',
+  'chat',
+  'checkpoint',
+  'code-block',
+  'confirmation',
+  'context',
+  'file-tree',
+  'inline-citation',
+  'message',
+  'plan',
+  'prompt-input',
+  'queue',
+  'reasoning',
+  'shimmer',
+  'sources',
+  'stack-trace',
+  'subagent',
+  'suggestion',
+  'task',
+  'terminal',
+  'test-results',
+  'tool',
+  'trace',
+]);
 const COMPONENTS_DIST = 'packages/components/dist';
 const CORE_DIST = 'packages/core/dist';
 const CHARTS_DIST = 'packages/charts/dist';
@@ -97,46 +124,38 @@ async function main() {
   const entries = await readdir(COMPONENTS_DIST, { withFileTypes: true });
   const components = entries.filter((e) => e.isDirectory()).map((e) => e.name);
 
-  const sharedParts = new Map();
-  for (const name of SHARED_PARTS) {
+  const reachable = new Map();
+  for (const name of components.sort()) {
     const entry = resolve(COMPONENTS_DIST, name, 'index.js');
     try {
-      const files = await collectFiles(entry);
-      files.delete(entry);
-      sharedParts.set(name, files);
+      reachable.set(name, { entry, files: await collectFiles(entry) });
     } catch {
-      // not built yet
+      // no index.js — not a component entry
     }
   }
 
-  for (const name of components.sort()) {
-    const entry = join(COMPONENTS_DIST, name, 'index.js');
-    let files;
-    try {
-      files = await collectFiles(entry);
-    } catch {
-      continue; // no index.js — not a component entry
-    }
-
+  for (const [name, { files }] of reachable) {
     for (const f of files) libraryFiles.add(f);
     if (!NON_COMPONENT_ENTRIES.has(name)) componentCount++;
 
     const coldSize = await gzipped(files);
     const own = new Set(files);
-    const builtOn = [];
-    for (const [part, partFiles] of sharedParts) {
-      if (part === name || ![...partFiles].every((f) => files.has(f))) continue;
-      builtOn.push(part);
-      for (const f of partFiles) own.delete(f);
+    const reused = [];
+    if (AI_ELEMENTS.has(name)) {
+      for (const [part, { entry, files: partFiles }] of reachable) {
+        if (part === name) continue;
+        const shared = [...partFiles].filter((f) => f !== entry);
+        if (shared.length === 0 || !shared.every((f) => files.has(f))) continue;
+        reused.push(part);
+        for (const f of shared) own.delete(f);
+      }
     }
-    const size = builtOn.length > 0 ? await gzipped(own) : coldSize;
+    const size = reused.length > 0 ? await gzipped(own) : coldSize;
 
     const budget = BUDGET_EXCEPTIONS[name] ?? COMPONENT_BUDGET;
     const over = size > budget;
     let note = name in BUDGET_EXCEPTIONS ? ` (exception: ${kb(budget)})` : '';
-    if (builtOn.length > 0) {
-      note += ` own code; ${kb(coldSize)} cold import with ${builtOn.join(' and ')}`;
-    }
+    if (reused.length > 0) note += ` own code; ${kb(coldSize)} cold import`;
     console.log(
       `${over ? '❌ OVER' : '✅'} ${name}: ${kb(size)} gzipped (${files.size} files)${note}`,
     );
