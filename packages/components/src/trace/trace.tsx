@@ -12,7 +12,7 @@ import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-type TraceStatus = 'pending' | 'running' | 'done' | 'error';
+type TraceStatus = 'pending' | 'running' | 'done' | 'error' | 'skipped';
 
 type TraceLabels = Partial<Record<TraceStatus, string>>;
 
@@ -77,6 +77,7 @@ const defaultLabels: Record<TraceStatus, string> = {
   running: 'Running',
   done: 'Done',
   error: 'Error',
+  skipped: 'Skipped',
 };
 
 function StatusLabel({ status, labels }: TraceStatusProps) {
@@ -135,6 +136,7 @@ function TraceIcon({ children, sx: overrideSx, ...props }: TraceIconProps) {
           <path d="M21 12a9 9 0 1 1-6.219-8.56" className={glyph(styles.glyphRunning)} />
           <path d={`${CIRCLE}m5.5 0 2.5 2.5 5-5`} className={glyph(styles.glyphDone)} />
           <path d={`${CIRCLE}M12 8v4.5M12 16h.01`} className={glyph(styles.glyphError)} />
+          <path d={`${CIRCLE}M5.64 5.64l12.72 12.72`} className={glyph(styles.glyphSkipped)} />
         </svg>
       )}
     </span>

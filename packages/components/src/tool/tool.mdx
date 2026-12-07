@@ -1,0 +1,202 @@
+---
+title: Tool
+description: One tool call of an AI agent, from the streamed input to the result, on a Trace line that opens.
+source: packages/components/src/tool
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Tool } from '@matixui/components/tool';
+```
+
+## Usage
+
+A tool call is a Trace line with a panel. The header shows the tool name and the state. The panel shows the parameters and the result.
+
+```tsx live=default
+<Tool.Root state="output-available">
+  <Tool.Header name="get_weather" />
+  <Tool.Content>
+    <Tool.Input input={{ city: 'Lisbon', days: 3 }} />
+    <Tool.Output output={{ high: 21, low: 14, sky: 'sunny' }} />
+  </Tool.Content>
+</Tool.Root>
+```
+
+## Anatomy
+
+```tsx
+<Tool.Root state="output-available">
+  <Tool.Header name="get_weather" />
+  <Tool.Content>
+    <Tool.Input />
+    <Tool.Output />
+  </Tool.Content>
+</Tool.Root>
+```
+
+- `Tool.Root` holds the state and the open state.
+- `Tool.Header` is a `Trace.Trigger`: an icon, the name, the state text, and a chevron.
+- `Tool.Content` is the panel. It indents its parts under the icon, as `Trace.Content` does.
+- `Tool.Input` shows the parameters, and `Tool.Output` shows the result or the error.
+
+## States
+
+`state` on the root moves through six values. Each one has a Trace status, an icon, and a state text. The text says the state, so the state does not depend on color.
+
+| `state`              | Text           | Trace status |
+| -------------------- | -------------- | ------------ |
+| `input-streaming`    | Preparing      | `running`    |
+| `input-available`    | Running        | `running`    |
+| `approval-requested` | Needs approval | `pending`    |
+| `output-available`   | Completed      | `done`       |
+| `output-error`       | Failed         | `error`      |
+| `output-denied`      | Denied         | `skipped`    |
+
+```tsx live=states
+<Tool.Root state="input-streaming">
+  <Tool.Header name="search_flights" />
+</Tool.Root>
+```
+
+While the state is `input-streaming` or `input-available`, the name shimmers. Set `labels` to translate the state text: `labels={{ 'output-available': 'Fertig' }}`.
+
+## Open State
+
+The panel is closed by default. `defaultOpen` opens it at first, and `open` with `onOpenChange` controls it.
+
+- An approval request opens the panel, at mount and when the state changes to `approval-requested`. The approve and deny buttons usually sit in the panel, so a closed panel would hide the question.
+- An error does not open the panel. The header already says "Failed" in the danger color, and a thread with retried calls stays calm. Pass `defaultOpen` to show the error at once.
+
+## Title
+
+`name` shows the tool name in a code style. To show a title for people, pass `title`. It replaces the name.
+
+```tsx live=title
+<Tool.Root state="output-available">
+  <Tool.Header name="web_search" title="Searched the web" />
+</Tool.Root>
+```
+
+## Input and Output
+
+`Tool.Input` takes `input`, and `Tool.Output` takes `output`. An object shows as formatted JSON in a small `CodeBlock`, and a string shows as it is. A value taller than 320 pixels scrolls; set `maxHeight` to change the limit.
+
+The format never throws. A circular reference shows as `"[Circular]"`, a `BigInt` as `"10n"`, a `Map` as an object, a `Set` as an array, and an `Error` as its name and message.
+
+A part with no value renders nothing. So you can render both parts in every state.
+
+## Error
+
+While the state is `output-error`, `Tool.Output` shows `errorText` in the danger style, under the label "Error", in place of the result.
+
+```tsx live=error
+<Tool.Root state="output-error" defaultOpen>
+  <Tool.Header name="get_weather" />
+  <Tool.Content>
+    <Tool.Input input={{ city: 'Atlantis' }} />
+    <Tool.Output errorText="No city with this name." />
+  </Tool.Content>
+</Tool.Root>
+```
+
+## Custom Output
+
+Pass children to `Tool.Output` to show the result in your own view.
+
+```tsx live=custom-output
+<Tool.Output>
+  <Card.Root>…</Card.Root>
+</Tool.Output>
+```
+
+## Status Changes
+
+Change `state` as the call moves on. The icon cross-fades, and the panel keeps its parts.
+
+```tsx live=live
+<Tool.Root state={state}>
+  <Tool.Header name="search_flights" />
+  <Tool.Content>
+    <Tool.Input input={input} />
+    <Tool.Output output={output} />
+  </Tool.Content>
+</Tool.Root>
+```
+
+## Approval
+
+Put a `Confirmation` in `Tool.Content` to ask before the tool runs. Set the tool state to `approval-requested`, then move it on after the decision: `input-available` and `output-available` after "Approve", `output-denied` after "Deny".
+
+```tsx live=approval
+<Tool.Root state={state}>
+  <Tool.Header name="delete_files" />
+  <Tool.Content>
+    <Tool.Input input={{ paths: ['build/'] }} />
+    <Confirmation.Root state={decision}>…</Confirmation.Root>
+    <Tool.Output output={output} />
+  </Tool.Content>
+</Tool.Root>
+```
+
+## In a Trace
+
+A tool call is often one step of many. Put `Tool.Root` in a `Trace.Root` with `role="listitem"`, next to `Trace.Line` steps.
+
+```tsx
+<Trace.Root>
+  <Trace.Line status="done">…</Trace.Line>
+  <Tool.Root state="output-available" role="listitem">
+    …
+  </Tool.Root>
+</Trace.Root>
+```
+
+## Server Components
+
+`Tool` is a client component. In a Server Component, import the named parts. Each `Tool.<Part>` is also exported as `Tool<Part>`.
+
+```tsx
+import { ToolRoot, ToolHeader, ToolContent, ToolInput, ToolOutput } from '@matixui/components/tool';
+```
+
+## Accessibility
+
+- `Tool.Header` is a button with `aria-expanded`. `Enter` and `Space` open and close the panel.
+- The name of the button starts with the state, for example "Completed, get_weather". The visible state text is hidden from assistive technology, so a screen reader does not read it twice.
+- The icon is hidden from assistive technology.
+- The code views of `Tool.Input` and `Tool.Output` are regions named by their labels, for example "Parameters". A region takes focus, so a keyboard user can scroll it.
+- Each part reads the state of the nearest `Tool.Root`. A tool in the output of another tool shows its own state.
+- If the user prefers reduced motion, the name does not shimmer and the icon changes with no transition.
+
+## API Reference
+
+| Component      | Prop           | Type                                 | Default        | Description                                                 |
+| -------------- | -------------- | ------------------------------------ | -------------- | ----------------------------------------------------------- |
+| `Tool.Root`    | `state`        | `ToolState`                          | —              | Where the call is. Sets `data-state` on the root and header |
+| `Tool.Root`    | `defaultOpen`  | `boolean`                            | `false`        | Whether the panel is open at first (uncontrolled)           |
+| `Tool.Root`    | `open`         | `boolean`                            | —              | Open state (controlled)                                     |
+| `Tool.Root`    | `onOpenChange` | `(open: boolean) => void`            | —              | Called when the open state changes                          |
+| `Tool.Root`    | `sx`           | `StyleXStyles`                       | —              | StyleX style override                                       |
+| `Tool.Header`  | `name`         | `string`                             | —              | The tool name, in a code style                              |
+| `Tool.Header`  | `title`        | `ReactNode`                          | —              | A title for people, in place of the name                    |
+| `Tool.Header`  | `labels`       | `Partial<Record<ToolState, string>>` | —              | Replaces the state text                                     |
+| `Tool.Header`  | `icon`         | `ReactNode`                          | —              | Replaces the default icon for each state                    |
+| `Tool.Header`  | `sx`           | `StyleXStyles`                       | —              | StyleX style override                                       |
+| `Tool.Content` | `keepMounted`  | `boolean`                            | `false`        | Keeps the parts in the DOM while the panel is closed        |
+| `Tool.Content` | `sx`           | `StyleXStyles`                       | —              | StyleX style override                                       |
+| `Tool.Input`   | `input`        | `unknown`                            | —              | The arguments                                               |
+| `Tool.Input`   | `label`        | `ReactNode`                          | `'Parameters'` | The text above the arguments                                |
+| `Tool.Input`   | `maxHeight`    | `number \| string`                   | `320`          | The code view scrolls above this height                     |
+| `Tool.Input`   | `sx`           | `StyleXStyles`                       | —              | StyleX style override                                       |
+| `Tool.Output`  | `output`       | `unknown`                            | —              | The result                                                  |
+| `Tool.Output`  | `children`     | `ReactNode`                          | —              | A custom view of the result, in place of `output`           |
+| `Tool.Output`  | `errorText`    | `ReactNode`                          | —              | Shown in the danger style while the state is `output-error` |
+| `Tool.Output`  | `label`        | `ReactNode`                          | `'Result'`     | The text above the result                                   |
+| `Tool.Output`  | `errorLabel`   | `ReactNode`                          | `'Error'`      | The text above the error                                    |
+| `Tool.Output`  | `maxHeight`    | `number \| string`                   | `320`          | The code view scrolls above this height                     |
+| `Tool.Output`  | `sx`           | `StyleXStyles`                       | —              | StyleX style override                                       |
+
+`ToolState` is `'input-streaming' | 'input-available' | 'approval-requested' | 'output-available' | 'output-error' | 'output-denied'`. Each part forwards all other props to its element. `Tool.Root`, `Tool.Header`, and `Tool.Content` forward them to the `Collapsible` parts.

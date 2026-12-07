@@ -137,6 +137,8 @@ const CATEGORY_MAP: Record<string, string> = {
   'code-block': 'AI Elements',
   shimmer: 'AI Elements',
   trace: 'AI Elements',
+  tool: 'AI Elements',
+  confirmation: 'AI Elements',
   reasoning: 'AI Elements',
   sources: 'AI Elements',
   'chain-of-thought': 'AI Elements',

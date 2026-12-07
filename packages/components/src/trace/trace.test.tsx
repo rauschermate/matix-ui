@@ -91,6 +91,23 @@ describe('Trace', () => {
     expect(item).not.toHaveAttribute('data-status');
   });
 
+  it('announces a skipped step and shows its own glyph', async () => {
+    const trace = await rules();
+    render(
+      <Trace.Root>
+        <Trace.Line status="skipped">
+          <Trace.Icon />
+          <Trace.Title>Delete the old build</Trace.Title>
+        </Trace.Line>
+      </Trace.Root>,
+    );
+    const item = screen.getByRole('listitem');
+    expect(item).toHaveTextContent(/^Skipped,\s?Delete the old build$/);
+    expect(item).toHaveAttribute('data-status', 'skipped');
+    const glyphs = [...item.querySelectorAll('path')].map((path) => rulesFor(path, trace));
+    expect(glyphs.filter((css) => css.includes('[data-status="skipped"]'))).toHaveLength(1);
+  });
+
   it('replaces the status text with `labels`', () => {
     render(
       <Trace.Root>
