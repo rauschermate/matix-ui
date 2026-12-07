@@ -1,0 +1,152 @@
+---
+title: Task
+description: The work of an agent, one line for each step, with file names inline. Lines enter as the work happens.
+source: packages/components/src/task
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Task } from '@matixui/components/task';
+```
+
+## Usage
+
+Put the title in `Task.Trigger` and one `Task.Item` for each piece of work. Add an item when the agent starts a new step, and change its `status` when the step ends. The demo adds an item every 1.4 seconds.
+
+```tsx live=default
+<Task.Root status="running">
+  <Task.Trigger title="Moving the chat page" />
+  <Task.Content>
+    <Task.Item status="done">
+      Read <Task.ItemFile>package.json</Task.ItemFile>
+    </Task.Item>
+    <Task.Item status="running">Searching for “useChat”</Task.Item>
+  </Task.Content>
+</Task.Root>
+```
+
+## Anatomy
+
+```tsx
+<Task.Root>
+  <Task.Trigger />
+  <Task.Content>
+    <Task.Item>
+      <Task.ItemFile />
+    </Task.Item>
+  </Task.Content>
+</Task.Root>
+```
+
+- `Task.Root` holds the status and the open state.
+- `Task.Trigger` is the title row. It opens and closes the panel.
+- `Task.Content` is the list of items.
+- `Task.Item` is one line of work: an icon and the text.
+- `Task.ItemFile` is a file name in a code style, with an icon, inside the text of an item.
+
+Task builds on [Trace](/docs/trace): the trigger is a `Trace.Trigger`, the content is a `Trace.Content`, and each item is a `Trace.Line`.
+
+## Status
+
+`status` on the root takes `pending`, `running`, `done`, or `error`. The trigger shows it: a pending task is dim, a running task turns and its title shimmers, a done task shows a check, and a failed task shows the danger color. A task without `status` is neutral.
+
+```tsx live=states
+<Task.Root status="pending">
+  <Task.Trigger title="Update the docs" />
+</Task.Root>
+```
+
+Each item takes its own `status` with the same values. An item without `status` shows a dot.
+
+## Open State
+
+- A running task opens its panel, at mount and when the status changes to `running`. So the reader sees the work as it happens.
+- The panel stays open after the task ends. The reader closes it.
+- A task that is not running is closed at first. `defaultOpen` opens it, and `defaultOpen={false}` keeps a running task closed.
+- `open` with `onOpenChange` controls it.
+
+## Items That Arrive
+
+An item that joins an open list fades in and moves up 4 pixels in 200 milliseconds. The items that are in the list when it mounts, or when the panel opens, do not move. So a task that renders ten finished items shows them at once.
+
+If the user prefers reduced motion, a new item only fades in.
+
+## Error
+
+Set `status="error"` on the root and on the item that failed. Put the cause in the text of the item, so the error does not depend on color.
+
+```tsx live=error
+<Task.Root status="error" defaultOpen>
+  <Task.Trigger title="Could not run the migration" />
+  <Task.Content>
+    <Task.Item status="done">Created the migration “add_user_roles”</Task.Item>
+    <Task.Item status="error">
+      Ran <Task.ItemFile>prisma migrate dev</Task.ItemFile>: the database is not reachable
+    </Task.Item>
+  </Task.Content>
+</Task.Root>
+```
+
+## File Names
+
+`Task.ItemFile` shows a file name or a path in a code style, with a file icon. Pass `icon` to show the icon of the file type. A long path wraps.
+
+```tsx
+<Task.Item status="done">
+  Read <Task.ItemFile icon={<FileJson size="1em" />}>package.json</Task.ItemFile>
+</Task.Item>
+```
+
+## Custom Icon
+
+`icon` on the trigger or on an item replaces the default icon for each status. The icon takes the status color. Size it to `1em`.
+
+## Server Components
+
+`Task` is a client component. In a Server Component, import the named parts. Each `Task.<Part>` is also exported as `Task<Part>`.
+
+```tsx
+import {
+  TaskRoot,
+  TaskTrigger,
+  TaskContent,
+  TaskItem,
+  TaskItemFile,
+} from '@matixui/components/task';
+```
+
+## Accessibility
+
+- `Task.Trigger` is a button with `aria-expanded`. `Enter` and `Space` open and close the panel.
+- The name of the button starts with the status, for example "Running, Moving the chat page". Each item starts with hidden text in the same way. Set `labels` to translate it: `labels={{ running: 'Läuft' }}`.
+- `Task.Content` has `role="list"`, and each item has `role="listitem"`. A standalone task is not a list item.
+- The icons are hidden from assistive technology.
+- If the user prefers reduced motion, the title does not shimmer, the panel opens with no transition, and a new item only fades in.
+
+## API Reference
+
+| Component       | Prop           | Type                                          | Default                | Description                                            |
+| --------------- | -------------- | --------------------------------------------- | ---------------------- | ------------------------------------------------------ |
+| `Task.Root`     | `status`       | `'pending' \| 'running' \| 'done' \| 'error'` | —                      | The state of the task. `running` opens the panel       |
+| `Task.Root`     | `defaultOpen`  | `boolean`                                     | `status === 'running'` | Whether the panel is open at first (uncontrolled)      |
+| `Task.Root`     | `open`         | `boolean`                                     | —                      | Open state (controlled)                                |
+| `Task.Root`     | `onOpenChange` | `(open: boolean) => void`                     | —                      | Called when the open state changes                     |
+| `Task.Root`     | `sx`           | `StyleXStyles`                                | —                      | StyleX style override                                  |
+| `Task.Trigger`  | `title`        | `ReactNode`                                   | —                      | What the task does. Children work too                  |
+| `Task.Trigger`  | `labels`       | `Partial<Record<TaskStatus, string>>`         | —                      | Replaces the status text that screen readers announce  |
+| `Task.Trigger`  | `icon`         | `ReactNode`                                   | —                      | A custom icon in place of the default icon             |
+| `Task.Trigger`  | `sx`           | `StyleXStyles`                                | —                      | StyleX style override                                  |
+| `Task.Content`  | `keepMounted`  | `boolean`                                     | `false`                | Keeps the items in the DOM while the panel is closed   |
+| `Task.Content`  | `sx`           | `StyleXStyles`                                | —                      | StyleX style override                                  |
+| `Task.Item`     | `status`       | `TaskStatus`                                  | —                      | The state of the item. Without it, the item is neutral |
+| `Task.Item`     | `labels`       | `Partial<Record<TaskStatus, string>>`         | —                      | Replaces the status text that screen readers announce  |
+| `Task.Item`     | `icon`         | `ReactNode`                                   | —                      | A custom icon in place of the default icon             |
+| `Task.Item`     | `children`     | `ReactNode`                                   | —                      | The text. It can hold a `Task.ItemFile`                |
+| `Task.Item`     | `sx`           | `StyleXStyles`                                | —                      | StyleX style override                                  |
+| `Task.ItemFile` | `icon`         | `ReactNode`                                   | a file                 | The icon before the name                               |
+| `Task.ItemFile` | `children`     | `ReactNode`                                   | —                      | The file name or path                                  |
+| `Task.ItemFile` | `sx`           | `StyleXStyles`                                | —                      | StyleX style override                                  |
+
+`TaskStatus` is `'pending' | 'running' | 'done' | 'error'`. Each part forwards all other props to its element.

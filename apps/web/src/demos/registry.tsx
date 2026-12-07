@@ -349,6 +349,20 @@ import {
   ToolTitleCode,
 } from './tool.code';
 
+// ── Terminal ────────────────────────────────────────────────────────────────
+import { TerminalDefault, TerminalError, TerminalLong } from './terminal';
+import { TerminalDefaultCode, TerminalErrorCode, TerminalLongCode } from './terminal.code';
+// ── Stack Trace ─────────────────────────────────────────────────────────────
+import { StackTraceBrowser, StackTraceDefault } from './stack-trace';
+import { StackTraceBrowserCode, StackTraceDefaultCode } from './stack-trace.code';
+// ── Test Results ────────────────────────────────────────────────────────────
+import { TestResultsDefault, TestResultsFailing, TestResultsRunning } from './test-results';
+import {
+  TestResultsDefaultCode,
+  TestResultsFailingCode,
+  TestResultsRunningCode,
+} from './test-results.code';
+
 // ── Confirmation ────────────────────────────────────────────────────────────
 import { ConfirmationDefault } from './confirmation';
 import { ConfirmationDefaultCode } from './confirmation.code';
@@ -389,6 +403,38 @@ import { InlineCitationDefaultCode, InlineCitationNumbersCode } from './inline-c
 // ── Context ─────────────────────────────────────────────────────────────────
 import { ContextDefault, ContextLevels, ContextToolbar } from './context';
 import { ContextDefaultCode, ContextLevelsCode, ContextToolbarCode } from './context.code';
+// ── File Tree ───────────────────────────────────────────────────────────────
+import { FileTreeControlled, FileTreeDefault, FileTreeRtl, FileTreeWithCode } from './file-tree';
+import {
+  FileTreeControlledCode,
+  FileTreeDefaultCode,
+  FileTreeRtlCode,
+  FileTreeWithCodeCode,
+} from './file-tree.code';
+
+// ── Checkpoint ──────────────────────────────────────────────────────────────
+import { CheckpointDefault, CheckpointThread } from './checkpoint';
+import { CheckpointDefaultCode, CheckpointThreadCode } from './checkpoint.code';
+
+// ── Subagent ────────────────────────────────────────────────────────────────
+import { SubagentDefault, SubagentError, SubagentLive, SubagentWithTools } from './subagent';
+import {
+  SubagentDefaultCode,
+  SubagentErrorCode,
+  SubagentLiveCode,
+  SubagentWithToolsCode,
+} from './subagent.code';
+// ── Task ────────────────────────────────────────────────────────────────────
+import { TaskDefault, TaskError, TaskStates } from './task';
+import { TaskDefaultCode, TaskErrorCode, TaskStatesCode } from './task.code';
+
+// ── Plan ────────────────────────────────────────────────────────────────────
+import { PlanDefault, PlanLabels, PlanStates, PlanStreaming } from './plan';
+import { PlanDefaultCode, PlanLabelsCode, PlanStatesCode, PlanStreamingCode } from './plan.code';
+
+// ── Queue ───────────────────────────────────────────────────────────────────
+import { QueueDefault, QueueStatusChange } from './queue';
+import { QueueDefaultCode, QueueStatusChangeCode } from './queue.code';
 
 // ── Alert Banner ────────────────────────────────────────────────────────────
 import { AlertBannerDefault } from './alert-banner';
@@ -992,6 +1038,40 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'live', title: 'Status Changes', component: ToolLive, code: ToolLiveCode },
     { name: 'approval', title: 'Approval', component: ToolApproval, code: ToolApprovalCode },
   ],
+  terminal: [
+    { name: 'default', title: 'Usage', component: TerminalDefault, code: TerminalDefaultCode },
+    { name: 'error', title: 'Exit Code', component: TerminalError, code: TerminalErrorCode },
+    { name: 'long', title: 'Long Output', component: TerminalLong, code: TerminalLongCode },
+  ],
+  'stack-trace': [
+    { name: 'default', title: 'Usage', component: StackTraceDefault, code: StackTraceDefaultCode },
+    {
+      name: 'browser',
+      title: 'Browser Formats',
+      component: StackTraceBrowser,
+      code: StackTraceBrowserCode,
+    },
+  ],
+  'test-results': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: TestResultsDefault,
+      code: TestResultsDefaultCode,
+    },
+    {
+      name: 'failing',
+      title: 'Failures',
+      component: TestResultsFailing,
+      code: TestResultsFailingCode,
+    },
+    {
+      name: 'running',
+      title: 'Run in Progress',
+      component: TestResultsRunning,
+      code: TestResultsRunningCode,
+    },
+  ],
   confirmation: [
     {
       name: 'default',
@@ -1059,6 +1139,62 @@ export const demoRegistry: Record<string, Demo[]> = {
       title: 'Custom Icon',
       component: ChainOfThoughtCustomIcon,
       code: ChainOfThoughtCustomIconCode,
+    },
+  ],
+  'file-tree': [
+    { name: 'default', title: 'Usage', component: FileTreeDefault, code: FileTreeDefaultCode },
+    {
+      name: 'controlled',
+      title: 'Controlled',
+      component: FileTreeControlled,
+      code: FileTreeControlledCode,
+    },
+    {
+      name: 'code',
+      title: 'With a Code Block',
+      component: FileTreeWithCode,
+      code: FileTreeWithCodeCode,
+    },
+    { name: 'rtl', title: 'Right to left', component: FileTreeRtl, code: FileTreeRtlCode },
+  ],
+  checkpoint: [
+    { name: 'default', title: 'Usage', component: CheckpointDefault, code: CheckpointDefaultCode },
+    {
+      name: 'thread',
+      title: 'In a Thread',
+      component: CheckpointThread,
+      code: CheckpointThreadCode,
+    },
+  ],
+  subagent: [
+    { name: 'default', title: 'Usage', component: SubagentDefault, code: SubagentDefaultCode },
+    { name: 'live', title: 'Live Run', component: SubagentLive, code: SubagentLiveCode },
+    {
+      name: 'tools',
+      title: 'Tool Calls',
+      component: SubagentWithTools,
+      code: SubagentWithToolsCode,
+    },
+    { name: 'error', title: 'Error', component: SubagentError, code: SubagentErrorCode },
+  ],
+  task: [
+    { name: 'default', title: 'Usage', component: TaskDefault, code: TaskDefaultCode },
+    { name: 'states', title: 'Status', component: TaskStates, code: TaskStatesCode },
+    { name: 'error', title: 'Error', component: TaskError, code: TaskErrorCode },
+  ],
+  plan: [
+    { name: 'default', title: 'Usage', component: PlanDefault, code: PlanDefaultCode },
+    { name: 'streaming', title: 'Streaming', component: PlanStreaming, code: PlanStreamingCode },
+    { name: 'states', title: 'Step Status', component: PlanStates, code: PlanStatesCode },
+    { name: 'labels', title: 'Labels', component: PlanLabels, code: PlanLabelsCode },
+  ],
+  queue: [
+    { name: 'default', title: 'Usage', component: QueueDefault, code: QueueDefaultCode },
+    {
+      name: 'status-change',
+      title: 'Status Changes',
+      component: QueueStatusChange,
+      code: QueueStatusChangeCode,
     },
   ],
   table: [
