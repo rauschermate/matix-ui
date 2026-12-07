@@ -140,6 +140,7 @@ const CATEGORY_MAP: Record<string, string> = {
   'prompt-input': 'AI Elements',
   suggestion: 'AI Elements',
   trace: 'AI Elements',
+  chat: 'AI Elements',
   message: 'AI Elements',
   tool: 'AI Elements',
   confirmation: 'AI Elements',

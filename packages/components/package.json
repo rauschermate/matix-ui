@@ -287,6 +287,11 @@
       "import": "./dist/trace/index.js",
       "default": "./dist/trace/index.js"
     },
+    "./chat": {
+      "types": "./dist/chat/index.d.ts",
+      "import": "./dist/chat/index.js",
+      "default": "./dist/chat/index.js"
+    },
     "./message": {
       "types": "./dist/message/index.d.ts",
       "import": "./dist/message/index.js",

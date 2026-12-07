@@ -197,6 +197,21 @@ export const TraceBody: typeof Trace.Body = Trace.Body;
 export const TraceCollapsible: typeof Trace.Collapsible = Trace.Collapsible;
 export const TraceTrigger: typeof Trace.Trigger = Trace.Trigger;
 export const TraceContent: typeof Trace.Content = Trace.Content;
+import { Chat } from './chat/chat';
+export { Chat };
+export type {
+  ChatActions,
+  ChatRootProps,
+  ChatContentProps,
+  ChatEmptyStateProps,
+  ChatScrollButtonProps,
+} from './chat/chat';
+export const ChatRoot: typeof Chat.Root = Chat.Root;
+export const ChatViewport: typeof Chat.Viewport = Chat.Viewport;
+export const ChatContent: typeof Chat.Content = Chat.Content;
+export const ChatItem: typeof Chat.Item = Chat.Item;
+export const ChatEmptyState: typeof Chat.EmptyState = Chat.EmptyState;
+export const ChatScrollButton: typeof Chat.ScrollButton = Chat.ScrollButton;
 import { Message } from './message/message';
 export { Message };
 export type { MessageFrom, MessageRootProps, MessageAvatarProps } from './message/message';
