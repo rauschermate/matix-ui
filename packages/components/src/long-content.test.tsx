@@ -5,6 +5,7 @@ import { AlertBanner } from './alert-banner';
 import { AlertDialog } from './alert-dialog';
 import { Card } from './card';
 import { Checkbox } from './checkbox';
+import { CodeBlock } from './code-block';
 import { Dialog } from './dialog';
 import { Drawer } from './drawer';
 import { Field } from './field';
@@ -52,6 +53,23 @@ describe('long content', () => {
       expect(rulesFor(screen.getByText(text), rules), text).toContain(WRAP);
     }
     expect(rulesFor(screen.getByText('Error').closest('[id]')!, rules)).toContain(WRAP);
+  });
+
+  it('wraps CodeBlock lines on request and truncates a long title', async () => {
+    const rules = await stylexRules(styleFile('code-block'));
+    render(
+      <CodeBlock.Root>
+        <CodeBlock.Header>
+          <CodeBlock.Title>Title</CodeBlock.Title>
+        </CodeBlock.Header>
+        <CodeBlock.Content wrap>{'x'}</CodeBlock.Content>
+      </CodeBlock.Root>,
+    );
+    const title = rulesFor(screen.getByText('Title'), rules);
+    expect(title).toContain('min-width:0');
+    expect(title).toContain('text-overflow:ellipsis');
+    expect(rulesFor(screen.getByText('x').closest('pre')!, rules)).toContain(WRAP);
+    expect(rulesFor(screen.getByText('x'), rules)).toContain('min-width:0');
   });
 
   it('wraps toggle labels and lets them shrink', async () => {

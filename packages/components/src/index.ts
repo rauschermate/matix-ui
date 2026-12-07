@@ -43,6 +43,22 @@ export { useRowSelection } from './row-selection';
 export type { SelectionMode, UseRowSelectionOptions, UseRowSelectionResult } from './row-selection';
 export { Kbd } from './kbd';
 export { Code } from './code';
+import { CodeBlock } from './code-block/code-block';
+export { CodeBlock };
+export const CodeBlockRoot: typeof CodeBlock.Root = CodeBlock.Root;
+export const CodeBlockHeader: typeof CodeBlock.Header = CodeBlock.Header;
+export const CodeBlockTitle: typeof CodeBlock.Title = CodeBlock.Title;
+export const CodeBlockActions: typeof CodeBlock.Actions = CodeBlock.Actions;
+export const CodeBlockCopyButton: typeof CodeBlock.CopyButton = CodeBlock.CopyButton;
+export const CodeBlockContent: typeof CodeBlock.Content = CodeBlock.Content;
+export const CodeBlockLine: typeof CodeBlock.Line = CodeBlock.Line;
+export type {
+  CodeBlockSize,
+  CodeBlockLineVariant,
+  CodeBlockRootProps,
+  CodeBlockContentProps,
+  CodeBlockLineProps,
+} from './code-block';
 
 // Priority 3 — Overlay & Navigation
 export { Calendar } from './calendar';
