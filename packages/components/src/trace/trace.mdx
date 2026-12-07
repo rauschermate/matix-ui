@@ -72,7 +72,7 @@ Each status has its own icon. `pending` is dim, `running` turns and shimmers, an
 </Trace.Root>
 ```
 
-A line without `status` is neutral and shows a dot.
+A line without `status` is neutral and shows a dot. `skipped` marks a step that did not run, for example a tool that the user denied. It shows a crossed circle and a dim title.
 
 ## Summary
 
@@ -194,25 +194,25 @@ import { TraceRoot, TraceLine, TraceIcon, TraceTitle } from '@matixui/components
 
 ## API Reference
 
-| Component           | Prop           | Type                                          | Default | Description                                                |
-| ------------------- | -------------- | --------------------------------------------- | ------- | ---------------------------------------------------------- |
-| `Trace.Root`        | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
-| `Trace.Line`        | `status`       | `'pending' \| 'running' \| 'done' \| 'error'` | —       | The state of the step. Without it, the line is neutral     |
-| `Trace.Line`        | `labels`       | `Partial<Record<TraceStatus, string>>`        | —       | Replaces the status text that screen readers announce      |
-| `Trace.Line`        | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
-| `Trace.Icon`        | `children`     | `ReactNode`                                   | —       | A custom icon in place of the default icon for each status |
-| `Trace.Icon`        | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
-| `Trace.Title`       | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
-| `Trace.Description` | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
-| `Trace.Collapsible` | `defaultOpen`  | `boolean`                                     | `false` | Whether the panel is open at first (uncontrolled)          |
-| `Trace.Collapsible` | `open`         | `boolean`                                     | —       | Open state (controlled)                                    |
-| `Trace.Collapsible` | `onOpenChange` | `(open: boolean) => void`                     | —       | Called when the open state changes                         |
-| `Trace.Collapsible` | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
-| `Trace.Trigger`     | `status`       | `'pending' \| 'running' \| 'done' \| 'error'` | —       | The state of the step. Without it, the row is neutral      |
-| `Trace.Trigger`     | `labels`       | `Partial<Record<TraceStatus, string>>`        | —       | Replaces the status text that screen readers announce      |
-| `Trace.Trigger`     | `icons`        | `{ indicator?: ReactNode }`                   | —       | Replaces the chevron                                       |
-| `Trace.Trigger`     | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
-| `Trace.Content`     | `keepMounted`  | `boolean`                                     | `false` | Keeps the lines in the DOM while the panel is closed       |
-| `Trace.Content`     | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+| Component           | Prop           | Type                                                       | Default | Description                                                |
+| ------------------- | -------------- | ---------------------------------------------------------- | ------- | ---------------------------------------------------------- |
+| `Trace.Root`        | `sx`           | `StyleXStyles`                                             | —       | StyleX style override                                      |
+| `Trace.Line`        | `status`       | `'pending' \| 'running' \| 'done' \| 'error' \| 'skipped'` | —       | The state of the step. Without it, the line is neutral     |
+| `Trace.Line`        | `labels`       | `Partial<Record<TraceStatus, string>>`                     | —       | Replaces the status text that screen readers announce      |
+| `Trace.Line`        | `sx`           | `StyleXStyles`                                             | —       | StyleX style override                                      |
+| `Trace.Icon`        | `children`     | `ReactNode`                                                | —       | A custom icon in place of the default icon for each status |
+| `Trace.Icon`        | `sx`           | `StyleXStyles`                                             | —       | StyleX style override                                      |
+| `Trace.Title`       | `sx`           | `StyleXStyles`                                             | —       | StyleX style override                                      |
+| `Trace.Description` | `sx`           | `StyleXStyles`                                             | —       | StyleX style override                                      |
+| `Trace.Collapsible` | `defaultOpen`  | `boolean`                                                  | `false` | Whether the panel is open at first (uncontrolled)          |
+| `Trace.Collapsible` | `open`         | `boolean`                                                  | —       | Open state (controlled)                                    |
+| `Trace.Collapsible` | `onOpenChange` | `(open: boolean) => void`                                  | —       | Called when the open state changes                         |
+| `Trace.Collapsible` | `sx`           | `StyleXStyles`                                             | —       | StyleX style override                                      |
+| `Trace.Trigger`     | `status`       | `'pending' \| 'running' \| 'done' \| 'error' \| 'skipped'` | —       | The state of the step. Without it, the row is neutral      |
+| `Trace.Trigger`     | `labels`       | `Partial<Record<TraceStatus, string>>`                     | —       | Replaces the status text that screen readers announce      |
+| `Trace.Trigger`     | `icons`        | `{ indicator?: ReactNode }`                                | —       | Replaces the chevron                                       |
+| `Trace.Trigger`     | `sx`           | `StyleXStyles`                                             | —       | StyleX style override                                      |
+| `Trace.Content`     | `keepMounted`  | `boolean`                                                  | `false` | Keeps the lines in the DOM while the panel is closed       |
+| `Trace.Content`     | `sx`           | `StyleXStyles`                                             | —       | StyleX style override                                      |
 
 Each part forwards all other props to its element. The collapsible parts forward them to the `Collapsible` parts.

@@ -139,6 +139,10 @@ export const styles = stylex.create({
     opacity: { default: 0, [stylex.when.ancestor('[data-status="error"]')]: 1 },
   },
 
+  glyphSkipped: {
+    opacity: { default: 0, [stylex.when.ancestor('[data-status="skipped"]')]: 1 },
+  },
+
   title: {
     gridColumn: 2,
     gridRow: 1,
@@ -149,6 +153,7 @@ export const styles = stylex.create({
       [stylex.when.ancestor('[data-status="pending"]')]: colors.fgMuted,
       [stylex.when.ancestor('[data-status="done"]')]: colors.fgSubtle,
       [stylex.when.ancestor('[data-status="error"]')]: colors.destructive,
+      [stylex.when.ancestor('[data-status="skipped"]')]: colors.fgMuted,
     },
   },
 
