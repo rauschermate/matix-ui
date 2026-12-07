@@ -15,6 +15,9 @@ import * as tabs from './tabs';
 import * as tool from './tool';
 import * as tooltip from './tooltip';
 import * as trace from './trace';
+import * as reasoning from './reasoning';
+import * as sources from './sources';
+import * as chainOfThought from './chain-of-thought';
 
 // RSC cannot dot into a client reference, so every part of a "use client"
 // compound needs its own export in both the component entry and the barrel.
@@ -34,6 +37,9 @@ const entries: [string, Record<string, unknown>][] = [
   ['Tool', tool],
   ['Tooltip', tooltip],
   ['Trace', trace],
+  ['Reasoning', reasoning],
+  ['Sources', sources],
+  ['ChainOfThought', chainOfThought],
 ];
 
 describe('named part exports', () => {

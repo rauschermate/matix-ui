@@ -1,0 +1,135 @@
+---
+title: Chain of Thought
+description: A summary line that opens into the steps of a model, with search results under a step.
+source: packages/components/src/chain-of-thought
+rsc: false
+---
+
+## Import
+
+```tsx
+import { ChainOfThought } from '@matixui/components/chain-of-thought';
+```
+
+## Usage
+
+Put the summary in `ChainOfThought.Header` and one `ChainOfThought.Step` for each step. Change `status` as the work moves on. The demo moves to the next step every 2 seconds.
+
+```tsx live=default
+<ChainOfThought.Root defaultOpen>
+  <ChainOfThought.Header status="active">Researching the Gulf Stream</ChainOfThought.Header>
+  <ChainOfThought.Content>
+    <ChainOfThought.Step status="complete" label="Searched the web" description="Found 4 results">
+      <ChainOfThought.SearchResults>
+        <ChainOfThought.SearchResult href="https://oceanservice.noaa.gov/facts/gulfstream.html" />…
+      </ChainOfThought.SearchResults>
+    </ChainOfThought.Step>
+    <ChainOfThought.Step status="active" label="Reading 4 sources" />
+    <ChainOfThought.Step status="pending" label="Writing the answer" />
+  </ChainOfThought.Content>
+</ChainOfThought.Root>
+```
+
+## Anatomy
+
+```tsx
+<ChainOfThought.Root>
+  <ChainOfThought.Header />
+  <ChainOfThought.Content>
+    <ChainOfThought.Step>
+      <ChainOfThought.SearchResults>
+        <ChainOfThought.SearchResult />
+      </ChainOfThought.SearchResults>
+    </ChainOfThought.Step>
+  </ChainOfThought.Content>
+</ChainOfThought.Root>
+```
+
+- `ChainOfThought.Root` holds the open state.
+- `ChainOfThought.Header` is the summary row. It opens and closes the panel.
+- `ChainOfThought.Content` is the list of steps.
+- `ChainOfThought.Step` is one step: an icon, a `label`, an optional `description`, and block content under them.
+- `ChainOfThought.SearchResults` is a row of results that wraps. Each `ChainOfThought.SearchResult` is a [Badge](/docs/badge).
+
+Chain of Thought builds on [Trace](/docs/trace): the header is a `Trace.Trigger`, each step is a `Trace.Line`, and the children of a step go in a `Trace.Body`.
+
+## Step Status
+
+`status` takes `pending`, `active`, or `complete`. A pending step is dim, an active step turns and shimmers, and a complete step shows a check. A step without `status` is neutral. The header takes the same statuses, so the summary can shimmer while the work runs.
+
+```tsx live=summary
+<ChainOfThought.Root>
+  <ChainOfThought.Header status="complete">Researched in 3 steps</ChainOfThought.Header>
+  <ChainOfThought.Content>
+    <ChainOfThought.Step status="complete" label="Searched the web" />…
+  </ChainOfThought.Content>
+</ChainOfThought.Root>
+```
+
+## Search Results
+
+Put `ChainOfThought.SearchResults` in a step. A result with `href` is a link that opens in a new tab. Without children, it shows the host name of `href`. A result without `href` is a plain badge. `icon` adds a favicon or an icon before the text.
+
+## Custom Icon
+
+`icon` on a step or on the header replaces the default icon for each status. The icon takes the status color. Size it to `1em`.
+
+```tsx live=custom-icon
+<ChainOfThought.Step
+  status="active"
+  icon={<FileText size="1em" />}
+  label="Reading the RAPID report"
+/>
+```
+
+## Server Components
+
+`ChainOfThought` is a client component. In a Server Component, import the named parts, for example `ChainOfThoughtRoot` and `ChainOfThoughtStep`.
+
+## Accessibility
+
+- `ChainOfThought.Header` is a button with `aria-expanded`.
+- `ChainOfThought.Content` has `role="list"`, and each step has `role="listitem"`. A screen reader announces the number of steps.
+- Each step and a header with `status` start with hidden text, for example "Done,". Set `labels` to translate it: `labels={{ pending: '…', active: '…', complete: '…' }}`.
+- A search result link has hidden text: "(opens in a new tab)". Set `labels={{ newTab: '…' }}` to translate it.
+- The icons are hidden from assistive technology.
+- If the user prefers reduced motion, the titles do not shimmer, and the panel opens and closes with no transition.
+
+## Keyboard
+
+| Key     | Action                                              |
+| ------- | --------------------------------------------------- |
+| `Tab`   | Moves focus to the header, then to each result link |
+| `Enter` | Opens or closes the panel, or opens the link        |
+| `Space` | Opens or closes the panel                           |
+
+## API Reference
+
+| Component                      | Prop           | Type                                                | Default              | Description                                            |
+| ------------------------------ | -------------- | --------------------------------------------------- | -------------------- | ------------------------------------------------------ |
+| `ChainOfThought.Root`          | `defaultOpen`  | `boolean`                                           | `false`              | Whether the panel is open at first (uncontrolled)      |
+| `ChainOfThought.Root`          | `open`         | `boolean`                                           | —                    | Open state (controlled)                                |
+| `ChainOfThought.Root`          | `onOpenChange` | `(open: boolean) => void`                           | —                    | Called when the open state changes                     |
+| `ChainOfThought.Root`          | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
+| `ChainOfThought.Header`        | `status`       | `'pending' \| 'active' \| 'complete'`               | —                    | The state of the work. Without it, the row is neutral  |
+| `ChainOfThought.Header`        | `labels`       | `Partial<Record<ChainOfThoughtStepStatus, string>>` | —                    | Replaces the status text that screen readers announce  |
+| `ChainOfThought.Header`        | `icon`         | `ReactNode`                                         | —                    | A custom icon in place of the default icon             |
+| `ChainOfThought.Header`        | `children`     | `ReactNode`                                         | `'Chain of thought'` | The summary                                            |
+| `ChainOfThought.Header`        | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
+| `ChainOfThought.Content`       | `keepMounted`  | `boolean`                                           | `false`              | Keeps the steps in the DOM while the panel is closed   |
+| `ChainOfThought.Content`       | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
+| `ChainOfThought.Step`          | `label`        | `ReactNode`                                         | —                    | What the step does (required)                          |
+| `ChainOfThought.Step`          | `status`       | `'pending' \| 'active' \| 'complete'`               | —                    | The state of the step. Without it, the step is neutral |
+| `ChainOfThought.Step`          | `description`  | `ReactNode`                                         | —                    | A line of detail under the label                       |
+| `ChainOfThought.Step`          | `icon`         | `ReactNode`                                         | —                    | A custom icon in place of the default icon             |
+| `ChainOfThought.Step`          | `labels`       | `Partial<Record<ChainOfThoughtStepStatus, string>>` | —                    | Replaces the status text that screen readers announce  |
+| `ChainOfThought.Step`          | `children`     | `ReactNode`                                         | —                    | Block content under the step, such as search results   |
+| `ChainOfThought.Step`          | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
+| `ChainOfThought.SearchResults` | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
+| `ChainOfThought.SearchResult`  | `href`         | `string`                                            | —                    | Makes the result a link that opens in a new tab        |
+| `ChainOfThought.SearchResult`  | `icon`         | `ReactNode`                                         | —                    | A favicon or an icon before the text                   |
+| `ChainOfThought.SearchResult`  | `children`     | `ReactNode`                                         | the host name        | The text of the result                                 |
+| `ChainOfThought.SearchResult`  | `labels`       | `{ newTab?: string }`                               | —                    | Replaces the hidden text "(opens in a new tab)"        |
+| `ChainOfThought.SearchResult`  | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override for the link or the badge        |
+
+`ChainOfThought.SearchResult` forwards all other props to the link, or to the badge without `href`. The other parts forward them to their element.

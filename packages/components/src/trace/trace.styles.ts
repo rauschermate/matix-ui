@@ -22,14 +22,18 @@ const spin = stylex.keyframes({
 });
 
 export const styles = stylex.create({
+  // Trace.Collapsible sets it too, so a collapsible looks the same outside a Trace.Root.
+  text: {
+    fontSize: fontSize.sm,
+    lineHeight: lineHeight.normal,
+    color: colors.fgBase,
+  },
+
   root: {
     display: 'flex',
     flexDirection: 'column',
     gap: spacing['1.5'],
     minWidth: 0,
-    fontSize: fontSize.sm,
-    lineHeight: lineHeight.normal,
-    color: colors.fgBase,
   },
 
   // Icon, title, chevron, then free space. The description spans the last
@@ -162,6 +166,12 @@ export const styles = stylex.create({
     minWidth: 0,
     overflowWrap: 'anywhere',
     color: colors.fgMuted,
+  },
+
+  body: {
+    gridColumn: '2 / -1',
+    minWidth: 0,
+    marginBlockStart: spacing['1'],
   },
 
   chevron: {

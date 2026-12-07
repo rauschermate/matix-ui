@@ -261,6 +261,7 @@ import { ShimmerDefaultCode, ShimmerDurationCode, ShimmerOnceCode } from './shim
 
 // ── Trace ───────────────────────────────────────────────────────────────────
 import {
+  TraceBody,
   TraceCustomIcon,
   TraceDefault,
   TraceError,
@@ -270,6 +271,7 @@ import {
   TraceSummary,
 } from './trace';
 import {
+  TraceBodyCode,
   TraceCustomIconCode,
   TraceDefaultCode,
   TraceErrorCode,
@@ -302,6 +304,35 @@ import {
 // ── Confirmation ────────────────────────────────────────────────────────────
 import { ConfirmationDefault } from './confirmation';
 import { ConfirmationDefaultCode } from './confirmation.code';
+// ── Reasoning ───────────────────────────────────────────────────────────────
+import {
+  ReasoningDefault,
+  ReasoningDuration,
+  ReasoningLabels,
+  ReasoningMaxHeight,
+} from './reasoning';
+import {
+  ReasoningDefaultCode,
+  ReasoningDurationCode,
+  ReasoningLabelsCode,
+  ReasoningMaxHeightCode,
+} from './reasoning.code';
+
+// ── Sources ─────────────────────────────────────────────────────────────────
+import { SourcesDefault, SourcesHost, SourcesIcons } from './sources';
+import { SourcesDefaultCode, SourcesHostCode, SourcesIconsCode } from './sources.code';
+
+// ── Chain of Thought ────────────────────────────────────────────────────────
+import {
+  ChainOfThoughtCustomIcon,
+  ChainOfThoughtDefault,
+  ChainOfThoughtSummary,
+} from './chain-of-thought';
+import {
+  ChainOfThoughtCustomIconCode,
+  ChainOfThoughtDefaultCode,
+  ChainOfThoughtSummaryCode,
+} from './chain-of-thought.code';
 
 // ── Alert Banner ────────────────────────────────────────────────────────────
 import { AlertBannerDefault } from './alert-banner';
@@ -805,6 +836,7 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'steps', title: 'Steps', component: TraceSteps, code: TraceStepsCode },
     { name: 'summary', title: 'Summary', component: TraceSummary, code: TraceSummaryCode },
     { name: 'error', title: 'Error', component: TraceError, code: TraceErrorCode },
+    { name: 'body', title: 'Body', component: TraceBody, code: TraceBodyCode },
     { name: 'nested', title: 'Nested Steps', component: TraceNested, code: TraceNestedCode },
     { name: 'live', title: 'Status Changes', component: TraceLive, code: TraceLiveCode },
     {
@@ -836,6 +868,47 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: ConfirmationDefaultCode,
     },
     { name: 'tool', title: 'In a Tool', component: ToolApproval, code: ToolApprovalCode },
+  ],
+  reasoning: [
+    { name: 'default', title: 'Usage', component: ReasoningDefault, code: ReasoningDefaultCode },
+    {
+      name: 'duration',
+      title: 'Titles',
+      component: ReasoningDuration,
+      code: ReasoningDurationCode,
+    },
+    {
+      name: 'max-height',
+      title: 'Maximum Height',
+      component: ReasoningMaxHeight,
+      code: ReasoningMaxHeightCode,
+    },
+    { name: 'labels', title: 'Labels', component: ReasoningLabels, code: ReasoningLabelsCode },
+  ],
+  sources: [
+    { name: 'default', title: 'Usage', component: SourcesDefault, code: SourcesDefaultCode },
+    { name: 'host', title: 'Host Name', component: SourcesHost, code: SourcesHostCode },
+    { name: 'icons', title: 'Icons', component: SourcesIcons, code: SourcesIconsCode },
+  ],
+  'chain-of-thought': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: ChainOfThoughtDefault,
+      code: ChainOfThoughtDefaultCode,
+    },
+    {
+      name: 'summary',
+      title: 'Summary',
+      component: ChainOfThoughtSummary,
+      code: ChainOfThoughtSummaryCode,
+    },
+    {
+      name: 'custom-icon',
+      title: 'Custom Icon',
+      component: ChainOfThoughtCustomIcon,
+      code: ChainOfThoughtCustomIconCode,
+    },
   ],
   table: [
     { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },
