@@ -76,12 +76,9 @@ const defaultLabels: Record<TraceStatus, string> = {
 
 function StatusLabel({ status, labels }: TraceStatusProps) {
   if (status === undefined) return null;
+  const text = labels?.[status] ?? defaultLabels[status];
   // The comma makes a screen reader pause between the status and the title.
-  return (
-    <span
-      {...stylex.props(styles.statusLabel)}
-    >{`${labels?.[status] ?? defaultLabels[status]},`}</span>
-  );
+  return <span {...stylex.props(styles.statusLabel)}>{text},</span>;
 }
 
 // ── Sub-components ──────────────────────────────────────────────────
