@@ -9,6 +9,8 @@ const CORE_BUDGET = 2.5 * 1024; // all of @matixui/core; components only pull th
 // The full-library budget grows with the library, so a new component does not need a manual bump.
 // It still catches growth in the shared chunks, which no per-component budget sees.
 const LIBRARY_BUDGET_PER_COMPONENT = 1.5 * 1024;
+// An AI Elements component has more states and parts than a classic one, so it gets more room.
+const LIBRARY_BUDGET_PER_AI_ELEMENT = 2 * 1024;
 // Entries that re-export a provider are not components and add no budget.
 const NON_COMPONENT_ENTRIES = new Set(['direction-provider', 'row-selection']);
 
@@ -120,6 +122,7 @@ async function main() {
   let failed = false;
   const libraryFiles = new Set();
   let componentCount = 0;
+  let aiElementCount = 0;
 
   const entries = await readdir(COMPONENTS_DIST, { withFileTypes: true });
   const components = entries.filter((e) => e.isDirectory()).map((e) => e.name);
@@ -136,7 +139,8 @@ async function main() {
 
   for (const [name, { files }] of reachable) {
     for (const f of files) libraryFiles.add(f);
-    if (!NON_COMPONENT_ENTRIES.has(name)) componentCount++;
+    if (AI_ELEMENTS.has(name)) aiElementCount++;
+    else if (!NON_COMPONENT_ENTRIES.has(name)) componentCount++;
 
     const coldSize = await gzipped(files);
     const own = new Set(files);
@@ -180,10 +184,11 @@ async function main() {
   }
 
   const librarySize = await gzipped(libraryFiles);
-  const libraryBudget = componentCount * LIBRARY_BUDGET_PER_COMPONENT;
+  const libraryBudget =
+    componentCount * LIBRARY_BUDGET_PER_COMPONENT + aiElementCount * LIBRARY_BUDGET_PER_AI_ELEMENT;
   const libraryOver = librarySize > libraryBudget;
   console.log(
-    `\n${libraryOver ? '❌ OVER' : '✅'} full library: ${kb(librarySize)} gzipped (budget ${kb(libraryBudget)} = ${componentCount} components × ${kb(LIBRARY_BUDGET_PER_COMPONENT)})`,
+    `\n${libraryOver ? '❌ OVER' : '✅'} full library: ${kb(librarySize)} gzipped (budget ${kb(libraryBudget)} = ${componentCount} components × ${kb(LIBRARY_BUDGET_PER_COMPONENT)} + ${aiElementCount} AI elements × ${kb(LIBRARY_BUDGET_PER_AI_ELEMENT)})`,
   );
   if (libraryOver) failed = true;
 
