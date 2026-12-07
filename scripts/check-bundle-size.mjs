@@ -25,6 +25,10 @@ const BUDGET_EXCEPTIONS = {
 // binding, Turbopack bundles the whole namespace: Menu grew by 10 KB this way.
 // These chunks export separate components, and a test app showed no extra Base UI code.
 const MULTI_EXPORT_CHUNKS = new Set(['radio-group', 'select', 'toast']);
+// Trace and Code Block are the shared parts of the AI components. A page with
+// Tool, Task, and Reasoning loads them one time, so a component that builds on
+// one is measured on its own code. Each shared part keeps its own 5KB budget.
+const SHARED_PARTS = ['trace', 'code-block'];
 const COMPONENTS_DIST = 'packages/components/dist';
 const CORE_DIST = 'packages/core/dist';
 const CHARTS_DIST = 'packages/charts/dist';
@@ -93,6 +97,18 @@ async function main() {
   const entries = await readdir(COMPONENTS_DIST, { withFileTypes: true });
   const components = entries.filter((e) => e.isDirectory()).map((e) => e.name);
 
+  const sharedParts = new Map();
+  for (const name of SHARED_PARTS) {
+    const entry = resolve(COMPONENTS_DIST, name, 'index.js');
+    try {
+      const files = await collectFiles(entry);
+      files.delete(entry);
+      sharedParts.set(name, files);
+    } catch {
+      // not built yet
+    }
+  }
+
   for (const name of components.sort()) {
     const entry = join(COMPONENTS_DIST, name, 'index.js');
     let files;
@@ -102,13 +118,25 @@ async function main() {
       continue; // no index.js — not a component entry
     }
 
-    const size = await gzipped(files);
     for (const f of files) libraryFiles.add(f);
     if (!NON_COMPONENT_ENTRIES.has(name)) componentCount++;
 
+    const coldSize = await gzipped(files);
+    const own = new Set(files);
+    const builtOn = [];
+    for (const [part, partFiles] of sharedParts) {
+      if (part === name || ![...partFiles].every((f) => files.has(f))) continue;
+      builtOn.push(part);
+      for (const f of partFiles) own.delete(f);
+    }
+    const size = builtOn.length > 0 ? await gzipped(own) : coldSize;
+
     const budget = BUDGET_EXCEPTIONS[name] ?? COMPONENT_BUDGET;
     const over = size > budget;
-    const note = name in BUDGET_EXCEPTIONS ? ` (exception: ${kb(budget)})` : '';
+    let note = name in BUDGET_EXCEPTIONS ? ` (exception: ${kb(budget)})` : '';
+    if (builtOn.length > 0) {
+      note += ` own code; ${kb(coldSize)} cold import with ${builtOn.join(' and ')}`;
+    }
     console.log(
       `${over ? '❌ OVER' : '✅'} ${name}: ${kb(size)} gzipped (${files.size} files)${note}`,
     );
