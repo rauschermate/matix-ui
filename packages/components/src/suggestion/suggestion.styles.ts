@@ -2,6 +2,7 @@ import * as stylex from '@stylexjs/stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
 import { motion } from '@matixui/tokens/motion.stylex';
+import { lineHeight } from '@matixui/tokens/typography.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -10,6 +11,11 @@ const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 // the reading direction.
 export const FADE_LEFT = '--mtx-suggestion-fade-left';
 export const FADE_RIGHT = '--mtx-suggestion-fade-right';
+
+// A wrapping root carries the default marker and `data-wrap`, so its items
+// can wrap their text with no React Context. StyleX resolves `when` only
+// inline in `create`, hence the repetition.
+export const wrapMarker = stylex.defaultMarker();
 
 const FADE = String(spacing['8']);
 // Room for the focus ring of an item: the scroll box clips its overflow.
@@ -43,9 +49,15 @@ export const styles = stylex.create({
     maskImage: 'none',
   },
 
+  // In a wrapping row, an item wider than the row wraps its text, so it
+  // does not overflow a narrow screen.
   item: {
-    flexShrink: 0,
-    whiteSpace: 'nowrap',
+    flexShrink: { default: 0, [stylex.when.ancestor('[data-wrap]')]: 1 },
+    maxWidth: { default: null, [stylex.when.ancestor('[data-wrap]')]: '100%' },
+    height: { default: null, [stylex.when.ancestor('[data-wrap]')]: 'auto' },
+    paddingBlock: { default: null, [stylex.when.ancestor('[data-wrap]')]: spacing['1'] },
+    whiteSpace: { default: 'nowrap', [stylex.when.ancestor('[data-wrap]')]: 'normal' },
+    lineHeight: { default: null, [stylex.when.ancestor('[data-wrap]')]: lineHeight.snug },
     borderRadius: radii.full,
   },
 

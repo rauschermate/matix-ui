@@ -12,7 +12,7 @@ import {
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matixui/core';
 import { Button } from '../button/button';
-import { FADE_LEFT, FADE_RIGHT, styles } from './suggestion.styles';
+import { FADE_LEFT, FADE_RIGHT, styles, wrapMarker } from './suggestion.styles';
 import { cx } from '../_utils/cx';
 
 interface SuggestionRootProps extends Omit<
@@ -90,10 +90,11 @@ function SuggestionRoot({
       ref={ref}
       role="group"
       aria-label={props['aria-labelledby'] ? undefined : 'Suggestions'}
+      data-wrap={wrap ? '' : undefined}
       {...props}
       onClick={click}
       onFocus={focus}
-      className={cx(props, styles.root, wrap && styles.wrap, overrideSx)}
+      className={cx(props, styles.root, wrap && styles.wrap, wrap && wrapMarker, overrideSx)}
     />
   );
 }
