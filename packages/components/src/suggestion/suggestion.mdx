@@ -1,0 +1,124 @@
+---
+title: Suggestion
+description: A row of prompts that the user sends or picks with one click.
+source: packages/components/src/suggestion
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Suggestion } from '@matixui/components/suggestion';
+```
+
+## Usage
+
+`Suggestion.Root` is a row of `Suggestion.Item` buttons. A click on an item calls `onSelect` on the root with the text of the item. The row scrolls sideways when the items do not fit. It shows no scrollbar, and it fades at each edge with more items past it.
+
+```tsx live=default
+<Suggestion.Root onSelect={(text) => send(text)}>
+  <Suggestion.Item>Summarize this page</Suggestion.Item>
+  <Suggestion.Item>Write a release note</Suggestion.Item>
+  <Suggestion.Item>Explain the error in plain words</Suggestion.Item>
+</Suggestion.Root>
+```
+
+## Anatomy
+
+```tsx
+<Suggestion.Root>
+  <Suggestion.Item />
+</Suggestion.Root>
+```
+
+## With a prompt input
+
+Put the row above a `PromptInput`. To send the suggestion at once, call your send function in `onSelect`. To let the user edit it first, fill a controlled textarea and focus it.
+
+```tsx live=prompt-input
+const [value, setValue] = useState('');
+const textarea = useRef<HTMLTextAreaElement>(null);
+
+<Suggestion.Root
+  onSelect={(text) => {
+    setValue(text);
+    textarea.current?.focus();
+  }}
+>
+  {prompts.map((text) => (
+    <Suggestion.Item key={text}>{text}</Suggestion.Item>
+  ))}
+</Suggestion.Root>
+<PromptInput.Root onSubmit={({ text }) => send(text)}>
+  <PromptInput.Textarea
+    ref={textarea}
+    value={value}
+    onChange={(event) => setValue(event.target.value)}
+  />
+  <PromptInput.Toolbar>
+    <PromptInput.Submit />
+  </PromptInput.Toolbar>
+</PromptInput.Root>
+```
+
+## Value
+
+`onSelect` gets the children of the item when they are a string. If the item holds an icon or other elements, pass the text as `value`.
+
+```tsx
+<Suggestion.Item value="Plan a weekend in Rome">
+  <Plane size="1em" /> Plan a trip
+</Suggestion.Item>
+```
+
+An item is a `Button`, so `onClick` works too. If `onClick` calls `event.preventDefault()`, the root does not call `onSelect`.
+
+## Wrap
+
+`wrap` puts the items on more lines, with no scroll and no fade. Use it for the empty state of a chat, where the suggestions are the main content.
+
+```tsx live=wrap
+<Suggestion.Root wrap onSelect={send} sx={styles.center}>
+  {prompts.map((text) => (
+    <Suggestion.Item key={text}>{text}</Suggestion.Item>
+  ))}
+</Suggestion.Root>
+```
+
+## Motion
+
+When the row mounts, the items fade in and rise a little, one shortly after the other. The whole row arrives in 300ms. Items after the sixth arrive with the sixth. With `prefers-reduced-motion: reduce`, or `animate={false}` on `MatixProvider`, the items show at once.
+
+## Server Components
+
+The package entry is a client module, so `Suggestion.Root` is `undefined` in a Server Component. Import `SuggestionRoot` and `SuggestionItem` there.
+
+## Accessibility
+
+- The row is a `group` with the name "Suggestions". Pass `aria-label` or `aria-labelledby` to change it.
+- Each item is a button with `type="button"`, so it does not submit a form around it.
+- Tab moves through the items. A focused item scrolls into view, clear of the fade.
+- The items do not wrap their text or shrink. In a scrolling row, a long item stays on one line.
+- The fade follows the reading direction, so it works on a right-to-left page.
+
+## API Reference
+
+### Suggestion.Root
+
+| Prop       | Type                     | Default | Description                                               |
+| ---------- | ------------------------ | ------- | --------------------------------------------------------- |
+| `onSelect` | `(text: string) => void` | —       | Called with the text of the item the user clicks          |
+| `wrap`     | `boolean`                | `false` | Puts the items on more lines. Without it, the row scrolls |
+| `sx`       | `StyleXStyles`           | —       | StyleX style override                                     |
+
+It takes the other attributes of a `div`.
+
+### Suggestion.Item
+
+| Prop       | Type           | Default | Description                                          |
+| ---------- | -------------- | ------- | ---------------------------------------------------- |
+| `value`    | `string`       | —       | The text for `onSelect`. Defaults to string children |
+| `children` | `ReactNode`    | —       | The label                                            |
+| `sx`       | `StyleXStyles` | —       | StyleX style override                                |
+
+It takes the other props of `Button`. The default is `variant="outline"` and `size="sm"`, with a fully round shape.

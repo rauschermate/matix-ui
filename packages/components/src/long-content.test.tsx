@@ -6,14 +6,19 @@ import { AlertDialog } from './alert-dialog';
 import { Card } from './card';
 import { Checkbox } from './checkbox';
 import { CodeBlock } from './code-block';
+import { Confirmation } from './confirmation';
 import { Dialog } from './dialog';
 import { Drawer } from './drawer';
 import { Field } from './field';
 import { Input } from './input';
 import { Message } from './message';
+import { PromptInput } from './prompt-input';
 import { RadioGroup } from './radio-group';
 import { Switch } from './switch';
+import { Tool } from './tool';
 import { Trace } from './trace';
+import { Reasoning } from './reasoning';
+import { ChainOfThought } from './chain-of-thought';
 
 // Breakathlon 30: an unbreakable id, email, or URL overflowed its part, and
 // dialog titles ran under the close button.
@@ -73,6 +78,49 @@ describe('long content', () => {
     expect(css).toContain('min-width:0');
   });
 
+  it('wraps Confirmation text through its root', async () => {
+    const rules = await stylexRules(styleFile('confirmation'));
+    render(
+      <Confirmation.Root state="approval-requested">
+        <Confirmation.Title>Title</Confirmation.Title>
+      </Confirmation.Root>,
+    );
+    const root = rulesFor(screen.getByRole('group'), rules);
+    expect(root).toContain(WRAP);
+    expect(root).toContain('min-width:0');
+  });
+
+  it('wraps the Tool error text', async () => {
+    const rules = await stylexRules(styleFile('tool'));
+    render(
+      <Tool.Root state="output-error" defaultOpen>
+        <Tool.Content>
+          <Tool.Output errorText="Error" />
+        </Tool.Content>
+      </Tool.Root>,
+    );
+    expect(rulesFor(screen.getByText('Error', { selector: 'div:not([id])' }), rules)).toContain(
+      WRAP,
+    );
+  });
+
+  it('wraps Reasoning text and truncates a long search result', async () => {
+    const reasoning = await stylexRules(styleFile('reasoning'));
+    const chain = await stylexRules(styleFile('chain-of-thought'));
+    render(
+      <>
+        <Reasoning.Root defaultOpen>
+          <Reasoning.Content>Thinking</Reasoning.Content>
+        </Reasoning.Root>
+        <ChainOfThought.SearchResult href="https://a.example.com/a/very/long/path">
+          Result
+        </ChainOfThought.SearchResult>
+      </>,
+    );
+    expect(rulesFor(screen.getByText('Thinking'), reasoning)).toContain(WRAP);
+    expect(rulesFor(screen.getByText('Result'), chain)).toContain('text-overflow:ellipsis');
+  });
+
   it('wraps Field label, description, and error', async () => {
     const rules = await stylexRules(styleFile('field'));
     render(
@@ -101,6 +149,14 @@ describe('long content', () => {
     expect(title).toContain('text-overflow:ellipsis');
     expect(rulesFor(screen.getByText('x').closest('pre')!, rules)).toContain(WRAP);
     expect(rulesFor(screen.getByText('x'), rules)).toContain('min-width:0');
+  });
+
+  it('truncates a long PromptInput attachment name', async () => {
+    const rules = await stylexRules(styleFile('prompt-input'));
+    render(<PromptInput.Attachment name="Name" />);
+    const name = rulesFor(screen.getByText('Name'), rules);
+    expect(name).toContain('min-width:0');
+    expect(name).toContain('text-overflow:ellipsis');
   });
 
   it('wraps toggle labels and lets them shrink', async () => {

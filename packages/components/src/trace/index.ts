@@ -10,6 +10,7 @@ export const TraceLine: typeof Trace.Line = Trace.Line;
 export const TraceIcon: typeof Trace.Icon = Trace.Icon;
 export const TraceTitle: typeof Trace.Title = Trace.Title;
 export const TraceDescription: typeof Trace.Description = Trace.Description;
+export const TraceBody: typeof Trace.Body = Trace.Body;
 export const TraceCollapsible: typeof Trace.Collapsible = Trace.Collapsible;
 export const TraceTrigger: typeof Trace.Trigger = Trace.Trigger;
 export const TraceContent: typeof Trace.Content = Trace.Content;

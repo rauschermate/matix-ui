@@ -1,0 +1,252 @@
+---
+title: Prompt Input
+description: The message field of a chat, with attachments, tools, and a submit button that follows the reply status.
+source: packages/components/src/prompt-input
+rsc: false
+---
+
+## Import
+
+```tsx
+import { PromptInput } from '@matixui/components/prompt-input';
+```
+
+## Usage
+
+`PromptInput.Root` is a form. It holds the attachments, a textarea that grows with its content, and a toolbar. The tools sit at the start of the toolbar, and the submit button at the end. Click the empty part of the box to focus the textarea.
+
+```tsx live=default
+<PromptInput.Root
+  status={status}
+  onFiles={addFiles}
+  onSubmit={({ text }, event) => {
+    send(text, files);
+    event.currentTarget.reset();
+    clearFiles();
+  }}
+>
+  <PromptInput.Attachments>
+    {files.map(({ id, file, preview }) => (
+      <PromptInput.Attachment
+        key={id}
+        name={file.name}
+        preview={preview}
+        onRemove={() => removeFile(id)}
+      />
+    ))}
+  </PromptInput.Attachments>
+  <PromptInput.Textarea placeholder="Ask anything" />
+  <PromptInput.Toolbar>
+    <PromptInput.Tools>
+      <PromptInput.AttachButton accept="image/*,.pdf" />
+    </PromptInput.Tools>
+    <PromptInput.Submit onStop={stop} />
+  </PromptInput.Toolbar>
+</PromptInput.Root>
+```
+
+## Anatomy
+
+```tsx
+<PromptInput.Root>
+  <PromptInput.Attachments>
+    <PromptInput.Attachment />
+  </PromptInput.Attachments>
+  <PromptInput.Textarea />
+  <PromptInput.Toolbar>
+    <PromptInput.Tools>
+      <PromptInput.AttachButton />
+    </PromptInput.Tools>
+    <PromptInput.Submit />
+  </PromptInput.Toolbar>
+</PromptInput.Root>
+```
+
+## Keyboard
+
+- Enter sends the message.
+- Shift+Enter adds a line.
+- While an input method composes text, Enter confirms the text and does not send it.
+- Enter does not send a message that is empty or only spaces, unless an attachment is present.
+
+The submit button follows the same rules.
+
+## Submit
+
+`onSubmit` gets the message, `{ text }`, and the submit event. The form does not navigate. In uncontrolled use, call `event.currentTarget.reset()` to clear the textarea.
+
+```tsx
+<PromptInput.Root
+  onSubmit={({ text }, event) => {
+    send(text);
+    event.currentTarget.reset();
+  }}
+>
+```
+
+## Status
+
+`status` on the root tells each part about the reply:
+
+- `ready`: the arrow sends the message.
+- `submitted`: the message is on its way. The button shows a spinner, and nothing sends.
+- `streaming`: the reply arrives. The button shows a stop icon, and a click calls `onStop` on `PromptInput.Submit`. Enter does not send.
+- `error`: the input is ready again, so the user can retry. Show the error message next to the input.
+
+The icon change fades in place.
+
+```tsx live=status
+<PromptInput.Root status="streaming">
+  <PromptInput.Textarea placeholder="Ask anything" />
+  <PromptInput.Toolbar>
+    <PromptInput.Submit onStop={stop} />
+  </PromptInput.Toolbar>
+</PromptInput.Root>
+```
+
+## Controlled
+
+Pass `value` and `onChange` to `PromptInput.Textarea` to own the text. Clear it in `onSubmit`.
+
+```tsx live=controlled
+const [value, setValue] = useState('');
+
+<PromptInput.Root
+  status={status}
+  onSubmit={({ text }) => {
+    send(text);
+    setValue('');
+  }}
+>
+  <PromptInput.Textarea
+    placeholder="Write a message"
+    value={value}
+    onChange={(event) => setValue(event.target.value)}
+  />
+  <PromptInput.Toolbar>
+    <PromptInput.Submit onStop={stop} />
+  </PromptInput.Toolbar>
+</PromptInput.Root>;
+```
+
+## Attachments
+
+You own the list of files. The component stores no files.
+
+- `PromptInput.AttachButton` opens the file picker. `accept` limits the file types, and `multiple` (on by default) lets the user pick more than one file.
+- A paste of files into the textarea also adds them.
+- `onFiles` on the root gets the files from both, as an array.
+
+`PromptInput.Attachment` shows one file as a chip: a thumbnail (`preview`, an image URL) or a type icon (`icon`), the name, and a remove button when you pass `onRemove`. A long name ends with an ellipsis, and the full name shows on hover.
+
+```tsx
+const [files, setFiles] = useState<{ id: string; file: File; preview?: string }[]>([]);
+
+function addFiles(list: File[]) {
+  setFiles((current) => [
+    ...current,
+    ...list.map((file) => ({
+      id: crypto.randomUUID(),
+      file,
+      preview: file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined,
+    })),
+  ]);
+}
+```
+
+Call `URL.revokeObjectURL(preview)` when you remove a file.
+
+## Tools
+
+`PromptInput.Tools` is a free slot at the start of the toolbar. Put the attach button, a model menu, or a toggle there.
+
+```tsx
+<PromptInput.Tools>
+  <PromptInput.AttachButton />
+  <Toggle size="sm" aria-label="Search the web">
+    <Globe size="1em" /> Search
+  </Toggle>
+</PromptInput.Tools>
+```
+
+## Height
+
+The textarea starts at one line and grows with the text up to eight lines. Then it scrolls. To change the limit, pass `sx` with a `maxHeight`. In a browser without CSS `field-sizing`, the textarea keeps a height of three lines and scrolls.
+
+## Server Components
+
+The package entry is a client module. A Server Component cannot read a property of a client module, so `PromptInput.Root` is `undefined` there. In a Server Component, import the named parts: `PromptInputRoot`, `PromptInputTextarea`, `PromptInputAttachments`, `PromptInputAttachment`, `PromptInputToolbar`, `PromptInputTools`, `PromptInputAttachButton`, and `PromptInputSubmit`.
+
+## Accessibility
+
+- The textarea has the name "Message". Pass `aria-label`, or `aria-labelledby` to point at a visible label.
+- The submit button has the name "Send". While the status is `streaming`, its name is "Stop". While the status is `submitted`, it has `aria-disabled`. Pass `labels` to translate the names.
+- The attach button has the name "Attach files". The file input is hidden and out of the tab order.
+- The attachments are a list. Each remove button has the name "Remove" and the file name, for example "Remove report.pdf". After a remove, focus moves to the next chip, the chip before it, or the textarea.
+- A thumbnail has an empty `alt`, because the name is next to it.
+- The box shows the focus ring when the textarea has focus. A focused toolbar button shows its own ring.
+- The parts use logical properties, so the toolbar mirrors on a right-to-left page.
+- With `prefers-reduced-motion: reduce`, or `animate={false}` on `MatixProvider`, the icons swap with no fade. The spinner turns slower.
+
+## API Reference
+
+### PromptInput.Root
+
+| Prop       | Type                                                    | Default   | Description                                                            |
+| ---------- | ------------------------------------------------------- | --------- | ---------------------------------------------------------------------- |
+| `status`   | `'ready' \| 'submitted' \| 'streaming' \| 'error'`      | `'ready'` | The state of the reply. Sets the submit icon and blocks a second send  |
+| `onSubmit` | `(message: { text: string }, event: FormEvent) => void` | —         | Called on Enter or a submit click, if the text or an attachment exists |
+| `onFiles`  | `(files: File[]) => void`                               | —         | Called with the files from the attach button or a paste                |
+| `sx`       | `StyleXStyles`                                          | —         | StyleX style override                                                  |
+
+It takes the other attributes of a `form`.
+
+### PromptInput.Textarea
+
+A `textarea` that starts at one line. Takes `value`, `defaultValue`, `onChange`, `placeholder`, `disabled`, `sx`, a `ref`, and the other attributes of a `textarea`.
+
+### PromptInput.Attachments
+
+A list of attachments. With no children, it takes no space. Takes `sx` and the attributes of a `div`.
+
+### PromptInput.Attachment
+
+| Prop       | Type                  | Default           | Description                                   |
+| ---------- | --------------------- | ----------------- | --------------------------------------------- |
+| `name`     | `string`              | —                 | The file name                                 |
+| `preview`  | `string`              | —                 | An image URL for a thumbnail                  |
+| `icon`     | `ReactNode`           | —                 | A type icon, shown when there is no `preview` |
+| `onRemove` | `() => void`          | —                 | Shows a remove button                         |
+| `labels`   | `{ remove?: string }` | `'Remove <name>'` | The name of the remove button                 |
+| `sx`       | `StyleXStyles`        | —                 | StyleX style override                         |
+
+### PromptInput.Toolbar
+
+The row at the bottom of the box. Takes `sx` and the attributes of a `div`.
+
+### PromptInput.Tools
+
+A slot at the inline start of the toolbar. Takes `sx` and the attributes of a `div`.
+
+### PromptInput.AttachButton
+
+| Prop         | Type           | Default          | Description                                 |
+| ------------ | -------------- | ---------------- | ------------------------------------------- |
+| `accept`     | `string`       | —                | The file types, as in `<input type="file">` |
+| `multiple`   | `boolean`      | `true`           | Lets the user pick more than one file       |
+| `aria-label` | `string`       | `'Attach files'` | The name of the button                      |
+| `children`   | `ReactNode`    | —                | A custom icon. Give it a size of `1em`      |
+| `sx`         | `StyleXStyles` | —                | StyleX style override                       |
+
+It takes the other props of `IconButton`.
+
+### PromptInput.Submit
+
+| Prop     | Type                                                          | Default                          | Description                                            |
+| -------- | ------------------------------------------------------------- | -------------------------------- | ------------------------------------------------------ |
+| `onStop` | `() => void`                                                  | —                                | Called on a click while the status is `streaming`      |
+| `labels` | `{ send?: string; stop?: string }`                            | `{ send: 'Send', stop: 'Stop' }` | The names of the button                                |
+| `icons`  | `{ send?: ReactNode; loading?: ReactNode; stop?: ReactNode }` | —                                | Replaces the built-in icons. Give them a size of `1em` |
+| `sx`     | `StyleXStyles`                                                | —                                | StyleX style override                                  |
+
+It takes the other props of `IconButton`. The default is `variant="solid"` and `size="sm"`.

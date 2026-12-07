@@ -1,0 +1,124 @@
+---
+title: Confirmation
+description: Asks the user to approve or deny a tool call before it runs, and then shows the decision.
+source: packages/components/src/confirmation
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Confirmation } from '@matixui/components/confirmation';
+```
+
+## Usage
+
+A confirmation is a small card with a question and two buttons. After the decision, the buttons go away and one line says what the user chose.
+
+```tsx live=default
+<Confirmation.Root state={state}>
+  <Confirmation.Title>Delete 3 files?</Confirmation.Title>
+  <Confirmation.Request>The agent wants to remove the old build folder.</Confirmation.Request>
+  <Confirmation.Accepted>You approved this.</Confirmation.Accepted>
+  <Confirmation.Rejected>You denied this.</Confirmation.Rejected>
+  <Confirmation.Actions>
+    <Confirmation.Action onClick={() => setState('denied')}>Deny</Confirmation.Action>
+    <Confirmation.Action variant="solid" onClick={() => setState('approved')}>
+      Approve
+    </Confirmation.Action>
+  </Confirmation.Actions>
+</Confirmation.Root>
+```
+
+## Anatomy
+
+```tsx
+<Confirmation.Root state="approval-requested">
+  <Confirmation.Title />
+  <Confirmation.Request />
+  <Confirmation.Accepted />
+  <Confirmation.Rejected />
+  <Confirmation.Actions>
+    <Confirmation.Action />
+  </Confirmation.Actions>
+</Confirmation.Root>
+```
+
+- `Confirmation.Root` is the card. Put `Confirmation.Title` first.
+- `Confirmation.Request` and `Confirmation.Actions` show only while `state` is `approval-requested`.
+- `Confirmation.Accepted` shows only when `state` is `approved`, and `Confirmation.Rejected` only when it is `denied`.
+- `Confirmation.Action` is a small `Button`.
+
+## States
+
+| `state`              | Shows                       | Tool state after the decision              |
+| -------------------- | --------------------------- | ------------------------------------------ |
+| `approval-requested` | Title, Request, and Actions | `approval-requested`                       |
+| `approved`           | Title and Accepted          | `input-available`, then `output-available` |
+| `denied`             | Title and Rejected          | `output-denied`                            |
+
+The names pair with the `Tool` states: `approval-requested` is the same word in both, and `denied` matches `output-denied`. Each part reads the state from the root through CSS, so the parts need no props.
+
+## Actions
+
+`Confirmation.Action` takes every `Button` prop. It is `size="sm"` and `variant="outline"` by default. Give the approve action `variant="solid"`, so it is the primary action. A third action, for example "Always allow", stays outline.
+
+## In a Tool
+
+Put the confirmation in `Tool.Content`. A tool in the `approval-requested` state opens its panel, so the question shows at once. After "Approve", move the tool to `input-available`, run it, and then move it to `output-available`.
+
+```tsx live=tool
+<Tool.Root state={toolState}>
+  <Tool.Header name="delete_files" />
+  <Tool.Content>
+    <Tool.Input input={{ paths: ['build/'] }} />
+    <Confirmation.Root state={decision}>…</Confirmation.Root>
+    <Tool.Output output={output} />
+  </Tool.Content>
+</Tool.Root>
+```
+
+## Motion
+
+When the decision shows, the result line fades in and rises 4 pixels in 200 ms. The buttons go at once. If the user prefers reduced motion, the line only fades in.
+
+## Accessibility
+
+- `Confirmation.Root` is a `fieldset`, so it has `role="group"`. `Confirmation.Title` is its `legend`, so the title names the group. A screen reader says the title when the user moves into the card.
+- The card is not an `alertdialog`. It does not take focus and it does not block the page: the user can keep on reading or typing, and a thread can hold more than one request.
+- `Confirmation.Request`, `Confirmation.Accepted`, and `Confirmation.Rejected` each sit in a polite status region. The regions stay in the tree in every state, and only their text shows and hides. So a screen reader announces the decision, and a request that comes back on a card that is already on the page.
+- A new card with a request is announced as new content of the chat, if the chat is a live region, for example `role="log"`. A status region that comes into the page with its text is not announced by every screen reader.
+- After a decision, the buttons hide. If one of them had focus, focus moves to the card, so the user keeps their place. The card has `tabindex="-1"`: it takes focus from code, but it is not in the tab order. Keep the card on the page after the decision.
+- The result icons are hidden from assistive technology. The text carries the decision.
+
+## Server Components
+
+`Confirmation` is a client component. In a Server Component, import the named parts. Each `Confirmation.<Part>` is also exported as `Confirmation<Part>`.
+
+```tsx
+import {
+  ConfirmationRoot,
+  ConfirmationTitle,
+  ConfirmationActions,
+  ConfirmationAction,
+} from '@matixui/components/confirmation';
+```
+
+## API Reference
+
+| Component               | Prop      | Type                                             | Default        | Description                                 |
+| ----------------------- | --------- | ------------------------------------------------ | -------------- | ------------------------------------------- |
+| `Confirmation.Root`     | `state`   | `'approval-requested' \| 'approved' \| 'denied'` | —              | Asks, or shows the decision                 |
+| `Confirmation.Root`     | `sx`      | `StyleXStyles`                                   | —              | StyleX style override                       |
+| `Confirmation.Title`    | `sx`      | `StyleXStyles`                                   | —              | StyleX style override                       |
+| `Confirmation.Request`  | `sx`      | `StyleXStyles`                                   | —              | StyleX style override                       |
+| `Confirmation.Accepted` | `icon`    | `ReactNode`                                      | Check          | Replaces the icon before the text           |
+| `Confirmation.Accepted` | `sx`      | `StyleXStyles`                                   | —              | StyleX style override                       |
+| `Confirmation.Rejected` | `icon`    | `ReactNode`                                      | Crossed circle | Replaces the icon before the text           |
+| `Confirmation.Rejected` | `sx`      | `StyleXStyles`                                   | —              | StyleX style override                       |
+| `Confirmation.Actions`  | `sx`      | `StyleXStyles`                                   | —              | StyleX style override                       |
+| `Confirmation.Action`   | `variant` | `ButtonVariant`                                  | `'outline'`    | The Button variant. Use `solid` for approve |
+| `Confirmation.Action`   | `size`    | `ButtonSize`                                     | `'sm'`         | The Button size                             |
+| `Confirmation.Action`   | `sx`      | `StyleXStyles`                                   | —              | StyleX style override                       |
+
+Each part forwards all other props to its element. `Confirmation.Root` forwards `ref` to the `fieldset`. `Confirmation.Action` forwards them to `Button`.

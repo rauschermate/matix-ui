@@ -131,3 +131,16 @@ export const TraceCustomIconCode = `import { FileText, Globe } from 'lucide-reac
     <Trace.Title>Reading the report</Trace.Title>
   </Trace.Line>
 </Trace.Root>`;
+
+export const TraceBodyCode = `import { Badge } from '@matixui/components/badge';
+
+<Trace.Line status="done">
+  <Trace.Icon />
+  <Trace.Title>Searched the web</Trace.Title>
+  <Trace.Description>Found 3 results</Trace.Description>
+  <Trace.Body>
+    <Badge variant="outline" size="sm">noaa.gov</Badge>{' '}
+    <Badge variant="outline" size="sm">wikipedia.org</Badge>{' '}
+    <Badge variant="outline" size="sm">rapid.ac.uk</Badge>
+  </Trace.Body>
+</Trace.Line>`;

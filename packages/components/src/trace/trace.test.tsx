@@ -91,6 +91,23 @@ describe('Trace', () => {
     expect(item).not.toHaveAttribute('data-status');
   });
 
+  it('announces a skipped step and shows its own glyph', async () => {
+    const trace = await rules();
+    render(
+      <Trace.Root>
+        <Trace.Line status="skipped">
+          <Trace.Icon />
+          <Trace.Title>Delete the old build</Trace.Title>
+        </Trace.Line>
+      </Trace.Root>,
+    );
+    const item = screen.getByRole('listitem');
+    expect(item).toHaveTextContent(/^Skipped,\s?Delete the old build$/);
+    expect(item).toHaveAttribute('data-status', 'skipped');
+    const glyphs = [...item.querySelectorAll('path')].map((path) => rulesFor(path, trace));
+    expect(glyphs.filter((css) => css.includes('[data-status="skipped"]'))).toHaveLength(1);
+  });
+
   it('replaces the status text with `labels`', () => {
     render(
       <Trace.Root>
@@ -138,6 +155,26 @@ describe('Trace', () => {
     );
   });
 
+  it('puts custom content under the text with Trace.Body', async () => {
+    const trace = await rules();
+    render(
+      <Trace.Root>
+        <Trace.Line status="done">
+          <Trace.Icon />
+          <Trace.Title>Searched the web</Trace.Title>
+          <Trace.Body data-testid="body">
+            <a href="https://example.com">example.com</a>
+          </Trace.Body>
+        </Trace.Line>
+      </Trace.Root>,
+    );
+    const body = screen.getByTestId('body');
+    expect(body.tagName).toBe('DIV');
+    expect(screen.getByRole('listitem')).toContainElement(body);
+    expect(within(body).getByRole('link', { name: 'example.com' })).toBeInTheDocument();
+    expect(rulesFor(body, trace)).toContain('grid-column:2 / -1');
+  });
+
   it('has no accessibility violations', async () => {
     const { container } = render(<Steps />);
     expect(await axe(container)).toHaveNoViolations();
@@ -155,6 +192,7 @@ describe('Trace', () => {
           <Trace.Icon sx={testSx.custom} data-testid="icon" />
           <Trace.Title sx={testSx.custom}>Title</Trace.Title>
           <Trace.Description sx={testSx.custom}>Description</Trace.Description>
+          <Trace.Body sx={testSx.custom}>Extra</Trace.Body>
         </Trace.Line>
         <Trace.Collapsible sx={testSx.custom} data-testid="collapsible" defaultOpen>
           <Trace.Trigger sx={testSx.custom}>Trigger</Trace.Trigger>
@@ -170,8 +208,9 @@ describe('Trace', () => {
     }
     expect(screen.getByText('Title')).toHaveClass(custom);
     expect(screen.getByText('Description')).toHaveClass(custom);
+    expect(screen.getByText('Extra')).toHaveClass(custom);
     expect(screen.getByRole('button', { name: 'Trigger' })).toHaveClass(custom);
-    expect(container.querySelectorAll(`.${custom}`)).toHaveLength(8);
+    expect(container.querySelectorAll(`.${custom}`)).toHaveLength(9);
   });
 
   it('keeps its own classes next to an incoming className', () => {

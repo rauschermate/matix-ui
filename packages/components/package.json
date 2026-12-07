@@ -267,6 +267,16 @@
       "import": "./dist/shimmer/index.js",
       "default": "./dist/shimmer/index.js"
     },
+    "./prompt-input": {
+      "types": "./dist/prompt-input/index.d.ts",
+      "import": "./dist/prompt-input/index.js",
+      "default": "./dist/prompt-input/index.js"
+    },
+    "./suggestion": {
+      "types": "./dist/suggestion/index.d.ts",
+      "import": "./dist/suggestion/index.js",
+      "default": "./dist/suggestion/index.js"
+    },
     "./trace": {
       "types": "./dist/trace/index.d.ts",
       "import": "./dist/trace/index.js",
@@ -276,6 +286,31 @@
       "types": "./dist/message/index.d.ts",
       "import": "./dist/message/index.js",
       "default": "./dist/message/index.js"
+    },
+    "./tool": {
+      "types": "./dist/tool/index.d.ts",
+      "import": "./dist/tool/index.js",
+      "default": "./dist/tool/index.js"
+    },
+    "./confirmation": {
+      "types": "./dist/confirmation/index.d.ts",
+      "import": "./dist/confirmation/index.js",
+      "default": "./dist/confirmation/index.js"
+    },
+    "./reasoning": {
+      "types": "./dist/reasoning/index.d.ts",
+      "import": "./dist/reasoning/index.js",
+      "default": "./dist/reasoning/index.js"
+    },
+    "./sources": {
+      "types": "./dist/sources/index.d.ts",
+      "import": "./dist/sources/index.js",
+      "default": "./dist/sources/index.js"
+    },
+    "./chain-of-thought": {
+      "types": "./dist/chain-of-thought/index.d.ts",
+      "import": "./dist/chain-of-thought/index.js",
+      "default": "./dist/chain-of-thought/index.js"
     },
     "./globals.css": "./dist/globals.css"
   },

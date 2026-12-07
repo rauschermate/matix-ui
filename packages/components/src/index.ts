@@ -180,6 +180,7 @@ export const TraceLine: typeof Trace.Line = Trace.Line;
 export const TraceIcon: typeof Trace.Icon = Trace.Icon;
 export const TraceTitle: typeof Trace.Title = Trace.Title;
 export const TraceDescription: typeof Trace.Description = Trace.Description;
+export const TraceBody: typeof Trace.Body = Trace.Body;
 export const TraceCollapsible: typeof Trace.Collapsible = Trace.Collapsible;
 export const TraceTrigger: typeof Trace.Trigger = Trace.Trigger;
 export const TraceContent: typeof Trace.Content = Trace.Content;
@@ -193,3 +194,88 @@ export const MessageFooter: typeof Message.Footer = Message.Footer;
 export const MessageActions: typeof Message.Actions = Message.Actions;
 export const MessageAction: typeof Message.Action = Message.Action;
 export const MessageCopyAction: typeof Message.CopyAction = Message.CopyAction;
+import { PromptInput } from './prompt-input/prompt-input';
+export { PromptInput };
+export type {
+  PromptInputStatus,
+  PromptInputMessage,
+  PromptInputRootProps,
+  PromptInputTextareaProps,
+  PromptInputAttachmentProps,
+  PromptInputAttachButtonProps,
+  PromptInputSubmitProps,
+} from './prompt-input/prompt-input';
+export const PromptInputRoot: typeof PromptInput.Root = PromptInput.Root;
+export const PromptInputTextarea: typeof PromptInput.Textarea = PromptInput.Textarea;
+export const PromptInputAttachments: typeof PromptInput.Attachments = PromptInput.Attachments;
+export const PromptInputAttachment: typeof PromptInput.Attachment = PromptInput.Attachment;
+export const PromptInputToolbar: typeof PromptInput.Toolbar = PromptInput.Toolbar;
+export const PromptInputTools: typeof PromptInput.Tools = PromptInput.Tools;
+export const PromptInputAttachButton: typeof PromptInput.AttachButton = PromptInput.AttachButton;
+export const PromptInputSubmit: typeof PromptInput.Submit = PromptInput.Submit;
+import { Suggestion } from './suggestion/suggestion';
+export { Suggestion };
+export type { SuggestionRootProps, SuggestionItemProps } from './suggestion/suggestion';
+export const SuggestionRoot: typeof Suggestion.Root = Suggestion.Root;
+export const SuggestionItem: typeof Suggestion.Item = Suggestion.Item;
+import { Tool } from './tool/tool';
+export { Tool };
+export type { ToolState, ToolLabels } from './tool/tool';
+export const ToolRoot: typeof Tool.Root = Tool.Root;
+export const ToolHeader: typeof Tool.Header = Tool.Header;
+export const ToolContent: typeof Tool.Content = Tool.Content;
+export const ToolInput: typeof Tool.Input = Tool.Input;
+export const ToolOutput: typeof Tool.Output = Tool.Output;
+import { Confirmation } from './confirmation/confirmation';
+export { Confirmation };
+export type { ConfirmationState } from './confirmation/confirmation';
+export const ConfirmationRoot: typeof Confirmation.Root = Confirmation.Root;
+export const ConfirmationTitle: typeof Confirmation.Title = Confirmation.Title;
+export const ConfirmationRequest: typeof Confirmation.Request = Confirmation.Request;
+export const ConfirmationAccepted: typeof Confirmation.Accepted = Confirmation.Accepted;
+export const ConfirmationRejected: typeof Confirmation.Rejected = Confirmation.Rejected;
+export const ConfirmationActions: typeof Confirmation.Actions = Confirmation.Actions;
+export const ConfirmationAction: typeof Confirmation.Action = Confirmation.Action;
+import { Reasoning } from './reasoning/reasoning';
+export { Reasoning };
+export type {
+  ReasoningLabels,
+  ReasoningRootProps,
+  ReasoningTriggerProps,
+  ReasoningContentProps,
+} from './reasoning/reasoning';
+export const ReasoningRoot: typeof Reasoning.Root = Reasoning.Root;
+export const ReasoningTrigger: typeof Reasoning.Trigger = Reasoning.Trigger;
+export const ReasoningContent: typeof Reasoning.Content = Reasoning.Content;
+import { Sources } from './sources/sources';
+export { Sources };
+export type {
+  SourcesRootProps,
+  SourcesTriggerProps,
+  SourcesContentProps,
+  SourcesSourceProps,
+} from './sources/sources';
+export const SourcesRoot: typeof Sources.Root = Sources.Root;
+export const SourcesTrigger: typeof Sources.Trigger = Sources.Trigger;
+export const SourcesContent: typeof Sources.Content = Sources.Content;
+export const SourcesSource: typeof Sources.Source = Sources.Source;
+import { ChainOfThought } from './chain-of-thought/chain-of-thought';
+export { ChainOfThought };
+export type {
+  ChainOfThoughtStepStatus,
+  ChainOfThoughtLabels,
+  ChainOfThoughtRootProps,
+  ChainOfThoughtHeaderProps,
+  ChainOfThoughtContentProps,
+  ChainOfThoughtStepProps,
+  ChainOfThoughtSearchResultsProps,
+  ChainOfThoughtSearchResultProps,
+} from './chain-of-thought/chain-of-thought';
+export const ChainOfThoughtRoot: typeof ChainOfThought.Root = ChainOfThought.Root;
+export const ChainOfThoughtHeader: typeof ChainOfThought.Header = ChainOfThought.Header;
+export const ChainOfThoughtContent: typeof ChainOfThought.Content = ChainOfThought.Content;
+export const ChainOfThoughtStep: typeof ChainOfThought.Step = ChainOfThought.Step;
+export const ChainOfThoughtSearchResults: typeof ChainOfThought.SearchResults =
+  ChainOfThought.SearchResults;
+export const ChainOfThoughtSearchResult: typeof ChainOfThought.SearchResult =
+  ChainOfThought.SearchResult;

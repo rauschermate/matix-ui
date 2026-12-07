@@ -4,10 +4,13 @@ import { Accordion } from './accordion';
 import { AlertBanner } from './alert-banner';
 import { Calendar } from './calendar';
 import { Checkbox } from './checkbox';
+import { Confirmation } from './confirmation';
 import { NumberField } from './number-field';
 import { Message } from './message';
 import { Pagination } from './pagination';
+import { PromptInput } from './prompt-input';
 import { Select } from './select';
+import { Tool } from './tool';
 import { Trace } from './trace';
 
 const mark = (name: string) => <svg data-testid={name} />;
@@ -105,5 +108,43 @@ describe('icons prop', () => {
     render(<Message.CopyAction value="x" icons={{ copy: mark('copy'), copied: mark('copied') }} />);
     expect(screen.getByTestId('copy')).toBeInTheDocument();
     expect(screen.getByTestId('copied')).toBeInTheDocument();
+  });
+
+  it('replaces the PromptInput submit icons and keeps each status wrapper', () => {
+    render(
+      <PromptInput.Root>
+        <PromptInput.Submit
+          icons={{ send: mark('send'), loading: mark('loading'), stop: mark('stop') }}
+        />
+      </PromptInput.Root>,
+    );
+    for (const name of ['send', 'loading', 'stop']) {
+      expect(screen.getByTestId(name).parentElement!.className).toContain(
+        `prompt-input__styles.${name}`,
+      );
+    }
+  });
+
+  it('replaces the Tool header icon and keeps its status wrapper', () => {
+    render(
+      <Tool.Root state="output-available">
+        <Tool.Header name="get_weather" icon={mark('tool')} />
+      </Tool.Root>,
+    );
+    const wrapper = screen.getByTestId('tool').parentElement!;
+    expect(wrapper).toHaveAttribute('aria-hidden', 'true');
+    expect(wrapper.className).toContain('trace__styles.icon');
+  });
+
+  it('replaces the Confirmation result icons', () => {
+    render(
+      <Confirmation.Root state="approved">
+        <Confirmation.Title>Run it?</Confirmation.Title>
+        <Confirmation.Accepted icon={mark('accepted')}>Approved</Confirmation.Accepted>
+        <Confirmation.Rejected icon={mark('rejected')}>Denied</Confirmation.Rejected>
+      </Confirmation.Root>,
+    );
+    expect(screen.getByTestId('accepted').parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('rejected')).toBeInTheDocument();
   });
 });
