@@ -12,6 +12,7 @@ import * as menu from './menu';
 import * as message from './message';
 import * as navigationMenu from './navigation-menu';
 import * as popover from './popover';
+import * as previewCard from './preview-card';
 import * as promptInput from './prompt-input';
 import * as scrollArea from './scroll-area';
 import * as suggestion from './suggestion';
@@ -22,6 +23,8 @@ import * as trace from './trace';
 import * as reasoning from './reasoning';
 import * as sources from './sources';
 import * as chainOfThought from './chain-of-thought';
+import * as inlineCitation from './inline-citation';
+import * as context from './context';
 import * as fileTree from './file-tree';
 import * as checkpoint from './checkpoint';
 import * as subagent from './subagent';
@@ -47,6 +50,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['Message', message],
   ['NavigationMenu', navigationMenu],
   ['Popover', popover],
+  ['PreviewCard', previewCard],
   ['PromptInput', promptInput],
   ['ScrollArea', scrollArea],
   ['Suggestion', suggestion],
@@ -57,6 +61,8 @@ const entries: [string, Record<string, unknown>][] = [
   ['Reasoning', reasoning],
   ['Sources', sources],
   ['ChainOfThought', chainOfThought],
+  ['InlineCitation', inlineCitation],
+  ['Context', context],
   ['FileTree', fileTree],
   ['Checkpoint', checkpoint],
   ['Subagent', subagent],

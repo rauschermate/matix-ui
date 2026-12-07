@@ -10,11 +10,14 @@ import { cx } from '../_utils/cx';
 // ── Types ──────────────────────────────────────────────────────────
 
 type ProgressSize = 'sm' | 'md' | 'lg';
+type ProgressVariant = 'default' | 'success' | 'warning' | 'destructive';
 
 interface ProgressProps extends Omit<ProgressPrimitive.Root.Props, 'className' | 'value'> {
   /** Current value. Omit (or pass null) for indeterminate state. */
   value?: number | null;
   size?: ProgressSize;
+  /** The color of the bar. Default: `default` (the primary color) */
+  variant?: ProgressVariant;
   label?: ReactNode;
   showValue?: boolean;
   /** StyleX style override — always wins over internal styles */
@@ -24,7 +27,17 @@ interface ProgressProps extends Omit<ProgressPrimitive.Root.Props, 'className' |
 // ── Component ──────────────────────────────────────────────────────
 
 export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progress(
-  { size = 'md', label, showValue = false, sx: overrideSx, value, min = 0, max = 100, ...props },
+  {
+    size = 'md',
+    variant = 'default',
+    label,
+    showValue = false,
+    sx: overrideSx,
+    value,
+    min = 0,
+    max = 100,
+    ...props
+  },
   ref,
 ) {
   const isIndeterminate = value == null;
@@ -74,6 +87,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
           className={(state) =>
             stylex.props(
               styles.indicator,
+              variant !== 'default' && styles[variant],
               state.status === 'indeterminate' && styles.indicatorIndeterminate,
             ).className
           }

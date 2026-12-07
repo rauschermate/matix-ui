@@ -1,0 +1,149 @@
+---
+title: Preview Card
+description: A card that shows a preview of a link when the pointer rests on it or the link gets keyboard focus.
+source: packages/components/src/preview-card
+rsc: false
+---
+
+## Import
+
+```tsx
+import { PreviewCard } from '@matixui/components/preview-card';
+```
+
+## Usage
+
+`PreviewCard.Trigger` is a link. The card opens when the pointer rests on the link, or when the link gets focus from the keyboard. A click follows the link.
+
+```tsx live=default
+<p>
+  The{' '}
+  <PreviewCard.Root>
+    <PreviewCard.Trigger href="https://en.wikipedia.org/wiki/Gulf_Stream">
+      Gulf Stream
+    </PreviewCard.Trigger>
+    <PreviewCard.Portal>
+      <PreviewCard.Positioner>
+        <PreviewCard.Popup>
+          <p>Gulf Stream</p>
+          <p>A warm, swift ocean current that starts in the Gulf of Mexico…</p>
+        </PreviewCard.Popup>
+      </PreviewCard.Positioner>
+    </PreviewCard.Portal>
+  </PreviewCard.Root>{' '}
+  keeps the winters of western Europe mild.
+</p>
+```
+
+## Anatomy
+
+```tsx
+<PreviewCard.Root>
+  <PreviewCard.Trigger />
+  <PreviewCard.Portal>
+    <PreviewCard.Positioner>
+      <PreviewCard.Popup />
+    </PreviewCard.Positioner>
+  </PreviewCard.Portal>
+</PreviewCard.Root>
+```
+
+- `PreviewCard.Root` holds the open state. It renders no element.
+- `PreviewCard.Trigger` is the link that opens the card.
+- `PreviewCard.Portal` moves the card to the end of `<body>`.
+- `PreviewCard.Positioner` places the card next to the trigger.
+- `PreviewCard.Popup` is the card.
+
+## Delay
+
+The card waits 600 ms before it opens, so a pointer that only crosses the link does not open it. It closes 300 ms after the pointer leaves, so the pointer can move into the card. Set `delay` and `closeDelay` on the trigger, in milliseconds.
+
+```tsx live=delay
+<PreviewCard.Trigger href={href} delay={0} closeDelay={0}>
+  Opens at once
+</PreviewCard.Trigger>
+```
+
+## Placement
+
+The card opens below the trigger, 8 px away. Set `side`, `align`, and `sideOffset` on `PreviewCard.Positioner`. If there is no space, the card moves to the other side. Set `arrow` on `PreviewCard.Popup` to point at the trigger.
+
+```tsx live=placement
+<PreviewCard.Positioner side="top">
+  <PreviewCard.Popup arrow>Opens on top</PreviewCard.Popup>
+</PreviewCard.Positioner>
+```
+
+## Other Triggers
+
+The trigger has link styles of its own. Pass an element to `render` to use another element, for example a `Button`. A `render` element keeps its own styles.
+
+```tsx
+<PreviewCard.Trigger render={<Button variant="ghost" size="sm" />}>Details</PreviewCard.Trigger>
+```
+
+## Touch Screens
+
+A touch screen has no hover, and a tap does not give the keyboard focus that opens the card.
+
+- A trigger with `href` stays a link: a tap follows the link, and the card does not open.
+- A trigger without `href`, such as a `Button`, opens the card on a tap. A second tap closes it. A tap outside the card closes it too.
+
+A click with a mouse, or Enter on the focused trigger, also opens the card of a trigger without `href`.
+
+## Links in the Card
+
+The card renders at the end of `<body>`, so no box of the page clips it. A card can hold links or buttons, and the keyboard still reaches them:
+
+- While the card is open, `Tab` on the trigger moves focus to the first link or button in the card.
+- `Tab` on the last one moves focus to the next element after the trigger. The card then closes.
+- `Shift+Tab` on the first one moves focus back to the trigger.
+
+[Inline Citation](/docs/inline-citation) uses this for its source links.
+
+## Animation
+
+The card grows from the trigger and fades in. It fades out faster than it fades in. A card that opens from keyboard focus shows at once. With reduced motion, the card only fades. `MatixProvider animate={false}` turns the animation off.
+
+## Server Components
+
+`PreviewCard` is a client component. In a Server Component, import the named parts: `PreviewCardRoot`, `PreviewCardTrigger`, `PreviewCardPortal`, `PreviewCardPositioner`, and `PreviewCardPopup`.
+
+## Accessibility
+
+- The card shows extra information for a link. The link must make sense without the card.
+- The card opens on keyboard focus, not only on hover. `Escape` closes it.
+- `Tab` moves from the trigger into the links and buttons of an open card, and on to the page after them.
+- The arrow is hidden from assistive technology.
+
+## Keyboard
+
+| Key      | Action                                                               |
+| -------- | -------------------------------------------------------------------- |
+| `Tab`    | Moves focus to the trigger, which opens the card, then into the card |
+| `Enter`  | Follows the link, or opens the card of a non-link trigger            |
+| `Escape` | Closes the card                                                      |
+
+## API Reference
+
+| Component                | Prop             | Type                                     | Default    | Description                                                   |
+| ------------------------ | ---------------- | ---------------------------------------- | ---------- | ------------------------------------------------------------- |
+| `PreviewCard.Root`       | `defaultOpen`    | `boolean`                                | `false`    | Whether the card is open at first (uncontrolled)              |
+| `PreviewCard.Root`       | `open`           | `boolean`                                | —          | Open state (controlled)                                       |
+| `PreviewCard.Root`       | `onOpenChange`   | `(open: boolean, details) => void`       | —          | Called when the open state changes                            |
+| `PreviewCard.Root`       | `handle`         | `PreviewCardHandle`                      | —          | A handle from `createHandle()`, to open the card from code    |
+| `PreviewCard.Trigger`    | `href`           | `string`                                 | —          | The link target                                               |
+| `PreviewCard.Trigger`    | `delay`          | `number`                                 | `600`      | Milliseconds before the card opens                            |
+| `PreviewCard.Trigger`    | `closeDelay`     | `number`                                 | `300`      | Milliseconds before the card closes                           |
+| `PreviewCard.Trigger`    | `render`         | `ReactElement`                           | —          | Another element in place of the link; it keeps its own styles |
+| `PreviewCard.Trigger`    | `sx`             | `StyleXStyles`                           | —          | StyleX style override                                         |
+| `PreviewCard.Portal`     | `container`      | `HTMLElement \| RefObject`               | `body`     | The element to render the card into                           |
+| `PreviewCard.Positioner` | `side`           | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'` | The side of the trigger                                       |
+| `PreviewCard.Positioner` | `align`          | `'start' \| 'center' \| 'end'`           | `'center'` | The alignment along the trigger                               |
+| `PreviewCard.Positioner` | `sideOffset`     | `number`                                 | `8`        | The distance from the trigger, in px                          |
+| `PreviewCard.Positioner` | `positionMethod` | `'absolute' \| 'fixed'`                  | `absolute` | The CSS position of the card                                  |
+| `PreviewCard.Positioner` | `sx`             | `StyleXStyles`                           | —          | StyleX style override                                         |
+| `PreviewCard.Popup`      | `arrow`          | `boolean`                                | `false`    | Shows an arrow toward the trigger                             |
+| `PreviewCard.Popup`      | `sx`             | `StyleXStyles`                           | —          | StyleX style override                                         |
+
+Each part forwards all other props to the Base UI part.

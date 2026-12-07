@@ -1,0 +1,155 @@
+---
+title: Context
+description: How much of the context window of a model a conversation uses, in a small ring with a card of details.
+source: packages/components/src/context
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Context } from '@matixui/components/context';
+```
+
+`Context` is the component for the context window of a model. It is not React Context.
+
+## Usage
+
+Give `Context.Root` the tokens in use and the size of the window. `Context.Trigger` shows the percent and a ring that fills. The card shows the counts, a bar, and one row for each kind of token.
+
+```tsx live=default
+<Context.Root usedTokens={16_400} maxTokens={200_000}>
+  <Context.Trigger />
+  <Context.Content>
+    <Context.Header />
+    <Context.Body>
+      <Context.Usage label="Input" tokens={12_792} cost={0.0384} />
+      <Context.Usage label="Output" tokens={1_968} cost={0.0295} />
+      <Context.Usage label="Reasoning" tokens={1_640} cost={0.0246} />
+      <Context.Usage label="Cache" tokens={7_675} />
+    </Context.Body>
+    <Context.Footer>
+      <span>Total cost</span>
+      <span>$0.09</span>
+    </Context.Footer>
+  </Context.Content>
+</Context.Root>
+```
+
+## Anatomy
+
+```tsx
+<Context.Root>
+  <Context.Trigger />
+  <Context.Content>
+    <Context.Header />
+    <Context.Body>
+      <Context.Usage />
+    </Context.Body>
+    <Context.Footer />
+  </Context.Content>
+</Context.Root>
+```
+
+- `Context.Root` holds the counts and the open state. It renders no element.
+- `Context.Trigger` is a small ghost button with the ring and the percent.
+- `Context.Content` is the card.
+- `Context.Header` shows the percent, "16.4K / 200K tokens", and a [Progress](/docs/progress) bar. Children replace it.
+- `Context.Body` is a description list of `Context.Usage` rows.
+- `Context.Usage` is one row: a label, the tokens, and an optional cost.
+- `Context.Footer` is a slot under the rows, for example for a total cost.
+
+Context builds on [Preview Card](/docs/preview-card): the trigger opens the card on hover and on keyboard focus.
+
+## Levels
+
+From 80% of the window, the ring and the bar take the warning color. From 100%, they take the destructive color, and so does the percent. The percent text does not stop at 100%: a use of 208K in a 200K window shows "104%". Set `warningAt` on the root to change the 80%.
+
+```tsx live=levels
+<Context.Root usedTokens={16_400} maxTokens={200_000}>…</Context.Root>
+<Context.Root usedTokens={170_000} maxTokens={200_000}>…</Context.Root>
+<Context.Root usedTokens={208_000} maxTokens={200_000}>…</Context.Root>
+```
+
+If `maxTokens` is 0, the window size is not known. The trigger then shows the token count, the ring stays empty, and the card shows no bar.
+
+## In a Prompt
+
+Put the context in the tools of a [Prompt Input](/docs/prompt-input).
+
+```tsx live=toolbar
+<PromptInput.Toolbar>
+  <PromptInput.Tools>
+    <PromptInput.AttachButton />
+    <Context.Root usedTokens={58_300} maxTokens={200_000}>
+      <Context.Trigger />
+      <Context.Content>…</Context.Content>
+    </Context.Root>
+  </PromptInput.Tools>
+  <PromptInput.Submit />
+</PromptInput.Toolbar>
+```
+
+## Numbers
+
+The numbers use `Intl.NumberFormat` with the `locale` of the root, or the locale of the browser:
+
+- Tokens use the compact notation: 16.4K, 1.2M.
+- The percent has no decimals. A use below 1% shows one decimal, so it does not read as 0%.
+- `Context.Usage` formats `cost` in the `currency` of the root, `USD` by default. A cost below 1 shows four decimals, so small costs line up.
+
+All numbers use tabular figures, so they do not move when they change.
+
+```tsx
+<Context.Root usedTokens={16_400} maxTokens={200_000} locale="de-DE" currency="EUR" />
+```
+
+To translate the words, pass `labels` to the root: `{ used: 'of context used', tokens: 'tokens' }`.
+
+## Touch Screens
+
+A touch screen has no hover. A tap on the trigger opens the card. A second tap, or a tap outside the card, closes it.
+
+## Server Components
+
+`Context` is a client component. In a Server Component, import the named parts: `ContextRoot`, `ContextTrigger`, `ContextContent`, `ContextHeader`, `ContextBody`, `ContextFooter`, and `ContextUsage`.
+
+## Accessibility
+
+- The trigger is a button. Its name holds the percent and the counts, for example "8% of context used, 16.4K / 200K tokens". The ring is hidden from assistive technology.
+- The card opens on keyboard focus. `Tab` moves from the trigger into links or buttons in the footer.
+- The bar in the header is a progress bar. Its value text is the percent and the counts, and it is not capped at 100%.
+- The rows are a description list: a screen reader reads each label with its value.
+- The warning level shows in color only. The percent tells the same thing in text.
+
+## API Reference
+
+| Component         | Prop           | Type                                     | Default              | Description                                        |
+| ----------------- | -------------- | ---------------------------------------- | -------------------- | -------------------------------------------------- |
+| `Context.Root`    | `usedTokens`   | `number`                                 | —                    | The tokens in use (required)                       |
+| `Context.Root`    | `maxTokens`    | `number`                                 | —                    | The size of the window; 0 means unknown (required) |
+| `Context.Root`    | `warningAt`    | `number`                                 | `0.8`                | The share from which the warning color shows       |
+| `Context.Root`    | `locale`       | `string`                                 | the browser locale   | The locale of the numbers                          |
+| `Context.Root`    | `currency`     | `string`                                 | `'USD'`              | The currency of the costs                          |
+| `Context.Root`    | `labels`       | `{ used?: string; tokens?: string }`     | —                    | Translates "of context used" and "tokens"          |
+| `Context.Root`    | `defaultOpen`  | `boolean`                                | `false`              | Whether the card is open at first (uncontrolled)   |
+| `Context.Root`    | `open`         | `boolean`                                | —                    | Open state (controlled)                            |
+| `Context.Root`    | `onOpenChange` | `(open: boolean, details) => void`       | —                    | Called when the open state changes                 |
+| `Context.Trigger` | `children`     | `ReactNode`                              | the percent          | Replaces the percent text                          |
+| `Context.Trigger` | `delay`        | `number`                                 | `300`                | Milliseconds before the card opens                 |
+| `Context.Trigger` | `closeDelay`   | `number`                                 | `200`                | Milliseconds before the card closes                |
+| `Context.Trigger` | `sx`           | `StyleXStyles`                           | —                    | StyleX style override                              |
+| `Context.Content` | `side`         | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`           | The side of the trigger                            |
+| `Context.Content` | `align`        | `'start' \| 'center' \| 'end'`           | `'center'`           | The alignment along the trigger                    |
+| `Context.Content` | `sideOffset`   | `number`                                 | `8`                  | The distance from the trigger, in px               |
+| `Context.Content` | `sx`           | `StyleXStyles`                           | —                    | StyleX style override                              |
+| `Context.Header`  | `children`     | `ReactNode`                              | percent, counts, bar | Replaces the default header                        |
+| `Context.Header`  | `sx`           | `StyleXStyles`                           | —                    | StyleX style override                              |
+| `Context.Body`    | `sx`           | `StyleXStyles`                           | —                    | StyleX style override                              |
+| `Context.Usage`   | `label`        | `ReactNode`                              | —                    | The name of the row (required)                     |
+| `Context.Usage`   | `tokens`       | `number`                                 | —                    | The tokens of the row (required)                   |
+| `Context.Usage`   | `cost`         | `number`                                 | —                    | The cost of the row, in the currency of the root   |
+| `Context.Usage`   | `sx`           | `StyleXStyles`                           | —                    | StyleX style override                              |
+| `Context.Footer`  | `sx`           | `StyleXStyles`                           | —                    | StyleX style override                              |
+
+Each part forwards all other props to its element.

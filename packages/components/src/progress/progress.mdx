@@ -25,6 +25,14 @@ import { Progress } from '@matixui/components/progress';
 <Progress size="lg" value={80} />
 ```
 
+## Variants
+
+`variant` sets the color of the bar: `default` (the primary color), `success`, `warning`, or `destructive`. Use it for a state such as a quota near its limit. The color is not the only cue: show the value in text too.
+
+```tsx
+<Progress value={85} variant="warning" showValue label="Storage" />
+```
+
 ## With Label
 
 ```tsx live
@@ -68,14 +76,15 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop        | Type                   | Default | Description                                           |
-| ----------- | ---------------------- | ------- | ----------------------------------------------------- |
-| `value`     | `number`               | —       | Current progress value. Omit for indeterminate state. |
-| `max`       | `number`               | `100`   | Maximum value                                         |
-| `size`      | `'sm' \| 'md' \| 'lg'` | `'md'`  | Bar height preset                                     |
-| `label`     | `ReactNode`            | —       | Accessible label displayed above the bar              |
-| `showValue` | `boolean`              | `false` | Show the numeric percentage                           |
-| `sx`        | `StyleXStyles`         | —       | StyleX style override                                 |
+| Prop        | Type                                                   | Default     | Description                                           |
+| ----------- | ------------------------------------------------------ | ----------- | ----------------------------------------------------- |
+| `value`     | `number`                                               | —           | Current progress value. Omit for indeterminate state. |
+| `max`       | `number`                                               | `100`       | Maximum value                                         |
+| `size`      | `'sm' \| 'md' \| 'lg'`                                 | `'md'`      | Bar height preset                                     |
+| `variant`   | `'default' \| 'success' \| 'warning' \| 'destructive'` | `'default'` | The color of the bar                                  |
+| `label`     | `ReactNode`                                            | —           | Accessible label displayed above the bar              |
+| `showValue` | `boolean`                                              | `false`     | Show the numeric percentage                           |
+| `sx`        | `StyleXStyles`                                         | —           | StyleX style override                                 |
 
 ## Accessibility
 

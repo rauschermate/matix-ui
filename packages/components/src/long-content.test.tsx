@@ -20,6 +20,8 @@ import { Tool } from './tool';
 import { Trace } from './trace';
 import { Reasoning } from './reasoning';
 import { ChainOfThought } from './chain-of-thought';
+import { InlineCitation } from './inline-citation';
+import { Context } from './context';
 import { FileTree } from './file-tree';
 import { Subagent } from './subagent';
 import { Task } from './task';
@@ -277,5 +279,34 @@ describe('long content', () => {
       expect(rulesFor(screen.getByText('Description'), rules), name).toContain(WRAP);
       unmount();
     }
+  });
+
+  it('wraps InlineCitation source text and quotes', async () => {
+    const rules = await stylexRules(styleFile('inline-citation'));
+    render(
+      <>
+        <InlineCitation.Source href="https://example.com/a" title="Title">
+          Description
+        </InlineCitation.Source>
+        <InlineCitation.Quote>Quote</InlineCitation.Quote>
+      </>,
+    );
+    for (const text of ['Title', 'Description', 'Quote']) {
+      expect(rulesFor(screen.getByText(text), rules), text).toContain(WRAP);
+    }
+  });
+
+  it('wraps a Context usage label', async () => {
+    const rules = await stylexRules(styleFile('context'));
+    render(
+      <Context.Root usedTokens={1} maxTokens={10}>
+        <Context.Body>
+          <Context.Usage label="Label" tokens={1} />
+        </Context.Body>
+      </Context.Root>,
+    );
+    const label = rulesFor(screen.getByText('Label'), rules);
+    expect(label).toContain(WRAP);
+    expect(label).toContain('min-width:0');
   });
 });

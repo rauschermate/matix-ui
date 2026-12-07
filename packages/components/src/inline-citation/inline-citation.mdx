@@ -1,0 +1,142 @@
+---
+title: Inline Citation
+description: A source mark in a sentence of an answer. A card with the sources opens from it.
+source: packages/components/src/inline-citation
+rsc: false
+---
+
+## Import
+
+```tsx
+import { InlineCitation } from '@matixui/components/inline-citation';
+```
+
+## Usage
+
+Put `InlineCitation.Root` in a paragraph, around the cited passage and its mark. Give `InlineCitation.Trigger` the URLs of the sources. Put one `InlineCitation.Source` in `InlineCitation.Card` for each source.
+
+```tsx live=default
+<p>
+  The Gulf Stream starts in the Gulf of Mexico.{' '}
+  <InlineCitation.Root>
+    <InlineCitation.Text>
+      It moves about 30 million cubic meters of water each second off Florida
+    </InlineCitation.Text>
+    <InlineCitation.Trigger sources={['https://oceanservice.noaa.gov/facts/gulfstream.html']} />
+    <InlineCitation.Card>
+      <InlineCitation.Source
+        href="https://oceanservice.noaa.gov/facts/gulfstream.html"
+        title="What is the Gulf Stream?"
+      >
+        The Gulf Stream is a strong ocean current that carries warm water north.
+      </InlineCitation.Source>
+    </InlineCitation.Card>
+  </InlineCitation.Root>
+  .
+</p>
+```
+
+## Anatomy
+
+```tsx
+<InlineCitation.Root>
+  <InlineCitation.Text />
+  <InlineCitation.Trigger />
+  <InlineCitation.Card>
+    <InlineCitation.Source />
+    <InlineCitation.Quote />
+  </InlineCitation.Card>
+</InlineCitation.Root>
+```
+
+- `InlineCitation.Root` is an inline `span`. It holds the open state of the card.
+- `InlineCitation.Text` is the cited passage. It gets a light highlight while the pointer is on the mark or the card is open. It is optional.
+- `InlineCitation.Trigger` is the mark: a small pill button in the line of text.
+- `InlineCitation.Card` is the card with the sources.
+- `InlineCitation.Source` is one source: a title, the host, and a description. It links to the source in a new tab.
+- `InlineCitation.Quote` is a passage from a source.
+
+Inline Citation builds on [Preview Card](/docs/preview-card): the mark opens the card on hover and on keyboard focus.
+
+## Mark Text
+
+The mark shows the host of the first URL in `sources`, without `www.`. If there are more sources, a count follows: "noaa.gov +2". A value that is not a full URL shows as it is.
+
+To show a number or your own text, pass it as the children of the trigger.
+
+```tsx live=numbers
+<InlineCitation.Trigger sources={[noaa]}>1</InlineCitation.Trigger>
+```
+
+The mark is smaller than the text, so it does not change the line height. It moves to the next line as a whole when the line wraps.
+
+## Several Sources
+
+Put one `InlineCitation.Source` for each source in the card. The card shows them in a list that scrolls above 320 px.
+
+## Quotes
+
+Add `InlineCitation.Quote` to the card to show the passage that supports the claim. It renders a `blockquote`, so pass the source URL to `cite`.
+
+```tsx
+<InlineCitation.Card>
+  <InlineCitation.Source href={ipcc} title="Climate Change 2021" />
+  <InlineCitation.Quote cite={ipcc}>There is medium confidence that…</InlineCitation.Quote>
+</InlineCitation.Card>
+```
+
+## Delay
+
+The card opens 300 ms after the pointer rests on the mark, and closes 200 ms after the pointer leaves. Set `delay` and `closeDelay` on the trigger to change it.
+
+## Touch Screens
+
+A tap on the mark opens the card. A second tap, or a tap outside the card, closes it.
+
+## Server Components
+
+`InlineCitation` is a client component. In a Server Component, import the named parts: `InlineCitationRoot`, `InlineCitationText`, `InlineCitationTrigger`, `InlineCitationCard`, `InlineCitationSource`, and `InlineCitationQuote`.
+
+## Accessibility
+
+- The mark is a button. Its name is its text, for example "noaa.gov +2". Pass `aria-label` for a name with more detail.
+- The card opens on keyboard focus. `Tab` then moves from the mark into the links of the card. `Tab` on the last link moves on to the text after the mark, and `Shift+Tab` on the first link goes back to the mark.
+- Each source is a link. Its name holds the title, the host, the description, and hidden text: "(opens in a new tab)". Set `labels={{ newTab: '…' }}` to translate the text.
+- Each link has `rel="noreferrer"`, so the site does not see the page that sent the reader.
+- The highlight of the passage is only visual.
+
+## Keyboard
+
+| Key           | Action                                                  |
+| ------------- | ------------------------------------------------------- |
+| `Tab`         | Moves focus to the mark, which opens the card           |
+| `Tab` (again) | Moves focus to the first link in the card               |
+| `Enter`       | Opens the card from the mark, or opens the focused link |
+| `Escape`      | Closes the card                                         |
+
+## API Reference
+
+| Component                | Prop           | Type                                     | Default        | Description                                      |
+| ------------------------ | -------------- | ---------------------------------------- | -------------- | ------------------------------------------------ |
+| `InlineCitation.Root`    | `defaultOpen`  | `boolean`                                | `false`        | Whether the card is open at first (uncontrolled) |
+| `InlineCitation.Root`    | `open`         | `boolean`                                | —              | Open state (controlled)                          |
+| `InlineCitation.Root`    | `onOpenChange` | `(open: boolean, details) => void`       | —              | Called when the open state changes               |
+| `InlineCitation.Root`    | `sx`           | `StyleXStyles`                           | —              | StyleX style override                            |
+| `InlineCitation.Text`    | `sx`           | `StyleXStyles`                           | —              | StyleX style override                            |
+| `InlineCitation.Trigger` | `sources`      | `string[]`                               | `[]`           | The source URLs, for the default text            |
+| `InlineCitation.Trigger` | `children`     | `ReactNode`                              | host and count | Text in place of the host, for example "1"       |
+| `InlineCitation.Trigger` | `delay`        | `number`                                 | `300`          | Milliseconds before the card opens               |
+| `InlineCitation.Trigger` | `closeDelay`   | `number`                                 | `200`          | Milliseconds before the card closes              |
+| `InlineCitation.Trigger` | `sx`           | `StyleXStyles`                           | —              | StyleX style override                            |
+| `InlineCitation.Card`    | `side`         | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`     | The side of the mark                             |
+| `InlineCitation.Card`    | `align`        | `'start' \| 'center' \| 'end'`           | `'start'`      | The alignment along the mark                     |
+| `InlineCitation.Card`    | `sideOffset`   | `number`                                 | `8`            | The distance from the mark, in px                |
+| `InlineCitation.Card`    | `sx`           | `StyleXStyles`                           | —              | StyleX style override                            |
+| `InlineCitation.Source`  | `href`         | `string`                                 | —              | The URL of the source (required)                 |
+| `InlineCitation.Source`  | `title`        | `ReactNode`                              | the host name  | The name of the source                           |
+| `InlineCitation.Source`  | `children`     | `ReactNode`                              | —              | A short description                              |
+| `InlineCitation.Source`  | `labels`       | `{ newTab?: string }`                    | —              | Replaces the hidden text "(opens in a new tab)"  |
+| `InlineCitation.Source`  | `sx`           | `StyleXStyles`                           | —              | StyleX style override                            |
+| `InlineCitation.Quote`   | `sx`           | `StyleXStyles`                           | —              | StyleX style override                            |
+
+Each part forwards all other props to its element.
