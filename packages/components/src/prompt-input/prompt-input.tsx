@@ -7,6 +7,7 @@ import {
   type ChangeEvent,
   type ClipboardEvent,
   type ComponentProps,
+  type DragEvent,
   type FormEvent,
   type FormHTMLAttributes,
   type HTMLAttributes,
@@ -44,7 +45,7 @@ interface PromptInputRootProps extends Omit<
    * empty or an attachment is present. The form does not navigate.
    */
   onSubmit?: (message: PromptInputMessage, event: FormEvent<HTMLFormElement>) => void;
-  /** Called with the files from the attach button or a paste. */
+  /** Called with the files from the attach button, a paste, or a drop on the box. */
   onFiles?: (files: File[]) => void;
   sx?: StyleXStyles;
 }
@@ -102,6 +103,7 @@ interface PromptInputSubmitProps extends Omit<IconButtonProps, 'aria-label' | 'c
 const TEXTAREA = 'data-prompt-input-textarea';
 const ATTACHMENT = 'data-prompt-input-attachment';
 const FILE_INPUT = 'data-prompt-input-files';
+const DRAGGING = 'data-dragging';
 const INTERACTIVE = 'a,button,input,select,textarea,label,[tabindex],[contenteditable]';
 
 // Local paths: an import from the shared icon set adds every icon to this entry.
@@ -138,7 +140,12 @@ function PromptInputRoot({
   onChange,
   onPaste,
   onMouseDown,
+  onDragEnter,
+  onDragOver,
+  onDragLeave,
+  onDrop,
   sx: overrideSx,
+  children,
   ...props
 }: PromptInputRootProps) {
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -170,6 +177,48 @@ function PromptInputRoot({
     onFiles(files);
   }
 
+  // Without `onFiles`, the box leaves a drop to the browser. The attribute
+  // is set on the DOM, so a drag over the box renders nothing.
+  function accepts(event: DragEvent<HTMLFormElement>) {
+    const textarea = event.currentTarget.querySelector<HTMLTextAreaElement>(`[${TEXTAREA}]`);
+    return !!onFiles && !textarea?.disabled && !!event.dataTransfer?.types.includes('Files');
+  }
+
+  // Each child fires its own enter and leave, and Safari sends a leave with
+  // no `relatedTarget`. So a count of the enters tells when the drag is out.
+  const depth = useRef(0);
+
+  function dragEnter(event: DragEvent<HTMLFormElement>) {
+    onDragEnter?.(event);
+    if (event.defaultPrevented || !accepts(event)) return;
+    event.preventDefault();
+    depth.current += 1;
+    event.currentTarget.setAttribute(DRAGGING, '');
+  }
+
+  function dragOver(event: DragEvent<HTMLFormElement>) {
+    onDragOver?.(event);
+    if (event.defaultPrevented || !accepts(event)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'copy';
+  }
+
+  function dragLeave(event: DragEvent<HTMLFormElement>) {
+    onDragLeave?.(event);
+    depth.current = Math.max(0, depth.current - 1);
+    if (depth.current === 0) event.currentTarget.removeAttribute(DRAGGING);
+  }
+
+  function drop(event: DragEvent<HTMLFormElement>) {
+    onDrop?.(event);
+    depth.current = 0;
+    event.currentTarget.removeAttribute(DRAGGING);
+    if (event.defaultPrevented || !accepts(event)) return;
+    event.preventDefault();
+    const files = filesOf(event.dataTransfer.files);
+    if (files.length > 0) onFiles?.(files);
+  }
+
   // A press on the empty area of the box focuses the textarea. The default
   // action would move focus to the body first, and the ring would flicker.
   function mouseDown(event: MouseEvent<HTMLFormElement>) {
@@ -189,8 +238,15 @@ function PromptInputRoot({
       onChange={change}
       onPaste={paste}
       onMouseDown={mouseDown}
+      onDragEnter={dragEnter}
+      onDragOver={dragOver}
+      onDragLeave={dragLeave}
+      onDrop={drop}
       className={cx(props, rootMarker, styles.root, overrideSx)}
-    />
+    >
+      {children}
+      <span aria-hidden="true" {...stylex.props(styles.dropZone)} />
+    </form>
   );
 }
 

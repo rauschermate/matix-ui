@@ -108,6 +108,17 @@ export const styles = stylex.create({
     color: colors.fgMuted,
   },
 
+  // The space above the content is larger than the gap of the text, so the
+  // content reads as its own group.
+  emptyContent: {
+    display: 'flex',
+    flexDirection: 'column',
+    alignItems: 'center',
+    minWidth: 0,
+    maxWidth: '100%',
+    marginBlockStart: spacing['3'],
+  },
+
   // The wrapper spans the root, so the button centers with no transform and
   // keeps its own transform for the theme press effect.
   scrollButton: {

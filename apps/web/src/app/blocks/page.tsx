@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { ComponentType } from 'react';
 import type { Metadata } from 'next';
 import { blockPrompt } from '@/lib/block-prompt';
+import { AiChatBlock } from './_components/ai-chat';
 import { AppShellSidebarBlock } from './_components/app-shell-sidebar';
 import { BlockNav } from './_components/block-nav';
 import { BlockPreview } from './_components/block-preview';
@@ -35,6 +36,14 @@ const blocks: Block[] = [
     Component: AppShellSidebarBlock,
     component: 'AppShellSidebarBlock',
     files: ['app-shell-sidebar.tsx', 'app-shell-sidebar.styles.ts'],
+  },
+  {
+    id: 'ai-chat',
+    title: 'AI Chat',
+    description: 'A chat screen with a model menu, a streamed reply, tool calls, and sources.',
+    Component: AiChatBlock,
+    component: 'AiChatBlock',
+    files: ['ai-chat.tsx', 'ai-chat.styles.ts'],
   },
   {
     id: 'sidebar-sectioned',

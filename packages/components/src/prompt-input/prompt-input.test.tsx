@@ -289,6 +289,50 @@ describe('PromptInput', () => {
       expect(onFiles).toHaveBeenCalledTimes(1);
     });
 
+    it('calls onFiles with dropped files and shows a drop state while files are over the box', () => {
+      const onFiles = vi.fn();
+      render(<Example onFiles={onFiles} />);
+      const form = textbox().closest('form')!;
+      const file = new File(['a'], 'notes.txt', { type: 'text/plain' });
+      const dataTransfer = { types: ['Files'], files: [file], dropEffect: 'none' };
+      expect(fireEvent.dragEnter(form, { dataTransfer })).toBe(false);
+      expect(form).toHaveAttribute('data-dragging');
+      fireEvent.dragEnter(textbox(), { dataTransfer });
+      fireEvent.dragLeave(form, { dataTransfer });
+      expect(form).toHaveAttribute('data-dragging');
+      expect(fireEvent.dragOver(textbox(), { dataTransfer })).toBe(false);
+      expect(dataTransfer.dropEffect).toBe('copy');
+      fireEvent.dragLeave(textbox(), { dataTransfer });
+      expect(form).not.toHaveAttribute('data-dragging');
+      fireEvent.dragEnter(form, { dataTransfer });
+      const dropped = fireEvent.drop(textbox(), { dataTransfer });
+      expect(dropped).toBe(false);
+      expect(onFiles).toHaveBeenCalledWith([file]);
+      expect(form).not.toHaveAttribute('data-dragging');
+    });
+
+    it('leaves a drop of text, or a drop with no onFiles, to the browser', () => {
+      const { rerender } = render(<Example onFiles={vi.fn()} />);
+      const text = { types: ['text/plain'], files: [] };
+      expect(fireEvent.dragOver(textbox(), { dataTransfer: text })).toBe(true);
+      rerender(<Example />);
+      const files = { types: ['Files'], files: [new File(['a'], 'a.txt')] };
+      expect(fireEvent.dragEnter(textbox(), { dataTransfer: files })).toBe(true);
+      expect(fireEvent.dragOver(textbox(), { dataTransfer: files })).toBe(true);
+      expect(textbox().closest('form')).not.toHaveAttribute('data-dragging');
+    });
+
+    it('draws the drop state with tokens, and not under reduced motion', async () => {
+      const css = await rules();
+      render(<Example onFiles={vi.fn()} />);
+      const zone = textbox().closest('form')!.lastElementChild!;
+      expect(zone).toHaveAttribute('aria-hidden', 'true');
+      const zoneCss = rulesFor(zone, css);
+      expect(zoneCss).toMatch(/\[data-dragging\][^{]*\{opacity:1/);
+      expect(zoneCss).toMatch(/reduce\)[^{]*\{[^}]*transition-duration:0s/);
+      expect(zoneCss).toContain('border-style:dashed');
+    });
+
     it('lists attachments with a named remove button', async () => {
       const onRemove = vi.fn();
       const { user } = render(<Example files={['report.pdf', 'photo.png']} onRemove={onRemove} />);

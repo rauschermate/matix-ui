@@ -23,6 +23,7 @@ export const styles = stylex.create({
   // The field box of Input, drawn around the whole form. The ring shows only
   // for the textarea: a focused toolbar button draws its own ring.
   root: {
+    position: 'relative',
     display: 'flex',
     flexDirection: 'column',
     gap: spacing['1'],
@@ -202,6 +203,26 @@ export const styles = stylex.create({
       default: motion.durationFast,
       [stylex.when.ancestor('[data-status="streaming"]')]: motion.durationNormal,
     },
+  },
+  // Covers the border of the box, so the dashed edge replaces it while files
+  // are over the box. Root sets `data-dragging` on the DOM.
+  dropZone: {
+    position: 'absolute',
+    inset: `calc(-1 * var(${hooks.fieldBorderWidth}, 1px))`,
+    pointerEvents: 'none',
+    borderWidth: '2px',
+    borderStyle: 'dashed',
+    borderColor: colors.borderFocus,
+    borderRadius: 'inherit',
+    backgroundColor: `color-mix(in oklab, ${String(colors.borderFocus)} 8%, transparent)`,
+    opacity: { default: 0, [stylex.when.ancestor('[data-dragging]')]: 1 },
+    transitionProperty: 'opacity',
+    transitionDuration: {
+      default: motion.durationFast,
+      [stylex.when.ancestor('[data-dragging]')]: motion.durationNormal,
+      [NO_MOTION]: '0s',
+    },
+    transitionTimingFunction: motion.easingDefault,
   },
   // The rotation is the message, so reduced motion slows it, as Spinner does.
   spinner: {

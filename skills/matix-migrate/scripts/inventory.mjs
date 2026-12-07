@@ -27,11 +27,12 @@ const root = resolve(args.root ?? process.cwd());
 const deps = collectDependencies(root);
 
 const INVENTORY_KINDS = new Set(['components', 'headless', 'charts']);
-const SHADCN_PATH_RE = /(?:^|\/)components\/ui\/([a-z0-9-]+)(?:\.[jt]sx?)?$/;
-const SHADCN_FILE_RE = /(?:^|\/)components\/ui\/([a-z0-9-]+)\.[jt]sx?$/;
-// Packages that shadcn's copied components are built on.
+// components/ui is shadcn/ui; components/ai-elements is the AI Elements registry.
+const SHADCN_PATH_RE = /(?:^|\/)components\/(ui|ai-elements)\/([a-z0-9-]+)(?:\.[jt]sx?)?$/;
+const SHADCN_FILE_RE = /(?:^|\/)components\/(ui|ai-elements)\/([a-z0-9-]+)\.[jt]sx?$/;
+// Packages that shadcn's and AI Elements' copied components are built on.
 const SHADCN_IMPL_RE =
-  /^(?:radix-ui|@radix-ui\/|class-variance-authority$|cmdk$|vaul$|input-otp$|react-day-picker$|embla-carousel|react-resizable-panels$|sonner$|recharts$)/;
+  /^(?:radix-ui|@radix-ui\/|class-variance-authority$|cmdk$|vaul$|input-otp$|react-day-picker$|embla-carousel|react-resizable-panels$|sonner$|recharts$|ai$|@ai-sdk\/|streamdown$|shiki$|use-stick-to-bottom$|tokenlens$|ansi-to-react$)/;
 
 const customPackages = args.packages
   ? String(args.packages)
@@ -49,8 +50,16 @@ function sourceSystemFor(specifier) {
     return null;
   }
   const shadcn = specifier.match(SHADCN_PATH_RE);
-  if (shadcn && (!onlySystem || onlySystem === 'shadcn'))
-    return { id: 'shadcn', name: 'shadcn/ui', pkg: `components/ui/${shadcn[1]}`, slug: shadcn[1] };
+  if (shadcn && (!onlySystem || onlySystem === 'shadcn')) {
+    const [, dir, slug] = shadcn;
+    const ai = dir === 'ai-elements';
+    return {
+      id: ai ? 'ai-elements' : 'shadcn',
+      name: ai ? 'AI Elements' : 'shadcn/ui',
+      pkg: `components/${dir}/${slug}`,
+      slug,
+    };
+  }
   const pkg = packageOf(specifier);
   if (!pkg) return null;
   const system = systemFor(pkg);
@@ -131,15 +140,17 @@ for (const file of walkSourceFiles(root)) {
   sources.push({ rel: toPosix(relative(root, file)), source, imports: parseImports(source) });
 }
 
-// shadcn copies its components into components/ui. Their imports (radix-ui, cva, …) are
-// the implementation, not app usage, so the files are listed once and skipped below.
+// shadcn copies its components into components/ui, and AI Elements into
+// components/ai-elements. Their imports (radix-ui, cva, streamdown, …) are the
+// implementation, not app usage, so the files are listed once and skipped below.
 // A file there that imports @matixui and no implementation package is a migrated adapter:
 // app imports of it count as matix imports.
-const uiFiles = new Map(); // slug → { rel, adapter }
+const uiKey = (match) => (match ? `${match[1]}/${match[2]}` : null);
+const uiFiles = new Map(); // "<dir>/<slug>" → { rel, adapter }
 if (!customPackages && (!onlySystem || onlySystem === 'shadcn')) {
   const hasComponentsJson = existsSync(join(root, 'components.json'));
   for (const { rel, source, imports } of sources) {
-    const slug = rel.match(SHADCN_FILE_RE)?.[1];
+    const slug = uiKey(rel.match(SHADCN_FILE_RE));
     if (!slug) continue;
     const pkgs = imports.map(({ specifier }) => packageOf(specifier) ?? '');
     const usesMatix =
@@ -155,7 +166,7 @@ for (const { rel, source, imports } of sources) {
   if (uiRels.has(rel)) continue;
   for (const { specifier, bindings } of imports) {
     const pkg = packageOf(specifier);
-    const uiSlug = specifier.match(SHADCN_PATH_RE)?.[1];
+    const uiSlug = uiKey(specifier.match(SHADCN_PATH_RE));
     if ((pkg && pkg.startsWith('@matixui/')) || (uiSlug && uiFiles.get(uiSlug)?.adapter)) {
       matixBindings += bindings.length;
       if (bindings.length > 0) matixFiles.add(rel);
@@ -219,7 +230,7 @@ const rows = [...usage.values()].sort((a, b) => b.usages - a.usages);
 const uiAdapters = [...uiFiles.values()].filter((f) => f.adapter).length;
 const uiNote =
   uiFiles.size > 0
-    ? `components/ui: ${uiFiles.size} shadcn source file(s), ${uiAdapters} of them adapters over matix. Their own imports are not counted.\n`
+    ? `components/ui and components/ai-elements: ${uiFiles.size} copied source file(s), ${uiAdapters} of them adapters over matix. Their own imports are not counted.\n`
     : '';
 const topProps = (entry, n = 8) =>
   [...entry.props.entries()]

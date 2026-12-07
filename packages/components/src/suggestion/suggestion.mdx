@@ -75,7 +75,7 @@ An item is a `Button`, so `onClick` works too. If `onClick` calls `event.prevent
 
 ## Wrap
 
-`wrap` puts the items on more lines, with no scroll and no fade. Use it for the empty state of a chat, where the suggestions are the main content.
+`wrap` puts the items on more lines, with no scroll and no fade. Use it for the empty state of a chat, where the suggestions are the main content. An item that is wider than the row wraps its text, so a long prompt fits on a narrow screen.
 
 ```tsx live=wrap
 <Suggestion.Root wrap onSelect={send} sx={styles.center}>
@@ -98,7 +98,7 @@ The package entry is a client module, so `Suggestion.Root` is `undefined` in a S
 - The row is a `group` with the name "Suggestions". Pass `aria-label` or `aria-labelledby` to change it.
 - Each item is a button with `type="button"`, so it does not submit a form around it.
 - Tab moves through the items. A focused item scrolls into view, clear of the fade.
-- The items do not wrap their text or shrink. In a scrolling row, a long item stays on one line.
+- In a scrolling row, the items do not wrap their text or shrink, so a long item stays on one line. In a row with `wrap`, an item that is wider than the row wraps its text.
 - The fade follows the reading direction, so it works on a right-to-left page.
 
 ## API Reference

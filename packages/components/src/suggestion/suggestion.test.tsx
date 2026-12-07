@@ -197,6 +197,17 @@ describe('Suggestion', () => {
         '',
       );
     });
+
+    it('lets an item that is wider than the row wrap its text', async () => {
+      const css = rulesFor(
+        render(<Row wrap />).getByRole('button', { name: 'Write a haiku' }),
+        await rules(),
+      );
+      expect(screen.getByTestId('row')).toHaveAttribute('data-wrap');
+      expect(css).toMatch(/\[data-wrap\][^{]*\{white-space:normal/);
+      expect(css).toMatch(/\[data-wrap\][^{]*\{max-width:100%/);
+      expect(css).toMatch(/\[data-wrap\][^{]*\{flex-shrink:1/);
+    });
   });
 
   describe('items', () => {
