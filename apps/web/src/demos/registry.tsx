@@ -259,6 +259,22 @@ import { CollapsibleDefaultCode } from './collapsible.code';
 import { ShimmerDefault, ShimmerDuration, ShimmerOnce } from './shimmer';
 import { ShimmerDefaultCode, ShimmerDurationCode, ShimmerOnceCode } from './shimmer.code';
 
+// ── Prompt Input ────────────────────────────────────────────────────────────
+import { PromptInputControlled, PromptInputDefault, PromptInputStatuses } from './prompt-input';
+import {
+  PromptInputControlledCode,
+  PromptInputDefaultCode,
+  PromptInputStatusesCode,
+} from './prompt-input.code';
+
+// ── Suggestion ──────────────────────────────────────────────────────────────
+import { SuggestionDefault, SuggestionWithPromptInput, SuggestionWrap } from './suggestion';
+import {
+  SuggestionDefaultCode,
+  SuggestionWithPromptInputCode,
+  SuggestionWrapCode,
+} from './suggestion.code';
+
 // ── Trace ───────────────────────────────────────────────────────────────────
 import {
   TraceCustomIcon,
@@ -775,6 +791,36 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'default', title: 'Usage', component: ShimmerDefault, code: ShimmerDefaultCode },
     { name: 'duration', title: 'Duration', component: ShimmerDuration, code: ShimmerDurationCode },
     { name: 'once', title: 'One Pass', component: ShimmerOnce, code: ShimmerOnceCode },
+  ],
+  'prompt-input': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: PromptInputDefault,
+      code: PromptInputDefaultCode,
+    },
+    {
+      name: 'status',
+      title: 'Status',
+      component: PromptInputStatuses,
+      code: PromptInputStatusesCode,
+    },
+    {
+      name: 'controlled',
+      title: 'Controlled',
+      component: PromptInputControlled,
+      code: PromptInputControlledCode,
+    },
+  ],
+  suggestion: [
+    { name: 'default', title: 'Usage', component: SuggestionDefault, code: SuggestionDefaultCode },
+    {
+      name: 'prompt-input',
+      title: 'With a prompt input',
+      component: SuggestionWithPromptInput,
+      code: SuggestionWithPromptInputCode,
+    },
+    { name: 'wrap', title: 'Wrap', component: SuggestionWrap, code: SuggestionWrapCode },
   ],
   trace: [
     { name: 'default', title: 'Usage', component: TraceDefault, code: TraceDefaultCode },

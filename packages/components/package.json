@@ -267,6 +267,16 @@
       "import": "./dist/shimmer/index.js",
       "default": "./dist/shimmer/index.js"
     },
+    "./prompt-input": {
+      "types": "./dist/prompt-input/index.d.ts",
+      "import": "./dist/prompt-input/index.js",
+      "default": "./dist/prompt-input/index.js"
+    },
+    "./suggestion": {
+      "types": "./dist/suggestion/index.d.ts",
+      "import": "./dist/suggestion/index.js",
+      "default": "./dist/suggestion/index.js"
+    },
     "./trace": {
       "types": "./dist/trace/index.d.ts",
       "import": "./dist/trace/index.js",

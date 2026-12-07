@@ -6,6 +6,7 @@ import { Calendar } from './calendar';
 import { Checkbox } from './checkbox';
 import { NumberField } from './number-field';
 import { Pagination } from './pagination';
+import { PromptInput } from './prompt-input';
 import { Select } from './select';
 import { Trace } from './trace';
 
@@ -98,5 +99,20 @@ describe('icons prop', () => {
     const wrapper = screen.getByTestId('indicator').parentElement!;
     expect(wrapper).toHaveAttribute('aria-hidden', 'true');
     expect(wrapper.className).toContain('trace__styles.chevron');
+  });
+
+  it('replaces the PromptInput submit icons and keeps each status wrapper', () => {
+    render(
+      <PromptInput.Root>
+        <PromptInput.Submit
+          icons={{ send: mark('send'), loading: mark('loading'), stop: mark('stop') }}
+        />
+      </PromptInput.Root>,
+    );
+    for (const name of ['send', 'loading', 'stop']) {
+      expect(screen.getByTestId(name).parentElement!.className).toContain(
+        `prompt-input__styles.${name}`,
+      );
+    }
   });
 });
