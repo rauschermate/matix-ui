@@ -1,0 +1,187 @@
+---
+title: File Tree
+description: The files that an agent changed, as folders that open and close, with a status for each file and keyboard navigation.
+source: packages/components/src/file-tree
+rsc: false
+---
+
+## Import
+
+```tsx
+import { FileTree } from '@matixui/components/file-tree';
+```
+
+## Usage
+
+Put `FileTree.Folder` and `FileTree.File` items in a `FileTree.Root`. Each item takes a `path`. The row shows the last segment of the path, and an icon for a file or a folder. A folder holds its items as children.
+
+```tsx live=default
+<FileTree.Root aria-label="Changed files" defaultExpanded={['src']}>
+  <FileTree.Folder path="src">
+    <FileTree.File path="src/app.tsx">
+      <FileTree.Actions>
+        <Badge variant="warning" size="sm">
+          M
+        </Badge>
+      </FileTree.Actions>
+    </FileTree.File>
+  </FileTree.Folder>
+  <FileTree.File path="README.md" />
+</FileTree.Root>
+```
+
+Give the root an `aria-label`, for example "Changed files". A screen reader reads it when focus moves into the tree.
+
+## Anatomy
+
+```tsx
+<FileTree.Root>
+  <FileTree.Folder path="src">
+    <FileTree.Icon />
+    <FileTree.Name />
+    <FileTree.Actions />
+    <FileTree.File path="src/app.tsx">
+      <FileTree.Icon />
+      <FileTree.Name />
+      <FileTree.Actions />
+    </FileTree.File>
+  </FileTree.Folder>
+</FileTree.Root>
+```
+
+- `FileTree.Root` holds the open folders, the selected file, and the keyboard focus.
+- `FileTree.Folder` is a row with a chevron. Its other children are the items in the folder.
+- `FileTree.File` is a row that the user can select.
+- `FileTree.Icon`, `FileTree.Name`, and `FileTree.Actions` are the parts of a row. Each one is optional. Without `FileTree.Icon` and `FileTree.Name`, the row shows the default icon and the name.
+
+The item finds `FileTree.Icon` and `FileTree.Name` by their type, so put them as direct children. In a file, every other child goes in the row, so a component that renders `FileTree.Actions` works there. In a folder, the other children are its items, so put `FileTree.Actions` as a direct child too.
+
+## Status
+
+`FileTree.Actions` sits at the inline end of the row. Use it for the change status of a file: a `Badge` with "M", "A", or "D", or the counts of added and removed lines. Its text is part of the name of the item, so add hidden text when a letter alone is not clear.
+
+```tsx
+<FileTree.Actions>
+  <Badge variant="success" size="sm">
+    <span aria-hidden="true">A</span>
+    <VisuallyHidden>added</VisuallyHidden>
+  </Badge>
+</FileTree.Actions>
+```
+
+Keep buttons out of the row. The arrow keys move between items, so a button in a row is hard to reach from the keyboard. A click on a button in `FileTree.Actions` does not select the file.
+
+## Open Folders
+
+`defaultExpanded` sets the open folders at first. For controlled state, pass `expanded` with `onExpandedChange`. Each takes a list or a `Set` of folder paths. `onExpandedChange` gets a new list.
+
+```tsx live=controlled
+const [expanded, setExpanded] = useState<string[]>(['app']);
+
+<FileTree.Root aria-label="Project" expanded={expanded} onExpandedChange={setExpanded}>
+  …
+</FileTree.Root>;
+```
+
+A closed folder does not render its items. The folder opens and closes at once, with no motion: the user often opens folders from the keyboard, many times in a row.
+
+## Selection
+
+A click, `Enter`, or `Space` on a file selects it. `defaultSelectedPath` sets the selected file at first. For controlled state, pass `selectedPath` with `onSelect`. `null` selects nothing. Folders are not selectable: a click on a folder opens or closes it.
+
+Show the selected file next to the tree, for example in a `CodeBlock`.
+
+```tsx live=code
+const [path, setPath] = useState('src/server.ts');
+
+<FileTree.Root aria-label="Files" selectedPath={path} onSelect={setPath}>
+  …
+</FileTree.Root>
+<CodeBlock.Root>
+  <CodeBlock.Header>
+    <CodeBlock.Title>{path}</CodeBlock.Title>
+  </CodeBlock.Header>
+  <CodeBlock.Content>{sources[path]}</CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+## Names and Icons
+
+`name` replaces the text of the row. It defaults to the last segment of `path`. A long name ends with an ellipsis, and its full text is in the `title` of the name.
+
+Pass children to `FileTree.Icon` to replace the default icon, for example with an icon for the file type. Size it to `1em`. Pass children to `FileTree.Name` to style a part of the name.
+
+```tsx
+<FileTree.File path="src/logo.svg">
+  <FileTree.Icon>
+    <ImageIcon size="1em" />
+  </FileTree.Icon>
+</FileTree.File>
+```
+
+## Right to Left
+
+In a `dir="rtl"` container, the rows indent from the right, and the chevron of a closed folder points left. `ArrowLeft` and `ArrowRight` swap, so `ArrowLeft` opens a folder.
+
+```tsx live=rtl
+<div dir="rtl">
+  <FileTree.Root aria-label="קבצים">…</FileTree.Root>
+</div>
+```
+
+## Server Components
+
+`FileTree` is a client component. In a Server Component, import the named parts. Each `FileTree.<Part>` is also exported as `FileTree<Part>`.
+
+```tsx
+import { FileTreeRoot, FileTreeFolder, FileTreeFile } from '@matixui/components/file-tree';
+```
+
+## Accessibility
+
+The tree follows the tree view pattern of the WAI-ARIA Authoring Practices.
+
+- The root is a `tree`. Each item is a `treeitem` with `aria-level`, and the items of a folder are in a `group`.
+- A folder has `aria-expanded`. A file has `aria-selected`.
+- The tree is one tab stop. The tab stop is the item that had focus last, else the selected file, else the first item.
+- The name of an item is the text of its row: the name and the text in `FileTree.Actions`. The icon and the chevron are hidden from assistive technology.
+- The focus ring circles the row, not the items of an open folder.
+- In forced colors, the selected row uses the system highlight colors.
+
+| Key                  | Action                                                                   |
+| -------------------- | ------------------------------------------------------------------------ |
+| `ArrowDown`          | Moves focus to the next visible item                                     |
+| `ArrowUp`            | Moves focus to the previous visible item                                 |
+| `ArrowRight`         | Opens a closed folder. On an open folder, moves focus to its first item  |
+| `ArrowLeft`          | Closes an open folder. On a file or a closed folder, moves to its parent |
+| `Home`               | Moves focus to the first item                                            |
+| `End`                | Moves focus to the last visible item                                     |
+| `Enter`, `Space`     | Selects a file, or opens and closes a folder                             |
+| A letter or a prefix | Moves focus to the next item whose name starts with the typed text       |
+
+Letters typed within half a second form one prefix. The same letter again moves to the next item with that letter.
+
+## API Reference
+
+| Component          | Prop                  | Type                              | Default | Description                                        |
+| ------------------ | --------------------- | --------------------------------- | ------- | -------------------------------------------------- |
+| `FileTree.Root`    | `expanded`            | `string[] \| ReadonlySet<string>` | —       | The paths of the open folders (controlled)         |
+| `FileTree.Root`    | `defaultExpanded`     | `string[] \| ReadonlySet<string>` | `[]`    | The paths of the open folders at first             |
+| `FileTree.Root`    | `onExpandedChange`    | `(expanded: string[]) => void`    | —       | Called with the new list of open folders           |
+| `FileTree.Root`    | `selectedPath`        | `string \| null`                  | —       | The path of the selected file (controlled)         |
+| `FileTree.Root`    | `defaultSelectedPath` | `string \| null`                  | `null`  | The path of the selected file at first             |
+| `FileTree.Root`    | `onSelect`            | `(path: string) => void`          | —       | Called when the user selects a file                |
+| `FileTree.Root`    | `sx`                  | `StyleXStyles`                    | —       | StyleX style override                              |
+| `FileTree.Folder`  | `path`                | `string`                          | —       | The full path. It names the folder in `expanded`   |
+| `FileTree.Folder`  | `name`                | `string`                          | —       | The text of the row. Defaults to the last segment  |
+| `FileTree.Folder`  | `sx`                  | `StyleXStyles`                    | —       | StyleX style override                              |
+| `FileTree.File`    | `path`                | `string`                          | —       | The full path. It names the file in `selectedPath` |
+| `FileTree.File`    | `name`                | `string`                          | —       | The text of the row. Defaults to the last segment  |
+| `FileTree.File`    | `sx`                  | `StyleXStyles`                    | —       | StyleX style override                              |
+| `FileTree.Icon`    | `children`            | `ReactNode`                       | —       | Replaces the default icon                          |
+| `FileTree.Icon`    | `sx`                  | `StyleXStyles`                    | —       | StyleX style override                              |
+| `FileTree.Name`    | `children`            | `ReactNode`                       | —       | Replaces the displayed name                        |
+| `FileTree.Name`    | `sx`                  | `StyleXStyles`                    | —       | StyleX style override                              |
+| `FileTree.Actions` | `sx`                  | `StyleXStyles`                    | —       | StyleX style override                              |
+
+Each part forwards all other props to its element: `ul` for the root, `li` for an item, and `span` for the parts of a row.
