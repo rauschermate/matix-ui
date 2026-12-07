@@ -194,7 +194,7 @@ Follow `references/05-performance-report.md`.
 | `references/05-performance-report.md` | Phase 0 (baseline) and Phase 8                                                                           |
 | `references/06-why-matix.md`          | Phase 8                                                                                                  |
 | `references/07-troubleshooting.md`    | Any time a build, style, or theme does not work                                                          |
-| `references/from-shadcn.md`           | shadcn/ui                                                                                                |
+| `references/from-shadcn.md`           | shadcn/ui, and the AI Elements registry (`components/ai-elements/*`)                                     |
 | `references/from-mui.md`              | Material UI, MUI X, Joy UI                                                                               |
 | `references/from-antd.md`             | Ant Design                                                                                               |
 | `references/from-chakra.md`           | Chakra UI v2 and v3                                                                                      |

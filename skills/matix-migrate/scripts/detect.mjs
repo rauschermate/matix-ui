@@ -135,6 +135,7 @@ const patternCounts = Object.fromEntries(
   Object.keys(PATTERNS).map((k) => [k, { count: 0, files: new Set() }]),
 );
 let shadcnUiFiles = 0;
+let aiElementsFiles = 0;
 let scanned = 0;
 
 for (const file of files) {
@@ -143,6 +144,7 @@ for (const file of files) {
   scanned += 1;
   const rel = toPosix(relative(root, file));
   if (/(?:^|\/)components\/ui\/[a-z0-9-]+\.tsx?$/.test(rel)) shadcnUiFiles += 1;
+  if (/(?:^|\/)components\/ai-elements\/[a-z0-9-]+\.tsx?$/.test(rel)) aiElementsFiles += 1;
   for (const { specifier } of parseImports(source)) {
     const pkg = packageOf(specifier);
     if (!pkg) continue;
@@ -207,7 +209,7 @@ for (const system of SYSTEMS) {
 }
 
 const shadcnLikely =
-  shadcnUiFiles > 0 &&
+  shadcnUiFiles + aiElementsFiles > 0 &&
   (has('class-variance-authority') ||
     has('tailwind-merge') ||
     existsSync(join(root, 'components.json')));
@@ -219,7 +221,7 @@ if (shadcnLikely && !systems.some((s) => s.id === 'shadcn')) {
     guide: 'references/from-shadcn.md',
     packages: [],
     imports: 0,
-    files: shadcnUiFiles,
+    files: shadcnUiFiles + aiElementsFiles,
   });
 }
 
@@ -237,6 +239,7 @@ const report = {
   filesScanned: scanned,
   stylesheetsScanned: stylesheets,
   shadcnUiFiles,
+  aiElementsFiles,
   systems,
   patterns: Object.fromEntries(
     Object.entries(patternCounts).map(([k, v]) => [
@@ -300,6 +303,12 @@ if (args.json) {
   if (shadcnUiFiles > 0) {
     lines.push('');
     lines.push(`${shadcnUiFiles} file(s) under components/ui — shadcn-style copied components.`);
+  }
+  if (aiElementsFiles > 0) {
+    lines.push('');
+    lines.push(
+      `${aiElementsFiles} file(s) under components/ai-elements — AI Elements copied components (references/from-shadcn.md § AI Elements).`,
+    );
   }
   lines.push('');
   lines.push('## Read next');
