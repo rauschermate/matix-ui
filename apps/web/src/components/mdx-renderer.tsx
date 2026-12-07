@@ -43,7 +43,12 @@ function parseInline(text: string): string {
   // Escape first so inline code like `<li>` and stray `<` render literally.
   return escapeHtml(text)
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/`([^`]+)`/g, '<code class="md-inline-code">$1</code>')
+    // A double-backtick span holds code that has a backtick, as in Markdown.
+    .replace(
+      /``\s?(.+?)\s?``|`([^`]+)`/g,
+      (_m, double: string | undefined, single: string | undefined) =>
+        `<code class="md-inline-code">${double ?? single}</code>`,
+    )
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) =>
       // Reject unsafe URL schemes; fall back to plain text (strip the href).
       // Control chars are stripped before the test — browsers ignore them when
@@ -288,7 +293,7 @@ function StaticCode({ code, lang }: { code: string; lang: string }) {
   const html = highlight(code, lang);
   return (
     <div className="md-code-block">
-      <Code.Block sx={codeBlockStyles.block} tabIndex={0}>
+      <Code.Block sx={[codeBlockStyles.block, codeBlockStyles.copyable]} tabIndex={0}>
         <span dangerouslySetInnerHTML={{ __html: html }} />
       </Code.Block>
       <CopyButton text={code} />
