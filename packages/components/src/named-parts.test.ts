@@ -12,6 +12,7 @@ import * as popover from './popover';
 import * as scrollArea from './scroll-area';
 import * as tabs from './tabs';
 import * as tooltip from './tooltip';
+import * as trace from './trace';
 
 // RSC cannot dot into a client reference, so every part of a "use client"
 // compound needs its own export in both the component entry and the barrel.
@@ -28,6 +29,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['ScrollArea', scrollArea],
   ['Tabs', tabs],
   ['Tooltip', tooltip],
+  ['Trace', trace],
 ];
 
 describe('named part exports', () => {

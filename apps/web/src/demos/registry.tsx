@@ -255,6 +255,30 @@ import { AlertDialogDefaultCode } from './alert-dialog.code';
 import { CollapsibleDefault } from './collapsible';
 import { CollapsibleDefaultCode } from './collapsible.code';
 
+// ── Shimmer ─────────────────────────────────────────────────────────────────
+import { ShimmerDefault, ShimmerDuration, ShimmerOnce } from './shimmer';
+import { ShimmerDefaultCode, ShimmerDurationCode, ShimmerOnceCode } from './shimmer.code';
+
+// ── Trace ───────────────────────────────────────────────────────────────────
+import {
+  TraceCustomIcon,
+  TraceDefault,
+  TraceError,
+  TraceLive,
+  TraceNested,
+  TraceSteps,
+  TraceSummary,
+} from './trace';
+import {
+  TraceCustomIconCode,
+  TraceDefaultCode,
+  TraceErrorCode,
+  TraceLiveCode,
+  TraceNestedCode,
+  TraceStepsCode,
+  TraceSummaryCode,
+} from './trace.code';
+
 // ── Alert Banner ────────────────────────────────────────────────────────────
 import { AlertBannerDefault } from './alert-banner';
 import { AlertBannerDefaultCode } from './alert-banner.code';
@@ -746,6 +770,25 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: CodeBlockMaxHeightCode,
     },
     { name: 'small', title: 'Size', component: CodeBlockSmall, code: CodeBlockSmallCode },
+  ],
+  shimmer: [
+    { name: 'default', title: 'Usage', component: ShimmerDefault, code: ShimmerDefaultCode },
+    { name: 'duration', title: 'Duration', component: ShimmerDuration, code: ShimmerDurationCode },
+    { name: 'once', title: 'One Pass', component: ShimmerOnce, code: ShimmerOnceCode },
+  ],
+  trace: [
+    { name: 'default', title: 'Usage', component: TraceDefault, code: TraceDefaultCode },
+    { name: 'steps', title: 'Steps', component: TraceSteps, code: TraceStepsCode },
+    { name: 'summary', title: 'Summary', component: TraceSummary, code: TraceSummaryCode },
+    { name: 'error', title: 'Error', component: TraceError, code: TraceErrorCode },
+    { name: 'nested', title: 'Nested Steps', component: TraceNested, code: TraceNestedCode },
+    { name: 'live', title: 'Status Changes', component: TraceLive, code: TraceLiveCode },
+    {
+      name: 'custom-icon',
+      title: 'Custom Icon',
+      component: TraceCustomIcon,
+      code: TraceCustomIconCode,
+    },
   ],
   table: [
     { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },

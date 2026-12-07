@@ -71,10 +71,10 @@
     },
     "packages/charts": {
       "name": "@matixui/charts",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "dependencies": {
-        "@matixui/core": "^0.1.0",
-        "@matixui/tokens": "^0.1.0",
+        "@matixui/core": "^0.1.1",
+        "@matixui/tokens": "^0.1.1",
       },
       "peerDependencies": {
         "@stylexjs/stylex": ">=0.19.0 <0.20.0",
@@ -83,7 +83,7 @@
     },
     "packages/cli": {
       "name": "matixui",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "bin": {
         "matixui": "./dist/index.js",
       },
@@ -99,10 +99,10 @@
     },
     "packages/components": {
       "name": "@matixui/components",
-      "version": "0.1.0",
+      "version": "0.1.2",
       "dependencies": {
-        "@matixui/core": "^0.1.0",
-        "@matixui/tokens": "^0.1.0",
+        "@matixui/core": "^0.1.1",
+        "@matixui/tokens": "^0.1.1",
       },
       "devDependencies": {
         "@tanstack/react-table": "^9.3.1",
@@ -120,9 +120,9 @@
     },
     "packages/core": {
       "name": "@matixui/core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
-        "@matixui/tokens": "^0.1.0",
+        "@matixui/tokens": "^0.1.1",
       },
       "peerDependencies": {
         "@stylexjs/stylex": ">=0.19.0 <0.20.0",
@@ -131,7 +131,7 @@
     },
     "packages/tokens": {
       "name": "@matixui/tokens",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "peerDependencies": {
         "@stylexjs/stylex": ">=0.19.0 <0.20.0",
       },

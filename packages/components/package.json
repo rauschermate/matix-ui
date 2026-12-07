@@ -262,6 +262,16 @@
       "import": "./dist/direction-provider/index.js",
       "default": "./dist/direction-provider/index.js"
     },
+    "./shimmer": {
+      "types": "./dist/shimmer/index.d.ts",
+      "import": "./dist/shimmer/index.js",
+      "default": "./dist/shimmer/index.js"
+    },
+    "./trace": {
+      "types": "./dist/trace/index.d.ts",
+      "import": "./dist/trace/index.js",
+      "default": "./dist/trace/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {
