@@ -152,3 +152,17 @@ export const ScrollAreaViewport: typeof ScrollArea.Viewport = ScrollArea.Viewpor
 export const ScrollAreaScrollbar: typeof ScrollArea.Scrollbar = ScrollArea.Scrollbar;
 export const ScrollAreaThumb: typeof ScrollArea.Thumb = ScrollArea.Thumb;
 export const ScrollAreaCorner: typeof ScrollArea.Corner = ScrollArea.Corner;
+
+// AI Elements
+export { Shimmer } from './shimmer';
+import { Trace } from './trace/trace';
+export { Trace };
+export type { TraceStatus } from './trace/trace';
+export const TraceRoot: typeof Trace.Root = Trace.Root;
+export const TraceLine: typeof Trace.Line = Trace.Line;
+export const TraceIcon: typeof Trace.Icon = Trace.Icon;
+export const TraceTitle: typeof Trace.Title = Trace.Title;
+export const TraceDescription: typeof Trace.Description = Trace.Description;
+export const TraceCollapsible: typeof Trace.Collapsible = Trace.Collapsible;
+export const TraceTrigger: typeof Trace.Trigger = Trace.Trigger;
+export const TraceContent: typeof Trace.Content = Trace.Content;

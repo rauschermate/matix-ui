@@ -1,0 +1,218 @@
+---
+title: Trace
+description: Status lines for the steps of an AI agent, with a panel that opens into the steps.
+source: packages/components/src/trace
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Trace } from '@matixui/components/trace';
+```
+
+## Usage
+
+A trace is a list of lines. Each line has an icon, a title, and an optional description. `status` on the line sets the icon, the colors, and the text that screen readers announce. While the status is `running`, the title shimmers.
+
+```tsx live=default
+<Trace.Root>
+  <Trace.Line status="running">
+    <Trace.Icon />
+    <Trace.Title>Searching the web</Trace.Title>
+  </Trace.Line>
+</Trace.Root>
+```
+
+## Anatomy
+
+```tsx
+<Trace.Root>
+  <Trace.Line status="done">
+    <Trace.Icon />
+    <Trace.Title />
+    <Trace.Description />
+  </Trace.Line>
+  <Trace.Collapsible>
+    <Trace.Trigger status="running">
+      <Trace.Icon />
+      <Trace.Title />
+    </Trace.Trigger>
+    <Trace.Content>
+      <Trace.Line />
+    </Trace.Content>
+  </Trace.Collapsible>
+</Trace.Root>
+```
+
+- `Trace.Root` is the list.
+- `Trace.Line` is one item and one row.
+- `Trace.Collapsible` is one item that opens a panel. Its `Trace.Trigger` is the row, and its `Trace.Content` holds the nested lines.
+- `Trace.Icon`, `Trace.Title`, and `Trace.Description` go in a row. Put the icon first.
+
+## Steps
+
+Each status has its own icon. `pending` is dim, `running` turns and shimmers, and `done` shows a check.
+
+```tsx live=steps
+<Trace.Root>
+  <Trace.Line status="done">
+    <Trace.Icon />
+    <Trace.Title>Searched the web</Trace.Title>
+    <Trace.Description>Found 12 results</Trace.Description>
+  </Trace.Line>
+  <Trace.Line status="running">
+    <Trace.Icon />
+    <Trace.Title>Reading 4 sources</Trace.Title>
+  </Trace.Line>
+  <Trace.Line status="pending">
+    <Trace.Icon />
+    <Trace.Title>Write the answer</Trace.Title>
+  </Trace.Line>
+</Trace.Root>
+```
+
+A line without `status` is neutral and shows a dot.
+
+## Summary
+
+Put the steps in a `Trace.Collapsible`. The trigger is a full row with a chevron that turns when the panel opens. The panel indents its lines and draws a guide line, so the lines read as steps of the row above.
+
+```tsx live=summary
+<Trace.Root>
+  <Trace.Collapsible>
+    <Trace.Trigger status="done">
+      <Trace.Icon />
+      <Trace.Title>Researched in 3 steps</Trace.Title>
+    </Trace.Trigger>
+    <Trace.Content>
+      <Trace.Line status="done">…</Trace.Line>
+    </Trace.Content>
+  </Trace.Collapsible>
+</Trace.Root>
+```
+
+`Trace.Collapsible` takes `defaultOpen`, or `open` with `onOpenChange` for controlled state. `Trace.Content` takes `keepMounted` to keep closed lines in the DOM.
+
+## Error
+
+`error` colors the icon and the title with the danger tokens. Put the cause in `Trace.Description`.
+
+```tsx live=error
+<Trace.Line status="error">
+  <Trace.Icon />
+  <Trace.Title>Could not open example.com</Trace.Title>
+  <Trace.Description>The server did not answer within 30 seconds.</Trace.Description>
+</Trace.Line>
+```
+
+## Nested Steps
+
+Put a `Trace.Collapsible` in a `Trace.Content` to nest steps. Lines nest to any depth. The status of a row does not reach the lines in its panel, so each line shows its own status.
+
+```tsx live=nested
+<Trace.Collapsible defaultOpen>
+  <Trace.Trigger status="running">…</Trace.Trigger>
+  <Trace.Content>
+    <Trace.Collapsible defaultOpen>
+      <Trace.Trigger status="done">…</Trace.Trigger>
+      <Trace.Content>…</Trace.Content>
+    </Trace.Collapsible>
+    <Trace.Line status="running">…</Trace.Line>
+  </Trace.Content>
+</Trace.Collapsible>
+```
+
+## Status Changes
+
+Change `status` as the work moves on. The icon cross-fades to the next status. The motion is CSS only, and the row keeps its size.
+
+```tsx live=live
+<Trace.Line status={index < step ? 'done' : index === step ? 'running' : 'pending'}>
+  <Trace.Icon />
+  <Trace.Title>{title}</Trace.Title>
+</Trace.Line>
+```
+
+## Custom Icon
+
+Pass an icon as the children of `Trace.Icon`. It replaces the default icon for each status, and it takes the status color. Size it to `1em`.
+
+```tsx live=custom-icon
+<Trace.Icon>
+  <Globe size="1em" />
+</Trace.Icon>
+```
+
+To replace the chevron of a trigger, pass `icons={{ indicator: <ChevronDown size="1em" /> }}` to `Trace.Trigger`.
+
+## Build on Trace
+
+Trace is the base for the other AI Elements. Wrap the parts in your own component, and keep `status` on the row:
+
+```tsx
+function ToolCall({ name, status, children }) {
+  return (
+    <Trace.Collapsible>
+      <Trace.Trigger status={status}>
+        <Trace.Icon />
+        <Trace.Title>{name}</Trace.Title>
+      </Trace.Trigger>
+      <Trace.Content>{children}</Trace.Content>
+    </Trace.Collapsible>
+  );
+}
+```
+
+- A row is `Trace.Line` or `Trace.Trigger`. Only a row takes `status`.
+- The parts in a row read the status through CSS, so the trace needs no React Context.
+- Each row sets `data-status`, so your own styles can select on it.
+
+## Server Components
+
+`Trace` is a client component. A Server Component cannot read a property of a client component, so `Trace.Root` is `undefined` there. In a Server Component, import the named parts. Each `Trace.<Part>` is also exported as `Trace<Part>`.
+
+```tsx
+import { TraceRoot, TraceLine, TraceIcon, TraceTitle } from '@matixui/components/trace';
+```
+
+## Accessibility
+
+- `Trace.Root` and each `Trace.Content` have `role="list"`, and each row or collapsible has `role="listitem"`. A screen reader announces the number of steps.
+- Each row with a status starts with hidden text, for example "Running,". The status reaches assistive technology as text, not only as color. Set `labels` to translate the text.
+- The icon is hidden from assistive technology.
+- `Trace.Trigger` is a button with `aria-expanded`. `Enter` and `Space` open and close the panel.
+- If the user prefers reduced motion, the title does not shimmer, and the icon and chevron change with no transition. The running icon turns more slowly instead of stopping, so it does not look broken.
+
+## Keyboard
+
+| Key     | Action                          |
+| ------- | ------------------------------- |
+| `Tab`   | Moves focus to the next trigger |
+| `Enter` | Opens or closes the panel       |
+| `Space` | Opens or closes the panel       |
+
+## API Reference
+
+| Component           | Prop           | Type                                          | Default | Description                                                |
+| ------------------- | -------------- | --------------------------------------------- | ------- | ---------------------------------------------------------- |
+| `Trace.Root`        | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+| `Trace.Line`        | `status`       | `'pending' \| 'running' \| 'done' \| 'error'` | —       | The state of the step. Without it, the line is neutral     |
+| `Trace.Line`        | `labels`       | `Partial<Record<TraceStatus, string>>`        | —       | Replaces the status text that screen readers announce      |
+| `Trace.Line`        | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+| `Trace.Icon`        | `children`     | `ReactNode`                                   | —       | A custom icon in place of the default icon for each status |
+| `Trace.Icon`        | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+| `Trace.Title`       | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+| `Trace.Description` | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+| `Trace.Collapsible` | `defaultOpen`  | `boolean`                                     | `false` | Whether the panel is open at first (uncontrolled)          |
+| `Trace.Collapsible` | `open`         | `boolean`                                     | —       | Open state (controlled)                                    |
+| `Trace.Collapsible` | `onOpenChange` | `(open: boolean) => void`                     | —       | Called when the open state changes                         |
+| `Trace.Collapsible` | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+| `Trace.Trigger`     | `status`       | `'pending' \| 'running' \| 'done' \| 'error'` | —       | The state of the step. Without it, the row is neutral      |
+| `Trace.Trigger`     | `labels`       | `Partial<Record<TraceStatus, string>>`        | —       | Replaces the status text that screen readers announce      |
+| `Trace.Trigger`     | `icons`        | `{ indicator?: ReactNode }`                   | —       | Replaces the chevron                                       |
+| `Trace.Trigger`     | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+| `Trace.Content`     | `keepMounted`  | `boolean`                                     | `false` | Keeps the lines in the DOM while the panel is closed       |
+| `Trace.Content`     | `sx`           | `StyleXStyles`                                | —       | StyleX style override                                      |
+
+Each part forwards all other props to its element. The collapsible parts forward them to the `Collapsible` parts.

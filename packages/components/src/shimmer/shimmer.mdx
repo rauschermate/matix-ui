@@ -1,0 +1,70 @@
+---
+title: Shimmer
+description: Text with a light that moves across it, to show that work runs.
+source: packages/components/src/shimmer
+rsc: true
+---
+
+## Import
+
+```tsx
+import { Shimmer } from '@matixui/components/shimmer';
+```
+
+## Usage
+
+Wrap a short status text. A band of light moves across the text again and again.
+
+```tsx live=default
+<Shimmer>Thinking…</Shimmer>
+```
+
+## Duration
+
+`duration` sets the time for one pass of the light, in milliseconds. The default is `2000`.
+
+```tsx live=duration
+<Shimmer duration={1200}>Fast pass, 1.2 seconds</Shimmer>
+<Shimmer>Default pass, 2 seconds</Shimmer>
+<Shimmer duration={3500}>Slow pass, 3.5 seconds</Shimmer>
+```
+
+## One Pass
+
+`once` plays one pass, then stops. Use it to mark a moment, for example an answer that just arrived. Give the Shimmer a new `key` to play it again.
+
+```tsx live=once
+<Shimmer key={run} once>
+  Answer ready
+</Shimmer>
+```
+
+## Element
+
+Shimmer renders a `span`. Set `as` to `p` or `div` for a block of text. Shimmer takes the font of its parent, so set the size and weight on the parent or through `sx`.
+
+```tsx
+<Shimmer as="p">Writing the summary…</Shimmer>
+```
+
+## Colors
+
+The text uses the muted foreground color, and the light uses the base foreground color. Both are tokens, so the shimmer stays readable in light mode, in dark mode, and in each theme.
+
+## Accessibility
+
+- The text stays plain text. Screen readers read it as usual and do not hear the motion.
+- The motion alone does not tell a screen reader user that work runs. If the text changes while work runs, put it in a live region, for example `role="status"`.
+- If the user prefers reduced motion, the light does not move and the text shows in its plain color.
+- In forced colors mode, the text shows in the system text color.
+
+## API Reference
+
+| Prop       | Type                     | Default  | Description                               |
+| ---------- | ------------------------ | -------- | ----------------------------------------- |
+| `as`       | `'span' \| 'p' \| 'div'` | `'span'` | The element to render                     |
+| `duration` | `number`                 | `2000`   | The time for one pass of the light, in ms |
+| `once`     | `boolean`                | `false`  | Plays one pass, then stops                |
+| `sx`       | `StyleXStyles`           | —        | StyleX style override                     |
+
+Shimmer forwards all other HTML attributes to its element.
