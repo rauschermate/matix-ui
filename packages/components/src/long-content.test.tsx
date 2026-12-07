@@ -4,6 +4,7 @@ import { rulesFor, stylexRules } from './test-stylex';
 import { AlertBanner } from './alert-banner';
 import { AlertDialog } from './alert-dialog';
 import { Card } from './card';
+import { Chat } from './chat';
 import { Checkbox } from './checkbox';
 import { CodeBlock } from './code-block';
 import { Confirmation } from './confirmation';
@@ -59,6 +60,16 @@ describe('long content', () => {
         </Trace.Line>
       </Trace.Root>,
     );
+    for (const text of ['Title', 'Description']) {
+      const css = rulesFor(screen.getByText(text), rules);
+      expect(css).toContain(WRAP);
+      expect(css).toContain('min-width:0');
+    }
+  });
+
+  it('wraps the Chat empty state title and description', async () => {
+    const rules = await stylexRules(styleFile('chat'));
+    render(<Chat.EmptyState title="Title" description="Description" />);
     for (const text of ['Title', 'Description']) {
       const css = rulesFor(screen.getByText(text), rules);
       expect(css).toContain(WRAP);

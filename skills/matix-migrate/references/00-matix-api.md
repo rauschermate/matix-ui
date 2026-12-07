@@ -85,8 +85,8 @@ for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-style
   Shimmer.
 - **Compound client components in a Server Component.** A Server Component cannot read
   a property of a client component, so `<Tabs.Root>` is `undefined` there. Each part of
-  a client compound (Accordion, AlertDialog, CodeBlock, Collapsible, Dialog, Drawer, Menu,
-  Message, NavigationMenu, Popover, PromptInput, ScrollArea, Suggestion, Tabs, Tooltip,
+  a client compound (Accordion, AlertDialog, Chat, CodeBlock, Collapsible, Dialog, Drawer,
+  Menu, Message, NavigationMenu, Popover, PromptInput, ScrollArea, Suggestion, Tabs, Tooltip,
   Trace, Reasoning, Sources, ChainOfThought, Tool, Confirmation) is also a named export:
   `Tabs.Root` → `TabsRoot`, `Dialog.Close` → `DialogClose`, `Menu.CheckboxItem` →
   `MenuCheckboxItem`. Use the named parts in a Server Component. Both forms work in a
@@ -226,6 +226,7 @@ There is no context menu, hover card, menubar, command palette, or non-modal
 | `Suggestion`     | `@matixui/components/suggestion`       | `Root` (row that scrolls with edge fades; `onSelect(text)`; `wrap`), `Item` (outline `sm` round `Button`; `value`, default = string children). RSC: `SuggestionRoot`, `SuggestionItem`                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 | ---------        | -----------------------------          | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `Message`        | `@matixui/components/message`          | `Root` (`from`: `user` (bubble at the inline end) or `assistant` (default, plain prose); `label` = hidden speaker name; `animate` = fade and rise, for a new message only); `Avatar` (small `Avatar`); `Content` (styles plain HTML: headings, lists, links, code, quotes, tables that scroll; elements with a class keep their own look); `Footer` (actions and meta text); `Actions` (`reveal`: `always` `hover`); `Action` (`label` = name and tooltip, `pressed` / `defaultPressed` / `onPressedChange` for a toggle); `CopyAction` (`value`, else the text of `Content`; `labels`, `icons`). No markdown parser. RSC: `MessageRoot` etc. |
+| `Chat`           | `@matixui/components/chat`             | `Root` (`autoScroll` = follow new content at the end, default `true`; `actionsRef` → `scrollToEnd(behavior?)`); `Viewport` (focusable scroll region, default name "Conversation"); `Content` (`role="log"`, `aria-relevant="additions"`, `streaming` = `aria-busy`); `Item` (one turn); `EmptyState` (`icon`, `title`, `description`, children; hides through CSS once `Content` has items); `ScrollButton` (`IconButton`, shows when not at the end, `aria-label`, children = custom icon)                                                                                                                                                   |
 
 ### Charts (`@matixui/charts`)
 
