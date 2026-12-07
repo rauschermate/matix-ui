@@ -10,6 +10,7 @@ import { Message } from './message';
 import { Pagination } from './pagination';
 import { PromptInput } from './prompt-input';
 import { Select } from './select';
+import { Subagent } from './subagent';
 import { Tool } from './tool';
 import { Trace } from './trace';
 
@@ -132,6 +133,17 @@ describe('icons prop', () => {
       </Tool.Root>,
     );
     const wrapper = screen.getByTestId('tool').parentElement!;
+    expect(wrapper).toHaveAttribute('aria-hidden', 'true');
+    expect(wrapper.className).toContain('trace__styles.icon');
+  });
+
+  it('replaces the Subagent header icon and keeps its status wrapper', () => {
+    render(
+      <Subagent.Root status="running">
+        <Subagent.Header name="researcher" icon={mark('subagent')} />
+      </Subagent.Root>,
+    );
+    const wrapper = screen.getByTestId('subagent').parentElement!;
     expect(wrapper).toHaveAttribute('aria-hidden', 'true');
     expect(wrapper.className).toContain('trace__styles.icon');
   });

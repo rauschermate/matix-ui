@@ -19,6 +19,8 @@ import { Tool } from './tool';
 import { Trace } from './trace';
 import { Reasoning } from './reasoning';
 import { ChainOfThought } from './chain-of-thought';
+import { FileTree } from './file-tree';
+import { Subagent } from './subagent';
 
 // Breakathlon 30: an unbreakable id, email, or URL overflowed its part, and
 // dialog titles ran under the close button.
@@ -119,6 +121,27 @@ describe('long content', () => {
     );
     expect(rulesFor(screen.getByText('Thinking'), reasoning)).toContain(WRAP);
     expect(rulesFor(screen.getByText('Result'), chain)).toContain('text-overflow:ellipsis');
+  });
+
+  it('truncates a long FileTree name and wraps Subagent instructions', async () => {
+    const tree = await stylexRules(styleFile('file-tree'));
+    const subagent = await stylexRules(styleFile('subagent'));
+    render(
+      <>
+        <FileTree.Root aria-label="Files">
+          <FileTree.File path="src/name.ts" />
+        </FileTree.Root>
+        <Subagent.Root status="done" defaultOpen>
+          <Subagent.Content>
+            <Subagent.Instructions>Task</Subagent.Instructions>
+          </Subagent.Content>
+        </Subagent.Root>
+      </>,
+    );
+    const name = screen.getByText('name.ts');
+    expect(rulesFor(name, tree)).toContain('text-overflow:ellipsis');
+    expect(name).toHaveAttribute('title', 'name.ts');
+    expect(rulesFor(screen.getByText('Task'), subagent)).toContain(WRAP);
   });
 
   it('wraps Field label, description, and error', async () => {

@@ -371,6 +371,28 @@ import {
   ChainOfThoughtSummaryCode,
 } from './chain-of-thought.code';
 
+// ── File Tree ───────────────────────────────────────────────────────────────
+import { FileTreeControlled, FileTreeDefault, FileTreeRtl, FileTreeWithCode } from './file-tree';
+import {
+  FileTreeControlledCode,
+  FileTreeDefaultCode,
+  FileTreeRtlCode,
+  FileTreeWithCodeCode,
+} from './file-tree.code';
+
+// ── Checkpoint ──────────────────────────────────────────────────────────────
+import { CheckpointDefault, CheckpointThread } from './checkpoint';
+import { CheckpointDefaultCode, CheckpointThreadCode } from './checkpoint.code';
+
+// ── Subagent ────────────────────────────────────────────────────────────────
+import { SubagentDefault, SubagentError, SubagentLive, SubagentWithTools } from './subagent';
+import {
+  SubagentDefaultCode,
+  SubagentErrorCode,
+  SubagentLiveCode,
+  SubagentWithToolsCode,
+} from './subagent.code';
+
 // ── Alert Banner ────────────────────────────────────────────────────────────
 import { AlertBannerDefault } from './alert-banner';
 import { AlertBannerDefaultCode } from './alert-banner.code';
@@ -996,6 +1018,42 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: ChainOfThoughtCustomIcon,
       code: ChainOfThoughtCustomIconCode,
     },
+  ],
+  'file-tree': [
+    { name: 'default', title: 'Usage', component: FileTreeDefault, code: FileTreeDefaultCode },
+    {
+      name: 'controlled',
+      title: 'Controlled',
+      component: FileTreeControlled,
+      code: FileTreeControlledCode,
+    },
+    {
+      name: 'code',
+      title: 'With a Code Block',
+      component: FileTreeWithCode,
+      code: FileTreeWithCodeCode,
+    },
+    { name: 'rtl', title: 'Right to left', component: FileTreeRtl, code: FileTreeRtlCode },
+  ],
+  checkpoint: [
+    { name: 'default', title: 'Usage', component: CheckpointDefault, code: CheckpointDefaultCode },
+    {
+      name: 'thread',
+      title: 'In a Thread',
+      component: CheckpointThread,
+      code: CheckpointThreadCode,
+    },
+  ],
+  subagent: [
+    { name: 'default', title: 'Usage', component: SubagentDefault, code: SubagentDefaultCode },
+    { name: 'live', title: 'Live Run', component: SubagentLive, code: SubagentLiveCode },
+    {
+      name: 'tools',
+      title: 'Tool Calls',
+      component: SubagentWithTools,
+      code: SubagentWithToolsCode,
+    },
+    { name: 'error', title: 'Error', component: SubagentError, code: SubagentErrorCode },
   ],
   table: [
     { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },

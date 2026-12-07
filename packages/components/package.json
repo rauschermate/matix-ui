@@ -312,6 +312,21 @@
       "import": "./dist/chain-of-thought/index.js",
       "default": "./dist/chain-of-thought/index.js"
     },
+    "./file-tree": {
+      "types": "./dist/file-tree/index.d.ts",
+      "import": "./dist/file-tree/index.js",
+      "default": "./dist/file-tree/index.js"
+    },
+    "./checkpoint": {
+      "types": "./dist/checkpoint/index.d.ts",
+      "import": "./dist/checkpoint/index.js",
+      "default": "./dist/checkpoint/index.js"
+    },
+    "./subagent": {
+      "types": "./dist/subagent/index.d.ts",
+      "import": "./dist/subagent/index.js",
+      "default": "./dist/subagent/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {
