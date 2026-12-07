@@ -1,0 +1,122 @@
+---
+title: Sources
+description: The links that a model used for an answer, in a panel that opens from a count.
+source: packages/components/src/sources
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Sources } from '@matixui/components/sources';
+```
+
+## Usage
+
+Give `Sources.Trigger` the number of sources. Put one `Sources.Source` in `Sources.Content` for each link.
+
+```tsx live=default
+<Sources.Root defaultOpen>
+  <Sources.Trigger count={4} />
+  <Sources.Content>
+    <Sources.Source
+      href="https://oceanservice.noaa.gov/facts/gulfstream.html"
+      title="What is the Gulf Stream?"
+    />
+    …
+  </Sources.Content>
+</Sources.Root>
+```
+
+## Anatomy
+
+```tsx
+<Sources.Root>
+  <Sources.Trigger />
+  <Sources.Content>
+    <Sources.Source />
+  </Sources.Content>
+</Sources.Root>
+```
+
+- `Sources.Root` holds the open state.
+- `Sources.Trigger` is the title row, for example "Used 4 sources". It opens and closes the panel.
+- `Sources.Content` is the list of links.
+- `Sources.Source` is one link. It opens in a new tab.
+
+Sources builds on [Trace](/docs/trace): the trigger is a `Trace.Trigger`, the content is a `Trace.Content`, and each source is a row with an icon, a title, and a description.
+
+## Host Name
+
+Each source shows its host name under the title. The host comes from `href`, without `www.`. Without a `title`, the host is the title. If `href` is not a full URL, the source shows `href` as it is.
+
+```tsx live=host
+<Sources.Source href="https://en.wikipedia.org/wiki/Gulf_Stream" />
+```
+
+## Icons
+
+Pass a favicon or an icon to `icon`. Size it to `1em`. The children of `Sources.Source` replace the host line, for example with the name of the publisher.
+
+```tsx live=icons
+<Sources.Source
+  href="https://en.wikipedia.org/wiki/Gulf_Stream"
+  title="Gulf Stream"
+  icon={<BookOpen size="1em" />}
+>
+  Wikipedia
+</Sources.Source>
+```
+
+For a favicon, pass an image with an empty `alt`: `icon={<img src={favicon} alt="" width={16} height={16} />}`.
+
+## Trigger Text
+
+`count` makes the title "Used 1 source" or "Used 4 sources". Without `count`, the title is "Sources". To translate the title or to write your own, pass it as the children of `Sources.Trigger`. `icon` replaces the globe.
+
+```tsx
+<Sources.Trigger>4 Quellen</Sources.Trigger>
+```
+
+## Server Components
+
+`Sources` is a client component. In a Server Component, import the named parts: `SourcesRoot`, `SourcesTrigger`, `SourcesContent`, and `SourcesSource`.
+
+## Accessibility
+
+- `Sources.Trigger` is a button with `aria-expanded`.
+- `Sources.Content` has `role="list"`, so a screen reader announces the number of sources.
+- Each source is a link. Its name holds the title, the host, and hidden text: "(opens in a new tab)". Set `labels={{ newTab: '…' }}` to translate the text.
+- Each link has `rel="noreferrer"`, so the site does not see the page that sent the reader.
+- The icons are hidden from assistive technology.
+
+## Keyboard
+
+| Key     | Action                                        |
+| ------- | --------------------------------------------- |
+| `Tab`   | Moves focus to the trigger, then to each link |
+| `Enter` | Opens or closes the panel, or opens the link  |
+| `Space` | Opens or closes the panel                     |
+
+## API Reference
+
+| Component         | Prop           | Type                      | Default       | Description                                          |
+| ----------------- | -------------- | ------------------------- | ------------- | ---------------------------------------------------- |
+| `Sources.Root`    | `defaultOpen`  | `boolean`                 | `false`       | Whether the panel is open at first (uncontrolled)    |
+| `Sources.Root`    | `open`         | `boolean`                 | —             | Open state (controlled)                              |
+| `Sources.Root`    | `onOpenChange` | `(open: boolean) => void` | —             | Called when the open state changes                   |
+| `Sources.Root`    | `sx`           | `StyleXStyles`            | —             | StyleX style override                                |
+| `Sources.Trigger` | `count`        | `number`                  | —             | The number of sources, for the default title         |
+| `Sources.Trigger` | `icon`         | `ReactNode`               | —             | A custom icon in place of the globe                  |
+| `Sources.Trigger` | `children`     | `ReactNode`               | —             | A title in place of the default title                |
+| `Sources.Trigger` | `sx`           | `StyleXStyles`            | —             | StyleX style override                                |
+| `Sources.Content` | `keepMounted`  | `boolean`                 | `false`       | Keeps the links in the DOM while the panel is closed |
+| `Sources.Content` | `sx`           | `StyleXStyles`            | —             | StyleX style override                                |
+| `Sources.Source`  | `href`         | `string`                  | —             | The URL of the source (required)                     |
+| `Sources.Source`  | `title`        | `ReactNode`               | the host name | The name of the source                               |
+| `Sources.Source`  | `icon`         | `ReactNode`               | a link icon   | A favicon or an icon                                 |
+| `Sources.Source`  | `children`     | `ReactNode`               | the host name | The line under the title                             |
+| `Sources.Source`  | `labels`       | `{ newTab?: string }`     | —             | Replaces the hidden text "(opens in a new tab)"      |
+| `Sources.Source`  | `sx`           | `StyleXStyles`            | —             | StyleX style override for the link                   |
+
+`Sources.Source` forwards all other props to the link. The other parts forward them to their element.

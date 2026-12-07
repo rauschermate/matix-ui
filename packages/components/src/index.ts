@@ -179,6 +179,50 @@ export const TraceLine: typeof Trace.Line = Trace.Line;
 export const TraceIcon: typeof Trace.Icon = Trace.Icon;
 export const TraceTitle: typeof Trace.Title = Trace.Title;
 export const TraceDescription: typeof Trace.Description = Trace.Description;
+export const TraceBody: typeof Trace.Body = Trace.Body;
 export const TraceCollapsible: typeof Trace.Collapsible = Trace.Collapsible;
 export const TraceTrigger: typeof Trace.Trigger = Trace.Trigger;
 export const TraceContent: typeof Trace.Content = Trace.Content;
+import { Reasoning } from './reasoning/reasoning';
+export { Reasoning };
+export type {
+  ReasoningLabels,
+  ReasoningRootProps,
+  ReasoningTriggerProps,
+  ReasoningContentProps,
+} from './reasoning/reasoning';
+export const ReasoningRoot: typeof Reasoning.Root = Reasoning.Root;
+export const ReasoningTrigger: typeof Reasoning.Trigger = Reasoning.Trigger;
+export const ReasoningContent: typeof Reasoning.Content = Reasoning.Content;
+import { Sources } from './sources/sources';
+export { Sources };
+export type {
+  SourcesRootProps,
+  SourcesTriggerProps,
+  SourcesContentProps,
+  SourcesSourceProps,
+} from './sources/sources';
+export const SourcesRoot: typeof Sources.Root = Sources.Root;
+export const SourcesTrigger: typeof Sources.Trigger = Sources.Trigger;
+export const SourcesContent: typeof Sources.Content = Sources.Content;
+export const SourcesSource: typeof Sources.Source = Sources.Source;
+import { ChainOfThought } from './chain-of-thought/chain-of-thought';
+export { ChainOfThought };
+export type {
+  ChainOfThoughtStepStatus,
+  ChainOfThoughtLabels,
+  ChainOfThoughtRootProps,
+  ChainOfThoughtHeaderProps,
+  ChainOfThoughtContentProps,
+  ChainOfThoughtStepProps,
+  ChainOfThoughtSearchResultsProps,
+  ChainOfThoughtSearchResultProps,
+} from './chain-of-thought/chain-of-thought';
+export const ChainOfThoughtRoot: typeof ChainOfThought.Root = ChainOfThought.Root;
+export const ChainOfThoughtHeader: typeof ChainOfThought.Header = ChainOfThought.Header;
+export const ChainOfThoughtContent: typeof ChainOfThought.Content = ChainOfThought.Content;
+export const ChainOfThoughtStep: typeof ChainOfThought.Step = ChainOfThought.Step;
+export const ChainOfThoughtSearchResults: typeof ChainOfThought.SearchResults =
+  ChainOfThought.SearchResults;
+export const ChainOfThoughtSearchResult: typeof ChainOfThought.SearchResult =
+  ChainOfThought.SearchResult;

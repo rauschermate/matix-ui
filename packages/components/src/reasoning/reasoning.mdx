@@ -1,0 +1,125 @@
+---
+title: Reasoning
+description: The thinking of a model, in a panel that opens while the model thinks and closes when it is done.
+source: packages/components/src/reasoning
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Reasoning } from '@matixui/components/reasoning';
+```
+
+## Usage
+
+Set `streaming` while the model thinks, and `duration` when it is done. The panel opens when the stream starts. It closes one second after the stream ends, so the reader sees the final title first. Click **Ask again** to see a stream.
+
+```tsx live=default
+<Reasoning.Root streaming={streaming} duration={duration}>
+  <Reasoning.Trigger />
+  <Reasoning.Content>{reasoningText}</Reasoning.Content>
+</Reasoning.Root>
+```
+
+## Anatomy
+
+```tsx
+<Reasoning.Root>
+  <Reasoning.Trigger />
+  <Reasoning.Content />
+</Reasoning.Root>
+```
+
+- `Reasoning.Root` holds the state of the stream and the panel.
+- `Reasoning.Trigger` is the title row. It opens and closes the panel.
+- `Reasoning.Content` holds the text of the model in a muted color. The text keeps its line breaks.
+
+Reasoning builds on [Trace](/docs/trace): the trigger is a `Trace.Trigger`, and the content has the guide line of a `Trace.Content`.
+
+## Titles
+
+The trigger shows a title for each state. While `streaming`, the title is "Thinking", the icon turns, and the title shimmers. After the stream, the title shows the `duration` in seconds, or in minutes and seconds. Without a `duration`, the title is "Thought".
+
+```tsx live=duration
+<Reasoning.Root streaming>…</Reasoning.Root>
+<Reasoning.Root duration={8}>…</Reasoning.Root>
+<Reasoning.Root duration={95}>…</Reasoning.Root>
+<Reasoning.Root>…</Reasoning.Root>
+```
+
+To show your own title, pass it as the children of `Reasoning.Trigger`.
+
+## Open and Close
+
+The panel follows these rules:
+
+1. The panel opens when `streaming` changes to `true`, and closes one second after it changes to `false`.
+2. If the reader opens or closes the panel, the choice of the reader wins from then on. The stream does not move the panel again.
+3. A reasoning that mounts with `streaming` starts open. A finished one starts closed. `defaultOpen` replaces the first state.
+4. With `open`, you control the panel. The stream does not move it.
+
+`onOpenChange` runs when the reader opens or closes the panel. It does not run when the stream moves the panel.
+
+## Maximum Height
+
+Long reasoning can push the answer far down. Set `maxHeight` on `Reasoning.Content` to limit the panel. Past the limit, the text scrolls. While `streaming`, the scroll stays at the end, so the newest text is in view.
+
+```tsx live=max-height
+<Reasoning.Content maxHeight={160}>{reasoningText}</Reasoning.Content>
+```
+
+## Labels
+
+`labels` replaces the default titles, for example to translate them. `thoughtFor` gets the duration in seconds. `icon` replaces the default icon.
+
+```tsx live=labels
+<Reasoning.Trigger
+  icon={<Brain size="1em" />}
+  labels={{
+    thinking: 'Denkt nach',
+    thought: 'Nachgedacht',
+    thoughtFor: (seconds) => `${Math.round(seconds)} Sekunden nachgedacht`,
+  }}
+/>
+```
+
+## Server Components
+
+`Reasoning` is a client component. In a Server Component, import the named parts: `ReasoningRoot`, `ReasoningTrigger`, and `ReasoningContent`.
+
+## Accessibility
+
+- `Reasoning.Trigger` is a button with `aria-expanded`. Its name is the title, for example "Thought for 5 seconds".
+- The title names the state, so the trigger has no extra status text.
+- The trigger title does not go to a live region. Announce the answer in your chat log, not the reasoning.
+- With `maxHeight`, the content is a region named "Reasoning" that takes focus, so keyboard users can scroll it.
+- If the user prefers reduced motion, the title does not shimmer, and the panel opens and closes with no transition.
+
+## Keyboard
+
+| Key     | Action                     |
+| ------- | -------------------------- |
+| `Tab`   | Moves focus to the trigger |
+| `Enter` | Opens or closes the panel  |
+| `Space` | Opens or closes the panel  |
+
+## API Reference
+
+| Component           | Prop           | Type                                                                                | Default                  | Description                                                   |
+| ------------------- | -------------- | ----------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------- |
+| `Reasoning.Root`    | `streaming`    | `boolean`                                                                           | `false`                  | The model is thinking. Opens the panel and shimmers the title |
+| `Reasoning.Root`    | `duration`     | `number`                                                                            | —                        | How long the model thought, in seconds                        |
+| `Reasoning.Root`    | `defaultOpen`  | `boolean`                                                                           | the value of `streaming` | Whether the panel is open at first (uncontrolled)             |
+| `Reasoning.Root`    | `open`         | `boolean`                                                                           | —                        | Open state (controlled). The stream does not move it          |
+| `Reasoning.Root`    | `onOpenChange` | `(open: boolean) => void`                                                           | —                        | Called when the reader opens or closes the panel              |
+| `Reasoning.Root`    | `sx`           | `StyleXStyles`                                                                      | —                        | StyleX style override                                         |
+| `Reasoning.Trigger` | `labels`       | `{ thinking?: string; thought?: string; thoughtFor?: (seconds: number) => string }` | —                        | Replaces the default titles                                   |
+| `Reasoning.Trigger` | `icon`         | `ReactNode`                                                                         | —                        | A custom icon in place of the default icon                    |
+| `Reasoning.Trigger` | `children`     | `ReactNode`                                                                         | —                        | A title in place of the default title                         |
+| `Reasoning.Trigger` | `sx`           | `StyleXStyles`                                                                      | —                        | StyleX style override                                         |
+| `Reasoning.Content` | `maxHeight`    | `number \| string`                                                                  | —                        | A maximum height. Past it, the text scrolls                   |
+| `Reasoning.Content` | `keepMounted`  | `boolean`                                                                           | `false`                  | Keeps the text in the DOM while the panel is closed           |
+| `Reasoning.Content` | `sx`           | `StyleXStyles`                                                                      | —                        | StyleX style override                                         |
+
+`Reasoning.Root` sets `data-streaming` while `streaming`, so your own styles can select on it. Each part forwards all other props to its element.
