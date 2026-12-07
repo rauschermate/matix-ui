@@ -291,6 +291,28 @@ import { KbdDefaultCode } from './kbd.code';
 import { CodeDefault } from './code';
 import { CodeDefaultCode } from './code.code';
 
+// ── Code Block ──────────────────────────────────────────────────────────────
+import {
+  CodeBlockDefault,
+  CodeBlockDiff,
+  CodeBlockHeader,
+  CodeBlockHighlight,
+  CodeBlockLineNumbers,
+  CodeBlockMaxHeight,
+  CodeBlockSmall,
+  CodeBlockWrap,
+} from './code-block';
+import {
+  CodeBlockDefaultCode,
+  CodeBlockDiffCode,
+  CodeBlockHeaderCode,
+  CodeBlockHighlightCode,
+  CodeBlockLineNumbersCode,
+  CodeBlockMaxHeightCode,
+  CodeBlockSmallCode,
+  CodeBlockWrapCode,
+} from './code-block.code';
+
 // ── Table ───────────────────────────────────────────────────────────────────
 import { TableDefault, TableSortableHeaders, TableWithFooter } from './table';
 import { TableDefaultCode, TableSortableHeadersCode, TableWithFooterCode } from './table.code';
@@ -724,6 +746,31 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   kbd: [{ name: 'default', title: 'Usage', component: KbdDefault, code: KbdDefaultCode }],
   code: [{ name: 'default', title: 'Usage', component: CodeDefault, code: CodeDefaultCode }],
+  'code-block': [
+    { name: 'default', title: 'Usage', component: CodeBlockDefault, code: CodeBlockDefaultCode },
+    { name: 'header', title: 'Header', component: CodeBlockHeader, code: CodeBlockHeaderCode },
+    {
+      name: 'line-numbers',
+      title: 'Line numbers',
+      component: CodeBlockLineNumbers,
+      code: CodeBlockLineNumbersCode,
+    },
+    { name: 'wrap', title: 'Wrap', component: CodeBlockWrap, code: CodeBlockWrapCode },
+    { name: 'diff', title: 'Diff', component: CodeBlockDiff, code: CodeBlockDiffCode },
+    {
+      name: 'highlight',
+      title: 'Highlighted line',
+      component: CodeBlockHighlight,
+      code: CodeBlockHighlightCode,
+    },
+    {
+      name: 'max-height',
+      title: 'Maximum height',
+      component: CodeBlockMaxHeight,
+      code: CodeBlockMaxHeightCode,
+    },
+    { name: 'small', title: 'Size', component: CodeBlockSmall, code: CodeBlockSmallCode },
+  ],
   shimmer: [
     { name: 'default', title: 'Usage', component: ShimmerDefault, code: ShimmerDefaultCode },
     { name: 'duration', title: 'Duration', component: ShimmerDuration, code: ShimmerDurationCode },

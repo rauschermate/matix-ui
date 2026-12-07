@@ -9,6 +9,7 @@ import { Button } from './button';
 import { Calendar } from './calendar';
 import { Card } from './card';
 import { Code } from './code';
+import { CodeBlock } from './code-block';
 import { Combobox } from './combobox';
 import { DatePicker } from './date-picker';
 import { IconButton } from './icon-button';
@@ -222,6 +223,17 @@ describe('RTL', () => {
     );
     expect(container.querySelector('pre')).toHaveAttribute('dir', 'ltr');
     expect(screen.getByText('bun add')).toHaveAttribute('dir', 'ltr');
+  });
+
+  it('renders CodeBlock content left to right in an RTL page', () => {
+    render(
+      <div dir="rtl">
+        <CodeBlock.Root>
+          <CodeBlock.Content>{'import { Button } from "x";'}</CodeBlock.Content>
+        </CodeBlock.Root>
+      </div>,
+    );
+    expect(screen.getByRole('region', { name: 'Code' })).toHaveAttribute('dir', 'ltr');
   });
 });
 

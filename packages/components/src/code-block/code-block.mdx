@@ -1,0 +1,268 @@
+---
+title: Code Block
+description: A block of code with an optional header, copy button, line numbers, and diff lines.
+source: packages/components/src/code-block
+rsc: false
+---
+
+## Import
+
+```tsx
+import { CodeBlock } from '@matixui/components/code-block';
+```
+
+## Usage
+
+Pass the code as a string. The block keeps the whitespace, and each line becomes a `CodeBlock.Line`.
+
+```tsx live=default
+<CodeBlock.Root>
+  <CodeBlock.Content>{code}</CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+## Header
+
+`CodeBlock.Header` holds a `CodeBlock.Title` and a `CodeBlock.Actions` slot. `CodeBlock.CopyButton` copies the text of its block. After a copy, it shows a check for 2 seconds.
+
+```tsx live=header
+<CodeBlock.Root>
+  <CodeBlock.Header>
+    <CodeBlock.Title>get-user.ts</CodeBlock.Title>
+    <CodeBlock.Actions>
+      <CodeBlock.CopyButton />
+    </CodeBlock.Actions>
+  </CodeBlock.Header>
+  <CodeBlock.Content aria-label="get-user.ts">{code}</CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+To copy other text, such as a command without its output, pass `value`.
+
+```tsx
+<CodeBlock.CopyButton value="bun add @matixui/components" />
+```
+
+## Line numbers
+
+`lineNumbers` shows a number before each line. `startLine` sets the first number. The numbers are not part of the text: a selection or a copy does not include them.
+
+```tsx live=line-numbers
+<CodeBlock.Root>
+  <CodeBlock.Content lineNumbers startLine={12}>
+    {code}
+  </CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+## Wrap
+
+Long lines scroll on the inline axis. Set `wrap` to break them at the edge of the block.
+
+```tsx live=wrap
+<CodeBlock.Root>
+  <CodeBlock.Content>{command}</CodeBlock.Content>
+</CodeBlock.Root>
+
+<CodeBlock.Root>
+  <CodeBlock.Content wrap>{command}</CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+## Diff
+
+Pass `CodeBlock.Line` elements to mark lines. `added` lines show a `+` and `removed` lines show a `-`, so the change does not depend on color.
+
+```tsx live=diff
+<CodeBlock.Root>
+  <CodeBlock.Header>
+    <CodeBlock.Title>get-user.ts</CodeBlock.Title>
+  </CodeBlock.Header>
+  <CodeBlock.Content lineNumbers>
+    <CodeBlock.Line>{'async function getUser(id: string) {'}</CodeBlock.Line>
+    <CodeBlock.Line variant="removed">
+      {'  const res = await fetch(`/users/${id}`);'}
+    </CodeBlock.Line>
+    <CodeBlock.Line variant="added">
+      {'  const res = await fetch(`/api/users/${id}`);'}
+    </CodeBlock.Line>
+    <CodeBlock.Line>{'  return res.json();'}</CodeBlock.Line>
+    <CodeBlock.Line>{'}'}</CodeBlock.Line>
+  </CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+The copy button copies each line, the removed lines too. To copy the new code only, pass it as `value`.
+
+## Highlighted line
+
+`variant="highlighted"` marks a line with a bar at its start and a tint.
+
+```tsx live=highlight
+<CodeBlock.Root>
+  <CodeBlock.Content lineNumbers>
+    {code.split('\n').map((line, i) => (
+      <CodeBlock.Line key={i} variant={i === 2 ? 'highlighted' : undefined}>
+        {line}
+      </CodeBlock.Line>
+    ))}
+  </CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+## Maximum height
+
+`maxHeight` limits the height of the block. A number is in pixels; a string can use any CSS length. Longer content scrolls.
+
+```tsx live=max-height
+<CodeBlock.Root>
+  <CodeBlock.Header>
+    <CodeBlock.Title>build.log</CodeBlock.Title>
+    <CodeBlock.Actions>
+      <CodeBlock.CopyButton />
+    </CodeBlock.Actions>
+  </CodeBlock.Header>
+  <CodeBlock.Content aria-label="build.log" lineNumbers maxHeight={200}>
+    {log}
+  </CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+## Size
+
+`size="sm"` sets smaller text, padding, and copy button for every part. Use it for tool output and other dense views.
+
+```tsx live=small
+<CodeBlock.Root size="sm">
+  <CodeBlock.Header>
+    <CodeBlock.Title>Terminal</CodeBlock.Title>
+    <CodeBlock.Actions>
+      <CodeBlock.CopyButton />
+    </CodeBlock.Actions>
+  </CodeBlock.Header>
+  <CodeBlock.Content aria-label="Terminal">{'bun add @matixui/components'}</CodeBlock.Content>
+</CodeBlock.Root>
+```
+
+## Syntax colors
+
+The library ships no highlighter. Your highlighter gives the colors, and `CodeBlock.Line` gives the lines. This recipe uses Shiki in a Server Component, so the browser gets no highlighter code. Install it with `bun add shiki`.
+
+```tsx
+import { codeToTokens } from 'shiki';
+import { CodeBlockRoot, CodeBlockContent, CodeBlockLine } from '@matixui/components/code-block';
+
+export async function HighlightedCode({ code, lang }: { code: string; lang: string }) {
+  const { tokens } = await codeToTokens(code, {
+    lang,
+    themes: { light: 'github-light', dark: 'github-dark' },
+  });
+
+  return (
+    <CodeBlockRoot>
+      <CodeBlockContent lineNumbers>
+        {tokens.map((line, i) => (
+          <CodeBlockLine key={i}>
+            {line.map((token, j) => (
+              <span key={j} className="shiki-token" style={token.htmlStyle}>
+                {token.content}
+              </span>
+            ))}
+          </CodeBlockLine>
+        ))}
+      </CodeBlockContent>
+    </CodeBlockRoot>
+  );
+}
+```
+
+Each token gets the light color, and the dark color in `--shiki-dark`. One CSS rule picks the dark color:
+
+```css
+@media (prefers-color-scheme: dark) {
+  .shiki-token {
+    color: var(--shiki-dark) !important;
+  }
+}
+```
+
+## Server Components
+
+Only `CodeBlock.CopyButton` has state. The other parts have no state and no effects. The package entry is still a client module, because it holds the copy button. A Server Component cannot read a property of a client module, so `CodeBlock.Root` is `undefined` there. In a Server Component, import the named parts. Each `CodeBlock.<Part>` is also exported as `CodeBlock<Part>`.
+
+```tsx
+import {
+  CodeBlockRoot,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockActions,
+  CodeBlockCopyButton,
+  CodeBlockContent,
+  CodeBlockLine,
+} from '@matixui/components/code-block';
+```
+
+In a client component, both forms work.
+
+## Accessibility
+
+- `CodeBlock.Content` renders `<pre><code>` and keeps the code left to right on a right-to-left page.
+- If the block can scroll, it is a `region` in the tab order, so a keyboard user can scroll it with the arrow keys. Its name is "Code". Pass `aria-label` to give it a better name, such as the file name. A block with `wrap` and no `maxHeight` cannot scroll, and stays out of the tab order.
+- Added lines are `<ins>`, removed lines are `<del>`, and a highlighted line is `<mark>`. Each also has a visible sign that does not depend on color: a `+`, a `-`, or a bar.
+- Line numbers and diff markers come from CSS. A screen reader can read the markers, but a selection or a copy does not include them.
+- `CodeBlock.CopyButton` has the name "Copy code". After a copy, a status region tells a screen reader "Copied". Pass `labels` to translate both.
+- If the clipboard is not available, or the user denies it, the copy does nothing and does not throw.
+- The icon swap uses a short fade. With `prefers-reduced-motion: reduce`, or `animate={false}` on `MatixProvider`, the icons swap with no motion.
+
+## API Reference
+
+### CodeBlock.Root
+
+| Prop   | Type                | Default     | Description                                            |
+| ------ | ------------------- | ----------- | ------------------------------------------------------ |
+| `size` | `'default' \| 'sm'` | `'default'` | Text size, padding, and copy button size of every part |
+| `sx`   | `StyleXStyles`      | —           | StyleX style override                                  |
+
+### CodeBlock.Header
+
+A row above the code with a bottom border. Takes `sx` and the attributes of a `div`.
+
+### CodeBlock.Title
+
+A file name or a language. Long text ends with an ellipsis. Takes `sx` and the attributes of a `span`.
+
+### CodeBlock.Actions
+
+A slot at the inline end of the header for buttons. Takes `sx` and the attributes of a `div`.
+
+### CodeBlock.CopyButton
+
+| Prop      | Type                                        | Default                                   | Description                                                           |
+| --------- | ------------------------------------------- | ----------------------------------------- | --------------------------------------------------------------------- |
+| `value`   | `string`                                    | —                                         | The text to copy. Without it, the button copies the text of its block |
+| `labels`  | `{ copy?: string; copied?: string }`        | `{ copy: 'Copy code', copied: 'Copied' }` | The button name and the status text after a copy                      |
+| `icons`   | `{ copy?: ReactNode; copied?: ReactNode }`  | —                                         | Replaces the built-in icons. Give them a size of `1em`                |
+| `variant` | `'ghost' \| 'outline' \| 'soft' \| 'solid'` | `'ghost'`                                 | `IconButton` variant                                                  |
+| `sx`      | `StyleXStyles`                              | —                                         | StyleX style override                                                 |
+
+It takes the other props of `IconButton`, except `size`: the root sets the size.
+
+### CodeBlock.Content
+
+| Prop          | Type                  | Default  | Description                                                       |
+| ------------- | --------------------- | -------- | ----------------------------------------------------------------- |
+| `children`    | `string \| ReactNode` | —        | A string renders one line each. Other children render as they are |
+| `wrap`        | `boolean`             | `false`  | Wraps long lines. Without it, long lines scroll                   |
+| `lineNumbers` | `boolean`             | `false`  | Shows a number before each `CodeBlock.Line`                       |
+| `startLine`   | `number`              | `1`      | The number of the first line                                      |
+| `maxHeight`   | `number \| string`    | —        | The block scrolls above this height. A number is in pixels        |
+| `aria-label`  | `string`              | `'Code'` | The name of the scroll region                                     |
+| `sx`          | `StyleXStyles`        | —        | StyleX style override                                             |
+
+### CodeBlock.Line
+
+| Prop       | Type                                    | Default | Description                                   |
+| ---------- | --------------------------------------- | ------- | --------------------------------------------- |
+| `variant`  | `'added' \| 'removed' \| 'highlighted'` | —       | Marks the line in a diff, or as a focus line  |
+| `children` | `ReactNode`                             | —       | The content of one line, without a line break |
+| `sx`       | `StyleXStyles`                          | —       | StyleX style override                         |

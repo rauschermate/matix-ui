@@ -134,6 +134,7 @@ const CATEGORY_MAP: Record<string, string> = {
   'data-table': 'Display',
   kbd: 'Display',
   code: 'Display',
+  'code-block': 'AI Elements',
   shimmer: 'AI Elements',
   trace: 'AI Elements',
   'line-chart': 'Charts',
