@@ -244,7 +244,7 @@ function ChatEmptyState({
       )}
       {title != null && <div {...stylex.props(styles.emptyTitle)}>{title}</div>}
       {description != null && <div {...stylex.props(styles.emptyDescription)}>{description}</div>}
-      {children}
+      {children != null && <div {...stylex.props(styles.emptyContent)}>{children}</div>}
     </div>
   );
 }

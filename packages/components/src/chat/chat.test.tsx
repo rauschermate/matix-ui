@@ -381,6 +381,18 @@ describe('Chat.EmptyState', () => {
     expect(screen.getByRole('button', { name: 'Show an example' })).toBeInTheDocument();
   });
 
+  it('puts the extra content in its own group, with space above it', async () => {
+    const chat = await stylexRules(require.resolve('./chat.styles.ts'));
+    render(
+      <Chat.EmptyState title="Empty" description="Ask a question.">
+        <button type="button">Example</button>
+      </Chat.EmptyState>,
+    );
+    const group = screen.getByRole('button').parentElement!;
+    expect(group).not.toBe(screen.getByText('Ask a question.').parentElement);
+    expect(rulesFor(group, chat)).toMatch(/margin-(block-start|top):/);
+  });
+
   it('renders nothing for the slots it does not get', () => {
     render(<Chat.EmptyState data-testid="empty" title="Empty" />);
     expect(screen.getByTestId('empty').children).toHaveLength(1);

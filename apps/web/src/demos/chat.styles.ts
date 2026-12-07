@@ -95,6 +95,5 @@ export const styles = stylex.create({
     flexWrap: 'wrap',
     justifyContent: 'center',
     gap: spacing['2'],
-    marginBlockStart: spacing['3'],
   },
 });
