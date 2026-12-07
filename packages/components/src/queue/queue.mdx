@@ -1,0 +1,162 @@
+---
+title: Queue
+description: The todo list of an agent, in sections that open and close, with a status on each item and actions on hover.
+source: packages/components/src/queue
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Queue } from '@matixui/components/queue';
+```
+
+## Usage
+
+Put each group of items in a `Queue.Section`, for example "In progress", "To do", and "Completed". Each item shows its status, its text, an optional description, and actions. The remove and move buttons in the demo work.
+
+```tsx live=default
+<Queue.Root>
+  <Queue.Section>
+    <Queue.SectionTrigger count={3}>To do</Queue.SectionTrigger>
+    <Queue.SectionContent>
+      <Queue.List aria-label="To do">
+        <Queue.Item status="pending">
+          <Queue.ItemIndicator />
+          <Queue.ItemContent>Write tests for the password reset email</Queue.ItemContent>
+          <Queue.ItemActions>
+            <Queue.ItemAction aria-label="Remove" onClick={remove}>
+              <Trash2 size="1em" />
+            </Queue.ItemAction>
+          </Queue.ItemActions>
+        </Queue.Item>
+      </Queue.List>
+    </Queue.SectionContent>
+  </Queue.Section>
+</Queue.Root>
+```
+
+## Anatomy
+
+```tsx
+<Queue.Root>
+  <Queue.Section>
+    <Queue.SectionTrigger />
+    <Queue.SectionContent>
+      <Queue.List>
+        <Queue.Item>
+          <Queue.ItemIndicator />
+          <Queue.ItemContent />
+          <Queue.ItemDescription />
+          <Queue.ItemActions>
+            <Queue.ItemAction />
+          </Queue.ItemActions>
+        </Queue.Item>
+      </Queue.List>
+    </Queue.SectionContent>
+  </Queue.Section>
+</Queue.Root>
+```
+
+- `Queue.Root` stacks the sections.
+- `Queue.Section` is a [Collapsible](/docs/collapsible). It is open by default.
+- `Queue.SectionTrigger` is the title row with the count and a chevron.
+- `Queue.List` is a `ul` in a [ScrollArea](/docs/scroll-area).
+- `Queue.Item` is an `li`. `Queue.ItemIndicator` is the status icon of [Trace](/docs/trace).
+- `Queue.ItemActions` holds `Queue.ItemAction` buttons: small ghost [IconButtons](/docs/icon-button).
+
+## Item Status
+
+`status` on an item takes `pending`, `in-progress`, or `completed`. The status shows in three ways, so it does not depend on color:
+
+- The indicator: a dashed circle, a turning arc, or a check. A status change cross-fades the icon.
+- The hidden text before the item, for example "Completed,".
+- The text of a completed item is muted and struck through.
+
+## Count
+
+`count` on the trigger shows the number of items in a badge. A screen reader hears it as "To do, 3 items". You pass the number, so it can count items that are not on screen. `labels.count` replaces the text: `labels={{ count: (n) => n + ' Aufgaben' }}`.
+
+## Actions
+
+The actions of an item show when the pointer is over the item or when focus is in it. On a touch screen they always show. A keyboard user reaches each action with `Tab`, and the action shows when it takes focus. Give each `Queue.ItemAction` an `aria-label`.
+
+## Status Changes
+
+To finish an item, change its `status` and move it to the "Completed" section. The item leaves one list and joins the other with no movement between the sections. Only its indicator changes.
+
+```tsx live=status-change
+<Queue.Section>
+  <Queue.SectionTrigger count={done.length}>Completed</Queue.SectionTrigger>
+  <Queue.SectionContent>
+    <Queue.List aria-label="Completed">
+      {done.map((todo) => (
+        <Queue.Item key={todo.id} status="completed">
+          <Queue.ItemIndicator />
+          <Queue.ItemContent>{todo.text}</Queue.ItemContent>
+        </Queue.Item>
+      ))}
+    </Queue.List>
+  </Queue.SectionContent>
+</Queue.Section>
+```
+
+## Long Lists
+
+A list that grows taller than 320 pixels scrolls. Set `maxHeight` on `Queue.List` to change the limit. A number is in pixels, and a string takes any CSS length.
+
+```tsx
+<Queue.List aria-label="To do" maxHeight="40vh">
+  …
+</Queue.List>
+```
+
+## Server Components
+
+`Queue` is a client component. In a Server Component, import the named parts. Each `Queue.<Part>` is also exported as `Queue<Part>`, for example `QueueRoot` and `QueueItem`.
+
+## Accessibility
+
+- `Queue.List` is a `ul` with `role="list"`, and each item is an `li`. A screen reader announces the number of items. Name each list with `aria-label`.
+- Each item starts with hidden status text. Set `labels` to translate it: `labels={{ 'in-progress': 'In Arbeit' }}`.
+- `Queue.SectionTrigger` is a button with `aria-expanded`. The visible count is hidden from assistive technology, and hidden text says it in words.
+- The actions stay in the tab order when they are hidden, and they show on focus.
+- A list that scrolls takes focus, so a keyboard user can scroll it.
+- The indicator is hidden from assistive technology.
+- If the user prefers reduced motion, the actions show with no fade and the indicator changes with no transition.
+
+## Keyboard
+
+| Key     | Action                                                      |
+| ------- | ----------------------------------------------------------- |
+| `Tab`   | Moves focus to each section trigger and to each item action |
+| `Enter` | Opens or closes a section, or runs an action                |
+| `Space` | Opens or closes a section, or runs an action                |
+
+## API Reference
+
+| Component               | Prop           | Type                                        | Default     | Description                                                |
+| ----------------------- | -------------- | ------------------------------------------- | ----------- | ---------------------------------------------------------- |
+| `Queue.Root`            | `sx`           | `StyleXStyles`                              | —           | StyleX style override                                      |
+| `Queue.Section`         | `defaultOpen`  | `boolean`                                   | `true`      | Whether the section is open at first (uncontrolled)        |
+| `Queue.Section`         | `open`         | `boolean`                                   | —           | Open state (controlled)                                    |
+| `Queue.Section`         | `onOpenChange` | `(open: boolean) => void`                   | —           | Called when the open state changes                         |
+| `Queue.Section`         | `sx`           | `StyleXStyles`                              | —           | StyleX style override                                      |
+| `Queue.SectionTrigger`  | `count`        | `number`                                    | —           | The number of items in the section                         |
+| `Queue.SectionTrigger`  | `labels`       | `{ count?: (count: number) => string }`     | —           | Replaces the count text, default "3 items"                 |
+| `Queue.SectionTrigger`  | `icon`         | `ReactNode`                                 | a chevron   | Replaces the chevron                                       |
+| `Queue.SectionTrigger`  | `sx`           | `StyleXStyles`                              | —           | StyleX style override                                      |
+| `Queue.SectionContent`  | `keepMounted`  | `boolean`                                   | `false`     | Keeps the items in the DOM while the section is closed     |
+| `Queue.List`            | `maxHeight`    | `number \| string`                          | `320`       | The list scrolls above this height                         |
+| `Queue.List`            | `sx`           | `StyleXStyles`                              | —           | StyleX style override for the `ul`                         |
+| `Queue.Item`            | `status`       | `'pending' \| 'in-progress' \| 'completed'` | `'pending'` | The state of the item                                      |
+| `Queue.Item`            | `labels`       | `Partial<Record<QueueItemStatus, string>>`  | —           | Replaces the status text that screen readers announce      |
+| `Queue.Item`            | `sx`           | `StyleXStyles`                              | —           | StyleX style override                                      |
+| `Queue.ItemIndicator`   | `children`     | `ReactNode`                                 | —           | A custom icon in place of the default icon for each status |
+| `Queue.ItemContent`     | `sx`           | `StyleXStyles`                              | —           | StyleX style override                                      |
+| `Queue.ItemDescription` | `sx`           | `StyleXStyles`                              | —           | StyleX style override                                      |
+| `Queue.ItemActions`     | `sx`           | `StyleXStyles`                              | —           | StyleX style override                                      |
+| `Queue.ItemAction`      | `aria-label`   | `string`                                    | —           | The name of the action (required)                          |
+| `Queue.ItemAction`      | `size`         | IconButton sizes                            | `'sm'`      | The size of the button                                     |
+
+`Queue.ItemAction` takes all [IconButton](/docs/icon-button) props except `variant`: it is always `ghost`. Each other part forwards all other props to its element. `Queue.Section` and `Queue.SectionContent` forward them to the `Collapsible` parts.

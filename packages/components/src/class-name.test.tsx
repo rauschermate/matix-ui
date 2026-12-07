@@ -8,6 +8,7 @@ import { Dialog } from './dialog';
 import { IconButton } from './icon-button';
 import { Menu } from './menu';
 import { Message } from './message';
+import { Plan } from './plan';
 import { Popover } from './popover';
 
 // Breakathlon 00.2 and 40: a className that reaches a part from outside
@@ -41,6 +42,22 @@ describe('incoming className', () => {
     const trigger = screen.getByRole('button', { name: 'Toggle' });
     expect(classesOf(trigger)).toEqual(expect.arrayContaining(button));
     expect(trigger.className).not.toContain('collapsible__styles.trigger');
+  });
+
+  it('Plan.Trigger keeps every IconButton class', () => {
+    const { unmount } = render(<IconButton variant="ghost" size="sm" aria-label="Reference" />);
+    const iconButton = classesOf(screen.getByRole('button', { name: 'Reference' }));
+    unmount();
+    render(
+      <Plan.Root>
+        <Plan.Header>
+          <Plan.Trigger />
+        </Plan.Header>
+      </Plan.Root>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Steps' });
+    expect(classesOf(trigger)).toEqual(expect.arrayContaining(iconButton));
+    expect(trigger.className).toContain('plan__styles.trigger');
   });
 
   it('Collapsible.Trigger without render keeps its own look', () => {

@@ -154,6 +154,10 @@ Change `status` as the work moves on. The icon cross-fades to the next status. T
 </Trace.Line>
 ```
 
+## New Lines
+
+A line that joins an open `Trace.Content` after its first paint fades in and moves up 4 pixels. The lines that are in the list when the panel opens do not move, so a panel with ten lines shows them at once. A nested list decides for its own lines. Lines in a `Trace.Root` do not enter with motion.
+
 ## Custom Icon
 
 Pass an icon as the children of `Trace.Icon`. It replaces the default icon for each status, and it takes the status color. Size it to `1em`.
@@ -203,7 +207,7 @@ import { TraceRoot, TraceLine, TraceIcon, TraceTitle } from '@matixui/components
 - Each row with a status starts with hidden text, for example "Running,". The status reaches assistive technology as text, not only as color. Set `labels` to translate the text.
 - The icon is hidden from assistive technology.
 - `Trace.Trigger` is a button with `aria-expanded`. `Enter` and `Space` open and close the panel.
-- If the user prefers reduced motion, the title does not shimmer, and the icon and chevron change with no transition. The running icon turns more slowly instead of stopping, so it does not look broken.
+- If the user prefers reduced motion, the title does not shimmer, and the icon and chevron change with no transition. The running icon turns more slowly instead of stopping, so it does not look broken. A new line only fades in.
 
 ## Keyboard
 

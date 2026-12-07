@@ -294,6 +294,70 @@ export const ChainOfThoughtSearchResults: typeof ChainOfThought.SearchResults =
   ChainOfThought.SearchResults;
 export const ChainOfThoughtSearchResult: typeof ChainOfThought.SearchResult =
   ChainOfThought.SearchResult;
+import { Task } from './task/task';
+export { Task };
+export type {
+  TaskStatus,
+  TaskLabels,
+  TaskRootProps,
+  TaskTriggerProps,
+  TaskContentProps,
+  TaskItemProps,
+  TaskItemFileProps,
+} from './task/task';
+export const TaskRoot: typeof Task.Root = Task.Root;
+export const TaskTrigger: typeof Task.Trigger = Task.Trigger;
+export const TaskContent: typeof Task.Content = Task.Content;
+export const TaskItem: typeof Task.Item = Task.Item;
+export const TaskItemFile: typeof Task.ItemFile = Task.ItemFile;
+import { Plan } from './plan/plan';
+export { Plan };
+export type {
+  PlanStepStatus,
+  PlanLabels,
+  PlanRootProps,
+  PlanSectionProps,
+  PlanTitleProps,
+  PlanDescriptionProps,
+  PlanTriggerProps,
+  PlanContentProps,
+  PlanStepProps,
+  PlanActionProps,
+} from './plan/plan';
+export const PlanRoot: typeof Plan.Root = Plan.Root;
+export const PlanHeader: typeof Plan.Header = Plan.Header;
+export const PlanTitle: typeof Plan.Title = Plan.Title;
+export const PlanDescription: typeof Plan.Description = Plan.Description;
+export const PlanTrigger: typeof Plan.Trigger = Plan.Trigger;
+export const PlanContent: typeof Plan.Content = Plan.Content;
+export const PlanStep: typeof Plan.Step = Plan.Step;
+export const PlanFooter: typeof Plan.Footer = Plan.Footer;
+export const PlanAction: typeof Plan.Action = Plan.Action;
+import { Queue } from './queue/queue';
+export { Queue };
+export type {
+  QueueItemStatus,
+  QueueItemLabels,
+  QueuePartProps,
+  QueueSectionProps,
+  QueueSectionTriggerProps,
+  QueueSectionContentProps,
+  QueueListProps,
+  QueueItemProps,
+  QueueItemIndicatorProps,
+  QueueItemActionProps,
+} from './queue/queue';
+export const QueueRoot: typeof Queue.Root = Queue.Root;
+export const QueueSection: typeof Queue.Section = Queue.Section;
+export const QueueSectionTrigger: typeof Queue.SectionTrigger = Queue.SectionTrigger;
+export const QueueSectionContent: typeof Queue.SectionContent = Queue.SectionContent;
+export const QueueList: typeof Queue.List = Queue.List;
+export const QueueItem: typeof Queue.Item = Queue.Item;
+export const QueueItemIndicator: typeof Queue.ItemIndicator = Queue.ItemIndicator;
+export const QueueItemContent: typeof Queue.ItemContent = Queue.ItemContent;
+export const QueueItemDescription: typeof Queue.ItemDescription = Queue.ItemDescription;
+export const QueueItemActions: typeof Queue.ItemActions = Queue.ItemActions;
+export const QueueItemAction: typeof Queue.ItemAction = Queue.ItemAction;
 import { Terminal } from './terminal/terminal';
 export { Terminal };
 export type {

@@ -8,6 +8,8 @@ import { Confirmation } from './confirmation';
 import { NumberField } from './number-field';
 import { Message } from './message';
 import { Pagination } from './pagination';
+import { Plan } from './plan';
+import { Queue } from './queue';
 import { PromptInput } from './prompt-input';
 import { Select } from './select';
 import { Tool } from './tool';
@@ -137,6 +139,26 @@ describe('icons prop', () => {
     const wrapper = screen.getByTestId('tool').parentElement!;
     expect(wrapper).toHaveAttribute('aria-hidden', 'true');
     expect(wrapper.className).toContain('trace__styles.icon');
+  });
+
+  it('replaces the chevrons of Plan and Queue and keeps their turning wrappers', () => {
+    render(
+      <>
+        <Plan.Root>
+          <Plan.Header>
+            <Plan.Trigger icon={mark('plan')} />
+          </Plan.Header>
+        </Plan.Root>
+        <Queue.Section>
+          <Queue.SectionTrigger icon={mark('queue')}>To do</Queue.SectionTrigger>
+        </Queue.Section>
+      </>,
+    );
+    for (const name of ['plan', 'queue']) {
+      const wrapper = screen.getByTestId(name).parentElement!;
+      expect(wrapper).toHaveAttribute('aria-hidden', 'true');
+      expect(wrapper.className).toContain('trace__styles.chevron');
+    }
   });
 
   it('replaces the Terminal, StackTrace, and TestResults icons and keeps the status wrapper', () => {

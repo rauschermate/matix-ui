@@ -20,6 +20,8 @@ import { Tool } from './tool';
 import { Trace } from './trace';
 import { Reasoning } from './reasoning';
 import { ChainOfThought } from './chain-of-thought';
+import { Task } from './task';
+import { Queue } from './queue';
 import { StackTrace } from './stack-trace';
 
 // Breakathlon 30: an unbreakable id, email, or URL overflowed its part, and
@@ -131,6 +133,29 @@ describe('long content', () => {
     );
     expect(rulesFor(screen.getByText('Thinking'), reasoning)).toContain(WRAP);
     expect(rulesFor(screen.getByText('Result'), chain)).toContain('text-overflow:ellipsis');
+  });
+
+  it('wraps a Task file name and the Queue item text', async () => {
+    const task = await stylexRules(styleFile('task'));
+    const queue = await stylexRules(styleFile('queue'));
+    render(
+      <>
+        <Task.ItemFile>src/a/very/long/path/to/a/file.ts</Task.ItemFile>
+        <ul>
+          <Queue.Item>
+            <Queue.ItemContent>Todo</Queue.ItemContent>
+            <Queue.ItemDescription>Detail</Queue.ItemDescription>
+          </Queue.Item>
+        </ul>
+        <Queue.Section>
+          <Queue.SectionTrigger count={1}>Section</Queue.SectionTrigger>
+        </Queue.Section>
+      </>,
+    );
+    expect(rulesFor(screen.getByText('src/a/very/long/path/to/a/file.ts'), task)).toContain(WRAP);
+    for (const text of ['Todo', 'Detail', 'Section']) {
+      expect(rulesFor(screen.getByText(text), queue), text).toContain(WRAP);
+    }
   });
 
   it('wraps the StackTrace error and frames', async () => {

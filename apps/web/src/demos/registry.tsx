@@ -388,6 +388,18 @@ import {
   ChainOfThoughtSummaryCode,
 } from './chain-of-thought.code';
 
+// ── Task ────────────────────────────────────────────────────────────────────
+import { TaskDefault, TaskError, TaskStates } from './task';
+import { TaskDefaultCode, TaskErrorCode, TaskStatesCode } from './task.code';
+
+// ── Plan ────────────────────────────────────────────────────────────────────
+import { PlanDefault, PlanLabels, PlanStates, PlanStreaming } from './plan';
+import { PlanDefaultCode, PlanLabelsCode, PlanStatesCode, PlanStreamingCode } from './plan.code';
+
+// ── Queue ───────────────────────────────────────────────────────────────────
+import { QueueDefault, QueueStatusChange } from './queue';
+import { QueueDefaultCode, QueueStatusChangeCode } from './queue.code';
+
 // ── Alert Banner ────────────────────────────────────────────────────────────
 import { AlertBannerDefault } from './alert-banner';
 import { AlertBannerDefaultCode } from './alert-banner.code';
@@ -1057,6 +1069,26 @@ export const demoRegistry: Record<string, Demo[]> = {
       title: 'Custom Icon',
       component: ChainOfThoughtCustomIcon,
       code: ChainOfThoughtCustomIconCode,
+    },
+  ],
+  task: [
+    { name: 'default', title: 'Usage', component: TaskDefault, code: TaskDefaultCode },
+    { name: 'states', title: 'Status', component: TaskStates, code: TaskStatesCode },
+    { name: 'error', title: 'Error', component: TaskError, code: TaskErrorCode },
+  ],
+  plan: [
+    { name: 'default', title: 'Usage', component: PlanDefault, code: PlanDefaultCode },
+    { name: 'streaming', title: 'Streaming', component: PlanStreaming, code: PlanStreamingCode },
+    { name: 'states', title: 'Step Status', component: PlanStates, code: PlanStatesCode },
+    { name: 'labels', title: 'Labels', component: PlanLabels, code: PlanLabelsCode },
+  ],
+  queue: [
+    { name: 'default', title: 'Usage', component: QueueDefault, code: QueueDefaultCode },
+    {
+      name: 'status-change',
+      title: 'Status Changes',
+      component: QueueStatusChange,
+      code: QueueStatusChangeCode,
     },
   ],
   table: [
