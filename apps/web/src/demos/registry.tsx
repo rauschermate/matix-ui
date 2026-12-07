@@ -259,8 +259,25 @@ import { CollapsibleDefaultCode } from './collapsible.code';
 import { ShimmerDefault, ShimmerDuration, ShimmerOnce } from './shimmer';
 import { ShimmerDefaultCode, ShimmerDurationCode, ShimmerOnceCode } from './shimmer.code';
 
+// ── Prompt Input ────────────────────────────────────────────────────────────
+import { PromptInputControlled, PromptInputDefault, PromptInputStatuses } from './prompt-input';
+import {
+  PromptInputControlledCode,
+  PromptInputDefaultCode,
+  PromptInputStatusesCode,
+} from './prompt-input.code';
+
+// ── Suggestion ──────────────────────────────────────────────────────────────
+import { SuggestionDefault, SuggestionWithPromptInput, SuggestionWrap } from './suggestion';
+import {
+  SuggestionDefaultCode,
+  SuggestionWithPromptInputCode,
+  SuggestionWrapCode,
+} from './suggestion.code';
+
 // ── Trace ───────────────────────────────────────────────────────────────────
 import {
+  TraceBody,
   TraceCustomIcon,
   TraceDefault,
   TraceError,
@@ -270,6 +287,7 @@ import {
   TraceSummary,
 } from './trace';
 import {
+  TraceBodyCode,
   TraceCustomIconCode,
   TraceDefaultCode,
   TraceErrorCode,
@@ -282,6 +300,79 @@ import {
 // ── Chat ────────────────────────────────────────────────────────────────────
 import { ChatDefault, ChatEmpty, ChatLayout, ChatNoAutoScroll } from './chat';
 import { ChatDefaultCode, ChatEmptyCode, ChatLayoutCode, ChatNoAutoScrollCode } from './chat.code';
+// ── Message ─────────────────────────────────────────────────────────────────
+import {
+  MessageActionsDemo,
+  MessageAnimate,
+  MessageAvatarDemo,
+  MessageConversation,
+  MessageDefault,
+  MessageProse,
+  MessageReveal,
+  MessageRtl,
+} from './message';
+import {
+  MessageActionsCode,
+  MessageAnimateCode,
+  MessageAvatarCode,
+  MessageConversationCode,
+  MessageDefaultCode,
+  MessageProseCode,
+  MessageRevealCode,
+  MessageRtlCode,
+} from './message.code';
+// ── Tool ────────────────────────────────────────────────────────────────────
+import {
+  ToolApproval,
+  ToolCustomOutput,
+  ToolDefault,
+  ToolError,
+  ToolLive,
+  ToolStates,
+  ToolTitle,
+} from './tool';
+import {
+  ToolApprovalCode,
+  ToolCustomOutputCode,
+  ToolDefaultCode,
+  ToolErrorCode,
+  ToolLiveCode,
+  ToolStatesCode,
+  ToolTitleCode,
+} from './tool.code';
+
+// ── Confirmation ────────────────────────────────────────────────────────────
+import { ConfirmationDefault } from './confirmation';
+import { ConfirmationDefaultCode } from './confirmation.code';
+// ── Reasoning ───────────────────────────────────────────────────────────────
+import {
+  ReasoningDefault,
+  ReasoningDuration,
+  ReasoningLabels,
+  ReasoningMaxHeight,
+} from './reasoning';
+import {
+  ReasoningDefaultCode,
+  ReasoningDurationCode,
+  ReasoningLabelsCode,
+  ReasoningMaxHeightCode,
+} from './reasoning.code';
+
+// ── Sources ─────────────────────────────────────────────────────────────────
+import { SourcesDefault, SourcesHost, SourcesIcons } from './sources';
+import { SourcesDefaultCode, SourcesHostCode, SourcesIconsCode } from './sources.code';
+
+// ── Chain of Thought ────────────────────────────────────────────────────────
+import {
+  ChainOfThoughtCustomIcon,
+  ChainOfThoughtDefault,
+  ChainOfThoughtSummary,
+} from './chain-of-thought';
+import {
+  ChainOfThoughtCustomIconCode,
+  ChainOfThoughtDefaultCode,
+  ChainOfThoughtSummaryCode,
+} from './chain-of-thought.code';
 
 // ── Alert Banner ────────────────────────────────────────────────────────────
 import { AlertBannerDefault } from './alert-banner';
@@ -780,11 +871,42 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'duration', title: 'Duration', component: ShimmerDuration, code: ShimmerDurationCode },
     { name: 'once', title: 'One Pass', component: ShimmerOnce, code: ShimmerOnceCode },
   ],
+  'prompt-input': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: PromptInputDefault,
+      code: PromptInputDefaultCode,
+    },
+    {
+      name: 'status',
+      title: 'Status',
+      component: PromptInputStatuses,
+      code: PromptInputStatusesCode,
+    },
+    {
+      name: 'controlled',
+      title: 'Controlled',
+      component: PromptInputControlled,
+      code: PromptInputControlledCode,
+    },
+  ],
+  suggestion: [
+    { name: 'default', title: 'Usage', component: SuggestionDefault, code: SuggestionDefaultCode },
+    {
+      name: 'prompt-input',
+      title: 'With a prompt input',
+      component: SuggestionWithPromptInput,
+      code: SuggestionWithPromptInputCode,
+    },
+    { name: 'wrap', title: 'Wrap', component: SuggestionWrap, code: SuggestionWrapCode },
+  ],
   trace: [
     { name: 'default', title: 'Usage', component: TraceDefault, code: TraceDefaultCode },
     { name: 'steps', title: 'Steps', component: TraceSteps, code: TraceStepsCode },
     { name: 'summary', title: 'Summary', component: TraceSummary, code: TraceSummaryCode },
     { name: 'error', title: 'Error', component: TraceError, code: TraceErrorCode },
+    { name: 'body', title: 'Body', component: TraceBody, code: TraceBodyCode },
     { name: 'nested', title: 'Nested Steps', component: TraceNested, code: TraceNestedCode },
     { name: 'live', title: 'Status Changes', component: TraceLive, code: TraceLiveCode },
     {
@@ -803,6 +925,89 @@ export const demoRegistry: Record<string, Demo[]> = {
       title: 'No Auto Scroll',
       component: ChatNoAutoScroll,
       code: ChatNoAutoScrollCode,
+    },
+  message: [
+    { name: 'default', title: 'Usage', component: MessageDefault, code: MessageDefaultCode },
+    {
+      name: 'conversation',
+      title: 'Conversation',
+      component: MessageConversation,
+      code: MessageConversationCode,
+    },
+    { name: 'prose', title: 'Rich content', component: MessageProse, code: MessageProseCode },
+    { name: 'actions', title: 'Actions', component: MessageActionsDemo, code: MessageActionsCode },
+    {
+      name: 'reveal',
+      title: 'Actions on hover',
+      component: MessageReveal,
+      code: MessageRevealCode,
+    },
+    { name: 'avatar', title: 'Avatar', component: MessageAvatarDemo, code: MessageAvatarCode },
+    { name: 'animate', title: 'Motion', component: MessageAnimate, code: MessageAnimateCode },
+    { name: 'rtl', title: 'Right to left', component: MessageRtl, code: MessageRtlCode },
+  ],
+  tool: [
+    { name: 'default', title: 'Usage', component: ToolDefault, code: ToolDefaultCode },
+    { name: 'states', title: 'States', component: ToolStates, code: ToolStatesCode },
+    { name: 'title', title: 'Title', component: ToolTitle, code: ToolTitleCode },
+    { name: 'error', title: 'Error', component: ToolError, code: ToolErrorCode },
+    {
+      name: 'custom-output',
+      title: 'Custom Output',
+      component: ToolCustomOutput,
+      code: ToolCustomOutputCode,
+    },
+    { name: 'live', title: 'Status Changes', component: ToolLive, code: ToolLiveCode },
+    { name: 'approval', title: 'Approval', component: ToolApproval, code: ToolApprovalCode },
+  ],
+  confirmation: [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: ConfirmationDefault,
+      code: ConfirmationDefaultCode,
+    },
+    { name: 'tool', title: 'In a Tool', component: ToolApproval, code: ToolApprovalCode },
+  ],
+  reasoning: [
+    { name: 'default', title: 'Usage', component: ReasoningDefault, code: ReasoningDefaultCode },
+    {
+      name: 'duration',
+      title: 'Titles',
+      component: ReasoningDuration,
+      code: ReasoningDurationCode,
+    },
+    {
+      name: 'max-height',
+      title: 'Maximum Height',
+      component: ReasoningMaxHeight,
+      code: ReasoningMaxHeightCode,
+    },
+    { name: 'labels', title: 'Labels', component: ReasoningLabels, code: ReasoningLabelsCode },
+  ],
+  sources: [
+    { name: 'default', title: 'Usage', component: SourcesDefault, code: SourcesDefaultCode },
+    { name: 'host', title: 'Host Name', component: SourcesHost, code: SourcesHostCode },
+    { name: 'icons', title: 'Icons', component: SourcesIcons, code: SourcesIconsCode },
+  ],
+  'chain-of-thought': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: ChainOfThoughtDefault,
+      code: ChainOfThoughtDefaultCode,
+    },
+    {
+      name: 'summary',
+      title: 'Summary',
+      component: ChainOfThoughtSummary,
+      code: ChainOfThoughtSummaryCode,
+    },
+    {
+      name: 'custom-icon',
+      title: 'Custom Icon',
+      component: ChainOfThoughtCustomIcon,
+      code: ChainOfThoughtCustomIconCode,
     },
   ],
   table: [

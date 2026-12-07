@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { FileText, Globe } from 'lucide-react';
 import { Trace, type TraceStatus } from '@matixui/components/trace';
 import { Button } from '@matixui/components/button';
+import { Badge } from '@matixui/components/badge';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
 
@@ -188,6 +189,35 @@ export function TraceCustomIcon() {
             <FileText size="1em" />
           </Trace.Icon>
           <Trace.Title>Reading the report</Trace.Title>
+        </Trace.Line>
+      </Trace.Root>
+    </div>
+  );
+}
+
+export function TraceBody() {
+  return (
+    <div {...stylex.props(frame)}>
+      <Trace.Root>
+        <Trace.Line status="done">
+          <Trace.Icon />
+          <Trace.Title>Searched the web</Trace.Title>
+          <Trace.Description>Found 3 results</Trace.Description>
+          <Trace.Body>
+            <Badge variant="outline" size="sm">
+              noaa.gov
+            </Badge>{' '}
+            <Badge variant="outline" size="sm">
+              wikipedia.org
+            </Badge>{' '}
+            <Badge variant="outline" size="sm">
+              rapid.ac.uk
+            </Badge>
+          </Trace.Body>
+        </Trace.Line>
+        <Trace.Line status="running">
+          <Trace.Icon />
+          <Trace.Title>Reading 3 sources</Trace.Title>
         </Trace.Line>
       </Trace.Root>
     </div>

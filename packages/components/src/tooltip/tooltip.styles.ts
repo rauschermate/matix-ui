@@ -60,6 +60,12 @@ export const overlayAnimations = stylex.create({
     animationTimingFunction: motion.easingDefault,
     animationFillMode: 'both',
 
+    // Base UI sets `data-instant` when a tooltip opens at once in a provider
+    // group, or on focus. An animation there would undo the instant open.
+    ':is([data-instant])': {
+      animationName: 'none',
+    },
+
     ':is([data-ending-style])': {
       animationName: {
         default: tooltipOut,

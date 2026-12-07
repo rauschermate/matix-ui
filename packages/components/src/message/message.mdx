@@ -1,0 +1,279 @@
+---
+title: Message
+description: One turn of a conversation, with a bubble for the user, prose for the assistant, and actions.
+source: packages/components/src/message
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Message } from '@matixui/components/message';
+```
+
+## Usage
+
+Set `from` on `Message.Root`. A user turn is a bubble at the inline end, and its width stops at 80% of the row. An assistant turn is plain text at the inline start, with the full width.
+
+```tsx live=default
+<Message.Root from="user">
+  <Message.Content>What does a 503 status code mean?</Message.Content>
+</Message.Root>
+
+<Message.Root from="assistant">
+  <Message.Content>
+    <p>
+      A <code>503 Service Unavailable</code> response means the server cannot handle
+      the request right now.
+    </p>
+    <p>Try the request again later.</p>
+  </Message.Content>
+</Message.Root>
+```
+
+## Conversation
+
+Render one `Message.Root` for each turn. Put the turns in a column with a gap.
+
+```tsx live=conversation
+{
+  messages.map((message) => (
+    <Message.Root key={message.id} from={message.role}>
+      <Message.Content>{message.text}</Message.Content>
+    </Message.Root>
+  ));
+}
+```
+
+## Rich content
+
+`Message.Content` styles the HTML that you put in it: paragraphs, headings, lists, links, bold text, inline code, quotes, rules, images, and tables. A table that is too wide scrolls on the inline axis. Long words and URLs wrap. The first and the last block have no outer margin.
+
+The styles apply only to elements without a class. A component in the content, for example a `CodeBlock`, keeps its own look and gets the same space as the other blocks. To keep the prose styles off one of your elements, give it a class.
+
+```tsx live=prose
+<Message.Root>
+  <Message.Content>
+    <h2>Fetch a user</h2>
+    <p>
+      The function calls <code>/api/users/:id</code> and returns the parsed body.
+    </p>
+    <CodeBlock.Root>
+      <CodeBlock.Header>
+        <CodeBlock.Title>get-user.ts</CodeBlock.Title>
+        <CodeBlock.Actions>
+          <CodeBlock.CopyButton />
+        </CodeBlock.Actions>
+      </CodeBlock.Header>
+      <CodeBlock.Content aria-label="get-user.ts">{code}</CodeBlock.Content>
+    </CodeBlock.Root>
+    <h3>Status codes</h3>
+    <table>…</table>
+    <h3>Next steps</h3>
+    <ol>…</ol>
+    <blockquote>…</blockquote>
+  </Message.Content>
+</Message.Root>
+```
+
+## Markdown
+
+The library has no markdown parser. Use the parser that you prefer, and render its HTML into `Message.Content`. This recipe uses `react-markdown` with `remark-gfm` for tables. Install them with `bun add react-markdown remark-gfm`.
+
+```tsx
+import { Children, type ReactElement, type ReactNode } from 'react';
+import Markdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import { Message } from '@matixui/components/message';
+import { CodeBlock } from '@matixui/components/code-block';
+
+// A fenced block arrives as <pre><code>text</code></pre>. Inline code stays a
+// plain <code>, so the prose styles apply to it.
+function Pre({ children }: { children?: ReactNode }) {
+  const code = Children.only(children) as ReactElement<{ children?: ReactNode }>;
+  return (
+    <CodeBlock.Root>
+      <CodeBlock.Content>{String(code.props.children)}</CodeBlock.Content>
+    </CodeBlock.Root>
+  );
+}
+
+export function AssistantTurn({ text }: { text: string }) {
+  return (
+    <Message.Root from="assistant">
+      <Message.Content>
+        <Markdown remarkPlugins={[remarkGfm]} components={{ pre: Pre }}>
+          {text}
+        </Markdown>
+      </Message.Content>
+      <Message.Footer>
+        <Message.Actions>
+          <Message.CopyAction value={text} />
+        </Message.Actions>
+      </Message.Footer>
+    </Message.Root>
+  );
+}
+```
+
+The `components` map is optional. Without it, a code block is a plain `pre`, and the prose styles give it a border and a scroll. To color the code, highlight it in `Pre` as the [Code Block](/docs/code-block) page shows. Pass the markdown source to `Message.CopyAction` as `value`, so a copy keeps the markdown.
+
+## Actions
+
+`Message.Footer` holds the actions and meta text, for example a time or a model name. On a user turn, it aligns to the end.
+
+`Message.Actions` is a row of `Message.Action` buttons. Each action is a small ghost `IconButton` with a `Tooltip`. Its `label` is the accessible name and the tooltip text. Inside one row, the tooltips share a delay: after the first one shows, the next one opens at once.
+
+Give an action `pressed` or `defaultPressed` to make it a toggle button with `aria-pressed`, for example for a rating. `Message.CopyAction` copies a text and shows a check for 2 seconds. Without `value`, it copies the text of its `Message.Content`.
+
+```tsx live=actions
+const [rating, setRating] = useState<'up' | 'down' | null>(null);
+
+<Message.Root>
+  <Message.Content>
+    <p>{answer}</p>
+  </Message.Content>
+  <Message.Footer>
+    <Message.Actions>
+      <Message.CopyAction value={answer} />
+      <Message.Action label="Retry" onClick={retry}>
+        <RotateCcw size="1em" aria-hidden="true" />
+      </Message.Action>
+      <Message.Action
+        label="Good response"
+        pressed={rating === 'up'}
+        onPressedChange={(pressed) => setRating(pressed ? 'up' : null)}
+      >
+        <ThumbsUp size="1em" aria-hidden="true" />
+      </Message.Action>
+      <Message.Action
+        label="Bad response"
+        pressed={rating === 'down'}
+        onPressedChange={(pressed) => setRating(pressed ? 'down' : null)}
+      >
+        <ThumbsDown size="1em" aria-hidden="true" />
+      </Message.Action>
+    </Message.Actions>
+    <span>Model 4 · 12:04</span>
+  </Message.Footer>
+</Message.Root>;
+```
+
+## Actions on hover
+
+`reveal="hover"` hides the row until the pointer is over the turn or focus is in it. The hidden actions stay in the tab order, and a pressed action keeps the row visible. On a touch screen, the row is always visible.
+
+```tsx live=reveal
+<Message.Root>
+  <Message.Content>…</Message.Content>
+  <Message.Footer>
+    <Message.Actions reveal="hover">
+      <Message.CopyAction />
+      <Message.Action label="Retry">
+        <RotateCcw size="1em" aria-hidden="true" />
+      </Message.Action>
+    </Message.Actions>
+  </Message.Footer>
+</Message.Root>
+```
+
+## Avatar
+
+`Message.Avatar` is the small library `Avatar`. It sits at the start of the turn, on the same side as the turn. Without a `Message.Avatar`, the turn has no space for one.
+
+```tsx live=avatar
+<Message.Root from="user">
+  <Message.Avatar fallback="JD" />
+  <Message.Content>Summarize the meeting notes in two lines.</Message.Content>
+</Message.Root>
+
+<Message.Root from="assistant">
+  <Message.Avatar fallback="AI" />
+  <Message.Content>…</Message.Content>
+</Message.Root>
+```
+
+## Motion
+
+`animate` fades the turn in with a small rise. Set it only on a message that arrives while the user looks at the thread. When a long thread mounts, the history must not move. If the user prefers reduced motion, the turn shows with no animation.
+
+```tsx live=animate
+{
+  messages.map((message) => (
+    <Message.Root
+      key={message.id}
+      from={message.role}
+      // Only a message that arrives now. The history mounts without motion.
+      animate={message.createdAt > mountedAt}
+    >
+      <Message.Content>{message.text}</Message.Content>
+    </Message.Root>
+  ));
+}
+```
+
+## Right to left
+
+All parts use logical properties. In a right-to-left page, the bubble and the avatar change sides. Set `label` to translate the name of the speaker.
+
+```tsx live=rtl
+<div dir="rtl" lang="ar">
+  <Message.Root from="user" label="أنت">
+    <Message.Avatar fallback="م" />
+    <Message.Content>ما هي عاصمة فرنسا؟</Message.Content>
+  </Message.Root>
+  <Message.Root from="assistant" label="المساعد">
+    <Message.Avatar fallback="AI" />
+    <Message.Content>
+      <p>باريس هي عاصمة فرنسا، وهي أيضًا أكبر مدنها.</p>
+    </Message.Content>
+  </Message.Root>
+</div>
+```
+
+## Accessibility
+
+- Each turn starts with hidden text that names the speaker, for example "You:" or "Assistant:". The side of the bubble is not the only sign of the speaker. Set `label` to change the text.
+- `Message.Avatar` is decorative by default. Give it `alt` to name it.
+- Each action is a button. Its `label` is the accessible name, and its tooltip shows the same text on hover and on keyboard focus.
+- A toggle action has `aria-pressed`. In forced colors mode, a pressed action uses the system highlight color.
+- After a copy, a live region tells a screen reader "Copied". The accessible name of the button does not change.
+- With `reveal="hover"`, focus in the turn shows the actions, so a keyboard user can always see the action that has focus.
+- A table that scrolls gets keyboard focus in current browsers, so a keyboard user can scroll it.
+- If the user prefers reduced motion, a new turn does not move, and the actions and the copy icon change with no transition.
+
+## Keyboard
+
+| Key     | Action                                      |
+| ------- | ------------------------------------------- |
+| `Tab`   | Moves focus to the next action              |
+| `Enter` | Runs the action, or toggles a toggle action |
+| `Space` | Runs the action, or toggles a toggle action |
+
+## API Reference
+
+| Component            | Prop              | Type                                       | Default       | Description                                                           |
+| -------------------- | ----------------- | ------------------------------------------ | ------------- | --------------------------------------------------------------------- |
+| `Message.Root`       | `from`            | `'user' \| 'assistant'`                    | `'assistant'` | Who wrote the turn. A user turn is a bubble at the inline end         |
+| `Message.Root`       | `label`           | `string`                                   | —             | Hidden name of the speaker. Defaults to "You" or "Assistant"          |
+| `Message.Root`       | `animate`         | `boolean`                                  | `false`       | Fades the turn in with a small rise. Set it on a new message only     |
+| `Message.Root`       | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
+| `Message.Avatar`     | `src`             | `string`                                   | —             | Image URL                                                             |
+| `Message.Avatar`     | `alt`             | `string`                                   | —             | Accessible name. Without it, the avatar is decorative                 |
+| `Message.Avatar`     | `fallback`        | `ReactNode`                                | —             | Content when there is no image, for example initials                  |
+| `Message.Avatar`     | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
+| `Message.Content`    | `sx`              | `StyleXStyles`                             | —             | StyleX style override for the bubble or the text box                  |
+| `Message.Footer`     | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
+| `Message.Actions`    | `reveal`          | `'always' \| 'hover'`                      | `'always'`    | `hover` shows the row on hover or focus. Touch screens always show it |
+| `Message.Actions`    | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
+| `Message.Action`     | `label`           | `string`                                   | —             | Accessible name and tooltip text. Required                            |
+| `Message.Action`     | `pressed`         | `boolean`                                  | —             | Makes a toggle with `aria-pressed` (controlled)                       |
+| `Message.Action`     | `defaultPressed`  | `boolean`                                  | —             | Makes a toggle with `aria-pressed` (uncontrolled)                     |
+| `Message.Action`     | `onPressedChange` | `(pressed: boolean, details) => void`      | —             | Called when a toggle changes                                          |
+| `Message.Action`     | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
+| `Message.CopyAction` | `value`           | `string`                                   | —             | The text to copy. Without it, the text of `Message.Content`           |
+| `Message.CopyAction` | `labels`          | `{ copy?: string; copied?: string }`       | —             | Accessible name, and the text after a copy. Default "Copy", "Copied"  |
+| `Message.CopyAction` | `icons`           | `{ copy?: ReactNode; copied?: ReactNode }` | —             | Replaces the built-in icons                                           |
+| `Message.CopyAction` | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
+
+Each part forwards all other props to its element. `Message.Action` and `Message.CopyAction` forward them to the `IconButton`.
