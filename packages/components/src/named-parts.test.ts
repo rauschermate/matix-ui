@@ -25,6 +25,9 @@ import * as chainOfThought from './chain-of-thought';
 import * as task from './task';
 import * as plan from './plan';
 import * as queue from './queue';
+import * as terminal from './terminal';
+import * as stackTrace from './stack-trace';
+import * as testResults from './test-results';
 
 // RSC cannot dot into a client reference, so every part of a "use client"
 // compound needs its own export in both the component entry and the barrel.
@@ -54,6 +57,9 @@ const entries: [string, Record<string, unknown>][] = [
   ['Task', task],
   ['Plan', plan],
   ['Queue', queue],
+  ['Terminal', terminal],
+  ['StackTrace', stackTrace],
+  ['TestResults', testResults],
 ];
 
 describe('named part exports', () => {

@@ -14,6 +14,9 @@ import { PromptInput } from './prompt-input';
 import { Select } from './select';
 import { Tool } from './tool';
 import { Trace } from './trace';
+import { Terminal } from './terminal';
+import { StackTrace } from './stack-trace';
+import { TestResults } from './test-results';
 
 const mark = (name: string) => <svg data-testid={name} />;
 
@@ -155,6 +158,30 @@ describe('icons prop', () => {
       const wrapper = screen.getByTestId(name).parentElement!;
       expect(wrapper).toHaveAttribute('aria-hidden', 'true');
       expect(wrapper.className).toContain('trace__styles.chevron');
+    }
+  });
+
+  it('replaces the Terminal, StackTrace, and TestResults icons and keeps the status wrapper', () => {
+    render(
+      <>
+        <Terminal.Root exitCode={1}>
+          <Terminal.Header icon={mark('terminal')}>
+            <Terminal.Title>ls</Terminal.Title>
+          </Terminal.Header>
+        </Terminal.Root>
+        <StackTrace.Root trace="Error: x">
+          <StackTrace.Header icon={mark('stack-trace')} />
+        </StackTrace.Root>
+        <TestResults.Suite name="a.test.ts" status="passed">
+          <TestResults.SuiteName icon={mark('suite')} />
+        </TestResults.Suite>
+        <TestResults.Test name="works" status="passed" icon={mark('test')} />
+      </>,
+    );
+    for (const name of ['terminal', 'stack-trace', 'suite', 'test']) {
+      const wrapper = screen.getByTestId(name).parentElement!;
+      expect(wrapper).toHaveAttribute('aria-hidden', 'true');
+      expect(wrapper.className).toContain('trace__styles.icon');
     }
   });
 
