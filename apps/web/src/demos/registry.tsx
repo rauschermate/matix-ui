@@ -239,6 +239,14 @@ import {
   PopoverWithFormCode,
 } from './popover.code';
 
+// ── Preview Card ────────────────────────────────────────────────────────────
+import { PreviewCardDefault, PreviewCardDelay, PreviewCardPlacement } from './preview-card';
+import {
+  PreviewCardDefaultCode,
+  PreviewCardDelayCode,
+  PreviewCardPlacementCode,
+} from './preview-card.code';
+
 // ── Menu ────────────────────────────────────────────────────────────────────
 import { MenuDefault, MenuGrouped, MenuCheckboxes, MenuRadios } from './menu';
 import { MenuDefaultCode, MenuGroupedCode, MenuCheckboxesCode, MenuRadiosCode } from './menu.code';
@@ -370,6 +378,14 @@ import {
   ChainOfThoughtDefaultCode,
   ChainOfThoughtSummaryCode,
 } from './chain-of-thought.code';
+
+// ── Inline Citation ─────────────────────────────────────────────────────────
+import { InlineCitationDefault, InlineCitationNumbers } from './inline-citation';
+import { InlineCitationDefaultCode, InlineCitationNumbersCode } from './inline-citation.code';
+
+// ── Context ─────────────────────────────────────────────────────────────────
+import { ContextDefault, ContextLevels, ContextToolbar } from './context';
+import { ContextDefaultCode, ContextLevelsCode, ContextToolbarCode } from './context.code';
 
 // ── Alert Banner ────────────────────────────────────────────────────────────
 import { AlertBannerDefault } from './alert-banner';
@@ -785,6 +801,21 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: PopoverWithFormCode,
     },
   ],
+  'preview-card': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: PreviewCardDefault,
+      code: PreviewCardDefaultCode,
+    },
+    { name: 'delay', title: 'Delay', component: PreviewCardDelay, code: PreviewCardDelayCode },
+    {
+      name: 'placement',
+      title: 'Placement',
+      component: PreviewCardPlacement,
+      code: PreviewCardPlacementCode,
+    },
+  ],
   menu: [
     { name: 'default', title: 'Usage', component: MenuDefault, code: MenuDefaultCode },
     {
@@ -976,6 +1007,25 @@ export const demoRegistry: Record<string, Demo[]> = {
     { name: 'default', title: 'Usage', component: SourcesDefault, code: SourcesDefaultCode },
     { name: 'host', title: 'Host Name', component: SourcesHost, code: SourcesHostCode },
     { name: 'icons', title: 'Icons', component: SourcesIcons, code: SourcesIconsCode },
+  ],
+  'inline-citation': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: InlineCitationDefault,
+      code: InlineCitationDefaultCode,
+    },
+    {
+      name: 'numbers',
+      title: 'Numbers',
+      component: InlineCitationNumbers,
+      code: InlineCitationNumbersCode,
+    },
+  ],
+  context: [
+    { name: 'default', title: 'Usage', component: ContextDefault, code: ContextDefaultCode },
+    { name: 'levels', title: 'Levels', component: ContextLevels, code: ContextLevelsCode },
+    { name: 'toolbar', title: 'In a Prompt', component: ContextToolbar, code: ContextToolbarCode },
   ],
   'chain-of-thought': [
     {
