@@ -50,7 +50,7 @@ Always run `bun`, never `npm`.
 - StyleX `defineVars` must be in `.stylex.ts` files — the compiler requires it
 - `stylex.createTheme()` has strict static analysis — breaks across package boundaries if import paths aren't exact
 - Base UI uses `data-*` attributes (e.g. `data-open`); only use `:is([data-*])` selectors for overlay enter/exit animations — nowhere else
-- Bundle budget: **<5KB gzipped per component** — hard CI fail (documented exceptions for date-picker/date-range-picker live in `scripts/check-bundle-size.mjs`)
+- Bundle budget: **<5KB gzipped per component** — hard CI fail (documented exceptions for date-picker/date-range-picker live in `scripts/check-bundle-size.mjs`). A component that builds on `Trace` or `CodeBlock` is measured on its own code, without the shared part
 - Always set `"sideEffects": ["*.css"]` in package.json for tree-shaking
 - After changing component styles, the Next.js dev server must be restarted to pick up StyleX recompilation (HMR does not recompile StyleX from `transpilePackages` sources)
 
