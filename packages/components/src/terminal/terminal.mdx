@@ -1,0 +1,160 @@
+---
+title: Terminal
+description: A shell command and its output, which streams in, on a Trace line that opens.
+source: packages/components/src/terminal
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Terminal } from '@matixui/components/terminal';
+```
+
+## Usage
+
+A terminal is a Trace line with a panel. The header shows the command and the status. The panel shows the output in a small `CodeBlock`. Select "Run again" to replay the stream.
+
+```tsx live=default
+<Terminal.Root output={output} streaming={streaming} exitCode={exitCode}>
+  <Terminal.Header>
+    <Terminal.Title>bun test</Terminal.Title>
+    <Terminal.Status />
+  </Terminal.Header>
+  <Terminal.Actions>
+    <Terminal.CopyButton />
+  </Terminal.Actions>
+  <Terminal.Content maxHeight={200} />
+</Terminal.Root>
+```
+
+## Anatomy
+
+```tsx
+<Terminal.Root>
+  <Terminal.Header>
+    <Terminal.Title />
+    <Terminal.Status />
+  </Terminal.Header>
+  <Terminal.Actions>
+    <Terminal.CopyButton />
+  </Terminal.Actions>
+  <Terminal.Content />
+</Terminal.Root>
+```
+
+- `Terminal.Root` holds the output, the status, and the open state.
+- `Terminal.Header` is a `Trace.Trigger`: an icon, the command, the status text, and a chevron.
+- `Terminal.Title` shows the command after a prompt mark, in the mono font.
+- `Terminal.Status` shows the status text.
+- `Terminal.Actions` sits at the end of the header row. It is a sibling of the header, not a child: a button cannot hold another button.
+- `Terminal.CopyButton` copies the output.
+- `Terminal.Content` is the panel with the output.
+
+## Status
+
+Three props on the root set the status. The text says the status, so the status does not depend on color.
+
+| Props                    | Text        | Trace status |
+| ------------------------ | ----------- | ------------ |
+| `streaming`              | Running     | `running`    |
+| `exitCode={0}`, or none  | Done        | `done`       |
+| `exitCode` that is not 0 | Exit code 1 | `error`      |
+
+`streaming` comes first: while it is true, an old exit code does not count. While the command runs, the command shimmers and a cursor blinks after the last line.
+
+## Exit Code
+
+An exit code that is not 0 shows the danger color and the code.
+
+```tsx live=error
+<Terminal.Root output={output} exitCode={2}>
+  <Terminal.Header>
+    <Terminal.Title>bun run build</Terminal.Title>
+    <Terminal.Status />
+  </Terminal.Header>
+  <Terminal.Content />
+</Terminal.Root>
+```
+
+Set `labels` on the header to translate the status text.
+
+```tsx
+<Terminal.Header
+  labels={{ running: 'Läuft', done: 'Fertig', exitCode: (code) => 'Exit-Code ' + code }}
+>
+```
+
+## Long Output
+
+The output scrolls when it grows taller than 320 pixels. Set `maxHeight` on `Terminal.Content` to change the limit.
+
+While the reader is at the end of the output, the view follows new lines. If the reader scrolls up, the view stays where it is. A long output opens at its last lines, where the result of a command usually is. Set `autoScroll={false}` on the root to start at the first line, with no follow.
+
+```tsx live=long
+<Terminal.Root output={output} exitCode={0}>
+  <Terminal.Header>
+    <Terminal.Title>bun install</Terminal.Title>
+    <Terminal.Status />
+  </Terminal.Header>
+  <Terminal.Content maxHeight={200} />
+</Terminal.Root>
+```
+
+## Colors and Control Codes
+
+The terminal does not render ANSI colors in this version. It removes the escape codes from the text, so raw codes such as `\x1b[32m` do not show. A carriage return writes over the start of its line, as in a real terminal, so a progress bar shows its last state. `Terminal.CopyButton` copies this clean text.
+
+## Open State
+
+The panel opens when the first output arrives, at mount or later. `defaultOpen` sets the first state, and `open` with `onOpenChange` controls it. After the reader closes the panel, new output does not open it again.
+
+## Server Components
+
+`Terminal` is a client component. In a Server Component, import the named parts. Each `Terminal.<Part>` is also exported as `Terminal<Part>`.
+
+```tsx
+import {
+  TerminalRoot,
+  TerminalHeader,
+  TerminalTitle,
+  TerminalContent,
+} from '@matixui/components/terminal';
+```
+
+## Accessibility
+
+- `Terminal.Header` is a button with `aria-expanded`. `Enter` and `Space` open and close the panel.
+- The name of the button starts with the status, for example "Exit code 1, bun run build". The visible status text and the prompt mark are hidden from assistive technology, so a screen reader reads each one time.
+- The output is a region named "Output". It takes focus, so a keyboard user can scroll it. Set `label` on `Terminal.Content` to change the name.
+- The output is not a live region. A screen reader does not read each new line. Announce the result in your own log.
+- The cursor is hidden from assistive technology. If the user prefers reduced motion, the cursor does not blink and the command does not shimmer.
+
+## API Reference
+
+| Component             | Prop           | Type                      | Default         | Description                                                |
+| --------------------- | -------------- | ------------------------- | --------------- | ---------------------------------------------------------- |
+| `Terminal.Root`       | `output`       | `string`                  | `''`            | The output. ANSI escape codes are removed                  |
+| `Terminal.Root`       | `streaming`    | `boolean`                 | `false`         | The command runs. Sets the `running` status and the cursor |
+| `Terminal.Root`       | `exitCode`     | `number \| null`          | —               | A code that is not 0 sets the `error` status               |
+| `Terminal.Root`       | `autoScroll`   | `boolean`                 | `true`          | Keeps the last line in view while the reader is at the end |
+| `Terminal.Root`       | `defaultOpen`  | `boolean`                 | output is there | Whether the panel is open at first (uncontrolled)          |
+| `Terminal.Root`       | `open`         | `boolean`                 | —               | Open state (controlled)                                    |
+| `Terminal.Root`       | `onOpenChange` | `(open: boolean) => void` | —               | Called when the open state changes                         |
+| `Terminal.Root`       | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
+| `Terminal.Header`     | `labels`       | `TerminalLabels`          | —               | Replaces the status text                                   |
+| `Terminal.Header`     | `icon`         | `ReactNode`               | —               | Replaces the default icon for each status                  |
+| `Terminal.Header`     | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
+| `Terminal.Title`      | `prompt`       | `ReactNode`               | `'$'`           | The mark before the command                                |
+| `Terminal.Title`      | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
+| `Terminal.Status`     | `children`     | `ReactNode`               | status text     | A custom status text                                       |
+| `Terminal.Status`     | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
+| `Terminal.Actions`    | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
+| `Terminal.CopyButton` | `labels`       | `{ copy?, copied? }`      | `'Copy output'` | The accessible name, and the text after a copy             |
+| `Terminal.CopyButton` | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
+| `Terminal.Content`    | `maxHeight`    | `number \| string`        | `320`           | The output scrolls above this height                       |
+| `Terminal.Content`    | `label`        | `string`                  | `'Output'`      | The accessible name of the output region                   |
+| `Terminal.Content`    | `keepMounted`  | `boolean`                 | `false`         | Keeps the output in the DOM while the panel is closed      |
+| `Terminal.Content`    | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
+
+`TerminalLabels` is `{ running?: string; done?: string; exitCode?: (code: number) => string }`. Each part forwards all other props to its element. `Terminal.Root`, `Terminal.Header`, and `Terminal.Content` forward them to the `Collapsible` parts.

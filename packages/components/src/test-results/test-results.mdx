@@ -1,0 +1,155 @@
+---
+title: Test Results
+description: A test run with its counts, a progress bar, and suites of tests on Trace lines.
+source: packages/components/src/test-results
+rsc: false
+---
+
+## Import
+
+```tsx
+import { TestResults } from '@matixui/components/test-results';
+```
+
+## Usage
+
+Pass the counts of the run as `summary`. Each suite is a Trace line that opens, and each test is a line in it.
+
+```tsx live=default
+<TestResults.Root summary={{ passed: 5, failed: 0, skipped: 1, total: 6, duration: 182 }}>
+  <TestResults.Header>
+    <TestResults.Summary />
+    <TestResults.Duration />
+  </TestResults.Header>
+  <TestResults.Progress />
+  <TestResults.Content>
+    <TestResults.Suite name="src/button.test.tsx" status="passed">
+      <TestResults.SuiteName />
+      <TestResults.SuiteContent>
+        <TestResults.Test name="renders its label" status="passed" duration={4} />
+      </TestResults.SuiteContent>
+    </TestResults.Suite>
+  </TestResults.Content>
+</TestResults.Root>
+```
+
+## Anatomy
+
+```tsx
+<TestResults.Root summary={summary}>
+  <TestResults.Header>
+    <TestResults.Summary />
+    <TestResults.Duration />
+  </TestResults.Header>
+  <TestResults.Progress />
+  <TestResults.Content>
+    <TestResults.Suite name="…" status="…">
+      <TestResults.SuiteName />
+      <TestResults.SuiteContent>
+        <TestResults.Test name="…" status="…">
+          <TestResults.Error />
+        </TestResults.Test>
+      </TestResults.SuiteContent>
+    </TestResults.Suite>
+  </TestResults.Content>
+</TestResults.Root>
+```
+
+- `TestResults.Root` holds the summary.
+- `TestResults.Summary` shows the passed, failed, and skipped counts. Each count has its own mark: a check, a circle with an exclamation mark, and a crossed circle. So the kinds do not depend on color. The skipped count shows only when it is not 0.
+- `TestResults.Duration` shows the run time: "850ms", "1.2s", or "2m 5s".
+- `TestResults.Progress` is a bar with one segment per kind.
+- `TestResults.Content` is a `Trace.Root` list of suites.
+- `TestResults.Suite` is a `Trace.Collapsible`, and `TestResults.SuiteName` is its trigger.
+- `TestResults.Test` is a `Trace.Line`. Its children go under the line.
+- `TestResults.Error` shows the message and the stack of a failure in a small `CodeBlock`.
+
+## Status
+
+`status` on a suite and a test takes five values. Each one maps to a Trace status, with its icon and its color.
+
+| `status`  | Trace status | Text    |
+| --------- | ------------ | ------- |
+| `passed`  | `done`       | Passed  |
+| `failed`  | `error`      | Failed  |
+| `skipped` | `skipped`    | Skipped |
+| `running` | `running`    | Running |
+| `pending` | `pending`    | Pending |
+
+The text goes to screen readers before the name. Set `labels` on `TestResults.SuiteName` or `TestResults.Test` to translate it.
+
+## Failures
+
+A suite with the `failed` status is open at the start, so the failure is in view. The others are closed. `defaultOpen`, `open`, and `onOpenChange` on the suite change this.
+
+Put a `TestResults.Error` in the failed test. It shows the message in the danger color and the stack in a muted color. The block scrolls when it grows taller than 240 pixels; set `maxHeight` to change the limit.
+
+```tsx live=failing
+<TestResults.Test name="selects a date with the keyboard" status="failed" duration={48}>
+  <TestResults.Error message={error.message} stack={error.stack} />
+</TestResults.Test>
+```
+
+To show the stack with its frames, put a `StackTrace` in the test in place of `TestResults.Error`.
+
+## Run in Progress
+
+While the run goes on, pass the `total` of the run. The bar shows the tests that have not run as an empty part of the track. Set `running` and `pending` on the suites and tests.
+
+```tsx live=running
+<TestResults.Root summary={{ passed: 4, failed: 0, total: 11 }}>
+  <TestResults.Header>
+    <TestResults.Summary />
+  </TestResults.Header>
+  <TestResults.Progress />
+  <TestResults.Content>…</TestResults.Content>
+</TestResults.Root>
+```
+
+## Server Components
+
+`TestResults` is a client component. In a Server Component, import the named parts. Each `TestResults.<Part>` is also exported as `TestResults<Part>`.
+
+## Accessibility
+
+- `TestResults.Progress` is a `progressbar` named "Tests". Its `aria-valuetext` gives the counts, for example "3 passed, 1 failed, 4 of 10 run". Set `label` to change the name.
+- The marks in the summary are hidden from assistive technology. The words say the kind.
+- Each suite name is a button with `aria-expanded`. Its name starts with the status, for example "Failed, src/date-picker.test.tsx". `Enter` and `Space` open and close the suite.
+- The suites and the tests are lists, so a screen reader says how many there are.
+- The error block is a region named "Error". It takes focus, so a keyboard user can scroll it.
+- The summary is not a live region. Announce the end of a run in your own log.
+
+## API Reference
+
+| Component                  | Prop           | Type                                  | Default    | Description                                       |
+| -------------------------- | -------------- | ------------------------------------- | ---------- | ------------------------------------------------- |
+| `TestResults.Root`         | `summary`      | `TestSummary`                         | —          | The counts and the run time of the run            |
+| `TestResults.Root`         | `sx`           | `StyleXStyles`                        | —          | StyleX style override                             |
+| `TestResults.Header`       | `sx`           | `StyleXStyles`                        | —          | StyleX style override                             |
+| `TestResults.Summary`      | `labels`       | `{ passed?, failed?, skipped? }`      | —          | Replaces the word after each count                |
+| `TestResults.Summary`      | `sx`           | `StyleXStyles`                        | —          | StyleX style override                             |
+| `TestResults.Duration`     | `ms`           | `number`                              | `duration` | The time in milliseconds                          |
+| `TestResults.Duration`     | `sx`           | `StyleXStyles`                        | —          | StyleX style override                             |
+| `TestResults.Progress`     | `label`        | `string`                              | `'Tests'`  | The accessible name of the bar                    |
+| `TestResults.Progress`     | `sx`           | `StyleXStyles`                        | —          | StyleX style override                             |
+| `TestResults.Content`      | `sx`           | `StyleXStyles`                        | —          | StyleX style override                             |
+| `TestResults.Suite`        | `name`         | `ReactNode`                           | —          | The name of the file or the group                 |
+| `TestResults.Suite`        | `status`       | `TestStatus`                          | —          | The status of the suite                           |
+| `TestResults.Suite`        | `defaultOpen`  | `boolean`                             | `failed`   | Whether the suite is open at first (uncontrolled) |
+| `TestResults.Suite`        | `open`         | `boolean`                             | —          | Open state (controlled)                           |
+| `TestResults.Suite`        | `onOpenChange` | `(open: boolean) => void`             | —          | Called when the open state changes                |
+| `TestResults.SuiteName`    | `labels`       | `Partial<Record<TestStatus, string>>` | —          | Replaces the status text                          |
+| `TestResults.SuiteName`    | `icon`         | `ReactNode`                           | —          | Replaces the default icon for each status         |
+| `TestResults.SuiteName`    | `children`     | `ReactNode`                           | `name`     | A title in place of the name                      |
+| `TestResults.SuiteContent` | `sx`           | `StyleXStyles`                        | —          | StyleX style override                             |
+| `TestResults.Test`         | `name`         | `ReactNode`                           | —          | The name of the test                              |
+| `TestResults.Test`         | `status`       | `TestStatus`                          | —          | The status of the test                            |
+| `TestResults.Test`         | `duration`     | `number`                              | —          | The run time in milliseconds                      |
+| `TestResults.Test`         | `labels`       | `Partial<Record<TestStatus, string>>` | —          | Replaces the status text                          |
+| `TestResults.Test`         | `icon`         | `ReactNode`                           | —          | Replaces the default icon for each status         |
+| `TestResults.Error`        | `message`      | `string`                              | —          | The message, in the danger color                  |
+| `TestResults.Error`        | `stack`        | `string`                              | —          | The stack, in a muted color                       |
+| `TestResults.Error`        | `maxHeight`    | `number \| string`                    | `240`      | The block scrolls above this height               |
+| `TestResults.Error`        | `label`        | `string`                              | `'Error'`  | The accessible name of the block                  |
+
+`TestSummary` is `{ passed: number; failed: number; skipped?: number; total?: number; duration?: number }`. `TestStatus` is `'passed' | 'failed' | 'skipped' | 'running' | 'pending'`. Each part forwards all other props to its element.
