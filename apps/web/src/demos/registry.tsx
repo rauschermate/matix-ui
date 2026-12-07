@@ -341,6 +341,20 @@ import {
   ToolTitleCode,
 } from './tool.code';
 
+// ── Terminal ────────────────────────────────────────────────────────────────
+import { TerminalDefault, TerminalError, TerminalLong } from './terminal';
+import { TerminalDefaultCode, TerminalErrorCode, TerminalLongCode } from './terminal.code';
+// ── Stack Trace ─────────────────────────────────────────────────────────────
+import { StackTraceBrowser, StackTraceDefault } from './stack-trace';
+import { StackTraceBrowserCode, StackTraceDefaultCode } from './stack-trace.code';
+// ── Test Results ────────────────────────────────────────────────────────────
+import { TestResultsDefault, TestResultsFailing, TestResultsRunning } from './test-results';
+import {
+  TestResultsDefaultCode,
+  TestResultsFailingCode,
+  TestResultsRunningCode,
+} from './test-results.code';
+
 // ── Confirmation ────────────────────────────────────────────────────────────
 import { ConfirmationDefault } from './confirmation';
 import { ConfirmationDefaultCode } from './confirmation.code';
@@ -960,6 +974,40 @@ export const demoRegistry: Record<string, Demo[]> = {
     },
     { name: 'live', title: 'Status Changes', component: ToolLive, code: ToolLiveCode },
     { name: 'approval', title: 'Approval', component: ToolApproval, code: ToolApprovalCode },
+  ],
+  terminal: [
+    { name: 'default', title: 'Usage', component: TerminalDefault, code: TerminalDefaultCode },
+    { name: 'error', title: 'Exit Code', component: TerminalError, code: TerminalErrorCode },
+    { name: 'long', title: 'Long Output', component: TerminalLong, code: TerminalLongCode },
+  ],
+  'stack-trace': [
+    { name: 'default', title: 'Usage', component: StackTraceDefault, code: StackTraceDefaultCode },
+    {
+      name: 'browser',
+      title: 'Browser Formats',
+      component: StackTraceBrowser,
+      code: StackTraceBrowserCode,
+    },
+  ],
+  'test-results': [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: TestResultsDefault,
+      code: TestResultsDefaultCode,
+    },
+    {
+      name: 'failing',
+      title: 'Failures',
+      component: TestResultsFailing,
+      code: TestResultsFailingCode,
+    },
+    {
+      name: 'running',
+      title: 'Run in Progress',
+      component: TestResultsRunning,
+      code: TestResultsRunningCode,
+    },
   ],
   confirmation: [
     {

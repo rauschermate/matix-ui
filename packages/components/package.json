@@ -317,6 +317,21 @@
       "import": "./dist/chain-of-thought/index.js",
       "default": "./dist/chain-of-thought/index.js"
     },
+    "./terminal": {
+      "types": "./dist/terminal/index.d.ts",
+      "import": "./dist/terminal/index.js",
+      "default": "./dist/terminal/index.js"
+    },
+    "./stack-trace": {
+      "types": "./dist/stack-trace/index.d.ts",
+      "import": "./dist/stack-trace/index.js",
+      "default": "./dist/stack-trace/index.js"
+    },
+    "./test-results": {
+      "types": "./dist/test-results/index.d.ts",
+      "import": "./dist/test-results/index.js",
+      "default": "./dist/test-results/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {

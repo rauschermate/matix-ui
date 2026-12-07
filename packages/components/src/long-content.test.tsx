@@ -20,6 +20,7 @@ import { Tool } from './tool';
 import { Trace } from './trace';
 import { Reasoning } from './reasoning';
 import { ChainOfThought } from './chain-of-thought';
+import { StackTrace } from './stack-trace';
 
 // Breakathlon 30: an unbreakable id, email, or URL overflowed its part, and
 // dialog titles ran under the close button.
@@ -130,6 +131,18 @@ describe('long content', () => {
     );
     expect(rulesFor(screen.getByText('Thinking'), reasoning)).toContain(WRAP);
     expect(rulesFor(screen.getByText('Result'), chain)).toContain('text-overflow:ellipsis');
+  });
+
+  it('wraps the StackTrace error and frames', async () => {
+    const rules = await stylexRules(styleFile('stack-trace'));
+    render(
+      <StackTrace.Root trace={'Error: Message\n    at fn (/a/very/long/path.js:1:1)'} defaultOpen>
+        <StackTrace.Header />
+        <StackTrace.Content />
+      </StackTrace.Root>,
+    );
+    expect(rulesFor(screen.getByText('Message').parentElement!, rules)).toContain(WRAP);
+    expect(rulesFor(screen.getByText('fn').closest('li')!, rules)).toContain(WRAP);
   });
 
   it('wraps Field label, description, and error', async () => {
