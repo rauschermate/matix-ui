@@ -135,7 +135,8 @@ You own the list of files. The component stores no files.
 
 - `PromptInput.AttachButton` opens the file picker. `accept` limits the file types, and `multiple` (on by default) lets the user pick more than one file.
 - A paste of files into the textarea also adds them.
-- `onFiles` on the root gets the files from both, as an array.
+- A drop of files on the box also adds them. While files are over the box, a dashed edge shows the drop area. A drag of text does not change the box.
+- `onFiles` on the root gets the files from all three, as an array. Without `onFiles`, the box takes no paste or drop of files.
 
 `PromptInput.Attachment` shows one file as a chip: a thumbnail (`preview`, an image URL) or a type icon (`icon`), the name, and a remove button when you pass `onRemove`. A long name ends with an ellipsis, and the full name shows on hover.
 
@@ -182,11 +183,12 @@ The package entry is a client module. A Server Component cannot read a property 
 - The textarea has the name "Message". Pass `aria-label`, or `aria-labelledby` to point at a visible label.
 - The submit button has the name "Send". While the status is `streaming`, its name is "Stop". While the status is `submitted`, it has `aria-disabled`. Pass `labels` to translate the names.
 - The attach button has the name "Attach files". The file input is hidden and out of the tab order.
+- A drop needs a pointer. The attach button gives a keyboard user the same files.
 - The attachments are a list. Each remove button has the name "Remove" and the file name, for example "Remove report.pdf". After a remove, focus moves to the next chip, the chip before it, or the textarea.
 - A thumbnail has an empty `alt`, because the name is next to it.
 - The box shows the focus ring when the textarea has focus. A focused toolbar button shows its own ring.
 - The parts use logical properties, so the toolbar mirrors on a right-to-left page.
-- With `prefers-reduced-motion: reduce`, or `animate={false}` on `MatixProvider`, the icons swap with no fade. The spinner turns slower.
+- With `prefers-reduced-motion: reduce`, or `animate={false}` on `MatixProvider`, the icons swap and the drop edge shows with no fade. The spinner turns slower.
 
 ## API Reference
 
@@ -196,7 +198,7 @@ The package entry is a client module. A Server Component cannot read a property 
 | ---------- | ------------------------------------------------------- | --------- | ---------------------------------------------------------------------- |
 | `status`   | `'ready' \| 'submitted' \| 'streaming' \| 'error'`      | `'ready'` | The state of the reply. Sets the submit icon and blocks a second send  |
 | `onSubmit` | `(message: { text: string }, event: FormEvent) => void` | —         | Called on Enter or a submit click, if the text or an attachment exists |
-| `onFiles`  | `(files: File[]) => void`                               | —         | Called with the files from the attach button or a paste                |
+| `onFiles`  | `(files: File[]) => void`                               | —         | Called with the files from the attach button, a paste, or a drop       |
 | `sx`       | `StyleXStyles`                                          | —         | StyleX style override                                                  |
 
 It takes the other attributes of a `form`.
