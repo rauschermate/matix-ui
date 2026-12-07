@@ -1454,7 +1454,7 @@ h4 {
 .block-stack {
   display: flex;
   flex-direction: column;
-  gap: 72px;
+  gap: 96px;
 }
 
 .block-stack-header {
@@ -1485,7 +1485,8 @@ h4 {
   /* The ghost buttons have 12px of inline padding; this puts their text on the page edge. */
   margin-left: -12px;
   gap: 4px;
-  margin-top: -16px;
+  margin-top: -40px;
+  margin-bottom: -24px;
 }
 
 .block-example {
