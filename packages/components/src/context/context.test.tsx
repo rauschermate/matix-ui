@@ -98,7 +98,11 @@ describe('Context', () => {
     const terms = within(card).getAllByRole('term');
     expect(terms.map((term) => term.textContent)).toEqual(['Input', 'Output', 'Cache']);
     const values = within(card).getAllByRole('definition');
-    expect(values.map((value) => value.textContent)).toEqual(['9.8K$0.0294', '2.6K$0.0390', '1.2M']);
+    expect(values.map((value) => value.textContent)).toEqual([
+      '9.8K$0.0294',
+      '2.6K$0.0390',
+      '1.2M',
+    ]);
     expect(card).toHaveTextContent('Total: $0.07');
   });
 
