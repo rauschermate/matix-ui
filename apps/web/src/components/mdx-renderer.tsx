@@ -41,23 +41,25 @@ function escapeHtml(str: string): string {
 
 function parseInline(text: string): string {
   // Escape first so inline code like `<li>` and stray `<` render literally.
-  return escapeHtml(text)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    // A double-backtick span holds code that has a backtick, as in Markdown.
-    .replace(
-      /``\s?(.+?)\s?``|`([^`]+)`/g,
-      (_m, double: string | undefined, single: string | undefined) =>
-        `<code class="md-inline-code">${double ?? single}</code>`,
-    )
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) =>
-      // Reject unsafe URL schemes; fall back to plain text (strip the href).
-      // Control chars are stripped before the test — browsers ignore them when
-      // parsing schemes, so `java\tscript:` would otherwise slip through.
-      // oxlint-disable-next-line no-control-regex -- matching control chars is the point
-      /^\s*(?:javascript|data|vbscript):/i.test(href.replace(/[\x00-\x1f\x7f]/g, ''))
-        ? label
-        : `<a href="${href}">${label}</a>`,
-    );
+  return (
+    escapeHtml(text)
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+      // A double-backtick span holds code that has a backtick, as in Markdown.
+      .replace(
+        /``\s?(.+?)\s?``|`([^`]+)`/g,
+        (_m, double: string | undefined, single: string | undefined) =>
+          `<code class="md-inline-code">${double ?? single}</code>`,
+      )
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) =>
+        // Reject unsafe URL schemes; fall back to plain text (strip the href).
+        // Control chars are stripped before the test — browsers ignore them when
+        // parsing schemes, so `java\tscript:` would otherwise slip through.
+        // oxlint-disable-next-line no-control-regex -- matching control chars is the point
+        /^\s*(?:javascript|data|vbscript):/i.test(href.replace(/[\x00-\x1f\x7f]/g, ''))
+          ? label
+          : `<a href="${href}">${label}</a>`,
+      )
+  );
 }
 
 function slugify(text: string): string {
