@@ -1,6 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { act, atomicClass, render, runAxe, screen } from '../test-utils';
+import { act, atomicClass, render, runAxe, screen, waitFor } from '../test-utils';
 import { rulesFor, stylexRules } from '../test-stylex';
 import { CodeBlock } from './code-block';
 
@@ -180,7 +180,8 @@ describe('CodeBlock.CopyButton', () => {
     const status = screen.getByRole('status');
     expect(status).toHaveTextContent('');
     await user.click(screen.getByRole('button', { name: 'Copy code' }));
-    expect(status).toHaveTextContent('Copied');
+    // The clipboard write is async, so the text can land after the click resolves.
+    await waitFor(() => expect(status).toHaveTextContent('Copied'));
     await act(() => vi.advanceTimersByTimeAsync(2000));
     expect(status).toHaveTextContent('');
   });
