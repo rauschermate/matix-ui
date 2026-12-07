@@ -4,6 +4,7 @@ import * as accordion from './accordion';
 import * as alertDialog from './alert-dialog';
 import * as codeBlock from './code-block';
 import * as collapsible from './collapsible';
+import * as confirmation from './confirmation';
 import * as dialog from './dialog';
 import * as drawer from './drawer';
 import * as menu from './menu';
@@ -11,6 +12,7 @@ import * as navigationMenu from './navigation-menu';
 import * as popover from './popover';
 import * as scrollArea from './scroll-area';
 import * as tabs from './tabs';
+import * as tool from './tool';
 import * as tooltip from './tooltip';
 import * as trace from './trace';
 
@@ -21,6 +23,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['AlertDialog', alertDialog],
   ['CodeBlock', codeBlock],
   ['Collapsible', collapsible],
+  ['Confirmation', confirmation],
   ['Dialog', dialog],
   ['Drawer', drawer],
   ['Menu', menu],
@@ -28,6 +31,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['Popover', popover],
   ['ScrollArea', scrollArea],
   ['Tabs', tabs],
+  ['Tool', tool],
   ['Tooltip', tooltip],
   ['Trace', trace],
 ];

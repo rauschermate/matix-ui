@@ -272,6 +272,16 @@
       "import": "./dist/trace/index.js",
       "default": "./dist/trace/index.js"
     },
+    "./tool": {
+      "types": "./dist/tool/index.d.ts",
+      "import": "./dist/tool/index.js",
+      "default": "./dist/tool/index.js"
+    },
+    "./confirmation": {
+      "types": "./dist/confirmation/index.d.ts",
+      "import": "./dist/confirmation/index.js",
+      "default": "./dist/confirmation/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {
