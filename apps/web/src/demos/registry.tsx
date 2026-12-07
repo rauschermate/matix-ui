@@ -279,6 +279,30 @@ import {
   TraceSummaryCode,
 } from './trace.code';
 
+// ── Tool ────────────────────────────────────────────────────────────────────
+import {
+  ToolApproval,
+  ToolCustomOutput,
+  ToolDefault,
+  ToolError,
+  ToolLive,
+  ToolStates,
+  ToolTitle,
+} from './tool';
+import {
+  ToolApprovalCode,
+  ToolCustomOutputCode,
+  ToolDefaultCode,
+  ToolErrorCode,
+  ToolLiveCode,
+  ToolStatesCode,
+  ToolTitleCode,
+} from './tool.code';
+
+// ── Confirmation ────────────────────────────────────────────────────────────
+import { ConfirmationDefault } from './confirmation';
+import { ConfirmationDefaultCode } from './confirmation.code';
+
 // ── Alert Banner ────────────────────────────────────────────────────────────
 import { AlertBannerDefault } from './alert-banner';
 import { AlertBannerDefaultCode } from './alert-banner.code';
@@ -789,6 +813,29 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: TraceCustomIcon,
       code: TraceCustomIconCode,
     },
+  ],
+  tool: [
+    { name: 'default', title: 'Usage', component: ToolDefault, code: ToolDefaultCode },
+    { name: 'states', title: 'States', component: ToolStates, code: ToolStatesCode },
+    { name: 'title', title: 'Title', component: ToolTitle, code: ToolTitleCode },
+    { name: 'error', title: 'Error', component: ToolError, code: ToolErrorCode },
+    {
+      name: 'custom-output',
+      title: 'Custom Output',
+      component: ToolCustomOutput,
+      code: ToolCustomOutputCode,
+    },
+    { name: 'live', title: 'Status Changes', component: ToolLive, code: ToolLiveCode },
+    { name: 'approval', title: 'Approval', component: ToolApproval, code: ToolApprovalCode },
+  ],
+  confirmation: [
+    {
+      name: 'default',
+      title: 'Usage',
+      component: ConfirmationDefault,
+      code: ConfirmationDefaultCode,
+    },
+    { name: 'tool', title: 'In a Tool', component: ToolApproval, code: ToolApprovalCode },
   ],
   table: [
     { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },
