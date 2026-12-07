@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  useEffect,
   useImperativeHandle,
   useLayoutEffect,
   useRef,
@@ -72,6 +73,9 @@ const UP_KEYS = /^(ArrowUp|PageUp|Home)$/;
 // parts need no React Context.
 const controls = new WeakMap<Element, (behavior?: ScrollBehavior) => void>();
 
+// React 18 warns about useLayoutEffect in each server render, and the effect never runs there.
+const useBrowserLayoutEffect = typeof document === 'undefined' ? useEffect : useLayoutEffect;
+
 function ChatRoot({ autoScroll = true, actionsRef, sx: overrideSx, ...props }: ChatRootProps) {
   const ref = useRef<HTMLDivElement>(null);
   const follow = useRef(true);
@@ -87,7 +91,7 @@ function ChatRoot({ autoScroll = true, actionsRef, sx: overrideSx, ...props }: C
   );
 
   // A layout effect, so a long thread opens at its end with no frame at the top.
-  useLayoutEffect(() => {
+  useBrowserLayoutEffect(() => {
     const root = ref.current;
     const el = root?.querySelector<HTMLElement>('[data-chat-viewport]');
     if (!root || !el) return;
