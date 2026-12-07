@@ -7,6 +7,7 @@ import * as collapsible from './collapsible';
 import * as dialog from './dialog';
 import * as drawer from './drawer';
 import * as menu from './menu';
+import * as message from './message';
 import * as navigationMenu from './navigation-menu';
 import * as popover from './popover';
 import * as scrollArea from './scroll-area';
@@ -24,6 +25,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['Dialog', dialog],
   ['Drawer', drawer],
   ['Menu', menu],
+  ['Message', message],
   ['NavigationMenu', navigationMenu],
   ['Popover', popover],
   ['ScrollArea', scrollArea],

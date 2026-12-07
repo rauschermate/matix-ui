@@ -272,6 +272,11 @@
       "import": "./dist/trace/index.js",
       "default": "./dist/trace/index.js"
     },
+    "./message": {
+      "types": "./dist/message/index.d.ts",
+      "import": "./dist/message/index.js",
+      "default": "./dist/message/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {

@@ -13,6 +13,7 @@ import { CodeBlock } from './code-block';
 import { Combobox } from './combobox';
 import { DatePicker } from './date-picker';
 import { IconButton } from './icon-button';
+import { Message } from './message';
 import { Input } from './input';
 import { NavigationMenu } from './navigation-menu';
 import { Pagination } from './pagination';
@@ -234,6 +235,28 @@ describe('RTL', () => {
       </div>,
     );
     expect(screen.getByRole('region', { name: 'Code' })).toHaveAttribute('dir', 'ltr');
+  });
+
+  it('puts the Message bubble and avatar on the inline end through logical properties', async () => {
+    const message = await rules('message');
+    const { container } = render(
+      <div dir="rtl">
+        <Message.Root from="user">
+          <Message.Avatar fallback="M" />
+          <Message.Content>Text</Message.Content>
+        </Message.Root>
+      </div>,
+    );
+    const root = rulesFor(container.querySelector('[data-message]')!, message);
+    const avatar = rulesFor(container.querySelector('[data-message-avatar]')!, message);
+    const content = rulesFor(container.querySelector('[data-message-content]')!, message);
+    expect(root).toContain('padding-inline-end:calc(');
+    expect(avatar).toMatch(/\[data-from="user"\][^{]*\{inset-inline-end:0/);
+    expect(content).toMatch(/\[data-from="user"\][^{]*\{align-self:flex-end/);
+    for (const css of [root, avatar, content])
+      expect(css).not.toMatch(
+        /[{;](left|right|margin-left|margin-right|padding-left|padding-right):/,
+      );
   });
 });
 

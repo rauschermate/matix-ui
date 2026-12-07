@@ -68,4 +68,27 @@ describe('Tooltip', () => {
       expect(screen.getByText('Focus tooltip')).toBeDefined();
     });
   });
+
+  it('opens the next tooltip in a provider at once', async () => {
+    const user = userEvent.setup({ delay: null });
+    render(
+      <Tooltip.Provider>
+        {['First', 'Second'].map((name) => (
+          <Tooltip.Root key={name}>
+            <Tooltip.Trigger delay={600}>{name}</Tooltip.Trigger>
+            <Tooltip.Portal>
+              <Tooltip.Positioner>
+                <Tooltip.Popup>{`${name} tip`}</Tooltip.Popup>
+              </Tooltip.Positioner>
+            </Tooltip.Portal>
+          </Tooltip.Root>
+        ))}
+      </Tooltip.Provider>,
+    );
+    await user.hover(screen.getByRole('button', { name: 'First' }));
+    await waitFor(() => expect(screen.getByText('First tip')).toBeDefined(), { timeout: 2000 });
+    await user.hover(screen.getByRole('button', { name: 'Second' }));
+    await waitFor(() => expect(screen.getByText('Second tip')).toBeDefined(), { timeout: 200 });
+    expect(screen.getByText('Second tip').closest('[data-instant]')).not.toBeNull();
+  });
 });
