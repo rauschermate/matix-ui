@@ -112,6 +112,19 @@ export const TooltipTrigger: typeof Tooltip.Trigger = Tooltip.Trigger;
 export const TooltipPortal: typeof Tooltip.Portal = Tooltip.Portal;
 export const TooltipPositioner: typeof Tooltip.Positioner = Tooltip.Positioner;
 export const TooltipPopup: typeof Tooltip.Popup = Tooltip.Popup;
+import { PreviewCard } from './preview-card/preview-card';
+export { PreviewCard };
+export type {
+  PreviewCardRootProps,
+  PreviewCardTriggerProps,
+  PreviewCardPositionerProps,
+  PreviewCardPopupProps,
+} from './preview-card/preview-card';
+export const PreviewCardRoot: typeof PreviewCard.Root = PreviewCard.Root;
+export const PreviewCardTrigger: typeof PreviewCard.Trigger = PreviewCard.Trigger;
+export const PreviewCardPortal: typeof PreviewCard.Portal = PreviewCard.Portal;
+export const PreviewCardPositioner: typeof PreviewCard.Positioner = PreviewCard.Positioner;
+export const PreviewCardPopup: typeof PreviewCard.Popup = PreviewCard.Popup;
 import { Menu } from './menu/menu';
 export { Menu };
 export const MenuRoot: typeof Menu.Root = Menu.Root;
@@ -279,3 +292,37 @@ export const ChainOfThoughtSearchResults: typeof ChainOfThought.SearchResults =
   ChainOfThought.SearchResults;
 export const ChainOfThoughtSearchResult: typeof ChainOfThought.SearchResult =
   ChainOfThought.SearchResult;
+import { InlineCitation } from './inline-citation/inline-citation';
+export { InlineCitation };
+export type {
+  InlineCitationRootProps,
+  InlineCitationTextProps,
+  InlineCitationTriggerProps,
+  InlineCitationCardProps,
+  InlineCitationSourceProps,
+  InlineCitationQuoteProps,
+} from './inline-citation/inline-citation';
+export const InlineCitationRoot: typeof InlineCitation.Root = InlineCitation.Root;
+export const InlineCitationText: typeof InlineCitation.Text = InlineCitation.Text;
+export const InlineCitationTrigger: typeof InlineCitation.Trigger = InlineCitation.Trigger;
+export const InlineCitationCard: typeof InlineCitation.Card = InlineCitation.Card;
+export const InlineCitationSource: typeof InlineCitation.Source = InlineCitation.Source;
+export const InlineCitationQuote: typeof InlineCitation.Quote = InlineCitation.Quote;
+import { Context } from './context/context';
+export { Context };
+export type {
+  ContextLabels,
+  ContextRootProps,
+  ContextTriggerProps,
+  ContextContentProps,
+  ContextPartProps,
+  ContextBodyProps,
+  ContextUsageProps,
+} from './context/context';
+export const ContextRoot: typeof Context.Root = Context.Root;
+export const ContextTrigger: typeof Context.Trigger = Context.Trigger;
+export const ContextContent: typeof Context.Content = Context.Content;
+export const ContextHeader: typeof Context.Header = Context.Header;
+export const ContextBody: typeof Context.Body = Context.Body;
+export const ContextFooter: typeof Context.Footer = Context.Footer;
+export const ContextUsage: typeof Context.Usage = Context.Usage;

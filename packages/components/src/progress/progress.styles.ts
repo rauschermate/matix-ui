@@ -87,6 +87,10 @@ export const styles = stylex.create({
     transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
   },
 
+  success: { backgroundColor: colors.success },
+  warning: { backgroundColor: colors.warning },
+  destructive: { backgroundColor: colors.destructive },
+
   // A still 40% bar reads as a value. Reduced motion fills the track and
   // pulses it instead, so it still reads as "working".
   indicatorIndeterminate: {

@@ -172,6 +172,11 @@
       "import": "./dist/popover/index.js",
       "default": "./dist/popover/index.js"
     },
+    "./preview-card": {
+      "types": "./dist/preview-card/index.d.ts",
+      "import": "./dist/preview-card/index.js",
+      "default": "./dist/preview-card/index.js"
+    },
     "./tooltip": {
       "types": "./dist/tooltip/index.d.ts",
       "import": "./dist/tooltip/index.js",
@@ -311,6 +316,16 @@
       "types": "./dist/chain-of-thought/index.d.ts",
       "import": "./dist/chain-of-thought/index.js",
       "default": "./dist/chain-of-thought/index.js"
+    },
+    "./inline-citation": {
+      "types": "./dist/inline-citation/index.d.ts",
+      "import": "./dist/inline-citation/index.js",
+      "default": "./dist/inline-citation/index.js"
+    },
+    "./context": {
+      "types": "./dist/context/index.d.ts",
+      "import": "./dist/context/index.js",
+      "default": "./dist/context/index.js"
     },
     "./globals.css": "./dist/globals.css"
   },

@@ -11,6 +11,7 @@ import * as menu from './menu';
 import * as message from './message';
 import * as navigationMenu from './navigation-menu';
 import * as popover from './popover';
+import * as previewCard from './preview-card';
 import * as promptInput from './prompt-input';
 import * as scrollArea from './scroll-area';
 import * as suggestion from './suggestion';
@@ -21,6 +22,8 @@ import * as trace from './trace';
 import * as reasoning from './reasoning';
 import * as sources from './sources';
 import * as chainOfThought from './chain-of-thought';
+import * as inlineCitation from './inline-citation';
+import * as context from './context';
 
 // RSC cannot dot into a client reference, so every part of a "use client"
 // compound needs its own export in both the component entry and the barrel.
@@ -36,6 +39,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['Message', message],
   ['NavigationMenu', navigationMenu],
   ['Popover', popover],
+  ['PreviewCard', previewCard],
   ['PromptInput', promptInput],
   ['ScrollArea', scrollArea],
   ['Suggestion', suggestion],
@@ -46,6 +50,8 @@ const entries: [string, Record<string, unknown>][] = [
   ['Reasoning', reasoning],
   ['Sources', sources],
   ['ChainOfThought', chainOfThought],
+  ['InlineCitation', inlineCitation],
+  ['Context', context],
 ];
 
 describe('named part exports', () => {

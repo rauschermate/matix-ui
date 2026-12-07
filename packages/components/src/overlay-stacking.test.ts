@@ -10,6 +10,7 @@ import { styles as select } from './select/select.styles';
 import { styles as combobox } from './combobox/combobox.styles';
 import { styles as navigationMenu } from './navigation-menu/navigation-menu.styles';
 import { styles as tooltip } from './tooltip/tooltip.styles';
+import { styles as previewCard } from './preview-card/preview-card.styles';
 
 const OVERLAY = 1300;
 const MODAL = 1400;
@@ -61,6 +62,16 @@ describe('overlay stacking', () => {
       stylex.props(popover.positioner).className,
     ],
     ['popover popup', './popover/popover.styles.ts', stylex.props(popover.popup).className],
+    [
+      'preview-card positioner',
+      './preview-card/preview-card.styles.ts',
+      stylex.props(previewCard.positioner).className,
+    ],
+    [
+      'preview-card popup',
+      './preview-card/preview-card.styles.ts',
+      stylex.props(previewCard.popup).className,
+    ],
     ['menu positioner', './menu/menu.styles.ts', stylex.props(menu.positioner).className],
     ['menu popup', './menu/menu.styles.ts', stylex.props(menu.popup).className],
     ['select positioner', './select/select.styles.ts', stylex.props(select.positioner).className],
@@ -97,6 +108,11 @@ describe('overlay stacking', () => {
     ],
     ['drawer', './drawer/drawer.styles.ts', stylex.props(drawer.popupBase).className],
     ['popover', './popover/popover.styles.ts', stylex.props(popover.popup).className],
+    [
+      'preview-card',
+      './preview-card/preview-card.styles.ts',
+      stylex.props(previewCard.popup).className,
+    ],
     ['menu', './menu/menu.styles.ts', stylex.props(menu.popup).className],
     ['tooltip', './tooltip/tooltip.styles.ts', stylex.props(tooltip.popup).className],
   ])('%s popup uses border-box sizing', async (_, file, className = '') => {

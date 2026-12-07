@@ -9,6 +9,7 @@ import { IconButton } from './icon-button';
 import { Menu } from './menu';
 import { Message } from './message';
 import { Popover } from './popover';
+import { PreviewCard } from './preview-card';
 
 // Breakathlon 00.2 and 40: a className that reaches a part from outside
 // (Base UI render composition, or a stylex.props() spread) must not drop the
@@ -67,9 +68,14 @@ describe('incoming className', () => {
         <Menu.Root>
           <Menu.Trigger render={<Button variant="outline" />}>Menu</Menu.Trigger>
         </Menu.Root>
+        <PreviewCard.Root>
+          <PreviewCard.Trigger render={<Button variant="outline" />}>
+            PreviewCard
+          </PreviewCard.Trigger>
+        </PreviewCard.Root>
       </>,
     );
-    for (const name of ['Dialog', 'Popover', 'Menu']) {
+    for (const name of ['Dialog', 'Popover', 'Menu', 'PreviewCard']) {
       expect(classesOf(screen.getByRole('button', { name }))).toEqual(
         expect.arrayContaining(button),
       );
