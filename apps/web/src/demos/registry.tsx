@@ -297,6 +297,27 @@ import {
   TraceSummaryCode,
 } from './trace.code';
 
+// ── Message ─────────────────────────────────────────────────────────────────
+import {
+  MessageActionsDemo,
+  MessageAnimate,
+  MessageAvatarDemo,
+  MessageConversation,
+  MessageDefault,
+  MessageProse,
+  MessageReveal,
+  MessageRtl,
+} from './message';
+import {
+  MessageActionsCode,
+  MessageAnimateCode,
+  MessageAvatarCode,
+  MessageConversationCode,
+  MessageDefaultCode,
+  MessageProseCode,
+  MessageRevealCode,
+  MessageRtlCode,
+} from './message.code';
 // ── Tool ────────────────────────────────────────────────────────────────────
 import {
   ToolApproval,
@@ -891,6 +912,26 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: TraceCustomIcon,
       code: TraceCustomIconCode,
     },
+  ],
+  message: [
+    { name: 'default', title: 'Usage', component: MessageDefault, code: MessageDefaultCode },
+    {
+      name: 'conversation',
+      title: 'Conversation',
+      component: MessageConversation,
+      code: MessageConversationCode,
+    },
+    { name: 'prose', title: 'Rich content', component: MessageProse, code: MessageProseCode },
+    { name: 'actions', title: 'Actions', component: MessageActionsDemo, code: MessageActionsCode },
+    {
+      name: 'reveal',
+      title: 'Actions on hover',
+      component: MessageReveal,
+      code: MessageRevealCode,
+    },
+    { name: 'avatar', title: 'Avatar', component: MessageAvatarDemo, code: MessageAvatarCode },
+    { name: 'animate', title: 'Motion', component: MessageAnimate, code: MessageAnimateCode },
+    { name: 'rtl', title: 'Right to left', component: MessageRtl, code: MessageRtlCode },
   ],
   tool: [
     { name: 'default', title: 'Usage', component: ToolDefault, code: ToolDefaultCode },

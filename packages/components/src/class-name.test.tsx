@@ -5,7 +5,9 @@ import { Button } from './button';
 import { Card } from './card';
 import { Collapsible } from './collapsible';
 import { Dialog } from './dialog';
+import { IconButton } from './icon-button';
 import { Menu } from './menu';
+import { Message } from './message';
 import { Popover } from './popover';
 
 // Breakathlon 00.2 and 40: a className that reaches a part from outside
@@ -96,5 +98,29 @@ describe('incoming className', () => {
     const card = screen.getByTestId('card');
     expect(card).toHaveClass('my-card');
     expect(card.className).toContain('card__styles.root');
+  });
+
+  it('Message.Action keeps every class of a small ghost IconButton, as a toggle too', () => {
+    const { unmount } = render(
+      <IconButton variant="ghost" size="sm" aria-label="Reference">
+        x
+      </IconButton>,
+    );
+    const ghost = classesOf(screen.getByRole('button', { name: 'Reference' }));
+    unmount();
+    render(
+      <>
+        <Message.Action label="Retry">x</Message.Action>
+        <Message.Action label="Good" defaultPressed={false}>
+          x
+        </Message.Action>
+      </>,
+    );
+    expect(classesOf(screen.getByRole('button', { name: 'Retry' }))).toEqual(
+      expect.arrayContaining(ghost),
+    );
+    expect(classesOf(screen.getByRole('button', { name: 'Good' }))).toEqual(
+      expect.arrayContaining(ghost),
+    );
   });
 });

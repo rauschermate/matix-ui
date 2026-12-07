@@ -6,6 +6,7 @@ import { Calendar } from './calendar';
 import { Checkbox } from './checkbox';
 import { Confirmation } from './confirmation';
 import { NumberField } from './number-field';
+import { Message } from './message';
 import { Pagination } from './pagination';
 import { PromptInput } from './prompt-input';
 import { Select } from './select';
@@ -101,6 +102,12 @@ describe('icons prop', () => {
     const wrapper = screen.getByTestId('indicator').parentElement!;
     expect(wrapper).toHaveAttribute('aria-hidden', 'true');
     expect(wrapper.className).toContain('trace__styles.chevron');
+  });
+
+  it('replaces the Message copy icons', () => {
+    render(<Message.CopyAction value="x" icons={{ copy: mark('copy'), copied: mark('copied') }} />);
+    expect(screen.getByTestId('copy')).toBeInTheDocument();
+    expect(screen.getByTestId('copied')).toBeInTheDocument();
   });
 
   it('replaces the PromptInput submit icons and keeps each status wrapper', () => {

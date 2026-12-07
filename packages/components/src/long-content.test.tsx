@@ -11,6 +11,7 @@ import { Dialog } from './dialog';
 import { Drawer } from './drawer';
 import { Field } from './field';
 import { Input } from './input';
+import { Message } from './message';
 import { PromptInput } from './prompt-input';
 import { RadioGroup } from './radio-group';
 import { Switch } from './switch';
@@ -63,6 +64,18 @@ describe('long content', () => {
       expect(css).toContain(WRAP);
       expect(css).toContain('min-width:0');
     }
+  });
+
+  it('wraps Message content, so a long URL stays in the bubble', async () => {
+    const rules = await stylexRules(styleFile('message'));
+    const { container } = render(
+      <Message.Root from="user">
+        <Message.Content>https://example.com/a/very/long/path</Message.Content>
+      </Message.Root>,
+    );
+    const css = rulesFor(container.querySelector('[data-message-content]')!, rules);
+    expect(css).toContain(WRAP);
+    expect(css).toContain('min-width:0');
   });
 
   it('wraps Confirmation text through its root', async () => {

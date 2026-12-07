@@ -21,6 +21,11 @@ interface TooltipPopupProps extends Omit<TooltipPrimitive.Popup.Props, 'classNam
 
 // ── Sub-components ──────────────────────────────────────────────────
 
+// Within a provider, a tooltip opens at once when another one closed a moment ago.
+function TooltipProvider(props: TooltipPrimitive.Provider.Props) {
+  return <TooltipPrimitive.Provider {...props} />;
+}
+
 function TooltipRoot(props: TooltipRootProps) {
   return <TooltipPrimitive.Root {...props} />;
 }
@@ -55,6 +60,7 @@ function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: Tool
 // ── Compound export ─────────────────────────────────────────────────
 
 export const Tooltip = {
+  Provider: TooltipProvider,
   Root: TooltipRoot,
   Trigger: TooltipTrigger,
   Portal: TooltipPortal,
