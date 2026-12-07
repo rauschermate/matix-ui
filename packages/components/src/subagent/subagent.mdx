@@ -1,0 +1,170 @@
+---
+title: Subagent
+description: A run that an agent gives to a second agent, with the task, the tool calls of the run, and the result.
+source: packages/components/src/subagent
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Subagent } from '@matixui/components/subagent';
+```
+
+## Usage
+
+A subagent is a Trace row that opens. The header shows the name, the model, and the duration. The panel shows the task, the tool calls, and the result.
+
+```tsx live=default
+<Subagent.Root status="done" defaultOpen>
+  <Subagent.Header name="Research agent" model="small" duration="Ran for 14 seconds" />
+  <Subagent.Content>
+    <Subagent.Instructions>
+      Find the three most cited papers on tide prediction.
+    </Subagent.Instructions>
+    <Subagent.Tools>
+      <Subagent.Tool name="web_search" status="done">
+        tide prediction papers 2020
+      </Subagent.Tool>
+    </Subagent.Tools>
+    <Subagent.Output output={result} />
+  </Subagent.Content>
+</Subagent.Root>
+```
+
+## Anatomy
+
+```tsx
+<Subagent.Root status="running">
+  <Subagent.Header />
+  <Subagent.Content>
+    <Subagent.Instructions />
+    <Subagent.Tools>
+      <Subagent.Tool />
+    </Subagent.Tools>
+    <Subagent.Output />
+  </Subagent.Content>
+</Subagent.Root>
+```
+
+- `Subagent.Root` holds the status and the open state.
+- `Subagent.Header` is a `Trace.Trigger`: an icon, the name, a `Badge` with the model, a chevron, and the duration under the name.
+- `Subagent.Content` is the panel. It indents its parts under the icon, as `Trace.Content` does.
+- `Subagent.Instructions` shows the task under the label "Instructions".
+- `Subagent.Tools` is a Trace list of tool calls under the label "Tools". `Subagent.Tool` is one line in it.
+- `Subagent.Output` shows the result under the label "Result", or the error.
+
+## Status
+
+`status` on the root is `pending`, `running`, `done`, or `error`. Each one is the Trace status of the same name: it sets the icon and the color of the name. While the status is `running`, the name shimmers. A screen reader hears the status before the name, for example "Running, Research agent". Set `labels` on the header to translate that text.
+
+## Live Run
+
+Add `Subagent.Tool` lines as the calls of the subagent happen, and change their `status`. Each line has its own status, so a line can run while others are done.
+
+```tsx live=live
+<Subagent.Root status={status} defaultOpen>
+  <Subagent.Header name="Research agent" model="small" />
+  <Subagent.Content>
+    <Subagent.Instructions>{task}</Subagent.Instructions>
+    <Subagent.Tools>
+      {calls.map((call) => (
+        <Subagent.Tool key={call.id} name={call.name} status={call.status}>
+          {call.detail}
+        </Subagent.Tool>
+      ))}
+    </Subagent.Tools>
+    {finished && <Subagent.Output output={result} />}
+  </Subagent.Content>
+</Subagent.Root>
+```
+
+## Tool Calls
+
+`Subagent.Tool` takes the tool `name` in a code style, a `status`, and children as a short detail under the name. To show the parameters and the result of a call, put a full `Tool` in `Subagent.Tools` instead. Give it `role="listitem"`, because the tools are a list.
+
+```tsx live=tools
+<Subagent.Tools>
+  <Subagent.Tool name="grep" status="done">
+    12 matches
+  </Subagent.Tool>
+  <Tool.Root state="output-available" role="listitem">
+    <Tool.Header name="edit_file" />
+    <Tool.Content>…</Tool.Content>
+  </Tool.Root>
+</Subagent.Tools>
+```
+
+## Result
+
+`Subagent.Output` takes `output`. A string shows as it is in a small `CodeBlock`, and an object as formatted JSON. A value taller than 320 pixels scrolls; set `maxHeight` to change the limit. For rich content, pass children in place of `output`. With no value and no children, the part renders nothing, so you can render it in every status.
+
+## Error
+
+While the status is `error`, `Subagent.Output` shows `errorText` in the danger style, under the label "Error", in place of the result.
+
+```tsx live=error
+<Subagent.Root status="error" defaultOpen>
+  <Subagent.Header name="Research agent" duration="Stopped after 30 seconds" />
+  <Subagent.Content>
+    <Subagent.Output errorText="The agent could not reach the web." />
+  </Subagent.Content>
+</Subagent.Root>
+```
+
+## Open State
+
+The panel is closed by default. `defaultOpen` opens it at first, and `open` with `onOpenChange` controls it. `keepMounted` on `Subagent.Content` keeps the parts in the DOM while the panel is closed.
+
+## Server Components
+
+`Subagent` is a client component. In a Server Component, import the named parts. Each `Subagent.<Part>` is also exported as `Subagent<Part>`.
+
+```tsx
+import { SubagentRoot, SubagentHeader, SubagentContent } from '@matixui/components/subagent';
+```
+
+## Accessibility
+
+- `Subagent.Header` is a button with `aria-expanded`. `Enter` and `Space` open and close the panel.
+- The name of the button starts with the status, then the name, the model, and the duration.
+- `Subagent.Tools` is a list named by its label. Each `Subagent.Tool` is a list item that starts with its status as hidden text.
+- The code view of the result is a region named by its label. It takes focus, so a keyboard user can scroll it.
+- Each part reads the status of the nearest `Subagent.Root`, so a `Tool` or a line in the panel shows its own status.
+- If the user prefers reduced motion, the name does not shimmer.
+
+## API Reference
+
+| Component               | Prop           | Type                                      | Default          | Description                                            |
+| ----------------------- | -------------- | ----------------------------------------- | ---------------- | ------------------------------------------------------ |
+| `Subagent.Root`         | `status`       | `SubagentStatus`                          | —                | Where the run is                                       |
+| `Subagent.Root`         | `defaultOpen`  | `boolean`                                 | `false`          | Whether the panel is open at first (uncontrolled)      |
+| `Subagent.Root`         | `open`         | `boolean`                                 | —                | Open state (controlled)                                |
+| `Subagent.Root`         | `onOpenChange` | `(open: boolean) => void`                 | —                | Called when the open state changes                     |
+| `Subagent.Root`         | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |
+| `Subagent.Header`       | `name`         | `ReactNode`                               | —                | The name of the subagent                               |
+| `Subagent.Header`       | `model`        | `ReactNode`                               | —                | The model, in a badge                                  |
+| `Subagent.Header`       | `duration`     | `ReactNode`                               | —                | A short text under the name                            |
+| `Subagent.Header`       | `labels`       | `Partial<Record<SubagentStatus, string>>` | —                | Replaces the status text for screen readers            |
+| `Subagent.Header`       | `icon`         | `ReactNode`                               | —                | Replaces the default icon for each status              |
+| `Subagent.Header`       | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |
+| `Subagent.Content`      | `keepMounted`  | `boolean`                                 | `false`          | Keeps the parts in the DOM while the panel is closed   |
+| `Subagent.Content`      | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |
+| `Subagent.Instructions` | `label`        | `ReactNode`                               | `'Instructions'` | The text above the task                                |
+| `Subagent.Instructions` | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |
+| `Subagent.Tools`        | `label`        | `ReactNode`                               | `'Tools'`        | The text above the list, and the name of the list      |
+| `Subagent.Tools`        | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |
+| `Subagent.Tool`         | `name`         | `string`                                  | —                | The tool name, in a code style                         |
+| `Subagent.Tool`         | `status`       | `SubagentStatus`                          | —                | The state of the call. Without it, the line is neutral |
+| `Subagent.Tool`         | `labels`       | `Partial<Record<SubagentStatus, string>>` | —                | Replaces the status text for screen readers            |
+| `Subagent.Tool`         | `children`     | `ReactNode`                               | —                | A short detail under the name                          |
+| `Subagent.Tool`         | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |
+| `Subagent.Output`       | `output`       | `unknown`                                 | —                | The result                                             |
+| `Subagent.Output`       | `children`     | `ReactNode`                               | —                | A custom view of the result, in place of `output`      |
+| `Subagent.Output`       | `errorText`    | `ReactNode`                               | —                | Shown in the danger style while the status is `error`  |
+| `Subagent.Output`       | `label`        | `ReactNode`                               | `'Result'`       | The text above the result                              |
+| `Subagent.Output`       | `errorLabel`   | `ReactNode`                               | `'Error'`        | The text above the error                               |
+| `Subagent.Output`       | `maxHeight`    | `number \| string`                        | `320`            | The code view scrolls above this height                |
+| `Subagent.Output`       | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |
+
+`SubagentStatus` is `'pending' | 'running' | 'done' | 'error'`. Each part forwards all other props to its element. `Subagent.Root`, `Subagent.Header`, and `Subagent.Content` forward them to the `Collapsible` parts.

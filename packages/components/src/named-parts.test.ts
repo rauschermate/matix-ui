@@ -22,6 +22,9 @@ import * as trace from './trace';
 import * as reasoning from './reasoning';
 import * as sources from './sources';
 import * as chainOfThought from './chain-of-thought';
+import * as fileTree from './file-tree';
+import * as checkpoint from './checkpoint';
+import * as subagent from './subagent';
 import * as task from './task';
 import * as plan from './plan';
 import * as queue from './queue';
@@ -54,6 +57,9 @@ const entries: [string, Record<string, unknown>][] = [
   ['Reasoning', reasoning],
   ['Sources', sources],
   ['ChainOfThought', chainOfThought],
+  ['FileTree', fileTree],
+  ['Checkpoint', checkpoint],
+  ['Subagent', subagent],
   ['Task', task],
   ['Plan', plan],
   ['Queue', queue],

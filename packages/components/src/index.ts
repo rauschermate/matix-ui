@@ -294,6 +294,32 @@ export const ChainOfThoughtSearchResults: typeof ChainOfThought.SearchResults =
   ChainOfThought.SearchResults;
 export const ChainOfThoughtSearchResult: typeof ChainOfThought.SearchResult =
   ChainOfThought.SearchResult;
+import { FileTree } from './file-tree/file-tree';
+export { FileTree };
+export type { FileTreeRootProps, FileTreeItemProps } from './file-tree/file-tree';
+export const FileTreeRoot: typeof FileTree.Root = FileTree.Root;
+export const FileTreeFolder: typeof FileTree.Folder = FileTree.Folder;
+export const FileTreeFile: typeof FileTree.File = FileTree.File;
+export const FileTreeIcon: typeof FileTree.Icon = FileTree.Icon;
+export const FileTreeName: typeof FileTree.Name = FileTree.Name;
+export const FileTreeActions: typeof FileTree.Actions = FileTree.Actions;
+import { Checkpoint } from './checkpoint/checkpoint';
+export { Checkpoint };
+export type { CheckpointRootProps, CheckpointTriggerProps } from './checkpoint/checkpoint';
+export const CheckpointRoot: typeof Checkpoint.Root = Checkpoint.Root;
+export const CheckpointIcon: typeof Checkpoint.Icon = Checkpoint.Icon;
+export const CheckpointTrigger: typeof Checkpoint.Trigger = Checkpoint.Trigger;
+export const CheckpointLabel: typeof Checkpoint.Label = Checkpoint.Label;
+import { Subagent } from './subagent/subagent';
+export { Subagent };
+export type { SubagentStatus, SubagentLabels } from './subagent/subagent';
+export const SubagentRoot: typeof Subagent.Root = Subagent.Root;
+export const SubagentHeader: typeof Subagent.Header = Subagent.Header;
+export const SubagentContent: typeof Subagent.Content = Subagent.Content;
+export const SubagentInstructions: typeof Subagent.Instructions = Subagent.Instructions;
+export const SubagentTools: typeof Subagent.Tools = Subagent.Tools;
+export const SubagentTool: typeof Subagent.Tool = Subagent.Tool;
+export const SubagentOutput: typeof Subagent.Output = Subagent.Output;
 import { Task } from './task/task';
 export { Task };
 export type {

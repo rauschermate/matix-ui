@@ -1,0 +1,101 @@
+---
+title: Checkpoint
+description: A line across a thread that marks a point the user can return to, with a restore button.
+source: packages/components/src/checkpoint
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Checkpoint } from '@matixui/components/checkpoint';
+```
+
+## Usage
+
+A checkpoint is a row with an icon, a small ghost button, and a line that fills the rest of the width.
+
+```tsx live=default
+<Checkpoint.Root>
+  <Checkpoint.Icon />
+  <Checkpoint.Trigger onClick={restore} />
+</Checkpoint.Root>
+```
+
+## Anatomy
+
+```tsx
+<Checkpoint.Root>
+  <Checkpoint.Icon />
+  <Checkpoint.Trigger />
+  <Checkpoint.Label />
+</Checkpoint.Root>
+```
+
+- `Checkpoint.Root` is the row. It adds the line after its children, with the tokens of `Separator`.
+- `Checkpoint.Icon` shows a bookmark. Pass children to replace it, sized to `1em`.
+- `Checkpoint.Trigger` is a small ghost `Button`. Its text defaults to "Restore checkpoint".
+- `Checkpoint.Label` is a short muted text, for example the time of the checkpoint.
+
+## In a Thread
+
+Put the checkpoint between two messages. On a click, restore the state of that point and remove the later messages.
+
+```tsx live=thread
+<Message.Root from="assistant">…</Message.Root>
+<Checkpoint.Root>
+  <Checkpoint.Icon />
+  <Checkpoint.Trigger
+    tooltip="Restores the files and the thread to this point"
+    onClick={() => setRestored(true)}
+  />
+  <Checkpoint.Label>2 min ago</Checkpoint.Label>
+</Checkpoint.Root>
+{!restored && <Message.Root from="user">…</Message.Root>}
+```
+
+## Tooltip
+
+`tooltip` on `Checkpoint.Trigger` shows a `Tooltip` on hover and on keyboard focus. Use it for a detail that does not fit in the row, for example what the restore changes. The tooltip text is not part of the name of the button.
+
+## Button Text
+
+Pass children to `Checkpoint.Trigger` to change the text, for example to translate it. Set `aria-label` on the root to change the name of the group.
+
+```tsx
+<Checkpoint.Root aria-label="Prüfpunkt">
+  <Checkpoint.Icon />
+  <Checkpoint.Trigger>Wiederherstellen</Checkpoint.Trigger>
+</Checkpoint.Root>
+```
+
+## Server Components
+
+`Checkpoint.Root`, `Checkpoint.Icon`, and `Checkpoint.Label` need no client code. `Checkpoint.Trigger` renders a client `Button`, and a client tooltip when you pass `tooltip`. The entry ships as a client module, so in a Server Component, import the named parts. Each `Checkpoint.<Part>` is also exported as `Checkpoint<Part>`.
+
+```tsx
+import { CheckpointRoot, CheckpointIcon, CheckpointTrigger } from '@matixui/components/checkpoint';
+```
+
+## Accessibility
+
+- The root is a `group` named "Checkpoint". It is not a `separator`: a separator must not hold a button, and this row does.
+- The line is decorative. It has `role="none"`, so a screen reader skips it.
+- The icon is hidden from assistive technology.
+- The button is a native `button`. `Enter` and `Space` activate it.
+
+## API Reference
+
+| Component            | Prop         | Type           | Default                | Description                               |
+| -------------------- | ------------ | -------------- | ---------------------- | ----------------------------------------- |
+| `Checkpoint.Root`    | `aria-label` | `string`       | `'Checkpoint'`         | The name of the group                     |
+| `Checkpoint.Root`    | `sx`         | `StyleXStyles` | —                      | StyleX style override                     |
+| `Checkpoint.Icon`    | `children`   | `ReactNode`    | —                      | Replaces the default icon                 |
+| `Checkpoint.Icon`    | `sx`         | `StyleXStyles` | —                      | StyleX style override                     |
+| `Checkpoint.Trigger` | `children`   | `ReactNode`    | `'Restore checkpoint'` | The button text                           |
+| `Checkpoint.Trigger` | `tooltip`    | `ReactNode`    | —                      | Shows a tooltip on hover and on focus     |
+| `Checkpoint.Trigger` | `onClick`    | `function`     | —                      | Called when the user activates the button |
+| `Checkpoint.Trigger` | `sx`         | `StyleXStyles` | —                      | StyleX style override                     |
+| `Checkpoint.Label`   | `sx`         | `StyleXStyles` | —                      | StyleX style override                     |
+
+Each part forwards all other props to its element. `Checkpoint.Trigger` forwards them to `Button`, except `variant` and `size`.
