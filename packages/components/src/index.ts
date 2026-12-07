@@ -183,6 +183,30 @@ export const TraceBody: typeof Trace.Body = Trace.Body;
 export const TraceCollapsible: typeof Trace.Collapsible = Trace.Collapsible;
 export const TraceTrigger: typeof Trace.Trigger = Trace.Trigger;
 export const TraceContent: typeof Trace.Content = Trace.Content;
+import { PromptInput } from './prompt-input/prompt-input';
+export { PromptInput };
+export type {
+  PromptInputStatus,
+  PromptInputMessage,
+  PromptInputRootProps,
+  PromptInputTextareaProps,
+  PromptInputAttachmentProps,
+  PromptInputAttachButtonProps,
+  PromptInputSubmitProps,
+} from './prompt-input/prompt-input';
+export const PromptInputRoot: typeof PromptInput.Root = PromptInput.Root;
+export const PromptInputTextarea: typeof PromptInput.Textarea = PromptInput.Textarea;
+export const PromptInputAttachments: typeof PromptInput.Attachments = PromptInput.Attachments;
+export const PromptInputAttachment: typeof PromptInput.Attachment = PromptInput.Attachment;
+export const PromptInputToolbar: typeof PromptInput.Toolbar = PromptInput.Toolbar;
+export const PromptInputTools: typeof PromptInput.Tools = PromptInput.Tools;
+export const PromptInputAttachButton: typeof PromptInput.AttachButton = PromptInput.AttachButton;
+export const PromptInputSubmit: typeof PromptInput.Submit = PromptInput.Submit;
+import { Suggestion } from './suggestion/suggestion';
+export { Suggestion };
+export type { SuggestionRootProps, SuggestionItemProps } from './suggestion/suggestion';
+export const SuggestionRoot: typeof Suggestion.Root = Suggestion.Root;
+export const SuggestionItem: typeof Suggestion.Item = Suggestion.Item;
 import { Tool } from './tool/tool';
 export { Tool };
 export type { ToolState, ToolLabels } from './tool/tool';

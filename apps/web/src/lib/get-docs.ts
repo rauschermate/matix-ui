@@ -136,6 +136,8 @@ const CATEGORY_MAP: Record<string, string> = {
   code: 'Display',
   'code-block': 'AI Elements',
   shimmer: 'AI Elements',
+  'prompt-input': 'AI Elements',
+  suggestion: 'AI Elements',
   trace: 'AI Elements',
   tool: 'AI Elements',
   confirmation: 'AI Elements',

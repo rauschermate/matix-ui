@@ -10,7 +10,9 @@ import * as drawer from './drawer';
 import * as menu from './menu';
 import * as navigationMenu from './navigation-menu';
 import * as popover from './popover';
+import * as promptInput from './prompt-input';
 import * as scrollArea from './scroll-area';
+import * as suggestion from './suggestion';
 import * as tabs from './tabs';
 import * as tool from './tool';
 import * as tooltip from './tooltip';
@@ -32,7 +34,9 @@ const entries: [string, Record<string, unknown>][] = [
   ['Menu', menu],
   ['NavigationMenu', navigationMenu],
   ['Popover', popover],
+  ['PromptInput', promptInput],
   ['ScrollArea', scrollArea],
+  ['Suggestion', suggestion],
   ['Tabs', tabs],
   ['Tool', tool],
   ['Tooltip', tooltip],

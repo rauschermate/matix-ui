@@ -11,6 +11,7 @@ import { Dialog } from './dialog';
 import { Drawer } from './drawer';
 import { Field } from './field';
 import { Input } from './input';
+import { PromptInput } from './prompt-input';
 import { RadioGroup } from './radio-group';
 import { Switch } from './switch';
 import { Tool } from './tool';
@@ -135,6 +136,14 @@ describe('long content', () => {
     expect(title).toContain('text-overflow:ellipsis');
     expect(rulesFor(screen.getByText('x').closest('pre')!, rules)).toContain(WRAP);
     expect(rulesFor(screen.getByText('x'), rules)).toContain('min-width:0');
+  });
+
+  it('truncates a long PromptInput attachment name', async () => {
+    const rules = await stylexRules(styleFile('prompt-input'));
+    render(<PromptInput.Attachment name="Name" />);
+    const name = rulesFor(screen.getByText('Name'), rules);
+    expect(name).toContain('min-width:0');
+    expect(name).toContain('text-overflow:ellipsis');
   });
 
   it('wraps toggle labels and lets them shrink', async () => {
