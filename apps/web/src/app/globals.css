@@ -1429,108 +1429,6 @@ h4 {
   position: relative;
 }
 
-/* ── Blocks ────────────────────────────────────────────────────────────────── */
-
-.examples-layout {
-  min-height: calc(100vh - var(--header-height));
-}
-
-.examples-header {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 60px 24px 40px;
-}
-
-.examples-header h1 {
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  margin-bottom: 8px;
-}
-
-.examples-header p {
-  font-size: 16px;
-  color: var(--fg-subtle);
-}
-
-.examples-header-centered {
-  max-width: 720px;
-  padding: 96px 24px 48px;
-  text-align: center;
-}
-
-.examples-header-centered h1 {
-  font-size: 44px;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-  margin-bottom: 16px;
-}
-
-.examples-header-centered p {
-  font-size: 17px;
-  line-height: 1.55;
-  max-width: 560px;
-  margin: 0 auto;
-}
-
-@media (max-width: 640px) {
-  .examples-header-centered {
-    padding: 56px 24px 32px;
-  }
-
-  .examples-header-centered h1 {
-    font-size: 32px;
-  }
-}
-
-.examples-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px 100px;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: 24px;
-}
-
-.example-card {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
-  text-decoration: none;
-  transition:
-    border-color 0.15s,
-    box-shadow 0.15s;
-}
-
-.example-card:hover {
-  border-color: var(--fg-muted);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-  text-decoration: none;
-}
-
-.example-card-preview {
-  aspect-ratio: 16 / 7;
-  background: var(--bg-muted);
-  border-bottom: 1px solid var(--border);
-  overflow: hidden;
-  position: relative;
-}
-
-.example-card-body {
-  padding: 16px 20px;
-}
-
-.example-card-body h3 {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 4px;
-}
-
-.example-card-body p {
-  font-size: 13px;
-  color: var(--fg-muted);
-}
-
 /* ── Block Page Frame ──────────────────────────────────────────────────────── */
 
 .example-frame {
@@ -1551,52 +1449,96 @@ h4 {
   min-height: calc(100vh - var(--header-height) - 48px);
 }
 
-/* ── Stacked Block Variants ────────────────────────────────────────────────── */
+/* ── Stacked Blocks ────────────────────────────────────────────────────────── */
 
 .block-stack {
   display: flex;
   flex-direction: column;
-  gap: 56px;
+  gap: 96px;
 }
 
 .block-stack-header {
   text-align: center;
   max-width: 720px;
-  margin: 16px auto 8px;
+  margin: 40px auto 0;
 }
 
 .block-stack-header h1 {
-  font-size: 36px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  margin: 0 0 12px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin: 0 0 16px;
 }
 
 .block-stack-header p {
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--fg-muted);
-  margin: 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--fg-subtle);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.block-stack-nav {
+  display: flex;
+  flex-wrap: wrap;
+  /* The ghost buttons have 12px of inline padding; this puts their text on the page edge. */
+  margin-left: -12px;
+  gap: 4px;
+  margin-top: -40px;
+  margin-bottom: -24px;
 }
 
 .block-example {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
   scroll-margin-top: calc(var(--header-height) + 16px);
 }
 
-.block-example-header h2 {
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  margin: 0 0 4px;
+.block-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
 }
 
-.block-example-header p {
-  font-size: 13px;
+.block-toolbar-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  flex: 1;
+  min-width: 240px;
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+
+.block-toolbar-text h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.block-toolbar-text p {
+  font-size: 14px;
   color: var(--fg-muted);
   margin: 0;
+}
+
+@media (max-width: 640px) {
+  .block-stack-header h1 {
+    font-size: 32px;
+  }
+
+  .block-toolbar-text {
+    order: 3;
+    flex-basis: 100%;
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .block-toolbar {
+    justify-content: space-between;
+  }
 }
 
 .block-preview-wrapper {
@@ -1604,9 +1546,9 @@ h4 {
 }
 
 .block-preview-frame {
-  --shell-height: 640px;
+  --shell-height: 720px;
   position: relative;
-  height: 640px;
+  height: 720px;
   overflow: auto;
   overscroll-behavior: contain;
   background-color: var(--mtx-chrome-bg, var(--bg-subtle));
@@ -1622,7 +1564,7 @@ h4 {
 }
 
 .block-preview-code {
-  max-height: 640px;
+  max-height: 720px;
 }
 
 /* ── Markdown Content ──────────────────────────────────────────────────────── */
