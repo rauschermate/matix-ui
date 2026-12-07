@@ -1,0 +1,185 @@
+---
+title: Chat
+description: The scroll area of a conversation thread. It keeps the newest message in view while a reply streams in.
+source: packages/components/src/chat
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Chat } from '@matixui/components/chat';
+```
+
+## Usage
+
+Put the turns of a conversation in `Chat.Content`, one `Chat.Item` for each turn. While the reader is at the end of the thread, the view follows new content: a new turn, or a reply whose text streams in. Press the button below the demo, then scroll up while the reply streams.
+
+```tsx live=default
+<Chat.Root sx={styles.frame}>
+  <Chat.Viewport>
+    <Chat.Content streaming={streaming}>
+      {messages.map((message) => (
+        <Chat.Item key={message.id}>
+          <MyMessage message={message} />
+        </Chat.Item>
+      ))}
+    </Chat.Content>
+  </Chat.Viewport>
+  <Chat.ScrollButton />
+</Chat.Root>
+```
+
+## Anatomy
+
+```tsx
+<Chat.Root>
+  <Chat.Viewport>
+    <Chat.Content>
+      <Chat.Item />
+    </Chat.Content>
+    <Chat.EmptyState />
+  </Chat.Viewport>
+  <Chat.ScrollButton />
+</Chat.Root>
+```
+
+- `Chat.Root` holds the thread and the scroll button. Give it a height, or put it in a flex column.
+- `Chat.Viewport` is the scroll container.
+- `Chat.Content` is the log of turns. It puts space between the turns.
+- `Chat.Item` holds one turn. Put your message markup in it.
+- `Chat.EmptyState` shows while `Chat.Content` has no items.
+- `Chat.ScrollButton` shows when the reader is not at the end.
+
+## Follow Mode
+
+The view follows the content while the reader is at the end. The thread opens at its end, too.
+
+- The follow uses a `ResizeObserver` on the content. A message that streams its own text keeps the end in view, with no new render of `Chat`.
+- If the reader scrolls up with the wheel, a finger, a key, or the scrollbar, the follow stops at once. The view stays where the reader put it.
+- If the reader comes back to the end, the follow starts again. A position 4 pixels or less from the end counts as the end.
+- The follow jumps to the end with no glide, so a stream does not shake.
+
+## Scroll Button
+
+`Chat.ScrollButton` fades in when the reader is not at the end. A click scrolls to the end and starts the follow mode again. The scroll glides, except when the user prefers reduced motion.
+
+The button is an `IconButton` with the `outline` variant. Pass `aria-label` to change its name, and pass an icon as children to replace the arrow. It takes the other `IconButton` props.
+
+```tsx
+<Chat.ScrollButton aria-label="Jump to the newest message">
+  <ArrowDown size="1em" />
+</Chat.ScrollButton>
+```
+
+## Empty State
+
+`Chat.EmptyState` takes an `icon`, a `title`, and a `description`, and centers them in the viewport. Children show under the description, for example prompt suggestions. Put it after `Chat.Content`: it hides through CSS as soon as the log has an item, so you need no condition.
+
+```tsx live=empty
+<Chat.Root sx={styles.frame}>
+  <Chat.Viewport>
+    <Chat.Content>{items}</Chat.Content>
+    <Chat.EmptyState
+      icon={<MessageSquare size="1em" />}
+      title="Start a conversation"
+      description="Ask about tokens, themes, or components."
+    >
+      <Button variant="outline" size="sm">
+        What does a design token do?
+      </Button>
+    </Chat.EmptyState>
+  </Chat.Viewport>
+</Chat.Root>
+```
+
+## Layout
+
+`Chat.Root` fills the height of its parent. In a panel with a header and a message field, make the panel a flex column and give the root `flexGrow: 1` and `minHeight: 0`. When the field grows, the viewport gets smaller, and the end stays in view.
+
+```tsx live=layout
+const styles = stylex.create({
+  panel: { display: 'flex', flexDirection: 'column', height: 400 },
+  chat: { flexGrow: 1, minHeight: 0 },
+});
+
+<div {...stylex.props(styles.panel)}>
+  <header>Support</header>
+  <Chat.Root sx={styles.chat}>…</Chat.Root>
+  <form>…</form>
+</div>;
+```
+
+## No Auto Scroll
+
+Set `autoScroll={false}` to turn the follow off. The thread opens at the top, new content does not move the view, and the scroll button still works.
+
+```tsx live=no-auto-scroll
+<Chat.Root autoScroll={false}>…</Chat.Root>
+```
+
+## Scroll From Code
+
+Pass `actionsRef` to get `scrollToEnd()`. It scrolls to the end and starts the follow mode again, for example after the user sends a message. Without an argument, the scroll glides as the button does. Pass `'instant'` to jump.
+
+```tsx
+const actionsRef = useRef<ChatActions>(null);
+
+function send(text: string) {
+  addMessage(text);
+  actionsRef.current?.scrollToEnd();
+}
+
+<Chat.Root actionsRef={actionsRef}>…</Chat.Root>;
+```
+
+## Server Components
+
+`Chat` is a client component. A Server Component cannot read a property of a client component, so `Chat.Root` is `undefined` there. In a Server Component, import the named parts. Each `Chat.<Part>` is also exported as `Chat<Part>`.
+
+```tsx
+import { ChatRoot, ChatViewport, ChatContent, ChatItem } from '@matixui/components/chat';
+```
+
+## Accessibility
+
+- `Chat.Viewport` is a region with the name "Conversation". Pass `aria-label` or `aria-labelledby` to change it. It takes focus, so keyboard users can scroll it with the arrow keys and `Page Up` and `Page Down`.
+- `Chat.Content` has `role="log"` and `aria-live="polite"`. A screen reader announces each new turn once, after it finishes what it reads.
+- `Chat.Content` has `aria-relevant="additions"`. Text that streams into a turn is not an addition, so a screen reader does not read the reply token by token.
+- Set `streaming` on `Chat.Content` while a reply streams. It sets `aria-busy`, which tells a screen reader to wait for the full reply. Screen readers differ in how they handle `aria-busy`. To make sure that a reader hears the full reply, add the finished reply as a new `Chat.Item`, or announce it in a status region.
+- `Chat.ScrollButton` has the name "Scroll to end". While it is hidden, it is out of the tab order. After a click, focus moves to the viewport, so focus is not lost when the button hides.
+- If the user prefers reduced motion, the button appears with no motion and the scroll to the end jumps.
+
+## Keyboard
+
+| Key                         | Action                                                 |
+| --------------------------- | ------------------------------------------------------ |
+| `Tab`                       | Moves focus to the viewport, then to the scroll button |
+| `Arrow Up` / `Arrow Down`   | Scrolls the thread. A scroll up stops the follow       |
+| `Page Up` / `Page Down`     | Scrolls the thread by one page                         |
+| `Home` / `End`              | Moves to the start or the end of the thread            |
+| `Enter` / `Space` on button | Scrolls to the end and starts the follow again         |
+
+## API Reference
+
+| Component           | Prop          | Type                                        | Default           | Description                                         |
+| ------------------- | ------------- | ------------------------------------------- | ----------------- | --------------------------------------------------- |
+| `Chat.Root`         | `autoScroll`  | `boolean`                                   | `true`            | Follows new content while the reader is at the end  |
+| `Chat.Root`         | `actionsRef`  | `RefObject<ChatActions \| null>`            | —                 | Gets `scrollToEnd(behavior?: ScrollBehavior)`       |
+| `Chat.Root`         | `sx`          | `StyleXStyles`                              | —                 | StyleX style override                               |
+| `Chat.Viewport`     | `aria-label`  | `string`                                    | `'Conversation'`  | The name of the region                              |
+| `Chat.Viewport`     | `sx`          | `StyleXStyles`                              | —                 | StyleX style override                               |
+| `Chat.Content`      | `streaming`   | `boolean`                                   | `false`           | Sets `aria-busy` while a reply streams              |
+| `Chat.Content`      | `sx`          | `StyleXStyles`                              | —                 | StyleX style override                               |
+| `Chat.Item`         | `sx`          | `StyleXStyles`                              | —                 | StyleX style override                               |
+| `Chat.EmptyState`   | `icon`        | `ReactNode`                                 | —                 | An icon above the title, sized to `1em`             |
+| `Chat.EmptyState`   | `title`       | `ReactNode`                                 | —                 | The title                                           |
+| `Chat.EmptyState`   | `description` | `ReactNode`                                 | —                 | The text under the title                            |
+| `Chat.EmptyState`   | `children`    | `ReactNode`                                 | —                 | Content under the description, such as suggestions  |
+| `Chat.EmptyState`   | `sx`          | `StyleXStyles`                              | —                 | StyleX style override                               |
+| `Chat.ScrollButton` | `aria-label`  | `string`                                    | `'Scroll to end'` | The name of the button                              |
+| `Chat.ScrollButton` | `variant`     | `'outline' \| 'solid' \| 'ghost' \| 'soft'` | `'outline'`       | The `IconButton` variant                            |
+| `Chat.ScrollButton` | `children`    | `ReactNode`                                 | —                 | A custom icon in place of the arrow, sized to `1em` |
+| `Chat.ScrollButton` | `sx`          | `StyleXStyles`                              | —                 | StyleX style override for the button                |
+
+Each part forwards all other props to its element. `Chat.ScrollButton` forwards them to the `IconButton`. `Chat.Root` sets `data-scrolled-up` while the reader is not at the end, so your own styles can select on it.

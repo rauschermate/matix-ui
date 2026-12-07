@@ -297,6 +297,9 @@ import {
   TraceSummaryCode,
 } from './trace.code';
 
+// ── Chat ────────────────────────────────────────────────────────────────────
+import { ChatDefault, ChatEmpty, ChatLayout, ChatNoAutoScroll } from './chat';
+import { ChatDefaultCode, ChatEmptyCode, ChatLayoutCode, ChatNoAutoScrollCode } from './chat.code';
 // ── Message ─────────────────────────────────────────────────────────────────
 import {
   MessageActionsDemo,
@@ -923,6 +926,17 @@ export const demoRegistry: Record<string, Demo[]> = {
       title: 'Custom Icon',
       component: TraceCustomIcon,
       code: TraceCustomIconCode,
+    },
+  ],
+  chat: [
+    { name: 'default', title: 'Usage', component: ChatDefault, code: ChatDefaultCode },
+    { name: 'empty', title: 'Empty State', component: ChatEmpty, code: ChatEmptyCode },
+    { name: 'layout', title: 'Layout', component: ChatLayout, code: ChatLayoutCode },
+    {
+      name: 'no-auto-scroll',
+      title: 'No Auto Scroll',
+      component: ChatNoAutoScroll,
+      code: ChatNoAutoScrollCode,
     },
   ],
   message: [
