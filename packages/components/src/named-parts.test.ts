@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import * as barrel from './index';
 import * as accordion from './accordion';
 import * as alertDialog from './alert-dialog';
+import * as chat from './chat';
 import * as codeBlock from './code-block';
 import * as collapsible from './collapsible';
 import * as dialog from './dialog';
@@ -19,6 +20,7 @@ import * as trace from './trace';
 const entries: [string, Record<string, unknown>][] = [
   ['Accordion', accordion],
   ['AlertDialog', alertDialog],
+  ['Chat', chat],
   ['CodeBlock', codeBlock],
   ['Collapsible', collapsible],
   ['Dialog', dialog],
