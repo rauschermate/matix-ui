@@ -13,6 +13,8 @@ import { Input } from './input';
 import { RadioGroup } from './radio-group';
 import { Switch } from './switch';
 import { Trace } from './trace';
+import { Reasoning } from './reasoning';
+import { ChainOfThought } from './chain-of-thought';
 
 // Breakathlon 30: an unbreakable id, email, or URL overflowed its part, and
 // dialog titles ran under the close button.
@@ -58,6 +60,23 @@ describe('long content', () => {
       expect(css).toContain(WRAP);
       expect(css).toContain('min-width:0');
     }
+  });
+
+  it('wraps Reasoning text and truncates a long search result', async () => {
+    const reasoning = await stylexRules(styleFile('reasoning'));
+    const chain = await stylexRules(styleFile('chain-of-thought'));
+    render(
+      <>
+        <Reasoning.Root defaultOpen>
+          <Reasoning.Content>Thinking</Reasoning.Content>
+        </Reasoning.Root>
+        <ChainOfThought.SearchResult href="https://a.example.com/a/very/long/path">
+          Result
+        </ChainOfThought.SearchResult>
+      </>,
+    );
+    expect(rulesFor(screen.getByText('Thinking'), reasoning)).toContain(WRAP);
+    expect(rulesFor(screen.getByText('Result'), chain)).toContain('text-overflow:ellipsis');
   });
 
   it('wraps Field label, description, and error', async () => {

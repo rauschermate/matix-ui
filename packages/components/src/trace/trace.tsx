@@ -45,6 +45,11 @@ interface TraceTextProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'classNam
   children?: ReactNode;
 }
 
+interface TraceBodyProps extends Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'style'> {
+  sx?: StyleXStyles;
+  children?: ReactNode;
+}
+
 type CollapsibleRootProps = ComponentProps<typeof Collapsible.Root>;
 type CollapsibleTriggerProps = ComponentProps<typeof Collapsible.Trigger>;
 type CollapsiblePanelProps = ComponentProps<typeof Collapsible.Panel>;
@@ -84,7 +89,7 @@ function StatusLabel({ status, labels }: TraceStatusProps) {
 // ── Sub-components ──────────────────────────────────────────────────
 
 function TraceRoot({ sx: overrideSx, ...props }: TraceRootProps) {
-  return <div role="list" {...props} className={cx(props, styles.root, overrideSx)} />;
+  return <div role="list" {...props} className={cx(props, styles.text, styles.root, overrideSx)} />;
 }
 
 function TraceLine({ status, labels, sx: overrideSx, children, ...props }: TraceLineProps) {
@@ -144,8 +149,14 @@ function TraceDescription({ sx: overrideSx, ...props }: TraceTextProps) {
   return <span {...props} className={cx(props, styles.description, overrideSx)} />;
 }
 
+function TraceBody({ sx: overrideSx, ...props }: TraceBodyProps) {
+  return <div {...props} className={cx(props, styles.body, overrideSx)} />;
+}
+
 function TraceCollapsible({ sx: overrideSx, ...props }: TraceCollapsibleProps) {
-  return <Collapsible.Root role="listitem" {...props} sx={[styles.item, overrideSx]} />;
+  return (
+    <Collapsible.Root role="listitem" {...props} sx={[styles.text, styles.item, overrideSx]} />
+  );
 }
 
 // `render` opts out of the Collapsible trigger look, so the row styles apply alone.
@@ -191,6 +202,7 @@ export const Trace = {
   Icon: TraceIcon,
   Title: TraceTitle,
   Description: TraceDescription,
+  Body: TraceBody,
   Collapsible: TraceCollapsible,
   Trigger: TraceTrigger,
   Content: TraceContent,
