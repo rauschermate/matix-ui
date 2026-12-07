@@ -312,6 +312,21 @@
       "import": "./dist/chain-of-thought/index.js",
       "default": "./dist/chain-of-thought/index.js"
     },
+    "./task": {
+      "types": "./dist/task/index.d.ts",
+      "import": "./dist/task/index.js",
+      "default": "./dist/task/index.js"
+    },
+    "./plan": {
+      "types": "./dist/plan/index.d.ts",
+      "import": "./dist/plan/index.js",
+      "default": "./dist/plan/index.js"
+    },
+    "./queue": {
+      "types": "./dist/queue/index.d.ts",
+      "import": "./dist/queue/index.js",
+      "default": "./dist/queue/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {
