@@ -21,6 +21,9 @@ const ENTER = '--mtx-trace-enter';
 
 const ICON_SIZE = spacing['4'];
 const CUSTOM_ICON_SIZE = spacing['3'];
+const GAP = spacing['1'];
+// An icon that stands on the baseline looks high next to lowercase text.
+const DROP = `calc(${String(CUSTOM_ICON_SIZE)} / 8)`;
 
 const spin = stylex.keyframes({
   from: { transform: 'rotate(0deg)' },
@@ -55,7 +58,7 @@ export const styles = stylex.create({
     display: 'grid',
     gridTemplateColumns: 'auto minmax(0, max-content) auto minmax(0, 1fr)',
     alignItems: 'start',
-    columnGap: spacing['2'],
+    columnGap: GAP,
     rowGap: spacing['0.5'],
     minWidth: 0,
     textAlign: 'start',
@@ -125,18 +128,19 @@ export const styles = stylex.create({
     },
   },
 
-  // An icon of `1em` stands on the baseline and has the size of the circle in the default icon.
+  // An icon of `1em` has the size of the circle in the default icon.
   custom: {
     fontSize: CUSTOM_ICON_SIZE,
     lineHeight: 1,
+    verticalAlign: `calc(${DROP} * -1)`,
   },
 
-  // The circle has a margin in its view box. The offset puts the circle on the baseline.
+  // The circle has a margin in its view box, so the svg drops by that margin too.
   glyphs: {
     width: ICON_SIZE,
     height: ICON_SIZE,
     overflow: 'visible',
-    verticalAlign: `calc(${String(ICON_SIZE)} / -8)`,
+    verticalAlign: `calc(${String(ICON_SIZE)} / -8 - ${DROP})`,
   },
 
   // A status change cross-fades the glyphs.
@@ -231,7 +235,7 @@ export const styles = stylex.create({
     gap: spacing['1.5'],
     marginBlockStart: spacing['1.5'],
     marginInlineStart: `calc(${String(ICON_SIZE)} / 2 - 0.5px)`,
-    paddingInlineStart: `calc(${String(ICON_SIZE)} / 2 + ${String(spacing['2'])} - 0.5px)`,
+    paddingInlineStart: `calc(${String(ICON_SIZE)} / 2 + ${String(GAP)} - 0.5px)`,
     paddingBlock: spacing['0.5'],
     borderInlineStartWidth: '1px',
     borderInlineStartStyle: 'solid',
