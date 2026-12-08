@@ -146,8 +146,14 @@ describe('Sources', () => {
         </Sources.Content>
       </Sources.Root>,
     );
-    expect(screen.getByTestId('trigger-icon').parentElement).toHaveAttribute('aria-hidden', 'true');
-    expect(screen.getByTestId('favicon').parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('trigger-icon').closest('[aria-hidden]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
+    expect(screen.getByTestId('favicon').closest('[aria-hidden]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   });
 
   it('forwards props to the link', () => {

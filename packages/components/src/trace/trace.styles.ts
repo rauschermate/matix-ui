@@ -20,6 +20,7 @@ export const rowMarker = stylex.defaultMarker();
 const ENTER = '--mtx-trace-enter';
 
 const ICON_SIZE = spacing['4'];
+const CUSTOM_ICON_SIZE = spacing['3'];
 
 const spin = stylex.keyframes({
   from: { transform: 'rotate(0deg)' },
@@ -108,15 +109,14 @@ export const styles = stylex.create({
     borderWidth: 0,
   },
 
+  // The box keeps the font of the row, so its line has the baseline of the title.
   icon: {
     gridColumn: 1,
     gridRow: 1,
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    display: 'inline-block',
     width: ICON_SIZE,
     height: '1lh',
-    fontSize: ICON_SIZE,
+    textAlign: 'center',
     flexShrink: 0,
     color: {
       default: colors.fgMuted,
@@ -125,10 +125,18 @@ export const styles = stylex.create({
     },
   },
 
+  // An icon of `1em` stands on the baseline and has the size of the circle in the default icon.
+  custom: {
+    fontSize: CUSTOM_ICON_SIZE,
+    lineHeight: 1,
+  },
+
+  // The circle has a margin in its view box. The offset puts the circle on the baseline.
   glyphs: {
     width: ICON_SIZE,
     height: ICON_SIZE,
     overflow: 'visible',
+    verticalAlign: `calc(${String(ICON_SIZE)} / -8)`,
   },
 
   // A status change cross-fades the glyphs.

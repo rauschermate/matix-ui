@@ -91,7 +91,10 @@ describe('Tool header', () => {
         <Tool.Header name="get_weather" icon={<svg data-testid="icon" />} />
       </Tool.Root>,
     );
-    expect(screen.getByTestId('icon').parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('icon').closest('[aria-hidden]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   });
 });
 

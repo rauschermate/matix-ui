@@ -118,7 +118,9 @@ const CIRCLE = 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0z';
 function TraceIcon({ children, sx: overrideSx, ...props }: TraceIconProps) {
   return (
     <span aria-hidden="true" {...props} className={cx(props, styles.icon, overrideSx)}>
-      {children ?? (
+      {children != null ? (
+        <span {...stylex.props(styles.custom)}>{children}</span>
+      ) : (
         <svg
           viewBox="0 0 24 24"
           fill="none"

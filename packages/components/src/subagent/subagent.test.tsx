@@ -94,7 +94,10 @@ describe('Subagent header', () => {
         <Subagent.Header name="researcher" icon={<svg data-testid="icon" />} />
       </Subagent.Root>,
     );
-    expect(screen.getByTestId('icon').parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('icon').closest('[aria-hidden]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   });
 });
 

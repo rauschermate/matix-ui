@@ -137,7 +137,7 @@ describe('icons prop', () => {
         <Tool.Header name="get_weather" icon={mark('tool')} />
       </Tool.Root>,
     );
-    const wrapper = screen.getByTestId('tool').parentElement!;
+    const wrapper = screen.getByTestId('tool').closest<HTMLElement>('[aria-hidden]')!;
     expect(wrapper).toHaveAttribute('aria-hidden', 'true');
     expect(wrapper.className).toContain('trace__styles.icon');
   });
@@ -148,7 +148,7 @@ describe('icons prop', () => {
         <Subagent.Header name="researcher" icon={mark('subagent')} />
       </Subagent.Root>,
     );
-    const wrapper = screen.getByTestId('subagent').parentElement!;
+    const wrapper = screen.getByTestId('subagent').closest<HTMLElement>('[aria-hidden]')!;
     expect(wrapper).toHaveAttribute('aria-hidden', 'true');
     expect(wrapper.className).toContain('trace__styles.icon');
   });
@@ -167,7 +167,7 @@ describe('icons prop', () => {
       </>,
     );
     for (const name of ['plan', 'queue']) {
-      const wrapper = screen.getByTestId(name).parentElement!;
+      const wrapper = screen.getByTestId(name).closest<HTMLElement>('[aria-hidden]')!;
       expect(wrapper).toHaveAttribute('aria-hidden', 'true');
       expect(wrapper.className).toContain('trace__styles.chevron');
     }
@@ -191,7 +191,7 @@ describe('icons prop', () => {
       </>,
     );
     for (const name of ['terminal', 'stack-trace', 'suite', 'test']) {
-      const wrapper = screen.getByTestId(name).parentElement!;
+      const wrapper = screen.getByTestId(name).closest<HTMLElement>('[aria-hidden]')!;
       expect(wrapper).toHaveAttribute('aria-hidden', 'true');
       expect(wrapper.className).toContain('trace__styles.icon');
     }

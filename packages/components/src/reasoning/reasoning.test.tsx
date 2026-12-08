@@ -129,7 +129,10 @@ describe('Reasoning titles', () => {
         <Reasoning.Trigger icon={<svg data-testid="brain" />} />
       </Reasoning.Root>,
     );
-    expect(screen.getByTestId('brain').parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('brain').closest('[aria-hidden]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   });
 });
 
