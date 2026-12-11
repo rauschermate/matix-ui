@@ -80,7 +80,7 @@ export function LeftNavBasicBlock() {
     <div className="example-frame">
       <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', minHeight: '100vh' }}>
         <Sidebar active={active} onSelect={setActive} />
-        <main style={{ padding: 32, background: 'var(--colors-bg-subtle, var(--bg-subtle))' }}>
+        <main style={{ padding: 32, background: 'var(--colors-bg-base, var(--bg-base))' }}>
           <h1 style={{ fontSize: 24, fontWeight: 600, letterSpacing: '-0.02em' }}>Main content</h1>
           <p style={{ color: 'var(--colors-fg-muted, var(--fg-muted))', marginTop: 8 }}>
             Active section: <strong>{active}</strong>

@@ -48,7 +48,7 @@ export function LeftNavFloatingBlock() {
           minHeight: '100vh',
           padding: 16,
           gap: 16,
-          background: 'var(--colors-bg-subtle, var(--bg-subtle))',
+          background: 'var(--colors-bg-base, var(--bg-base))',
         }}
       >
         <Floating active={active} onSelect={setActive} team={team} onTeamChange={setTeam} />

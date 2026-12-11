@@ -1433,7 +1433,7 @@ h4 {
 
 .example-frame {
   min-height: calc(100vh - var(--header-height));
-  background: var(--bg-subtle);
+  background: var(--bg-base);
 }
 
 .block-preview {
