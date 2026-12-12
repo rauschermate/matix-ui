@@ -1,0 +1,220 @@
+---
+title: Command
+description: A filtered list of grouped actions with icons and shortcuts. Use it as a ⌘K palette in a dialog or as a picker in a popover.
+source: packages/components/src/command
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Command } from '@matixui/components/command';
+```
+
+## Usage
+
+Give `Command.Root` your items, flat or in groups. The list filters as the user types, and a group with no match disappears. The first match stays highlighted, so `Enter` runs it at once. Put the action in `onClick` on each `Command.Item`: it fires on a click and on `Enter`.
+
+`icon` sits before the label. `shortcut` sits at the end of the row; pass a `Kbd` or a `Kbd.Group`.
+
+```tsx live=default
+<Command.Root items={actions}>
+  <Command.Input aria-label="Search commands" placeholder="Type a command or search…" />
+  <Command.Empty>No results</Command.Empty>
+  <Command.List>
+    {(group) => (
+      <Command.Group key={group.value} items={group.items}>
+        <Command.GroupLabel>{group.value}</Command.GroupLabel>
+        <Command.Collection>
+          {(action) => (
+            <Command.Item
+              key={action.value}
+              value={action}
+              icon={action.icon}
+              shortcut={action.keys && <Kbd.Group keys={action.keys} />}
+              onClick={() => run(action)}
+            >
+              {action.label}
+            </Command.Item>
+          )}
+        </Command.Collection>
+      </Command.Group>
+    )}
+  </Command.List>
+</Command.Root>
+```
+
+Each item is an object. The filter matches its `label`. For another shape, pass `itemToStringValue` to `Command.Root`. A group is `{ value, items }`.
+
+## Anatomy
+
+```tsx
+<Command.Dialog>
+  <Command.Root items={groups}>
+    <Command.Input />
+    <Command.Empty />
+    <Command.List>
+      <Command.Group>
+        <Command.GroupLabel />
+        <Command.Collection>
+          <Command.Item />
+        </Command.Collection>
+      </Command.Group>
+      <Command.Separator />
+    </Command.List>
+  </Command.Root>
+</Command.Dialog>
+```
+
+For a flat list, render `Command.Item` straight from the `Command.List` function, with no `Group` and no `Collection`.
+
+## Command palette
+
+`Command.Dialog` is a modal dialog near the top of the screen, 640px wide at most. It moves focus to the input when it opens, and `Escape` closes it. Control `open` from your own ⌘K handler, and close the dialog in each item's `onClick`. This site already uses ⌘K for its search, so the demo listens for ⌘J.
+
+```tsx live=dialog
+const [open, setOpen] = useState(false);
+
+useEffect(() => {
+  function onKeyDown(event: KeyboardEvent) {
+    if (event.key.toLowerCase() === 'j' && (event.metaKey || event.ctrlKey)) {
+      event.preventDefault();
+      setOpen((value) => !value);
+    }
+  }
+  window.addEventListener('keydown', onKeyDown);
+  return () => window.removeEventListener('keydown', onKeyDown);
+}, []);
+
+<Command.Dialog open={open} onOpenChange={setOpen}>
+  <Command.Root items={actions}>…</Command.Root>
+</Command.Dialog>;
+```
+
+The dialog's accessible name is "Command menu". To translate it, pass `label`.
+
+## Picker in a popover
+
+A property picker (status, priority, assignee) is a menu with a filter input. Put a `Command.Root` in a `Popover.Popup`, and remove the popup padding so the input and the rows reach its edges. Popover handles the trigger, the position, and outside clicks; Command handles the filter and the keys.
+
+This recipe is the filter input for a menu. `Menu` has no filter input of its own. Base UI Menu moves focus to its items and jumps to an item when you type a letter, so a text field in a menu would fight the menu for each key.
+
+```tsx live=picker
+const styles = stylex.create({
+  picker: { width: '240px', padding: '0px', overflow: 'hidden' },
+});
+
+<Popover.Root open={open} onOpenChange={setOpen}>
+  <Popover.Trigger render={<Button variant="outline" />}>{status.label}</Popover.Trigger>
+  <Popover.Portal>
+    <Popover.Positioner sideOffset={4} align="start">
+      <Popover.Popup sx={styles.picker} aria-label="Change status">
+        <Command.Root items={statuses}>
+          <Command.Input aria-label="Change status" placeholder="Change status…" />
+          <Command.Empty>No status found</Command.Empty>
+          <Command.List>
+            {(item) => (
+              <Command.Item
+                key={item.value}
+                value={item}
+                icon={item.icon}
+                onClick={() => {
+                  setStatus(item);
+                  setOpen(false);
+                }}
+              >
+                {item.label}
+              </Command.Item>
+            )}
+          </Command.List>
+        </Command.Root>
+      </Popover.Popup>
+    </Popover.Positioner>
+  </Popover.Portal>
+</Popover.Root>;
+```
+
+For a form field that holds one value from a list, use `Combobox` instead.
+
+## Controlled query
+
+`value` and `onValueChange` on `Command.Root` hold the text in the input. Use them to clear the query when the palette closes, or to load results from a server. For your own filter, pass `filter`, or pass `filteredItems` and filter the items yourself.
+
+```tsx
+const [query, setQuery] = useState('');
+
+<Command.Root items={actions} value={query} onValueChange={setQuery}>
+  …
+</Command.Root>;
+```
+
+## Server Components
+
+`Command` is a client component. A Server Component cannot read a property of a client component, so `Command.Root` is `undefined` there. In a Server Component, import the named parts. Each `Command.<Part>` is also exported as `Command<Part>`.
+
+```tsx
+import {
+  CommandRoot,
+  CommandInput,
+  CommandList,
+  CommandGroup,
+  CommandGroupLabel,
+  CommandCollection,
+  CommandItem,
+  CommandSeparator,
+  CommandEmpty,
+  CommandDialog,
+} from '@matixui/components/command';
+```
+
+## API Reference
+
+| Component            | Prop                | Type                                   | Default          | Description                                                      |
+| -------------------- | ------------------- | -------------------------------------- | ---------------- | ---------------------------------------------------------------- |
+| `Command.Root`       | `items`             | `Item[] \| { value, items: Item[] }[]` | —                | The items, flat or in groups. Needed for the filter and `Empty`  |
+| `Command.Root`       | `value`             | `string`                               | —                | Controlled query                                                 |
+| `Command.Root`       | `defaultValue`      | `string`                               | `''`             | Initial query                                                    |
+| `Command.Root`       | `onValueChange`     | `(value: string) => void`              | —                | Called when the query changes                                    |
+| `Command.Root`       | `filter`            | `(item, query) => boolean \| null`     | contains         | Custom match. `null` turns the filter off                        |
+| `Command.Root`       | `filteredItems`     | same as `items`                        | —                | Items you filtered yourself                                      |
+| `Command.Root`       | `itemToStringValue` | `(item) => string`                     | `item.label`     | The text the filter matches                                      |
+| `Command.Root`       | `autoHighlight`     | `boolean \| 'always'`                  | `'always'`       | `'always'` keeps the first match highlighted                     |
+| `Command.Root`       | `limit`             | `number`                               | `-1`             | The most items to show                                           |
+| `Command.Input`      | `sx`                | `StyleXStyles`                         | —                | StyleX style override                                            |
+| `Command.List`       | `children`          | `(item) => ReactNode`                  | —                | Renders each group, or each item of a flat list                  |
+| `Command.List`       | `sx`                | `StyleXStyles`                         | —                | StyleX style override. The list scrolls past 320px               |
+| `Command.Group`      | `items`             | `Item[]`                               | —                | The group's items, for `Command.Collection`                      |
+| `Command.GroupLabel` | `sx`                | `StyleXStyles`                         | —                | StyleX style override                                            |
+| `Command.Collection` | `children`          | `(item) => ReactNode`                  | —                | Renders each item of the group                                   |
+| `Command.Item`       | `value`             | `Item`                                 | —                | The item object                                                  |
+| `Command.Item`       | `onClick`           | `(event) => void`                      | —                | Runs the action, on a click and on `Enter`                       |
+| `Command.Item`       | `icon`              | `ReactNode`                            | —                | Icon before the label, hidden from screen readers. Size it `1em` |
+| `Command.Item`       | `shortcut`          | `ReactNode`                            | —                | Content at the end of the row, usually a `Kbd` or `Kbd.Group`    |
+| `Command.Item`       | `disabled`          | `boolean`                              | `false`          | Shows the item, but it cannot run                                |
+| `Command.Item`       | `sx`                | `StyleXStyles`                         | —                | StyleX style override                                            |
+| `Command.Separator`  | `sx`                | `StyleXStyles`                         | —                | StyleX style override                                            |
+| `Command.Empty`      | `children`          | `ReactNode`                            | —                | Shown when no item matches                                       |
+| `Command.Empty`      | `sx`                | `StyleXStyles`                         | —                | StyleX style override                                            |
+| `Command.Dialog`     | `open`              | `boolean`                              | —                | Controlled open state                                            |
+| `Command.Dialog`     | `onOpenChange`      | `(open: boolean) => void`              | —                | Called when the open state changes                               |
+| `Command.Dialog`     | `label`             | `string`                               | `'Command menu'` | Accessible name of the dialog                                    |
+| `Command.Dialog`     | `sx`                | `StyleXStyles`                         | —                | StyleX style override for the popup                              |
+
+`Command.Root` takes the other props of Base UI `Autocomplete.Root`. It is always inline and open. The other parts forward their props to the Base UI parts.
+
+## Accessibility
+
+- Built on Base UI `Autocomplete`: the input is a `combobox` and the list is a `listbox` of `option` rows.
+- Focus stays in the input. `aria-activedescendant` points to the highlighted row, so a screen reader reads it as the highlight moves.
+- `Command.Empty` stays in the DOM and announces its text when the list goes empty.
+- Give `Command.Input` an `aria-label`. The placeholder is not a name.
+- `Command.Dialog` is a modal dialog with the name "Command menu". Focus returns to the element that had it before the dialog opened.
+
+## Keyboard
+
+| Key                     | Action                                           |
+| ----------------------- | ------------------------------------------------ |
+| Any character           | Filters the list                                 |
+| `ArrowDown` / `ArrowUp` | Moves the highlight to the next or previous item |
+| `Enter`                 | Runs the highlighted item                        |
+| `Escape`                | Closes `Command.Dialog` or the popover around it |

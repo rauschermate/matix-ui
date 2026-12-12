@@ -132,6 +132,11 @@
       "import": "./dist/combobox/index.js",
       "default": "./dist/combobox/index.js"
     },
+    "./command": {
+      "types": "./dist/command/index.d.ts",
+      "import": "./dist/command/index.js",
+      "default": "./dist/command/index.js"
+    },
     "./number-field": {
       "types": "./dist/number-field/index.d.ts",
       "import": "./dist/number-field/index.js",

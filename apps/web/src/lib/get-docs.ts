@@ -116,6 +116,7 @@ const CATEGORY_MAP: Record<string, string> = {
   'preview-card': 'Overlays',
   tooltip: 'Overlays',
   menu: 'Overlays',
+  command: 'Overlays',
   tabs: 'Navigation',
   accordion: 'Navigation',
   collapsible: 'Navigation',

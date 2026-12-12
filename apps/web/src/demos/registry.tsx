@@ -510,6 +510,10 @@ import { FieldsetDefaultCode, FieldsetCheckboxesCode } from './fieldset.code';
 import { FormDefault } from './form';
 import { FormDefaultCode } from './form.code';
 
+// ── Command ─────────────────────────────────────────────────────────────────
+import { CommandDefault, CommandDialogDemo, CommandPicker } from './command';
+import { CommandDefaultCode, CommandDialogCode, CommandPickerCode } from './command.code';
+
 // ── Combobox ────────────────────────────────────────────────────────────────
 import { ComboboxDefault, ComboboxDisabled } from './combobox';
 import { ComboboxDefaultCode, ComboboxDisabledCode } from './combobox.code';
@@ -1311,6 +1315,23 @@ export const demoRegistry: Record<string, Demo[]> = {
       title: 'Disabled',
       component: ComboboxDisabled,
       code: ComboboxDisabledCode,
+    },
+  ],
+  command: [
+    { name: 'default', title: 'Usage', component: CommandDefault, code: CommandDefaultCode },
+    {
+      name: 'dialog',
+      title: 'Command palette',
+      description: 'Press ⌘J or Ctrl+J to open the palette. This site keeps ⌘K for its search.',
+      component: CommandDialogDemo,
+      code: CommandDialogCode,
+    },
+    {
+      name: 'picker',
+      title: 'Picker in a popover',
+      description: 'A filtered property picker: Command inside a Popover.',
+      component: CommandPicker,
+      code: CommandPickerCode,
     },
   ],
   'number-field': [
