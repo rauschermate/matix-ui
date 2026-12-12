@@ -20,7 +20,7 @@ interface VisuallyHiddenProps extends Omit<HTMLAttributes<HTMLSpanElement>, 'cla
 
 export function VisuallyHidden({ children, sx: overrideSx, ...props }: VisuallyHiddenProps) {
   return (
-    <span {...props} className={cx(props, styles.base, overrideSx)}>
+    <span {...props} {...cx(props, styles.base, overrideSx)}>
       {children}
     </span>
   );

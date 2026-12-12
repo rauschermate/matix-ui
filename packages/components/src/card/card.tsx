@@ -40,7 +40,7 @@ export function Card({ variant = 'default', sx: overrideSx, children, ...props }
   return (
     <div
       {...props}
-      className={cx(
+      {...cx(
         props,
         styles.root,
         variant === 'elevated' && styles.elevated,
@@ -57,10 +57,7 @@ export function Card({ variant = 'default', sx: overrideSx, children, ...props }
 
 function CardHeader({ divider = true, sx: overrideSx, children, ...props }: CardDividerProps) {
   return (
-    <div
-      {...props}
-      className={cx(props, styles.header, divider && styles.headerDivider, overrideSx)}
-    >
+    <div {...props} {...cx(props, styles.header, divider && styles.headerDivider, overrideSx)}>
       {children}
     </div>
   );
@@ -70,7 +67,7 @@ function CardHeader({ divider = true, sx: overrideSx, children, ...props }: Card
 
 function CardTitle({ as: Element = 'h3', sx: overrideSx, children, ...props }: CardTitleProps) {
   return (
-    <Element {...props} className={cx(props, styles.title, overrideSx)}>
+    <Element {...props} {...cx(props, styles.title, overrideSx)}>
       {children}
     </Element>
   );
@@ -80,7 +77,7 @@ function CardTitle({ as: Element = 'h3', sx: overrideSx, children, ...props }: C
 
 function CardDescription({ sx: overrideSx, children, ...props }: CardSectionProps) {
   return (
-    <p {...props} className={cx(props, styles.description, overrideSx)}>
+    <p {...props} {...cx(props, styles.description, overrideSx)}>
       {children}
     </p>
   );
@@ -90,7 +87,7 @@ function CardDescription({ sx: overrideSx, children, ...props }: CardSectionProp
 
 function CardAction({ sx: overrideSx, children, ...props }: CardSectionProps) {
   return (
-    <div {...props} className={cx(props, styles.action, overrideSx)}>
+    <div {...props} {...cx(props, styles.action, overrideSx)}>
       {children}
     </div>
   );
@@ -100,7 +97,7 @@ function CardAction({ sx: overrideSx, children, ...props }: CardSectionProps) {
 
 function CardBody({ sx: overrideSx, children, ...props }: CardSectionProps) {
   return (
-    <div {...props} className={cx(props, styles.body, overrideSx)}>
+    <div {...props} {...cx(props, styles.body, overrideSx)}>
       {children}
     </div>
   );
@@ -110,10 +107,7 @@ function CardBody({ sx: overrideSx, children, ...props }: CardSectionProps) {
 
 function CardFooter({ divider = true, sx: overrideSx, children, ...props }: CardDividerProps) {
   return (
-    <div
-      {...props}
-      className={cx(props, styles.footer, divider && styles.footerDivider, overrideSx)}
-    >
+    <div {...props} {...cx(props, styles.footer, divider && styles.footerDivider, overrideSx)}>
       {children}
     </div>
   );

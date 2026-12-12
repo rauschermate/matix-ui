@@ -150,13 +150,13 @@ const SuiteContext = createContext<{ name: ReactNode; status: TestStatus }>({
 function TestResultsRoot({ summary, sx: overrideSx, ...props }: TestResultsRootProps) {
   return (
     <SummaryContext.Provider value={summary}>
-      <div {...props} className={cx(props, styles.root, overrideSx)} />
+      <div {...props} {...cx(props, styles.root, overrideSx)} />
     </SummaryContext.Provider>
   );
 }
 
 function TestResultsHeader({ sx: overrideSx, ...props }: TestResultsPartProps) {
-  return <div {...props} className={cx(props, styles.header, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.header, overrideSx)} />;
 }
 
 // Each count has its own mark, so the kinds do not depend on color.
@@ -165,7 +165,7 @@ function TestResultsSummary({ labels, sx: overrideSx, ...props }: TestResultsSum
   if (!summary) return null;
   const shown = COUNTS.filter(([kind]) => kind !== 'skipped' || (summary.skipped ?? 0) > 0);
   return (
-    <div {...props} className={cx(props, styles.summary, overrideSx)}>
+    <div {...props} {...cx(props, styles.summary, overrideSx)}>
       {shown.map(([kind, status], i) => (
         <span
           key={kind}
@@ -186,7 +186,7 @@ function TestResultsDuration({ ms, sx: overrideSx, ...props }: TestResultsDurati
   const value = ms ?? summary?.duration;
   if (value == null) return null;
   return (
-    <span {...props} className={cx(props, styles.duration, overrideSx)}>
+    <span {...props} {...cx(props, styles.duration, overrideSx)}>
       {formatDuration(value)}
     </span>
   );
@@ -214,7 +214,7 @@ function TestResultsProgress({
       aria-valuenow={done}
       aria-valuetext={parts.join(', ')}
       {...props}
-      className={cx(props, styles.track, overrideSx)}
+      {...cx(props, styles.track, overrideSx)}
     >
       {COUNTS.map(([kind]) =>
         summary[kind] ? (

@@ -37,15 +37,15 @@ interface AccordionPanelProps extends Omit<AccordionPrimitive.Panel.Props, 'clas
 // ── Sub-components ──────────────────────────────────────────────────
 
 function AccordionRoot({ sx: overrideSx, ...props }: AccordionRootProps) {
-  return <AccordionPrimitive.Root {...props} className={cx(props, styles.root, overrideSx)} />;
+  return <AccordionPrimitive.Root {...props} {...cx(props, styles.root, overrideSx)} />;
 }
 
 function AccordionItem({ sx: overrideSx, ...props }: AccordionItemProps) {
-  return <AccordionPrimitive.Item {...props} className={cx(props, styles.item, overrideSx)} />;
+  return <AccordionPrimitive.Item {...props} {...cx(props, styles.item, overrideSx)} />;
 }
 
 function AccordionHeader({ sx: overrideSx, ...props }: AccordionHeaderProps) {
-  return <AccordionPrimitive.Header {...props} className={cx(props, styles.header, overrideSx)} />;
+  return <AccordionPrimitive.Header {...props} {...cx(props, styles.header, overrideSx)} />;
 }
 
 function AccordionTrigger({ sx: overrideSx, children, icons, ...props }: AccordionTriggerProps) {
@@ -60,6 +60,7 @@ function AccordionTrigger({ sx: overrideSx, children, icons, ...props }: Accordi
         </button>
       )}
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -68,7 +69,7 @@ function AccordionTrigger({ sx: overrideSx, children, icons, ...props }: Accordi
           styles.triggerFocusVisible,
           state.disabled && styles.triggerDisabled,
           overrideSx,
-        )
+        ).className
       }
     >
       {children}
@@ -83,7 +84,7 @@ function AccordionPanel({ sx: overrideSx, children, ...props }: AccordionPanelPr
   return (
     <AccordionPrimitive.Panel
       {...props}
-      className={cx(props, styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
+      {...cx(props, styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
     >
       <div {...stylex.props(styles.panelContent)}>{children}</div>
     </AccordionPrimitive.Panel>

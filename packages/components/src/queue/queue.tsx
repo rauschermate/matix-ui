@@ -90,7 +90,7 @@ const itemCount = (count: number) => `${count} ${count === 1 ? 'item' : 'items'}
 // ── Sub-components ──────────────────────────────────────────────────
 
 function QueueRoot({ sx: overrideSx, ...props }: QueuePartProps) {
-  return <div {...props} className={cx(props, traceStyles.text, styles.root, overrideSx)} />;
+  return <div {...props} {...cx(props, traceStyles.text, styles.root, overrideSx)} />;
 }
 
 function QueueSection({ defaultOpen = true, ...props }: QueueSectionProps) {
@@ -144,7 +144,7 @@ function QueueList({ maxHeight, sx: overrideSx, ...props }: QueueListProps) {
       sx={styles.scroll}
     >
       <ScrollArea.Viewport sx={styles.viewport}>
-        <ul role="list" {...props} className={cx(props, styles.list, overrideSx)} />
+        <ul role="list" {...props} {...cx(props, styles.list, overrideSx)} />
       </ScrollArea.Viewport>
       <ScrollArea.Scrollbar>
         <ScrollArea.Thumb />
@@ -164,7 +164,7 @@ function QueueItem({
     <li
       data-status={traceStatus[status]}
       {...props}
-      className={cx(props, rowMarker, styles.item, overrideSx)}
+      {...cx(props, rowMarker, styles.item, overrideSx)}
     >
       <span {...stylex.props(traceStyles.statusLabel)}>
         {`${labels?.[status] ?? defaultLabels[status]},`}
@@ -179,15 +179,15 @@ function QueueItemIndicator(props: QueueItemIndicatorProps) {
 }
 
 function QueueItemContent({ sx: overrideSx, ...props }: QueuePartProps) {
-  return <div {...props} className={cx(props, styles.content, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.content, overrideSx)} />;
 }
 
 function QueueItemDescription({ sx: overrideSx, ...props }: QueuePartProps) {
-  return <div {...props} className={cx(props, styles.description, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.description, overrideSx)} />;
 }
 
 function QueueItemActions({ sx: overrideSx, ...props }: QueuePartProps) {
-  return <div {...props} className={cx(props, styles.actions, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.actions, overrideSx)} />;
 }
 
 function QueueItemAction(props: QueueItemActionProps) {

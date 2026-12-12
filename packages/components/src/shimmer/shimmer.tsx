@@ -29,9 +29,13 @@ export function Shimmer({
   return (
     <Element
       {...props}
-      // A duration is a runtime value, so it cannot be a static StyleX rule.
-      style={duration != null ? { animationDuration: `${duration}ms` } : undefined}
-      className={cx(props, styles.root, once && styles.once, overrideSx)}
+      {...cx(
+        // A duration is a runtime value, so it cannot be a static StyleX rule.
+        { ...props, style: duration != null ? { animationDuration: `${duration}ms` } : undefined },
+        styles.root,
+        once && styles.once,
+        overrideSx,
+      )}
     />
   );
 }

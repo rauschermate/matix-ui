@@ -31,12 +31,7 @@ interface CheckpointTriggerProps extends Omit<
 // line here holds a button. The line itself is decorative.
 function CheckpointRoot({ sx: overrideSx, children, ...props }: CheckpointRootProps) {
   return (
-    <div
-      role="group"
-      aria-label="Checkpoint"
-      {...props}
-      className={cx(props, styles.root, overrideSx)}
-    >
+    <div role="group" aria-label="Checkpoint" {...props} {...cx(props, styles.root, overrideSx)}>
       {children}
       <Separator spacing="none" sx={styles.line} />
     </div>
@@ -45,7 +40,7 @@ function CheckpointRoot({ sx: overrideSx, children, ...props }: CheckpointRootPr
 
 function CheckpointIcon({ sx: overrideSx, children, ...props }: CheckpointPartProps) {
   return (
-    <span aria-hidden="true" {...props} className={cx(props, styles.icon, overrideSx)}>
+    <span aria-hidden="true" {...props} {...cx(props, styles.icon, overrideSx)}>
       {children ?? (
         <svg
           viewBox="0 0 24 24"
@@ -81,7 +76,7 @@ function CheckpointTrigger({
 }
 
 function CheckpointLabel({ sx: overrideSx, ...props }: CheckpointPartProps) {
-  return <span {...props} className={cx(props, styles.label, overrideSx)} />;
+  return <span {...props} {...cx(props, styles.label, overrideSx)} />;
 }
 
 export const Checkpoint = {
