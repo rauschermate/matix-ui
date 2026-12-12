@@ -1,7 +1,11 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import Link from 'next/link';
 import { CodeBlock } from '@/components/code-block';
+import { ComponentPreview } from '@/components/component-preview';
 import { Separator } from '@matixui/components/separator';
 import { Table } from '@matixui/components/table';
+import { StreamedCodeDemo } from './streamed-code-demo';
 
 export const metadata = {
   title: 'AI chat — matix/ui',
@@ -228,6 +232,7 @@ export async function POST(request: Request) {
 const markdownExample = `// markdown.tsx
 import ReactMarkdown from 'react-markdown';
 import { CodeBlock } from '@matixui/components/code-block';
+import { HighlightedCode } from './highlighted-code';
 
 export function Markdown({ children }: { children: string }) {
   return (
@@ -247,7 +252,7 @@ export function Markdown({ children }: { children: string }) {
                   <CodeBlock.CopyButton />
                 </CodeBlock.Actions>
               </CodeBlock.Header>
-              <CodeBlock.Content>{code}</CodeBlock.Content>
+              <HighlightedCode code={code} lang={language} />
             </CodeBlock.Root>
           );
         },
@@ -258,17 +263,10 @@ export function Markdown({ children }: { children: string }) {
   );
 }`;
 
-const highlightExample = `<CodeBlock.Content>
-  {lines.map((tokens, index) => (
-    <CodeBlock.Line key={index}>
-      {tokens.map((token, i) => (
-        <span key={i} {...stylex.props(syntax[token.kind])}>
-          {token.text}
-        </span>
-      ))}
-    </CodeBlock.Line>
-  ))}
-</CodeBlock.Content>`;
+const highlightExample = readFileSync(
+  join(process.cwd(), 'src/app/guides/ai-chat/highlighted-code.tsx'),
+  'utf8',
+);
 
 const modelExample = `import { ChevronDown } from 'lucide-react';
 import { Button } from '@matixui/components/button';
@@ -466,12 +464,37 @@ export default function AiChatGuidePage() {
             For a long reply, split the text into blocks and memoize the blocks that are complete.
           </li>
         </ul>
+        <h3 className="md-h3">Syntax colors</h3>
         <p className="md-p">
-          {ic('CodeBlock')} has no syntax highlighter. To add colors, run a highlighter of your
-          choice, and pass one {ic('CodeBlock.Line')} for each line, with the colored spans as
-          children:
+          {ic('CodeBlock')} has no syntax highlighter. A reply streams into a client component, so
+          the highlighter must run in the browser. The Markdown example above imports{' '}
+          {ic('HighlightedCode')}. It uses Shiki ({ic('bun add shiki')}), and the Code tab below
+          shows the full file:
         </p>
-        <CodeBlock lang="tsx">{highlightExample}</CodeBlock>
+        <ul className="md-ul">
+          <li className="md-li">
+            The first code block loads Shiki, with two themes and a small set of languages. The page
+            bundle does not include it. Add the languages that your model writes.
+          </li>
+          <li className="md-li">
+            Until Shiki loads, the block shows the code with no colors. A language that is not in
+            the set stays without colors.
+          </li>
+          <li className="md-li">
+            Each token gets a {ic('light-dark()')} color. {ic('CodeBlock.Root')} sets the{' '}
+            {ic('color-scheme')} that picks the light or the dark color. It follows a forced
+            appearance ({ic('class="dark"')} or {ic('data-appearance="dark"')} with{' '}
+            {ic('@matixui/tokens/appearance.css')}), and the OS setting when no appearance is
+            forced. You need no CSS rule.
+          </li>
+          <li className="md-li">
+            The colors come from the highlighter at run time, so each span takes them in{' '}
+            {ic('style')}.
+          </li>
+        </ul>
+        <ComponentPreview code={highlightExample}>
+          <StreamedCodeDemo />
+        </ComponentPreview>
 
         <Separator spacing="xl" />
 
