@@ -25,8 +25,8 @@ const RAIL = `calc(2 * (${String(spacing['2'])} + ${String(spacing['2.5'])}) + $
 const COMPACT = '176px';
 const FULL = '264px';
 
-const HOVER_BG = `color-mix(in oklab, ${String(colors.fgBase)} 6%, transparent)`;
-const ACTIVE_BG = `color-mix(in oklab, ${String(colors.fgBase)} 9%, transparent)`;
+const HOVER_BG = `color-mix(in oklab, ${String(colors.fgBase)} 5%, transparent)`;
+const ACTIVE_BG = `color-mix(in oklab, ${String(colors.fgBase)} 10%, transparent)`;
 
 export const styles = stylex.create({
   root: {
