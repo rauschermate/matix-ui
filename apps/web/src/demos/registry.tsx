@@ -424,6 +424,10 @@ import {
   SubagentLiveCode,
   SubagentWithToolsCode,
 } from './subagent.code';
+// ── Sidebar ─────────────────────────────────────────────────────────────────
+import { SidebarControlled, SidebarDefault, SidebarWidths } from './sidebar';
+import { SidebarControlledCode, SidebarDefaultCode, SidebarWidthsCode } from './sidebar.code';
+
 // ── Task ────────────────────────────────────────────────────────────────────
 import { TaskDefault, TaskError, TaskStates } from './task';
 import { TaskDefaultCode, TaskErrorCode, TaskStatesCode } from './task.code';
@@ -1176,6 +1180,16 @@ export const demoRegistry: Record<string, Demo[]> = {
       code: SubagentWithToolsCode,
     },
     { name: 'error', title: 'Error', component: SubagentError, code: SubagentErrorCode },
+  ],
+  sidebar: [
+    { name: 'default', title: 'Usage', component: SidebarDefault, code: SidebarDefaultCode },
+    { name: 'widths', title: 'Widths', component: SidebarWidths, code: SidebarWidthsCode },
+    {
+      name: 'controlled',
+      title: 'Controlled',
+      component: SidebarControlled,
+      code: SidebarControlledCode,
+    },
   ],
   task: [
     { name: 'default', title: 'Usage', component: TaskDefault, code: TaskDefaultCode },
