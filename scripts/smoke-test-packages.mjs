@@ -78,6 +78,74 @@ async function assertBundledCss(directory, label) {
   );
 }
 
+const setupDoc = path.join(repoRoot, 'skills/matix-migrate/references/01-setup-stylex.md');
+const appCanvas = '#fdf4e7';
+
+async function documentedConfig(file) {
+  const doc = await readFile(setupDoc, 'utf8');
+  const name = file.replaceAll('.', '\\.');
+  const block = doc.match(new RegExp(`^\`${name}\`[\\s\\S]*?\`\`\`js\\n([\\s\\S]*?)\`\`\``, 'm'));
+  assert(block, `01-setup-stylex.md has no ${file} block`);
+  return block[1];
+}
+
+// The Next.js setup from 01-setup-stylex.md, with a theme file of the app's own that
+// the layout imports through `@/`. Under Turbopack that import fails if the config
+// takes its root from __dirname. The app has its own package.json because
+// babel.config.js is CommonJS and the consumer is `"type": "module"`.
+async function writeNextStylexApp(appRoot) {
+  await mkdir(path.join(appRoot, 'src/app'), { recursive: true });
+  await mkdir(path.join(appRoot, 'src/theme'), { recursive: true });
+  await writeJson(path.join(appRoot, 'package.json'), { name: 'next-stylex', private: true });
+  await writeJson(path.join(appRoot, 'tsconfig.json'), {
+    compilerOptions: {
+      target: 'ES2022',
+      lib: ['dom', 'dom.iterable', 'esnext'],
+      strict: true,
+      noEmit: true,
+      esModuleInterop: true,
+      module: 'esnext',
+      moduleResolution: 'bundler',
+      resolveJsonModule: true,
+      isolatedModules: true,
+      jsx: 'react-jsx',
+      plugins: [{ name: 'next' }],
+      paths: { '@/*': ['./src/*'] },
+    },
+    include: ['next-env.d.ts', 'src/**/*.ts', 'src/**/*.tsx'],
+  });
+  await writeFile(path.join(appRoot, 'next.config.mjs'), `export default { output: 'export' };\n`);
+  await writeFile(path.join(appRoot, 'babel.config.js'), await documentedConfig('babel.config.js'));
+  await writeFile(
+    path.join(appRoot, 'postcss.config.mjs'),
+    await documentedConfig('postcss.config.mjs'),
+  );
+  await writeFile(path.join(appRoot, 'src/app/globals.css'), '@stylex;\n');
+  await writeFile(
+    path.join(appRoot, 'src/theme/brand.stylex.ts'),
+    `import * as stylex from '@stylexjs/stylex';\n\nexport const brand = stylex.defineVars({ canvas: '${appCanvas}' });\n`,
+  );
+  await writeFile(
+    path.join(appRoot, 'src/app/layout.tsx'),
+    `import * as stylex from '@stylexjs/stylex';\nimport type { ReactNode } from 'react';\nimport { brand } from '@/theme/brand.stylex';\nimport '@matixui/components/globals.css';\nimport './globals.css';\n\nconst styles = stylex.create({ body: { backgroundColor: brand.canvas } });\n\nexport default function Layout({ children }: { children: ReactNode }) {\n  return <html><body {...stylex.props(styles.body)}>{children}</body></html>;\n}\n`,
+  );
+  await writeFile(
+    path.join(appRoot, 'src/app/page.tsx'),
+    `import { Button } from '@matixui/components/button';\n\nexport default function Page() {\n  return <Button>Continue</Button>;\n}\n`,
+  );
+}
+
+async function assertAppTheme(directory) {
+  const files = await cssFiles(directory);
+  const css = (await Promise.all(files.map((file) => readFile(file, 'utf8')))).join('\n');
+  const variable = css.match(new RegExp(`(--x[0-9a-z]+):${appCanvas}`))?.[1];
+  assert(variable, 'Next.js with StyleX did not emit the app theme from brand.stylex.ts');
+  assert(
+    css.includes(`background-color:var(${variable})`),
+    'Next.js with StyleX: no app style uses the app theme variable',
+  );
+}
+
 const tempRoot = await mkdtemp(path.join(os.tmpdir(), `matix-packages-react-${reactMajor}-`));
 const tarballDirectory = path.join(tempRoot, 'tarballs');
 const consumer = path.join(tempRoot, 'consumer');
@@ -122,7 +190,14 @@ try {
     typescript: '5.9.3',
     vite: '7.3.2',
   };
-  if (framework === 'all') dependencies.next = '16.2.4';
+  if (framework === 'all') {
+    Object.assign(dependencies, {
+      next: '16.2.4',
+      '@stylexjs/postcss-plugin': '0.19.2',
+      autoprefixer: '10.7.1',
+      postcss: '8.5.32',
+    });
+  }
 
   await writeJson(path.join(consumer, 'package.json'), {
     name: 'matix-packed-consumer',
@@ -209,6 +284,13 @@ try {
   if (framework === 'all') {
     await run('npm', ['run', 'build:next'], consumer);
     await assertBundledCss(path.join(consumer, '.next/static'), 'Next.js');
+
+    // Written after the first build: that build type-checks every .tsx file below it.
+    const nextStylex = path.join(consumer, 'next-stylex');
+    await writeNextStylexApp(nextStylex);
+    await run(path.join(consumer, 'node_modules/.bin/next'), ['build'], nextStylex);
+    await assertBundledCss(path.join(nextStylex, '.next/static'), 'Next.js with StyleX');
+    await assertAppTheme(path.join(nextStylex, '.next/static'));
   }
 
   console.log(`Packed ${framework} consumer passed with React ${reactMajor}.`);
