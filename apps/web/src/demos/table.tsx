@@ -71,6 +71,37 @@ export function TableDefault() {
   );
 }
 
+export function TableDense() {
+  return (
+    <div {...stylex.props(layout.wFull, layout.maxW600)}>
+      <Table size="sm">
+        <Table.Head>
+          <Table.Row>
+            <Table.Header>Invoice</Table.Header>
+            <Table.Header>Status</Table.Header>
+            <Table.Header>Method</Table.Header>
+            <Table.Header>
+              <span {...stylex.props(layout.block, layout.text_right)}>Amount</span>
+            </Table.Header>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          {INVOICES.map((row) => (
+            <Table.Row key={row.invoice}>
+              <Table.Cell>{row.invoice}</Table.Cell>
+              <Table.Cell>{row.status}</Table.Cell>
+              <Table.Cell>{row.method}</Table.Cell>
+              <Table.Cell>
+                <span {...stylex.props(layout.block, layout.text_right)}>{row.amount}</span>
+              </Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    </div>
+  );
+}
+
 export function TableSortableHeaders() {
   const [sort, setSort] = useState<{ key: keyof Row; dir: 'asc' | 'desc' }>({
     key: 'invoice',

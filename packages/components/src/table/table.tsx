@@ -19,6 +19,8 @@ interface TableProps
   /** Draw a border and surface around the scroll container. Defaults to `true`. */
   contained?: boolean;
   caption?: ReactNode;
+  /** `sm` tightens the cell padding for dense lists. Defaults to `md`. */
+  size?: 'sm' | 'md';
   /**
    * Suppresses text selection so a drag across rows selects rows instead of
    * text. `useRowSelection().getTableProps()` sets this for you.
@@ -29,6 +31,7 @@ interface TableProps
 export function Table({
   contained = true,
   caption,
+  size = 'md',
   selectable = false,
   sx: overrideSx,
   children,
@@ -38,7 +41,13 @@ export function Table({
     <div {...stylex.props(styles.scroll, contained && styles.contained)}>
       <table
         {...props}
-        className={cx(props, styles.table, selectable && styles.tableSelectable, overrideSx)}
+        className={cx(
+          props,
+          styles.table,
+          size === 'sm' && styles.tableSm,
+          selectable && styles.tableSelectable,
+          overrideSx,
+        )}
       >
         {caption != null && <caption {...stylex.props(styles.caption)}>{caption}</caption>}
         {children}

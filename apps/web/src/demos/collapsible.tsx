@@ -25,3 +25,21 @@ export function CollapsibleDefault() {
     </div>
   );
 }
+
+export function CollapsibleIndicator() {
+  return (
+    <div {...stylex.props(layout.wFull, layout.maxW320)}>
+      <Collapsible.Root>
+        <Collapsible.Trigger indicator sx={styles.sectionTrigger}>
+          Projects
+        </Collapsible.Trigger>
+        <Collapsible.Panel>
+          <div {...stylex.props(styles.sectionList)}>
+            <div {...stylex.props(styles.item, styles.itemGap)}>Website relaunch</div>
+            <div {...stylex.props(styles.item)}>Mobile app</div>
+          </div>
+        </Collapsible.Panel>
+      </Collapsible.Root>
+    </div>
+  );
+}

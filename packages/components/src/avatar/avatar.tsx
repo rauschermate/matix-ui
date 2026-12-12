@@ -8,7 +8,7 @@ import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-type AvatarSize = 'sm' | 'md' | 'lg';
+type AvatarSize = '2xs' | 'xs' | 'sm' | 'md' | 'lg';
 
 interface AvatarProps extends Omit<
   HTMLAttributes<HTMLSpanElement>,
@@ -24,6 +24,7 @@ interface AvatarProps extends Omit<
   alt?: string;
   /** Fallback content displayed when no image is available (initials or icon) */
   fallback?: React.ReactNode;
+  /** `2xs` 16px, `xs` 20px, `sm` 32px, `md` 40px, `lg` 48px. */
   size?: AvatarSize;
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;

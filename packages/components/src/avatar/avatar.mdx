@@ -37,25 +37,14 @@ When the image fails to load or no `src` is provided, Avatar displays the `fallb
 
 ## Sizes
 
+`size` takes `2xs` (16px), `xs` (20px), `sm` (32px), `md` (40px, the default), or `lg` (48px). Use `2xs` and `xs` in dense lists and table rows. The fallback initials scale with the size.
+
 ```tsx live
-<Avatar
-  size="sm"
-  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-  alt="Mate Rauscher"
-  fallback="MR"
-/>
-<Avatar
-  size="md"
-  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-  alt="Mate Rauscher"
-  fallback="MR"
-/>
-<Avatar
-  size="lg"
-  src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-  alt="Mate Rauscher"
-  fallback="MR"
-/>
+<Avatar size="2xs" fallback="AK" />
+<Avatar size="xs" fallback="AK" />
+<Avatar size="sm" fallback="AK" />
+<Avatar size="md" fallback="AK" />
+<Avatar size="lg" fallback="AK" />
 ```
 
 ## Custom Styles
@@ -90,14 +79,14 @@ const styles = stylex.create({
 
 ## API Reference
 
-| Prop         | Type                   | Default | Description                                                   |
-| ------------ | ---------------------- | ------- | ------------------------------------------------------------- |
-| `src`        | `string`               | —       | Image source URL                                              |
-| `alt`        | `string`               | —       | Accessible name; omit it to make the avatar decorative        |
-| `fallback`   | `ReactNode`            | —       | Content shown when the image fails to load (usually initials) |
-| `size`       | `'sm' \| 'md' \| 'lg'` | `'md'`  | Avatar size                                                   |
-| `sx`         | `StyleXStyles`         | —       | StyleX style override                                         |
-| `fallbackSx` | `StyleXStyles`         | —       | StyleX style override for the fallback layer (colors, font)   |
+| Prop         | Type                                    | Default | Description                                                   |
+| ------------ | --------------------------------------- | ------- | ------------------------------------------------------------- |
+| `src`        | `string`                                | —       | Image source URL                                              |
+| `alt`        | `string`                                | —       | Accessible name; omit it to make the avatar decorative        |
+| `fallback`   | `ReactNode`                             | —       | Content shown when the image fails to load (usually initials) |
+| `size`       | `'2xs' \| 'xs' \| 'sm' \| 'md' \| 'lg'` | `'md'`  | Avatar size: 16, 20, 32, 40, or 48px                          |
+| `sx`         | `StyleXStyles`                          | —       | StyleX style override                                         |
+| `fallbackSx` | `StyleXStyles`                          | —       | StyleX style override for the fallback layer (colors, font)   |
 
 All other HTML attributes, such as `id` and `aria-*`, go to the root element.
 

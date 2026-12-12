@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, it, expect } from 'vitest';
 import * as stylex from '@stylexjs/stylex';
+import { spacing } from '@matixui/tokens/spacing.stylex';
 import { Table } from './table';
 import { atomicClass } from '../test-utils';
 
@@ -9,6 +10,9 @@ const probe = stylex.create({
   relative: { position: 'relative' },
   scrollX: { overflowX: 'auto' },
   bandedCase: { '--mtx-table-header-case': 'uppercase' },
+  denseCell: { '--mtx-table-cell-padding-block': spacing['1.5'] },
+  denseInline: { '--mtx-table-cell-padding-inline': spacing['3'] },
+  denseHeader: { '--mtx-table-header-padding-block': spacing['1.5'] },
 });
 
 function SampleTable() {
@@ -162,5 +166,26 @@ describe('Table', () => {
       </Table>,
     );
     expect(screen.getByRole('table').parentElement).toHaveClass(atomicClass(probe.relative));
+  });
+
+  it('sets the dense cell padding on the table with size="sm"', () => {
+    render(
+      <Table size="sm">
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Data</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>,
+    );
+    const table = screen.getByRole('table');
+    expect(table).toHaveClass(atomicClass(probe.denseCell));
+    expect(table).toHaveClass(atomicClass(probe.denseInline));
+    expect(table).toHaveClass(atomicClass(probe.denseHeader));
+  });
+
+  it('keeps the default padding without size', () => {
+    render(<SampleTable />);
+    expect(screen.getByRole('table')).not.toHaveClass(atomicClass(probe.denseCell));
   });
 });

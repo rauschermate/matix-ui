@@ -9,9 +9,11 @@ export const AvatarDefaultCode = `import { Avatar } from '@matixui/components/av
 
 export const AvatarSizesCode = `import { Avatar } from '@matixui/components/avatar';
 
-<Avatar size="sm" src="..." alt="Mate Rauscher" fallback="MR" />
-<Avatar size="md" src="..." alt="Alex Kim" fallback="AK" />
-<Avatar size="lg" src="..." alt="Maya Patel" fallback="MP" />`;
+<Avatar size="2xs" fallback="AK" />
+<Avatar size="xs" fallback="AK" />
+<Avatar size="sm" fallback="AK" />
+<Avatar size="md" fallback="AK" />
+<Avatar size="lg" fallback="AK" />`;
 
 export const AvatarCustomFallbackCode = `import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';

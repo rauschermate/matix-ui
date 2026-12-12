@@ -52,6 +52,22 @@ export const styles = stylex.create({
   panel: {
     overflow: 'hidden',
   },
+
+  // The auto margin pins the icon to the end when `sx` widens the trigger.
+  icon: {
+    display: 'inline-flex',
+    flexShrink: 0,
+    marginInlineStart: 'auto',
+    fontSize: '16px',
+    transition: `transform ${motion.durationNormal} ${motion.easingDefault}`,
+    '@media (prefers-reduced-motion: reduce)': {
+      transitionDuration: '0s',
+    },
+  },
+
+  iconOpen: {
+    transform: 'rotate(180deg)',
+  },
 });
 
 export const overlayAnimations = stylex.create({

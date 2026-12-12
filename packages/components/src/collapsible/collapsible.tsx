@@ -1,9 +1,12 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { Collapsible as CollapsiblePrimitive } from '@base-ui/react/collapsible';
+import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matixui/core';
 import { animationStyles } from '@matixui/core/animation/styles';
+import { ChevronDownIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './collapsible.styles';
 import { cx } from '../_utils/cx';
 
@@ -14,6 +17,16 @@ interface CollapsibleRootProps extends Omit<CollapsiblePrimitive.Root.Props, 'cl
 }
 
 interface CollapsibleTriggerProps extends Omit<CollapsiblePrimitive.Trigger.Props, 'className'> {
+  /**
+   * Draws a chevron after the label that turns over while the panel is open.
+   * Off by default. Ignored with `render`.
+   */
+  indicator?: boolean;
+  /**
+   * Replaces the built-in icons and turns the indicator on. Pass elements from your icon
+   * library, with a size of `1em`.
+   */
+  icons?: { indicator?: ReactNode };
   sx?: StyleXStyles;
 }
 
@@ -31,12 +44,33 @@ function CollapsibleRoot({ sx: overrideSx, ...props }: CollapsibleRootProps) {
 // `render={<Button />}` the Button must own the look, so the trigger passes
 // only `sx`. Both sets of rules carry the same id boost, so a merge would let
 // stylesheet order pick the winner for each property.
-function CollapsibleTrigger({ sx: overrideSx, ...props }: CollapsibleTriggerProps) {
+function CollapsibleTrigger({
+  sx: overrideSx,
+  indicator = false,
+  icons,
+  ...props
+}: CollapsibleTriggerProps) {
   if (props.render !== undefined) {
     return <CollapsiblePrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
   }
+  const showIndicator = indicator || icons?.indicator != null;
   return (
     <CollapsiblePrimitive.Trigger
+      render={
+        showIndicator
+          ? (renderProps, state) => (
+              <button {...renderProps}>
+                {renderProps.children}
+                <span
+                  data-collapsible-icon
+                  {...stylex.props(styles.icon, state.open && styles.iconOpen)}
+                >
+                  {icons?.indicator ?? <ChevronDownIcon />}
+                </span>
+              </button>
+            )
+          : undefined
+      }
       {...props}
       className={(state) =>
         cx(

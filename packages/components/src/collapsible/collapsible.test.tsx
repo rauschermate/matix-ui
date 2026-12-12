@@ -75,4 +75,56 @@ describe('Collapsible', () => {
       expect(screen.getByText('Hidden content that expands')).toBeDefined();
     });
   });
+
+  it('draws no indicator by default', () => {
+    render(<BasicCollapsible />);
+    const trigger = screen.getByRole('button', { name: 'Toggle section' });
+    expect(trigger.querySelector('[data-collapsible-icon]')).toBeNull();
+  });
+
+  it('turns the indicator over while the panel is open', async () => {
+    const user = userEvent.setup();
+    render(
+      <Collapsible.Root>
+        <Collapsible.Trigger indicator>Toggle section</Collapsible.Trigger>
+        <Collapsible.Panel>Body</Collapsible.Panel>
+      </Collapsible.Root>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Toggle section' });
+    const icon = trigger.querySelector('[data-collapsible-icon]') as Element;
+    expect(icon.getAttribute('class')).not.toContain('iconOpen');
+    await user.click(trigger);
+    await waitFor(() => {
+      expect(icon.getAttribute('class')).toContain('iconOpen');
+    });
+    await user.click(trigger);
+    await waitFor(() => {
+      expect(icon.getAttribute('class')).not.toContain('iconOpen');
+    });
+  });
+
+  it('draws a custom indicator from icons', () => {
+    render(
+      <Collapsible.Root defaultOpen>
+        <Collapsible.Trigger icons={{ indicator: <svg data-testid="caret" /> }}>
+          Toggle section
+        </Collapsible.Trigger>
+        <Collapsible.Panel>Body</Collapsible.Panel>
+      </Collapsible.Root>,
+    );
+    const icon = screen.getByTestId('caret').parentElement as Element;
+    expect(icon.hasAttribute('data-collapsible-icon')).toBe(true);
+    expect(icon.getAttribute('class')).toContain('iconOpen');
+  });
+
+  it('keeps the trigger name and adds no violations with the indicator', async () => {
+    const { container } = render(
+      <Collapsible.Root>
+        <Collapsible.Trigger indicator>Toggle section</Collapsible.Trigger>
+        <Collapsible.Panel>Body</Collapsible.Panel>
+      </Collapsible.Root>,
+    );
+    expect(screen.getByRole('button', { name: 'Toggle section' })).toBeDefined();
+    expect(await axe(container)).toHaveNoViolations();
+  });
 });
