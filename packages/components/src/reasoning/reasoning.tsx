@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useMemo } from 'react';
+import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { Collapsible } from '../collapsible/collapsible';
@@ -18,7 +18,10 @@ type CollapsiblePanelProps = ComponentProps<typeof Collapsible.Panel>;
 interface ReasoningRootProps extends TraceCollapsibleProps {
   /** The model is thinking. The panel opens, and the title shimmers. */
   streaming?: boolean;
-  /** How long the model thought, in seconds. The title shows it after the stream. */
+  /**
+   * How long the model thought, in seconds. The title shows it after the stream.
+   * Without it, the root times each stream that it sees start.
+   */
   duration?: number;
 }
 
@@ -69,6 +72,24 @@ interface ReasoningState {
 
 const ReasoningContext = createContext<ReasoningState>({ streaming: false });
 
+// A stream that was already over at mount has no start time, so it gets no measure.
+function useMeasuredSeconds(streaming: boolean) {
+  const [seconds, setSeconds] = useState<number>();
+  const startedAt = useRef<number>(null);
+
+  useEffect(() => {
+    if (streaming) {
+      startedAt.current = Date.now();
+      setSeconds(undefined);
+    } else if (startedAt.current != null) {
+      setSeconds((Date.now() - startedAt.current) / 1000);
+      startedAt.current = null;
+    }
+  }, [streaming]);
+
+  return seconds;
+}
+
 // ── Sub-components ──────────────────────────────────────────────────
 
 function ReasoningRoot({
@@ -80,7 +101,9 @@ function ReasoningRoot({
   ...props
 }: ReasoningRootProps) {
   const [autoOpen, setOpen] = useAutoOpen(streaming, defaultOpen);
-  const state = useMemo(() => ({ streaming, duration }), [streaming, duration]);
+  const measured = useMeasuredSeconds(streaming);
+  const shown = duration ?? measured;
+  const state = useMemo(() => ({ streaming, duration: shown }), [streaming, shown]);
 
   return (
     <ReasoningContext.Provider value={state}>

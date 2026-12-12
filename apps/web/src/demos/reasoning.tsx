@@ -26,11 +26,9 @@ function useScriptedStream(text: string, interval = 55) {
   const words = tokens(text);
   const [shown, setShown] = useState(words.length);
   const [streaming, setStreaming] = useState(false);
-  const [duration, setDuration] = useState<number | undefined>(4);
 
   useEffect(() => {
     if (!streaming) return;
-    const started = Date.now();
     let count = 0;
     const timer = setInterval(() => {
       count += 1;
@@ -38,7 +36,6 @@ function useScriptedStream(text: string, interval = 55) {
       if (count >= words.length) {
         clearInterval(timer);
         setStreaming(false);
-        setDuration((Date.now() - started) / 1000);
       }
     }, interval);
     return () => clearInterval(timer);
@@ -46,11 +43,10 @@ function useScriptedStream(text: string, interval = 55) {
 
   const start = () => {
     setShown(0);
-    setDuration(undefined);
     setStreaming(true);
   };
 
-  return { text: words.slice(0, shown).join(''), streaming, duration, start };
+  return { text: words.slice(0, shown).join(''), streaming, start };
 }
 
 function RunButton({ streaming, onClick }: { streaming: boolean; onClick: () => void }) {
@@ -67,7 +63,7 @@ export function ReasoningDefault() {
   const stream = useScriptedStream(THOUGHT);
   return (
     <div {...stylex.props(frame, layout.flex, layout.col, layout.gap4)}>
-      <Reasoning.Root streaming={stream.streaming} duration={stream.duration}>
+      <Reasoning.Root streaming={stream.streaming}>
         <Reasoning.Trigger />
         <Reasoning.Content>{stream.text}</Reasoning.Content>
       </Reasoning.Root>
@@ -99,7 +95,7 @@ export function ReasoningMaxHeight() {
   const stream = useScriptedStream(LONG_THOUGHT, 25);
   return (
     <div {...stylex.props(frame, layout.flex, layout.col, layout.gap4)}>
-      <Reasoning.Root streaming={stream.streaming} duration={stream.duration}>
+      <Reasoning.Root streaming={stream.streaming}>
         <Reasoning.Trigger />
         <Reasoning.Content maxHeight={160}>{stream.text}</Reasoning.Content>
       </Reasoning.Root>

@@ -429,9 +429,9 @@ export default function AiChatGuidePage() {
         <CodeBlock lang="ts">{serverExample}</CodeBlock>
         <ul className="md-ul">
           <li className="md-li">
-            A reasoning part has no duration. To show &ldquo;Thought for 4 seconds&rdquo;, measure
-            the time from the first reasoning text to the first answer text, and pass it as{' '}
-            {ic('duration')}.
+            A reasoning part has no duration. {ic('Reasoning.Root')} measures it from the moment{' '}
+            {ic('streaming')} turns on. For a reloaded chat, pass {ic('duration')} yourself, or the
+            title says &ldquo;Thought&rdquo;.
           </li>
           <li className="md-li">
             For an approval, render a {ic('Confirmation')} when the tool state is{' '}
