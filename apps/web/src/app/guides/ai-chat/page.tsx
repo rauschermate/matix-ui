@@ -317,6 +317,71 @@ function ModelMenu({ value, onChange }: { value: string; onChange: (id: string) 
   <PromptInput.Submit onStop={stop} />
 </PromptInput.Toolbar>`;
 
+const filesExample = `import { useState } from 'react';
+import { useChat } from '@ai-sdk/react';
+import { DefaultChatTransport, type FileUIPart } from 'ai';
+import { PromptInput } from '@matixui/components/prompt-input';
+
+function readAsDataUrl(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+function toFileParts(files: File[]): Promise<FileUIPart[]> {
+  return Promise.all(
+    files.map(async (file) => ({
+      type: 'file' as const,
+      mediaType: file.type || 'application/octet-stream',
+      filename: file.name,
+      url: await readAsDataUrl(file),
+    })),
+  );
+}
+
+export function Composer() {
+  const { sendMessage, status, stop } = useChat({
+    transport: new DefaultChatTransport({ api: '/api/chat' }),
+  });
+  const [files, setFiles] = useState<File[]>([]);
+
+  return (
+    <PromptInput.Root
+      status={status}
+      onFiles={(added) => setFiles((current) => [...current, ...added])}
+      onSubmit={async ({ text }, event) => {
+        const form = event.currentTarget;
+        const parts = await toFileParts(files);
+        void sendMessage({ text, files: parts });
+        setFiles([]);
+        form.reset();
+      }}
+    >
+      {files.length > 0 && (
+        <PromptInput.Attachments>
+          {files.map((file, index) => (
+            <PromptInput.Attachment
+              key={file.name + index}
+              name={file.name}
+              onRemove={() => setFiles((current) => current.filter((item) => item !== file))}
+            />
+          ))}
+        </PromptInput.Attachments>
+      )}
+      <PromptInput.Textarea placeholder="Ask anything" />
+      <PromptInput.Toolbar>
+        <PromptInput.Tools>
+          <PromptInput.AttachButton multiple />
+        </PromptInput.Tools>
+        <PromptInput.Submit onStop={() => void stop()} />
+      </PromptInput.Toolbar>
+    </PromptInput.Root>
+  );
+}`;
+
 const ic = (text: string) => <code className="md-inline-code">{text}</code>;
 
 export default function AiChatGuidePage() {
@@ -442,10 +507,22 @@ export default function AiChatGuidePage() {
             it from {ic('message.metadata')}.
           </li>
           <li className="md-li">
-            For files, keep the files from {ic('onFiles')} in state, show them as{' '}
-            {ic('PromptInput.Attachment')} chips, and send them with the text.
+            For files, see <Link href="#send-files">Send files</Link> below.
           </li>
         </ul>
+
+        <h3 className="md-h3" id="send-files">
+          Send files
+        </h3>
+        <p className="md-p">
+          {ic('onFiles')} gives a {ic('File[]')}. Keep the files in state, and show them as{' '}
+          {ic('PromptInput.Attachment')} chips. On submit, turn each file into a {ic('FileUIPart')}{' '}
+          with a data URL, and pass the list as {ic('files')} to {ic('sendMessage')}. The function
+          takes a {ic('FileList')} or a {ic('FileUIPart[]')}, not a {ic('File[]')}. The route reads
+          the files from the message parts, and {ic('convertToModelMessages')} passes them to the
+          model.
+        </p>
+        <CodeBlock lang="tsx">{filesExample}</CodeBlock>
 
         <Separator spacing="xl" />
 
