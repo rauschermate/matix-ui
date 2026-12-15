@@ -5,6 +5,8 @@ import { radii } from '@matixui/tokens/radii.stylex';
 import { fontFamily, fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
 
 const ACTION = spacing['6'];
+// A button has its own font metrics, so its 1lh differs from the header line.
+const HEADER_LINE = `calc(${String(fontSize.sm)} * ${String(lineHeight.normal)})`;
 
 export const styles = stylex.create({
   // The copy button sits next to the header, not in it: a button in a button is not valid.
@@ -43,7 +45,7 @@ export const styles = stylex.create({
     gridRow: '1',
     width: ACTION,
     height: ACTION,
-    marginBlock: `calc((1lh - ${String(ACTION)}) / 2)`,
+    marginBlock: `calc((${HEADER_LINE} - ${String(ACTION)}) / 2)`,
     fontSize: spacing['3.5'],
   },
 
