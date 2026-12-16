@@ -172,7 +172,7 @@ function TerminalHeader({ labels, icon, sx: overrideSx, children, ...props }: Te
 
 function TerminalTitle({ prompt = '$', sx: overrideSx, children, ...props }: TerminalTitleProps) {
   return (
-    <code {...props} className={cx(props, styles.title, overrideSx)}>
+    <code {...props} {...cx(props, styles.title, overrideSx)}>
       <span aria-hidden="true" {...stylex.props(styles.prompt)}>
         {prompt}
       </span>
@@ -184,14 +184,14 @@ function TerminalTitle({ prompt = '$', sx: overrideSx, children, ...props }: Ter
 function TerminalStatus({ sx: overrideSx, children, ...props }: TerminalPartProps) {
   const { text } = useContext(TerminalContext);
   return (
-    <span aria-hidden="true" {...props} className={cx(props, styles.status, overrideSx)}>
+    <span aria-hidden="true" {...props} {...cx(props, styles.status, overrideSx)}>
       {children ?? text}
     </span>
   );
 }
 
 function TerminalActions({ sx: overrideSx, ...props }: TerminalPartProps) {
-  return <div {...props} className={cx(props, styles.actions, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.actions, overrideSx)} />;
 }
 
 function TerminalCopyButton({ labels, sx: overrideSx, ...props }: CopyButtonProps) {

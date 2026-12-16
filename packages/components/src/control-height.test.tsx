@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { fontSize, lineHeight } from '@matixui/tokens/typography.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
+import { Confirmation } from './confirmation';
+import { Trace } from './trace';
 import { Button } from './button';
 import { IconButton } from './icon-button';
 import { Toggle } from './toggle';
@@ -117,5 +119,35 @@ describe('control height', () => {
       </Pagination>,
     );
     expect(heightOf(screen.getByRole('link', { name: '1' }), rules)).toBe(expected('md'));
+  });
+});
+
+describe('first-line icon alignment', () => {
+  const textLine = `calc(${String(fontSize.sm)} * ${String(lineHeight.normal)})`;
+
+  it('sizes both Trace slots to the label line independently of glyph size', async () => {
+    const rules = await stylexRules(styleFile('trace'));
+    render(
+      <Trace.Collapsible>
+        <Trace.Trigger>
+          <Trace.Icon data-testid="status" />
+          <Trace.Title>Read the report</Trace.Title>
+        </Trace.Trigger>
+      </Trace.Collapsible>,
+    );
+    expect(heightOf(screen.getByTestId('status'), rules)).toBe(textLine);
+    expect(heightOf(screen.getByRole('button').lastElementChild!, rules)).toBe(textLine);
+  });
+
+  it('sizes the Confirmation result icon to the message line', async () => {
+    const rules = await stylexRules(styleFile('confirmation'));
+    render(
+      <Confirmation.Root state="approved">
+        <Confirmation.Title>Run it?</Confirmation.Title>
+        <Confirmation.Accepted>Approved</Confirmation.Accepted>
+      </Confirmation.Root>,
+    );
+    const icon = screen.getByText('Approved').previousElementSibling!;
+    expect(heightOf(icon, rules)).toBe(textLine);
   });
 });

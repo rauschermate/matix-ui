@@ -94,7 +94,7 @@ describe('Reasoning titles', () => {
       thought: 'Nachgedacht',
       thoughtFor: (s: number) => `${s} Sekunden nachgedacht`,
     };
-    const { rerender } = render(
+    const { rerender, unmount } = render(
       <Reasoning.Root streaming>
         <Reasoning.Trigger labels={labels} />
       </Reasoning.Root>,
@@ -106,7 +106,8 @@ describe('Reasoning titles', () => {
       </Reasoning.Root>,
     );
     expect(trigger()).toHaveAccessibleName('7 Sekunden nachgedacht');
-    rerender(
+    unmount();
+    render(
       <Reasoning.Root>
         <Reasoning.Trigger labels={labels} />
       </Reasoning.Root>,
@@ -130,6 +131,45 @@ describe('Reasoning titles', () => {
       </Reasoning.Root>,
     );
     expect(screen.getByTestId('brain').parentElement).toHaveAttribute('aria-hidden', 'true');
+  });
+});
+
+describe('Reasoning measured duration', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('measures the stream when there is no `duration`', () => {
+    const { rerender } = render(<Thinking streaming />);
+    act(() => vi.advanceTimersByTime(3000));
+    rerender(<Thinking streaming={false} />);
+    expect(trigger()).toHaveTextContent('Thought for 3 seconds');
+  });
+
+  it('prefers a passed `duration`', () => {
+    const { rerender } = render(<Thinking streaming />);
+    act(() => vi.advanceTimersByTime(3000));
+    rerender(<Thinking streaming={false} duration={9} />);
+    expect(trigger()).toHaveTextContent('Thought for 9 seconds');
+  });
+
+  it('shows "Thought" when it mounts without a stream', () => {
+    render(<Thinking streaming={false} />);
+    expect(trigger()).toHaveTextContent(/^Thought$/);
+  });
+
+  it('measures each new stream', () => {
+    const { rerender } = render(<Thinking streaming />);
+    act(() => vi.advanceTimersByTime(3000));
+    rerender(<Thinking streaming={false} />);
+    rerender(<Thinking streaming />);
+    act(() => vi.advanceTimersByTime(5000));
+    rerender(<Thinking streaming={false} />);
+    expect(trigger()).toHaveTextContent('Thought for 5 seconds');
   });
 });
 

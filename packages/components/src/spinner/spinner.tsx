@@ -40,7 +40,7 @@ export function Spinner({
       role={decorative ? undefined : 'status'}
       aria-hidden={decorative ? true : undefined}
       {...props}
-      className={cx(props, styles.root, styles[size], overrideSx)}
+      {...cx(props, styles.root, styles[size], overrideSx)}
     >
       {!decorative && <span {...stylex.props(styles.label)}>{label}</span>}
       <svg

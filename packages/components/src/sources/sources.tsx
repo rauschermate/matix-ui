@@ -110,14 +110,7 @@ function SourcesSource({
         rel="noreferrer"
         {...props}
         target="_blank"
-        className={cx(
-          props,
-          rowMarker,
-          traceStyles.row,
-          traceStyles.trigger,
-          styles.link,
-          overrideSx,
-        )}
+        {...cx(props, rowMarker, traceStyles.row, traceStyles.trigger, styles.link, overrideSx)}
       >
         <Trace.Icon>{icon ?? glyph(LINK)}</Trace.Icon>
         <Trace.Title sx={styles.title}>{title ?? host}</Trace.Title>

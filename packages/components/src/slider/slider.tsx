@@ -41,7 +41,7 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
     <SliderPrimitive.Root
       ref={ref}
       {...props}
-      className={cx(props, styles.root, isVertical && styles.rootVertical, overrideSx)}
+      {...cx(props, styles.root, isVertical && styles.rootVertical, overrideSx)}
     >
       <SliderPrimitive.Control
         className={stylex.props(styles.control, isVertical && styles.controlVertical).className}

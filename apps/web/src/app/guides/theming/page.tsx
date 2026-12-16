@@ -2,6 +2,7 @@ import { CodeBlock } from '@/components/code-block';
 import { Table } from '@matixui/components/table';
 import { Separator } from '@matixui/components/separator';
 import { AppearanceDemo } from './appearance-demo';
+import { DynamicSxDemo } from './dynamic-sx-demo';
 
 export const metadata = {
   title: 'Theming — matix/ui',
@@ -52,6 +53,16 @@ export default function ThemingPage() {
           <code className="md-inline-code">sx</code> styles. For surrounding application layout, use
           a wrapper or an <code className="md-inline-code">sx</code> layout rule on the component.
         </p>
+
+        <h3 className="md-h3" id="dynamic-values">
+          Dynamic values in sx
+        </h3>
+        <p className="md-p">
+          For a value that you know only at runtime, such as a label color from your data or a
+          measured width, pass a StyleX dynamic style to <code className="md-inline-code">sx</code>.
+          The component puts the class and the inline value on the same element.
+        </p>
+        <DynamicSxDemo />
 
         <Separator spacing="xl" />
 

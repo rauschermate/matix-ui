@@ -218,7 +218,7 @@ function ContextContent({
 function ContextHeader({ sx: overrideSx, children, ...props }: ContextPartProps) {
   const usage = useUsage();
   return (
-    <div {...props} className={cx(props, styles.header, overrideSx)}>
+    <div {...props} {...cx(props, styles.header, overrideSx)}>
       {children ?? (
         <>
           <div {...stylex.props(styles.summary)}>
@@ -245,13 +245,13 @@ function ContextHeader({ sx: overrideSx, children, ...props }: ContextPartProps)
 }
 
 function ContextBody({ sx: overrideSx, ...props }: ContextBodyProps) {
-  return <dl {...props} className={cx(props, styles.body, overrideSx)} />;
+  return <dl {...props} {...cx(props, styles.body, overrideSx)} />;
 }
 
 function ContextUsage({ label, tokens, cost, sx: overrideSx, ...props }: ContextUsageProps) {
   const usage = useUsage();
   return (
-    <div {...props} className={cx(props, styles.usage, overrideSx)}>
+    <div {...props} {...cx(props, styles.usage, overrideSx)}>
       <dt {...stylex.props(styles.label)}>{label}</dt>
       <dd {...stylex.props(styles.value)}>
         <span>{usage.tokens(finite(tokens))}</span>
@@ -270,7 +270,7 @@ function ContextUsage({ label, tokens, cost, sx: overrideSx, ...props }: Context
 }
 
 function ContextFooter({ sx: overrideSx, ...props }: ContextPartProps) {
-  return <div {...props} className={cx(props, styles.footer, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.footer, overrideSx)} />;
 }
 
 // ── Compound export ─────────────────────────────────────────────────
