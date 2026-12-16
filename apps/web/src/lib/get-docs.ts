@@ -124,6 +124,7 @@ const CATEGORY_MAP: Record<string, string> = {
   'scroll-area': 'Navigation',
   breadcrumb: 'Navigation',
   pagination: 'Navigation',
+  sidebar: 'Navigation',
   drawer: 'Overlays',
   calendar: 'Forms',
   'date-picker': 'Forms',

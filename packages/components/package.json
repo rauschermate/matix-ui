@@ -382,6 +382,11 @@
       "import": "./dist/test-results/index.js",
       "default": "./dist/test-results/index.js"
     },
+    "./sidebar": {
+      "types": "./dist/sidebar/index.d.ts",
+      "import": "./dist/sidebar/index.js",
+      "default": "./dist/sidebar/index.js"
+    },
     "./globals.css": "./dist/globals.css"
   },
   "publishConfig": {

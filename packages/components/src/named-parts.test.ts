@@ -35,6 +35,7 @@ import * as queue from './queue';
 import * as terminal from './terminal';
 import * as stackTrace from './stack-trace';
 import * as testResults from './test-results';
+import * as sidebar from './sidebar';
 
 // RSC cannot dot into a client reference, so every part of a "use client"
 // compound needs its own export in both the component entry and the barrel.
@@ -55,6 +56,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['PreviewCard', previewCard],
   ['PromptInput', promptInput],
   ['ScrollArea', scrollArea],
+  ['Sidebar', sidebar],
   ['Suggestion', suggestion],
   ['Tabs', tabs],
   ['Tool', tool],

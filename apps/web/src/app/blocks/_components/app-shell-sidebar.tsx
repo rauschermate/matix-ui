@@ -28,6 +28,7 @@ import { Drawer } from '@matixui/components/drawer';
 import { IconButton } from '@matixui/components/icon-button';
 import { Menu } from '@matixui/components/menu';
 import { Separator } from '@matixui/components/separator';
+import { Sidebar, type SidebarWidth } from '@matixui/components/sidebar';
 import { Table } from '@matixui/components/table';
 import { Tooltip } from '@matixui/components/tooltip';
 import { VisuallyHidden } from '@matixui/components/visually-hidden';
@@ -134,7 +135,7 @@ const thousands = { value: (value: number) => `$${value}k` };
 export function AppShellSidebarBlock() {
   // In a real app, derive the active item from the router, e.g. usePathname().
   const [active, setActive] = useState('dashboard');
-  const [collapsed, setCollapsed] = useState(false);
+  const [width, setWidth] = useState<SidebarWidth>('full');
   const [drawerOpen, setDrawerOpen] = useState(false);
   const sidebarId = useId();
   const current = groups.flatMap((g) => g.items).find((item) => item.id === active);
@@ -146,7 +147,7 @@ export function AppShellSidebarBlock() {
       // Cmd+B is bold in rich-text editors, so leave it to them.
       if (event.target instanceof HTMLElement && event.target.isContentEditable) return;
       event.preventDefault();
-      setCollapsed((value) => !value);
+      setWidth((value) => (value === 'rail' ? 'full' : 'rail'));
     }
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -154,13 +155,9 @@ export function AppShellSidebarBlock() {
 
   return (
     <div {...stylex.props(styles.shell)}>
-      <aside
-        id={sidebarId}
-        aria-label="Sidebar"
-        {...stylex.props(styles.sidebar, collapsed && styles.sidebarCollapsed)}
-      >
-        <SidebarContent collapsed={collapsed} active={active} onNavigate={setActive} />
-      </aside>
+      <Sidebar.Root id={sidebarId} width={width} onWidthChange={setWidth} sx={styles.sidebar}>
+        <SidebarNav rail={width === 'rail'} active={active} onNavigate={setActive} />
+      </Sidebar.Root>
 
       <div {...stylex.props(styles.content)}>
         <header {...stylex.props(styles.topBar)}>
@@ -176,23 +173,25 @@ export function AppShellSidebarBlock() {
                 <VisuallyHidden>
                   <Drawer.Title>Navigation</Drawer.Title>
                 </VisuallyHidden>
-                <SidebarContent
-                  collapsed={false}
-                  active={active}
-                  onNavigate={(id) => {
-                    setActive(id);
-                    setDrawerOpen(false);
-                  }}
-                />
+                <Sidebar.Root resizable={false} sx={styles.drawerSidebar}>
+                  <SidebarNav
+                    rail={false}
+                    active={active}
+                    onNavigate={(id) => {
+                      setActive(id);
+                      setDrawerOpen(false);
+                    }}
+                  />
+                </Sidebar.Root>
               </Drawer.Popup>
             </Drawer.Portal>
           </Drawer.Root>
           <IconButton
             aria-label="Toggle sidebar"
-            aria-expanded={!collapsed}
+            aria-expanded={width !== 'rail'}
             aria-controls={sidebarId}
             aria-keyshortcuts="Meta+B Control+B"
-            onClick={() => setCollapsed((value) => !value)}
+            onClick={() => setWidth((value) => (value === 'rail' ? 'full' : 'rail'))}
             sx={styles.desktopOnly}
           >
             <PanelLeft size={18} aria-hidden="true" />
@@ -323,95 +322,80 @@ function DashboardContent() {
   );
 }
 
-function SidebarContent({
-  collapsed,
+function SidebarNav({
+  rail,
   active,
   onNavigate,
 }: {
-  collapsed: boolean;
+  rail: boolean;
   active: string;
   onNavigate: (id: string) => void;
 }) {
-  const labelId = useId();
-
   return (
-    <div {...stylex.props(styles.sidebarInner)}>
-      <div {...stylex.props(styles.brand, collapsed && styles.brandCollapsed)}>
-        <span {...stylex.props(styles.logoMark)}>
-          <Wind size={16} aria-hidden="true" />
-        </span>
-        {collapsed ? <VisuallyHidden>Northwind</VisuallyHidden> : 'Northwind'}
-      </div>
+    <>
+      <Sidebar.Header sx={styles.brand}>
+        <Sidebar.Item
+          href="#dashboard"
+          icon={
+            <span {...stylex.props(styles.logoMark)}>
+              <Wind size={14} aria-hidden="true" />
+            </span>
+          }
+          sx={styles.brandItem}
+        >
+          Northwind
+        </Sidebar.Item>
+      </Sidebar.Header>
 
-      <nav aria-label="Main" {...stylex.props(styles.nav)}>
-        {groups.map((group, index) => (
-          <div key={group.label} {...stylex.props(styles.group)}>
-            {collapsed ? (
-              index > 0 && <Separator spacing="none" sx={styles.railDivider} />
-            ) : (
-              <h2 id={`${labelId}-${index}`} {...stylex.props(styles.groupLabel)}>
-                {group.label}
-              </h2>
-            )}
-            <ul
-              aria-labelledby={collapsed ? undefined : `${labelId}-${index}`}
-              aria-label={collapsed ? group.label : undefined}
-              {...stylex.props(styles.list)}
-            >
-              {group.items.map((item) => (
-                <li key={item.id}>
-                  <NavLink
-                    item={item}
-                    collapsed={collapsed}
-                    active={item.id === active}
-                    onNavigate={() => onNavigate(item.id)}
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
+      <Sidebar.Content aria-label="Main">
+        {groups.map((group) => (
+          <Sidebar.Section key={group.label} label={group.label}>
+            {group.items.map((item) => (
+              <NavLink
+                key={item.id}
+                item={item}
+                rail={rail}
+                active={item.id === active}
+                onNavigate={() => onNavigate(item.id)}
+              />
+            ))}
+          </Sidebar.Section>
         ))}
-      </nav>
+      </Sidebar.Content>
 
-      <div {...stylex.props(styles.footer)}>
-        <UserMenu collapsed={collapsed} />
-      </div>
-    </div>
+      <Sidebar.Footer sx={styles.footer}>
+        <UserMenu rail={rail} />
+      </Sidebar.Footer>
+    </>
   );
 }
 
 function NavLink({
   item,
-  collapsed,
+  rail,
   active,
   onNavigate,
 }: {
   item: NavItem;
-  collapsed: boolean;
+  rail: boolean;
   active: boolean;
   onNavigate: () => void;
 }) {
   const Icon = item.icon;
 
   return (
-    <Tooltip.Root disabled={!collapsed}>
+    <Tooltip.Root disabled={!rail}>
       <Tooltip.Trigger
         render={
-          <Button
-            variant={active ? 'soft' : 'ghost'}
-            sx={[styles.navItem, collapsed && styles.navItemCollapsed]}
-            render={
-              <a
-                href={`#${item.id}`}
-                aria-current={active ? 'page' : undefined}
-                onClick={onNavigate}
-              />
-            }
+          <Sidebar.Item
+            href={`#${item.id}`}
+            icon={<Icon size={16} />}
+            aria-current={active ? 'page' : undefined}
+            onClick={onNavigate}
           />
         }
       >
-        <Icon size={18} aria-hidden="true" {...stylex.props(styles.icon)} />
-        {collapsed ? <VisuallyHidden>{item.label}</VisuallyHidden> : item.label}
+        {item.label}
       </Tooltip.Trigger>
       <Tooltip.Portal>
         <Tooltip.Positioner side="right" sideOffset={8}>
@@ -422,31 +406,27 @@ function NavLink({
   );
 }
 
-function UserMenu({ collapsed }: { collapsed: boolean }) {
-  const details = (
-    <span {...stylex.props(styles.userText)}>
-      <span {...stylex.props(styles.userName)}>{user.name}</span>
-      <span {...stylex.props(styles.userEmail)}>{user.email}</span>
-    </span>
-  );
-
+function UserMenu({ rail }: { rail: boolean }) {
   return (
     <Menu.Root>
       <Menu.Trigger
         render={
-          <Button variant="ghost" sx={[styles.userCard, collapsed && styles.userCardCollapsed]} />
+          <Sidebar.Item
+            icon={<Avatar size="sm" fallback={user.initials} sx={styles.avatar} />}
+            count={<ChevronsUpDown size={16} aria-hidden="true" />}
+            sx={styles.userCard}
+          />
         }
       >
-        <Avatar size="sm" fallback={user.initials} />
-        {collapsed ? <VisuallyHidden>{details}</VisuallyHidden> : details}
-        {!collapsed && (
-          <ChevronsUpDown size={16} aria-hidden="true" {...stylex.props(styles.muted)} />
-        )}
+        <span {...stylex.props(styles.userText)}>
+          <span {...stylex.props(styles.userName)}>{user.name}</span>
+          <span {...stylex.props(styles.userEmail)}>{user.email}</span>
+        </span>
       </Menu.Trigger>
       <Menu.Portal>
         <Menu.Positioner
-          side={collapsed ? 'right' : 'top'}
-          align={collapsed ? 'end' : 'start'}
+          side={rail ? 'right' : 'top'}
+          align={rail ? 'end' : 'start'}
           sideOffset={8}
         >
           <Menu.Popup sx={styles.userMenu}>
