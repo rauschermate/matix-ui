@@ -19,4 +19,6 @@ export const styles = stylex.create({
     fontSize: 13,
   },
   itemGap: { marginBottom: spacing['1'] },
+  sectionTrigger: { width: '100%' },
+  sectionList: { paddingTop: spacing['2'] },
 });

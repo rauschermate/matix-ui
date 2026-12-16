@@ -36,3 +36,22 @@ export const TableWithFooterCode = `<Table>
     </Table.Row>
   </Table.Foot>
 </Table>`;
+
+export const TableDenseCode = `import { Table } from '@matixui/components/table';
+
+<Table size="sm">
+  <Table.Head>
+    <Table.Row>
+      <Table.Header>Invoice</Table.Header>
+      <Table.Header>Status</Table.Header>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    {invoices.map((row) => (
+      <Table.Row key={row.invoice}>
+        <Table.Cell>{row.invoice}</Table.Cell>
+        <Table.Cell>{row.status}</Table.Cell>
+      </Table.Row>
+    ))}
+  </Table.Body>
+</Table>`;

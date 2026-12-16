@@ -36,12 +36,23 @@ describe('Avatar', () => {
   });
 
   it('renders all sizes', () => {
-    const sizes = ['sm', 'md', 'lg'] as const;
+    const sizes = ['2xs', 'xs', 'sm', 'md', 'lg'] as const;
     for (const size of sizes) {
       const { unmount } = render(<Avatar size={size} fallback="AB" alt={`Avatar ${size}`} />);
       expect(screen.getByRole('img', { name: `Avatar ${size}` })).toBeDefined();
       unmount();
     }
+  });
+
+  it('gives each dense size its own box', () => {
+    const classOf = (size: '2xs' | 'xs' | 'sm') => {
+      const { container, unmount } = render(<Avatar size={size} fallback="AB" />);
+      const className = container.firstElementChild?.getAttribute('class') ?? '';
+      unmount();
+      return className;
+    };
+    const [twoXs, xs, sm] = [classOf('2xs'), classOf('xs'), classOf('sm')];
+    expect(new Set([twoXs, xs, sm]).size).toBe(3);
   });
 
   it('hides fallback from assistive tech via aria-hidden', () => {

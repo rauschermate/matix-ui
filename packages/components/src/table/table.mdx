@@ -37,6 +37,27 @@ import { Table } from '@matixui/components/table';
 </Table>
 ```
 
+## Dense
+
+Set `size="sm"` on `Table` for dense lists, such as an issue list. It tightens the padding of every header and cell, so a row of one-line text drops from 44px to 32px and the cells need no `sx` of their own.
+
+```tsx live=dense
+<Table size="sm">
+  <Table.Head>
+    <Table.Row>
+      <Table.Header>Name</Table.Header>
+      <Table.Header>Status</Table.Header>
+    </Table.Row>
+  </Table.Head>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>Alice</Table.Cell>
+      <Table.Cell>Active</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
 ## Multi-Select
 
 `Table` renders the highlight; `useRowSelection` from
@@ -163,6 +184,22 @@ Give each checkbox an `aria-label`; the control has no visible text of its own.
 In `single` mode there is nothing to select all of, so leave the header
 checkbox out.
 
+### Your own handlers
+
+Pass your own row props to the getter as a second argument. Do not add them after the spread:
+
+```tsx
+// Wrong: this onKeyDown replaces the hook's handler, so the arrow keys stop working.
+<Table.Row {...selection.getRowProps(issue.id)} onKeyDown={openOnEnter} />
+
+// Right: the hook calls your handler first, then its own.
+<Table.Row {...selection.getRowProps(issue.id, { onKeyDown: openOnEnter, onClick })} />
+```
+
+The getter calls your handler first. If your handler calls `event.preventDefault()`, the hook skips its own handling for that event. For example, call it for Enter to open the row instead of toggling its selection. Other props pass through unchanged.
+
+`getSelectionCellProps(id, props)` works the same way. `getCheckboxProps(id, props)` and `getHeaderCheckboxProps(props)` also take an `onCheckedChange`; to keep the hook out, call `details.cancel()` in it.
+
 ### Clickable content inside a selectable row
 
 A press that starts on something which owns its own click never selects the
@@ -212,17 +249,17 @@ const selection = useRowSelection({ rowIds, value: selected, onValueChange: setS
 | `defaultValue`  | `readonly string[]`                | `[]`         | Initial uncontrolled selection                        |
 | `onValueChange` | `(ids: readonly string[]) => void` | —            | Fires on every change                                 |
 
-| Result                   | Type                      | Description                                                                        |
-| ------------------------ | ------------------------- | ---------------------------------------------------------------------------------- |
-| `selected`               | `readonly string[]`       | Selected ids, in selection order                                                   |
-| `isSelected`             | `(id: string) => boolean` | Membership test                                                                    |
-| `getTableProps`          | `() => object`            | Spread on `Table`                                                                  |
-| `getRowProps`            | `(id: string) => object`  | Spread on `Table.Row`                                                              |
-| `getSelectionCellProps`  | `(id: string) => object`  | Spread on the checkbox `Table.Cell`; carries the gestures when `trigger` is `cell` |
-| `getCheckboxProps`       | `(id: string) => object`  | Spread on a `Checkbox` in a row                                                    |
-| `getHeaderCheckboxProps` | `() => object`            | Spread on a `Checkbox` in the header row                                           |
-| `clear`                  | `() => void`              | Deselect everything                                                                |
-| `selectAll`              | `() => void`              | Select every row in `rowIds`                                                       |
+| Result                   | Type                                     | Description                                                                        |
+| ------------------------ | ---------------------------------------- | ---------------------------------------------------------------------------------- |
+| `selected`               | `readonly string[]`                      | Selected ids, in selection order                                                   |
+| `isSelected`             | `(id: string) => boolean`                | Membership test                                                                    |
+| `getTableProps`          | `() => object`                           | Spread on `Table`                                                                  |
+| `getRowProps`            | `(id: string, props?: object) => object` | Spread on `Table.Row`; composes the handlers in `props` with its own               |
+| `getSelectionCellProps`  | `(id: string, props?: object) => object` | Spread on the checkbox `Table.Cell`; carries the gestures when `trigger` is `cell` |
+| `getCheckboxProps`       | `(id: string, props?: object) => object` | Spread on a `Checkbox` in a row                                                    |
+| `getHeaderCheckboxProps` | `(props?: object) => object`             | Spread on a `Checkbox` in the header row                                           |
+| `clear`                  | `() => void`                             | Deselect everything                                                                |
+| `selectAll`              | `() => void`                             | Select every row in `rowIds`                                                       |
 
 Selection is reported through `aria-multiselectable` on the grid and
 `aria-selected` on each row. One row stays in the tab order, and the arrow keys
@@ -396,6 +433,14 @@ const banded = stylex.create({
 | `--mtx-table-header-case`     | `none`        |
 | `--mtx-table-header-tracking` | `normal`      |
 
+Headers and cells read three more for their padding. `size="sm"` sets them for you.
+
+| Property                           | Default | `size="sm"` |
+| ---------------------------------- | ------- | ----------- |
+| `--mtx-table-cell-padding-block`   | `12px`  | `6px`       |
+| `--mtx-table-cell-padding-inline`  | `16px`  | `12px`      |
+| `--mtx-table-header-padding-block` | `10px`  | `6px`       |
+
 ## API Reference
 
 ### Table
@@ -404,6 +449,7 @@ const banded = stylex.create({
 | ----------- | -------------- | ------- | -------------------------------------------------------------------------- |
 | `contained` | `boolean`      | `true`  | Draws a border, a surface, and rounded corners around the scroll container |
 | `caption`   | `ReactNode`    | —       | Table caption for accessibility                                            |
+| `size`      | `'sm' \| 'md'` | `'md'`  | `sm` tightens the cell padding for dense lists                             |
 | `sx`        | `StyleXStyles` | —       | StyleX style override                                                      |
 | `children`  | `ReactNode`    | —       | Table sections (Head, Body, Foot)                                          |
 

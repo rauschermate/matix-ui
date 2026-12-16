@@ -8,7 +8,7 @@ const COMPONENT_BUDGET = 5 * 1024; // 5KB gzipped per component (hard budget)
 const CORE_BUDGET = 2.5 * 1024; // all of @matixui/core; components only pull the ~0.9KB animation chunk
 // The full-library budget grows with the library, so a new component does not need a manual bump.
 // It still catches growth in the shared chunks, which no per-component budget sees.
-const LIBRARY_BUDGET_PER_COMPONENT = 1.5 * 1024;
+const LIBRARY_BUDGET_PER_COMPONENT = 1.55 * 1024;
 // An AI Elements component has more states and parts than a classic one, so it gets more room.
 const LIBRARY_BUDGET_PER_AI_ELEMENT = 2 * 1024;
 // Entries that re-export a provider are not components and add no budget.

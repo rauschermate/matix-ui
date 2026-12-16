@@ -23,6 +23,17 @@ export const styles = stylex.create({
   },
 
   // ── Sizes ──
+  // No type token sits below xs, so the two dense sizes scale it down.
+  '2xs': {
+    width: spacing['4'],
+    height: spacing['4'],
+    fontSize: `calc(${String(fontSize.xs)} * 0.625)`,
+  },
+  xs: {
+    width: spacing['5'],
+    height: spacing['5'],
+    fontSize: `calc(${String(fontSize.xs)} * 0.75)`,
+  },
   sm: { width: spacing['8'], height: spacing['8'], fontSize: fontSize.xs },
   md: { width: spacing['10'], height: spacing['10'], fontSize: fontSize.base },
   lg: { width: spacing['12'], height: spacing['12'], fontSize: fontSize.lg },

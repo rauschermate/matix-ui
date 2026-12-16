@@ -50,6 +50,51 @@ function shiftHeld(details: unknown): boolean {
   return (event as { shiftKey?: unknown }).shiftKey === true;
 }
 
+/**
+ * Runs the consumer's handler first. If that handler calls `preventDefault()`,
+ * the hook's handler does not run. An event that arrives already prevented, for
+ * example from a control in a cell, still reaches the hook, as it did before
+ * the getters took handlers.
+ */
+function composeHandlers<E extends { defaultPrevented: boolean }>(
+  theirs: ((event: E) => void) | undefined,
+  ours: (event: E) => void,
+): (event: E) => void {
+  if (theirs === undefined) return ours;
+  return (event) => {
+    const preventedBefore = event.defaultPrevented;
+    theirs(event);
+    if (preventedBefore || !event.defaultPrevented) ours(event);
+  };
+}
+
+/** A checkbox handler can call `details.cancel()` to keep the hook out. */
+function isCanceled(details: unknown): boolean {
+  return (
+    typeof details === 'object' &&
+    details !== null &&
+    (details as { isCanceled?: unknown }).isCanceled === true
+  );
+}
+
+/**
+ * Props the consumer passes to `getRowProps` and `getSelectionCellProps`. The
+ * getter composes these handlers with its own; every other prop passes through.
+ * Method syntax keeps handlers typed for a narrower element assignable.
+ */
+export interface RowSelectionUserProps {
+  onPointerDown?(event: React.PointerEvent<HTMLElement>): void;
+  onKeyDown?(event: React.KeyboardEvent<HTMLElement>): void;
+  onFocus?(event: React.FocusEvent<HTMLElement>): void;
+  [prop: string]: unknown;
+}
+
+export interface RowSelectionCheckboxUserProps {
+  onCheckedChange?(checked: boolean, details?: unknown): void;
+  onPointerDown?(event: React.PointerEvent<HTMLElement>): void;
+  [prop: string]: unknown;
+}
+
 export interface RowSelectionCheckboxProps {
   checked: boolean;
   onCheckedChange: (checked: boolean, details?: unknown) => void;
@@ -69,7 +114,7 @@ export interface RowSelectionRowProps {
   /** Present only while `trigger` is `row`. */
   onPointerDown?: (event: React.PointerEvent<HTMLElement>) => void;
   onKeyDown: (event: React.KeyboardEvent<HTMLElement>) => void;
-  onFocus: () => void;
+  onFocus: (event: React.FocusEvent<HTMLElement>) => void;
 }
 
 export interface UseRowSelectionResult {
@@ -81,27 +126,41 @@ export interface UseRowSelectionResult {
     'aria-multiselectable'?: true;
     selectable?: true;
   };
-  /** Spread on `Table.Row`. */
-  getRowProps: (id: string) => RowSelectionRowProps & Record<string, unknown>;
+  /**
+   * Spread on `Table.Row`. Pass your own row props as the second argument, not
+   * after the spread: a later `onKeyDown` would replace the arrow-key handler.
+   */
+  getRowProps: (
+    id: string,
+    props?: RowSelectionUserProps,
+  ) => RowSelectionRowProps & Record<string, unknown>;
   /**
    * Spread on a `Checkbox` in a row. Toggling one row never clears the others,
    * and Shift adds the range from the anchor.
    */
-  getCheckboxProps: (id: string) => RowSelectionCheckboxProps;
+  getCheckboxProps: (
+    id: string,
+    props?: RowSelectionCheckboxUserProps,
+  ) => RowSelectionCheckboxProps & Record<string, unknown>;
   /**
    * Spread on the `Table.Cell` holding a row checkbox. Carries the pointer
    * gestures while `trigger` is `cell`, so a press anywhere in that column
    * toggles the row and a drag paints down it. Empty otherwise.
    */
-  getSelectionCellProps: (id: string) => {
+  getSelectionCellProps: (
+    id: string,
+    props?: RowSelectionUserProps,
+  ) => {
     onPointerDown?: (event: React.PointerEvent<HTMLElement>) => void;
-  };
+  } & Record<string, unknown>;
   /**
    * Spread on a `Checkbox` in the header row: checked when every row is
    * selected, indeterminate when some are. Toggling selects all or clears.
    * Multiple mode only — there is nothing to select all of otherwise.
    */
-  getHeaderCheckboxProps: () => RowSelectionHeaderCheckboxProps;
+  getHeaderCheckboxProps: (
+    props?: RowSelectionCheckboxUserProps,
+  ) => RowSelectionHeaderCheckboxProps & Record<string, unknown>;
   clear: () => void;
   selectAll: () => void;
 }
@@ -341,21 +400,27 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
   const rovingId = focused ?? selected[0] ?? rowIds[0] ?? null;
 
   const getRowProps = useCallback(
-    (id: string) => ({
+    (id: string, props?: RowSelectionUserProps) => ({
+      ...props,
       [ROW_ID_ATTR]: id,
       selected: selectedSet.has(id),
       tabIndex: id === rovingId ? 0 : -1,
       // With a cell trigger the row keeps the keyboard but gives up the
       // pointer, so the rest of the row stays clickable for its own purposes.
-      ...(cellTrigger ? {} : { onPointerDown }),
-      onKeyDown,
-      onFocus: () => setFocused(id),
+      ...(cellTrigger
+        ? {}
+        : { onPointerDown: composeHandlers(props?.onPointerDown, onPointerDown) }),
+      onKeyDown: composeHandlers(props?.onKeyDown, onKeyDown),
+      onFocus: composeHandlers(props?.onFocus, () => setFocused(id)),
     }),
     [cellTrigger, onKeyDown, onPointerDown, rovingId, selectedSet],
   );
 
   const getSelectionCellProps = useCallback(
-    (_id: string) => (cellTrigger ? { onPointerDown } : NO_CELL_PROPS),
+    (_id: string, props?: RowSelectionUserProps) => {
+      if (!cellTrigger) return props ?? NO_CELL_PROPS;
+      return { ...props, onPointerDown: composeHandlers(props?.onPointerDown, onPointerDown) };
+    },
     [cellTrigger, onPointerDown],
   );
 
@@ -372,12 +437,20 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
   );
 
   const getCheckboxProps = useCallback(
-    (id: string): RowSelectionCheckboxProps => ({
+    (id: string, props?: RowSelectionCheckboxUserProps) => ({
+      ...props,
       checked: selectedSet.has(id),
       // With a cell trigger the row owns the keyboard, so the control stays out
       // of the tab order and its change can only ever come from a pointer.
-      ...(cellTrigger ? { onPointerDown: onCheckboxPointerDown, tabIndex: -1 } : {}),
-      onCheckedChange: (_checked, details) => {
+      ...(cellTrigger
+        ? {
+            onPointerDown: composeHandlers(props?.onPointerDown, onCheckboxPointerDown),
+            tabIndex: -1,
+          }
+        : {}),
+      onCheckedChange: (checked: boolean, details?: unknown) => {
+        props?.onCheckedChange?.(checked, details);
+        if (isCanceled(details)) return;
         // With a cell trigger the press already applied the change, and the
         // control is out of the tab order, so nothing should reach this.
         if (mode === 'none' || cellTrigger) return;
@@ -398,22 +471,27 @@ export function useRowSelection(options: UseRowSelectionOptions): UseRowSelectio
     [cellTrigger, commit, mode, onCheckboxPointerDown, selectedSet],
   );
 
-  const getHeaderCheckboxProps = useCallback((): RowSelectionHeaderCheckboxProps => {
-    const total = rowIds.length;
-    const count = selected.length;
-    return {
-      checked: total > 0 && count === total,
-      indeterminate: count > 0 && count < total,
-      onCheckedChange: () => {
-        if (mode !== 'multiple') return;
-        commit(
-          count === 0
-            ? { selected: [...rowIdsRef.current], anchor: anchorRef.current }
-            : { selected: [], anchor: null },
-        );
-      },
-    };
-  }, [commit, mode, rowIds.length, selected.length]);
+  const getHeaderCheckboxProps = useCallback(
+    (props?: RowSelectionCheckboxUserProps) => {
+      const total = rowIds.length;
+      const count = selected.length;
+      return {
+        ...props,
+        checked: total > 0 && count === total,
+        indeterminate: count > 0 && count < total,
+        onCheckedChange: (checked: boolean, details?: unknown) => {
+          props?.onCheckedChange?.(checked, details);
+          if (isCanceled(details) || mode !== 'multiple') return;
+          commit(
+            count === 0
+              ? { selected: [...rowIdsRef.current], anchor: anchorRef.current }
+              : { selected: [], anchor: null },
+          );
+        },
+      };
+    },
+    [commit, mode, rowIds.length, selected.length],
+  );
 
   const clear = useCallback(() => commit({ selected: [], anchor: null }), [commit]);
   const selectAll = useCallback(
