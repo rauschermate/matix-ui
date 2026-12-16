@@ -20,6 +20,7 @@ assert.equal(needsPackageChecks(['packages/charts/src/internal/chart.styles.ts']
 assert.equal(needsPackageChecks(['scripts/smoke-test-packages.mjs']), true);
 assert.equal(needsPackageChecks(['.github/workflows/ci.yml']), true);
 assert.equal(needsPackageChecks(['vitest.setup.ts']), true);
+assert.equal(needsPackageChecks(['skills/matix-migrate/references/01-setup-stylex.md']), true);
 
 const SKELETON = 'packages/components/src/skeleton/skeleton.bench.tsx';
 const CARD = 'packages/components/src/card/card.bench.tsx';

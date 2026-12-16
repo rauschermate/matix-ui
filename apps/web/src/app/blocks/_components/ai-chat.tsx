@@ -277,7 +277,7 @@ interface Run {
   thought: number;
   /** The units of the answer so far: a word of text or a line of code. */
   shown: number;
-  startedAt: number;
+  /** Set only for a turn that was not streamed here, so nothing measured its time. */
   seconds?: number;
   /** The phase in which the user pressed stop. */
   stopped?: Phase;
@@ -295,7 +295,7 @@ function advance(run: Run): Run {
       return { ...run, phase: 'reasoning' };
     case 'reasoning':
       if (run.thought < words(script.reasoning).length) return { ...run, thought: run.thought + 1 };
-      return { ...run, phase: 'tool-input', seconds: (Date.now() - run.startedAt) / 1000 };
+      return { ...run, phase: 'tool-input' };
     case 'tool-input':
       return { ...run, phase: 'tool-run' };
     case 'tool-run':
@@ -325,7 +325,7 @@ function delayOf(run: Run) {
 
 function finished(script: number): Run {
   const length = answerLength(SCRIPTS[script]!);
-  return { script, phase: 'done', thought: Infinity, shown: length, startedAt: 0, seconds: 4 };
+  return { script, phase: 'done', thought: Infinity, shown: length, seconds: 4 };
 }
 
 const INITIAL: Turn[] = [
@@ -392,7 +392,7 @@ export function AiChatBlock() {
       id: nextId.current++,
       from: 'assistant',
       fresh: true,
-      run: { script, phase: 'submitted', thought: 0, shown: 0, startedAt: Date.now() },
+      run: { script, phase: 'submitted', thought: 0, shown: 0 },
     };
   }
 
@@ -422,7 +422,6 @@ export function AiChatBlock() {
                 ...turn.run,
                 phase: 'done',
                 stopped: turn.run.phase,
-                seconds: turn.run.seconds ?? (Date.now() - turn.run.startedAt) / 1000,
               },
             }
           : turn,

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { CodeBlock } from '@/components/code-block';
+import { ComponentPreview } from '@/components/component-preview';
 import { Separator } from '@matixui/components/separator';
 import { Table } from '@matixui/components/table';
+import { StreamedCodeDemo } from './streamed-code-demo';
 
 export const metadata = {
   title: 'AI chat — matix/ui',
@@ -228,6 +230,7 @@ export async function POST(request: Request) {
 const markdownExample = `// markdown.tsx
 import ReactMarkdown from 'react-markdown';
 import { CodeBlock } from '@matixui/components/code-block';
+import { HighlightedCode } from './highlighted-code';
 
 export function Markdown({ children }: { children: string }) {
   return (
@@ -247,7 +250,7 @@ export function Markdown({ children }: { children: string }) {
                   <CodeBlock.CopyButton />
                 </CodeBlock.Actions>
               </CodeBlock.Header>
-              <CodeBlock.Content>{code}</CodeBlock.Content>
+              <HighlightedCode code={code} lang={language} />
             </CodeBlock.Root>
           );
         },
@@ -258,17 +261,75 @@ export function Markdown({ children }: { children: string }) {
   );
 }`;
 
-const highlightExample = `<CodeBlock.Content>
-  {lines.map((tokens, index) => (
-    <CodeBlock.Line key={index}>
-      {tokens.map((token, i) => (
-        <span key={i} {...stylex.props(syntax[token.kind])}>
-          {token.text}
-        </span>
+const highlightExample = `// highlighted-code.tsx
+'use client';
+
+import { Suspense, use } from 'react';
+import type { HighlighterCore } from 'shiki/core';
+import { CodeBlock } from '@matixui/components/code-block';
+
+let highlighter: Promise<HighlighterCore> | undefined;
+
+// The first code block loads Shiki. The page bundle does not include it. The
+// JavaScript regex engine needs no WebAssembly file.
+function loadHighlighter() {
+  highlighter ??= Promise.all([import('shiki/core'), import('shiki/engine/javascript')]).then(
+    ([{ createHighlighterCore }, { createJavaScriptRegexEngine }]) =>
+      createHighlighterCore({
+        themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],
+        langs: [
+          import('shiki/langs/tsx.mjs'),
+          import('shiki/langs/typescript.mjs'),
+          import('shiki/langs/jsx.mjs'),
+          import('shiki/langs/javascript.mjs'),
+          import('shiki/langs/json.mjs'),
+          import('shiki/langs/css.mjs'),
+          import('shiki/langs/shellscript.mjs'),
+          import('shiki/langs/python.mjs'),
+        ],
+        engine: createJavaScriptRegexEngine(),
+      }),
+  );
+  return highlighter;
+}
+
+export function HighlightedCode({ code, lang }: { code: string; lang?: string }) {
+  const plain = <CodeBlock.Content>{code}</CodeBlock.Content>;
+  if (!lang) return plain;
+  return (
+    <Suspense fallback={plain}>
+      <Tokens code={code} lang={lang} />
+    </Suspense>
+  );
+}
+
+function Tokens({ code, lang }: { code: string; lang: string }) {
+  const shiki = use(loadHighlighter());
+  if (!shiki.getLoadedLanguages().includes(lang)) {
+    return <CodeBlock.Content>{code}</CodeBlock.Content>;
+  }
+
+  const { tokens } = shiki.codeToTokens(code, {
+    lang,
+    themes: { light: 'github-light', dark: 'github-dark' },
+    // CodeBlock.Root sets the color-scheme that picks one of the two colors.
+    defaultColor: 'light-dark()',
+  });
+
+  return (
+    <CodeBlock.Content>
+      {tokens.map((line, i) => (
+        <CodeBlock.Line key={i}>
+          {line.map((token, j) => (
+            <span key={j} style={token.htmlStyle}>
+              {token.content}
+            </span>
+          ))}
+        </CodeBlock.Line>
       ))}
-    </CodeBlock.Line>
-  ))}
-</CodeBlock.Content>`;
+    </CodeBlock.Content>
+  );
+}`;
 
 const modelExample = `import { ChevronDown } from 'lucide-react';
 import { Button } from '@matixui/components/button';
@@ -316,6 +377,71 @@ function ModelMenu({ value, onChange }: { value: string; onChange: (id: string) 
   </PromptInput.Tools>
   <PromptInput.Submit onStop={stop} />
 </PromptInput.Toolbar>`;
+
+const filesExample = `import { useState } from 'react';
+import { useChat } from '@ai-sdk/react';
+import { DefaultChatTransport, type FileUIPart } from 'ai';
+import { PromptInput } from '@matixui/components/prompt-input';
+
+function readAsDataUrl(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+function toFileParts(files: File[]): Promise<FileUIPart[]> {
+  return Promise.all(
+    files.map(async (file) => ({
+      type: 'file' as const,
+      mediaType: file.type || 'application/octet-stream',
+      filename: file.name,
+      url: await readAsDataUrl(file),
+    })),
+  );
+}
+
+export function Composer() {
+  const { sendMessage, status, stop } = useChat({
+    transport: new DefaultChatTransport({ api: '/api/chat' }),
+  });
+  const [files, setFiles] = useState<File[]>([]);
+
+  return (
+    <PromptInput.Root
+      status={status}
+      onFiles={(added) => setFiles((current) => [...current, ...added])}
+      onSubmit={async ({ text }, event) => {
+        const form = event.currentTarget;
+        const parts = await toFileParts(files);
+        void sendMessage({ text, files: parts });
+        setFiles([]);
+        form.reset();
+      }}
+    >
+      {files.length > 0 && (
+        <PromptInput.Attachments>
+          {files.map((file, index) => (
+            <PromptInput.Attachment
+              key={file.name + index}
+              name={file.name}
+              onRemove={() => setFiles((current) => current.filter((item) => item !== file))}
+            />
+          ))}
+        </PromptInput.Attachments>
+      )}
+      <PromptInput.Textarea placeholder="Ask anything" />
+      <PromptInput.Toolbar>
+        <PromptInput.Tools>
+          <PromptInput.AttachButton multiple />
+        </PromptInput.Tools>
+        <PromptInput.Submit onStop={() => void stop()} />
+      </PromptInput.Toolbar>
+    </PromptInput.Root>
+  );
+}`;
 
 const ic = (text: string) => <code className="md-inline-code">{text}</code>;
 
@@ -429,9 +555,9 @@ export default function AiChatGuidePage() {
         <CodeBlock lang="ts">{serverExample}</CodeBlock>
         <ul className="md-ul">
           <li className="md-li">
-            A reasoning part has no duration. To show &ldquo;Thought for 4 seconds&rdquo;, measure
-            the time from the first reasoning text to the first answer text, and pass it as{' '}
-            {ic('duration')}.
+            A reasoning part has no duration. {ic('Reasoning.Root')} measures it from the moment{' '}
+            {ic('streaming')} turns on. For a reloaded chat, pass {ic('duration')} yourself, or the
+            title says &ldquo;Thought&rdquo;.
           </li>
           <li className="md-li">
             For an approval, render a {ic('Confirmation')} when the tool state is{' '}
@@ -442,10 +568,22 @@ export default function AiChatGuidePage() {
             it from {ic('message.metadata')}.
           </li>
           <li className="md-li">
-            For files, keep the files from {ic('onFiles')} in state, show them as{' '}
-            {ic('PromptInput.Attachment')} chips, and send them with the text.
+            For files, see <Link href="#send-files">Send files</Link> below.
           </li>
         </ul>
+
+        <h3 className="md-h3" id="send-files">
+          Send files
+        </h3>
+        <p className="md-p">
+          {ic('onFiles')} gives a {ic('File[]')}. Keep the files in state, and show them as{' '}
+          {ic('PromptInput.Attachment')} chips. On submit, turn each file into a {ic('FileUIPart')}{' '}
+          with a data URL, and pass the list as {ic('files')} to {ic('sendMessage')}. The function
+          takes a {ic('FileList')} or a {ic('FileUIPart[]')}, not a {ic('File[]')}. The route reads
+          the files from the message parts, and {ic('convertToModelMessages')} passes them to the
+          model.
+        </p>
+        <CodeBlock lang="tsx">{filesExample}</CodeBlock>
 
         <Separator spacing="xl" />
 
@@ -466,12 +604,37 @@ export default function AiChatGuidePage() {
             For a long reply, split the text into blocks and memoize the blocks that are complete.
           </li>
         </ul>
+        <h3 className="md-h3">Syntax colors</h3>
         <p className="md-p">
-          {ic('CodeBlock')} has no syntax highlighter. To add colors, run a highlighter of your
-          choice, and pass one {ic('CodeBlock.Line')} for each line, with the colored spans as
-          children:
+          The preview reveals pre-colored tokens from a fixed reply. For live replies, the Markdown
+          example above uses {ic('HighlightedCode')} to color incoming code in the browser. The Code
+          tab shows how to implement it with Shiki ({ic('bun add shiki')}). You can use any
+          highlighter with {ic('CodeBlock')}.
         </p>
-        <CodeBlock lang="tsx">{highlightExample}</CodeBlock>
+        <ul className="md-ul">
+          <li className="md-li">
+            The first code block loads Shiki, with two themes and a small set of languages. The page
+            bundle does not include it. Add the languages that your model writes.
+          </li>
+          <li className="md-li">
+            Until Shiki loads, the block shows the code with no colors. A language that is not in
+            the set stays without colors.
+          </li>
+          <li className="md-li">
+            Each token gets a {ic('light-dark()')} color. {ic('CodeBlock.Root')} sets the{' '}
+            {ic('color-scheme')} that picks the light or the dark color. It follows a forced
+            appearance ({ic('class="dark"')} or {ic('data-appearance="dark"')} with{' '}
+            {ic('@matixui/tokens/appearance.css')}), and the OS setting when no appearance is
+            forced. You need no CSS rule.
+          </li>
+          <li className="md-li">
+            The colors come from the highlighter at run time, so each span takes them in{' '}
+            {ic('style')}.
+          </li>
+        </ul>
+        <ComponentPreview code={highlightExample}>
+          <StreamedCodeDemo />
+        </ComponentPreview>
 
         <Separator spacing="xl" />
 

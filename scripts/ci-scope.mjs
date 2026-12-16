@@ -29,8 +29,15 @@ const PACKAGE_IRRELEVANT = [
   /\.mdx?$/,
 ];
 
+// The packed consumer builds a Next.js app with the StyleX config from this file.
+const PACKAGE_RELEVANT_DOCS = ['skills/matix-migrate/references/01-setup-stylex.md'];
+
 export function needsPackageChecks(changedFiles) {
-  return changedFiles.some((file) => !PACKAGE_IRRELEVANT.some((pattern) => pattern.test(file)));
+  return changedFiles.some(
+    (file) =>
+      PACKAGE_RELEVANT_DOCS.includes(file) ||
+      !PACKAGE_IRRELEVANT.some((pattern) => pattern.test(file)),
+  );
 }
 
 // Simple components with 3 stable benchmarks each (rme under 0.5% locally).

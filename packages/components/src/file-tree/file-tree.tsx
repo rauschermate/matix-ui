@@ -226,7 +226,7 @@ function FileTreeRoot({
         ref={composedRef}
         onKeyDown={handleKeyDown}
         onFocus={handleFocus}
-        className={cx(props, styles.root, overrideSx)}
+        {...cx(props, styles.root, overrideSx)}
       />
     </TreeContext.Provider>
   );
@@ -293,7 +293,7 @@ function TreeItem({
         tabIndex={parent.tabStop === path ? 0 : -1}
         data-path={path}
         {...props}
-        className={cx(props, styles.item, overrideSx)}
+        {...cx(props, styles.item, overrideSx)}
       >
         <div
           id={rowId}
@@ -351,7 +351,7 @@ const FOLDER_OPEN =
 function FileTreeIcon({ sx: overrideSx, children, ...props }: FileTreePartProps) {
   const { folder, open } = useTree();
   return (
-    <span aria-hidden="true" {...props} className={cx(props, styles.icon, overrideSx)}>
+    <span aria-hidden="true" {...props} {...cx(props, styles.icon, overrideSx)}>
       {children ?? (
         <svg viewBox="0 0 24 24" {...glyphProps}>
           <path d={folder ? (open ? FOLDER_OPEN : FOLDER) : FILE} />
@@ -364,19 +364,14 @@ function FileTreeIcon({ sx: overrideSx, children, ...props }: FileTreePartProps)
 function FileTreeName({ sx: overrideSx, children, ...props }: FileTreePartProps) {
   const { name } = useTree();
   return (
-    <span
-      data-file-tree-name=""
-      title={name}
-      {...props}
-      className={cx(props, styles.name, overrideSx)}
-    >
+    <span data-file-tree-name="" title={name} {...props} {...cx(props, styles.name, overrideSx)}>
       {children ?? name}
     </span>
   );
 }
 
 function FileTreeActions({ sx: overrideSx, ...props }: FileTreePartProps) {
-  return <span {...props} className={cx(props, styles.actions, overrideSx)} />;
+  return <span {...props} {...cx(props, styles.actions, overrideSx)} />;
 }
 
 export const FileTree = {

@@ -43,7 +43,7 @@ function DialogRoot(props: DialogRootProps) {
 }
 
 function DialogTrigger({ sx: overrideSx, ...props }: DialogTriggerProps) {
-  return <DialogPrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
+  return <DialogPrimitive.Trigger {...props} {...cx(props, overrideSx)} />;
 }
 
 function DialogPortal(props: DialogPrimitive.Portal.Props) {
@@ -57,12 +57,7 @@ function DialogBackdrop({ sx: overrideSx, ...props }: DialogBackdropProps) {
   return (
     <DialogPrimitive.Backdrop
       {...props}
-      className={cx(
-        props,
-        styles.backdrop,
-        shouldAnimate && overlayAnimations.backdrop,
-        overrideSx,
-      )}
+      {...cx(props, styles.backdrop, shouldAnimate && overlayAnimations.backdrop, overrideSx)}
     />
   );
 }
@@ -74,7 +69,7 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
   return (
     <DialogPrimitive.Popup
       {...props}
-      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
+      {...cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {children}
     </DialogPrimitive.Popup>
@@ -82,19 +77,17 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
 }
 
 function DialogTitle({ sx: overrideSx, ...props }: DialogTitleProps) {
-  return <DialogPrimitive.Title {...props} className={cx(props, styles.title, overrideSx)} />;
+  return <DialogPrimitive.Title {...props} {...cx(props, styles.title, overrideSx)} />;
 }
 
 function DialogDescription({ sx: overrideSx, ...props }: DialogDescriptionProps) {
-  return (
-    <DialogPrimitive.Description {...props} className={cx(props, styles.description, overrideSx)} />
-  );
+  return <DialogPrimitive.Description {...props} {...cx(props, styles.description, overrideSx)} />;
 }
 
 function DialogClose({ sx: overrideSx, children, ...props }: DialogCloseProps) {
   if (props.render !== undefined) {
     return (
-      <DialogPrimitive.Close {...props} className={cx(props, overrideSx)}>
+      <DialogPrimitive.Close {...props} {...cx(props, overrideSx)}>
         {children}
       </DialogPrimitive.Close>
     );
@@ -103,6 +96,7 @@ function DialogClose({ sx: overrideSx, children, ...props }: DialogCloseProps) {
     <DialogPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close dialog' : undefined)}
       {...props}
+      style={cx(props, overrideSx).style}
       className={() =>
         cx(
           props,
@@ -110,7 +104,7 @@ function DialogClose({ sx: overrideSx, children, ...props }: DialogCloseProps) {
           animationStyles.transition,
           styles.closeButtonFocusVisible,
           overrideSx,
-        )
+        ).className
       }
     >
       {children ?? <XIcon size={14} />}

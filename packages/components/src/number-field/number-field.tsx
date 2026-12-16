@@ -45,7 +45,7 @@ export const NumberField = forwardRef<HTMLDivElement, NumberFieldProps>(function
   ref,
 ) {
   return (
-    <NumberFieldPrimitive.Root ref={ref} {...props} className={cx(props, styles.root, overrideSx)}>
+    <NumberFieldPrimitive.Root ref={ref} {...props} {...cx(props, styles.root, overrideSx)}>
       <NumberFieldPrimitive.Group
         className={() =>
           stylex.props(styles.group, styles.groupFocusVisible, animationStyles.transition).className

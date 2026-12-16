@@ -51,6 +51,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
       data-variant={variant}
       data-size={size}
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -62,7 +63,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
           state.disabled && styles.disabled,
           styles.focusVisible,
           overrideSx,
-        )
+        ).className
       }
       // Base UI gives every non-native element role="button". An explicit
       // undefined clears it, so a link keeps its implicit link role.

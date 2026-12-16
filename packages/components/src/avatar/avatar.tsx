@@ -61,7 +61,7 @@ export function Avatar({
       role={alt ? 'img' : undefined}
       aria-label={alt || undefined}
       aria-hidden={alt ? undefined : true}
-      className={cx(props, styles.root, styles[size], overrideSx)}
+      {...cx(props, styles.root, styles[size], overrideSx)}
     >
       {/* Fallback layer — always rendered, sits behind the image */}
       {fallback != null && (

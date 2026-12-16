@@ -92,7 +92,7 @@ function StackTraceHeader({ icon, sx: overrideSx, children, ...props }: StackTra
 function StackTraceError({ sx: overrideSx, children, ...props }: StackTracePartProps) {
   const { type } = useContext(StackTraceContext);
   return (
-    <span {...props} className={cx(props, styles.error, overrideSx)}>
+    <span {...props} {...cx(props, styles.error, overrideSx)}>
       {children ?? (
         <>
           {type && (
@@ -111,7 +111,7 @@ function StackTraceError({ sx: overrideSx, children, ...props }: StackTracePartP
 function StackTraceErrorType({ sx: overrideSx, children, ...props }: StackTracePartProps) {
   const { type } = useContext(StackTraceContext);
   return (
-    <span {...props} className={cx(props, styles.type, overrideSx)}>
+    <span {...props} {...cx(props, styles.type, overrideSx)}>
       {children ?? type}
     </span>
   );
@@ -120,7 +120,7 @@ function StackTraceErrorType({ sx: overrideSx, children, ...props }: StackTraceP
 function StackTraceErrorMessage({ sx: overrideSx, children, ...props }: StackTracePartProps) {
   const { message } = useContext(StackTraceContext);
   return (
-    <span {...props} className={cx(props, overrideSx)}>
+    <span {...props} {...cx(props, overrideSx)}>
       {children ?? message}
     </span>
   );
@@ -189,7 +189,7 @@ function StackTraceFrames({
   const { frames, onFilePathClick } = useContext(StackTraceContext);
   const entries = group(frames, collapseInternal);
   return (
-    <ol {...props} className={cx(props, styles.frames, overrideSx)}>
+    <ol {...props} {...cx(props, styles.frames, overrideSx)}>
       {entries.map((entry, i) =>
         Array.isArray(entry) ? (
           <li key={i}>

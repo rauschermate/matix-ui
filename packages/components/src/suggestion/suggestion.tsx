@@ -94,7 +94,7 @@ function SuggestionRoot({
       {...props}
       onClick={click}
       onFocus={focus}
-      className={cx(props, styles.root, wrap && styles.wrap, wrap && wrapMarker, overrideSx)}
+      {...cx(props, styles.root, wrap && styles.wrap, wrap && wrapMarker, overrideSx)}
     />
   );
 }

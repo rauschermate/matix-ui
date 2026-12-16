@@ -189,7 +189,7 @@ function ToolInput({
   const id = useId();
   if (input === undefined) return null;
   return (
-    <div {...props} className={cx(props, styles.section, overrideSx)}>
+    <div {...props} {...cx(props, styles.section, overrideSx)}>
       <div id={id} {...stylex.props(styles.label)}>
         {label}
       </div>
@@ -212,7 +212,7 @@ function ToolOutput({
   const failed = useContext(StateContext) === 'output-error';
   if (failed ? errorText == null : children == null && output === undefined) return null;
   return (
-    <div {...props} className={cx(props, styles.section, overrideSx)}>
+    <div {...props} {...cx(props, styles.section, overrideSx)}>
       <div id={id} {...stylex.props(styles.label)}>
         {failed ? errorLabel : label}
       </div>

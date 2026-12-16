@@ -52,15 +52,15 @@ interface ViewportProps extends Omit<NavigationMenuPrimitive.Viewport.Props, 'cl
 // ── Sub-components ──────────────────────────────────────────────────
 
 function Root({ sx: overrideSx, ...props }: RootProps) {
-  return <NavigationMenuPrimitive.Root {...props} className={cx(props, styles.root, overrideSx)} />;
+  return <NavigationMenuPrimitive.Root {...props} {...cx(props, styles.root, overrideSx)} />;
 }
 
 function List({ sx: overrideSx, ...props }: ListProps) {
-  return <NavigationMenuPrimitive.List {...props} className={cx(props, styles.list, overrideSx)} />;
+  return <NavigationMenuPrimitive.List {...props} {...cx(props, styles.list, overrideSx)} />;
 }
 
 function Item({ sx: overrideSx, ...props }: ItemProps) {
-  return <NavigationMenuPrimitive.Item {...props} className={cx(props, styles.item, overrideSx)} />;
+  return <NavigationMenuPrimitive.Item {...props} {...cx(props, styles.item, overrideSx)} />;
 }
 
 function Trigger({ sx: overrideSx, children, icons, ...props }: TriggerProps) {
@@ -77,6 +77,7 @@ function Trigger({ sx: overrideSx, children, icons, ...props }: TriggerProps) {
         </button>
       )}
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -85,29 +86,21 @@ function Trigger({ sx: overrideSx, children, icons, ...props }: TriggerProps) {
           animationStyles.transition,
           state.open && styles.triggerOpen,
           overrideSx,
-        )
+        ).className
       }
     />
   );
 }
 
 function Content({ sx: overrideSx, ...props }: ContentProps) {
-  return (
-    <NavigationMenuPrimitive.Content {...props} className={cx(props, styles.content, overrideSx)} />
-  );
+  return <NavigationMenuPrimitive.Content {...props} {...cx(props, styles.content, overrideSx)} />;
 }
 
 function Link({ sx: overrideSx, ...props }: LinkProps) {
   return (
     <NavigationMenuPrimitive.Link
       {...props}
-      className={cx(
-        props,
-        styles.link,
-        styles.linkFocusVisible,
-        animationStyles.transition,
-        overrideSx,
-      )}
+      {...cx(props, styles.link, styles.linkFocusVisible, animationStyles.transition, overrideSx)}
     />
   );
 }
@@ -118,25 +111,17 @@ function Portal(props: NavigationMenuPrimitive.Portal.Props) {
 
 function Positioner({ sx: overrideSx, ...props }: PositionerProps) {
   return (
-    <NavigationMenuPrimitive.Positioner
-      {...props}
-      className={cx(props, styles.positioner, overrideSx)}
-    />
+    <NavigationMenuPrimitive.Positioner {...props} {...cx(props, styles.positioner, overrideSx)} />
   );
 }
 
 function Popup({ sx: overrideSx, ...props }: PopupProps) {
-  return (
-    <NavigationMenuPrimitive.Popup {...props} className={cx(props, styles.popup, overrideSx)} />
-  );
+  return <NavigationMenuPrimitive.Popup {...props} {...cx(props, styles.popup, overrideSx)} />;
 }
 
 function Viewport({ sx: overrideSx, ...props }: ViewportProps) {
   return (
-    <NavigationMenuPrimitive.Viewport
-      {...props}
-      className={cx(props, styles.viewport, overrideSx)}
-    />
+    <NavigationMenuPrimitive.Viewport {...props} {...cx(props, styles.viewport, overrideSx)} />
   );
 }
 

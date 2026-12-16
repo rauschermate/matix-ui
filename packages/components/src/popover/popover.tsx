@@ -42,7 +42,7 @@ function PopoverRoot(props: PopoverRootProps) {
 }
 
 function PopoverTrigger({ sx: overrideSx, ...props }: PopoverTriggerProps) {
-  return <PopoverPrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
+  return <PopoverPrimitive.Trigger {...props} {...cx(props, overrideSx)} />;
 }
 
 function PopoverPortal(props: PopoverPrimitive.Portal.Props) {
@@ -50,7 +50,7 @@ function PopoverPortal(props: PopoverPrimitive.Portal.Props) {
 }
 
 function PopoverPositioner(props: PopoverPrimitive.Positioner.Props) {
-  return <PopoverPrimitive.Positioner {...props} className={cx(props, styles.positioner)} />;
+  return <PopoverPrimitive.Positioner {...props} {...cx(props, styles.positioner)} />;
 }
 
 function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: PopoverPopupProps) {
@@ -60,7 +60,7 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
   return (
     <PopoverPrimitive.Popup
       {...props}
-      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
+      {...cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {arrow && <PopoverPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}
@@ -69,16 +69,11 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
 }
 
 function PopoverTitle({ sx: overrideSx, ...props }: PopoverTitleProps) {
-  return <PopoverPrimitive.Title {...props} className={cx(props, styles.title, overrideSx)} />;
+  return <PopoverPrimitive.Title {...props} {...cx(props, styles.title, overrideSx)} />;
 }
 
 function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProps) {
-  return (
-    <PopoverPrimitive.Description
-      {...props}
-      className={cx(props, styles.description, overrideSx)}
-    />
-  );
+  return <PopoverPrimitive.Description {...props} {...cx(props, styles.description, overrideSx)} />;
 }
 
 // The built-in styles make Close a corner icon button. A `render` element, such
@@ -86,7 +81,7 @@ function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProp
 function PopoverClose({ sx: overrideSx, render, children, ...props }: PopoverCloseProps) {
   if (render) {
     return (
-      <PopoverPrimitive.Close render={render} {...props} className={cx(props, overrideSx)}>
+      <PopoverPrimitive.Close render={render} {...props} {...cx(props, overrideSx)}>
         {children}
       </PopoverPrimitive.Close>
     );
@@ -95,6 +90,7 @@ function PopoverClose({ sx: overrideSx, render, children, ...props }: PopoverClo
     <PopoverPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close popover' : undefined)}
       {...props}
+      style={cx(props, overrideSx).style}
       className={() =>
         cx(
           props,
@@ -102,7 +98,7 @@ function PopoverClose({ sx: overrideSx, render, children, ...props }: PopoverClo
           animationStyles.transition,
           styles.closeButtonFocusVisible,
           overrideSx,
-        )
+        ).className
       }
     >
       {children ?? <XIcon size={14} />}

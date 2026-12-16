@@ -57,21 +57,21 @@ function CodeBlockRoot({ size = 'default', sx: overrideSx, ...props }: CodeBlock
     <div
       data-code-block=""
       {...props}
-      className={cx(props, styles.root, size === 'sm' && styles.rootSm, overrideSx)}
+      {...cx(props, styles.root, size === 'sm' && styles.rootSm, overrideSx)}
     />
   );
 }
 
 function CodeBlockHeader({ sx: overrideSx, ...props }: CodeBlockPartProps) {
-  return <div {...props} className={cx(props, styles.header, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.header, overrideSx)} />;
 }
 
 function CodeBlockTitle({ sx: overrideSx, ...props }: CodeBlockTitleProps) {
-  return <span {...props} className={cx(props, styles.title, overrideSx)} />;
+  return <span {...props} {...cx(props, styles.title, overrideSx)} />;
 }
 
 function CodeBlockActions({ sx: overrideSx, ...props }: CodeBlockPartProps) {
-  return <div {...props} className={cx(props, styles.actions, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.actions, overrideSx)} />;
 }
 
 // The element carries the meaning for assistive tech; the marker carries it visually.
@@ -83,7 +83,7 @@ function CodeBlockLine({ variant, children, sx: overrideSx, ...props }: CodeBloc
     <Element
       data-variant={variant}
       {...props}
-      className={cx(props, styles.line, variant && styles[variant], overrideSx)}
+      {...cx(props, styles.line, variant && styles[variant], overrideSx)}
     >
       <span {...stylex.props(styles.lineText)}>{children}</span>
       {/* Keeps line breaks in the copied text. A flex container does not render it. */}
@@ -127,9 +127,8 @@ function CodeBlockContent({
       dir="ltr"
       {...focus}
       {...props}
-      style={Object.keys(vars).length > 0 ? (vars as CSSProperties) : undefined}
-      className={cx(
-        props,
+      {...cx(
+        { ...props, style: Object.keys(vars).length > 0 ? (vars as CSSProperties) : undefined },
         styles.content,
         wrap && styles.contentWrap,
         lineNumbers && styles.lineNumbers,

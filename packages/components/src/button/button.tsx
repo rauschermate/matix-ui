@@ -32,11 +32,24 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     render,
     nativeButton,
     children,
+    style,
     ...props
   },
   ref,
 ) {
   const rendersLink = isValidElement<{ href?: unknown }>(render) && render.props.href != null;
+  // Base UI derives the Button state from `disabled` alone, so the styles do
+  // not need a className function.
+  const { className: own, style: sxStyle } = stylex.props(
+    styles.base,
+    size === 'xs' && styles.xsRadius,
+    styles[variant],
+    styles[size],
+    animationStyles.transition, // CSS handles reduced-motion natively
+    disabled && styles.disabled,
+    overrideSx,
+  );
+  const incoming = (props as { className?: string }).className;
 
   // No useMatixConfig() — animation is pure CSS with prefers-reduced-motion
   return (
@@ -48,24 +61,15 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       data-variant={variant}
       data-size={size}
       {...props}
-      // The same merge as `cx`, inlined: Toast renders a Button, and the shared
-      // helper chunk would push Toast over its 5 KB budget.
-      className={(state) => {
-        const own = stylex.props(
-          styles.base,
-          size === 'xs' && styles.xsRadius,
-          styles[variant],
-          styles[size],
-          animationStyles.transition, // CSS handles reduced-motion natively
-          state.disabled && styles.disabled,
-          overrideSx,
-        ).className;
-        const incoming = (props as { className?: string }).className;
-        return incoming ? `${own} ${incoming}` : own;
-      }}
+      // The merge of `cx`, inlined: Toast renders a Button, and the shared
+      // helper chunk would push Toast over its 5 KB budget. For the same reason,
+      // the inline values of a dynamic `sx` replace an incoming `style`, not
+      // merge with it. Styled matix parts take no `style` prop.
+      className={incoming ? `${own} ${incoming}` : own}
+      style={sxStyle ?? style}
       // Base UI gives every non-native element role="button". An explicit
       // undefined clears it, so a link keeps its implicit link role.
-      {...(rendersLink ? { role: props.role } : null)}
+      {...(rendersLink && { role: props.role })}
     >
       {children}
     </ButtonPrimitive>
