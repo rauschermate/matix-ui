@@ -1,5 +1,13 @@
 # @matixui/charts
 
+## 0.1.3
+
+### Patch Changes
+
+- Updated dependencies [53091f6]
+  - @matixui/tokens@0.2.0
+  - @matixui/core@0.2.0
+
 ## 0.1.2
 
 ### Patch Changes
