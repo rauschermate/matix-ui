@@ -4,22 +4,69 @@ import { useEffect, useState } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { Button } from '@matixui/components/button';
 import { CodeBlock } from '@matixui/components/code-block';
-import { HighlightedCode } from './highlighted-code';
 import { styles } from './streamed-code-demo.styles';
 
-const reply = `import { useEffect, useState } from 'react';
+// Pre-tokenize the fixed reply with the same color classes as the docs.
+type Token = string | [className: string, text: string];
 
-export function useDebouncedValue<T>(value: T, delay = 300) {
-  const [debounced, setDebounced] = useState(value);
+const lines: Token[][] = [
+  [
+    ['tok-kw', 'import'],
+    ' { useEffect, useState } ',
+    ['tok-kw', 'from'],
+    ' ',
+    ['tok-str', "'react'"],
+    ';',
+  ],
+  [],
+  [
+    ['tok-kw', 'export function'],
+    ' useDebouncedValue<',
+    ['tok-type', 'T'],
+    '>(value: ',
+    ['tok-type', 'T'],
+    ', delay = ',
+    ['tok-num', '300'],
+    ') {',
+  ],
+  ['  ', ['tok-kw', 'const'], ' [debounced, setDebounced] = useState(value);'],
+  [],
+  ['  useEffect(() => {'],
+  ['    ', ['tok-com', '// Wait until the value stops changing.']],
+  ['    ', ['tok-kw', 'const'], ' timer = setTimeout(() => setDebounced(value), delay);'],
+  ['    ', ['tok-kw', 'return'], ' () => clearTimeout(timer);'],
+  ['  }, [value, delay]);'],
+  [],
+  ['  ', ['tok-kw', 'return'], ' debounced;'],
+  ['}'],
+];
 
-  useEffect(() => {
-    // Wait until the value stops changing.
-    const timer = setTimeout(() => setDebounced(value), delay);
-    return () => clearTimeout(timer);
-  }, [value, delay]);
+function tokenText(token: Token) {
+  return typeof token === 'string' ? token : token[1];
+}
 
-  return debounced;
-}`;
+const reply = lines.map((line) => line.map(tokenText).join('')).join('\n');
+
+function visibleLines(shown: number) {
+  let remaining = shown;
+  return lines.map((line, i) => {
+    if (remaining < 0) return null;
+    const children = line.map((token, j) => {
+      if (remaining <= 0) return null;
+      const text = tokenText(token).slice(0, remaining);
+      remaining -= text.length;
+      return typeof token === 'string' ? (
+        text
+      ) : (
+        <span key={j} className={token[0]}>
+          {text}
+        </span>
+      );
+    });
+    remaining--; // Newline
+    return <CodeBlock.Line key={i}>{children}</CodeBlock.Line>;
+  });
+}
 
 const STEP = 3;
 const TICK = 24;
@@ -53,10 +100,7 @@ export function StreamedCodeDemo() {
             <CodeBlock.CopyButton />
           </CodeBlock.Actions>
         </CodeBlock.Header>
-        <HighlightedCode
-          code={shown === null ? reply : reply.slice(0, shown)}
-          lang={shown === null ? undefined : 'tsx'}
-        />
+        <CodeBlock.Content>{shown === null ? reply : visibleLines(shown)}</CodeBlock.Content>
       </CodeBlock.Root>
     </div>
   );

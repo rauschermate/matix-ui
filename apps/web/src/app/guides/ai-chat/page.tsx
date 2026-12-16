@@ -1,5 +1,3 @@
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import Link from 'next/link';
 import { CodeBlock } from '@/components/code-block';
 import { ComponentPreview } from '@/components/component-preview';
@@ -263,10 +261,75 @@ export function Markdown({ children }: { children: string }) {
   );
 }`;
 
-const highlightExample = readFileSync(
-  join(process.cwd(), 'src/app/guides/ai-chat/highlighted-code.tsx'),
-  'utf8',
-);
+const highlightExample = `// highlighted-code.tsx
+'use client';
+
+import { Suspense, use } from 'react';
+import type { HighlighterCore } from 'shiki/core';
+import { CodeBlock } from '@matixui/components/code-block';
+
+let highlighter: Promise<HighlighterCore> | undefined;
+
+// The first code block loads Shiki. The page bundle does not include it. The
+// JavaScript regex engine needs no WebAssembly file.
+function loadHighlighter() {
+  highlighter ??= Promise.all([import('shiki/core'), import('shiki/engine/javascript')]).then(
+    ([{ createHighlighterCore }, { createJavaScriptRegexEngine }]) =>
+      createHighlighterCore({
+        themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],
+        langs: [
+          import('shiki/langs/tsx.mjs'),
+          import('shiki/langs/typescript.mjs'),
+          import('shiki/langs/jsx.mjs'),
+          import('shiki/langs/javascript.mjs'),
+          import('shiki/langs/json.mjs'),
+          import('shiki/langs/css.mjs'),
+          import('shiki/langs/shellscript.mjs'),
+          import('shiki/langs/python.mjs'),
+        ],
+        engine: createJavaScriptRegexEngine(),
+      }),
+  );
+  return highlighter;
+}
+
+export function HighlightedCode({ code, lang }: { code: string; lang?: string }) {
+  const plain = <CodeBlock.Content>{code}</CodeBlock.Content>;
+  if (!lang) return plain;
+  return (
+    <Suspense fallback={plain}>
+      <Tokens code={code} lang={lang} />
+    </Suspense>
+  );
+}
+
+function Tokens({ code, lang }: { code: string; lang: string }) {
+  const shiki = use(loadHighlighter());
+  if (!shiki.getLoadedLanguages().includes(lang)) {
+    return <CodeBlock.Content>{code}</CodeBlock.Content>;
+  }
+
+  const { tokens } = shiki.codeToTokens(code, {
+    lang,
+    themes: { light: 'github-light', dark: 'github-dark' },
+    // CodeBlock.Root sets the color-scheme that picks one of the two colors.
+    defaultColor: 'light-dark()',
+  });
+
+  return (
+    <CodeBlock.Content>
+      {tokens.map((line, i) => (
+        <CodeBlock.Line key={i}>
+          {line.map((token, j) => (
+            <span key={j} style={token.htmlStyle}>
+              {token.content}
+            </span>
+          ))}
+        </CodeBlock.Line>
+      ))}
+    </CodeBlock.Content>
+  );
+}`;
 
 const modelExample = `import { ChevronDown } from 'lucide-react';
 import { Button } from '@matixui/components/button';
@@ -466,10 +529,10 @@ export default function AiChatGuidePage() {
         </ul>
         <h3 className="md-h3">Syntax colors</h3>
         <p className="md-p">
-          {ic('CodeBlock')} has no syntax highlighter. A reply streams into a client component, so
-          the highlighter must run in the browser. The Markdown example above imports{' '}
-          {ic('HighlightedCode')}. It uses Shiki ({ic('bun add shiki')}), and the Code tab below
-          shows the full file:
+          The preview reveals pre-colored tokens from a fixed reply. For live replies, the Markdown
+          example above uses {ic('HighlightedCode')} to color incoming code in the browser. The Code
+          tab shows how to implement it with Shiki ({ic('bun add shiki')}). You can use any
+          highlighter with {ic('CodeBlock')}.
         </p>
         <ul className="md-ul">
           <li className="md-li">
