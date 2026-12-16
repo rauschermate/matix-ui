@@ -1,0 +1,221 @@
+---
+title: Sidebar
+description: The left nav of an app. Drag its edge to go from an icon rail to icons with labels to the full nav.
+source: packages/components/src/sidebar
+rsc: false
+---
+
+## Import
+
+```tsx
+import { Sidebar } from '@matixui/components/sidebar';
+```
+
+## Usage
+
+Put the nav items in `Sidebar.Content`. Drag the edge of the demo to the left and back to the right. You can also focus the edge with `Tab` and press the arrow keys.
+
+```tsx live=default
+<Sidebar.Root>
+  <Sidebar.Header>
+    <Sidebar.Item icon={<Logo />}>Acme</Sidebar.Item>
+  </Sidebar.Header>
+  <Sidebar.Content aria-label="Main">
+    <Sidebar.Item href="/inbox" icon={<Inbox size={16} />} count={4}>
+      Inbox
+    </Sidebar.Item>
+    <Sidebar.Section label="Your teams">
+      <Sidebar.Item href="/engineering" icon={<TeamIcon />}>
+        Engineering
+      </Sidebar.Item>
+      <Sidebar.Group aria-label="Engineering">
+        <Sidebar.Item href="/engineering/issues" icon={<Copy size={16} />} aria-current="page">
+          Issues
+        </Sidebar.Item>
+      </Sidebar.Group>
+    </Sidebar.Section>
+  </Sidebar.Content>
+  <Sidebar.Footer>
+    <Sidebar.Item icon={<CircleHelp size={16} />}>Help</Sidebar.Item>
+  </Sidebar.Footer>
+</Sidebar.Root>
+```
+
+## Anatomy
+
+```tsx
+<Sidebar.Root>
+  <Sidebar.Header />
+  <Sidebar.Content>
+    <Sidebar.Item />
+    <Sidebar.Section>
+      <Sidebar.Item />
+      <Sidebar.Group>
+        <Sidebar.Item />
+      </Sidebar.Group>
+    </Sidebar.Section>
+  </Sidebar.Content>
+  <Sidebar.Footer />
+</Sidebar.Root>
+```
+
+- `Sidebar.Root` holds the width and the drag handle on its edge.
+- `Sidebar.Header` and `Sidebar.Footer` stay in place. Put the workspace switcher or the user menu there.
+- `Sidebar.Content` is the `nav`. It scrolls when the items do not fit. Give it an `aria-label`.
+- `Sidebar.Section` is a group of items under a label. The label opens and closes the section.
+- `Sidebar.Item` is one link or button: an icon, a label, and an optional count.
+- `Sidebar.Group` indents the items below a parent item, for example the pages of a team.
+
+## Widths
+
+The sidebar has three widths. Each width shows less than the next one:
+
+| Width     | Size  | Shows                                                      |
+| --------- | ----- | ---------------------------------------------------------- |
+| `rail`    | 52px  | The icons. A line takes the place of each section label    |
+| `compact` | 176px | The icons and the labels                                   |
+| `full`    | 264px | The section labels, the groups, and the counts in addition |
+
+In the rail, each label is still in the DOM, so screen readers read the name of each item. A closed section shows its items in the rail and in the compact width, because those widths have no label to open it.
+
+```tsx live=widths
+<Sidebar.Root defaultWidth="rail">…</Sidebar.Root>
+<Sidebar.Root defaultWidth="compact">…</Sidebar.Root>
+<Sidebar.Root defaultWidth="full">…</Sidebar.Root>
+```
+
+`defaultWidth` sets the width at mount. The default is `full`.
+
+## Resizing
+
+The handle sits on the inline-end edge of the root.
+
+- A drag follows the pointer. The content changes as the edge passes the middle between two widths. When you let go, the sidebar snaps to the nearest width.
+- A click on the handle, with no drag, closes the sidebar to the rail. A second click opens it to the last open width.
+- `ArrowLeft` and `ArrowRight` step one width. `Home` goes to the rail, `End` to the full width. `Enter` and `Space` toggle the rail.
+
+A drag changes no React state. The root writes the width to `data-width` on its element, so the items do not re-render while the pointer moves. `onWidthChange` runs one time, when the drag ends on a new width.
+
+The snap animates the width in 200 milliseconds. If the user prefers reduced motion, the width changes at once.
+
+`resizable={false}` removes the handle, for example in a drawer.
+
+## Controlled
+
+Pass `width` and `onWidthChange` to keep the width in your state, for example to save it or to toggle it from a button in the top bar.
+
+```tsx live=controlled
+const [width, setWidth] = useState<SidebarWidth>('compact');
+
+<Sidebar.Root width={width} onWidthChange={setWidth}>
+  …
+</Sidebar.Root>;
+```
+
+If you do not take a new width from `onWidthChange`, the sidebar stays at `width`.
+
+## Items
+
+- With `href`, an item is a link. Without `href`, it is a button.
+- `render` puts the item on your own element, for example the router link: `render={<Link href="/inbox" />}`.
+- `aria-current="page"` marks the current page and gives the item the active look.
+- A long label ends with an ellipsis.
+- `count` takes a number or a `Badge`. Only the full width shows it.
+- `disabled` disables a button. On a link, it sets `aria-disabled`.
+
+Size the icon to 16px or `1em`. The icon stays at the same place in each width, so it does not move when the sidebar resizes.
+
+## Sections
+
+`label` gives a section its heading. The heading is a button with a caret, and the section is open at first. Use `defaultOpen={false}`, or `open` with `onOpenChange`, to change that. `collapsible={false}` makes the label a plain heading.
+
+A section without `label` is a group of items with no heading.
+
+## Tooltips in the Rail
+
+The rail shows no labels, so add a tooltip to each item. Keep the width in your state, and turn the tooltip off in the other widths:
+
+```tsx
+<Tooltip.Root disabled={width !== 'rail'}>
+  <Tooltip.Trigger render={<Sidebar.Item href="/inbox" icon={<Inbox size={16} />} />}>
+    Inbox
+  </Tooltip.Trigger>
+  <Tooltip.Portal>
+    <Tooltip.Positioner side="right" sideOffset={8}>
+      <Tooltip.Popup>Inbox</Tooltip.Popup>
+    </Tooltip.Positioner>
+  </Tooltip.Portal>
+</Tooltip.Root>
+```
+
+## Small Screens
+
+On a phone, put the same items in a [Drawer](/docs/drawer). Hide the desktop root below your breakpoint with `sx`.
+
+```tsx
+<Drawer.Root>
+  <Drawer.Trigger render={<IconButton aria-label="Open sidebar" />}>
+    <MenuIcon size={18} />
+  </Drawer.Trigger>
+  <Drawer.Portal>
+    <Drawer.Backdrop />
+    <Drawer.Popup side="left">
+      <Sidebar.Root resizable={false}>
+        <Nav />
+      </Sidebar.Root>
+    </Drawer.Popup>
+  </Drawer.Portal>
+</Drawer.Root>
+```
+
+The [App Shell block](/blocks#app-shell) puts all of this together: the sidebar, the tooltips, a toggle button with Cmd+B, and the drawer.
+
+## Server Components
+
+`Sidebar` is a client component. In a Server Component, import the named parts. Each `Sidebar.<Part>` is also exported as `Sidebar<Part>`.
+
+```tsx
+import {
+  SidebarRoot,
+  SidebarHeader,
+  SidebarContent,
+  SidebarFooter,
+  SidebarSection,
+  SidebarItem,
+  SidebarGroup,
+} from '@matixui/components/sidebar';
+```
+
+## Accessibility
+
+- `Sidebar.Content` is a `nav` landmark.
+- The handle has `role="separator"` with `aria-orientation="vertical"`. Its value is the width: `aria-valuenow` from 0 to 2, and `aria-valuetext` "Icons only", "Icons and labels", or "Full". Set `labels` to translate the text.
+- Each section is a `group` that its label names. The label button has `aria-expanded`.
+- The icons are hidden from assistive technology. The label names the item in each width.
+- A focused item and a focused handle show a ring. The current item keeps an outline in forced colors mode.
+
+## API Reference
+
+| Component         | Prop            | Type                                      | Default                            | Description                                                   |
+| ----------------- | --------------- | ----------------------------------------- | ---------------------------------- | ------------------------------------------------------------- |
+| `Sidebar.Root`    | `defaultWidth`  | `'rail' \| 'compact' \| 'full'`           | `'full'`                           | The width at mount (uncontrolled)                             |
+| `Sidebar.Root`    | `width`         | `'rail' \| 'compact' \| 'full'`           | —                                  | The width (controlled)                                        |
+| `Sidebar.Root`    | `onWidthChange` | `(width: SidebarWidth) => void`           | —                                  | Runs when a drag, a click, or a key picks a new width         |
+| `Sidebar.Root`    | `resizable`     | `boolean`                                 | `true`                             | Shows the drag handle                                         |
+| `Sidebar.Root`    | `labels`        | `{ handle?, rail?, compact?, full? }`     | English text                       | Replaces the text that screen readers announce for the handle |
+| `Sidebar.Root`    | `sx`            | `StyleXStyles`                            | —                                  | StyleX style override                                         |
+| `Sidebar.Content` | `aria-label`    | `string`                                  | —                                  | The name of the `nav` landmark                                |
+| `Sidebar.Section` | `label`         | `ReactNode`                               | —                                  | The heading. Only the full width shows it                     |
+| `Sidebar.Section` | `collapsible`   | `boolean`                                 | `true` with a `label`              | Lets the label open and close the section                     |
+| `Sidebar.Section` | `defaultOpen`   | `boolean`                                 | `true`                             | Whether the section is open at first (uncontrolled)           |
+| `Sidebar.Section` | `open`          | `boolean`                                 | —                                  | Open state (controlled)                                       |
+| `Sidebar.Section` | `onOpenChange`  | `(open: boolean) => void`                 | —                                  | Called when the open state changes                            |
+| `Sidebar.Item`    | `icon`          | `ReactNode`                               | —                                  | The icon before the label                                     |
+| `Sidebar.Item`    | `children`      | `ReactNode`                               | —                                  | The label                                                     |
+| `Sidebar.Item`    | `count`         | `ReactNode`                               | —                                  | A number or a Badge. Only the full width shows it             |
+| `Sidebar.Item`    | `href`          | `string`                                  | —                                  | Makes the item a link                                         |
+| `Sidebar.Item`    | `render`        | `ReactElement \| (props) => ReactElement` | `<a>` with `href`, else `<button>` | The element to render, for example a router link              |
+| `Sidebar.Item`    | `aria-current`  | `'page' \| 'step' \| … \| boolean`        | —                                  | Marks the current item                                        |
+| `Sidebar.Item`    | `disabled`      | `boolean`                                 | `false`                            | Disables the item                                             |
+
+`Sidebar.Header`, `Sidebar.Content`, `Sidebar.Footer`, `Sidebar.Section`, `Sidebar.Item`, and `Sidebar.Group` take `sx`. Each part forwards all other props to its element.

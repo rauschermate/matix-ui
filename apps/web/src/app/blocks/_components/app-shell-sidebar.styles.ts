@@ -6,7 +6,6 @@ import { fontSize, fontWeight, letterSpacing } from '@matixui/tokens/typography.
 
 const MOBILE = '@media (max-width: 767px)';
 const NARROW = '@media (max-width: 1100px)';
-const REDUCED_MOTION = '@media (prefers-reduced-motion: reduce)';
 // The docs preview frame sets --shell-height. In your app, 100dvh applies.
 const SHELL_HEIGHT = 'var(--shell-height, 100dvh)';
 
@@ -18,119 +17,50 @@ export const styles = stylex.create({
     color: colors.fgBase,
   },
   sidebar: {
-    display: { default: 'block', [MOBILE]: 'none' },
+    display: { default: 'flex', [MOBILE]: 'none' },
     position: 'sticky',
     top: 0,
-    flexShrink: 0,
-    width: '240px',
     height: SHELL_HEIGHT,
-    overflow: 'hidden',
-    backgroundColor: colors.bgBase,
-    borderRightWidth: '1px',
-    borderRightStyle: 'solid',
-    borderRightColor: colors.border,
-    transitionProperty: 'width',
-    transitionDuration: { default: '200ms', [REDUCED_MOTION]: '0s' },
-    transitionTimingFunction: 'ease-out',
   },
-  sidebarCollapsed: {
-    width: '64px',
-  },
-  sidebarInner: {
-    display: 'flex',
-    flexDirection: 'column',
-    height: '100%',
+  drawerSidebar: {
+    width: '100%',
+    borderInlineEndWidth: 0,
   },
   brand: {
-    display: 'flex',
-    alignItems: 'center',
-    gap: spacing['2.5'],
+    justifyContent: 'center',
     height: '56px',
-    flexShrink: 0,
-    paddingInline: spacing['4'],
+    paddingBlock: 0,
+  },
+  brandItem: {
+    gap: spacing['2.5'],
+    color: colors.fgBase,
+    fontSize: fontSize.base,
     fontWeight: fontWeight.semibold,
     letterSpacing: letterSpacing.tight,
-    whiteSpace: 'nowrap',
-  },
-  brandCollapsed: {
-    justifyContent: 'center',
-    paddingInline: 0,
   },
   logoMark: {
     display: 'grid',
     placeItems: 'center',
     flexShrink: 0,
-    width: '28px',
-    height: '28px',
+    width: '24px',
+    height: '24px',
     borderRadius: radii.md,
     backgroundColor: colors.primary,
     color: colors.onPrimary,
   },
-  nav: {
-    flexGrow: 1,
-    minHeight: 0,
-    overflowY: 'auto',
-    overflowX: 'hidden',
-    display: 'flex',
-    flexDirection: 'column',
-    gap: spacing['4'],
-    padding: spacing['3'],
-  },
-  group: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: spacing['1'],
-  },
-  groupLabel: {
-    margin: 0,
-    paddingInline: spacing['2.5'],
-    fontSize: fontSize.xs,
-    fontWeight: fontWeight.medium,
-    color: colors.fgMuted,
-    whiteSpace: 'nowrap',
-  },
-  railDivider: {
-    marginBottom: spacing['3'],
-  },
-  list: {
-    listStyle: 'none',
-    margin: 0,
-    padding: 0,
-    display: 'flex',
-    flexDirection: 'column',
-    gap: spacing['0.5'],
-  },
-  navItem: {
-    width: '100%',
-    justifyContent: 'flex-start',
-    gap: spacing['2.5'],
-    paddingInline: spacing['2.5'],
-    whiteSpace: 'nowrap',
-  },
-  navItemCollapsed: {
-    justifyContent: 'center',
-    paddingInline: 0,
-  },
-  icon: {
-    flexShrink: 0,
-  },
   footer: {
-    flexShrink: 0,
-    padding: spacing['3'],
     borderTopWidth: '1px',
     borderTopStyle: 'solid',
     borderTopColor: colors.border,
   },
-  userCard: {
-    width: '100%',
-    height: 'auto',
-    justifyContent: 'flex-start',
-    gap: spacing['2.5'],
-    padding: spacing['1.5'],
-    textAlign: 'start',
+  avatar: {
+    width: '24px',
+    height: '24px',
+    fontSize: '10px',
   },
-  userCardCollapsed: {
-    justifyContent: 'center',
+  userCard: {
+    height: 'auto',
+    paddingBlock: spacing['1.5'],
   },
   userText: {
     display: 'flex',
@@ -150,10 +80,6 @@ export const styles = stylex.create({
     color: colors.fgMuted,
     overflow: 'hidden',
     textOverflow: 'ellipsis',
-  },
-  muted: {
-    flexShrink: 0,
-    color: colors.fgMuted,
   },
   userMenu: {
     minWidth: '200px',
