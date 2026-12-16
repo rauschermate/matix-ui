@@ -87,23 +87,20 @@ function CommandRoot<Value>(props: CommandRootProps<Value>) {
 }
 
 function CommandInput({ sx: overrideSx, ...props }: CommandInputProps) {
-  return <AutocompletePrimitive.Input {...props} className={cx(props, styles.input, overrideSx)} />;
+  return <AutocompletePrimitive.Input {...props} {...cx(props, styles.input, overrideSx)} />;
 }
 
 function CommandList({ sx: overrideSx, ...props }: CommandListProps) {
-  return <AutocompletePrimitive.List {...props} className={cx(props, styles.list, overrideSx)} />;
+  return <AutocompletePrimitive.List {...props} {...cx(props, styles.list, overrideSx)} />;
 }
 
 function CommandGroup({ sx: overrideSx, ...props }: CommandGroupProps) {
-  return <AutocompletePrimitive.Group {...props} className={cx(props, overrideSx)} />;
+  return <AutocompletePrimitive.Group {...props} {...cx(props, overrideSx)} />;
 }
 
 function CommandGroupLabel({ sx: overrideSx, ...props }: CommandGroupLabelProps) {
   return (
-    <AutocompletePrimitive.GroupLabel
-      {...props}
-      className={cx(props, menuStyles.label, overrideSx)}
-    />
+    <AutocompletePrimitive.GroupLabel {...props} {...cx(props, menuStyles.label, overrideSx)} />
   );
 }
 
@@ -111,6 +108,7 @@ function CommandItem({ icon, shortcut, sx: overrideSx, children, ...props }: Com
   return (
     <AutocompletePrimitive.Item
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -119,7 +117,7 @@ function CommandItem({ icon, shortcut, sx: overrideSx, children, ...props }: Com
           state.highlighted && menuStyles.itemHighlighted,
           state.disabled && menuStyles.itemDisabled,
           overrideSx,
-        )
+        ).className
       }
     >
       {icon != null && (
@@ -135,15 +133,12 @@ function CommandItem({ icon, shortcut, sx: overrideSx, children, ...props }: Com
 
 function CommandSeparator({ sx: overrideSx, ...props }: CommandSeparatorProps) {
   return (
-    <AutocompletePrimitive.Separator
-      {...props}
-      className={cx(props, menuStyles.separator, overrideSx)}
-    />
+    <AutocompletePrimitive.Separator {...props} {...cx(props, menuStyles.separator, overrideSx)} />
   );
 }
 
 function CommandEmpty({ sx: overrideSx, ...props }: CommandEmptyProps) {
-  return <AutocompletePrimitive.Empty {...props} className={cx(props, styles.empty, overrideSx)} />;
+  return <AutocompletePrimitive.Empty {...props} {...cx(props, styles.empty, overrideSx)} />;
 }
 
 function CommandDialog({
