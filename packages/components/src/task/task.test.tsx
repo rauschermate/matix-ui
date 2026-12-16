@@ -91,9 +91,9 @@ describe('Task', () => {
       </Task.Root>,
     );
     for (const id of ['trigger-icon', 'item-icon']) {
-      const icon = screen.getByTestId(id);
-      expect(icon.parentElement).toHaveAttribute('aria-hidden', 'true');
-      expect(icon.parentElement?.querySelectorAll('path')).toHaveLength(0);
+      const icon = screen.getByTestId(id).closest('[aria-hidden]');
+      expect(icon).toHaveAttribute('aria-hidden', 'true');
+      expect(icon?.querySelectorAll('path')).toHaveLength(0);
     }
   });
 

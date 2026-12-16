@@ -7,6 +7,7 @@ import { Terminal } from './terminal';
 import { cleanOutput } from './clean-output';
 import { styles } from './terminal.styles';
 
+const CURSOR = '[class*="terminal__styles.cursor"]';
 const testSx = stylex.create({ custom: { color: 'red' } });
 
 function Run({
@@ -131,7 +132,10 @@ describe('Terminal status', () => {
         </Terminal.Header>
       </Terminal.Root>,
     );
-    expect(screen.getByTestId('icon').parentElement).toHaveAttribute('aria-hidden', 'true');
+    expect(screen.getByTestId('icon').closest('[aria-hidden]')).toHaveAttribute(
+      'aria-hidden',
+      'true',
+    );
   });
 });
 
@@ -151,12 +155,12 @@ describe('Terminal output', () => {
 
   it('shows a cursor after the last line while streaming', () => {
     const { container, rerender } = render(<Run output={'one\ntwo'} streaming />);
-    const cursor = container.querySelector(`.${atomicClass(styles.cursor).split(' ')[0]}`);
+    const cursor = container.querySelector(CURSOR);
     expect(cursor).not.toBeNull();
     expect(cursor).toHaveAttribute('aria-hidden', 'true');
     expect(cursor!.parentElement).toHaveTextContent('two');
     rerender(<Run output={'one\ntwo'} exitCode={0} />);
-    expect(container.querySelector(`.${atomicClass(styles.cursor).split(' ')[0]}`)).toBeNull();
+    expect(container.querySelector(CURSOR)).toBeNull();
   });
 
   it('puts the cursor on a new line after a trailing newline', () => {
