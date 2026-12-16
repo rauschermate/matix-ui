@@ -5,6 +5,7 @@ import * as alertDialog from './alert-dialog';
 import * as chat from './chat';
 import * as codeBlock from './code-block';
 import * as collapsible from './collapsible';
+import * as command from './command';
 import * as confirmation from './confirmation';
 import * as dialog from './dialog';
 import * as drawer from './drawer';
@@ -44,6 +45,7 @@ const entries: [string, Record<string, unknown>][] = [
   ['Chat', chat],
   ['CodeBlock', codeBlock],
   ['Collapsible', collapsible],
+  ['Command', command],
   ['Confirmation', confirmation],
   ['Dialog', dialog],
   ['Drawer', drawer],

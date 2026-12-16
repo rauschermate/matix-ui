@@ -144,6 +144,18 @@ export const MenuCheckboxItemIndicator: typeof Menu.CheckboxItemIndicator =
 export const MenuRadioGroup: typeof Menu.RadioGroup = Menu.RadioGroup;
 export const MenuRadioItem: typeof Menu.RadioItem = Menu.RadioItem;
 export const MenuRadioItemIndicator: typeof Menu.RadioItemIndicator = Menu.RadioItemIndicator;
+import { Command } from './command/command';
+export { Command };
+export const CommandRoot: typeof Command.Root = Command.Root;
+export const CommandInput: typeof Command.Input = Command.Input;
+export const CommandList: typeof Command.List = Command.List;
+export const CommandGroup: typeof Command.Group = Command.Group;
+export const CommandGroupLabel: typeof Command.GroupLabel = Command.GroupLabel;
+export const CommandCollection: typeof Command.Collection = Command.Collection;
+export const CommandItem: typeof Command.Item = Command.Item;
+export const CommandSeparator: typeof Command.Separator = Command.Separator;
+export const CommandEmpty: typeof Command.Empty = Command.Empty;
+export const CommandDialog: typeof Command.Dialog = Command.Dialog;
 import { Tabs } from './tabs/tabs';
 export { Tabs };
 export const TabsRoot: typeof Tabs.Root = Tabs.Root;
