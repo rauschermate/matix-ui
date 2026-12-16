@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { CodeBlock } from '@/components/code-block';
+import { ComponentPreview } from '@/components/component-preview';
 import { Separator } from '@matixui/components/separator';
 import { Table } from '@matixui/components/table';
+import { StreamedCodeDemo } from './streamed-code-demo';
 
 export const metadata = {
   title: 'AI chat — matix/ui',
@@ -228,6 +230,7 @@ export async function POST(request: Request) {
 const markdownExample = `// markdown.tsx
 import ReactMarkdown from 'react-markdown';
 import { CodeBlock } from '@matixui/components/code-block';
+import { HighlightedCode } from './highlighted-code';
 
 export function Markdown({ children }: { children: string }) {
   return (
@@ -247,7 +250,7 @@ export function Markdown({ children }: { children: string }) {
                   <CodeBlock.CopyButton />
                 </CodeBlock.Actions>
               </CodeBlock.Header>
-              <CodeBlock.Content>{code}</CodeBlock.Content>
+              <HighlightedCode code={code} lang={language} />
             </CodeBlock.Root>
           );
         },
@@ -258,17 +261,75 @@ export function Markdown({ children }: { children: string }) {
   );
 }`;
 
-const highlightExample = `<CodeBlock.Content>
-  {lines.map((tokens, index) => (
-    <CodeBlock.Line key={index}>
-      {tokens.map((token, i) => (
-        <span key={i} {...stylex.props(syntax[token.kind])}>
-          {token.text}
-        </span>
+const highlightExample = `// highlighted-code.tsx
+'use client';
+
+import { Suspense, use } from 'react';
+import type { HighlighterCore } from 'shiki/core';
+import { CodeBlock } from '@matixui/components/code-block';
+
+let highlighter: Promise<HighlighterCore> | undefined;
+
+// The first code block loads Shiki. The page bundle does not include it. The
+// JavaScript regex engine needs no WebAssembly file.
+function loadHighlighter() {
+  highlighter ??= Promise.all([import('shiki/core'), import('shiki/engine/javascript')]).then(
+    ([{ createHighlighterCore }, { createJavaScriptRegexEngine }]) =>
+      createHighlighterCore({
+        themes: [import('shiki/themes/github-light.mjs'), import('shiki/themes/github-dark.mjs')],
+        langs: [
+          import('shiki/langs/tsx.mjs'),
+          import('shiki/langs/typescript.mjs'),
+          import('shiki/langs/jsx.mjs'),
+          import('shiki/langs/javascript.mjs'),
+          import('shiki/langs/json.mjs'),
+          import('shiki/langs/css.mjs'),
+          import('shiki/langs/shellscript.mjs'),
+          import('shiki/langs/python.mjs'),
+        ],
+        engine: createJavaScriptRegexEngine(),
+      }),
+  );
+  return highlighter;
+}
+
+export function HighlightedCode({ code, lang }: { code: string; lang?: string }) {
+  const plain = <CodeBlock.Content>{code}</CodeBlock.Content>;
+  if (!lang) return plain;
+  return (
+    <Suspense fallback={plain}>
+      <Tokens code={code} lang={lang} />
+    </Suspense>
+  );
+}
+
+function Tokens({ code, lang }: { code: string; lang: string }) {
+  const shiki = use(loadHighlighter());
+  if (!shiki.getLoadedLanguages().includes(lang)) {
+    return <CodeBlock.Content>{code}</CodeBlock.Content>;
+  }
+
+  const { tokens } = shiki.codeToTokens(code, {
+    lang,
+    themes: { light: 'github-light', dark: 'github-dark' },
+    // CodeBlock.Root sets the color-scheme that picks one of the two colors.
+    defaultColor: 'light-dark()',
+  });
+
+  return (
+    <CodeBlock.Content>
+      {tokens.map((line, i) => (
+        <CodeBlock.Line key={i}>
+          {line.map((token, j) => (
+            <span key={j} style={token.htmlStyle}>
+              {token.content}
+            </span>
+          ))}
+        </CodeBlock.Line>
       ))}
-    </CodeBlock.Line>
-  ))}
-</CodeBlock.Content>`;
+    </CodeBlock.Content>
+  );
+}`;
 
 const modelExample = `import { ChevronDown } from 'lucide-react';
 import { Button } from '@matixui/components/button';
@@ -466,12 +527,37 @@ export default function AiChatGuidePage() {
             For a long reply, split the text into blocks and memoize the blocks that are complete.
           </li>
         </ul>
+        <h3 className="md-h3">Syntax colors</h3>
         <p className="md-p">
-          {ic('CodeBlock')} has no syntax highlighter. To add colors, run a highlighter of your
-          choice, and pass one {ic('CodeBlock.Line')} for each line, with the colored spans as
-          children:
+          The preview reveals pre-colored tokens from a fixed reply. For live replies, the Markdown
+          example above uses {ic('HighlightedCode')} to color incoming code in the browser. The Code
+          tab shows how to implement it with Shiki ({ic('bun add shiki')}). You can use any
+          highlighter with {ic('CodeBlock')}.
         </p>
-        <CodeBlock lang="tsx">{highlightExample}</CodeBlock>
+        <ul className="md-ul">
+          <li className="md-li">
+            The first code block loads Shiki, with two themes and a small set of languages. The page
+            bundle does not include it. Add the languages that your model writes.
+          </li>
+          <li className="md-li">
+            Until Shiki loads, the block shows the code with no colors. A language that is not in
+            the set stays without colors.
+          </li>
+          <li className="md-li">
+            Each token gets a {ic('light-dark()')} color. {ic('CodeBlock.Root')} sets the{' '}
+            {ic('color-scheme')} that picks the light or the dark color. It follows a forced
+            appearance ({ic('class="dark"')} or {ic('data-appearance="dark"')} with{' '}
+            {ic('@matixui/tokens/appearance.css')}), and the OS setting when no appearance is
+            forced. You need no CSS rule.
+          </li>
+          <li className="md-li">
+            The colors come from the highlighter at run time, so each span takes them in{' '}
+            {ic('style')}.
+          </li>
+        </ul>
+        <ComponentPreview code={highlightExample}>
+          <StreamedCodeDemo />
+        </ComponentPreview>
 
         <Separator spacing="xl" />
 

@@ -215,7 +215,7 @@ const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function Sideba
       id={id}
       ref={composed}
       data-width={shown}
-      className={cx(props, rootMarker, styles.root, overrideSx)}
+      {...cx(props, rootMarker, styles.root, overrideSx)}
     >
       {children}
       {resizable && (
@@ -240,15 +240,15 @@ const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function Sideba
 });
 
 function SidebarHeader({ sx: overrideSx, ...props }: SidebarPartProps) {
-  return <div {...props} className={cx(props, styles.header, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.header, overrideSx)} />;
 }
 
 function SidebarContent({ sx: overrideSx, ...props }: SidebarContentProps) {
-  return <nav {...props} className={cx(props, styles.content, overrideSx)} />;
+  return <nav {...props} {...cx(props, styles.content, overrideSx)} />;
 }
 
 function SidebarFooter({ sx: overrideSx, ...props }: SidebarPartProps) {
-  return <div {...props} className={cx(props, styles.footer, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.footer, overrideSx)} />;
 }
 
 const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function SidebarItem(
@@ -264,7 +264,7 @@ const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function SidebarIt
       ...(render || link ? null : { type: 'button', disabled }),
       ...(disabled && (render || link) ? { 'aria-disabled': true } : null),
       ...props,
-      className: cx(props, styles.item, disabled && styles.itemDisabled, overrideSx),
+      ...cx(props, styles.item, disabled && styles.itemDisabled, overrideSx),
       children: (
         <>
           {icon != null && (
@@ -287,7 +287,7 @@ const SidebarItem = forwardRef<HTMLElement, SidebarItemProps>(function SidebarIt
 });
 
 function SidebarGroup({ sx: overrideSx, ...props }: SidebarPartProps) {
-  return <div role="group" {...props} className={cx(props, styles.group, overrideSx)} />;
+  return <div role="group" {...props} {...cx(props, styles.group, overrideSx)} />;
 }
 
 function SidebarSection({
@@ -309,7 +309,7 @@ function SidebarSection({
         role="group"
         aria-labelledby={labelled ? labelId : undefined}
         {...props}
-        className={cx(props, styles.section, labelled && styles.sectionLabelled, overrideSx)}
+        {...cx(props, styles.section, labelled && styles.sectionLabelled, overrideSx)}
       >
         {labelled && (
           <div id={labelId} {...stylex.props(styles.sectionLabel)}>
@@ -327,7 +327,7 @@ function SidebarSection({
       defaultOpen={defaultOpen}
       open={open}
       onOpenChange={onOpenChange ? (next) => onOpenChange(next) : undefined}
-      className={cx(props, styles.section, styles.sectionLabelled, overrideSx)}
+      {...cx(props, styles.section, styles.sectionLabelled, overrideSx)}
     >
       <CollapsiblePrimitive.Trigger
         {...stylex.props(rootMarker, styles.sectionLabel, styles.sectionTrigger)}
@@ -343,7 +343,7 @@ function SidebarSection({
         keepMounted
         role="group"
         aria-labelledby={labelId}
-        className={(state) => cx({}, styles.panel, !state.open && styles.panelClosed)}
+        className={(state) => cx({}, styles.panel, !state.open && styles.panelClosed).className}
       >
         {children}
       </CollapsiblePrimitive.Panel>
