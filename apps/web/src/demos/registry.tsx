@@ -248,8 +248,14 @@ import {
 } from './preview-card.code';
 
 // ── Menu ────────────────────────────────────────────────────────────────────
-import { MenuDefault, MenuGrouped, MenuCheckboxes, MenuRadios } from './menu';
-import { MenuDefaultCode, MenuGroupedCode, MenuCheckboxesCode, MenuRadiosCode } from './menu.code';
+import { MenuDefault, MenuGrouped, MenuCheckboxes, MenuRadios, MenuSubmenu } from './menu';
+import {
+  MenuDefaultCode,
+  MenuGroupedCode,
+  MenuCheckboxesCode,
+  MenuRadiosCode,
+  MenuSubmenuCode,
+} from './menu.code';
 
 // ── Radio Group ─────────────────────────────────────────────────────────────
 import { RadioGroupDefault } from './radio-group';
@@ -895,6 +901,13 @@ export const demoRegistry: Record<string, Demo[]> = {
       description: 'Pick a single value from a group.',
       component: MenuRadios,
       code: MenuRadiosCode,
+    },
+    {
+      name: 'submenu',
+      title: 'Submenu',
+      description: 'Open a nested menu from an item.',
+      component: MenuSubmenu,
+      code: MenuSubmenuCode,
     },
   ],
   'radio-group': [

@@ -5,7 +5,7 @@ import { radii } from '@matixui/tokens/radii.stylex';
 import { fontSize, lineHeight } from '@matixui/tokens/typography.stylex';
 import { motion } from '@matixui/tokens/motion.stylex';
 
-// The icon has its own font size for 1em glyphs, so its 1lh is not the text line.
+// A slot with its own font size has a 1lh that is not the text line.
 const TEXT_LINE = `calc(${String(fontSize.sm)} * ${String(lineHeight.normal)})`;
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
@@ -22,6 +22,10 @@ export const rowMarker = stylex.defaultMarker();
 const ENTER = '--mtx-trace-enter';
 
 const ICON_SIZE = spacing['4'];
+const CUSTOM_ICON_SIZE = spacing['3'];
+const GAP = spacing['1'];
+// An icon that stands on the baseline looks high next to lowercase text.
+const DROP = `calc(${String(CUSTOM_ICON_SIZE)} / 8)`;
 
 const spin = stylex.keyframes({
   from: { transform: 'rotate(0deg)' },
@@ -56,7 +60,7 @@ export const styles = stylex.create({
     display: 'grid',
     gridTemplateColumns: 'auto minmax(0, max-content) auto minmax(0, 1fr)',
     alignItems: 'start',
-    columnGap: spacing['2'],
+    columnGap: GAP,
     rowGap: spacing['0.5'],
     minWidth: 0,
     textAlign: 'start',
@@ -110,15 +114,14 @@ export const styles = stylex.create({
     borderWidth: 0,
   },
 
+  // The box keeps the font of the row, so its line has the baseline of the title.
   icon: {
     gridColumn: 1,
     gridRow: 1,
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    display: 'inline-block',
     width: ICON_SIZE,
     height: TEXT_LINE,
-    fontSize: ICON_SIZE,
+    textAlign: 'center',
     flexShrink: 0,
     color: {
       default: colors.fgMuted,
@@ -127,10 +130,19 @@ export const styles = stylex.create({
     },
   },
 
+  // An icon of `1em` has the size of the circle in the default icon.
+  custom: {
+    fontSize: CUSTOM_ICON_SIZE,
+    lineHeight: 1,
+    verticalAlign: `calc(${DROP} * -1)`,
+  },
+
+  // The circle has a margin in its view box, so the svg drops by that margin too.
   glyphs: {
     width: ICON_SIZE,
     height: ICON_SIZE,
     overflow: 'visible',
+    verticalAlign: `calc(${String(ICON_SIZE)} / -8 - ${DROP})`,
   },
 
   // A status change cross-fades the glyphs.
@@ -225,7 +237,7 @@ export const styles = stylex.create({
     gap: spacing['1.5'],
     marginBlockStart: spacing['1.5'],
     marginInlineStart: `calc(${String(ICON_SIZE)} / 2 - 0.5px)`,
-    paddingInlineStart: `calc(${String(ICON_SIZE)} / 2 + ${String(spacing['2'])} - 0.5px)`,
+    paddingInlineStart: `calc(${String(ICON_SIZE)} / 2 + ${String(GAP)} - 0.5px)`,
     paddingBlock: spacing['0.5'],
     borderInlineStartWidth: '1px',
     borderInlineStartStyle: 'solid',

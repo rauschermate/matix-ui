@@ -13,7 +13,7 @@ export const styles = stylex.create({
   shell: {
     display: 'flex',
     minHeight: SHELL_HEIGHT,
-    backgroundColor: colors.bgSubtle,
+    backgroundColor: colors.bgBase,
     color: colors.fgBase,
   },
   sidebar: {

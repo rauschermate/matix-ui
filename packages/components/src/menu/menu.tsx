@@ -1,10 +1,11 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { Menu as MenuPrimitive } from '@base-ui/react/menu';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matixui/core';
-import { CheckIcon } from '../_icons/icons';
+import { CheckIcon, ChevronRightIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './menu.styles';
 import { cx } from '../_utils/cx';
 
@@ -34,7 +35,11 @@ interface MenuGroupLabelProps extends Omit<MenuPrimitive.GroupLabel.Props, 'clas
   sx?: StyleXStyles;
 }
 
+interface MenuSubmenuRootProps extends MenuPrimitive.SubmenuRoot.Props {}
+
 interface MenuSubmenuTriggerProps extends Omit<MenuPrimitive.SubmenuTrigger.Props, 'className'> {
+  /** Replaces the built-in icons. Pass elements from your icon library, with a size of `1em`. */
+  icons?: { indicator?: ReactNode };
   sx?: StyleXStyles;
 }
 
@@ -126,7 +131,16 @@ function MenuGroupLabel({ sx: overrideSx, ...props }: MenuGroupLabelProps) {
   return <MenuPrimitive.GroupLabel {...props} {...cx(props, styles.label, overrideSx)} />;
 }
 
-function MenuSubmenuTrigger({ sx: overrideSx, ...props }: MenuSubmenuTriggerProps) {
+function MenuSubmenuRoot(props: MenuSubmenuRootProps) {
+  return <MenuPrimitive.SubmenuRoot {...props} />;
+}
+
+function MenuSubmenuTrigger({
+  sx: overrideSx,
+  children,
+  icons,
+  ...props
+}: MenuSubmenuTriggerProps) {
   return (
     <MenuPrimitive.SubmenuTrigger
       {...props}
@@ -135,13 +149,18 @@ function MenuSubmenuTrigger({ sx: overrideSx, ...props }: MenuSubmenuTriggerProp
         cx(
           props,
           styles.submenuTrigger,
-          state.highlighted && styles.itemHighlighted,
+          (state.highlighted || state.open) && styles.itemHighlighted,
           state.disabled && styles.itemDisabled,
           styles.itemFocusVisible,
           overrideSx,
         ).className
       }
-    />
+    >
+      {children}
+      <span aria-hidden="true" {...stylex.props(styles.submenuIcon)}>
+        {icons?.indicator ?? <ChevronRightIcon size={14} />}
+      </span>
+    </MenuPrimitive.SubmenuTrigger>
   );
 }
 
@@ -243,6 +262,7 @@ export const Menu = {
   Separator: MenuSeparator,
   Group: MenuGroup,
   GroupLabel: MenuGroupLabel,
+  SubmenuRoot: MenuSubmenuRoot,
   SubmenuTrigger: MenuSubmenuTrigger,
   CheckboxItem: MenuCheckboxItem,
   CheckboxItemIndicator: MenuCheckboxItemIndicator,

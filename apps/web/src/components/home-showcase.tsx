@@ -11,7 +11,7 @@ import {
   useTable,
   type SortingState,
 } from '@tanstack/react-table';
-import { KeyRound } from 'lucide-react';
+import { KeyRound, RotateCcw } from 'lucide-react';
 import { AreaChart } from '@matixui/charts/area-chart';
 import { Avatar } from '@matixui/components/avatar';
 import { Badge } from '@matixui/components/badge';
@@ -21,6 +21,12 @@ import { Card } from '@matixui/components/card';
 import { DataTable } from '@matixui/components/data-table';
 import { Field } from '@matixui/components/field';
 import { Input } from '@matixui/components/input';
+import { Message } from '@matixui/components/message';
+import { PromptInput } from '@matixui/components/prompt-input';
+import { Reasoning } from '@matixui/components/reasoning';
+import { Task } from '@matixui/components/task';
+import { Terminal } from '@matixui/components/terminal';
+import { Tool } from '@matixui/components/tool';
 import { RadioGroup } from '@matixui/components/radio-group';
 import { Select } from '@matixui/components/select';
 import { Separator } from '@matixui/components/separator';
@@ -300,6 +306,93 @@ function Payments() {
   );
 }
 
+const ANSWER =
+  'Use a 503 when the server is down for maintenance or overloaded. Add a Retry-After header, so clients know when to try again.';
+
+function Assistant() {
+  return (
+    <Card>
+      <Card.Header>
+        <Card.Title>Assistant</Card.Title>
+        <Card.Description>Ask about your API logs.</Card.Description>
+      </Card.Header>
+      <Card.Body sx={styles.stack}>
+        <Message.Root from="user">
+          <Message.Content>When should I return a 503?</Message.Content>
+        </Message.Root>
+        <Message.Root from="assistant">
+          <Reasoning.Root duration={4}>
+            <Reasoning.Trigger />
+            <Reasoning.Content>
+              The user asks about status codes. A 503 is temporary, so the answer must name
+              Retry-After.
+            </Reasoning.Content>
+          </Reasoning.Root>
+          <Message.Content>{ANSWER}</Message.Content>
+          <Message.Footer>
+            <Message.Actions>
+              <Message.CopyAction value={ANSWER} />
+              <Message.Action label="Retry">
+                <RotateCcw size="1em" aria-hidden="true" />
+              </Message.Action>
+            </Message.Actions>
+          </Message.Footer>
+        </Message.Root>
+        <PromptInput.Root onSubmit={(_, event) => event.currentTarget.reset()}>
+          <PromptInput.Textarea placeholder="Ask a follow-up" />
+          <PromptInput.Toolbar>
+            <PromptInput.Tools>
+              <PromptInput.AttachButton />
+            </PromptInput.Tools>
+            <PromptInput.Submit />
+          </PromptInput.Toolbar>
+        </PromptInput.Root>
+      </Card.Body>
+    </Card>
+  );
+}
+
+const TEST_OUTPUT = ` ✓ src/auth/session.test.ts (12 tests)
+ ✓ src/api/retry.test.ts (8 tests)
+ ✓ src/api/client.test.ts (5 tests)`;
+
+function AgentRun() {
+  return (
+    <Card>
+      <Card.Header>
+        <Card.Title>Agent run</Card.Title>
+        <Card.Description>Add retries to the API client.</Card.Description>
+      </Card.Header>
+      <Card.Body sx={styles.stack}>
+        <Task.Root status="running" defaultOpen>
+          <Task.Trigger title="Updating the API client" />
+          <Task.Content>
+            <Task.Item status="done">
+              Read <Task.ItemFile>src/api/client.ts</Task.ItemFile>
+            </Task.Item>
+            <Task.Item status="done">Added a retry with backoff</Task.Item>
+            <Task.Item status="running">Running the tests</Task.Item>
+          </Task.Content>
+        </Task.Root>
+        <Tool.Root state="output-available" defaultOpen={false}>
+          <Tool.Header name="edit_file" title="Edited client.ts" />
+          <Tool.Content>
+            <Tool.Input input={{ path: 'src/api/client.ts', lines: '+18 −4' }} />
+            <Tool.Output output="Saved." />
+          </Tool.Content>
+        </Tool.Root>
+        <Terminal.Root output={TEST_OUTPUT} streaming>
+          <Terminal.Header>
+            <Terminal.Title>bun test</Terminal.Title>
+            <Terminal.Status />
+          </Terminal.Header>
+          <Terminal.Content />
+        </Terminal.Root>
+      </Card.Body>
+    </Card>
+  );
+}
+
 export function HomeShowcase() {
   return (
     <section aria-label="Component examples" {...stylex.props(styles.section)}>
@@ -307,6 +400,7 @@ export function HomeShowcase() {
         <div {...stylex.props(styles.column)}>
           <CreateAccount />
           <Notifications />
+          <AgentRun />
         </div>
         <div {...stylex.props(styles.column)}>
           <Revenue />
@@ -316,6 +410,7 @@ export function HomeShowcase() {
         <div {...stylex.props(styles.column, styles.columnWide)}>
           <Schedule />
           <Payments />
+          <Assistant />
         </div>
       </div>
     </section>

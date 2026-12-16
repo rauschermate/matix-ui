@@ -13,6 +13,7 @@ export const MenuItem: typeof Menu.Item = Menu.Item;
 export const MenuSeparator: typeof Menu.Separator = Menu.Separator;
 export const MenuGroup: typeof Menu.Group = Menu.Group;
 export const MenuGroupLabel: typeof Menu.GroupLabel = Menu.GroupLabel;
+export const MenuSubmenuRoot: typeof Menu.SubmenuRoot = Menu.SubmenuRoot;
 export const MenuSubmenuTrigger: typeof Menu.SubmenuTrigger = Menu.SubmenuTrigger;
 export const MenuCheckboxItem: typeof Menu.CheckboxItem = Menu.CheckboxItem;
 export const MenuCheckboxItemIndicator: typeof Menu.CheckboxItemIndicator =

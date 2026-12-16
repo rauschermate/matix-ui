@@ -1,4 +1,5 @@
 import { describe, it, expect } from 'vitest';
+import type { ReactNode } from 'react';
 import { render, screen, waitFor, runAxe } from '../test-utils';
 import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
@@ -168,5 +169,84 @@ describe('Menu', () => {
     expect(rulesFor(screen.getByRole('menuitem', { name: 'Edit' }), rules)).toContain(
       'text-decoration:none',
     );
+  });
+
+  function SubmenuMenu({ indicator }: { indicator?: ReactNode }) {
+    return (
+      <Menu.Root>
+        <Menu.Trigger>Open Menu</Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner>
+            <Menu.Popup>
+              <Menu.Item>New file</Menu.Item>
+              <Menu.SubmenuRoot>
+                <Menu.SubmenuTrigger icons={indicator ? { indicator } : undefined}>
+                  Share
+                </Menu.SubmenuTrigger>
+                <Menu.Portal>
+                  <Menu.Positioner>
+                    <Menu.Popup>
+                      <Menu.Item>Email</Menu.Item>
+                      <Menu.Item>Link</Menu.Item>
+                    </Menu.Popup>
+                  </Menu.Positioner>
+                </Menu.Portal>
+              </Menu.SubmenuRoot>
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
+    );
+  }
+
+  it('opens a submenu from a submenu trigger', async () => {
+    const user = userEvent.setup();
+    render(<SubmenuMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    const share = await screen.findByRole('menuitem', { name: 'Share' });
+    expect(share.getAttribute('aria-haspopup')).toBe('menu');
+    await user.click(share);
+    expect(await screen.findByRole('menuitem', { name: 'Email' })).toBeDefined();
+    expect(screen.getAllByRole('menu')).toHaveLength(2);
+  });
+
+  it('keeps the trigger of an open submenu highlighted', async () => {
+    const rules = await stylexRules(require.resolve('./menu.styles.ts'));
+    const user = userEvent.setup();
+    render(<SubmenuMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    const share = await screen.findByRole('menuitem', { name: 'Share' });
+    await user.click(share);
+    await screen.findByRole('menuitem', { name: 'Email' });
+    expect(rulesFor(share, rules)).toMatch(/^\.[\w-]+\{background-color:var\(/m);
+  });
+
+  it('opens a submenu with the arrow key', async () => {
+    const user = userEvent.setup();
+    render(<SubmenuMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    await screen.findByRole('menu');
+    await user.keyboard('{ArrowDown}{ArrowDown}{ArrowRight}');
+    expect(await screen.findByRole('menuitem', { name: 'Email' })).toBeDefined();
+  });
+
+  it('draws a replaceable chevron at the end of a submenu trigger', async () => {
+    const rules = await stylexRules(require.resolve('./menu.styles.ts'));
+    const user = userEvent.setup();
+    const { unmount } = render(<SubmenuMenu />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    const share = await screen.findByRole('menuitem', { name: 'Share' });
+    const icon = share.lastElementChild as HTMLElement;
+    expect(icon.getAttribute('aria-hidden')).toBe('true');
+    expect(icon.querySelector('svg')).not.toBeNull();
+    expect(rulesFor(icon, rules)).toContain('margin-inline-start:auto');
+    expect(rulesFor(share, rules)).not.toContain('justify-content:space-between');
+    unmount();
+
+    render(<SubmenuMenu indicator={<span data-testid="custom" />} />);
+    await user.click(screen.getByRole('button', { name: 'Open Menu' }));
+    const custom = await screen.findByRole('menuitem', { name: 'Share' });
+    expect(custom.querySelector('[data-testid="custom"]')).not.toBeNull();
+    expect(custom.querySelector('svg')).toBeNull();
   });
 });
