@@ -60,6 +60,10 @@ bun add -d @stylexjs/babel-plugin@~0.19 @stylexjs/postcss-plugin@~0.19 postcss a
 
 ```js
 // babel.config.js
+// Turbopack also evaluates this file inside its PostCSS config bundle, where
+// __dirname is "/ROOT/". Next runs from the app folder, so use the cwd.
+const root = process.cwd();
+
 module.exports = {
   presets: ['next/babel'],
   plugins: [
@@ -70,7 +74,7 @@ module.exports = {
         runtimeInjection: false,
         enableInlinedConditionalMerge: true,
         treeshakeCompensation: true,
-        unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname },
+        unstable_moduleResolution: { type: 'commonJS', rootDir: root },
       },
     ],
   ],

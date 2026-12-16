@@ -45,6 +45,10 @@ export function MyComponent() {
 const compilerInstallCmd =
   'bun add -d @stylexjs/babel-plugin@~0.19 @stylexjs/postcss-plugin@~0.19 postcss autoprefixer';
 const babelConfigExample = `// babel.config.js
+// Turbopack also evaluates this file inside its PostCSS config bundle, where
+// __dirname is "/ROOT/". Next runs from the app folder, so use the cwd.
+const root = process.cwd();
+
 module.exports = {
   presets: ['next/babel'],
   plugins: [
@@ -57,8 +61,8 @@ module.exports = {
         runtimeInjection: false,
         enableInlinedConditionalMerge: true,
         treeshakeCompensation: true,
-        aliases: { '@/*': [\`\${__dirname}/src/*\`] },
-        unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname },
+        aliases: { '@/*': [\`\${root}/src/*\`] },
+        unstable_moduleResolution: { type: 'commonJS', rootDir: root },
       },
     ],
   ],
@@ -177,6 +181,9 @@ const pageMarkdown = [
   'Then add these files. Keep `dev: false`: `dev: true` turns on debug keys that do not',
   'match the precompiled matix keys. Both files pass `eslint-config-next`. Keep the Babel',
   'config as `babel.config.js`; the Next.js Babel loader rejects `.mjs` and `.cjs` names.',
+  'Take the root from `process.cwd()`, not from `__dirname`: under Turbopack, `__dirname`',
+  'is `/ROOT/` when the PostCSS config imports the Babel config, and `@/` imports of',
+  'your own `.stylex.ts` files fail. Run `next` from the app folder.',
   '',
   '```js',
   babelConfigExample,
@@ -344,7 +351,12 @@ export default function InstallationPage() {
           <InlineCode>next dev</InlineCode>. Both config files pass{' '}
           <InlineCode>eslint-config-next</InlineCode>. Keep the Babel config as{' '}
           <InlineCode>babel.config.js</InlineCode>: the Next.js Babel loader rejects{' '}
-          <InlineCode>.mjs</InlineCode> and <InlineCode>.cjs</InlineCode> names.
+          <InlineCode>.mjs</InlineCode> and <InlineCode>.cjs</InlineCode> names. Take the root from{' '}
+          <InlineCode>process.cwd()</InlineCode>, not from <InlineCode>__dirname</InlineCode>: under
+          Turbopack, <InlineCode>__dirname</InlineCode> is <InlineCode>/ROOT/</InlineCode> when the
+          PostCSS config imports the Babel config, and <InlineCode>@/</InlineCode> imports of your
+          own <InlineCode>.stylex.ts</InlineCode> files fail. Run <InlineCode>next</InlineCode> from
+          the app folder.
         </p>
         <Snippet code={babelConfigExample} lang="js" />
         <Snippet code={postcssConfigExample} lang="js" />
