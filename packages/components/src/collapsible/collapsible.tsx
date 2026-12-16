@@ -24,7 +24,7 @@ interface CollapsiblePanelProps extends Omit<CollapsiblePrimitive.Panel.Props, '
 // ── Sub-components ──────────────────────────────────────────────────
 
 function CollapsibleRoot({ sx: overrideSx, ...props }: CollapsibleRootProps) {
-  return <CollapsiblePrimitive.Root {...props} className={cx(props, styles.root, overrideSx)} />;
+  return <CollapsiblePrimitive.Root {...props} {...cx(props, styles.root, overrideSx)} />;
 }
 
 // Base UI hands the trigger's className to a `render` element. With
@@ -33,11 +33,12 @@ function CollapsibleRoot({ sx: overrideSx, ...props }: CollapsibleRootProps) {
 // stylesheet order pick the winner for each property.
 function CollapsibleTrigger({ sx: overrideSx, ...props }: CollapsibleTriggerProps) {
   if (props.render !== undefined) {
-    return <CollapsiblePrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
+    return <CollapsiblePrimitive.Trigger {...props} {...cx(props, overrideSx)} />;
   }
   return (
     <CollapsiblePrimitive.Trigger
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -46,7 +47,7 @@ function CollapsibleTrigger({ sx: overrideSx, ...props }: CollapsibleTriggerProp
           styles.triggerFocusVisible,
           state.disabled && styles.triggerDisabled,
           overrideSx,
-        )
+        ).className
       }
     />
   );
@@ -59,7 +60,7 @@ function CollapsiblePanel({ sx: overrideSx, ...props }: CollapsiblePanelProps) {
   return (
     <CollapsiblePrimitive.Panel
       {...props}
-      className={cx(props, styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
+      {...cx(props, styles.panel, shouldAnimate && overlayAnimations.panel, overrideSx)}
     />
   );
 }

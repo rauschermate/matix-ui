@@ -55,14 +55,11 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
       ref={ref}
       {...props}
       aria-describedby={describedBy}
-      className={cx(props, styles.root, overrideSx)}
+      {...cx(props, styles.root, overrideSx)}
     >
       {legend != null && (
         <FieldsetPrimitive.Legend
-          className={
-            stylex.props(styles.legend, required === true && styles.legendRequired, legendSx)
-              .className
-          }
+          {...stylex.props(styles.legend, required === true && styles.legendRequired, legendSx)}
         >
           {legend}
         </FieldsetPrimitive.Legend>

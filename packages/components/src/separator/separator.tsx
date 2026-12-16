@@ -37,7 +37,7 @@ export function Separator({
       {...props}
       role={decorative ? 'none' : 'separator'}
       aria-orientation={!decorative ? orientation : undefined}
-      className={cx(
+      {...cx(
         props,
         styles.base,
         decorative ? styles.decorative : styles.semantic,

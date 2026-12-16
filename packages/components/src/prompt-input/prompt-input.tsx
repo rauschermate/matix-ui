@@ -242,7 +242,7 @@ function PromptInputRoot({
       onDragOver={dragOver}
       onDragLeave={dragLeave}
       onDrop={drop}
-      className={cx(props, rootMarker, styles.root, overrideSx)}
+      {...cx(props, rootMarker, styles.root, overrideSx)}
     >
       {children}
       <span aria-hidden="true" {...stylex.props(styles.dropZone)} />
@@ -277,14 +277,14 @@ const PromptInputTextarea = forwardRef<HTMLTextAreaElement, PromptInputTextareaP
         {...{ [TEXTAREA]: '' }}
         {...props}
         onKeyDown={keyDown}
-        className={cx(props, styles.textarea, overrideSx)}
+        {...cx(props, styles.textarea, overrideSx)}
       />
     );
   },
 );
 
 function PromptInputAttachments({ sx: overrideSx, ...props }: PromptInputPartProps) {
-  return <div role="list" {...props} className={cx(props, styles.attachments, overrideSx)} />;
+  return <div role="list" {...props} {...cx(props, styles.attachments, overrideSx)} />;
 }
 
 function PromptInputAttachment({
@@ -313,7 +313,7 @@ function PromptInputAttachment({
       role="listitem"
       {...{ [ATTACHMENT]: '' }}
       {...props}
-      className={cx(props, styles.attachment, overrideSx)}
+      {...cx(props, styles.attachment, overrideSx)}
     >
       {preview ? (
         <img src={preview} alt="" {...stylex.props(styles.thumbnail)} />
@@ -335,11 +335,11 @@ function PromptInputAttachment({
 }
 
 function PromptInputToolbar({ sx: overrideSx, ...props }: PromptInputPartProps) {
-  return <div {...props} className={cx(props, styles.toolbar, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.toolbar, overrideSx)} />;
 }
 
 function PromptInputTools({ sx: overrideSx, ...props }: PromptInputPartProps) {
-  return <div {...props} className={cx(props, styles.tools, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.tools, overrideSx)} />;
 }
 
 function PromptInputAttachButton({

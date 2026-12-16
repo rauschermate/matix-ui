@@ -136,7 +136,7 @@ function ChainOfThoughtSearchResults({
   sx: overrideSx,
   ...props
 }: ChainOfThoughtSearchResultsProps) {
-  return <div {...props} className={cx(props, styles.results, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.results, overrideSx)} />;
 }
 
 function ChainOfThoughtSearchResult({
@@ -169,7 +169,7 @@ function ChainOfThoughtSearchResult({
       rel="noreferrer"
       {...props}
       target="_blank"
-      className={cx(props, styles.link, overrideSx)}
+      {...cx(props, styles.link, overrideSx)}
     >
       <Badge variant="outline" size="sm" icon={icon} sx={[styles.badge, styles.linkBadge]}>
         <span {...stylex.props(styles.text)}>{text}</span>

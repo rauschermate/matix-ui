@@ -33,16 +33,21 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     // With an adornment the wrapper draws the field box, so root `sx` and an
     // incoming className style the wrapper, not the bare input inside it.
     <div
-      className={
-        adorned
-          ? cx(props, styles.wrapper, styles.group, groupSize[size], overrideSx)
-          : stylex.props(styles.wrapper).className
-      }
+      {...(adorned
+        ? cx(
+            { className: (props as { className?: string }).className },
+            styles.wrapper,
+            styles.group,
+            groupSize[size],
+            overrideSx,
+          )
+        : stylex.props(styles.wrapper))}
     >
       {prefix != null && <span {...stylex.props(styles.adornment)}>{prefix}</span>}
       <InputPrimitive
         ref={ref}
         {...props}
+        style={adorned ? props.style : cx(props, overrideSx).style}
         className={(state) =>
           adorned
             ? stylex.props(
@@ -59,7 +64,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
                 state.valid === false && styles.invalid,
                 animationStyles.transition,
                 overrideSx,
-              )
+              ).className
         }
       />
       {suffix != null && <span {...stylex.props(styles.adornment)}>{suffix}</span>}

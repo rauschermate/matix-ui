@@ -44,6 +44,7 @@ export const RadioItem = forwardRef<HTMLElement, RadioItemProps>(function RadioI
         ref={ref}
         aria-labelledby={label != null ? labelId : undefined}
         {...props}
+        style={cx(props, overrideSx).style}
         className={(state) =>
           cx(
             props,
@@ -53,7 +54,7 @@ export const RadioItem = forwardRef<HTMLElement, RadioItemProps>(function RadioI
             state.disabled && styles.radioDisabled,
             animationStyles.transition,
             overrideSx,
-          )
+          ).className
         }
       >
         <RadioPrimitive.Indicator
@@ -81,12 +82,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
     <RadioGroupPrimitive
       ref={ref}
       {...props}
-      className={cx(
-        props,
-        styles.root,
-        orientation === 'horizontal' && styles.rootHorizontal,
-        overrideSx,
-      )}
+      {...cx(props, styles.root, orientation === 'horizontal' && styles.rootHorizontal, overrideSx)}
     >
       {options != null
         ? options.map((opt) => (

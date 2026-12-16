@@ -41,7 +41,9 @@ for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-style
   constant it did not compile. Write the literal value there instead.
 - **`sx` prop.** Every styled component (and every styled sub-part) accepts
   `sx?: StyleXStyles`. It is composed after the internal styles, so it wins for the same
-  property. Pass one style or an array: `sx={[styles.a, cond && styles.b]}`.
+  property. Pass one style or an array: `sx={[styles.a, cond && styles.b]}`. A StyleX
+  dynamic style works too (`sx={styles.tone(label.color)}`): the part sets the class
+  and the inline value on its element.
 - **`sx` uses longhands.** matix styles set longhands (`paddingBlock`,
   `paddingInline`, `marginBottom`, `borderTopWidth`). StyleX treats a shorthand as a
   different property and gives longhands a higher priority, so `sx={{ padding }}` or
@@ -471,6 +473,8 @@ reach the cells it renders.
 
 `sx(...styles)` returns a className string from StyleX styles. Use it when you must hand
 a class name to a third-party element. Prefer `stylex.props(...)` on your own elements.
+`sx()` drops the inline value of a dynamic style, so use `stylex.props(...)` or the
+`sx` prop for those.
 
 ## What matix does not have (v0.1)
 

@@ -4,6 +4,7 @@ import { cloneElement, isValidElement, type ReactElement } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import type {
+  CSSProperties,
   HTMLAttributes,
   AnchorHTMLAttributes,
   OlHTMLAttributes,
@@ -28,7 +29,7 @@ interface BreadcrumbRootProps
 
 export function Breadcrumb({ sx: overrideSx, children, ...props }: BreadcrumbRootProps) {
   return (
-    <nav aria-label="breadcrumb" {...props} className={cx(props, styles.root, overrideSx)}>
+    <nav aria-label="breadcrumb" {...props} {...cx(props, styles.root, overrideSx)}>
       {children}
     </nav>
   );
@@ -41,7 +42,7 @@ interface BreadcrumbListProps
 
 function BreadcrumbList({ sx: overrideSx, children, ...props }: BreadcrumbListProps) {
   return (
-    <ol {...props} className={cx(props, styles.list, overrideSx)}>
+    <ol {...props} {...cx(props, styles.list, overrideSx)}>
       {children}
     </ol>
   );
@@ -54,7 +55,7 @@ interface BreadcrumbItemProps
 
 function BreadcrumbItem({ sx: overrideSx, children, ...props }: BreadcrumbItemProps) {
   return (
-    <li {...props} className={cx(props, styles.item, overrideSx)}>
+    <li {...props} {...cx(props, styles.item, overrideSx)}>
       {children}
     </li>
   );
@@ -65,7 +66,7 @@ function BreadcrumbItem({ sx: overrideSx, children, ...props }: BreadcrumbItemPr
 // Defaults to a native <a>. Pass `render` (e.g. Next.js `<Link />`) to put the
 // link styles on another element without a second, nested anchor.
 
-type AnchorProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'style'>;
+type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement>;
 
 interface BreadcrumbLinkProps
   extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'className' | 'style'>, SxProps {
@@ -82,7 +83,7 @@ interface BreadcrumbLinkProps
 function mergeOnto(
   element: ReactElement<Record<string, unknown>>,
   ours: Record<string, unknown>,
-  className?: string,
+  { className, style }: { className?: string; style?: CSSProperties },
 ) {
   const theirs = element.props;
   const merged: Record<string, unknown> = { ...ours };
@@ -102,6 +103,7 @@ function mergeOnto(
   return cloneElement(element, {
     ...merged,
     className: typeof existing === 'string' && existing ? `${existing} ${className}` : className,
+    style: style ? { ...(theirs.style as CSSProperties), ...style } : theirs.style,
   });
 }
 
@@ -112,18 +114,18 @@ function BreadcrumbLink({
   children,
   ...props
 }: BreadcrumbLinkProps) {
-  const { className } = stylex.props(styles.link, overrideSx);
+  const own = stylex.props(styles.link, overrideSx);
   if (typeof render === 'function') {
-    return render({ ...props, className, children });
+    return render({ ...props, ...own, children });
   }
   if (isValidElement<Record<string, unknown>>(render)) {
-    return mergeOnto(render, { ...props, children }, className);
+    return mergeOnto(render, { ...props, children }, own);
   }
   if (asChild && isValidElement<Record<string, unknown>>(children)) {
-    return mergeOnto(children, props, className);
+    return mergeOnto(children, props, own);
   }
   return (
-    <a className={className} {...props}>
+    <a {...own} {...props}>
       {children}
     </a>
   );
@@ -143,7 +145,7 @@ function BreadcrumbPage({ sx: overrideSx, children, ...props }: BreadcrumbPagePr
       aria-disabled="true"
       aria-current="page"
       {...props}
-      className={cx(props, styles.page, overrideSx)}
+      {...cx(props, styles.page, overrideSx)}
     >
       {children}
     </span>
@@ -164,7 +166,7 @@ function BreadcrumbSeparator({ sx: overrideSx, children, ...props }: BreadcrumbS
       role="presentation"
       aria-hidden="true"
       {...props}
-      className={cx(props, styles.separator, overrideSx)}
+      {...cx(props, styles.separator, overrideSx)}
     >
       {children ?? <ChevronRightIcon size={14} {...stylex.props(styles.separatorIcon)} />}
     </li>
@@ -185,7 +187,7 @@ function BreadcrumbEllipsis({ sx: overrideSx, children, ...props }: BreadcrumbEl
       role="presentation"
       aria-hidden="true"
       {...props}
-      className={cx(props, styles.ellipsis, overrideSx)}
+      {...cx(props, styles.ellipsis, overrideSx)}
     >
       {children ?? (
         <svg

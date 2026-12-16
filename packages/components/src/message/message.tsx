@@ -47,7 +47,7 @@ function MessageRoot({
       data-message=""
       data-from={from}
       {...props}
-      className={cx(
+      {...cx(
         props,
         rootMarker,
         styles.root,
@@ -71,14 +71,14 @@ function MessageAvatar({ sx: overrideSx, ...props }: MessageAvatarProps) {
 // replace them, because StyleX merges a property with all its conditions.
 function MessageContent({ sx: overrideSx, children, ...props }: MessagePartProps) {
   return (
-    <div data-message-content="" {...props} className={cx(props, styles.content, overrideSx)}>
+    <div data-message-content="" {...props} {...cx(props, styles.content, overrideSx)}>
       <div {...stylex.props(prose.root)}>{children}</div>
     </div>
   );
 }
 
 function MessageFooter({ sx: overrideSx, ...props }: MessagePartProps) {
-  return <div {...props} className={cx(props, styles.footer, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.footer, overrideSx)} />;
 }
 
 export const Message = {

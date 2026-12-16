@@ -121,7 +121,7 @@ function PreviewCardTrigger({
         event.preventDefault();
         first.focus();
       }}
-      className={cx(props, !render && styles.trigger, overrideSx)}
+      {...cx(props, !render && styles.trigger, overrideSx)}
     />
   );
 }
@@ -139,7 +139,7 @@ function PreviewCardPositioner({
     <PreviewCardPrimitive.Positioner
       sideOffset={sideOffset}
       {...props}
-      className={cx(props, styles.positioner, overrideSx)}
+      {...cx(props, styles.positioner, overrideSx)}
     />
   );
 }
@@ -188,7 +188,7 @@ function PreviewCardPopup({
         if (!bridge || !next || event.currentTarget.contains(next)) return;
         if (!bridge.trigger?.contains(next)) bridge.handle.close();
       }}
-      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
+      {...cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {arrow && <PreviewCardPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}
