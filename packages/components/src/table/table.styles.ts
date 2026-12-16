@@ -11,6 +11,10 @@ const HEADER_COLOR = '--mtx-table-header-color';
 const HEADER_SIZE = '--mtx-table-header-size';
 const HEADER_CASE = '--mtx-table-header-case';
 const HEADER_TRACKING = '--mtx-table-header-tracking';
+// Table.Header and Table.Cell read these, so `size` on Table sets every cell's padding.
+const CELL_PADDING_BLOCK = '--mtx-table-cell-padding-block';
+const CELL_PADDING_INLINE = '--mtx-table-cell-padding-inline';
+const HEADER_PADDING_BLOCK = '--mtx-table-header-padding-block';
 
 export const styles = stylex.create({
   // `position: relative` makes the scroll container the containing block of
@@ -42,13 +46,19 @@ export const styles = stylex.create({
     fontSize: fontSize.sm,
   },
 
+  tableSm: {
+    [CELL_PADDING_BLOCK]: spacing['1.5'],
+    [CELL_PADDING_INLINE]: spacing['3'],
+    [HEADER_PADDING_BLOCK]: spacing['1.5'],
+  },
+
   thead: {
     backgroundColor: `var(${HEAD_BG}, transparent)`,
   },
 
   th: {
-    paddingBlock: spacing['2.5'],
-    paddingInline: spacing['4'],
+    paddingBlock: `var(${HEADER_PADDING_BLOCK}, ${String(spacing['2.5'])})`,
+    paddingInline: `var(${CELL_PADDING_INLINE}, ${String(spacing['4'])})`,
     textAlign: 'start',
     fontWeight: fontWeight.semibold,
     fontSize: `var(${HEADER_SIZE}, ${String(fontSize.sm)})`,
@@ -113,8 +123,8 @@ export const styles = stylex.create({
   },
 
   td: {
-    paddingBlock: spacing['3'],
-    paddingInline: spacing['4'],
+    paddingBlock: `var(${CELL_PADDING_BLOCK}, ${String(spacing['3'])})`,
+    paddingInline: `var(${CELL_PADDING_INLINE}, ${String(spacing['4'])})`,
     textAlign: 'start',
     color: colors.fgBase,
     lineHeight: lineHeight.normal,

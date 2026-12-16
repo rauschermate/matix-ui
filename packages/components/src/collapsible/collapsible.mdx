@@ -31,6 +31,33 @@ Set `defaultOpen` to render the panel expanded on mount.
 </Collapsible.Root>
 ```
 
+## Indicator
+
+Set `indicator` on the trigger to draw a chevron after the label. The chevron turns over while the panel is open, the same way the `Accordion` chevron does. If `sx` makes the trigger wider than its content, the chevron moves to the end, as in a sidebar section.
+
+```tsx live=indicator
+import * as stylex from '@stylexjs/stylex';
+
+const styles = stylex.create({
+  sectionTrigger: { width: '100%' },
+});
+
+<Collapsible.Root>
+  <Collapsible.Trigger indicator sx={styles.sectionTrigger}>
+    Projects
+  </Collapsible.Trigger>
+  <Collapsible.Panel>Website relaunch, Mobile app</Collapsible.Panel>
+</Collapsible.Root>;
+```
+
+To use your own icon, pass it in `icons`. This also turns the indicator on. Give the icon a size of `1em`.
+
+```tsx
+<Collapsible.Trigger icons={{ indicator: <CaretDown size="1em" /> }}>Projects</Collapsible.Trigger>
+```
+
+The indicator is off by default, so a trigger that already draws its own icon keeps one icon. With `render`, the trigger draws no indicator: put the icon in the rendered element.
+
 ## Trigger as a Button
 
 Pass `render` to draw the trigger as another element. The trigger then drops its own text-button look, so the Button keeps its variant and size.
@@ -103,15 +130,17 @@ In a client component, both forms work.
 
 ## API Reference
 
-| Component             | Prop           | Type                      | Default | Description                                        |
-| --------------------- | -------------- | ------------------------- | ------- | -------------------------------------------------- |
-| `Collapsible.Root`    | `defaultOpen`  | `boolean`                 | `false` | Whether the panel is open initially (uncontrolled) |
-| `Collapsible.Root`    | `open`         | `boolean`                 | —       | Open state (controlled)                            |
-| `Collapsible.Root`    | `onOpenChange` | `(open: boolean) => void` | —       | Called when the open state changes                 |
-| `Collapsible.Root`    | `disabled`     | `boolean`                 | `false` | Disables the collapsible                           |
-| `Collapsible.Root`    | `sx`           | `StyleXStyles`            | —       | StyleX style override                              |
-| `Collapsible.Trigger` | `sx`           | `StyleXStyles`            | —       | StyleX style override                              |
-| `Collapsible.Panel`   | `sx`           | `StyleXStyles`            | —       | StyleX style override                              |
+| Component             | Prop           | Type                        | Default | Description                                                       |
+| --------------------- | -------------- | --------------------------- | ------- | ----------------------------------------------------------------- |
+| `Collapsible.Root`    | `defaultOpen`  | `boolean`                   | `false` | Whether the panel is open initially (uncontrolled)                |
+| `Collapsible.Root`    | `open`         | `boolean`                   | —       | Open state (controlled)                                           |
+| `Collapsible.Root`    | `onOpenChange` | `(open: boolean) => void`   | —       | Called when the open state changes                                |
+| `Collapsible.Root`    | `disabled`     | `boolean`                   | `false` | Disables the collapsible                                          |
+| `Collapsible.Root`    | `sx`           | `StyleXStyles`              | —       | StyleX style override                                             |
+| `Collapsible.Trigger` | `indicator`    | `boolean`                   | `false` | Draws a chevron that turns over while open. Ignored with `render` |
+| `Collapsible.Trigger` | `icons`        | `{ indicator?: ReactNode }` | —       | Replaces the chevron and turns the indicator on                   |
+| `Collapsible.Trigger` | `sx`           | `StyleXStyles`              | —       | StyleX style override                                             |
+| `Collapsible.Panel`   | `sx`           | `StyleXStyles`              | —       | StyleX style override                                             |
 
 All other props on each sub-component are forwarded to the underlying Base UI element.
 

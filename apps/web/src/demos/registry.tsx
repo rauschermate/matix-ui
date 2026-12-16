@@ -266,8 +266,8 @@ import { AlertDialogDefault } from './alert-dialog';
 import { AlertDialogDefaultCode } from './alert-dialog.code';
 
 // ── Collapsible ─────────────────────────────────────────────────────────────
-import { CollapsibleDefault } from './collapsible';
-import { CollapsibleDefaultCode } from './collapsible.code';
+import { CollapsibleDefault, CollapsibleIndicator } from './collapsible';
+import { CollapsibleDefaultCode, CollapsibleIndicatorCode } from './collapsible.code';
 
 // ── Shimmer ─────────────────────────────────────────────────────────────────
 import { ShimmerDefault, ShimmerDuration, ShimmerOnce } from './shimmer';
@@ -481,8 +481,13 @@ import {
 } from './code-block.code';
 
 // ── Table ───────────────────────────────────────────────────────────────────
-import { TableDefault, TableSortableHeaders, TableWithFooter } from './table';
-import { TableDefaultCode, TableSortableHeadersCode, TableWithFooterCode } from './table.code';
+import { TableDefault, TableDense, TableSortableHeaders, TableWithFooter } from './table';
+import {
+  TableDefaultCode,
+  TableDenseCode,
+  TableSortableHeadersCode,
+  TableWithFooterCode,
+} from './table.code';
 
 // ── Data Table ──────────────────────────────────────────────────────────────
 import { RowSelectionDefault, RowSelectionSingle } from './row-selection';
@@ -924,6 +929,12 @@ export const demoRegistry: Record<string, Demo[]> = {
       component: CollapsibleDefault,
       code: CollapsibleDefaultCode,
     },
+    {
+      name: 'indicator',
+      title: 'Indicator',
+      component: CollapsibleIndicator,
+      code: CollapsibleIndicatorCode,
+    },
   ],
   'alert-banner': [
     {
@@ -1226,6 +1237,13 @@ export const demoRegistry: Record<string, Demo[]> = {
   ],
   table: [
     { name: 'default', title: 'Usage', component: TableDefault, code: TableDefaultCode },
+    {
+      name: 'dense',
+      title: 'Dense',
+      description: '`size="sm"` tightens the cell padding for dense lists.',
+      component: TableDense,
+      code: TableDenseCode,
+    },
     {
       name: 'multi-select',
       title: 'Multi-Select',

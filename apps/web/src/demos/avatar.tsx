@@ -19,27 +19,27 @@ export function AvatarDefault() {
   );
 }
 
+const SIZES = ['2xs', 'xs', 'sm', 'md', 'lg'] as const;
+
 export function AvatarSizes() {
   return (
-    <div {...stylex.props(layout.flex, layout.gap3, layout.items_center)}>
-      <Avatar
-        size="sm"
-        src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
-        alt="Mate Rauscher"
-        fallback="MR"
-      />
-      <Avatar
-        size="md"
-        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=200&fit=crop"
-        alt="Alex Kim"
-        fallback="AK"
-      />
-      <Avatar
-        size="lg"
-        src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop"
-        alt="Maya Patel"
-        fallback="MP"
-      />
+    <div {...stylex.props(layout.flex, layout.col, layout.gap4, layout.items_center)}>
+      <div {...stylex.props(layout.flex, layout.gap3, layout.items_center)}>
+        {SIZES.map((size) => (
+          <Avatar
+            key={size}
+            size={size}
+            src="https://pbs.twimg.com/profile_images/1694183046755573760/UuZAiZXE_400x400.jpg"
+            alt="Mate Rauscher"
+            fallback="MR"
+          />
+        ))}
+      </div>
+      <div {...stylex.props(layout.flex, layout.gap3, layout.items_center)}>
+        {SIZES.map((size) => (
+          <Avatar key={size} size={size} fallback="AK" />
+        ))}
+      </div>
     </div>
   );
 }

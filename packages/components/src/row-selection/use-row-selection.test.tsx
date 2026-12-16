@@ -662,3 +662,87 @@ describe('useRowSelection identity', () => {
     expect(result.current.getSelectionCellProps('r2')).toBe(props);
   });
 });
+
+describe('useRowSelection user props', () => {
+  function OwnHandlersHarness({
+    onKeyDown,
+    onCheckedChange,
+  }: {
+    onKeyDown: (event: React.KeyboardEvent<HTMLTableRowElement>) => void;
+    onCheckedChange?: (checked: boolean, details?: unknown) => void;
+  }) {
+    const selection = useRowSelection({ rowIds: PEOPLE.map((p) => p.id) });
+    return (
+      <Table {...selection.getTableProps()}>
+        <Table.Body>
+          {PEOPLE.map((person) => (
+            <Table.Row
+              key={person.id}
+              {...selection.getRowProps(person.id, { onKeyDown, 'data-person': person.name })}
+            >
+              <Table.Cell>
+                <Checkbox
+                  {...selection.getCheckboxProps(person.id, { onCheckedChange })}
+                  aria-label={`Select ${person.name}`}
+                />
+              </Table.Cell>
+              <Table.Cell>{person.name}</Table.Cell>
+            </Table.Row>
+          ))}
+        </Table.Body>
+      </Table>
+    );
+  }
+
+  it('runs a row onKeyDown passed to getRowProps and keeps the arrow keys', () => {
+    const onKeyDown = vi.fn();
+    render(<OwnHandlersHarness onKeyDown={onKeyDown} />);
+    press('Bob');
+    fireEvent.keyDown(rowOf('Bob'), { key: 'ArrowDown' });
+    expect(onKeyDown).toHaveBeenCalledTimes(1);
+    expect(selectedNames()).toEqual(['Carol']);
+  });
+
+  it('skips its own handling when the user handler prevents the default', () => {
+    const opened: string[] = [];
+    render(
+      <OwnHandlersHarness
+        onKeyDown={(event) => {
+          if (event.key !== 'Enter') return;
+          event.preventDefault();
+          opened.push(event.currentTarget.dataset.person ?? '');
+        }}
+      />,
+    );
+    press('Bob');
+    fireEvent.keyDown(rowOf('Dan'), { key: 'Enter', metaKey: true });
+    expect(opened).toEqual(['Dan']);
+    expect(selectedNames()).toEqual(['Bob']);
+    fireEvent.keyDown(rowOf('Bob'), { key: 'ArrowDown' });
+    expect(selectedNames()).toEqual(['Carol']);
+  });
+
+  it('still handles a key that a control inside the row already prevented', () => {
+    render(<OwnHandlersHarness onKeyDown={() => undefined} />);
+    press('Bob');
+    const event = createEvent.keyDown(rowOf('Bob'), { key: 'ArrowDown' });
+    event.preventDefault();
+    fireEvent(rowOf('Bob'), event);
+    expect(selectedNames()).toEqual(['Carol']);
+  });
+
+  it('passes other props through to the row', () => {
+    render(<OwnHandlersHarness onKeyDown={() => undefined} />);
+    expect(rowOf('Bob').getAttribute('data-person')).toBe('Bob');
+  });
+
+  it('runs a checkbox onCheckedChange passed to getCheckboxProps and still selects', async () => {
+    const onCheckedChange = vi.fn();
+    const { user } = render(
+      <OwnHandlersHarness onKeyDown={() => undefined} onCheckedChange={onCheckedChange} />,
+    );
+    await user.click(screen.getByRole('checkbox', { name: 'Select Bob' }));
+    expect(onCheckedChange).toHaveBeenCalledWith(true, expect.anything());
+    expect(selectedNames()).toEqual(['Bob']);
+  });
+});
