@@ -407,7 +407,11 @@ Four differences apply to every component:
   `class` keeps its own look, so Streamdown's Tailwind classes win over the matix styles.
 - matix has no syntax highlighter. Map each fenced code block to `CodeBlock`: the code
   string goes into `CodeBlock.Content`. To keep Shiki colors, pass one `CodeBlock.Line`
-  per line with the highlighted spans as children.
+  per line with the highlighted spans as children. For a streamed reply, copy the
+  client recipe from the AI chat guide (`/guides/ai-chat`, § Syntax colors). It loads
+  Shiki on the first code block and asks for `defaultColor: 'light-dark()'`.
+  `CodeBlock.Root` sets the `color-scheme` that picks the light or the dark color, so
+  you need no dark CSS rule.
 - `Chat` follows the stream with a `ResizeObserver`. Remove `use-stick-to-bottom`.
 
 | `message.parts[i]`            | matix                                                                                                                                                |

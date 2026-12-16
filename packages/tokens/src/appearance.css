@@ -23,6 +23,7 @@
   .dark,
   [data-appearance='dark'] {
     color-scheme: dark;
+    --mtx-color-scheme: dark;
     --x1669fck: #09090b;
     --xbalr7g: #18181b;
     --xkkmvn6: #27272a;
@@ -79,6 +80,7 @@
   .light,
   [data-appearance='light'] {
     color-scheme: light;
+    --mtx-color-scheme: light;
     --x1669fck: #ffffff;
     --xbalr7g: #f4f4f5;
     --xkkmvn6: #e4e4e7;

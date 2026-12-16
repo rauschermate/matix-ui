@@ -39,6 +39,13 @@ export const styles = stylex.create({
     borderRadius: radii.lg,
     // Line backgrounds and the scrollbar would otherwise paint over the corners.
     overflow: 'hidden',
+    // A highlighter that writes `light-dark()` colors reads this. A page that
+    // follows the OS often sets no color-scheme, and appearance.css sets the
+    // hook when the page forces a mode.
+    colorScheme: {
+      default: `var(${hooks.colorScheme}, light)`,
+      '@media (prefers-color-scheme: dark)': `var(${hooks.colorScheme}, dark)`,
+    },
   },
   rootSm: {
     [FONT]: fontSize.xs,
