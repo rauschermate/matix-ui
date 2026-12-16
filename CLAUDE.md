@@ -47,6 +47,7 @@ Always run `bun`, never `npm`.
 
 ## Watch out for
 
+- Follow the [icon and text alignment rules](docs/styling-contract.md#icon-and-text-alignment) for components and demos. Check wrapped labels and custom icons in a browser.
 - StyleX `defineVars` must be in `.stylex.ts` files — the compiler requires it
 - `stylex.createTheme()` has strict static analysis — breaks across package boundaries if import paths aren't exact
 - Base UI uses `data-*` attributes (e.g. `data-open`); only use `:is([data-*])` selectors for overlay enter/exit animations — nowhere else

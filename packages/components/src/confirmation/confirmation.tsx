@@ -73,23 +73,19 @@ function ConfirmationRoot({ state, ref, sx: overrideSx, ...props }: Confirmation
         if (typeof ref === 'function') return ref(node);
         if (ref) ref.current = node;
       }}
-      className={cx(props, rootMarker, styles.root, overrideSx)}
+      {...cx(props, rootMarker, styles.root, overrideSx)}
     />
   );
 }
 
 function ConfirmationTitle({ sx: overrideSx, ...props }: ConfirmationTitleProps) {
-  return <legend {...props} className={cx(props, styles.title, overrideSx)} />;
+  return <legend {...props} {...cx(props, styles.title, overrideSx)} />;
 }
 
 function ConfirmationRequest({ sx: overrideSx, ...props }: ConfirmationPartProps) {
   return (
     <div role="status" {...stylex.props(styles.status)}>
-      <div
-        data-confirmation="request"
-        {...props}
-        className={cx(props, styles.request, overrideSx)}
-      />
+      <div data-confirmation="request" {...props} {...cx(props, styles.request, overrideSx)} />
     </div>
   );
 }
@@ -128,7 +124,7 @@ function Result({
       <div
         data-confirmation={kind}
         {...props}
-        className={cx(
+        {...cx(
           props,
           styles.result,
           styles[kind],
@@ -157,9 +153,7 @@ function ConfirmationRejected(props: ConfirmationResultProps) {
 }
 
 function ConfirmationActions({ sx: overrideSx, ...props }: ConfirmationPartProps) {
-  return (
-    <div data-confirmation="actions" {...props} className={cx(props, styles.actions, overrideSx)} />
-  );
+  return <div data-confirmation="actions" {...props} {...cx(props, styles.actions, overrideSx)} />;
 }
 
 // Outline by default: the approve action opts in to `solid`, so a second

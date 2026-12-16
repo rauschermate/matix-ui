@@ -74,7 +74,7 @@ function MenuRoot(props: MenuRootProps) {
 }
 
 function MenuTrigger({ sx: overrideSx, ...props }: MenuTriggerProps) {
-  return <MenuPrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
+  return <MenuPrimitive.Trigger {...props} {...cx(props, overrideSx)} />;
 }
 
 function MenuPortal(props: MenuPrimitive.Portal.Props) {
@@ -82,7 +82,7 @@ function MenuPortal(props: MenuPrimitive.Portal.Props) {
 }
 
 function MenuPositioner(props: MenuPrimitive.Positioner.Props) {
-  return <MenuPrimitive.Positioner {...props} className={cx(props, styles.positioner)} />;
+  return <MenuPrimitive.Positioner {...props} {...cx(props, styles.positioner)} />;
 }
 
 function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
@@ -92,7 +92,7 @@ function MenuPopup({ sx: overrideSx, children, ...props }: MenuPopupProps) {
   return (
     <MenuPrimitive.Popup
       {...props}
-      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
+      {...cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {children}
     </MenuPrimitive.Popup>
@@ -103,6 +103,7 @@ function MenuItem({ destructive = false, sx: overrideSx, ...props }: MenuItemPro
   return (
     <MenuPrimitive.Item
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -112,14 +113,14 @@ function MenuItem({ destructive = false, sx: overrideSx, ...props }: MenuItemPro
           state.disabled && styles.itemDisabled,
           styles.itemFocusVisible,
           overrideSx,
-        )
+        ).className
       }
     />
   );
 }
 
 function MenuSeparator({ sx: overrideSx, ...props }: MenuSeparatorProps) {
-  return <MenuPrimitive.Separator {...props} className={cx(props, styles.separator, overrideSx)} />;
+  return <MenuPrimitive.Separator {...props} {...cx(props, styles.separator, overrideSx)} />;
 }
 
 function MenuGroup(props: MenuPrimitive.Group.Props) {
@@ -127,7 +128,7 @@ function MenuGroup(props: MenuPrimitive.Group.Props) {
 }
 
 function MenuGroupLabel({ sx: overrideSx, ...props }: MenuGroupLabelProps) {
-  return <MenuPrimitive.GroupLabel {...props} className={cx(props, styles.label, overrideSx)} />;
+  return <MenuPrimitive.GroupLabel {...props} {...cx(props, styles.label, overrideSx)} />;
 }
 
 function MenuSubmenuRoot(props: MenuSubmenuRootProps) {
@@ -143,6 +144,7 @@ function MenuSubmenuTrigger({
   return (
     <MenuPrimitive.SubmenuTrigger
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -151,7 +153,7 @@ function MenuSubmenuTrigger({
           state.disabled && styles.itemDisabled,
           styles.itemFocusVisible,
           overrideSx,
-        )
+        ).className
       }
     >
       {children}
@@ -166,6 +168,7 @@ function MenuCheckboxItem({ sx: overrideSx, ...props }: MenuCheckboxItemProps) {
   return (
     <MenuPrimitive.CheckboxItem
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -174,7 +177,7 @@ function MenuCheckboxItem({ sx: overrideSx, ...props }: MenuCheckboxItemProps) {
           state.disabled && styles.itemDisabled,
           styles.itemFocusVisible,
           overrideSx,
-        )
+        ).className
       }
     />
   );
@@ -193,8 +196,9 @@ function MenuCheckboxItemIndicator({
       keepMounted={keepMounted}
       aria-hidden="true"
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
-        cx(props, styles.indicator, !state.checked && styles.indicatorHidden, overrideSx)
+        cx(props, styles.indicator, !state.checked && styles.indicatorHidden, overrideSx).className
       }
     >
       {children ?? <CheckIcon size={14} />}
@@ -210,6 +214,7 @@ function MenuRadioItem({ sx: overrideSx, ...props }: MenuRadioItemProps) {
   return (
     <MenuPrimitive.RadioItem
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -218,7 +223,7 @@ function MenuRadioItem({ sx: overrideSx, ...props }: MenuRadioItemProps) {
           state.disabled && styles.itemDisabled,
           styles.itemFocusVisible,
           overrideSx,
-        )
+        ).className
       }
     />
   );
@@ -235,8 +240,9 @@ function MenuRadioItemIndicator({
       keepMounted={keepMounted}
       aria-hidden="true"
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
-        cx(props, styles.indicator, !state.checked && styles.indicatorHidden, overrideSx)
+        cx(props, styles.indicator, !state.checked && styles.indicatorHidden, overrideSx).className
       }
     >
       {children ?? <span {...stylex.props(styles.radioDot)} />}

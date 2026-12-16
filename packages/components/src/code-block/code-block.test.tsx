@@ -227,6 +227,16 @@ describe('CodeBlock.CopyButton', () => {
     }
   });
 
+  it('sets a color-scheme that follows the forced appearance, then the OS', async () => {
+    const rules = await stylexRules(require.resolve('./code-block.styles.ts'));
+    const { container } = render(<CodeBlock.Root />);
+    const css = rulesFor(container.firstElementChild!, rules);
+    expect(css).toContain('color-scheme:var(--mtx-color-scheme,light)');
+    expect(css).toMatch(
+      /prefers-color-scheme: dark\)\{[^}]*color-scheme:var\(--mtx-color-scheme,dark\)/,
+    );
+  });
+
   it('calls onClick and skips the copy when it prevents the default', async () => {
     const onClick = vi.fn((event: { preventDefault: () => void }) => event.preventDefault());
     const { user } = render(

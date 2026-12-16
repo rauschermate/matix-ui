@@ -35,8 +35,10 @@ function TabsRoot({ sx: overrideSx, ...props }: TabsRootProps) {
   return (
     <TabsPrimitive.Root
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(props, styles.root, state.orientation === 'vertical' && styles.rootVertical, overrideSx)
+          .className
       }
     />
   );
@@ -53,6 +55,7 @@ function TabsList({
       data-variant={variant}
       activateOnFocus={activateOnFocus}
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -61,7 +64,7 @@ function TabsList({
           state.orientation === 'vertical' && styles.listVertical,
           variant === 'pill' && styles.listPill,
           overrideSx,
-        )
+        ).className
       }
     />
   );
@@ -89,6 +92,7 @@ function Tab({ variant, sx: overrideSx, ...props }: TabProps) {
   return (
     <TabsPrimitive.Tab
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -103,7 +107,7 @@ function Tab({ variant, sx: overrideSx, ...props }: TabProps) {
           ],
           state.disabled && styles.tabDisabled,
           overrideSx,
-        )
+        ).className
       }
     />
   );
@@ -113,13 +117,14 @@ function TabPanel({ sx: overrideSx, ...props }: TabPanelProps) {
   return (
     <TabsPrimitive.Panel
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
           styles.panel,
           state.orientation === 'vertical' && styles.panelVertical,
           overrideSx,
-        )
+        ).className
       }
     />
   );

@@ -71,7 +71,7 @@ function DrawerRoot(props: DrawerRootProps) {
 }
 
 function DrawerTrigger({ sx: overrideSx, ...props }: DrawerTriggerProps) {
-  return <DialogPrimitive.Trigger {...props} className={cx(props, overrideSx)} />;
+  return <DialogPrimitive.Trigger {...props} {...cx(props, overrideSx)} />;
 }
 
 function DrawerPortal(props: DialogPrimitive.Portal.Props) {
@@ -85,12 +85,7 @@ function DrawerBackdrop({ sx: overrideSx, ...props }: DrawerBackdropProps) {
   return (
     <DialogPrimitive.Backdrop
       {...props}
-      className={cx(
-        props,
-        styles.backdrop,
-        shouldAnimate && overlayAnimations.backdrop,
-        overrideSx,
-      )}
+      {...cx(props, styles.backdrop, shouldAnimate && overlayAnimations.backdrop, overrideSx)}
     />
   );
 }
@@ -102,7 +97,7 @@ function DrawerPopup({ side = 'end', sx: overrideSx, children, ...props }: Drawe
   return (
     <DialogPrimitive.Popup
       {...props}
-      className={cx(
+      {...cx(
         props,
         styles.popupBase,
         sidePlacement[side],
@@ -116,19 +111,17 @@ function DrawerPopup({ side = 'end', sx: overrideSx, children, ...props }: Drawe
 }
 
 function DrawerTitle({ sx: overrideSx, ...props }: DrawerTitleProps) {
-  return <DialogPrimitive.Title {...props} className={cx(props, styles.title, overrideSx)} />;
+  return <DialogPrimitive.Title {...props} {...cx(props, styles.title, overrideSx)} />;
 }
 
 function DrawerDescription({ sx: overrideSx, ...props }: DrawerDescriptionProps) {
-  return (
-    <DialogPrimitive.Description {...props} className={cx(props, styles.description, overrideSx)} />
-  );
+  return <DialogPrimitive.Description {...props} {...cx(props, styles.description, overrideSx)} />;
 }
 
 function DrawerClose({ sx: overrideSx, children, ...props }: DrawerCloseProps) {
   if (props.render !== undefined) {
     return (
-      <DialogPrimitive.Close {...props} className={cx(props, overrideSx)}>
+      <DialogPrimitive.Close {...props} {...cx(props, overrideSx)}>
         {children}
       </DialogPrimitive.Close>
     );
@@ -137,7 +130,7 @@ function DrawerClose({ sx: overrideSx, children, ...props }: DrawerCloseProps) {
     <DialogPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close drawer' : undefined)}
       {...props}
-      className={cx(props, styles.closeButton, animationStyles.transition, overrideSx)}
+      {...cx(props, styles.closeButton, animationStyles.transition, overrideSx)}
     >
       {children ?? <XIcon size={14} />}
     </DialogPrimitive.Close>

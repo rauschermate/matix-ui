@@ -69,7 +69,7 @@ export function AlertBanner({
     <div
       role={roleMap[variant]}
       {...props}
-      className={cx(props, styles.root, styles[variant], overrideSx)}
+      {...cx(props, styles.root, styles[variant], overrideSx)}
     >
       <span {...stylex.props(styles.iconWrapper, variantIconStyles[variant])}>
         {icons?.[variant] ?? variantIcons[variant]}

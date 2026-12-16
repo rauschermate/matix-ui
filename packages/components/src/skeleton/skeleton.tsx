@@ -46,8 +46,7 @@ export function Skeleton({
     <span
       {...props}
       aria-hidden="true"
-      style={dimensionStyle}
-      className={cx(props, styles.base, styles[variant], overrideSx)}
+      {...cx({ ...props, style: dimensionStyle }, styles.base, styles[variant], overrideSx)}
     />
   );
 }

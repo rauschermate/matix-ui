@@ -180,12 +180,7 @@ function ChatRoot({ autoScroll = true, actionsRef, sx: overrideSx, ...props }: C
   }, [autoScroll]);
 
   return (
-    <div
-      ref={ref}
-      data-chat-root=""
-      {...props}
-      className={cx(props, marker, styles.root, overrideSx)}
-    />
+    <div ref={ref} data-chat-root="" {...props} {...cx(props, marker, styles.root, overrideSx)} />
   );
 }
 
@@ -201,7 +196,7 @@ function ChatViewport({ sx: overrideSx, children, ...props }: ChatPartProps) {
       role="region"
       {...(props['aria-labelledby'] ? null : { 'aria-label': 'Conversation' })}
       {...props}
-      className={cx(props, styles.viewport, animate !== false && styles.smooth, overrideSx)}
+      {...cx(props, styles.viewport, animate !== false && styles.smooth, overrideSx)}
     >
       <div {...stylex.props(styles.track)}>{children}</div>
     </div>
@@ -218,13 +213,13 @@ function ChatContent({ streaming, sx: overrideSx, ...props }: ChatContentProps) 
       aria-relevant="additions"
       aria-busy={streaming || undefined}
       {...props}
-      className={cx(props, marker, styles.content, overrideSx)}
+      {...cx(props, marker, styles.content, overrideSx)}
     />
   );
 }
 
 function ChatItem({ sx: overrideSx, ...props }: ChatPartProps) {
-  return <div data-chat-item="" {...props} className={cx(props, styles.item, overrideSx)} />;
+  return <div data-chat-item="" {...props} {...cx(props, styles.item, overrideSx)} />;
 }
 
 function ChatEmptyState({
@@ -236,7 +231,7 @@ function ChatEmptyState({
   ...props
 }: ChatEmptyStateProps) {
   return (
-    <div {...props} className={cx(props, styles.emptyState, overrideSx)}>
+    <div {...props} {...cx(props, styles.emptyState, overrideSx)}>
       {icon != null && (
         <span aria-hidden="true" {...stylex.props(styles.emptyIcon)}>
           {icon}

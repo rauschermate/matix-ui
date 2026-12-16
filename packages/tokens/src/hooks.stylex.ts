@@ -108,6 +108,7 @@ export const hooks: {
   progressImage: string;
   progressShadow: string;
   overlayBackdropFilter: string;
+  colorScheme: string;
 } = stylex.defineConsts({
   // ── Built-in icons ──
   iconStrokeWidth: '--mtx-icon-stroke-width',
@@ -205,4 +206,6 @@ export const hooks: {
   progressShadow: '--mtx-progress-shadow',
   // ── Modal backdrop (Dialog, AlertDialog, Drawer) ──
   overlayBackdropFilter: '--mtx-overlay-backdrop-filter',
+  // ── Forced appearance (`light` or `dark`), set by appearance.css ──
+  colorScheme: '--mtx-color-scheme',
 });

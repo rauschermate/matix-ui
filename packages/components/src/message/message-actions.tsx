@@ -59,12 +59,7 @@ export function MessageActions({
     <Tooltip.Provider>
       <div
         {...props}
-        className={cx(
-          props,
-          styles.actions,
-          reveal === 'hover' && styles.actionsReveal,
-          overrideSx,
-        )}
+        {...cx(props, styles.actions, reveal === 'hover' && styles.actionsReveal, overrideSx)}
       />
     </Tooltip.Provider>
   );

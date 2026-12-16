@@ -36,6 +36,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
         aria-labelledby={label != null ? labelId : undefined}
         disabled={disabled}
         {...props}
+        style={cx(props, overrideSx).style}
         className={(state) =>
           cx(
             props,
@@ -45,7 +46,7 @@ export const Checkbox = forwardRef<HTMLElement, CheckboxProps>(function Checkbox
             styles.checkboxFocusVisible,
             animationStyles.transition,
             overrideSx,
-          )
+          ).className
         }
       >
         <CheckboxPrimitive.Indicator

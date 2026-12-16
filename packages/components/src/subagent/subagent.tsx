@@ -136,7 +136,7 @@ function Section({
   ...props
 }: SubagentSectionProps & { labelId: string }) {
   return (
-    <div {...props} className={cx(props, toolStyles.section, overrideSx)}>
+    <div {...props} {...cx(props, toolStyles.section, overrideSx)}>
       <div id={labelId} {...stylex.props(toolStyles.label)}>
         {label}
       </div>

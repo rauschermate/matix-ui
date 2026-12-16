@@ -6,6 +6,8 @@ import { motion } from '@matixui/tokens/motion.stylex';
 import { surface } from '@matixui/tokens/surface.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
 
+// The icon has its own font size for 1em glyphs, so its 1lh is not the text line.
+const TEXT_LINE = `calc(${String(fontSize.sm)} * ${String(lineHeight.normal)})`;
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 // The root carries the default marker and `data-state`. Each part shows
@@ -109,7 +111,7 @@ export const styles = stylex.create({
     display: 'inline-flex',
     alignItems: 'center',
     flexShrink: 0,
-    height: '1lh',
+    height: TEXT_LINE,
     fontSize: spacing['4'],
   },
   iconAccepted: { color: colors.success },

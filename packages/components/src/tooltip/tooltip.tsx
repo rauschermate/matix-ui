@@ -39,7 +39,7 @@ function TooltipPortal(props: TooltipPrimitive.Portal.Props) {
 }
 
 function TooltipPositioner(props: TooltipPrimitive.Positioner.Props) {
-  return <TooltipPrimitive.Positioner {...props} className={cx(props, styles.positioner)} />;
+  return <TooltipPrimitive.Positioner {...props} {...cx(props, styles.positioner)} />;
 }
 
 function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: TooltipPopupProps) {
@@ -49,7 +49,7 @@ function TooltipPopup({ sx: overrideSx, arrow = true, children, ...props }: Tool
   return (
     <TooltipPrimitive.Popup
       {...props}
-      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
+      {...cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {arrow && <TooltipPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}
