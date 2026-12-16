@@ -40,7 +40,7 @@ working.
 | `--ring`                                      | `colors.borderFocus`                                       |                                                                                                                      |
 | `--radius` and `--radius-sm` … `--radius-4xl` | `radii.sm`, `md`, `lg`, `xl` by role                       | the derivation differs per shadcn style; see § Radius below                                                          |
 | `--chart-1` … `--chart-5`                     | see § Chart colors                                         | shadcn charts take color from `ChartConfig`, not from `--chart-N`                                                    |
-| `--sidebar-*`                                 | app-level styles with tokens                               | no matix sidebar                                                                                                     |
+| `--sidebar-*`                                 | `sx` on `Sidebar.Root` with tokens                         | see § Sidebar                                                                                                        |
 | `--font-sans`, `--font-mono`                  | `fontFamily.sans`, `fontFamily.mono`                       |                                                                                                                      |
 
 To keep the look, the simplest theme points each matix token at the shadcn variable:
@@ -289,7 +289,7 @@ prop.
 | `select`                       | `Select` (+ `SelectItem/SelectGroup/SelectSeparator`)                                                                        | `SelectTrigger/SelectValue/SelectContent` collapse into `<Select placeholder>`; `SelectLabel` → `SelectGroup label`                                                                                                                        |
 | `separator`                    | `Separator`                                                                                                                  |                                                                                                                                                                                                                                            |
 | `sheet`                        | `Drawer` with `side`                                                                                                         | `SheetContent side` → `Drawer.Popup side`                                                                                                                                                                                                  |
-| `sidebar`                      | App Shell block (https://matixui.com/blocks#app-shell)                                                                       | no library component; copy the block, see § Sidebar                                                                                                                                                                                        |
+| `sidebar`                      | `Sidebar.Root/Header/Content/Footer/Section/Item/Group`                                                                      | see § Sidebar; the App Shell block shows a full frame                                                                                                                                                                                      |
 | `skeleton`                     | `Skeleton`                                                                                                                   |                                                                                                                                                                                                                                            |
 | `slider`                       | `Slider`                                                                                                                     | `value={[50]}` arrays → `value={50}`; range sliders not supported                                                                                                                                                                          |
 | `sonner` / `toast`             | `ToastProvider` + `useToast`                                                                                                 | `toast.success('…')` → `toast({ title, variant: 'success' })`; `<Toaster />` → `<ToastProvider>` around the app                                                                                                                            |
@@ -358,32 +358,36 @@ app has a reset.
 
 ### Sidebar
 
-The shadcn sidebar is a large component (provider, collapse to an icon rail, Cmd+B,
-a mobile sheet, a tooltip on each collapsed item). matix has no sidebar component.
-Start from the **App Shell** block on the docs site (https://matixui.com/blocks#app-shell). It is one
-component file and one `.styles.ts` file, composed from matix parts. Copy both files,
-then replace the demo `active` state with the router (`usePathname()`) and the `<a>`
-with the app's `Link`.
+The shadcn sidebar is a large component: a provider, a collapse to an icon rail, Cmd+B,
+a mobile sheet, and a tooltip on each collapsed item. matix has `Sidebar`
+(`@matixui/components/sidebar`). It has three widths: `rail` (icons only), `compact`
+(icons and labels), and `full` (section labels, nested groups, and counts). A drag
+handle on the edge snaps between them. The **App Shell** block
+(https://matixui.com/blocks#app-shell) shows a full app frame with it.
 
-| shadcn                                      | in the App Shell block                                                                                       |
-| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `SidebarProvider`, `useSidebar`             | `collapsed` and `drawerOpen` state in the shell component; add a provider only if other files must toggle it |
-| `Sidebar` (desktop)                         | `<aside>`, `240px` wide, `64px` when collapsed; a `width` transition that `prefers-reduced-motion` turns off |
-| `Sidebar` (mobile, `Sheet`)                 | `Drawer.Root` + `Drawer.Popup side="left"`; a media query hides the `aside` below 768px                      |
-| `SidebarContent`, `SidebarGroup`            | one `<nav aria-label="Main">`; each group is an `h2` and a `ul` that the `h2` labels                         |
-| `SidebarGroupLabel`                         | the `h2`; in the rail, a `Separator` replaces it and the `ul` gets `aria-label`                              |
-| `SidebarMenuButton` with `asChild` + `Link` | `Button variant={active ? 'soft' : 'ghost'} render={<Link href aria-current />}`; the link keeps its role    |
-| `SidebarMenuButton tooltip="…"`             | `Tooltip.Root disabled={!collapsed}` with `Tooltip.Trigger render={<Button … />}`                            |
-| collapsed item labels                       | `VisuallyHidden` around the label, so each link keeps its accessible name                                    |
-| `SidebarFooter` user menu                   | `Menu.Trigger render={<Button variant="ghost" />}` with `Avatar`, name, and email                            |
-| `SidebarTrigger`                            | `IconButton` with `aria-expanded` and `aria-controls`; `Drawer.Trigger render={<IconButton />}` on mobile    |
-| `SidebarInset`                              | a flex column beside the `aside`: a sticky top bar and `<main>`                                              |
-| `SidebarSeparator`                          | `Separator`                                                                                                  |
-| `--sidebar-*` variables                     | the matching `colors` tokens, or a scoped `createTheme` on the `aside`                                       |
+| shadcn                                             | matix                                                                                                                        |
+| -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `SidebarProvider`, `useSidebar`                    | `width` / `onWidthChange` on `Sidebar.Root`, state in the shell; add a provider only if other files toggle it                |
+| `Sidebar collapsible="icon"`                       | `Sidebar.Root`; `defaultWidth="rail"` starts collapsed. `state: 'collapsed'` → `width === 'rail'`                            |
+| `Sidebar` (mobile, `Sheet`)                        | `Drawer.Root` + `Drawer.Popup side="left"` with a `Sidebar.Root resizable={false}` inside; hide the desktop root below 768px |
+| `SidebarHeader`, `SidebarContent`, `SidebarFooter` | `Sidebar.Header`, `Sidebar.Content` (a `nav`; give it `aria-label`), `Sidebar.Footer`                                        |
+| `SidebarGroup` + `SidebarGroupLabel`               | `Sidebar.Section label="…"`; it collapses with a caret. `collapsible={false}` for a plain heading                            |
+| `SidebarMenu`, `SidebarMenuItem`                   | drop them; put `Sidebar.Item` straight in the section                                                                        |
+| `SidebarMenuButton isActive` + `asChild` + `Link`  | `Sidebar.Item render={<Link href="…" />} icon={<Icon size={16} />} aria-current="page"`                                      |
+| `SidebarMenuBadge`                                 | `count` on `Sidebar.Item`                                                                                                    |
+| `SidebarMenuSub`, `SidebarMenuSubButton`           | `Sidebar.Group` with `Sidebar.Item` children                                                                                 |
+| `SidebarMenuButton tooltip="…"`                    | `Tooltip.Root disabled={width !== 'rail'}` with `Tooltip.Trigger render={<Sidebar.Item … />}`                                |
+| `SidebarFooter` user menu                          | `Menu.Trigger render={<Sidebar.Item icon={<Avatar … />} />}` with the name and email as children                             |
+| `SidebarTrigger`                                   | `IconButton` with `aria-expanded` and `aria-controls` that sets `width`; `Drawer.Trigger render={<IconButton />}` on mobile  |
+| `SidebarRail`                                      | built in: the handle on the edge. A click toggles the rail, as in shadcn                                                     |
+| `SidebarInset`                                     | a flex column beside the root: a sticky top bar and `<main>`                                                                 |
+| `SidebarSeparator`                                 | `Separator`                                                                                                                  |
+| `--sidebar-*` variables                            | the matching `colors` tokens through `sx` on `Sidebar.Root`, or a scoped `createTheme`                                       |
 
-Cmd+B (Ctrl+B on Windows and Linux) toggles the rail, as in shadcn. The block listens
-for `keydown` on `window` and skips rich-text editors, where Cmd+B means bold. The
-toggle button sets `aria-keyshortcuts` so screen readers announce the shortcut.
+Cmd+B (Ctrl+B on Windows and Linux) toggles the rail in shadcn. `Sidebar` does not
+listen for keys on the page. The App Shell block listens for `keydown` on `window`,
+sets `width`, and skips rich-text editors, where Cmd+B means bold. The toggle button
+sets `aria-keyshortcuts` so screen readers announce the shortcut.
 
 ## AI Elements
 
@@ -403,7 +407,11 @@ Four differences apply to every component:
   `class` keeps its own look, so Streamdown's Tailwind classes win over the matix styles.
 - matix has no syntax highlighter. Map each fenced code block to `CodeBlock`: the code
   string goes into `CodeBlock.Content`. To keep Shiki colors, pass one `CodeBlock.Line`
-  per line with the highlighted spans as children.
+  per line with the highlighted spans as children. For a streamed reply, copy the
+  client recipe from the AI chat guide (`/guides/ai-chat`, § Syntax colors). It loads
+  Shiki on the first code block and asks for `defaultColor: 'light-dark()'`.
+  `CodeBlock.Root` sets the `color-scheme` that picks the light or the dark color, so
+  you need no dark CSS rule.
 - `Chat` follows the stream with a `ResizeObserver`. Remove `use-stick-to-bottom`.
 
 | `message.parts[i]`            | matix                                                                                                                                                |

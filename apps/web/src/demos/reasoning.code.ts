@@ -1,6 +1,6 @@
 export const ReasoningDefaultCode = `import { Reasoning } from '@matixui/components/reasoning';
 
-<Reasoning.Root streaming={streaming} duration={duration}>
+<Reasoning.Root streaming={streaming}>
   <Reasoning.Trigger />
   <Reasoning.Content>{reasoningText}</Reasoning.Content>
 </Reasoning.Root>`;
@@ -18,7 +18,7 @@ export const ReasoningDurationCode = `<Reasoning.Root streaming>
   <Reasoning.Trigger />
 </Reasoning.Root>`;
 
-export const ReasoningMaxHeightCode = `<Reasoning.Root streaming={streaming} duration={duration}>
+export const ReasoningMaxHeightCode = `<Reasoning.Root streaming={streaming}>
   <Reasoning.Trigger />
   <Reasoning.Content maxHeight={160}>{reasoningText}</Reasoning.Content>
 </Reasoning.Root>`;

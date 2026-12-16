@@ -106,6 +106,29 @@ Expected when `babel.config.js` exists. If build time matters, use the webpack r
 approach from the matix docs site (`01-setup-stylex.md` § Next.js alternative) and
 remove `babel.config.js`.
 
+## `Could not resolve the path to the imported file` for the app's own `.stylex.ts` file
+
+The full message under Turbopack:
+
+```
+Error evaluating Node.js code
+SyntaxError: /path/to/app/src/app/layout.tsx: Could not resolve the path to the imported file.
+Please ensure that the theme file has a .stylex.js or .stylex.ts extension and follows the
+rules for defining variables
+```
+
+`next dev` and `next build` fail on the first `@/` import of a local `.stylex.ts` file,
+for example `import { brand } from '@/theme/brand.stylex'`. The matix packages and
+relative imports still work, so a page without such an import passes. The cause is
+`__dirname` in `babel.config.js`. The PostCSS config imports that file, and Turbopack
+evaluates the import inside a bundle, where `__dirname` is `/ROOT/`. `aliases` and
+`rootDir` then point to a folder that does not exist. Webpack does not have this
+problem.
+
+Use `const root = process.cwd()` for `aliases` and `rootDir`, as in
+`01-setup-stylex.md` § 3. Run `next` from the app folder. Then stop the dev server,
+delete `.next`, and start it again.
+
 ## Turbopack errors about Babel
 
 Turbopack support for Babel configs needs Next.js 16.0.3 or later. Upgrade or run

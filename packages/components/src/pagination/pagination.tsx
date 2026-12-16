@@ -22,7 +22,7 @@ interface PaginationProps
 
 export function Pagination({ sx: overrideSx, children, ...props }: PaginationProps) {
   return (
-    <nav aria-label="pagination" {...props} className={cx(props, styles.root, overrideSx)}>
+    <nav aria-label="pagination" {...props} {...cx(props, styles.root, overrideSx)}>
       {children}
     </nav>
   );
@@ -36,7 +36,7 @@ function PaginationList({
   ...props
 }: Omit<HTMLAttributes<HTMLUListElement>, 'className' | 'style'> & SxProps) {
   return (
-    <ul {...props} className={cx(props, styles.list, overrideSx)}>
+    <ul {...props} {...cx(props, styles.list, overrideSx)}>
       {children}
     </ul>
   );
@@ -50,7 +50,7 @@ function PaginationItem({
   ...props
 }: Omit<LiHTMLAttributes<HTMLLIElement>, 'className' | 'style'> & SxProps) {
   return (
-    <li {...props} className={cx(props, styles.item, overrideSx)}>
+    <li {...props} {...cx(props, styles.item, overrideSx)}>
       {children}
     </li>
   );
@@ -73,7 +73,7 @@ function PaginationLink({
     <a
       aria-current={active ? 'page' : undefined}
       {...props}
-      className={cx(props, styles.link, active && styles.linkActive, overrideSx)}
+      {...cx(props, styles.link, active && styles.linkActive, overrideSx)}
     >
       {children}
     </a>
@@ -104,13 +104,7 @@ function PaginationPrevious({
       // Without href an <a> loses the link role and with it aria-disabled.
       role={disabled ? 'link' : undefined}
       {...props}
-      className={cx(
-        props,
-        styles.link,
-        styles.stepLink,
-        disabled && styles.linkDisabled,
-        overrideSx,
-      )}
+      {...cx(props, styles.link, styles.stepLink, disabled && styles.linkDisabled, overrideSx)}
       href={disabled ? undefined : props.href}
       tabIndex={disabled ? -1 : props.tabIndex}
     >
@@ -135,13 +129,7 @@ function PaginationNext({
       // Without href an <a> loses the link role and with it aria-disabled.
       role={disabled ? 'link' : undefined}
       {...props}
-      className={cx(
-        props,
-        styles.link,
-        styles.stepLink,
-        disabled && styles.linkDisabled,
-        overrideSx,
-      )}
+      {...cx(props, styles.link, styles.stepLink, disabled && styles.linkDisabled, overrideSx)}
       href={disabled ? undefined : props.href}
       tabIndex={disabled ? -1 : props.tabIndex}
     >
@@ -162,7 +150,7 @@ function PaginationEllipsis({
       role="presentation"
       aria-hidden="true"
       {...props}
-      className={cx(props, styles.ellipsis, overrideSx)}
+      {...cx(props, styles.ellipsis, overrideSx)}
     >
       …
     </span>

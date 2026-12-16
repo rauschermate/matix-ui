@@ -57,6 +57,9 @@ bundler), 4, and 6. Do § 5 only if the project has tests. The parts that break 
   also holds the token and core CSS. Without it, the components render unstyled, and
   you get no error.
 - Set `dev: false` and `useCSSLayers: false` in every StyleX config.
+- Next.js: copy `babel.config.js` as the setup file shows. Its root is `process.cwd()`.
+  Do not change it to `__dirname`: under Turbopack, `@/` imports of the app's own
+  `.stylex.ts` files then fail.
 - Next.js: put `@stylex;` in the global CSS file. `--empty` creates none, so create
   `src/app/globals.css` with that one line. Vite needs no `@stylex;`.
 - Delete the starter styles of the template. They set colors and fonts that fight the
@@ -129,6 +132,9 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
 7. Themes, dark mode, and custom brand colors: read
    `../matix-migrate/references/02-tokens-and-themes.md`.
 8. Charts: install `@matixui/charts` and import `@matixui/charts/globals.css`.
+9. Chat or agent screens: read `references/ai-chat.md` first. It has the code for the
+   `useChat` mapping, the Markdown renderer, the model menu, and the file step. matix has no
+   Markdown parser, so you bring `react-markdown`.
 
 ## Finish
 

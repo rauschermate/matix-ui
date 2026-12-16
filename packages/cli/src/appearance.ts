@@ -140,8 +140,12 @@ function render({ scopes, contextOrder }: Collected, header: AppearanceHeader): 
         ['light', light],
       ] as const) {
         const isRoot = scope === ':root';
+        // `--mtx-color-scheme` (`hooks.colorScheme`) carries the forced mode to a
+        // component that sets its own color-scheme, such as CodeBlock.Root.
         const withScheme: [string, string][] =
-          isRoot && context.length === 0 ? [['color-scheme', mode], ...decls] : decls;
+          isRoot && context.length === 0
+            ? [['color-scheme', mode], ['--mtx-color-scheme', mode], ...decls]
+            : decls;
         const selector = isRoot
           ? rootSelector(APPEARANCES[mode])
           : themeSelector(scope, APPEARANCES[mode]);

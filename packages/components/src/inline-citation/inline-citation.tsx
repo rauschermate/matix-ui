@@ -97,7 +97,7 @@ function InlineCitationRoot({
       onOpenChangeComplete={onOpenChangeComplete}
       actionsRef={actionsRef}
     >
-      <span {...props} className={cx(props, styles.root, overrideSx)}>
+      <span {...props} {...cx(props, styles.root, overrideSx)}>
         {children}
       </span>
     </PreviewCard.Root>
@@ -105,7 +105,7 @@ function InlineCitationRoot({
 }
 
 function InlineCitationText({ sx: overrideSx, ...props }: InlineCitationTextProps) {
-  return <span {...props} className={cx(props, styles.text, overrideSx)} />;
+  return <span {...props} {...cx(props, styles.text, overrideSx)} />;
 }
 
 function InlineCitationTrigger({
@@ -178,7 +178,7 @@ function InlineCitationSource({
       rel="noreferrer"
       {...props}
       target="_blank"
-      className={cx(props, styles.source, overrideSx)}
+      {...cx(props, styles.source, overrideSx)}
     >
       <span {...stylex.props(styles.title)}>{title ?? host}</span>
       {title != null && <span {...stylex.props(styles.url)}> {host}</span>}
@@ -189,7 +189,7 @@ function InlineCitationSource({
 }
 
 function InlineCitationQuote({ sx: overrideSx, ...props }: InlineCitationQuoteProps) {
-  return <blockquote {...props} className={cx(props, styles.quote, overrideSx)} />;
+  return <blockquote {...props} {...cx(props, styles.quote, overrideSx)} />;
 }
 
 // ── Compound export ─────────────────────────────────────────────────

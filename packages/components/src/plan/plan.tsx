@@ -137,7 +137,7 @@ function PlanRoot({
 function PlanHeader({ sx: overrideSx, children, ...props }: PlanSectionProps) {
   const { completed = 0, total, labels } = useContext(PlanContext);
   return (
-    <div {...props} className={cx(props, cardStyles.header, styles.header, overrideSx)}>
+    <div {...props} {...cx(props, cardStyles.header, styles.header, overrideSx)}>
       {children}
       {total != null && total > 0 && (
         <Progress
@@ -161,13 +161,7 @@ function PlanTitle({ as: Element = 'h3', sx: overrideSx, ...props }: PlanTitlePr
   return (
     <Element
       {...props}
-      className={cx(
-        props,
-        cardStyles.title,
-        styles.title,
-        streaming && shimmerStyles.root,
-        overrideSx,
-      )}
+      {...cx(props, cardStyles.title, styles.title, streaming && shimmerStyles.root, overrideSx)}
     />
   );
 }
@@ -177,7 +171,7 @@ function PlanDescription({ sx: overrideSx, ...props }: PlanDescriptionProps) {
   return (
     <p
       {...props}
-      className={cx(props, cardStyles.description, streaming && shimmerStyles.root, overrideSx)}
+      {...cx(props, cardStyles.description, streaming && shimmerStyles.root, overrideSx)}
     />
   );
 }
@@ -240,7 +234,7 @@ function PlanFooter({ sx: overrideSx, ...props }: PlanSectionProps) {
   return (
     <div
       {...props}
-      className={cx(props, cardStyles.footer, cardStyles.footerDivider, styles.footer, overrideSx)}
+      {...cx(props, cardStyles.footer, cardStyles.footerDivider, styles.footer, overrideSx)}
     />
   );
 }

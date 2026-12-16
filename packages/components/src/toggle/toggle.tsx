@@ -27,6 +27,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
     <TogglePrimitive
       ref={ref}
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -37,7 +38,7 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
           state.disabled && styles.disabled,
           styles.focusVisible,
           overrideSx,
-        )
+        ).className
       }
     >
       {children}

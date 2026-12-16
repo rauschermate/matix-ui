@@ -5,6 +5,8 @@ import { radii } from '@matixui/tokens/radii.stylex';
 import { fontSize, lineHeight } from '@matixui/tokens/typography.stylex';
 import { motion } from '@matixui/tokens/motion.stylex';
 
+// A slot with its own font size has a 1lh that is not the text line.
+const TEXT_LINE = `calc(${String(fontSize.sm)} * ${String(lineHeight.normal)})`;
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 
 // A line and a trigger carry the default marker and `data-status`. The parts
@@ -118,7 +120,7 @@ export const styles = stylex.create({
     gridRow: 1,
     display: 'inline-block',
     width: ICON_SIZE,
-    height: '1lh',
+    height: TEXT_LINE,
     textAlign: 'center',
     flexShrink: 0,
     color: {
@@ -214,7 +216,7 @@ export const styles = stylex.create({
     gridRow: 1,
     display: 'inline-flex',
     alignItems: 'center',
-    height: '1lh',
+    height: TEXT_LINE,
     fontSize: spacing['3.5'],
     color: colors.fgMuted,
     transform: { default: null, [stylex.when.ancestor('[data-panel-open]')]: 'rotate(180deg)' },

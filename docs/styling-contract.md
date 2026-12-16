@@ -127,6 +127,21 @@ to implement matix-owned theme presets without becoming consumer override hooks.
 7. Treat any proposed non-StyleX styling surface as an architectural change requiring
    an explicit revision to this contract.
 
+### Icon and text alignment
+
+- Center icons and labels in single-line controls with flex or grid and
+  `alignItems: 'center'`. In running prose, align an inline icon to the text
+  baseline and check it at the surrounding font size.
+- For a label that can wrap or has a description, center the leading icon and
+  trailing actions on the **first line**. Keep the row start-aligned and center
+  the glyph inside a slot one text line high.
+- `1lh` uses the slot's own line height. Use it when the slot inherits the
+  label's typography. If the slot sets its own font size for a `1em` icon or
+  uses button defaults, derive the line height from the label's font size and
+  line-height tokens, as in Trace. Avoid pixel nudges.
+- Check the demo with a short label, a wrapped label and a custom icon. Compare
+  the SVG center with the first line's center, including any trailing chevron.
+
 ## Reconsideration criteria
 
 Competitor parity alone is not a reason to expand the styling surface. Reconsider this

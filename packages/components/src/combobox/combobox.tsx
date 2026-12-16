@@ -86,6 +86,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
           ref={ref}
           placeholder={placeholder}
           {...inputProps}
+          style={cx(inputProps, overrideSx).style}
           className={(state) =>
             cx(
               inputProps,
@@ -93,7 +94,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
               state.open && styles.inputOpen,
               animationStyles.transition,
               overrideSx,
-            )
+            ).className
           }
         />
         <ComboboxPrimitive.Trigger

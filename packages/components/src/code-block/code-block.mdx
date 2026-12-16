@@ -156,6 +156,7 @@ export async function HighlightedCode({ code, lang }: { code: string; lang: stri
   const { tokens } = await codeToTokens(code, {
     lang,
     themes: { light: 'github-light', dark: 'github-dark' },
+    defaultColor: 'light-dark()',
   });
 
   return (
@@ -164,7 +165,7 @@ export async function HighlightedCode({ code, lang }: { code: string; lang: stri
         {tokens.map((line, i) => (
           <CodeBlockLine key={i}>
             {line.map((token, j) => (
-              <span key={j} className="shiki-token" style={token.htmlStyle}>
+              <span key={j} style={token.htmlStyle}>
                 {token.content}
               </span>
             ))}
@@ -176,15 +177,13 @@ export async function HighlightedCode({ code, lang }: { code: string; lang: stri
 }
 ```
 
-Each token gets the light color, and the dark color in `--shiki-dark`. One CSS rule picks the dark color:
+Each token gets one `light-dark()` color. `CodeBlock.Root` sets the `color-scheme` that picks the light or the dark color, so you need no CSS rule:
 
-```css
-@media (prefers-color-scheme: dark) {
-  .shiki-token {
-    color: var(--shiki-dark) !important;
-  }
-}
-```
+- If the page forces an appearance with `@matixui/tokens/appearance.css` and `class="dark"` or `data-appearance="dark"` (or `light`), the block follows the marker.
+- If no appearance is forced, the block follows the OS setting.
+- To force one block without the stylesheet, set `--mtx-color-scheme` to `light` or `dark` on the block or on an ancestor.
+
+A chat reply streams into a client component, where a Server Component cannot run. For that case, the [AI chat guide](/guides/ai-chat) has a client recipe: it loads Shiki on the first code block and shows the code with no colors until Shiki is ready.
 
 ## Server Components
 

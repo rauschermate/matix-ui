@@ -76,9 +76,11 @@ guide describes).
   `<file>.styles.ts` (or in the same file), passed as `sx`. Translate every rule; use
   tokens for colors, spacing, radii, type.
 - Inline `style={{ }}` with static values → `sx`. Dynamic values (measured widths,
-  pointer positions) → a StyleX dynamic style: `stylex.create({ w: (px: number) => ({
-  width: px }) })` then `sx={styles.w(width)}`. `Table.Row`/`Cell`/`Body` also accept
-  `style` for virtualizer output.
+  pointer positions, colors from data) → a StyleX dynamic style: `stylex.create({ w:
+  (px: number) => ({ width: px }) })` then `sx={styles.w(width)}`. Every `sx` and
+  part `*Sx` prop puts both the class and the inline value on the element. Do not
+  pass a dynamic style to the `sx()` helper: it returns the class only.
+  `Table.Row`/`Cell`/`Body` also accept `style` for virtualizer output.
 - Old `sx` (MUI, Chakra, Theme UI: runtime objects with shorthands and responsive arrays)
   → StyleX objects: `p: 2` → `paddingBlock` and `paddingInline` of `spacing['4']` (MUI)
   or `spacing['2']` (Chakra). Use longhands, because an `sx` `padding` or `margin` loses

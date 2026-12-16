@@ -60,7 +60,7 @@ export const Progress = forwardRef<HTMLDivElement, ProgressProps>(function Progr
           : undefined
       }
       {...props}
-      className={cx(props, styles.root, overrideSx)}
+      {...cx(props, styles.root, overrideSx)}
     >
       {(label != null || showValue) && (
         <div {...stylex.props(styles.labelRow)}>
