@@ -62,12 +62,7 @@ function AlertDialogBackdrop({ sx: overrideSx, ...props }: AlertDialogBackdropPr
   return (
     <AlertDialogPrimitive.Backdrop
       {...props}
-      className={cx(
-        props,
-        styles.backdrop,
-        shouldAnimate && overlayAnimations.backdrop,
-        overrideSx,
-      )}
+      {...cx(props, styles.backdrop, shouldAnimate && overlayAnimations.backdrop, overrideSx)}
     />
   );
 }
@@ -79,7 +74,7 @@ function AlertDialogPopup({ sx: overrideSx, children, ...props }: AlertDialogPop
   return (
     <AlertDialogPrimitive.Popup
       {...props}
-      className={cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
+      {...cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {children}
     </AlertDialogPrimitive.Popup>
@@ -87,22 +82,19 @@ function AlertDialogPopup({ sx: overrideSx, children, ...props }: AlertDialogPop
 }
 
 function AlertDialogTitle({ sx: overrideSx, ...props }: AlertDialogTitleProps) {
-  return <AlertDialogPrimitive.Title {...props} className={cx(props, styles.title, overrideSx)} />;
+  return <AlertDialogPrimitive.Title {...props} {...cx(props, styles.title, overrideSx)} />;
 }
 
 function AlertDialogDescription({ sx: overrideSx, ...props }: AlertDialogDescriptionProps) {
   return (
-    <AlertDialogPrimitive.Description
-      {...props}
-      className={cx(props, styles.description, overrideSx)}
-    />
+    <AlertDialogPrimitive.Description {...props} {...cx(props, styles.description, overrideSx)} />
   );
 }
 
 function AlertDialogClose({ sx: overrideSx, children, ...props }: AlertDialogCloseProps) {
   if (children !== undefined || props.render !== undefined) {
     return (
-      <AlertDialogPrimitive.Close {...props} className={cx(props, overrideSx)}>
+      <AlertDialogPrimitive.Close {...props} {...cx(props, overrideSx)}>
         {children}
       </AlertDialogPrimitive.Close>
     );
@@ -111,6 +103,7 @@ function AlertDialogClose({ sx: overrideSx, children, ...props }: AlertDialogClo
     <AlertDialogPrimitive.Close
       aria-label={props['aria-label'] ?? 'Close dialog'}
       {...props}
+      style={cx(props, overrideSx).style}
       className={() =>
         cx(
           props,
@@ -118,7 +111,7 @@ function AlertDialogClose({ sx: overrideSx, children, ...props }: AlertDialogClo
           animationStyles.transition,
           styles.closeButtonFocusVisible,
           overrideSx,
-        )
+        ).className
       }
     >
       <XIcon size={14} />

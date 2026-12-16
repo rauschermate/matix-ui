@@ -46,7 +46,7 @@ export function Badge({
       // makes the label a valid accessible name (icon itself is aria-hidden).
       role={iconOnly ? 'img' : undefined}
       {...rest}
-      className={cx(
+      {...cx(
         rest,
         styles.base,
         styles[variant],

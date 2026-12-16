@@ -492,3 +492,21 @@ export const TestResultsSuiteName: typeof TestResults.SuiteName = TestResults.Su
 export const TestResultsSuiteContent: typeof TestResults.SuiteContent = TestResults.SuiteContent;
 export const TestResultsTest: typeof TestResults.Test = TestResults.Test;
 export const TestResultsError: typeof TestResults.Error = TestResults.Error;
+import { Sidebar } from './sidebar/sidebar';
+export { Sidebar };
+export type {
+  SidebarWidth,
+  SidebarLabels,
+  SidebarRootProps,
+  SidebarPartProps,
+  SidebarContentProps,
+  SidebarItemProps,
+  SidebarSectionProps,
+} from './sidebar/sidebar';
+export const SidebarRoot: typeof Sidebar.Root = Sidebar.Root;
+export const SidebarHeader: typeof Sidebar.Header = Sidebar.Header;
+export const SidebarContent: typeof Sidebar.Content = Sidebar.Content;
+export const SidebarFooter: typeof Sidebar.Footer = Sidebar.Footer;
+export const SidebarSection: typeof Sidebar.Section = Sidebar.Section;
+export const SidebarItem: typeof Sidebar.Item = Sidebar.Item;
+export const SidebarGroup: typeof Sidebar.Group = Sidebar.Group;

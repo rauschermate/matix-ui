@@ -30,7 +30,7 @@ interface KbdGroupProps extends Omit<
 
 export function Kbd({ children, sx: overrideSx, ...props }: KbdProps) {
   return (
-    <kbd {...props} className={cx(props, styles.root, overrideSx)}>
+    <kbd {...props} {...cx(props, styles.root, overrideSx)}>
       {children}
     </kbd>
   );
@@ -40,7 +40,7 @@ export function Kbd({ children, sx: overrideSx, ...props }: KbdProps) {
 
 function KbdGroup({ keys, separator = '+', label, sx: overrideSx, ...props }: KbdGroupProps) {
   return (
-    <span {...props} className={cx(props, styles.group, overrideSx)}>
+    <span {...props} {...cx(props, styles.group, overrideSx)}>
       {label != null && <span {...stylex.props(styles.label)}>{label}</span>}
       {keys.map((key, i) => (
         <span

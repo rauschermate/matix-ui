@@ -46,32 +46,28 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
     <FieldPrimitive.Root
       ref={ref}
       {...props}
-      className={cx(props, styles.root, overrideSx)}
+      {...cx(props, styles.root, overrideSx)}
       invalid={invalid || error != null}
     >
       {label != null && (
         <FieldPrimitive.Label
-          className={
-            stylex.props(styles.label, required === true && styles.labelRequired, labelSx).className
-          }
+          {...stylex.props(styles.label, required === true && styles.labelRequired, labelSx)}
         >
           {label}
         </FieldPrimitive.Label>
       )}
       {children}
       {description != null && (
-        <FieldPrimitive.Description
-          className={stylex.props(styles.description, descriptionSx).className}
-        >
+        <FieldPrimitive.Description {...stylex.props(styles.description, descriptionSx)}>
           {description}
         </FieldPrimitive.Description>
       )}
       {error != null ? (
-        <FieldPrimitive.Error match className={stylex.props(styles.error, errorSx).className}>
+        <FieldPrimitive.Error match {...stylex.props(styles.error, errorSx)}>
           {error}
         </FieldPrimitive.Error>
       ) : (
-        <FieldPrimitive.Error className={stylex.props(styles.error, errorSx).className} />
+        <FieldPrimitive.Error {...stylex.props(styles.error, errorSx)} />
       )}
     </FieldPrimitive.Root>
   );

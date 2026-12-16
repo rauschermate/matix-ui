@@ -38,7 +38,7 @@ export function Table({
     <div {...stylex.props(styles.scroll, contained && styles.contained)}>
       <table
         {...props}
-        className={cx(props, styles.table, selectable && styles.tableSelectable, overrideSx)}
+        {...cx(props, styles.table, selectable && styles.tableSelectable, overrideSx)}
       >
         {caption != null && <caption {...stylex.props(styles.caption)}>{caption}</caption>}
         {children}
@@ -55,7 +55,7 @@ function TableHead({
   ...props
 }: Omit<HTMLAttributes<HTMLTableSectionElement>, 'className' | 'style'> & SxProps) {
   return (
-    <thead {...props} className={cx(props, styles.thead, overrideSx)}>
+    <thead {...props} {...cx(props, styles.thead, overrideSx)}>
       {children}
     </thead>
   );
@@ -74,7 +74,7 @@ function TableBody({
   ...props
 }: Omit<HTMLAttributes<HTMLTableSectionElement>, 'className'> & SxProps) {
   return (
-    <tbody {...props} className={cx(props, styles.tbody, overrideSx)}>
+    <tbody {...props} {...cx(props, styles.tbody, overrideSx)}>
       {children}
     </tbody>
   );
@@ -88,7 +88,7 @@ function TableFoot({
   ...props
 }: Omit<HTMLAttributes<HTMLTableSectionElement>, 'className' | 'style'> & SxProps) {
   return (
-    <tfoot {...props} className={cx(props, styles.tfoot, overrideSx)}>
+    <tfoot {...props} {...cx(props, styles.tfoot, overrideSx)}>
       {children}
     </tfoot>
   );
@@ -115,7 +115,7 @@ function TableRow({
     <tr
       aria-selected={selected || undefined}
       {...props}
-      className={cx(
+      {...cx(
         props,
         styles.tr,
         hoverable && styles.trHoverable,
@@ -138,7 +138,7 @@ interface TableHeaderProps
 
 function TableHeader({ sortable = false, sx: overrideSx, children, ...props }: TableHeaderProps) {
   return (
-    <th {...props} className={cx(props, styles.th, sortable && styles.thSortable, overrideSx)}>
+    <th {...props} {...cx(props, styles.th, sortable && styles.thSortable, overrideSx)}>
       {children}
     </th>
   );
@@ -152,7 +152,7 @@ function TableCell({
   ...props
 }: Omit<TdHTMLAttributes<HTMLTableCellElement>, 'className'> & SxProps) {
   return (
-    <td {...props} className={cx(props, styles.td, overrideSx)}>
+    <td {...props} {...cx(props, styles.td, overrideSx)}>
       {children}
     </td>
   );

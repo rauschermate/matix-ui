@@ -40,6 +40,7 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
         aria-labelledby={label != null ? labelId : undefined}
         aria-describedby={describedBy}
         {...props}
+        style={cx(props, overrideSx).style}
         className={(state) =>
           cx(
             props,
@@ -47,7 +48,7 @@ export const Switch = forwardRef<HTMLElement, SwitchProps>(function Switch(
             state.checked && styles.trackChecked,
             state.disabled && styles.trackDisabled,
             overrideSx,
-          )
+          ).className
         }
       >
         <SwitchPrimitive.Thumb

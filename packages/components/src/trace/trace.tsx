@@ -91,7 +91,7 @@ function StatusLabel({ status, labels }: TraceStatusProps) {
 // ── Sub-components ──────────────────────────────────────────────────
 
 function TraceRoot({ sx: overrideSx, ...props }: TraceRootProps) {
-  return <div role="list" {...props} className={cx(props, styles.text, styles.root, overrideSx)} />;
+  return <div role="list" {...props} {...cx(props, styles.text, styles.root, overrideSx)} />;
 }
 
 function TraceLine({ status, labels, sx: overrideSx, children, ...props }: TraceLineProps) {
@@ -100,7 +100,7 @@ function TraceLine({ status, labels, sx: overrideSx, children, ...props }: Trace
       role="listitem"
       data-status={status}
       {...props}
-      className={cx(props, rowMarker, styles.row, styles.enter, overrideSx)}
+      {...cx(props, rowMarker, styles.row, styles.enter, overrideSx)}
     >
       <StatusLabel status={status} labels={labels} />
       {children}
@@ -117,7 +117,7 @@ const CIRCLE = 'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0z';
 // icon needs no status prop, and a status change cross-fades.
 function TraceIcon({ children, sx: overrideSx, ...props }: TraceIconProps) {
   return (
-    <span aria-hidden="true" {...props} className={cx(props, styles.icon, overrideSx)}>
+    <span aria-hidden="true" {...props} {...cx(props, styles.icon, overrideSx)}>
       {children ?? (
         <svg
           viewBox="0 0 24 24"
@@ -145,15 +145,15 @@ function TraceIcon({ children, sx: overrideSx, ...props }: TraceIconProps) {
 }
 
 function TraceTitle({ sx: overrideSx, ...props }: TraceTextProps) {
-  return <span {...props} className={cx(props, styles.title, runningStyles.text, overrideSx)} />;
+  return <span {...props} {...cx(props, styles.title, runningStyles.text, overrideSx)} />;
 }
 
 function TraceDescription({ sx: overrideSx, ...props }: TraceTextProps) {
-  return <span {...props} className={cx(props, styles.description, overrideSx)} />;
+  return <span {...props} {...cx(props, styles.description, overrideSx)} />;
 }
 
 function TraceBody({ sx: overrideSx, ...props }: TraceBodyProps) {
-  return <div {...props} className={cx(props, styles.body, overrideSx)} />;
+  return <div {...props} {...cx(props, styles.body, overrideSx)} />;
 }
 
 function TraceCollapsible({ sx: overrideSx, ...props }: TraceCollapsibleProps) {

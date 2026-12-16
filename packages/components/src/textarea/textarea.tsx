@@ -33,6 +33,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
       render={<textarea />}
       {...(invalid ? { 'aria-invalid': true } : {})}
       {...(props as Omit<InputPrimitive.Props, 'className' | 'style'>)}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -41,7 +42,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
           (invalid || state.valid === false) && styles.invalid,
           animationStyles.transition,
           overrideSx,
-        )
+        ).className
       }
     />
   );
