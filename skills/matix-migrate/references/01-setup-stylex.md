@@ -108,6 +108,10 @@ configs. The PostCSS config is ESM and imports the Babel config.
 `babel.config.js`
 
 ```js
+// Turbopack also evaluates this file inside its PostCSS config bundle, where
+// __dirname is "/ROOT/". Next runs from the app folder, so use the cwd.
+const root = process.cwd();
+
 module.exports = {
   presets: ['next/babel'],
   plugins: [
@@ -118,13 +122,20 @@ module.exports = {
         runtimeInjection: false,
         enableInlinedConditionalMerge: true,
         treeshakeCompensation: true,
-        aliases: { '@/*': [`${__dirname}/src/*`] },
-        unstable_moduleResolution: { type: 'commonJS', rootDir: __dirname },
+        aliases: { '@/*': [`${root}/src/*`] },
+        unstable_moduleResolution: { type: 'commonJS', rootDir: root },
       },
     ],
   ],
 };
 ```
+
+Do not use `__dirname` or `import.meta.dirname` for `root`. The PostCSS config imports
+this file, and Turbopack runs that import inside a bundle. There `__dirname` is `/ROOT/`,
+so the `@/` alias points to a folder that does not exist. `next dev` and `next build`
+then fail on the first `@/` import of the app's own `.stylex.ts` file
+(`07-troubleshooting.md`). Run `next` from the app folder. The package scripts do that,
+also in a monorepo. The PostCSS plugin resolves its `include` globs from the cwd too.
 
 `postcss.config.mjs` (replace the `postcss.config.js` or `postcss.config.mjs` that the
 app has; keep its other plugins in the `plugins` object)
@@ -180,7 +191,8 @@ in its own file and keep the Tailwind loader off it. See `03-coexistence.md` § 
 If the repo already has a Babel config (Emotion, styled-components plugins), add the
 StyleX plugin to the existing `plugins` array and keep the others until Phase 7. If that
 config is a `.babelrc` or a `babel.config.json`, keep its format and write absolute
-paths for `aliases` and `rootDir`.
+paths for `aliases` and `rootDir`. If an existing `babel.config.js` uses `__dirname`
+for these paths, change it to `process.cwd()` as above.
 
 **Alternative that keeps SWC:** the matix docs site uses a small webpack rule that runs
 `babel-loader` with the StyleX plugin only on `*.stylex.ts` / `*.styles.ts` files and on

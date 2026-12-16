@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { baseColorPalette } from './base-palette';
 import { charts } from './charts.stylex';
 import { colors } from './colors.stylex';
+import { hooks } from './hooks.stylex';
 import { seeds } from './seeds.stylex';
 import { shadows } from './shadows.stylex';
 import { surface } from './surface.stylex';
@@ -68,6 +69,8 @@ describe('appearance.css', () => {
     expect([...light.keys()].sort()).toEqual([...dark.keys()].sort());
     expect(dark.get('color-scheme')).toBe('dark');
     expect(light.get('color-scheme')).toBe('light');
+    expect(dark.get(hooks.colorScheme)).toBe('dark');
+    expect(light.get(hooks.colorScheme)).toBe('light');
   });
 
   it('carries the fallbacks for browsers without relative color syntax', () => {

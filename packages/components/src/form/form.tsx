@@ -22,7 +22,7 @@ export const Form = forwardRef<HTMLFormElement, FormProps>(function Form(
   ref,
 ) {
   return (
-    <FormPrimitive ref={ref} {...props} className={cx(props, styles.root, overrideSx)}>
+    <FormPrimitive ref={ref} {...props} {...cx(props, styles.root, overrideSx)}>
       {children}
     </FormPrimitive>
   );

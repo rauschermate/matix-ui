@@ -94,15 +94,15 @@ export const styles = stylex.create({
   },
 
   // Hidden actions stay in the tab order, and focus shows them. A touch
-  // screen has no hover, so there they always show. The negative margin
-  // keeps the row at the height of one line of text.
+  // screen has no hover, so there they always show. Center the larger
+  // button targets on the first line, even when a description follows.
   actions: {
     gridColumn: '3',
     gridRow: '1 / span 2',
     display: 'flex',
     alignItems: 'center',
     gap: spacing['0.5'],
-    marginBlock: `calc(-1 * ${String(spacing['1'])})`,
+    height: '1lh',
     opacity: {
       default: 0,
       [stylex.when.ancestor(':hover')]: 1,

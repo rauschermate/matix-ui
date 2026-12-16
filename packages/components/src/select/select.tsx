@@ -81,6 +81,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledBy}
         data-size={size}
+        style={cx(props, overrideSx).style}
         className={(state) =>
           cx(
             props,
@@ -90,7 +91,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
             styles.triggerFocusVisible,
             animationStyles.transition,
             overrideSx,
-          )
+          ).className
         }
       >
         <SelectPrimitive.Value
@@ -159,6 +160,7 @@ export const SelectItem = forwardRef<
     <SelectPrimitive.Item
       ref={ref}
       {...props}
+      style={cx(props, overrideSx).style}
       className={(state) =>
         cx(
           props,
@@ -167,7 +169,7 @@ export const SelectItem = forwardRef<
           state.selected && styles.itemSelected,
           state.disabled && styles.itemDisabled,
           overrideSx,
-        )
+        ).className
       }
     >
       <SelectPrimitive.ItemText>{children}</SelectPrimitive.ItemText>

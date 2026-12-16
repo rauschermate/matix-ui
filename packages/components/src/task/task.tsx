@@ -105,7 +105,7 @@ const FILE = 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h
 
 function TaskItemFile({ icon, children, sx: overrideSx, ...props }: TaskItemFileProps) {
   return (
-    <span {...props} className={cx(props, styles.file, overrideSx)}>
+    <span {...props} {...cx(props, styles.file, overrideSx)}>
       <span aria-hidden="true" {...stylex.props(styles.fileIcon)}>
         {icon ?? (
           <svg
