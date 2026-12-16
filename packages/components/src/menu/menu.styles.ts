@@ -8,6 +8,8 @@ import { surface } from '@matixui/tokens/surface.stylex';
 import { zIndex } from '@matixui/tokens/z-index.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
+// `:dir(rtl)` does not survive consumer CSS tooling. See Breadcrumb.
+const RTL = ':is([dir="rtl"], [dir="rtl"] *)';
 
 const menuIn = stylex.keyframes({
   from: { opacity: 0, transform: 'scale(0.95) translateY(-4px)' },
@@ -84,10 +86,6 @@ export const styles = stylex.create({
   itemFocusVisible: {
     outline: { default: 'none', ':focus-visible': '2px solid transparent' },
     outlineOffset: '-2px',
-    backgroundColor: {
-      default: null,
-      ':focus-visible': colors.bgSubtle,
-    },
     boxShadow: {
       default: null,
       ':focus-visible': `inset 0 0 0 2px ${String(colors.borderFocus)}`,
@@ -131,7 +129,15 @@ export const styles = stylex.create({
     borderWidth: 0,
     borderStyle: 'none',
     textAlign: 'start',
-    justifyContent: 'space-between',
+  },
+
+  submenuIcon: {
+    display: 'inline-flex',
+    flexShrink: 0,
+    marginInlineStart: 'auto',
+    fontSize: '14px',
+    color: colors.fgMuted,
+    transform: { default: 'none', [RTL]: 'scaleX(-1)' },
   },
 
   checkboxItem: {

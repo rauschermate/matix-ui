@@ -146,33 +146,53 @@ function RadioMenu() {
 
 ## Submenu
 
-Nest a `Menu.Root` inside a parent menu and use `Menu.SubmenuTrigger` to open it.
+Wrap a nested menu in `Menu.SubmenuRoot`, and open it with `Menu.SubmenuTrigger`. The submenu opens at the inline end of the trigger.
 
-```tsx live
+The trigger draws a chevron at its inline end. To replace it, pass `icons={{ indicator }}`.
+
+```tsx live=submenu
+import { CircleDashed, UserRound } from 'lucide-react';
+
 <Menu.Root>
-  <Menu.Trigger>Options</Menu.Trigger>
+  <Menu.Trigger render={<Button variant="outline" />}>Filter</Menu.Trigger>
   <Menu.Portal>
     <Menu.Positioner>
       <Menu.Popup>
-        <Menu.Item>New File</Menu.Item>
-        <Menu.Root>
-          <Menu.SubmenuTrigger>Share</Menu.SubmenuTrigger>
+        <Menu.SubmenuRoot>
+          <Menu.SubmenuTrigger>
+            <CircleDashed size={14} />
+            Status
+          </Menu.SubmenuTrigger>
           <Menu.Portal>
-            <Menu.Positioner side="right">
+            <Menu.Positioner>
               <Menu.Popup>
-                <Menu.Item>Email</Menu.Item>
-                <Menu.Item>Link</Menu.Item>
-                <Menu.Item>Slack</Menu.Item>
+                <Menu.Item>Backlog</Menu.Item>
+                <Menu.Item>In progress</Menu.Item>
+                <Menu.Item>Done</Menu.Item>
               </Menu.Popup>
             </Menu.Positioner>
           </Menu.Portal>
-        </Menu.Root>
+        </Menu.SubmenuRoot>
+        <Menu.SubmenuRoot>
+          <Menu.SubmenuTrigger>
+            <UserRound size={14} />
+            Assignee
+          </Menu.SubmenuTrigger>
+          <Menu.Portal>
+            <Menu.Positioner>
+              <Menu.Popup>
+                <Menu.Item>Me</Menu.Item>
+                <Menu.Item>Unassigned</Menu.Item>
+              </Menu.Popup>
+            </Menu.Positioner>
+          </Menu.Portal>
+        </Menu.SubmenuRoot>
         <Menu.Separator />
-        <Menu.Item destructive>Delete</Menu.Item>
+        <Menu.Item>Clear filters</Menu.Item>
       </Menu.Popup>
     </Menu.Positioner>
   </Menu.Portal>
-</Menu.Root>
+</Menu.Root>;
 ```
 
 ## Custom Styles
@@ -216,6 +236,7 @@ import {
   MenuSeparator,
   MenuGroup,
   MenuGroupLabel,
+  MenuSubmenuRoot,
   MenuSubmenuTrigger,
   MenuCheckboxItem,
   MenuCheckboxItemIndicator,
@@ -229,31 +250,33 @@ In a client component, both forms work.
 
 ## API Reference
 
-| Component                    | Prop              | Type                                     | Default         | Description                        |
-| ---------------------------- | ----------------- | ---------------------------------------- | --------------- | ---------------------------------- |
-| `Menu.Root`                  | `open`            | `boolean`                                | —               | Controlled open state              |
-| `Menu.Root`                  | `onOpenChange`    | `(open: boolean) => void`                | —               | Called when the open state changes |
-| `Menu.Trigger`               | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.Portal`                | `container`       | `HTMLElement`                            | `document.body` | Portal target                      |
-| `Menu.Positioner`            | `side`            | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`      | Preferred side                     |
-| `Menu.Positioner`            | `align`           | `'start' \| 'center' \| 'end'`           | `'start'`       | Alignment along the side           |
-| `Menu.Popup`                 | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.Item`                  | `destructive`     | `boolean`                                | `false`         | Renders the item in a danger style |
-| `Menu.Item`                  | `disabled`        | `boolean`                                | `false`         | Disables the item                  |
-| `Menu.Item`                  | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.Separator`             | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.GroupLabel`            | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.SubmenuTrigger`        | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.CheckboxItem`          | `checked`         | `boolean`                                | —               | Checkbox checked state             |
-| `Menu.CheckboxItem`          | `onCheckedChange` | `(checked: boolean) => void`             | —               | Called when checked state changes  |
-| `Menu.CheckboxItem`          | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.RadioGroup`            | `value`           | `string`                                 | —               | Selected radio value               |
-| `Menu.RadioGroup`            | `onValueChange`   | `(value: string) => void`                | —               | Called when selection changes      |
-| `Menu.RadioItem`             | `value`           | `string`                                 | —               | The value of this radio item       |
-| `Menu.RadioItem`             | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.Group`                 | `children`        | `ReactNode`                              | —               | Group items                        |
-| `Menu.CheckboxItemIndicator` | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
-| `Menu.RadioItemIndicator`    | `sx`              | `StyleXStyles`                           | —               | StyleX style override              |
+| Component                    | Prop              | Type                                     | Default         | Description                                          |
+| ---------------------------- | ----------------- | ---------------------------------------- | --------------- | ---------------------------------------------------- |
+| `Menu.Root`                  | `open`            | `boolean`                                | —               | Controlled open state                                |
+| `Menu.Root`                  | `onOpenChange`    | `(open: boolean) => void`                | —               | Called when the open state changes                   |
+| `Menu.Trigger`               | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.Portal`                | `container`       | `HTMLElement`                            | `document.body` | Portal target                                        |
+| `Menu.Positioner`            | `side`            | `'top' \| 'right' \| 'bottom' \| 'left'` | `'bottom'`      | Preferred side. A submenu defaults to `'inline-end'` |
+| `Menu.Positioner`            | `align`           | `'start' \| 'center' \| 'end'`           | `'start'`       | Alignment along the side                             |
+| `Menu.Popup`                 | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.Item`                  | `destructive`     | `boolean`                                | `false`         | Renders the item in a danger style                   |
+| `Menu.Item`                  | `disabled`        | `boolean`                                | `false`         | Disables the item                                    |
+| `Menu.Item`                  | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.Separator`             | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.GroupLabel`            | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.SubmenuRoot`           | `children`        | `ReactNode`                              | —               | The submenu trigger and its popup                    |
+| `Menu.SubmenuTrigger`        | `icons`           | `{ indicator?: ReactNode }`              | chevron         | Replaces the chevron                                 |
+| `Menu.SubmenuTrigger`        | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.CheckboxItem`          | `checked`         | `boolean`                                | —               | Checkbox checked state                               |
+| `Menu.CheckboxItem`          | `onCheckedChange` | `(checked: boolean) => void`             | —               | Called when checked state changes                    |
+| `Menu.CheckboxItem`          | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.RadioGroup`            | `value`           | `string`                                 | —               | Selected radio value                                 |
+| `Menu.RadioGroup`            | `onValueChange`   | `(value: string) => void`                | —               | Called when selection changes                        |
+| `Menu.RadioItem`             | `value`           | `string`                                 | —               | The value of this radio item                         |
+| `Menu.RadioItem`             | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.Group`                 | `children`        | `ReactNode`                              | —               | Group items                                          |
+| `Menu.CheckboxItemIndicator` | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
+| `Menu.RadioItemIndicator`    | `sx`              | `StyleXStyles`                           | —               | StyleX style override                                |
 
 All sub-components forward additional props to their underlying Base UI elements.
 

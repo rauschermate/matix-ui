@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { CircleDashed, UserRound } from 'lucide-react';
 import { Menu } from '@matixui/components/menu';
 import { Button } from '@matixui/components/button';
 
@@ -111,6 +112,51 @@ export function MenuRadios() {
                 </Menu.RadioItem>
               </Menu.RadioGroup>
             </Menu.Group>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
+
+export function MenuSubmenu() {
+  return (
+    <Menu.Root>
+      <Menu.Trigger render={<Button variant="outline" />}>Filter</Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Positioner>
+          <Menu.Popup>
+            <Menu.SubmenuRoot>
+              <Menu.SubmenuTrigger>
+                <CircleDashed size={14} />
+                Status
+              </Menu.SubmenuTrigger>
+              <Menu.Portal>
+                <Menu.Positioner>
+                  <Menu.Popup>
+                    <Menu.Item>Backlog</Menu.Item>
+                    <Menu.Item>In progress</Menu.Item>
+                    <Menu.Item>Done</Menu.Item>
+                  </Menu.Popup>
+                </Menu.Positioner>
+              </Menu.Portal>
+            </Menu.SubmenuRoot>
+            <Menu.SubmenuRoot>
+              <Menu.SubmenuTrigger>
+                <UserRound size={14} />
+                Assignee
+              </Menu.SubmenuTrigger>
+              <Menu.Portal>
+                <Menu.Positioner>
+                  <Menu.Popup>
+                    <Menu.Item>Me</Menu.Item>
+                    <Menu.Item>Unassigned</Menu.Item>
+                  </Menu.Popup>
+                </Menu.Positioner>
+              </Menu.Portal>
+            </Menu.SubmenuRoot>
+            <Menu.Separator />
+            <Menu.Item>Clear filters</Menu.Item>
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>
