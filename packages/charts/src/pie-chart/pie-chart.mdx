@@ -64,25 +64,26 @@ disc into a partial ring — a half-donut summary, for example.
 
 ## API Reference
 
-| Prop           | Type                    | Default | Description                                                          |
-| -------------- | ----------------------- | ------- | -------------------------------------------------------------------- |
-| `data`         | `readonly ChartDatum[]` | —       | Slices; non-positive values are skipped                              |
-| `fill`         | `ChartFill`             | `solid` | Slice treatment: `solid`, `light`, or `gradient`                     |
-| `width`        | `number`                | —       | Controlled layout width; enables deterministic SSR                   |
-| `initialWidth` | `number`                | —       | SSR width hint replaced by client measurement                        |
-| `height`       | `number`                | `280`   | SVG height in px — width is measured from the container              |
-| `innerRadius`  | `number`                | `0`     | Hole radius as a fraction of the outer radius (0–0.9); 0 is a pie    |
-| `paddingAngle` | `number`                | `0`     | Angular gap between slices, in degrees                               |
-| `startAngle`   | `number`                | `0`     | Where the first slice starts — degrees, 0 = 12 o'clock, clockwise    |
-| `endAngle`     | `number`                | `360`   | Where the last slice ends, in degrees                                |
-| `showTooltip`  | `boolean`               | `true`  | Show the hover tooltip (value and share)                             |
-| `showLegend`   | `boolean`               | `true`  | Show the legend when there are 2+ slices                             |
-| `animate`      | `boolean`               | `true`  | Slices sweep in clockwise, staggered around the disc                 |
-| `formatters`   | `ChartFormatters`       | —       | Format values and slice labels across tooltips, legends, and data    |
-| `label`        | `string`                | —       | Accessible name; defaults to the joined slice labels                 |
-| `labels`       | `ChartLabels`           | —       | Screen-reader text of the data table and the legend, for translation |
-| `showLabel`    | `boolean`               | `false` | Render `label` as a visible title above the plot                     |
-| `sx`           | `StyleXStyles`          | —       | StyleX style override                                                |
+| Prop           | Type                            | Default         | Description                                                          |
+| -------------- | ------------------------------- | --------------- | -------------------------------------------------------------------- |
+| `data`         | `readonly ChartDatum[]`         | —               | Slices; non-positive values are skipped                              |
+| `fill`         | `ChartFill`                     | `solid`         | Slice treatment: `solid`, `light`, or `gradient`                     |
+| `width`        | `number`                        | —               | Controlled layout width; enables deterministic SSR                   |
+| `initialWidth` | `number`                        | —               | SSR width hint replaced by client measurement                        |
+| `height`       | `number`                        | `280`           | SVG height in px — width is measured from the container              |
+| `innerRadius`  | `number`                        | `0`             | Hole radius as a fraction of the outer radius (0–0.9); 0 is a pie    |
+| `paddingAngle` | `number`                        | `0`             | Angular gap between slices, in degrees                               |
+| `startAngle`   | `number`                        | `0`             | Where the first slice starts — degrees, 0 = 12 o'clock, clockwise    |
+| `endAngle`     | `number`                        | `360`           | Where the last slice ends, in degrees                                |
+| `showTooltip`  | `boolean`                       | `true`          | Show the hover tooltip (value and share)                             |
+| `showLegend`   | `boolean`                       | `true`          | Show the legend when there are 2+ slices                             |
+| `animate`      | `boolean`                       | `true`          | Slices sweep in clockwise, staggered around the disc                 |
+| `formatters`   | `ChartFormatters`               | —               | Format values and slice labels across tooltips, legends, and data    |
+| `label`        | `string`                        | —               | Accessible name; defaults to the joined slice labels                 |
+| `labels`       | `ChartLabels`                   | —               | Screen-reader text of the data table and the legend, for translation |
+| `showLabel`    | `boolean`                       | `false`         | Render `label` as a visible title above the plot                     |
+| `palette`      | `'categorical' \| 'sequential'` | `'categorical'` | Distinct hues per series, or one hue in steps for ordered series     |
+| `sx`           | `StyleXStyles`                  | —               | StyleX style override                                                |
 
 ### `ChartDatum`
 

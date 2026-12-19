@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import { RadialBarChart } from '@matixui/charts/radial-bar-chart';
 import type { RadialBarFill } from '@matixui/charts/radial-bar-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
@@ -18,6 +20,7 @@ const data = [
 ];
 
 const controls: ControlSpec[] = [
+  paletteControl,
   {
     type: 'select',
     prop: 'fill',
@@ -80,6 +83,7 @@ function renderRadialBarChart(values: ControlValues) {
   const label = values.label as string;
   return (
     <RadialBarChart
+      palette={values.palette as ChartPalette}
       data={data}
       fill={values.fill as RadialBarFill}
       startAngle={values.startAngle as number}

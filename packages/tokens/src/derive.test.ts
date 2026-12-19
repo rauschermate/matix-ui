@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
+  toHex,
   ON_COLOR_THRESHOLD,
   DESTRUCTIVE_ACTIVE_PCT,
   DESTRUCTIVE_HOVER_PCT,
@@ -295,5 +296,22 @@ describe('CSS / JS parity', () => {
 
   it('keeps every CSS color-mix in oklab', () => {
     expect(cssSource).not.toContain('in oklch');
+  });
+});
+
+describe('toHex', () => {
+  it('round-trips a hex color', () => {
+    expect(toHex('#3b82f6')).toBe('#3b82f6');
+    expect(toHex('#fff')).toBe('#ffffff');
+  });
+
+  it('resolves a mix of two hex colors', () => {
+    expect(toHex(mix('#000000', 50, '#ffffff'))).toBe(toHex(mix('#ffffff', 50, '#000000')));
+    expect(toHex(mix('#3b82f6', 100, '#000000'))).toBe('#3b82f6');
+  });
+
+  it('returns null for colors it cannot parse', () => {
+    expect(toHex('var(--x)')).toBeNull();
+    expect(toHex('oklch(0.5 0.1 200)')).toBeNull();
   });
 });

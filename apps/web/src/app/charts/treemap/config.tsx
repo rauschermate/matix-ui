@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import { Treemap } from '@matixui/charts/treemap';
 import type { TreemapColorBy, TreemapFill } from '@matixui/charts/treemap';
 import type { ChartFormatters } from '@matixui/charts';
@@ -25,6 +27,7 @@ const formatters: ChartFormatters = {
 };
 
 const controls: ControlSpec[] = [
+  paletteControl,
   {
     type: 'select',
     prop: 'fill',
@@ -68,6 +71,7 @@ function renderChart(values: ControlValues) {
   const label = values.label as string;
   return (
     <Treemap
+      palette={values.palette as ChartPalette}
       data={data}
       fill={values.fill as TreemapFill}
       colorBy={values.colorBy as TreemapColorBy}

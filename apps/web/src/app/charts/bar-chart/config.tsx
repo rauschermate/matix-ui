@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import type { BarFill } from '@matixui/charts/bar-chart';
 import { BarChart } from '@matixui/charts/bar-chart';
 import {
@@ -25,6 +27,7 @@ const series = [
 ];
 
 const controls: ControlSpec[] = [
+  paletteControl,
   {
     type: 'select',
     prop: 'fill',
@@ -41,6 +44,7 @@ function renderChart(values: ControlValues) {
   const label = values.label as string;
   return (
     <BarChart
+      palette={values.palette as ChartPalette}
       categories={categories}
       series={series}
       fill={values.fill as BarFill}

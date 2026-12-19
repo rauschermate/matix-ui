@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import { Sankey } from '@matixui/charts/sankey';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
@@ -25,6 +27,7 @@ const links = [
 ];
 
 const controls: ControlSpec[] = [
+  paletteControl,
   {
     type: 'number',
     prop: 'height',
@@ -71,6 +74,7 @@ function renderChart(values: ControlValues) {
   const label = values.label as string;
   return (
     <Sankey
+      palette={values.palette as ChartPalette}
       nodes={nodes}
       links={links}
       height={values.height as number}

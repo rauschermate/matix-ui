@@ -257,7 +257,10 @@ Shared props: `width`, `initialWidth`, `height` (280), `showTooltip`, `showLegen
 Area adds `fillOpacity` (a number, or a `[top, bottom]` gradient pair). Bar adds
 `showValueLabels`, `barRadius` (3), and `maxBarSize`. Pie takes
 `data: { id, label, value }[]` with `innerRadius` for a donut. Colors come from
-`charts.series1..8` tokens through `colorIndex`.
+`charts.series1..8` tokens through `colorIndex`. Every chart except Sparkline takes
+`palette`: `'categorical'` (default, the eight distinct hues) or `'sequential'` (one hue
+in steps, for ordered series such as funnel stages or plan tiers). The sequential hue
+is `--mtx-chart-sequential` and falls back to `colors.primary`.
 
 ## Tokens
 
@@ -368,7 +371,8 @@ are for your own app elements.
 
 ### Charts (`charts`, themeable)
 
-`series1` … `series8` only. Chart chrome uses the `colors` tokens: tick labels
+`series1` … `series8` only (the categorical palette). The sequential palette derives
+from the `--mtx-chart-sequential` hook, which falls back to `colors.primary`. Chart chrome uses the `colors` tokens: tick labels
 `fgMuted`, the axis line `border`, grid lines `borderSubtle`, and the hover crosshair
 `borderStrong`.
 

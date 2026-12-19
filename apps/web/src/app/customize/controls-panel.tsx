@@ -3,13 +3,14 @@
 import type { ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import { Select } from '@matixui/components/select';
-import { Copy } from 'lucide-react';
+import { Copy, RotateCcw } from 'lucide-react';
 import { Button } from '@matixui/components/button';
 import { IconButton } from '@matixui/components/icon-button';
 import { Input } from '@matixui/components/input';
 import { NumberField } from '@matixui/components/number-field';
 import { ScrollArea } from '@matixui/components/scroll-area';
 import { Switch } from '@matixui/components/switch';
+import { toHex } from '@matixui/tokens/derive';
 import { InfoTip } from './info-tip';
 import { styles } from './controls-panel.styles';
 import type { ThemeDefinition, ThemeControl } from '@matixui/tokens/themes/types';
@@ -44,6 +45,8 @@ interface ControlsPanelProps {
   theme: ThemeDefinition;
   state: ThemeState;
   isDark: boolean;
+  /** The composed tokens for the current appearance — the chart pickers show them. */
+  tokens: Record<string, string>;
   onChange: (state: ThemeState) => void;
   onThemeChange: (themeId: string) => void;
   onCopyCss: () => void;
@@ -54,6 +57,7 @@ export function ControlsPanel({
   theme,
   state,
   isDark,
+  tokens,
   onChange,
   onThemeChange,
   onCopyCss,
@@ -162,6 +166,8 @@ export function ControlsPanel({
                 />
               )}
             </Tile>
+
+            <ChartColors state={state} tokens={tokens} onChange={onChange} />
           </div>
         </ScrollArea.Viewport>
         <ScrollArea.Scrollbar orientation="horizontal">
@@ -197,11 +203,14 @@ function Tile({
   label,
   info,
   value,
+  action,
   children,
 }: {
   label: string;
   info?: string;
   value?: string;
+  /** A small control at the end of the label row, such as a reset. */
+  action?: ReactNode;
   children: (label: string) => ReactNode;
 }) {
   return (
@@ -210,6 +219,7 @@ function Tile({
         <span>{label}</span>
         {info && <InfoTip label={label} text={info} />}
         {value != null && <span {...stylex.props(styles.tileValue)}>{value}</span>}
+        {action && <span {...stylex.props(styles.tileAction)}>{action}</span>}
       </div>
       <div {...stylex.props(styles.tileControl)}>{children(label)}</div>
     </div>
@@ -307,4 +317,100 @@ function DynamicControl({
   }
 
   return null;
+}
+
+const SERIES_KEYS = Array.from({ length: 8 }, (_, i) => `charts.series${i + 1}`);
+
+function ChartColors({
+  state,
+  tokens,
+  onChange,
+}: {
+  state: ThemeState;
+  tokens: Record<string, string>;
+  onChange: (state: ThemeState) => void;
+}) {
+  const primary = toHex(tokens['colors.primary'] ?? '') ?? '#000000';
+  // The hex field can hold a half-typed value, which a color input rejects.
+  const sequential = toHex(state.chartSequential ?? '') ?? primary;
+  const customSeries = Object.keys(state.chartSeries).length > 0;
+
+  return (
+    <>
+      <div {...stylex.props(styles.sectionLabel)}>Chart colors</div>
+      <Tile
+        label="Sequential"
+        info="One color in steps, for ordered series. It follows the primary color until you pick one."
+        action={
+          state.chartSequential != null && (
+            <ResetButton
+              label="Reset sequential color to primary"
+              onClick={() => onChange({ ...state, chartSequential: null })}
+            />
+          )
+        }
+      >
+        {(label) => (
+          <>
+            <input
+              type="color"
+              value={sequential}
+              onChange={(e) => onChange({ ...state, chartSequential: e.target.value })}
+              aria-label={label}
+              className="customize-color-input"
+            />
+            <Input
+              size="sm"
+              value={state.chartSequential ?? ''}
+              placeholder="Primary"
+              onChange={(e) => onChange({ ...state, chartSequential: e.target.value || null })}
+              aria-label="Sequential hex value"
+              spellCheck={false}
+              sx={styles.hexField}
+            />
+          </>
+        )}
+      </Tile>
+      <Tile
+        label="Categorical"
+        info="Eight distinct colors, for series with no order. The chart uses them in this order. A picked color applies in light and dark."
+        action={
+          customSeries && (
+            <ResetButton
+              label="Reset categorical colors"
+              onClick={() => onChange({ ...state, chartSeries: {} })}
+            />
+          )
+        }
+      >
+        {() => (
+          <div {...stylex.props(styles.swatchRow)}>
+            {SERIES_KEYS.map((key, i) => (
+              <input
+                key={key}
+                type="color"
+                value={state.chartSeries[key] ?? toHex(tokens[key] ?? '') ?? '#000000'}
+                onChange={(e) =>
+                  onChange({
+                    ...state,
+                    chartSeries: { ...state.chartSeries, [key]: e.target.value },
+                  })
+                }
+                aria-label={`Series ${i + 1}`}
+                className={`customize-color-input ${stylex.props(styles.seriesSwatch).className}`}
+              />
+            ))}
+          </div>
+        )}
+      </Tile>
+    </>
+  );
+}
+
+function ResetButton({ label, onClick }: { label: string; onClick: () => void }) {
+  return (
+    <IconButton variant="ghost" size="xs" onClick={onClick} aria-label={label} title="Reset">
+      <RotateCcw size={12} aria-hidden="true" />
+    </IconButton>
+  );
 }

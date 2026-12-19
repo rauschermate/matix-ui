@@ -25,6 +25,8 @@ import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { paletteTheme } from '../internal/palette.styles';
+import type { ChartPaletteProps } from '../internal/palette.styles';
 import { validateCategoricalData } from '../internal/validation';
 import { styles as localStyles } from './pie-chart.styles';
 
@@ -33,7 +35,11 @@ import { styles as localStyles } from './pie-chart.styles';
 export type PieFill = ChartFill;
 
 export interface PieChartProps
-  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
+  extends
+    ChartAccessibilityProps,
+    ChartFormattingProps,
+    ChartPaletteProps,
+    ResponsiveChartSizeProps {
   /** Slices. Non-positive values are skipped. */
   data: readonly ChartDatum[];
   /** Slice paint treatment. Default `'solid'`. */
@@ -113,6 +119,7 @@ export function PieChart({
   accessibleData,
   formatters,
   labels,
+  palette,
   sx,
 }: PieChartProps) {
   validateCategoricalData('PieChart', data);
@@ -129,7 +136,15 @@ export function PieChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+    <div
+      ref={ref}
+      {...stylex.props(
+        styles.container,
+        styles.containerHeight(height),
+        paletteTheme(palette, data.length),
+        sx,
+      )}
+    >
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

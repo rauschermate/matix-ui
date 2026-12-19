@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import type { CurveType } from '@matixui/charts';
 import { LineChart } from '@matixui/charts/line-chart';
 import { cartesianControls } from '@/components/charts-playground/cartesian-controls';
@@ -35,6 +37,7 @@ const series = [
 ];
 
 const controls: ControlSpec[] = [
+  paletteControl,
   {
     type: 'select',
     prop: 'curve',
@@ -49,6 +52,7 @@ function renderChart(values: ControlValues) {
   const label = values.label as string;
   return (
     <LineChart
+      palette={values.palette as ChartPalette}
       series={series}
       curve={values.curve as CurveType}
       height={values.height as number}

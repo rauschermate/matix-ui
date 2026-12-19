@@ -38,3 +38,4 @@ export type {
   ResponsiveChartSizeProps,
 } from './core/types';
 export type { CurveType } from './core/path';
+export type { ChartPalette, ChartPaletteProps } from './internal/palette.styles';

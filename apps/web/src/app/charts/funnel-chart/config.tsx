@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import { FunnelChart } from '@matixui/charts/funnel-chart';
 import type { FunnelFill } from '@matixui/charts/funnel-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
@@ -18,6 +20,7 @@ const data = [
 ];
 
 const controls: ControlSpec[] = [
+  paletteControl,
   {
     type: 'select',
     prop: 'fill',
@@ -54,6 +57,7 @@ function renderFunnel(values: ControlValues, dataset: typeof data) {
   const label = values.label as string;
   return (
     <FunnelChart
+      palette={values.palette as ChartPalette}
       data={dataset}
       fill={values.fill as FunnelFill}
       showLabels={values.showLabels as boolean}
