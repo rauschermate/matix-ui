@@ -221,4 +221,4 @@ export const Trace = {
   Content: TraceContent,
 };
 
-export type { TraceStatus };
+export type { TraceStatus, TraceLabels };

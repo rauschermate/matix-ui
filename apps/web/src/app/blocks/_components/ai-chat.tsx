@@ -278,7 +278,7 @@ interface Run {
   /** The units of the answer so far: a word of text or a line of code. */
   shown: number;
   /** Set only for a turn that was not streamed here, so nothing measured its time. */
-  seconds?: number;
+  duration?: number;
   /** The phase in which the user pressed stop. */
   stopped?: Phase;
   rating?: 'up' | 'down';
@@ -325,7 +325,7 @@ function delayOf(run: Run) {
 
 function finished(script: number): Run {
   const length = answerLength(SCRIPTS[script]!);
-  return { script, phase: 'done', thought: Infinity, shown: length, seconds: 4 };
+  return { script, phase: 'done', thought: Infinity, shown: length, duration: 4000 };
 }
 
 const INITIAL: Turn[] = [
@@ -631,7 +631,7 @@ function AssistantTurn({
 
   return (
     <Message.Root from="assistant" animate={turn.fresh}>
-      <Reasoning.Root streaming={thinking} duration={run.seconds}>
+      <Reasoning.Root streaming={thinking} duration={run.duration}>
         <Reasoning.Trigger />
         <Reasoning.Content>
           {words(script.reasoning).slice(0, run.thought).join('')}
@@ -639,7 +639,7 @@ function AssistantTurn({
       </Reasoning.Root>
       {reached('tool-input') && (
         <Tool.Root state={toolState}>
-          <Tool.Header name={script.tool.name} />
+          <Tool.Trigger name={script.tool.name} />
           <Tool.Content>
             <Tool.Input input={script.tool.input} />
             <Tool.Output

@@ -1,7 +1,7 @@
 import { Trace } from './trace';
 
 export { Trace };
-export type { TraceStatus } from './trace';
+export type { TraceStatus, TraceLabels } from './trace';
 
 // RSC cannot read `Trace.Root` from a client reference, so each part needs a named export.
 // Keep the aliases here: if the shared chunk exports each part, Turbopack bundles Base UI's whole namespace.

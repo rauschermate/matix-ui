@@ -134,7 +134,7 @@ describe('icons prop', () => {
   it('replaces the Tool header icon and keeps its status wrapper', () => {
     render(
       <Tool.Root state="output-available">
-        <Tool.Header name="get_weather" icon={mark('tool')} />
+        <Tool.Trigger name="get_weather" icon={mark('tool')} />
       </Tool.Root>,
     );
     const wrapper = screen.getByTestId('tool').closest<HTMLElement>('[aria-hidden]')!;
@@ -145,7 +145,7 @@ describe('icons prop', () => {
   it('replaces the Subagent header icon and keeps its status wrapper', () => {
     render(
       <Subagent.Root status="running">
-        <Subagent.Header name="researcher" icon={mark('subagent')} />
+        <Subagent.Trigger name="researcher" icon={mark('subagent')} />
       </Subagent.Root>,
     );
     const wrapper = screen.getByTestId('subagent').closest<HTMLElement>('[aria-hidden]')!;
@@ -177,12 +177,12 @@ describe('icons prop', () => {
     render(
       <>
         <Terminal.Root exitCode={1}>
-          <Terminal.Header icon={mark('terminal')}>
+          <Terminal.Trigger icon={mark('terminal')}>
             <Terminal.Title>ls</Terminal.Title>
-          </Terminal.Header>
+          </Terminal.Trigger>
         </Terminal.Root>
         <StackTrace.Root trace="Error: x">
-          <StackTrace.Header icon={mark('stack-trace')} />
+          <StackTrace.Trigger icon={mark('stack-trace')} />
         </StackTrace.Root>
         <TestResults.Suite name="a.test.ts" status="passed">
           <TestResults.SuiteName icon={mark('suite')} />

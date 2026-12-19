@@ -10,7 +10,7 @@ import type {
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { Collapsible } from '../collapsible/collapsible';
-import { Trace, type TraceStatus } from '../trace/trace';
+import { Trace, type TraceLabels, type TraceStatus } from '../trace/trace';
 import { rowMarker, styles as traceStyles } from '../trace/trace.styles';
 import { ScrollArea } from '../scroll-area/scroll-area';
 import { Badge } from '../badge/badge';
@@ -21,9 +21,9 @@ import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-type QueueItemStatus = 'pending' | 'in-progress' | 'completed';
+type QueueItemStatus = TraceStatus;
 
-type QueueItemLabels = Partial<Record<QueueItemStatus, string>>;
+type QueueItemLabels = TraceLabels;
 
 type CollapsibleRootProps = ComponentProps<typeof Collapsible.Root>;
 type CollapsibleTriggerProps = ComponentProps<typeof Collapsible.Trigger>;
@@ -73,16 +73,12 @@ type QueueItemActionProps = Omit<IconButtonProps, 'variant'>;
 
 // ── Status ─────────────────────────────────────────────────────────
 
-const traceStatus: Record<QueueItemStatus, TraceStatus> = {
-  pending: 'pending',
-  'in-progress': 'running',
-  completed: 'done',
-};
-
 const defaultLabels: Record<QueueItemStatus, string> = {
   pending: 'Pending',
-  'in-progress': 'In progress',
-  completed: 'Completed',
+  running: 'In progress',
+  done: 'Completed',
+  error: 'Error',
+  skipped: 'Skipped',
 };
 
 const itemCount = (count: number) => `${count} ${count === 1 ? 'item' : 'items'}`;
@@ -161,11 +157,7 @@ function QueueItem({
   ...props
 }: QueueItemProps) {
   return (
-    <li
-      data-status={traceStatus[status]}
-      {...props}
-      {...cx(props, rowMarker, styles.item, overrideSx)}
-    >
+    <li data-status={status} {...props} {...cx(props, rowMarker, styles.item, overrideSx)}>
       <span {...stylex.props(traceStyles.statusLabel)}>
         {`${labels?.[status] ?? defaultLabels[status]},`}
       </span>

@@ -1,9 +1,9 @@
 export const ChainOfThoughtDefaultCode = `import { ChainOfThought } from '@matixui/components/chain-of-thought';
 
 <ChainOfThought.Root defaultOpen>
-  <ChainOfThought.Header status="active">Researching the Gulf Stream</ChainOfThought.Header>
+  <ChainOfThought.Trigger status="running">Researching the Gulf Stream</ChainOfThought.Trigger>
   <ChainOfThought.Content>
-    <ChainOfThought.Step status="complete" label="Searched the web" description="Found 4 results">
+    <ChainOfThought.Step status="done" label="Searched the web" description="Found 4 results">
       <ChainOfThought.SearchResults>
         <ChainOfThought.SearchResult href="https://oceanservice.noaa.gov/facts/gulfstream.html" />
         <ChainOfThought.SearchResult href="https://en.wikipedia.org/wiki/Gulf_Stream" />
@@ -11,28 +11,28 @@ export const ChainOfThoughtDefaultCode = `import { ChainOfThought } from '@matix
         <ChainOfThought.SearchResult href="https://www.ipcc.ch/report/ar6/wg1/" />
       </ChainOfThought.SearchResults>
     </ChainOfThought.Step>
-    <ChainOfThought.Step status="active" label="Reading 4 sources" />
+    <ChainOfThought.Step status="running" label="Reading 4 sources" />
     <ChainOfThought.Step status="pending" label="Comparing the measurements" />
     <ChainOfThought.Step status="pending" label="Writing the answer" />
   </ChainOfThought.Content>
 </ChainOfThought.Root>`;
 
 export const ChainOfThoughtSummaryCode = `<ChainOfThought.Root>
-  <ChainOfThought.Header status="complete">Researched in 3 steps</ChainOfThought.Header>
+  <ChainOfThought.Trigger status="done">Researched in 3 steps</ChainOfThought.Trigger>
   <ChainOfThought.Content>
-    <ChainOfThought.Step status="complete" label="Searched the web" />
-    <ChainOfThought.Step status="complete" label="Read 4 sources" />
-    <ChainOfThought.Step status="complete" label="Wrote the answer" />
+    <ChainOfThought.Step status="done" label="Searched the web" />
+    <ChainOfThought.Step status="done" label="Read 4 sources" />
+    <ChainOfThought.Step status="done" label="Wrote the answer" />
   </ChainOfThought.Content>
 </ChainOfThought.Root>`;
 
 export const ChainOfThoughtCustomIconCode = `import { FileText, Globe, PenLine } from 'lucide-react';
 
 <ChainOfThought.Root defaultOpen>
-  <ChainOfThought.Header>Chain of thought</ChainOfThought.Header>
+  <ChainOfThought.Trigger>Chain of thought</ChainOfThought.Trigger>
   <ChainOfThought.Content>
     <ChainOfThought.Step
-      status="complete"
+      status="done"
       icon={<Globe size="1em" />}
       label="Searched for “Gulf Stream speed”"
     >
@@ -43,7 +43,7 @@ export const ChainOfThoughtCustomIconCode = `import { FileText, Globe, PenLine }
       </ChainOfThought.SearchResults>
     </ChainOfThought.Step>
     <ChainOfThought.Step
-      status="active"
+      status="running"
       icon={<FileText size="1em" />}
       label="Reading the RAPID report"
       description="Page 4 of 12"

@@ -39,7 +39,7 @@ interface ToolRootProps extends CollapsibleRootProps {
   sx?: StyleXStyles;
 }
 
-interface ToolHeaderProps extends Omit<TraceTriggerProps, 'status' | 'labels' | 'title'> {
+interface ToolTriggerProps extends Omit<TraceTriggerProps, 'status' | 'labels' | 'title'> {
   /** The tool name, in a code style. */
   name?: string;
   /** A title for people. Shown in place of `name`. */
@@ -136,7 +136,7 @@ function ToolRoot({
 
 // The visible state text is hidden from assistive technology: Trace already
 // reads the same text before the name.
-function ToolHeader({ name, title, labels, icon, ...props }: ToolHeaderProps) {
+function ToolTrigger({ name, title, labels, icon, ...props }: ToolTriggerProps) {
   const state = useContext(StateContext);
   const status = statuses[state];
   const text = labels?.[state] ?? defaultLabels[state];
@@ -227,7 +227,7 @@ function ToolOutput({
 
 export const Tool = {
   Root: ToolRoot,
-  Header: ToolHeader,
+  Trigger: ToolTrigger,
   Content: ToolContent,
   Input: ToolInput,
   Output: ToolOutput,

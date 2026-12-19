@@ -5,7 +5,7 @@ export const StackTraceDefaultCode = `import { StackTrace } from '@matixui/compo
   defaultOpen
   onFilePathClick={(path, line, column) => openInEditor(path, line, column)}
 >
-  <StackTrace.Header />
+  <StackTrace.Trigger />
   <StackTrace.CopyButton />
   <StackTrace.Content />
 </StackTrace.Root>`;
@@ -17,7 +17,7 @@ mountIndeterminateComponent@http://localhost:5173/node_modules/.vite/deps/react-
 @http://localhost:5173/src/main.tsx:9:1\`;
 
 <StackTrace.Root trace={trace} defaultOpen>
-  <StackTrace.Header />
+  <StackTrace.Trigger />
   <StackTrace.CopyButton />
   <StackTrace.Content />
 </StackTrace.Root>`;

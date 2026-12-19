@@ -176,14 +176,14 @@ describe('parseStack', () => {
 function Trace({ onFilePathClick }: { onFilePathClick?: (...args: unknown[]) => void }) {
   return (
     <StackTrace.Root trace={NODE} onFilePathClick={onFilePathClick} defaultOpen>
-      <StackTrace.Header />
+      <StackTrace.Trigger />
       <StackTrace.CopyButton />
       <StackTrace.Content />
     </StackTrace.Root>
   );
 }
 
-describe('StackTrace header', () => {
+describe('StackTrace trigger', () => {
   it('shows the type and the message on an error line', () => {
     render(<Trace />);
     const header = screen.getByRole('button', { name: /^TypeError: Cannot read/ });
@@ -195,7 +195,7 @@ describe('StackTrace header', () => {
   it('shows only the message when there is no type', () => {
     render(
       <StackTrace.Root trace="boom">
-        <StackTrace.Header />
+        <StackTrace.Trigger />
       </StackTrace.Root>,
     );
     expect(screen.getByRole('button')).toHaveAccessibleName('boom');
@@ -205,7 +205,7 @@ describe('StackTrace header', () => {
     const user = userEvent.setup();
     render(
       <StackTrace.Root trace={NODE}>
-        <StackTrace.Header />
+        <StackTrace.Trigger />
         <StackTrace.Content />
       </StackTrace.Root>,
     );
@@ -220,13 +220,13 @@ describe('StackTrace header', () => {
   it('composes the error parts', () => {
     render(
       <StackTrace.Root trace={NODE}>
-        <StackTrace.Header>
+        <StackTrace.Trigger>
           <StackTrace.Error>
             <StackTrace.ErrorMessage />
             {' ('}
             <StackTrace.ErrorType />)
           </StackTrace.Error>
-        </StackTrace.Header>
+        </StackTrace.Trigger>
       </StackTrace.Root>,
     );
     expect(screen.getByRole('button')).toHaveAccessibleName(
@@ -360,7 +360,7 @@ describe('StackTrace accessibility', () => {
     expect(await axe(container)).toHaveNoViolations();
     rerender(
       <StackTrace.Root trace={NODE}>
-        <StackTrace.Header />
+        <StackTrace.Trigger />
         <StackTrace.CopyButton />
         <StackTrace.Content />
       </StackTrace.Root>,
@@ -373,12 +373,12 @@ describe('StackTrace styles', () => {
   it('applies sx to every part', () => {
     render(
       <StackTrace.Root trace={NODE} defaultOpen sx={testSx.custom} data-testid="root">
-        <StackTrace.Header sx={testSx.custom}>
+        <StackTrace.Trigger sx={testSx.custom}>
           <StackTrace.Error sx={testSx.custom} data-testid="error">
             <StackTrace.ErrorType sx={testSx.custom} data-testid="type" />
             <StackTrace.ErrorMessage sx={testSx.custom} data-testid="message" />
           </StackTrace.Error>
-        </StackTrace.Header>
+        </StackTrace.Trigger>
         <StackTrace.CopyButton sx={testSx.custom} />
         <StackTrace.Content sx={testSx.custom} data-testid="content">
           <StackTrace.Frames sx={testSx.custom} data-testid="frames" />

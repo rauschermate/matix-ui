@@ -19,7 +19,7 @@ interface ReasoningRootProps extends TraceCollapsibleProps {
   /** The model is thinking. The panel opens, and the title shimmers. */
   streaming?: boolean;
   /**
-   * How long the model thought, in seconds. The title shows it after the stream.
+   * How long the model thought, in milliseconds. The title shows it after the stream.
    * Without it, the root times each stream that it sees start.
    */
   duration?: number;
@@ -30,8 +30,8 @@ interface ReasoningLabels {
   thinking?: string;
   /** The title after the stream, without a `duration`. Default: "Thought". */
   thought?: string;
-  /** The title after the stream, with a `duration`. Default: "Thought for 5 seconds". */
-  thoughtFor?: (seconds: number) => string;
+  /** The title after the stream, with a `duration` in milliseconds. Default: "Thought for 5 seconds". */
+  thoughtFor?: (ms: number) => string;
 }
 
 interface ReasoningTriggerProps extends Omit<TraceTriggerProps, 'status' | 'labels'> {
@@ -53,8 +53,8 @@ interface ReasoningContentProps extends CollapsiblePanelProps {
 
 const plural = (count: number, unit: string) => `${count} ${unit}${count === 1 ? '' : 's'}`;
 
-export function formatDuration(seconds: number): string {
-  const total = Math.max(1, Math.round(seconds));
+export function durationInWords(ms: number): string {
+  const total = Math.max(1, Math.round(ms / 1000));
   const minutes = Math.floor(total / 60);
   const rest = total % 60;
   if (minutes === 0) return plural(rest, 'second');
@@ -63,7 +63,7 @@ export function formatDuration(seconds: number): string {
     : `${plural(minutes, 'minute')} ${plural(rest, 'second')}`;
 }
 
-const thoughtFor = (seconds: number) => `Thought for ${formatDuration(seconds)}`;
+const thoughtFor = (ms: number) => `Thought for ${durationInWords(ms)}`;
 
 interface ReasoningState {
   streaming: boolean;
@@ -73,21 +73,21 @@ interface ReasoningState {
 const ReasoningContext = createContext<ReasoningState>({ streaming: false });
 
 // A stream that was already over at mount has no start time, so it gets no measure.
-function useMeasuredSeconds(streaming: boolean) {
-  const [seconds, setSeconds] = useState<number>();
+function useMeasuredDuration(streaming: boolean) {
+  const [ms, setMs] = useState<number>();
   const startedAt = useRef<number>(null);
 
   useEffect(() => {
     if (streaming) {
       startedAt.current = Date.now();
-      setSeconds(undefined);
+      setMs(undefined);
     } else if (startedAt.current != null) {
-      setSeconds((Date.now() - startedAt.current) / 1000);
+      setMs(Date.now() - startedAt.current);
       startedAt.current = null;
     }
   }, [streaming]);
 
-  return seconds;
+  return ms;
 }
 
 // ── Sub-components ──────────────────────────────────────────────────
@@ -101,7 +101,7 @@ function ReasoningRoot({
   ...props
 }: ReasoningRootProps) {
   const [autoOpen, setOpen] = useAutoOpen(streaming, defaultOpen);
-  const measured = useMeasuredSeconds(streaming);
+  const measured = useMeasuredDuration(streaming);
   const shown = duration ?? measured;
   const state = useMemo(() => ({ streaming, duration: shown }), [streaming, shown]);
 

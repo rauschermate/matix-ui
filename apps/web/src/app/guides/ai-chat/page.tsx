@@ -57,10 +57,24 @@ const groups: { name: string; components: [string, string, string][] }[] = [
   },
 ];
 
+const openRules: [string, string, string][] = [
+  ['Reasoning', 'reasoning', 'Open while streaming. Closes 1 second after the stream ends.'],
+  ['Tool', 'tool', 'Closed. Opens when the state becomes approval-requested.'],
+  ['Sources', 'sources', 'Closed.'],
+  ['ChainOfThought', 'chain-of-thought', 'Closed.'],
+  ['Task', 'task', 'Closed, unless running. Opens when the status becomes running.'],
+  ['Plan', 'plan', 'Open.'],
+  ['Queue', 'queue', 'Each section is open.'],
+  ['Subagent', 'subagent', 'Closed.'],
+  ['Terminal', 'terminal', 'Closed until output arrives. Then open.'],
+  ['StackTrace', 'stack-trace', 'Closed.'],
+  ['TestResults', 'test-results', 'A failed suite is open. Each other suite is closed.'],
+];
+
 const parts: [string, string][] = [
   ['text', 'Message.Content, with your Markdown renderer'],
   ['reasoning', 'Reasoning.Root, Reasoning.Trigger, and Reasoning.Content'],
-  ['tool-<name>, dynamic-tool', 'Tool.Root with the state, Tool.Header, Tool.Input, Tool.Output'],
+  ['tool-<name>, dynamic-tool', 'Tool.Root with the state, Tool.Trigger, Tool.Input, Tool.Output'],
   ['source-url', 'One Sources.Source in Sources.Content'],
 ];
 
@@ -156,7 +170,7 @@ function Turn({ message, done, onRetry }: { message: UIMessage; done: boolean; o
         if (isTool(part)) {
           return (
             <Tool.Root key={part.toolCallId} state={toolState(part.state)}>
-              <Tool.Header name={toolName(part)} />
+              <Tool.Trigger name={toolName(part)} />
               <Tool.Content>
                 <Tool.Input input={part.input} />
                 <Tool.Output
@@ -495,6 +509,47 @@ export default function AiChatGuidePage() {
           InlineCitation and Context open a <Link href="/docs/preview-card">PreviewCard</Link>. You
           can use it alone for a link preview.
         </p>
+
+        <Separator spacing="xl" />
+
+        <h2 className="md-h2">Shared words</h2>
+        <p className="md-p">The components use the same words for the same things:</p>
+        <ul className="md-ul">
+          <li className="md-li">
+            A step, a task, or a run takes the Trace status: {ic('pending')}, {ic('running')},{' '}
+            {ic('done')}, {ic('error')}, or {ic('skipped')}. TestResults and PromptInput keep the
+            words of their domain. Tool and Confirmation take {ic('state')}, with the tool-call
+            states of the chat SDK, so you pass them through.
+          </li>
+          <li className="md-li">A {ic('duration')} is in milliseconds.</li>
+          <li className="md-li">The row that opens a panel is the {ic('Trigger')}.</li>
+        </ul>
+
+        <h3 className="md-h3">Open at first</h3>
+        <p className="md-p">
+          Each panel has its own default. A reader toggle wins over the default. Pass{' '}
+          {ic('defaultOpen')} or {ic('open')} on the root to change it.
+        </p>
+        <div className="md-table-wrap">
+          <Table>
+            <Table.Head>
+              <Table.Row>
+                <Table.Header>Component</Table.Header>
+                <Table.Header>Default</Table.Header>
+              </Table.Row>
+            </Table.Head>
+            <Table.Body>
+              {openRules.map(([name, slug, rule]) => (
+                <Table.Row key={slug}>
+                  <Table.Cell>
+                    <Link href={`/docs/${slug}`}>{ic(name)}</Link>
+                  </Table.Cell>
+                  <Table.Cell>{rule}</Table.Cell>
+                </Table.Row>
+              ))}
+            </Table.Body>
+          </Table>
+        </div>
 
         <Separator spacing="xl" />
 

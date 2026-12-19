@@ -6,7 +6,7 @@ import { Queue } from '@matixui/components/queue';
     <Queue.SectionTrigger count={1}>In progress</Queue.SectionTrigger>
     <Queue.SectionContent>
       <Queue.List aria-label="In progress">
-        <Queue.Item status="in-progress">
+        <Queue.Item status="running">
           <Queue.ItemIndicator />
           <Queue.ItemContent>Add a rate limit to the login route</Queue.ItemContent>
           <Queue.ItemDescription>5 tries per minute for each IP address</Queue.ItemDescription>
@@ -43,7 +43,7 @@ import { Queue } from '@matixui/components/queue';
     <Queue.SectionTrigger count={2}>Completed</Queue.SectionTrigger>
     <Queue.SectionContent>
       <Queue.List aria-label="Completed">
-        <Queue.Item status="completed">
+        <Queue.Item status="done">
           <Queue.ItemIndicator />
           <Queue.ItemContent>Read the auth middleware</Queue.ItemContent>
         </Queue.Item>
@@ -53,8 +53,8 @@ import { Queue } from '@matixui/components/queue';
   </Queue.Section>
 </Queue.Root>`;
 
-export const QueueStatusChangeCode = `const done = todos.filter((todo) => todo.status === 'completed');
-const open = todos.filter((todo) => todo.status !== 'completed');
+export const QueueStatusChangeCode = `const done = todos.filter((todo) => todo.status === 'done');
+const open = todos.filter((todo) => todo.status !== 'done');
 
 <Queue.Root>
   <Queue.Section>
@@ -80,7 +80,7 @@ const open = todos.filter((todo) => todo.status !== 'completed');
     <Queue.SectionContent>
       <Queue.List aria-label="Completed">
         {done.map((todo) => (
-          <Queue.Item key={todo.id} status="completed">
+          <Queue.Item key={todo.id} status="done">
             <Queue.ItemIndicator />
             <Queue.ItemContent>{todo.text}</Queue.ItemContent>
           </Queue.Item>

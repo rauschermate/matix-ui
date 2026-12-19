@@ -19,7 +19,7 @@ function Run({
 }) {
   return (
     <Subagent.Root status={status} defaultOpen={defaultOpen}>
-      <Subagent.Header name="researcher" model={model} duration="12s" />
+      <Subagent.Trigger name="researcher" model={model} duration={12000} />
       <Subagent.Content>
         <Subagent.Instructions>Find three sources on tide tables.</Subagent.Instructions>
         <Subagent.Tools>
@@ -34,7 +34,7 @@ function Run({
   );
 }
 
-describe('Subagent header', () => {
+describe('Subagent trigger', () => {
   const cases: [SubagentStatus, string][] = [
     ['pending', 'Pending'],
     ['running', 'Running'],
@@ -66,7 +66,7 @@ describe('Subagent header', () => {
     unmount();
     render(
       <Subagent.Root status="done">
-        <Subagent.Header name="researcher" />
+        <Subagent.Trigger name="researcher" />
       </Subagent.Root>,
     );
     expect(screen.getByRole('button')).toHaveAccessibleName(/^Done,\s?researcher$/);
@@ -75,7 +75,7 @@ describe('Subagent header', () => {
   it('translates the status text with `labels`', () => {
     render(
       <Subagent.Root status="running">
-        <Subagent.Header name="researcher" labels={{ running: 'Läuft' }} />
+        <Subagent.Trigger name="researcher" labels={{ running: 'Läuft' }} />
       </Subagent.Root>,
     );
     expect(screen.getByRole('button', { name: /^Läuft,\s?researcher$/ })).toBeInTheDocument();
@@ -91,7 +91,7 @@ describe('Subagent header', () => {
   it('renders a custom icon', () => {
     render(
       <Subagent.Root status="done">
-        <Subagent.Header name="researcher" icon={<svg data-testid="icon" />} />
+        <Subagent.Trigger name="researcher" icon={<svg data-testid="icon" />} />
       </Subagent.Root>,
     );
     expect(screen.getByTestId('icon').closest('[aria-hidden]')).toHaveAttribute(
@@ -116,7 +116,7 @@ describe('Subagent open state', () => {
     const onOpenChange = vi.fn();
     const { user } = render(
       <Subagent.Root status="running" open={false} onOpenChange={onOpenChange}>
-        <Subagent.Header name="researcher" />
+        <Subagent.Trigger name="researcher" />
         <Subagent.Content>Body</Subagent.Content>
       </Subagent.Root>,
     );
@@ -128,7 +128,7 @@ describe('Subagent open state', () => {
   it('keeps the content in the DOM with `keepMounted`', () => {
     render(
       <Subagent.Root status="done">
-        <Subagent.Header name="researcher" />
+        <Subagent.Trigger name="researcher" />
         <Subagent.Content keepMounted>
           <Subagent.Instructions>Hidden task</Subagent.Instructions>
         </Subagent.Content>
@@ -159,12 +159,12 @@ describe('Subagent content', () => {
   it('holds full Tool components as list items', async () => {
     const { container } = render(
       <Subagent.Root status="running" defaultOpen>
-        <Subagent.Header name="researcher" />
+        <Subagent.Trigger name="researcher" />
         <Subagent.Content>
           <Subagent.Tools>
             <Subagent.Tool name="web_search" status="done" />
             <Tool.Root state="output-available" role="listitem">
-              <Tool.Header name="read_page" />
+              <Tool.Trigger name="read_page" />
             </Tool.Root>
           </Subagent.Tools>
         </Subagent.Content>
@@ -245,7 +245,7 @@ describe('Subagent styles', () => {
   it('applies sx to every part', () => {
     render(
       <Subagent.Root status="error" defaultOpen sx={testSx.custom} data-testid="root">
-        <Subagent.Header name="researcher" sx={testSx.custom} />
+        <Subagent.Trigger name="researcher" sx={testSx.custom} />
         <Subagent.Content sx={testSx.custom} data-testid="content">
           <Subagent.Instructions sx={testSx.custom} data-testid="instructions">
             Task
