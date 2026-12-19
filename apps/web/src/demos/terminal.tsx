@@ -47,10 +47,10 @@ export function TerminalDefault() {
   return (
     <div {...stylex.props(frame, stack)}>
       <Terminal.Root output={output} streaming={streaming} exitCode={streaming ? null : 0}>
-        <Terminal.Header>
+        <Terminal.Trigger>
           <Terminal.Title>bun test</Terminal.Title>
           <Terminal.Status />
-        </Terminal.Header>
+        </Terminal.Trigger>
         <Terminal.Actions>
           <Terminal.CopyButton />
         </Terminal.Actions>
@@ -79,10 +79,10 @@ export function TerminalError() {
   return (
     <div {...stylex.props(frame)}>
       <Terminal.Root output={BUILD_ERROR} exitCode={2}>
-        <Terminal.Header>
+        <Terminal.Trigger>
           <Terminal.Title>bun run build</Terminal.Title>
           <Terminal.Status />
-        </Terminal.Header>
+        </Terminal.Trigger>
         <Terminal.Actions>
           <Terminal.CopyButton />
         </Terminal.Actions>
@@ -106,10 +106,10 @@ export function TerminalLong() {
   return (
     <div {...stylex.props(frame)}>
       <Terminal.Root output={INSTALL} exitCode={0}>
-        <Terminal.Header>
+        <Terminal.Trigger>
           <Terminal.Title>bun install</Terminal.Title>
           <Terminal.Status />
-        </Terminal.Header>
+        </Terminal.Trigger>
         <Terminal.Actions>
           <Terminal.CopyButton />
         </Terminal.Actions>

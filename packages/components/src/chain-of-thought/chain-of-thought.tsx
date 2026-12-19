@@ -3,7 +3,7 @@
 import type { AnchorHTMLAttributes, ComponentProps, HTMLAttributes, ReactNode } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
-import { Trace, type TraceStatus } from '../trace/trace';
+import { Trace, type TraceLabels, type TraceStatus } from '../trace/trace';
 import { styles as traceStyles } from '../trace/trace.styles';
 import { Badge } from '../badge/badge';
 import { styles } from './chain-of-thought.styles';
@@ -12,9 +12,9 @@ import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-type ChainOfThoughtStepStatus = 'pending' | 'active' | 'complete';
+type ChainOfThoughtStepStatus = TraceStatus;
 
-type ChainOfThoughtLabels = Partial<Record<ChainOfThoughtStepStatus, string>>;
+type ChainOfThoughtLabels = TraceLabels;
 
 type TraceCollapsibleProps = ComponentProps<typeof Trace.Collapsible>;
 type TraceTriggerProps = ComponentProps<typeof Trace.Trigger>;
@@ -33,7 +33,7 @@ interface StatusProps {
 
 type ChainOfThoughtRootProps = TraceCollapsibleProps;
 
-interface ChainOfThoughtHeaderProps
+interface ChainOfThoughtTriggerProps
   extends Omit<TraceTriggerProps, 'status' | 'labels'>, StatusProps {
   /** The summary. Default: "Chain of thought". */
   children?: ReactNode;
@@ -73,36 +73,21 @@ interface ChainOfThoughtSearchResultProps extends Omit<
   sx?: StyleXStyles;
 }
 
-// ── Status ─────────────────────────────────────────────────────────
-
-const traceStatus: Record<ChainOfThoughtStepStatus, TraceStatus> = {
-  pending: 'pending',
-  active: 'running',
-  complete: 'done',
-};
-
-function traceProps({ status, labels }: StatusProps) {
-  return {
-    status: status && traceStatus[status],
-    labels: labels && { pending: labels.pending, running: labels.active, done: labels.complete },
-  };
-}
-
 // ── Sub-components ──────────────────────────────────────────────────
 
 function ChainOfThoughtRoot(props: ChainOfThoughtRootProps) {
   return <Trace.Collapsible role={undefined} {...props} />;
 }
 
-function ChainOfThoughtHeader({
+function ChainOfThoughtTrigger({
   status,
   labels,
   icon,
   children,
   ...props
-}: ChainOfThoughtHeaderProps) {
+}: ChainOfThoughtTriggerProps) {
   return (
-    <Trace.Trigger {...traceProps({ status, labels })} {...props}>
+    <Trace.Trigger status={status} labels={labels} {...props}>
       <Trace.Icon>{icon}</Trace.Icon>
       <Trace.Title>{children ?? 'Chain of thought'}</Trace.Title>
     </Trace.Trigger>
@@ -123,7 +108,7 @@ function ChainOfThoughtStep({
   ...props
 }: ChainOfThoughtStepProps) {
   return (
-    <Trace.Line {...traceProps({ status, labels })} {...props}>
+    <Trace.Line status={status} labels={labels} {...props}>
       <Trace.Icon>{icon}</Trace.Icon>
       <Trace.Title>{label}</Trace.Title>
       {description != null && <Trace.Description>{description}</Trace.Description>}
@@ -185,7 +170,7 @@ function ChainOfThoughtSearchResult({
 
 export const ChainOfThought = {
   Root: ChainOfThoughtRoot,
-  Header: ChainOfThoughtHeader,
+  Trigger: ChainOfThoughtTrigger,
   Content: ChainOfThoughtContent,
   Step: ChainOfThoughtStep,
   SearchResults: ChainOfThoughtSearchResults,
@@ -196,7 +181,7 @@ export type {
   ChainOfThoughtStepStatus,
   ChainOfThoughtLabels,
   ChainOfThoughtRootProps,
-  ChainOfThoughtHeaderProps,
+  ChainOfThoughtTriggerProps,
   ChainOfThoughtContentProps,
   ChainOfThoughtStepProps,
   ChainOfThoughtSearchResultsProps,

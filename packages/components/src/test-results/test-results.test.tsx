@@ -3,7 +3,8 @@ import { axe } from 'vitest-axe';
 import userEvent from '@testing-library/user-event';
 import * as stylex from '@stylexjs/stylex';
 import { atomicClass, render, screen } from '../test-utils';
-import { TestResults, formatDuration, type TestStatus, type TestSummary } from './test-results';
+import { TestResults, type TestStatus, type TestSummary } from './test-results';
+import { formatDuration } from '../_utils/format-duration';
 import { styles } from './test-results.styles';
 
 const testSx = stylex.create({ custom: { color: 'red' } });

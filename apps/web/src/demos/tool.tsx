@@ -16,7 +16,7 @@ export function ToolDefault() {
   return (
     <div {...stylex.props(frame)}>
       <Tool.Root state="output-available">
-        <Tool.Header name="get_weather" />
+        <Tool.Trigger name="get_weather" />
         <Tool.Content>
           <Tool.Input input={{ city: 'Lisbon', days: 3 }} />
           <Tool.Output output={{ high: 21, low: 14, sky: 'sunny' }} />
@@ -40,7 +40,7 @@ export function ToolStates() {
     <div {...stylex.props(frame, stack)}>
       {STATES.map((state) => (
         <Tool.Root key={state} state={state} defaultOpen={false}>
-          <Tool.Header name="search_flights" />
+          <Tool.Trigger name="search_flights" />
           <Tool.Content>
             <Tool.Input input={{ from: 'LIS', to: 'BER' }} />
           </Tool.Content>
@@ -54,7 +54,7 @@ export function ToolTitle() {
   return (
     <div {...stylex.props(frame)}>
       <Tool.Root state="output-available">
-        <Tool.Header name="web_search" title="Searched the web" />
+        <Tool.Trigger name="web_search" title="Searched the web" />
         <Tool.Content>
           <Tool.Input input={{ query: 'train times Lisbon to Porto' }} />
           <Tool.Output output="Found 8 results." />
@@ -68,7 +68,7 @@ export function ToolError() {
   return (
     <div {...stylex.props(frame)}>
       <Tool.Root state="output-error" defaultOpen>
-        <Tool.Header name="get_weather" />
+        <Tool.Trigger name="get_weather" />
         <Tool.Content>
           <Tool.Input input={{ city: 'Atlantis' }} />
           <Tool.Output errorText="No city with this name." />
@@ -88,7 +88,7 @@ export function ToolCustomOutput() {
   return (
     <div {...stylex.props(frame)}>
       <Tool.Root state="output-available" defaultOpen>
-        <Tool.Header name="get_forecast" />
+        <Tool.Trigger name="get_forecast" />
         <Tool.Content>
           <Tool.Input input={{ city: 'Lisbon', days: 3 }} />
           <Tool.Output>
@@ -144,7 +144,7 @@ export function ToolLive() {
   return (
     <div {...stylex.props(frame, stack)}>
       <Tool.Root state={current.state} defaultOpen>
-        <Tool.Header name="search_flights" />
+        <Tool.Trigger name="search_flights" />
         <Tool.Content>
           <Tool.Input input={current.input} />
           <Tool.Output output={current.output} />
@@ -184,7 +184,7 @@ export function ToolApproval() {
   return (
     <div {...stylex.props(frame, stack)}>
       <Tool.Root state={state}>
-        <Tool.Header name="delete_files" />
+        <Tool.Trigger name="delete_files" />
         <Tool.Content>
           <Tool.Input input={DELETE_INPUT} />
           <Confirmation.Root state={decision}>

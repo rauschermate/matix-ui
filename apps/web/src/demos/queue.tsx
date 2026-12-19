@@ -21,7 +21,7 @@ const TODOS: Todo[] = [
     id: 1,
     text: 'Add a rate limit to the login route',
     description: '5 tries per minute for each IP address',
-    status: 'in-progress',
+    status: 'running',
   },
   { id: 2, text: 'Write tests for the password reset email', status: 'pending' },
   {
@@ -31,19 +31,19 @@ const TODOS: Todo[] = [
     status: 'pending',
   },
   { id: 4, text: 'Update the API docs for /auth/refresh', status: 'pending' },
-  { id: 5, text: 'Read the auth middleware', status: 'completed' },
+  { id: 5, text: 'Read the auth middleware', status: 'done' },
   {
     id: 6,
     text: 'Find each route that skips the session check',
     description: '3 routes found',
-    status: 'completed',
+    status: 'done',
   },
 ];
 
 const SECTIONS: { status: QueueItemStatus; title: string }[] = [
-  { status: 'in-progress', title: 'In progress' },
+  { status: 'running', title: 'In progress' },
   { status: 'pending', title: 'To do' },
-  { status: 'completed', title: 'Completed' },
+  { status: 'done', title: 'Completed' },
 ];
 
 export function QueueDefault() {
@@ -101,32 +101,30 @@ export function QueueDefault() {
 }
 
 const MOVE: Todo[] = [
-  { id: 1, text: 'Fix the date format in the invoice email', status: 'in-progress' },
+  { id: 1, text: 'Fix the date format in the invoice email', status: 'running' },
   { id: 2, text: 'Add the VAT number to the PDF', status: 'pending' },
   { id: 3, text: 'Send a test invoice to the team', status: 'pending' },
 ];
 
 export function QueueStatusChange() {
   const [todos, setTodos] = useState(MOVE);
-  const current = todos.find((todo) => todo.status === 'in-progress');
+  const current = todos.find((todo) => todo.status === 'running');
 
   const finish = () =>
     setTodos((list) => {
       let started = false;
       return list.map((todo) => {
-        if (todo.status === 'in-progress') return { ...todo, status: 'completed' };
+        if (todo.status === 'running') return { ...todo, status: 'done' };
         if (todo.status === 'pending' && !started) {
           started = true;
-          return { ...todo, status: 'in-progress' };
+          return { ...todo, status: 'running' };
         }
         return todo;
       });
     });
 
   const complete = (id: number) =>
-    setTodos((list) =>
-      list.map((todo) => (todo.id === id ? { ...todo, status: 'completed' } : todo)),
-    );
+    setTodos((list) => list.map((todo) => (todo.id === id ? { ...todo, status: 'done' } : todo)));
 
   return (
     <div {...stylex.props(frame, layout.flex, layout.col, layout.gap4)}>
@@ -134,11 +132,11 @@ export function QueueStatusChange() {
         {(
           [
             ['open', 'To do'],
-            ['completed', 'Completed'],
+            ['done', 'Completed'],
           ] as const
         ).map(([key, title]) => {
           const items = todos.filter((todo) =>
-            key === 'completed' ? todo.status === 'completed' : todo.status !== 'completed',
+            key === 'done' ? todo.status === 'done' : todo.status !== 'done',
           );
           return (
             <Queue.Section key={key}>
@@ -149,7 +147,7 @@ export function QueueStatusChange() {
                     <Queue.Item key={todo.id} status={todo.status}>
                       <Queue.ItemIndicator />
                       <Queue.ItemContent>{todo.text}</Queue.ItemContent>
-                      {todo.status !== 'completed' && (
+                      {todo.status !== 'done' && (
                         <Queue.ItemActions>
                           <Queue.ItemAction
                             aria-label="Mark as done"

@@ -321,7 +321,7 @@ function Assistant() {
           <Message.Content>When should I return a 503?</Message.Content>
         </Message.Root>
         <Message.Root from="assistant">
-          <Reasoning.Root duration={4}>
+          <Reasoning.Root duration={4000}>
             <Reasoning.Trigger />
             <Reasoning.Content>
               The user asks about status codes. A 503 is temporary, so the answer must name
@@ -375,17 +375,17 @@ function AgentRun() {
           </Task.Content>
         </Task.Root>
         <Tool.Root state="output-available" defaultOpen={false}>
-          <Tool.Header name="edit_file" title="Edited client.ts" />
+          <Tool.Trigger name="edit_file" title="Edited client.ts" />
           <Tool.Content>
             <Tool.Input input={{ path: 'src/api/client.ts', lines: '+18 −4' }} />
             <Tool.Output output="Saved." />
           </Tool.Content>
         </Tool.Root>
         <Terminal.Root output={TEST_OUTPUT} streaming>
-          <Terminal.Header>
+          <Terminal.Trigger>
             <Terminal.Title>bun test</Terminal.Title>
             <Terminal.Status />
-          </Terminal.Header>
+          </Terminal.Trigger>
           <Terminal.Content />
         </Terminal.Root>
       </Card.Body>

@@ -11,7 +11,7 @@ describe('Tool SSR benchmark', () => {
       bench('render a closed tool to HTML', () => {
         renderToStaticMarkup(
           <Tool.Root state="output-available">
-            <Tool.Header name="get_weather" />
+            <Tool.Trigger name="get_weather" />
             <Tool.Content>
               <Tool.Input input={input} />
               <Tool.Output output={output} />
@@ -22,7 +22,7 @@ describe('Tool SSR benchmark', () => {
       bench('render an open tool with input and output to HTML', () => {
         renderToStaticMarkup(
           <Tool.Root state="output-available" defaultOpen>
-            <Tool.Header name="get_weather" />
+            <Tool.Trigger name="get_weather" />
             <Tool.Content>
               <Tool.Input input={input} />
               <Tool.Output output={output} />

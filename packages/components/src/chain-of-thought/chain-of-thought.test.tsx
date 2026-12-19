@@ -9,9 +9,9 @@ const testSx = stylex.create({ custom: { color: 'red' } });
 function Research(props: { defaultOpen?: boolean }) {
   return (
     <ChainOfThought.Root defaultOpen={props.defaultOpen}>
-      <ChainOfThought.Header status="active">Researching the Gulf Stream</ChainOfThought.Header>
+      <ChainOfThought.Trigger status="running">Researching the Gulf Stream</ChainOfThought.Trigger>
       <ChainOfThought.Content>
-        <ChainOfThought.Step status="complete" label="Searched the web" description="3 results">
+        <ChainOfThought.Step status="done" label="Searched the web" description="3 results">
           <ChainOfThought.SearchResults>
             <ChainOfThought.SearchResult href="https://www.nature.com/articles/abc" />
             <ChainOfThought.SearchResult href="https://noaa.gov/gulf">
@@ -20,7 +20,7 @@ function Research(props: { defaultOpen?: boolean }) {
             <ChainOfThought.SearchResult>Offline note</ChainOfThought.SearchResult>
           </ChainOfThought.SearchResults>
         </ChainOfThought.Step>
-        <ChainOfThought.Step status="active" label="Reading 2 sources" />
+        <ChainOfThought.Step status="running" label="Reading 2 sources" />
         <ChainOfThought.Step status="pending" label="Write the answer" />
       </ChainOfThought.Content>
     </ChainOfThought.Root>
@@ -28,7 +28,7 @@ function Research(props: { defaultOpen?: boolean }) {
 }
 
 describe('ChainOfThought', () => {
-  it('renders the header as a trigger with the status before the summary', () => {
+  it('renders the trigger with the status before the summary', () => {
     render(<Research />);
     const header = screen.getByRole('button', {
       name: /^Running,\s?Researching the Gulf Stream$/,
@@ -40,7 +40,7 @@ describe('ChainOfThought', () => {
   it('shows a default summary', () => {
     render(
       <ChainOfThought.Root>
-        <ChainOfThought.Header />
+        <ChainOfThought.Trigger />
       </ChainOfThought.Root>,
     );
     expect(screen.getByRole('button')).toHaveAccessibleName('Chain of thought');
@@ -66,11 +66,11 @@ describe('ChainOfThought', () => {
   it('translates the status text with `labels`', () => {
     render(
       <ChainOfThought.Root defaultOpen>
-        <ChainOfThought.Header status="complete" labels={{ complete: 'Fertig' }}>
+        <ChainOfThought.Trigger status="done" labels={{ done: 'Fertig' }}>
           Recherche
-        </ChainOfThought.Header>
+        </ChainOfThought.Trigger>
         <ChainOfThought.Content>
-          <ChainOfThought.Step status="active" labels={{ active: 'Läuft' }} label="Suche" />
+          <ChainOfThought.Step status="running" labels={{ running: 'Läuft' }} label="Suche" />
         </ChainOfThought.Content>
       </ChainOfThought.Root>,
     );
@@ -91,10 +91,10 @@ describe('ChainOfThought', () => {
     expect(step).not.toHaveAttribute('data-status');
   });
 
-  it('renders a custom icon for the header and a step', () => {
+  it('renders a custom icon for the trigger and a step', () => {
     render(
       <ChainOfThought.Root defaultOpen>
-        <ChainOfThought.Header icon={<svg data-testid="header-icon" />} />
+        <ChainOfThought.Trigger icon={<svg data-testid="header-icon" />} />
         <ChainOfThought.Content>
           <ChainOfThought.Step label="Searched" icon={<svg data-testid="step-icon" />} />
         </ChainOfThought.Content>
@@ -128,7 +128,7 @@ describe('ChainOfThought', () => {
     const onOpenChange = vi.fn();
     const { user } = render(
       <ChainOfThought.Root open={false} onOpenChange={onOpenChange}>
-        <ChainOfThought.Header />
+        <ChainOfThought.Trigger />
         <ChainOfThought.Content>
           <ChainOfThought.Step label="Searched" />
         </ChainOfThought.Content>
@@ -199,7 +199,7 @@ describe('ChainOfThought search results', () => {
   it('applies sx to every part', () => {
     const { container } = render(
       <ChainOfThought.Root sx={testSx.custom} defaultOpen data-testid="root">
-        <ChainOfThought.Header sx={testSx.custom} />
+        <ChainOfThought.Trigger sx={testSx.custom} />
         <ChainOfThought.Content sx={testSx.custom} data-testid="content">
           <ChainOfThought.Step sx={testSx.custom} label="Step" data-testid="step">
             <ChainOfThought.SearchResults sx={testSx.custom} data-testid="results">

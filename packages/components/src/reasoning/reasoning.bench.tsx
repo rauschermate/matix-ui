@@ -7,7 +7,7 @@ describe('Reasoning SSR benchmark', () => {
     await bench.compare(
       bench('render a closed reasoning to HTML', () => {
         renderToStaticMarkup(
-          <Reasoning.Root duration={12}>
+          <Reasoning.Root duration={12000}>
             <Reasoning.Trigger />
             <Reasoning.Content>The user asks for a short answer.</Reasoning.Content>
           </Reasoning.Root>,

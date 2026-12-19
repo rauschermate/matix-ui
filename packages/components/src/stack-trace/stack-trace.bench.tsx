@@ -23,7 +23,7 @@ describe('StackTrace benchmark', () => {
       bench('render an open stack trace to HTML', () => {
         renderToStaticMarkup(
           <StackTrace.Root trace={trace} onFilePathClick={() => {}} defaultOpen>
-            <StackTrace.Header />
+            <StackTrace.Trigger />
             <StackTrace.CopyButton />
             <StackTrace.Content />
           </StackTrace.Root>,

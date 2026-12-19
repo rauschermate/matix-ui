@@ -13,10 +13,10 @@ describe('Terminal SSR benchmark', () => {
       bench('render a closed terminal to HTML', () => {
         renderToStaticMarkup(
           <Terminal.Root output={output} exitCode={0} defaultOpen={false}>
-            <Terminal.Header>
+            <Terminal.Trigger>
               <Terminal.Title>bun test</Terminal.Title>
               <Terminal.Status />
-            </Terminal.Header>
+            </Terminal.Trigger>
             <Terminal.Content />
           </Terminal.Root>,
         );
@@ -24,10 +24,10 @@ describe('Terminal SSR benchmark', () => {
       bench('render a streaming terminal with 200 colored lines to HTML', () => {
         renderToStaticMarkup(
           <Terminal.Root output={output} streaming>
-            <Terminal.Header>
+            <Terminal.Trigger>
               <Terminal.Title>bun test</Terminal.Title>
               <Terminal.Status />
-            </Terminal.Header>
+            </Terminal.Trigger>
             <Terminal.Actions>
               <Terminal.CopyButton />
             </Terminal.Actions>

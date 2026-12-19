@@ -3,7 +3,7 @@ import { axe } from 'vitest-axe';
 import * as stylex from '@stylexjs/stylex';
 import { act, atomicClass, fireEvent, render, screen } from '../test-utils';
 import { rulesFor, stylexRules } from '../test-stylex';
-import { Reasoning, formatDuration } from './reasoning';
+import { Reasoning, durationInWords } from './reasoning';
 import { CLOSE_DELAY, autoOpenReducer, type AutoOpenState } from './auto-open';
 
 const testSx = stylex.create({ custom: { color: 'red' } });
@@ -49,19 +49,19 @@ describe('autoOpenReducer', () => {
   });
 });
 
-describe('formatDuration', () => {
+describe('durationInWords', () => {
   it.each([
-    [1, '1 second'],
-    [5, '5 seconds'],
-    [4.6, '5 seconds'],
-    [0.2, '1 second'],
-    [59, '59 seconds'],
-    [60, '1 minute'],
-    [61, '1 minute 1 second'],
-    [125, '2 minutes 5 seconds'],
-    [180, '3 minutes'],
-  ])('formats %s seconds as "%s"', (seconds, text) => {
-    expect(formatDuration(seconds)).toBe(text);
+    [1000, '1 second'],
+    [5000, '5 seconds'],
+    [4600, '5 seconds'],
+    [200, '1 second'],
+    [59_000, '59 seconds'],
+    [60_000, '1 minute'],
+    [61_000, '1 minute 1 second'],
+    [125_000, '2 minutes 5 seconds'],
+    [180_000, '3 minutes'],
+  ])('formats %s ms as "%s"', (ms, text) => {
+    expect(durationInWords(ms)).toBe(text);
   });
 });
 
@@ -73,13 +73,13 @@ describe('Reasoning titles', () => {
   });
 
   it('shows the duration after the stream', () => {
-    render(<Thinking duration={5} />);
+    render(<Thinking duration={5000} />);
     expect(trigger()).toHaveAccessibleName('Thought for 5 seconds');
     expect(trigger()).toHaveAttribute('data-status', 'done');
   });
 
   it('formats long durations in minutes and seconds', () => {
-    render(<Thinking duration={95} />);
+    render(<Thinking duration={95_000} />);
     expect(trigger()).toHaveAccessibleName('Thought for 1 minute 35 seconds');
   });
 
@@ -92,7 +92,7 @@ describe('Reasoning titles', () => {
     const labels = {
       thinking: 'Denkt nach',
       thought: 'Nachgedacht',
-      thoughtFor: (s: number) => `${s} Sekunden nachgedacht`,
+      thoughtFor: (ms: number) => `${ms / 1000} Sekunden nachgedacht`,
     };
     const { rerender, unmount } = render(
       <Reasoning.Root streaming>
@@ -101,7 +101,7 @@ describe('Reasoning titles', () => {
     );
     expect(trigger()).toHaveAccessibleName('Denkt nach');
     rerender(
-      <Reasoning.Root duration={7}>
+      <Reasoning.Root duration={7000}>
         <Reasoning.Trigger labels={labels} />
       </Reasoning.Root>,
     );
@@ -156,7 +156,7 @@ describe('Reasoning measured duration', () => {
   it('prefers a passed `duration`', () => {
     const { rerender } = render(<Thinking streaming />);
     act(() => vi.advanceTimersByTime(3000));
-    rerender(<Thinking streaming={false} duration={9} />);
+    rerender(<Thinking streaming={false} duration={9000} />);
     expect(trigger()).toHaveTextContent('Thought for 9 seconds');
   });
 
@@ -189,7 +189,7 @@ describe('Reasoning auto-open', () => {
   const click = () => fireEvent.click(trigger());
 
   it('starts closed for a finished stream and open for a live one', () => {
-    const { unmount } = render(<Thinking duration={3} />);
+    const { unmount } = render(<Thinking duration={3000} />);
     expectOpen(false);
     unmount();
     render(<Thinking streaming />);
@@ -202,7 +202,7 @@ describe('Reasoning auto-open', () => {
     expectOpen(false);
     rerender(<Thinking streaming />);
     expectOpen(true);
-    rerender(<Thinking duration={4} />);
+    rerender(<Thinking duration={4000} />);
     expect(trigger()).toHaveAccessibleName('Thought for 4 seconds');
     expectOpen(true);
     wait(CLOSE_DELAY - 1);
@@ -224,7 +224,7 @@ describe('Reasoning auto-open', () => {
     const { rerender } = render(<Thinking streaming />);
     click();
     expectOpen(false);
-    rerender(<Thinking duration={2} />);
+    rerender(<Thinking duration={2000} />);
     wait(CLOSE_DELAY);
     expectOpen(false);
     rerender(<Thinking streaming />);
@@ -236,26 +236,26 @@ describe('Reasoning auto-open', () => {
     click();
     click();
     expectOpen(true);
-    rerender(<Thinking duration={2} />);
+    rerender(<Thinking duration={2000} />);
     wait(CLOSE_DELAY);
     expectOpen(true);
   });
 
   it('keeps the panel open when the reader opens it after the stream', () => {
     const { rerender } = render(<Thinking streaming />);
-    rerender(<Thinking duration={2} />);
+    rerender(<Thinking duration={2000} />);
     wait(CLOSE_DELAY);
     expectOpen(false);
     click();
     rerender(<Thinking streaming />);
-    rerender(<Thinking duration={3} />);
+    rerender(<Thinking duration={3000} />);
     wait(CLOSE_DELAY);
     expectOpen(true);
   });
 
   it('keeps the choice of the reader during the delay', () => {
     const { rerender } = render(<Thinking streaming />);
-    rerender(<Thinking duration={2} />);
+    rerender(<Thinking duration={2000} />);
     wait(CLOSE_DELAY / 2);
     click();
     click();
@@ -349,7 +349,7 @@ describe('Reasoning content', () => {
     const { container } = render(
       <div>
         <Thinking streaming />
-        <Reasoning.Root defaultOpen duration={3}>
+        <Reasoning.Root defaultOpen duration={3000}>
           <Reasoning.Trigger />
           <Reasoning.Content maxHeight={120}>Text</Reasoning.Content>
         </Reasoning.Root>

@@ -39,12 +39,12 @@ Reasoning builds on [Trace](/docs/trace): the trigger is a `Trace.Trigger`, and 
 
 ## Titles
 
-The trigger shows a title for each state. While `streaming`, the title is "Thinking", the icon turns, and the title shimmers. After the stream, the title shows the time in seconds, or in minutes and seconds. The root measures the time from the moment `streaming` turns `true` to the moment it turns `false`. A `duration` that you pass replaces the measured time. A root that mounts with `streaming` false has no start time, so without a `duration` its title is "Thought".
+The trigger shows a title for each state. While `streaming`, the title is "Thinking", the icon turns, and the title shimmers. After the stream, the title shows the time in seconds, or in minutes and seconds. The root measures the time from the moment `streaming` turns `true` to the moment it turns `false`. A `duration` in milliseconds that you pass replaces the measured time. A root that mounts with `streaming` false has no start time, so without a `duration` its title is "Thought".
 
 ```tsx live=duration
 <Reasoning.Root streaming>…</Reasoning.Root>
-<Reasoning.Root duration={8}>…</Reasoning.Root>
-<Reasoning.Root duration={95}>…</Reasoning.Root>
+<Reasoning.Root duration={8000}>…</Reasoning.Root>
+<Reasoning.Root duration={95000}>…</Reasoning.Root>
 <Reasoning.Root>…</Reasoning.Root>
 ```
 
@@ -71,7 +71,7 @@ Long reasoning can push the answer far down. Set `maxHeight` on `Reasoning.Conte
 
 ## Labels
 
-`labels` replaces the default titles, for example to translate them. `thoughtFor` gets the duration in seconds. `icon` replaces the default icon.
+`labels` replaces the default titles, for example to translate them. `thoughtFor` gets the duration in milliseconds. `icon` replaces the default icon.
 
 ```tsx live=labels
 <Reasoning.Trigger
@@ -79,7 +79,7 @@ Long reasoning can push the answer far down. Set `maxHeight` on `Reasoning.Conte
   labels={{
     thinking: 'Denkt nach',
     thought: 'Nachgedacht',
-    thoughtFor: (seconds) => `${Math.round(seconds)} Sekunden nachgedacht`,
+    thoughtFor: (ms) => `${Math.round(ms / 1000)} Sekunden nachgedacht`,
   }}
 />
 ```
@@ -106,20 +106,20 @@ Long reasoning can push the answer far down. Set `maxHeight` on `Reasoning.Conte
 
 ## API Reference
 
-| Component           | Prop           | Type                                                                                | Default                  | Description                                                                |
-| ------------------- | -------------- | ----------------------------------------------------------------------------------- | ------------------------ | -------------------------------------------------------------------------- |
-| `Reasoning.Root`    | `streaming`    | `boolean`                                                                           | `false`                  | The model is thinking. Opens the panel and shimmers the title              |
-| `Reasoning.Root`    | `duration`     | `number`                                                                            | —                        | How long the model thought, in seconds. Default: measured from `streaming` |
-| `Reasoning.Root`    | `defaultOpen`  | `boolean`                                                                           | the value of `streaming` | Whether the panel is open at first (uncontrolled)                          |
-| `Reasoning.Root`    | `open`         | `boolean`                                                                           | —                        | Open state (controlled). The stream does not move it                       |
-| `Reasoning.Root`    | `onOpenChange` | `(open: boolean) => void`                                                           | —                        | Called when the reader opens or closes the panel                           |
-| `Reasoning.Root`    | `sx`           | `StyleXStyles`                                                                      | —                        | StyleX style override                                                      |
-| `Reasoning.Trigger` | `labels`       | `{ thinking?: string; thought?: string; thoughtFor?: (seconds: number) => string }` | —                        | Replaces the default titles                                                |
-| `Reasoning.Trigger` | `icon`         | `ReactNode`                                                                         | —                        | A custom icon in place of the default icon                                 |
-| `Reasoning.Trigger` | `children`     | `ReactNode`                                                                         | —                        | A title in place of the default title                                      |
-| `Reasoning.Trigger` | `sx`           | `StyleXStyles`                                                                      | —                        | StyleX style override                                                      |
-| `Reasoning.Content` | `maxHeight`    | `number \| string`                                                                  | —                        | A maximum height. Past it, the text scrolls                                |
-| `Reasoning.Content` | `keepMounted`  | `boolean`                                                                           | `false`                  | Keeps the text in the DOM while the panel is closed                        |
-| `Reasoning.Content` | `sx`           | `StyleXStyles`                                                                      | —                        | StyleX style override                                                      |
+| Component           | Prop           | Type                                                                           | Default                  | Description                                                                     |
+| ------------------- | -------------- | ------------------------------------------------------------------------------ | ------------------------ | ------------------------------------------------------------------------------- |
+| `Reasoning.Root`    | `streaming`    | `boolean`                                                                      | `false`                  | The model is thinking. Opens the panel and shimmers the title                   |
+| `Reasoning.Root`    | `duration`     | `number`                                                                       | —                        | How long the model thought, in milliseconds. Default: measured from `streaming` |
+| `Reasoning.Root`    | `defaultOpen`  | `boolean`                                                                      | the value of `streaming` | Whether the panel is open at first (uncontrolled)                               |
+| `Reasoning.Root`    | `open`         | `boolean`                                                                      | —                        | Open state (controlled). The stream does not move it                            |
+| `Reasoning.Root`    | `onOpenChange` | `(open: boolean) => void`                                                      | —                        | Called when the reader opens or closes the panel                                |
+| `Reasoning.Root`    | `sx`           | `StyleXStyles`                                                                 | —                        | StyleX style override                                                           |
+| `Reasoning.Trigger` | `labels`       | `{ thinking?: string; thought?: string; thoughtFor?: (ms: number) => string }` | —                        | Replaces the default titles                                                     |
+| `Reasoning.Trigger` | `icon`         | `ReactNode`                                                                    | —                        | A custom icon in place of the default icon                                      |
+| `Reasoning.Trigger` | `children`     | `ReactNode`                                                                    | —                        | A title in place of the default title                                           |
+| `Reasoning.Trigger` | `sx`           | `StyleXStyles`                                                                 | —                        | StyleX style override                                                           |
+| `Reasoning.Content` | `maxHeight`    | `number \| string`                                                             | —                        | A maximum height. Past it, the text scrolls                                     |
+| `Reasoning.Content` | `keepMounted`  | `boolean`                                                                      | `false`                  | Keeps the text in the DOM while the panel is closed                             |
+| `Reasoning.Content` | `sx`           | `StyleXStyles`                                                                 | —                        | StyleX style override                                                           |
 
 `Reasoning.Root` sets `data-streaming` while `streaming`, so your own styles can select on it. Each part forwards all other props to its element.
