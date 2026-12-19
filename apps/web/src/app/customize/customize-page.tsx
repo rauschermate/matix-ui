@@ -3,6 +3,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { ThemeDefinition } from '@matixui/tokens/themes/types';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { Separator } from '@matixui/components/separator';
 import { ControlsPanel } from './controls-panel';
@@ -75,6 +76,13 @@ export type ThemeState = {
   touched: Record<string, true>;
   fontSans: string;
   fontMono: string;
+  /** Seed of the sequential chart palette. Null follows the primary color. */
+  chartSequential: string | null;
+  /**
+   * Categorical slots the user picked, keyed `charts.series<n>`. One set for
+   * both appearances: a picked color is a brand choice, not a light/dark step.
+   */
+  chartSeries: Record<string, string>;
 };
 
 /** Token keys a control writes — used to decide whether a preset value stands. */
@@ -166,6 +174,9 @@ function composeTokens(
   if (state.fontSans) tokens['fontFamily.sans'] = state.fontSans;
   if (state.fontMono) tokens['fontFamily.mono'] = state.fontMono;
 
+  Object.assign(tokens, state.chartSeries);
+  if (state.chartSequential) tokens[hooks.chartSequential] = state.chartSequential;
+
   return tokens;
 }
 
@@ -199,6 +210,8 @@ export function CustomizePage() {
     touched: {},
     fontSans: '',
     fontMono: '',
+    chartSequential: null,
+    chartSeries: {},
   }));
 
   const theme = themes.find((t) => t.id === state.themeId) ?? DEFAULT_THEME;
@@ -247,8 +260,11 @@ export function CustomizePage() {
   }, [state.fontSans, state.fontMono]);
 
   // Build preview style from theme tokens + preset + control overrides
+  const composedTokens = useMemo(() => composeTokens(theme, state, isDark), [theme, state, isDark]);
+
   const previewStyle = useMemo(() => {
-    const baseTokens = composeTokens(theme, state, isDark);
+    // mirrorSurfacePins writes into the map, and the panel reads the original.
+    const baseTokens = { ...composedTokens };
 
     const preset = state.presetId ? theme.presets?.[state.presetId] : undefined;
     mirrorSurfacePins(theme.id, preset ? (isDark ? preset.dark : preset.light) : {}, baseTokens);
@@ -280,7 +296,7 @@ export function CustomizePage() {
     }
 
     return resolved;
-  }, [theme, state.values, state.presetId, state.touched, state.fontSans, state.fontMono, isDark]);
+  }, [composedTokens, theme, state.presetId, state.fontSans, isDark]);
 
   function handleThemeChange(themeId: string) {
     const newTheme = themes.find((t) => t.id === themeId) ?? DEFAULT_THEME;
@@ -292,6 +308,8 @@ export function CustomizePage() {
       touched: {},
       fontSans: state.fontSans,
       fontMono: state.fontMono,
+      chartSequential: state.chartSequential,
+      chartSeries: state.chartSeries,
     });
   }
 
@@ -336,6 +354,7 @@ export function CustomizePage() {
         theme={theme}
         state={state}
         isDark={isDark}
+        tokens={composedTokens}
         onChange={setState}
         onThemeChange={handleThemeChange}
         onCopyCss={handleCopyCss}

@@ -25,13 +25,19 @@ import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { paletteTheme } from '../internal/palette.styles';
+import type { ChartPaletteProps } from '../internal/palette.styles';
 import { validateSankeyData } from '../internal/validation';
 import { styles as localStyles } from './sankey.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
 export interface SankeyProps
-  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
+  extends
+    ChartAccessibilityProps,
+    ChartFormattingProps,
+    ChartPaletteProps,
+    ResponsiveChartSizeProps {
   /** Graph nodes. Colors follow node order unless a node sets `colorIndex`. */
   nodes: readonly SankeyNodeInput[];
   /** Directed, weighted flows. Links to unknown nodes / self-loops / non-positive values are dropped. */
@@ -123,6 +129,7 @@ export function Sankey({
   accessibleData,
   formatters,
   labels,
+  palette,
   sx,
 }: SankeyProps) {
   validateSankeyData(nodes, links);
@@ -139,7 +146,15 @@ export function Sankey({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+    <div
+      ref={ref}
+      {...stylex.props(
+        styles.container,
+        styles.containerHeight(height),
+        paletteTheme(palette, nodes.length),
+        sx,
+      )}
+    >
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

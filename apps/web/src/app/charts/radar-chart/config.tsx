@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import { RadarChart } from '@matixui/charts/radar-chart';
 import { buildChartCode, renderSeriesJsx } from '@/components/charts-playground/code-gen';
 import { renderDataset } from '@/components/charts-playground/dataset';
@@ -20,6 +22,7 @@ const series = [
 ];
 
 const controls: ControlSpec[] = [
+  paletteControl,
   { type: 'number', prop: 'levels', label: 'Levels', defaultValue: 4, min: 2, max: 8, step: 1 },
   { type: 'number', prop: 'max', label: 'Max', defaultValue: 100, min: 50, max: 150, step: 10 },
   { type: 'boolean', prop: 'showGrid', label: 'Show grid', defaultValue: true },
@@ -57,6 +60,7 @@ function renderChart(values: ControlValues) {
   const label = values.label as string;
   return (
     <RadarChart
+      palette={values.palette as ChartPalette}
       categories={categories}
       series={series}
       levels={values.levels as number}

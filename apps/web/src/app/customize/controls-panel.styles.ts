@@ -151,4 +151,31 @@ export const styles = stylex.create({
   hexField: {
     width: 84,
   },
+  tileAction: {
+    display: 'inline-flex',
+    marginInlineStart: 'auto',
+  },
+  // The sidebar groups the chart tiles under a heading. The dock is one row,
+  // where the tile labels carry the grouping.
+  sectionLabel: {
+    display: { default: 'none', [WIDE]: 'block' },
+    marginTop: 12,
+    paddingInline: 20,
+    paddingTop: 16,
+    borderTopWidth: 1,
+    borderTopStyle: 'solid',
+    borderTopColor: 'var(--border)',
+    fontSize: 13,
+    fontWeight: 600,
+    color: 'var(--fg-base)',
+  },
+  swatchRow: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(8, 26px)',
+    gap: 4,
+  },
+  seriesSwatch: {
+    width: 26,
+    height: 26,
+  },
 });

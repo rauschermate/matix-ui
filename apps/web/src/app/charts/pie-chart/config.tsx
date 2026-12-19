@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import { PieChart } from '@matixui/charts/pie-chart';
 import type { PieFill } from '@matixui/charts/pie-chart';
 import { buildChartCode } from '@/components/charts-playground/code-gen';
@@ -26,6 +28,7 @@ export function pieControls(defaults: {
   paddingAngle: number;
 }): ControlSpec[] {
   return [
+    paletteControl,
     {
       type: 'select',
       prop: 'fill',
@@ -98,6 +101,7 @@ export function renderPie(values: ControlValues, dataset: typeof data) {
   const label = values.label as string;
   return (
     <PieChart
+      palette={values.palette as ChartPalette}
       data={dataset}
       fill={values.fill as PieFill}
       innerRadius={values.innerRadius as number}

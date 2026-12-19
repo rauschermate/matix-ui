@@ -31,6 +31,8 @@ import { PlotFrame } from '../internal/plot-frame';
 import { useCartesian } from '../internal/use-cartesian';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { paletteTheme } from '../internal/palette.styles';
+import type { ChartPaletteProps } from '../internal/palette.styles';
 import { styles as localStyles } from './area-chart.styles';
 
 /**
@@ -45,7 +47,11 @@ import { styles as localStyles } from './area-chart.styles';
 export type AreaFill = 'solid' | 'opaque' | 'gradient';
 
 export interface AreaChartProps
-  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
+  extends
+    ChartAccessibilityProps,
+    ChartFormattingProps,
+    ChartPaletteProps,
+    ResponsiveChartSizeProps {
   series: readonly ChartSeries[];
   /** Plot height in px. Default 280. */
   height?: number;
@@ -117,7 +123,15 @@ export function AreaChart(props: AreaChartProps) {
     ],
   });
   return (
-    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), props.sx)}>
+    <div
+      ref={ref}
+      {...stylex.props(
+        styles.container,
+        styles.containerHeight(height),
+        paletteTheme(props.palette, props.series.length),
+        props.sx,
+      )}
+    >
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {props.label}

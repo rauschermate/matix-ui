@@ -21,6 +21,7 @@ import * as stylex from '@stylexjs/stylex';
  */
 export const hooks: {
   iconStrokeWidth: string;
+  chartSequential: string;
   btnBackdropFilter: string;
   btnBackdropFilterHover: string;
   btnDestructiveBg: string;
@@ -112,6 +113,10 @@ export const hooks: {
 } = stylex.defineConsts({
   // ── Built-in icons ──
   iconStrokeWidth: '--mtx-icon-stroke-width',
+  // ── Charts ──
+  // The seed of the sequential chart palette. Unset, it falls back to the
+  // primary color at the chart, so a subtree theme of the primary still reaches it.
+  chartSequential: '--mtx-chart-sequential',
   // ── Button ──
   btnBackdropFilter: '--mtx-btn-backdrop-filter',
   btnBackdropFilterHover: '--mtx-btn-backdrop-filter-hover',

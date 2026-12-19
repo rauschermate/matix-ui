@@ -43,6 +43,8 @@ import { Tooltip } from '../internal/tooltip';
 import type { TooltipColorTone, TooltipRow } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { paletteTheme } from '../internal/palette.styles';
+import type { ChartPaletteProps } from '../internal/palette.styles';
 import { validateCategoricalData, validateSecondaryValues } from '../internal/validation';
 import { styles as localStyles } from './treemap.styles';
 
@@ -57,7 +59,11 @@ export interface TreemapDatum extends ChartDatum {
 }
 
 export interface TreemapProps
-  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
+  extends
+    ChartAccessibilityProps,
+    ChartFormattingProps,
+    ChartPaletteProps,
+    ResponsiveChartSizeProps {
   /** Cells. Non-positive values are skipped. */
   data: readonly TreemapDatum[];
   /** Cell paint treatment. Default `'light'`. */
@@ -127,6 +133,7 @@ export function Treemap({
   accessibleData,
   formatters,
   labels,
+  palette,
   sx,
 }: TreemapProps) {
   validateCategoricalData('Treemap', data);
@@ -151,7 +158,15 @@ export function Treemap({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+    <div
+      ref={ref}
+      {...stylex.props(
+        styles.container,
+        styles.containerHeight(height),
+        paletteTheme(palette, colorBy === 'id' ? SERIES_COUNT : 1),
+        sx,
+      )}
+    >
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
