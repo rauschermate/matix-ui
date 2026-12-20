@@ -16,6 +16,8 @@ import type {
 } from '../core/types';
 import { matrixAccessibleData, useChartAccessibility } from '../internal/accessibility';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { paletteTheme } from '../internal/palette.styles';
+import type { ChartPaletteProps } from '../internal/palette.styles';
 import { validateMatrixData } from '../internal/validation';
 import { Tooltip } from '../internal/tooltip';
 import type { TooltipRow } from '../internal/tooltip';
@@ -42,7 +44,11 @@ export interface RadarSeries {
 }
 
 export interface RadarChartProps
-  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
+  extends
+    ChartAccessibilityProps,
+    ChartFormattingProps,
+    ChartPaletteProps,
+    ResponsiveChartSizeProps {
   /** Spoke labels, one per axis. Fewer than 3 renders nothing. */
   categories: readonly string[];
   /** Series to plot; each `data` aligns index-by-index with `categories`. */
@@ -126,6 +132,7 @@ export function RadarChart({
   accessibleData,
   formatters,
   labels,
+  palette,
   sx,
 }: RadarChartProps) {
   validateMatrixData('RadarChart', categories, series);
@@ -150,7 +157,15 @@ export function RadarChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+    <div
+      ref={ref}
+      {...stylex.props(
+        styles.container,
+        styles.containerHeight(height),
+        paletteTheme(palette, series.length),
+        sx,
+      )}
+    >
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

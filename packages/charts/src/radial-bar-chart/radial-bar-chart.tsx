@@ -25,6 +25,8 @@ import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { paletteTheme } from '../internal/palette.styles';
+import type { ChartPaletteProps } from '../internal/palette.styles';
 import { validateCategoricalData } from '../internal/validation';
 import { styles as radialStyles } from './radial-bar-chart.styles';
 
@@ -33,7 +35,11 @@ import { styles as radialStyles } from './radial-bar-chart.styles';
 export type RadialBarFill = ChartFill;
 
 export interface RadialBarChartProps
-  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
+  extends
+    ChartAccessibilityProps,
+    ChartFormattingProps,
+    ChartPaletteProps,
+    ResponsiveChartSizeProps {
   /** Rings, first datum outermost. Non-positive values render only the track. */
   data: readonly ChartDatum[];
   /** Value-arc paint treatment. Default `'solid'`. */
@@ -101,6 +107,7 @@ export function RadialBarChart({
   accessibleData,
   formatters,
   labels,
+  palette,
   sx,
 }: RadialBarChartProps) {
   validateCategoricalData('RadialBarChart', data);
@@ -117,7 +124,15 @@ export function RadialBarChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+    <div
+      ref={ref}
+      {...stylex.props(
+        styles.container,
+        styles.containerHeight(height),
+        paletteTheme(palette, data.length),
+        sx,
+      )}
+    >
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

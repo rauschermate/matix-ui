@@ -517,3 +517,15 @@ describe('BarChart — value labels and bar shape', () => {
     expect(ys[1] - ys[2]).toBeCloseTo(8, 1);
   });
 });
+
+describe('BarChart — palette', () => {
+  it('adds a palette class to the root only for the sequential palette', () => {
+    const categorical = render(<BarChart categories={categories} series={seriesTwo} />);
+    const sequential = render(
+      <BarChart categories={categories} series={seriesTwo} palette="sequential" />,
+    );
+    const rootClasses = (r: { container: Element }) =>
+      (r.container.firstElementChild?.className ?? '').split(' ').filter(Boolean);
+    expect(rootClasses(sequential).length).toBeGreaterThan(rootClasses(categorical).length);
+  });
+});

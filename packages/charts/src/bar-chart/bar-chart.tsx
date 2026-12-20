@@ -25,6 +25,8 @@ import type { PlotRect } from '../internal/layout';
 import { XAxis, YAxis, Grid } from '../internal/axes';
 import type { TickLabel } from '../internal/axes';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { paletteTheme } from '../internal/palette.styles';
+import type { ChartPaletteProps } from '../internal/palette.styles';
 import { validateMatrixData } from '../internal/validation';
 import { useHoverIndex } from '../internal/use-hover-index';
 import { Tooltip } from '../internal/tooltip';
@@ -64,7 +66,11 @@ export interface BarSeries {
 export type BarFill = ChartFill;
 
 export interface BarChartProps
-  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
+  extends
+    ChartAccessibilityProps,
+    ChartFormattingProps,
+    ChartPaletteProps,
+    ResponsiveChartSizeProps {
   categories: readonly string[];
   series: readonly BarSeries[];
   /** Bar paint treatment. Default `'solid'`. */
@@ -185,6 +191,7 @@ export function BarChart({
   accessibleData,
   formatters,
   labels,
+  palette,
   sx,
 }: BarChartProps) {
   validateMatrixData('BarChart', categories, series);
@@ -209,7 +216,15 @@ export function BarChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+    <div
+      ref={ref}
+      {...stylex.props(
+        styles.container,
+        styles.containerHeight(height),
+        paletteTheme(palette, series.length),
+        sx,
+      )}
+    >
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}

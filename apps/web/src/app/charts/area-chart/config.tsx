@@ -1,5 +1,7 @@
 'use client';
 
+import type { ChartPalette } from '@matixui/charts';
+import { paletteControl } from '@/components/charts-playground/palette-control';
 import type { AreaFill } from '@matixui/charts/area-chart';
 import { AreaChart } from '@matixui/charts/area-chart';
 import type { CurveType } from '@matixui/charts';
@@ -46,6 +48,7 @@ const series = [
 ];
 
 const controls: ControlSpec[] = [
+  paletteControl,
   {
     type: 'select',
     prop: 'fill',
@@ -68,6 +71,7 @@ function renderChart(values: ControlValues) {
   const label = values.label as string;
   return (
     <AreaChart
+      palette={values.palette as ChartPalette}
       series={series}
       fill={values.fill as AreaFill}
       curve={values.curve as CurveType}

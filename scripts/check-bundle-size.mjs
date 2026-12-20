@@ -84,7 +84,9 @@ const CHART_MARGINAL_BUDGET = 5 * 1024;
 // 37 KB. That is toolchain output, not new product code.
 // Translatable table and legend labels in every chart add 0.41 KB on top
 // (36.79 -> 37.20 KB) and move it to 37.5 KB.
-const CHARTS_TOTAL_BUDGET = 37.5 * 1024;
+// The `palette` prop (eight sequential themes and the root class in every
+// chart) adds 0.39 KB (37.11 -> 37.50 KB) and moves it to 38 KB.
+const CHARTS_TOTAL_BUDGET = 38 * 1024;
 
 const IMPORT_RE = /(?:from|import)\s*\(?\s*["']([^"']+)["']\s*\)?/g;
 

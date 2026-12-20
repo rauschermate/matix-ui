@@ -26,6 +26,13 @@ const revenueSeries = [
   { id: 'referral', label: 'Referral', data: [6_400, 7_900, 7_100, 9_600, 11_200] },
 ];
 
+const tierSeries = [
+  { id: 'free', label: 'Free', data: [420, 460, 510, 540, 600] },
+  { id: 'starter', label: 'Starter', data: [180, 210, 230, 260, 290] },
+  { id: 'pro', label: 'Pro', data: [90, 110, 120, 150, 170] },
+  { id: 'enterprise', label: 'Enterprise', data: [20, 24, 30, 34, 41] },
+];
+
 const revenueFormatters = {
   value: (value: number) =>
     value === 0 ? '$0' : `$${(value / 1000).toFixed(1).replace(/\.0$/, '')}k`,
@@ -163,7 +170,7 @@ export function ComponentPreview() {
 
       {/* Chart */}
       <section className="customize-preview-section">
-        <h3>Chart</h3>
+        <h3>Charts</h3>
         <Card>
           <Card.Header>
             <Card.Title>Revenue by channel</Card.Title>
@@ -175,6 +182,23 @@ export function ComponentPreview() {
               series={revenueSeries}
               formatters={revenueFormatters}
               label="Revenue by channel"
+            />
+          </Card.Body>
+        </Card>
+        <Card sx={previewSx.stackedCard}>
+          <Card.Header>
+            <Card.Title>Signups by plan</Card.Title>
+            <Card.Description>
+              The plans have an order, so the chart uses the sequential palette.
+            </Card.Description>
+          </Card.Header>
+          <Card.Body>
+            <BarChart
+              categories={revenueCategories}
+              series={tierSeries}
+              palette="sequential"
+              stacked
+              label="Signups by plan"
             />
           </Card.Body>
         </Card>

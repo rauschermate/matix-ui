@@ -29,6 +29,8 @@ import { PlotFrame } from '../internal/plot-frame';
 import { Tooltip } from '../internal/tooltip';
 import { useHoverTarget } from '../internal/use-hover-index';
 import { useMeasuredWidth } from '../internal/use-measure';
+import { paletteTheme } from '../internal/palette.styles';
+import type { ChartPaletteProps } from '../internal/palette.styles';
 import { validateCategoricalData } from '../internal/validation';
 import { styles as localStyles } from './funnel-chart.styles';
 
@@ -37,7 +39,11 @@ import { styles as localStyles } from './funnel-chart.styles';
 export type FunnelFill = ChartFill;
 
 export interface FunnelChartProps
-  extends ChartAccessibilityProps, ChartFormattingProps, ResponsiveChartSizeProps {
+  extends
+    ChartAccessibilityProps,
+    ChartFormattingProps,
+    ChartPaletteProps,
+    ResponsiveChartSizeProps {
   /**
    * Stages, rendered top to bottom in the given order — callers order their
    * own funnel, this component never re-sorts. Non-positive or non-finite
@@ -102,6 +108,7 @@ export function FunnelChart({
   accessibleData,
   formatters,
   labels,
+  palette,
   sx,
 }: FunnelChartProps) {
   validateCategoricalData('FunnelChart', data);
@@ -118,7 +125,15 @@ export function FunnelChart({
   });
 
   return (
-    <div ref={ref} {...stylex.props(styles.container, styles.containerHeight(height), sx)}>
+    <div
+      ref={ref}
+      {...stylex.props(
+        styles.container,
+        styles.containerHeight(height),
+        paletteTheme(palette, data.length),
+        sx,
+      )}
+    >
       {accessibility.hasVisibleTitle && (
         <div id={accessibility.titleId} {...stylex.props(styles.title)}>
           {label}
