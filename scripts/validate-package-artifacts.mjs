@@ -191,7 +191,8 @@ for (const packageName of packageNames) {
   assert(css.includes(':root'), `${manifest.name} CSS is missing token variables`);
   assert(ownCss.length > 1_000, `${manifest.name} CSS is unexpectedly small`);
   if (packageName !== 'tokens') {
-    assert(!ownCss.includes(':root'), `${manifest.name} CSS repeats the token variables`);
+    // `createTheme` emits `.x.x:root` selectors. Only a bare `:root` rule repeats the tokens.
+    assert(!/(^|[\s,}]):root\b/.test(ownCss), `${manifest.name} CSS repeats the token variables`);
     assert(
       !/^\.x[0-9a-z]+:not\(#/m.test(ownCss),
       `${manifest.name} CSS ships atomic classes with the app's \`x\` prefix`,
@@ -234,9 +235,16 @@ for (const packageName of packageNames) {
     const js = readFileSync(file, 'utf8');
     assert(!compilerCall.test(js), `${file} contains uncompiled StyleX`);
     const compiled = [...compiledClassNames(js)];
+    // The build keeps theme names, because app code computes them itself.
+    const themeNames = new Set(
+      [...js.matchAll(/\{(x[0-9a-z]+):`(x[0-9a-z]+) \1`/g)].flatMap(([, group, theme]) => [
+        group,
+        theme,
+      ]),
+    );
     if (packageName !== 'tokens') {
       assert.deepEqual(
-        compiled.filter((name) => name.startsWith('x')),
+        compiled.filter((name) => name.startsWith('x') && !themeNames.has(name)),
         [],
         `${path.relative(repoRoot, file)} uses atomic classes with the app's \`x\` prefix`,
       );
