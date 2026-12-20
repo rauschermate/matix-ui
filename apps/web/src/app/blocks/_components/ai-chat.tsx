@@ -667,7 +667,7 @@ function AssistantTurn({
       {run.phase === 'done' && (
         <Message.Footer>
           <Message.Actions>
-            <Message.CopyAction />
+            <Message.CopyButton />
             <Message.Action label="Retry" disabled={busy} onClick={onRetry}>
               <RotateCcw size="1em" aria-hidden="true" />
             </Message.Action>

@@ -49,7 +49,7 @@ export const MessageActionsCode = `const [rating, setRating] = useState<'up' | '
   </Message.Content>
   <Message.Footer>
     <Message.Actions>
-      <Message.CopyAction value={answer} />
+      <Message.CopyButton value={answer} />
       <Message.Action label="Retry" onClick={retry}>
         <RotateCcw size="1em" aria-hidden="true" />
       </Message.Action>
@@ -76,7 +76,7 @@ export const MessageRevealCode = `<Message.Root>
   <Message.Content>…</Message.Content>
   <Message.Footer>
     <Message.Actions reveal="hover">
-      <Message.CopyAction />
+      <Message.CopyButton />
       <Message.Action label="Retry">
         <RotateCcw size="1em" aria-hidden="true" />
       </Message.Action>

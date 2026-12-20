@@ -158,7 +158,7 @@ function Turn({
       {message.role === 'assistant' && done && (
         <Message.Footer>
           <Message.Actions>
-            <Message.CopyAction />
+            <Message.CopyButton />
             <Message.Action label="Retry" onClick={onRetry}>
               <RotateCcw size="1em" aria-hidden="true" />
             </Message.Action>

@@ -108,7 +108,7 @@ export function AssistantTurn({ text }: { text: string }) {
       </Message.Content>
       <Message.Footer>
         <Message.Actions>
-          <Message.CopyAction value={text} />
+          <Message.CopyButton value={text} />
         </Message.Actions>
       </Message.Footer>
     </Message.Root>
@@ -116,7 +116,7 @@ export function AssistantTurn({ text }: { text: string }) {
 }
 ```
 
-The `components` map is optional. Without it, a code block is a plain `pre`, and the prose styles give it a border and a scroll. To color the code, highlight it in `Pre` as the [Code Block](/docs/code-block) page shows. Pass the markdown source to `Message.CopyAction` as `value`, so a copy keeps the markdown.
+The `components` map is optional. Without it, a code block is a plain `pre`, and the prose styles give it a border and a scroll. To color the code, highlight it in `Pre` as the [Code Block](/docs/code-block) page shows. Pass the markdown source to `Message.CopyButton` as `value`, so a copy keeps the markdown.
 
 ## Actions
 
@@ -124,7 +124,7 @@ The `components` map is optional. Without it, a code block is a plain `pre`, and
 
 `Message.Actions` is a row of `Message.Action` buttons. Each action is a small ghost `IconButton` with a `Tooltip`. Its `label` is the accessible name and the tooltip text. Inside one row, the tooltips share a delay: after the first one shows, the next one opens at once.
 
-Give an action `pressed` or `defaultPressed` to make it a toggle button with `aria-pressed`, for example for a rating. `Message.CopyAction` copies a text and shows a check for 2 seconds. Without `value`, it copies the text of its `Message.Content`.
+Give an action `pressed` or `defaultPressed` to make it a toggle button with `aria-pressed`, for example for a rating. `Message.CopyButton` copies a text and shows a check for 2 seconds. Without `value`, it copies the text of its `Message.Content`.
 
 ```tsx live=actions
 const [rating, setRating] = useState<'up' | 'down' | null>(null);
@@ -135,7 +135,7 @@ const [rating, setRating] = useState<'up' | 'down' | null>(null);
   </Message.Content>
   <Message.Footer>
     <Message.Actions>
-      <Message.CopyAction value={answer} />
+      <Message.CopyButton value={answer} />
       <Message.Action label="Retry" onClick={retry}>
         <RotateCcw size="1em" aria-hidden="true" />
       </Message.Action>
@@ -168,7 +168,7 @@ const [rating, setRating] = useState<'up' | 'down' | null>(null);
   <Message.Content>…</Message.Content>
   <Message.Footer>
     <Message.Actions reveal="hover">
-      <Message.CopyAction />
+      <Message.CopyButton />
       <Message.Action label="Retry">
         <RotateCcw size="1em" aria-hidden="true" />
       </Message.Action>
@@ -271,9 +271,9 @@ All parts use logical properties. In a right-to-left page, the bubble and the av
 | `Message.Action`     | `defaultPressed`  | `boolean`                                  | —             | Makes a toggle with `aria-pressed` (uncontrolled)                     |
 | `Message.Action`     | `onPressedChange` | `(pressed: boolean, details) => void`      | —             | Called when a toggle changes                                          |
 | `Message.Action`     | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
-| `Message.CopyAction` | `value`           | `string`                                   | —             | The text to copy. Without it, the text of `Message.Content`           |
-| `Message.CopyAction` | `labels`          | `{ copy?: string; copied?: string }`       | —             | Accessible name, and the text after a copy. Default "Copy", "Copied"  |
-| `Message.CopyAction` | `icons`           | `{ copy?: ReactNode; copied?: ReactNode }` | —             | Replaces the built-in icons                                           |
-| `Message.CopyAction` | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
+| `Message.CopyButton` | `value`           | `string`                                   | —             | The text to copy. Without it, the text of `Message.Content`           |
+| `Message.CopyButton` | `labels`          | `{ copy?: string; copied?: string }`       | —             | Accessible name, and the text after a copy. Default "Copy", "Copied"  |
+| `Message.CopyButton` | `icons`           | `{ copy?: ReactNode; copied?: ReactNode }` | —             | Replaces the built-in icons                                           |
+| `Message.CopyButton` | `sx`              | `StyleXStyles`                             | —             | StyleX style override                                                 |
 
-Each part forwards all other props to its element. `Message.Action` and `Message.CopyAction` forward them to the `IconButton`.
+Each part forwards all other props to its element. `Message.Action` and `Message.CopyButton` forward them to the `IconButton`.

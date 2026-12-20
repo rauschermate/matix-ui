@@ -331,7 +331,7 @@ function Assistant() {
           <Message.Content>{ANSWER}</Message.Content>
           <Message.Footer>
             <Message.Actions>
-              <Message.CopyAction value={ANSWER} />
+              <Message.CopyButton value={ANSWER} />
               <Message.Action label="Retry">
                 <RotateCcw size="1em" aria-hidden="true" />
               </Message.Action>

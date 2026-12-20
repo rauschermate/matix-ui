@@ -23,7 +23,7 @@ function Turn({ from = 'assistant' }: { from?: 'user' | 'assistant' }) {
       </Message.Content>
       <Message.Footer>
         <Message.Actions>
-          <Message.CopyAction />
+          <Message.CopyButton />
           <Message.Action label="Retry">
             <Icon />
           </Message.Action>
@@ -271,9 +271,9 @@ describe('Message', () => {
     });
   });
 
-  describe('CopyAction', () => {
+  describe('CopyButton', () => {
     it('copies `value` when given', async () => {
-      const { user } = render(<Message.CopyAction value="**raw** markdown" />);
+      const { user } = render(<Message.CopyButton value="**raw** markdown" />);
       await user.click(screen.getByRole('button', { name: 'Copy' }));
       expect(await navigator.clipboard.readText()).toBe('**raw** markdown');
     });
@@ -300,7 +300,7 @@ describe('Message', () => {
     it('shows "Copied" in the tooltip after a copy from the keyboard', async () => {
       const { user } = render(
         <Message.Actions>
-          <Message.CopyAction value="x" />
+          <Message.CopyButton value="x" />
         </Message.Actions>,
       );
       await user.tab();
@@ -311,7 +311,7 @@ describe('Message', () => {
 
     it('takes labels and icons', async () => {
       const { user } = render(
-        <Message.CopyAction
+        <Message.CopyButton
           value="x"
           labels={{ copy: 'Copier', copied: 'Copié' }}
           icons={{ copy: <svg data-testid="copy" />, copied: <svg data-testid="copied" /> }}
@@ -325,14 +325,14 @@ describe('Message', () => {
 
     it('skips the copy when onClick prevents the default', async () => {
       const { user } = render(
-        <Message.CopyAction value="x" onClick={(event) => event.preventDefault()} />,
+        <Message.CopyButton value="x" onClick={(event) => event.preventDefault()} />,
       );
       await user.click(screen.getByRole('button', { name: 'Copy' }));
       expect(screen.getByRole('status')).toHaveTextContent('');
     });
 
     it('does not throw when the clipboard rejects', async () => {
-      const { user } = render(<Message.CopyAction value="x" />);
+      const { user } = render(<Message.CopyButton value="x" />);
       vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('denied'));
       await user.click(screen.getByRole('button', { name: 'Copy' }));
       expect(screen.getByRole('status')).toHaveTextContent('');
@@ -433,7 +433,7 @@ describe('Message', () => {
             <Message.Action label="Good" defaultPressed sx={probe.accent} {...cls('toggle')}>
               <Icon />
             </Message.Action>
-            <Message.CopyAction value="x" sx={probe.accent} {...cls('copy')} />
+            <Message.CopyButton value="x" sx={probe.accent} {...cls('copy')} />
           </Message.Actions>
         </Message.Footer>
       </Message.Root>,

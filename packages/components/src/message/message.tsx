@@ -6,7 +6,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import type { ComponentProps, HTMLAttributes, ReactNode } from 'react';
 import { Avatar } from '../avatar/avatar';
 import { styles as hidden } from '../visually-hidden/visually-hidden.styles';
-import { MessageAction, MessageActions, MessageCopyAction } from './message-actions';
+import { MessageAction, MessageActions, MessageCopyButton } from './message-actions';
 import { prose, rootMarker, styles } from './message.styles';
 import { cx } from '../_utils/cx';
 
@@ -88,7 +88,7 @@ export const Message = {
   Footer: MessageFooter,
   Actions: MessageActions,
   Action: MessageAction,
-  CopyAction: MessageCopyAction,
+  CopyButton: MessageCopyButton,
 };
 
 export type { MessageFrom, MessageRootProps, MessageAvatarProps };

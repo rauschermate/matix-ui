@@ -234,7 +234,7 @@ export const MessageContent: typeof Message.Content = Message.Content;
 export const MessageFooter: typeof Message.Footer = Message.Footer;
 export const MessageActions: typeof Message.Actions = Message.Actions;
 export const MessageAction: typeof Message.Action = Message.Action;
-export const MessageCopyAction: typeof Message.CopyAction = Message.CopyAction;
+export const MessageCopyButton: typeof Message.CopyButton = Message.CopyButton;
 import { PromptInput } from './prompt-input/prompt-input';
 export { PromptInput };
 export type {

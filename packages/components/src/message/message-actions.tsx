@@ -37,7 +37,7 @@ interface MessageActionProps extends Omit<
   onPressedChange?: TogglePrimitive.Props['onPressedChange'];
 }
 
-interface MessageCopyActionProps extends Omit<
+interface MessageCopyButtonProps extends Omit<
   MessageActionProps,
   'label' | 'children' | 'pressed' | 'defaultPressed' | 'onPressedChange'
 > {
@@ -125,13 +125,13 @@ export function MessageAction(props: MessageActionProps) {
   return <ActionWithTooltip {...props} />;
 }
 
-export function MessageCopyAction({
+export function MessageCopyButton({
   value,
   labels,
   icons,
   onClick,
   ...props
-}: MessageCopyActionProps) {
+}: MessageCopyButtonProps) {
   const { copied, copy } = useCopy();
   const copiedLabel = labels?.copied ?? 'Copied';
 
