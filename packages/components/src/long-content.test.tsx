@@ -187,7 +187,7 @@ describe('long content', () => {
     const rules = await stylexRules(styleFile('stack-trace'));
     render(
       <StackTrace.Root trace={'Error: Message\n    at fn (/a/very/long/path.js:1:1)'} defaultOpen>
-        <StackTrace.Trigger />
+        <StackTrace.Header />
         <StackTrace.Content />
       </StackTrace.Root>,
     );

@@ -46,7 +46,7 @@ interface TerminalRootProps extends CollapsibleRootProps {
   sx?: StyleXStyles;
 }
 
-interface TerminalTriggerProps extends Omit<TraceTriggerProps, 'status' | 'labels'> {
+interface TerminalHeaderProps extends Omit<TraceTriggerProps, 'status' | 'labels'> {
   /** Replaces the status text, for example to translate it. */
   labels?: TerminalLabels;
   /** Replaces the default icon for each status. Size it to `1em`. */
@@ -151,13 +151,7 @@ function TerminalRoot({
 
 // Trace reads the status text before the command, so the visible copy in
 // Terminal.Status is hidden from assistive technology.
-function TerminalTrigger({
-  labels,
-  icon,
-  sx: overrideSx,
-  children,
-  ...props
-}: TerminalTriggerProps) {
+function TerminalHeader({ labels, icon, sx: overrideSx, children, ...props }: TerminalHeaderProps) {
   const state = useContext(TerminalContext);
   const { status } = state;
   const text = statusText(status, state.code, labels);
@@ -251,7 +245,7 @@ function TerminalContent({
 
 export const Terminal = {
   Root: TerminalRoot,
-  Trigger: TerminalTrigger,
+  Header: TerminalHeader,
   Title: TerminalTitle,
   Status: TerminalStatus,
   Actions: TerminalActions,
@@ -262,7 +256,7 @@ export const Terminal = {
 export type {
   TerminalLabels,
   TerminalRootProps,
-  TerminalTriggerProps,
+  TerminalHeaderProps,
   TerminalTitleProps,
   TerminalContentProps,
 };

@@ -13,7 +13,7 @@ import { StackTrace } from '@matixui/components/stack-trace';
 
 ## Usage
 
-Pass the stack as text, for example `error.stack`. The trigger shows the type and the message on an error line. The panel lists the frames. Select a file path to call `onFilePathClick`.
+Pass the stack as text, for example `error.stack`. The header shows the type and the message on an error line. The panel lists the frames. Select a file path to call `onFilePathClick`.
 
 ```tsx live=default
 <StackTrace.Root
@@ -21,7 +21,7 @@ Pass the stack as text, for example `error.stack`. The trigger shows the type an
   defaultOpen
   onFilePathClick={(path, line, column) => openInEditor(path, line, column)}
 >
-  <StackTrace.Trigger />
+  <StackTrace.Header />
   <StackTrace.CopyButton />
   <StackTrace.Content />
 </StackTrace.Root>
@@ -31,12 +31,12 @@ Pass the stack as text, for example `error.stack`. The trigger shows the type an
 
 ```tsx
 <StackTrace.Root trace={trace}>
-  <StackTrace.Trigger>
+  <StackTrace.Header>
     <StackTrace.Error>
       <StackTrace.ErrorType />
       <StackTrace.ErrorMessage />
     </StackTrace.Error>
-  </StackTrace.Trigger>
+  </StackTrace.Header>
   <StackTrace.CopyButton />
   <StackTrace.Content>
     <StackTrace.Frames />
@@ -45,9 +45,9 @@ Pass the stack as text, for example `error.stack`. The trigger shows the type an
 ```
 
 - `StackTrace.Root` parses the trace and holds the open state. The panel is closed by default.
-- `StackTrace.Trigger` is a `Trace.Trigger` with the `error` status. Without children, it shows `StackTrace.Error`.
+- `StackTrace.Header` is a `Trace.Trigger` with the `error` status. Without children, it shows `StackTrace.Error`.
 - `StackTrace.Error` shows the type, a colon, and the message. `StackTrace.ErrorType` and `StackTrace.ErrorMessage` let you build your own order.
-- `StackTrace.CopyButton` copies the trace as you passed it. It sits at the end of the trigger row, as a sibling of the trigger.
+- `StackTrace.CopyButton` copies the trace as you passed it. It sits at the end of the header row, as a sibling of the header.
 - `StackTrace.Content` is the panel. Without children, it shows `StackTrace.Frames`.
 
 ## Frames
@@ -76,7 +76,7 @@ It also reads the `fn@file:line:column` lines of Firefox and Safari. Firefox and
 
 ```tsx live=browser
 <StackTrace.Root trace={trace} defaultOpen>
-  <StackTrace.Trigger />
+  <StackTrace.Header />
   <StackTrace.CopyButton />
   <StackTrace.Content />
 </StackTrace.Root>
@@ -90,7 +90,7 @@ The lines before the first frame are the message, so a message can have several 
 
 ## Accessibility
 
-- `StackTrace.Trigger` is a button with `aria-expanded`. Its name is the type and the message, for example "TypeError: x is not a function". `Enter` and `Space` open and close the panel.
+- `StackTrace.Header` is a button with `aria-expanded`. Its name is the type and the message, for example "TypeError: x is not a function". `Enter` and `Space` open and close the panel.
 - The frames are an ordered list. A collapsed run is a button with `aria-expanded`.
 - Each file path button is named by its path. `Tab` moves through them, and `Enter` opens one.
 - The dim color of an internal frame keeps the AA contrast of muted text.
@@ -105,9 +105,9 @@ The lines before the first frame are the message, so a message can have several 
 | `StackTrace.Root`         | `open`             | `boolean`                                | —                    | Open state (controlled)                               |
 | `StackTrace.Root`         | `onOpenChange`     | `(open: boolean) => void`                | —                    | Called when the open state changes                    |
 | `StackTrace.Root`         | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
-| `StackTrace.Trigger`      | `icon`             | `ReactNode`                              | —                    | Replaces the default error icon                       |
-| `StackTrace.Trigger`      | `children`         | `ReactNode`                              | `<StackTrace.Error>` | The text of the error line                            |
-| `StackTrace.Trigger`      | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
+| `StackTrace.Header`       | `icon`             | `ReactNode`                              | —                    | Replaces the default error icon                       |
+| `StackTrace.Header`       | `children`         | `ReactNode`                              | `<StackTrace.Error>` | The text of the error line                            |
+| `StackTrace.Header`       | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
 | `StackTrace.Error`        | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
 | `StackTrace.ErrorType`    | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
 | `StackTrace.ErrorMessage` | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
@@ -118,4 +118,4 @@ The lines before the first frame are the message, so a message can have several 
 | `StackTrace.Frames`       | `labels`           | `{ internalFrames?: (count) => string }` | —                    | Replaces the text of a collapsed run                  |
 | `StackTrace.Frames`       | `sx`               | `StyleXStyles`                           | —                    | StyleX style override                                 |
 
-Each part forwards all other props to its element. `StackTrace.Root`, `StackTrace.Trigger`, and `StackTrace.Content` forward them to the `Collapsible` parts.
+Each part forwards all other props to its element. `StackTrace.Root`, `StackTrace.Header`, and `StackTrace.Content` forward them to the `Collapsible` parts.

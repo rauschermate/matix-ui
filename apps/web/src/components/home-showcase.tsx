@@ -375,17 +375,17 @@ function AgentRun() {
           </Task.Content>
         </Task.Root>
         <Tool.Root state="output-available" defaultOpen={false}>
-          <Tool.Trigger name="edit_file" title="Edited client.ts" />
+          <Tool.Header name="edit_file" title="Edited client.ts" />
           <Tool.Content>
             <Tool.Input input={{ path: 'src/api/client.ts', lines: '+18 −4' }} />
             <Tool.Output output="Saved." />
           </Tool.Content>
         </Tool.Root>
         <Terminal.Root output={TEST_OUTPUT} streaming>
-          <Terminal.Trigger>
+          <Terminal.Header>
             <Terminal.Title>bun test</Terminal.Title>
             <Terminal.Status />
-          </Terminal.Trigger>
+          </Terminal.Header>
           <Terminal.Content />
         </Terminal.Root>
       </Card.Body>

@@ -8,14 +8,14 @@ describe('ChainOfThought SSR benchmark', () => {
       bench('render a closed chain of thought to HTML', () => {
         renderToStaticMarkup(
           <ChainOfThought.Root>
-            <ChainOfThought.Trigger status="done">Researched in 3 steps</ChainOfThought.Trigger>
+            <ChainOfThought.Header status="done">Researched in 3 steps</ChainOfThought.Header>
           </ChainOfThought.Root>,
         );
       }),
       bench('render an open chain of thought with search results to HTML', () => {
         renderToStaticMarkup(
           <ChainOfThought.Root defaultOpen>
-            <ChainOfThought.Trigger status="running">Researching</ChainOfThought.Trigger>
+            <ChainOfThought.Header status="running">Researching</ChainOfThought.Header>
             <ChainOfThought.Content>
               <ChainOfThought.Step status="done" label="Searched the web">
                 <ChainOfThought.SearchResults>

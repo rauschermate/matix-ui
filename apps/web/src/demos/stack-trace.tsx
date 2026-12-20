@@ -28,7 +28,7 @@ export function StackTraceDefault() {
         defaultOpen
         onFilePathClick={(path, line, column) => setOpened(`${path}:${line}:${column}`)}
       >
-        <StackTrace.Trigger />
+        <StackTrace.Header />
         <StackTrace.CopyButton />
         <StackTrace.Content />
       </StackTrace.Root>
@@ -49,7 +49,7 @@ export function StackTraceBrowser() {
   return (
     <div {...stylex.props(frame)}>
       <StackTrace.Root trace={BROWSER_TRACE} defaultOpen>
-        <StackTrace.Trigger />
+        <StackTrace.Header />
         <StackTrace.CopyButton />
         <StackTrace.Content />
       </StackTrace.Root>

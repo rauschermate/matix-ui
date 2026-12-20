@@ -13,11 +13,11 @@ import { ChainOfThought } from '@matixui/components/chain-of-thought';
 
 ## Usage
 
-Put the summary in `ChainOfThought.Trigger` and one `ChainOfThought.Step` for each step. Change `status` as the work moves on. The demo moves to the next step every 2 seconds.
+Put the summary in `ChainOfThought.Header` and one `ChainOfThought.Step` for each step. Change `status` as the work moves on. The demo moves to the next step every 2 seconds.
 
 ```tsx live=default
 <ChainOfThought.Root defaultOpen>
-  <ChainOfThought.Trigger status="running">Researching the Gulf Stream</ChainOfThought.Trigger>
+  <ChainOfThought.Header status="running">Researching the Gulf Stream</ChainOfThought.Header>
   <ChainOfThought.Content>
     <ChainOfThought.Step status="done" label="Searched the web" description="Found 4 results">
       <ChainOfThought.SearchResults>
@@ -34,7 +34,7 @@ Put the summary in `ChainOfThought.Trigger` and one `ChainOfThought.Step` for ea
 
 ```tsx
 <ChainOfThought.Root>
-  <ChainOfThought.Trigger />
+  <ChainOfThought.Header />
   <ChainOfThought.Content>
     <ChainOfThought.Step>
       <ChainOfThought.SearchResults>
@@ -46,20 +46,20 @@ Put the summary in `ChainOfThought.Trigger` and one `ChainOfThought.Step` for ea
 ```
 
 - `ChainOfThought.Root` holds the open state.
-- `ChainOfThought.Trigger` is the summary row. It opens and closes the panel.
+- `ChainOfThought.Header` is the summary row. It opens and closes the panel.
 - `ChainOfThought.Content` is the list of steps.
 - `ChainOfThought.Step` is one step: an icon, a `label`, an optional `description`, and block content under them.
 - `ChainOfThought.SearchResults` is a row of results that wraps. Each `ChainOfThought.SearchResult` is a [Badge](/docs/badge).
 
-Chain of Thought builds on [Trace](/docs/trace): the trigger is a `Trace.Trigger`, each step is a `Trace.Line`, and the children of a step go in a `Trace.Body`.
+Chain of Thought builds on [Trace](/docs/trace): the header is a `Trace.Trigger`, each step is a `Trace.Line`, and the children of a step go in a `Trace.Body`.
 
 ## Step Status
 
-`status` takes the Trace statuses: `pending`, `running`, `done`, `error`, or `skipped`. A pending step is dim, a running step turns and shimmers, and a done step shows a check. A step without `status` is neutral. The trigger takes the same statuses, so the summary can shimmer while the work runs.
+`status` takes the Trace statuses: `pending`, `running`, `done`, `error`, or `skipped`. A pending step is dim, a running step turns and shimmers, and a done step shows a check. A step without `status` is neutral. The header takes the same statuses, so the summary can shimmer while the work runs.
 
 ```tsx live=summary
 <ChainOfThought.Root>
-  <ChainOfThought.Trigger status="done">Researched in 3 steps</ChainOfThought.Trigger>
+  <ChainOfThought.Header status="done">Researched in 3 steps</ChainOfThought.Header>
   <ChainOfThought.Content>
     <ChainOfThought.Step status="done" label="Searched the web" />…
   </ChainOfThought.Content>
@@ -72,7 +72,7 @@ Put `ChainOfThought.SearchResults` in a step. A result with `href` is a link tha
 
 ## Custom Icon
 
-`icon` on a step or on the trigger replaces the default icon for each status. The icon takes the status color. Size it to `1em`.
+`icon` on a step or on the header replaces the default icon for each status. The icon takes the status color. Size it to `1em`.
 
 ```tsx live=custom-icon
 <ChainOfThought.Step
@@ -88,20 +88,20 @@ Put `ChainOfThought.SearchResults` in a step. A result with `href` is a link tha
 
 ## Accessibility
 
-- `ChainOfThought.Trigger` is a button with `aria-expanded`.
+- `ChainOfThought.Header` is a button with `aria-expanded`.
 - `ChainOfThought.Content` has `role="list"`, and each step has `role="listitem"`. A screen reader announces the number of steps.
-- Each step and a trigger with `status` start with hidden text, for example "Done,". Set `labels` to translate it: `labels={{ pending: '…', running: '…', done: '…' }}`.
+- Each step and a header with `status` start with hidden text, for example "Done,". Set `labels` to translate it: `labels={{ pending: '…', running: '…', done: '…' }}`.
 - A search result link has hidden text: "(opens in a new tab)". Set `labels={{ newTab: '…' }}` to translate it.
 - The icons are hidden from assistive technology.
 - If the user prefers reduced motion, the titles do not shimmer, and the panel opens and closes with no transition.
 
 ## Keyboard
 
-| Key     | Action                                               |
-| ------- | ---------------------------------------------------- |
-| `Tab`   | Moves focus to the trigger, then to each result link |
-| `Enter` | Opens or closes the panel, or opens the link         |
-| `Space` | Opens or closes the panel                            |
+| Key     | Action                                              |
+| ------- | --------------------------------------------------- |
+| `Tab`   | Moves focus to the header, then to each result link |
+| `Enter` | Opens or closes the panel, or opens the link        |
+| `Space` | Opens or closes the panel                           |
 
 ## API Reference
 
@@ -111,11 +111,11 @@ Put `ChainOfThought.SearchResults` in a step. A result with `href` is a link tha
 | `ChainOfThought.Root`          | `open`         | `boolean`                                           | —                    | Open state (controlled)                                |
 | `ChainOfThought.Root`          | `onOpenChange` | `(open: boolean) => void`                           | —                    | Called when the open state changes                     |
 | `ChainOfThought.Root`          | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
-| `ChainOfThought.Trigger`       | `status`       | `TraceStatus`                                       | —                    | The state of the work. Without it, the row is neutral  |
-| `ChainOfThought.Trigger`       | `labels`       | `Partial<Record<ChainOfThoughtStepStatus, string>>` | —                    | Replaces the status text that screen readers announce  |
-| `ChainOfThought.Trigger`       | `icon`         | `ReactNode`                                         | —                    | A custom icon in place of the default icon             |
-| `ChainOfThought.Trigger`       | `children`     | `ReactNode`                                         | `'Chain of thought'` | The summary                                            |
-| `ChainOfThought.Trigger`       | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
+| `ChainOfThought.Header`        | `status`       | `TraceStatus`                                       | —                    | The state of the work. Without it, the row is neutral  |
+| `ChainOfThought.Header`        | `labels`       | `Partial<Record<ChainOfThoughtStepStatus, string>>` | —                    | Replaces the status text that screen readers announce  |
+| `ChainOfThought.Header`        | `icon`         | `ReactNode`                                         | —                    | A custom icon in place of the default icon             |
+| `ChainOfThought.Header`        | `children`     | `ReactNode`                                         | `'Chain of thought'` | The summary                                            |
+| `ChainOfThought.Header`        | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
 | `ChainOfThought.Content`       | `keepMounted`  | `boolean`                                           | `false`              | Keeps the steps in the DOM while the panel is closed   |
 | `ChainOfThought.Content`       | `sx`           | `StyleXStyles`                                      | —                    | StyleX style override                                  |
 | `ChainOfThought.Step`          | `label`        | `ReactNode`                                         | —                    | What the step does (required)                          |

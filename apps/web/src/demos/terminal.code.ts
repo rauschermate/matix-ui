@@ -1,10 +1,10 @@
 export const TerminalDefaultCode = `import { Terminal } from '@matixui/components/terminal';
 
 <Terminal.Root output={output} streaming={streaming} exitCode={exitCode}>
-  <Terminal.Trigger>
+  <Terminal.Header>
     <Terminal.Title>bun test</Terminal.Title>
     <Terminal.Status />
-  </Terminal.Trigger>
+  </Terminal.Header>
   <Terminal.Actions>
     <Terminal.CopyButton />
   </Terminal.Actions>
@@ -12,10 +12,10 @@ export const TerminalDefaultCode = `import { Terminal } from '@matixui/component
 </Terminal.Root>`;
 
 export const TerminalErrorCode = `<Terminal.Root output={output} exitCode={2}>
-  <Terminal.Trigger>
+  <Terminal.Header>
     <Terminal.Title>bun run build</Terminal.Title>
     <Terminal.Status />
-  </Terminal.Trigger>
+  </Terminal.Header>
   <Terminal.Actions>
     <Terminal.CopyButton />
   </Terminal.Actions>
@@ -23,10 +23,10 @@ export const TerminalErrorCode = `<Terminal.Root output={output} exitCode={2}>
 </Terminal.Root>`;
 
 export const TerminalLongCode = `<Terminal.Root output={output} exitCode={0}>
-  <Terminal.Trigger>
+  <Terminal.Header>
     <Terminal.Title>bun install</Terminal.Title>
     <Terminal.Status />
-  </Terminal.Trigger>
+  </Terminal.Header>
   <Terminal.Actions>
     <Terminal.CopyButton />
   </Terminal.Actions>

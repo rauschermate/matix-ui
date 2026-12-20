@@ -23,7 +23,7 @@ function WeatherTool({
 }) {
   return (
     <Tool.Root state={state} defaultOpen={defaultOpen}>
-      <Tool.Trigger name="get_weather" />
+      <Tool.Header name="get_weather" />
       <Tool.Content>
         <Tool.Input input={INPUT} />
         <Tool.Output output={output} errorText="The weather service did not answer." />
@@ -32,7 +32,7 @@ function WeatherTool({
   );
 }
 
-describe('Tool trigger', () => {
+describe('Tool header', () => {
   const cases: [ToolState, string, string][] = [
     ['input-streaming', 'Preparing', 'running'],
     ['input-available', 'Running', 'running'],
@@ -58,7 +58,7 @@ describe('Tool trigger', () => {
   it('replaces the state text with `labels`', () => {
     render(
       <Tool.Root state="output-available">
-        <Tool.Trigger name="get_weather" labels={{ 'output-available': 'Fertig' }} />
+        <Tool.Header name="get_weather" labels={{ 'output-available': 'Fertig' }} />
       </Tool.Root>,
     );
     expect(screen.getByRole('button', { name: /^Fertig,\s?get_weather$/ })).toBeInTheDocument();
@@ -67,7 +67,7 @@ describe('Tool trigger', () => {
   it('shows a human title in place of the name', () => {
     render(
       <Tool.Root state="input-available">
-        <Tool.Trigger name="web_search" title="Search the web" />
+        <Tool.Header name="web_search" title="Search the web" />
       </Tool.Root>,
     );
     expect(screen.getByRole('button', { name: /^Running,\s?Search the web$/ })).toBeVisible();
@@ -88,7 +88,7 @@ describe('Tool trigger', () => {
   it('renders a custom icon', () => {
     render(
       <Tool.Root state="output-available">
-        <Tool.Trigger name="get_weather" icon={<svg data-testid="icon" />} />
+        <Tool.Header name="get_weather" icon={<svg data-testid="icon" />} />
       </Tool.Root>,
     );
     expect(screen.getByTestId('icon').closest('[aria-hidden]')).toHaveAttribute(
@@ -150,7 +150,7 @@ describe('Tool open state', () => {
     const onOpenChange = vi.fn();
     render(
       <Tool.Root state="approval-requested" open={false} onOpenChange={onOpenChange}>
-        <Tool.Trigger name="get_weather" />
+        <Tool.Header name="get_weather" />
         <Tool.Content>Body</Tool.Content>
       </Tool.Root>,
     );
@@ -249,13 +249,13 @@ describe('Tool input and output', () => {
   it('reads the state of its own root when a tool is nested in the output', () => {
     render(
       <Tool.Root state="output-error" defaultOpen>
-        <Tool.Trigger name="run_agent" />
+        <Tool.Header name="run_agent" />
         <Tool.Content>
           <Tool.Output errorText="The agent stopped.">
             <span>unused</span>
           </Tool.Output>
           <Tool.Root state="output-available" defaultOpen>
-            <Tool.Trigger name="read_file" />
+            <Tool.Header name="read_file" />
             <Tool.Content>
               <Tool.Output output="file text" errorText="Not this one" />
             </Tool.Content>
@@ -367,7 +367,7 @@ describe('Tool accessibility', () => {
           <Trace.Title>Planned the trip</Trace.Title>
         </Trace.Line>
         <Tool.Root state="output-available" role="listitem">
-          <Tool.Trigger name="get_weather" />
+          <Tool.Header name="get_weather" />
         </Tool.Root>
       </Trace.Root>,
     );
@@ -380,7 +380,7 @@ describe('Tool styles', () => {
   it('applies sx to every part', () => {
     render(
       <Tool.Root state="output-error" defaultOpen sx={testSx.custom} data-testid="root">
-        <Tool.Trigger name="get_weather" sx={testSx.custom} />
+        <Tool.Header name="get_weather" sx={testSx.custom} />
         <Tool.Content sx={testSx.custom} data-testid="content">
           <Tool.Input input={INPUT} sx={testSx.custom} data-testid="input" />
           <Tool.Output errorText="Failed" sx={testSx.custom} data-testid="output" />

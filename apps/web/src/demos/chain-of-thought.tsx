@@ -48,9 +48,9 @@ export function ChainOfThoughtDefault() {
   return (
     <div {...stylex.props(frame, layout.flex, layout.col, layout.gap4)}>
       <ChainOfThought.Root defaultOpen>
-        <ChainOfThought.Trigger status={done ? 'done' : 'running'}>
+        <ChainOfThought.Header status={done ? 'done' : 'running'}>
           {done ? `Researched in ${STEPS.length} steps` : 'Researching the Gulf Stream'}
-        </ChainOfThought.Trigger>
+        </ChainOfThought.Header>
         <ChainOfThought.Content>
           {STEPS.map((item, index) => {
             const status = statusOf(index, step);
@@ -86,7 +86,7 @@ export function ChainOfThoughtSummary() {
   return (
     <div {...stylex.props(frame)}>
       <ChainOfThought.Root>
-        <ChainOfThought.Trigger status="done">Researched in 3 steps</ChainOfThought.Trigger>
+        <ChainOfThought.Header status="done">Researched in 3 steps</ChainOfThought.Header>
         <ChainOfThought.Content>
           <ChainOfThought.Step status="done" label="Searched the web" />
           <ChainOfThought.Step status="done" label="Read 4 sources" />
@@ -101,7 +101,7 @@ export function ChainOfThoughtCustomIcon() {
   return (
     <div {...stylex.props(frame)}>
       <ChainOfThought.Root defaultOpen>
-        <ChainOfThought.Trigger>Chain of thought</ChainOfThought.Trigger>
+        <ChainOfThought.Header>Chain of thought</ChainOfThought.Header>
         <ChainOfThought.Content>
           <ChainOfThought.Step
             status="done"

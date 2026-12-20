@@ -199,7 +199,7 @@ describe('Confirmation in a Tool', () => {
       const [approved, setApproved] = useState(false);
       return (
         <Tool.Root state={approved ? 'output-available' : 'approval-requested'}>
-          <Tool.Trigger name="delete_files" />
+          <Tool.Header name="delete_files" />
           <Tool.Content>
             <Tool.Input input={{ paths: ['build/'] }} />
             <Confirmation.Root state={approved ? 'approved' : 'approval-requested'}>

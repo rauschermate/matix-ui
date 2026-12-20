@@ -263,7 +263,7 @@ import { Tool } from './tool/tool';
 export { Tool };
 export type { ToolState, ToolLabels } from './tool/tool';
 export const ToolRoot: typeof Tool.Root = Tool.Root;
-export const ToolTrigger: typeof Tool.Trigger = Tool.Trigger;
+export const ToolHeader: typeof Tool.Header = Tool.Header;
 export const ToolContent: typeof Tool.Content = Tool.Content;
 export const ToolInput: typeof Tool.Input = Tool.Input;
 export const ToolOutput: typeof Tool.Output = Tool.Output;
@@ -306,14 +306,14 @@ export type {
   ChainOfThoughtStepStatus,
   ChainOfThoughtLabels,
   ChainOfThoughtRootProps,
-  ChainOfThoughtTriggerProps,
+  ChainOfThoughtHeaderProps,
   ChainOfThoughtContentProps,
   ChainOfThoughtStepProps,
   ChainOfThoughtSearchResultsProps,
   ChainOfThoughtSearchResultProps,
 } from './chain-of-thought/chain-of-thought';
 export const ChainOfThoughtRoot: typeof ChainOfThought.Root = ChainOfThought.Root;
-export const ChainOfThoughtTrigger: typeof ChainOfThought.Trigger = ChainOfThought.Trigger;
+export const ChainOfThoughtHeader: typeof ChainOfThought.Header = ChainOfThought.Header;
 export const ChainOfThoughtContent: typeof ChainOfThought.Content = ChainOfThought.Content;
 export const ChainOfThoughtStep: typeof ChainOfThought.Step = ChainOfThought.Step;
 export const ChainOfThoughtSearchResults: typeof ChainOfThought.SearchResults =
@@ -374,7 +374,7 @@ import { Subagent } from './subagent/subagent';
 export { Subagent };
 export type { SubagentStatus, SubagentLabels } from './subagent/subagent';
 export const SubagentRoot: typeof Subagent.Root = Subagent.Root;
-export const SubagentTrigger: typeof Subagent.Trigger = Subagent.Trigger;
+export const SubagentHeader: typeof Subagent.Header = Subagent.Header;
 export const SubagentContent: typeof Subagent.Content = Subagent.Content;
 export const SubagentInstructions: typeof Subagent.Instructions = Subagent.Instructions;
 export const SubagentTools: typeof Subagent.Tools = Subagent.Tools;
@@ -449,12 +449,12 @@ export { Terminal };
 export type {
   TerminalLabels,
   TerminalRootProps,
-  TerminalTriggerProps,
+  TerminalHeaderProps,
   TerminalTitleProps,
   TerminalContentProps,
 } from './terminal/terminal';
 export const TerminalRoot: typeof Terminal.Root = Terminal.Root;
-export const TerminalTrigger: typeof Terminal.Trigger = Terminal.Trigger;
+export const TerminalHeader: typeof Terminal.Header = Terminal.Header;
 export const TerminalTitle: typeof Terminal.Title = Terminal.Title;
 export const TerminalStatus: typeof Terminal.Status = Terminal.Status;
 export const TerminalActions: typeof Terminal.Actions = Terminal.Actions;
@@ -467,12 +467,12 @@ export type { ParsedStack, StackFrame } from './stack-trace/parse-stack';
 export type {
   OnFilePathClick,
   StackTraceRootProps,
-  StackTraceTriggerProps,
+  StackTraceHeaderProps,
   StackTraceContentProps,
   StackTraceFramesProps,
 } from './stack-trace/stack-trace';
 export const StackTraceRoot: typeof StackTrace.Root = StackTrace.Root;
-export const StackTraceTrigger: typeof StackTrace.Trigger = StackTrace.Trigger;
+export const StackTraceHeader: typeof StackTrace.Header = StackTrace.Header;
 export const StackTraceError: typeof StackTrace.Error = StackTrace.Error;
 export const StackTraceErrorType: typeof StackTrace.ErrorType = StackTrace.ErrorType;
 export const StackTraceErrorMessage: typeof StackTrace.ErrorMessage = StackTrace.ErrorMessage;

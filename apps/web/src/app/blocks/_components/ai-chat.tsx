@@ -639,7 +639,7 @@ function AssistantTurn({
       </Reasoning.Root>
       {reached('tool-input') && (
         <Tool.Root state={toolState}>
-          <Tool.Trigger name={script.tool.name} />
+          <Tool.Header name={script.tool.name} />
           <Tool.Content>
             <Tool.Input input={script.tool.input} />
             <Tool.Output

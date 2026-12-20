@@ -21,7 +21,7 @@ the project.
 | `regenerate`                       | a `Message.Action` with the label "Retry"                               |
 | part `text`                        | `Message.Content` with your Markdown renderer                           |
 | part `reasoning`                   | `Reasoning.Root`, `Reasoning.Trigger`, `Reasoning.Content`              |
-| part `tool-<name>`, `dynamic-tool` | `Tool.Root` with the state, `Tool.Trigger`, `Tool.Input`, `Tool.Output` |
+| part `tool-<name>`, `dynamic-tool` | `Tool.Root` with the state, `Tool.Header`, `Tool.Input`, `Tool.Output`  |
 | part `source-url`                  | one `Sources.Source` in `Sources.Content`                               |
 
 The `state` of a tool part has the values of `Tool.Root`, and one more: `approval-responded`.
@@ -130,7 +130,7 @@ function Turn({
         if (isTool(part)) {
           return (
             <Tool.Root key={part.toolCallId} state={toolState(part.state)}>
-              <Tool.Trigger name={toolName(part)} />
+              <Tool.Header name={toolName(part)} />
               <Tool.Content>
                 <Tool.Input input={part.input} />
                 <Tool.Output

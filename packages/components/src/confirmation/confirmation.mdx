@@ -69,7 +69,7 @@ Put the confirmation in `Tool.Content`. A tool in the `approval-requested` state
 
 ```tsx live=tool
 <Tool.Root state={toolState}>
-  <Tool.Trigger name="delete_files" />
+  <Tool.Header name="delete_files" />
   <Tool.Content>
     <Tool.Input input={{ paths: ['build/'] }} />
     <Confirmation.Root state={decision}>…</Confirmation.Root>

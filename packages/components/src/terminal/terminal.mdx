@@ -13,14 +13,14 @@ import { Terminal } from '@matixui/components/terminal';
 
 ## Usage
 
-A terminal is a Trace line with a panel. The trigger shows the command and the status. The panel shows the output in a small `CodeBlock`. Select "Run again" to replay the stream.
+A terminal is a Trace line with a panel. The header shows the command and the status. The panel shows the output in a small `CodeBlock`. Select "Run again" to replay the stream.
 
 ```tsx live=default
 <Terminal.Root output={output} streaming={streaming} exitCode={exitCode}>
-  <Terminal.Trigger>
+  <Terminal.Header>
     <Terminal.Title>bun test</Terminal.Title>
     <Terminal.Status />
-  </Terminal.Trigger>
+  </Terminal.Header>
   <Terminal.Actions>
     <Terminal.CopyButton />
   </Terminal.Actions>
@@ -32,10 +32,10 @@ A terminal is a Trace line with a panel. The trigger shows the command and the s
 
 ```tsx
 <Terminal.Root>
-  <Terminal.Trigger>
+  <Terminal.Header>
     <Terminal.Title />
     <Terminal.Status />
-  </Terminal.Trigger>
+  </Terminal.Header>
   <Terminal.Actions>
     <Terminal.CopyButton />
   </Terminal.Actions>
@@ -44,10 +44,10 @@ A terminal is a Trace line with a panel. The trigger shows the command and the s
 ```
 
 - `Terminal.Root` holds the output, the status, and the open state.
-- `Terminal.Trigger` is a `Trace.Trigger`: an icon, the command, the status text, and a chevron.
+- `Terminal.Header` is a `Trace.Trigger`: an icon, the command, the status text, and a chevron.
 - `Terminal.Title` shows the command after a prompt mark, in the mono font.
 - `Terminal.Status` shows the status text.
-- `Terminal.Actions` sits at the end of the trigger row. It is a sibling of the trigger, not a child: a button cannot hold another button.
+- `Terminal.Actions` sits at the end of the header row. It is a sibling of the header, not a child: a button cannot hold another button.
 - `Terminal.CopyButton` copies the output.
 - `Terminal.Content` is the panel with the output.
 
@@ -69,18 +69,18 @@ An exit code that is not 0 shows the danger color and the code.
 
 ```tsx live=error
 <Terminal.Root output={output} exitCode={2}>
-  <Terminal.Trigger>
+  <Terminal.Header>
     <Terminal.Title>bun run build</Terminal.Title>
     <Terminal.Status />
-  </Terminal.Trigger>
+  </Terminal.Header>
   <Terminal.Content />
 </Terminal.Root>
 ```
 
-Set `labels` on the trigger to translate the status text.
+Set `labels` on the header to translate the status text.
 
 ```tsx
-<Terminal.Trigger
+<Terminal.Header
   labels={{ running: 'Läuft', done: 'Fertig', exitCode: (code) => 'Exit-Code ' + code }}
 >
 ```
@@ -93,10 +93,10 @@ While the reader is at the end of the output, the view follows new lines. If the
 
 ```tsx live=long
 <Terminal.Root output={output} exitCode={0}>
-  <Terminal.Trigger>
+  <Terminal.Header>
     <Terminal.Title>bun install</Terminal.Title>
     <Terminal.Status />
-  </Terminal.Trigger>
+  </Terminal.Header>
   <Terminal.Content maxHeight={200} />
 </Terminal.Root>
 ```
@@ -116,7 +116,7 @@ The panel opens when the first output arrives, at mount or later. `defaultOpen` 
 ```tsx
 import {
   TerminalRoot,
-  TerminalTrigger,
+  TerminalHeader,
   TerminalTitle,
   TerminalContent,
 } from '@matixui/components/terminal';
@@ -124,7 +124,7 @@ import {
 
 ## Accessibility
 
-- `Terminal.Trigger` is a button with `aria-expanded`. `Enter` and `Space` open and close the panel.
+- `Terminal.Header` is a button with `aria-expanded`. `Enter` and `Space` open and close the panel.
 - The name of the button starts with the status, for example "Exit code 1, bun run build". The visible status text and the prompt mark are hidden from assistive technology, so a screen reader reads each one time.
 - The output is a region named "Output". It takes focus, so a keyboard user can scroll it. Set `label` on `Terminal.Content` to change the name.
 - The output is not a live region. A screen reader does not read each new line. Announce the result in your own log.
@@ -142,9 +142,9 @@ import {
 | `Terminal.Root`       | `open`         | `boolean`                 | —               | Open state (controlled)                                    |
 | `Terminal.Root`       | `onOpenChange` | `(open: boolean) => void` | —               | Called when the open state changes                         |
 | `Terminal.Root`       | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
-| `Terminal.Trigger`    | `labels`       | `TerminalLabels`          | —               | Replaces the status text                                   |
-| `Terminal.Trigger`    | `icon`         | `ReactNode`               | —               | Replaces the default icon for each status                  |
-| `Terminal.Trigger`    | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
+| `Terminal.Header`     | `labels`       | `TerminalLabels`          | —               | Replaces the status text                                   |
+| `Terminal.Header`     | `icon`         | `ReactNode`               | —               | Replaces the default icon for each status                  |
+| `Terminal.Header`     | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
 | `Terminal.Title`      | `prompt`       | `ReactNode`               | `'$'`           | The mark before the command                                |
 | `Terminal.Title`      | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
 | `Terminal.Status`     | `children`     | `ReactNode`               | status text     | A custom status text                                       |
@@ -157,4 +157,4 @@ import {
 | `Terminal.Content`    | `keepMounted`  | `boolean`                 | `false`         | Keeps the output in the DOM while the panel is closed      |
 | `Terminal.Content`    | `sx`           | `StyleXStyles`            | —               | StyleX style override                                      |
 
-`TerminalLabels` is `{ running?: string; done?: string; exitCode?: (code: number) => string }`. Each part forwards all other props to its element. `Terminal.Root`, `Terminal.Trigger`, and `Terminal.Content` forward them to the `Collapsible` parts.
+`TerminalLabels` is `{ running?: string; done?: string; exitCode?: (code: number) => string }`. Each part forwards all other props to its element. `Terminal.Root`, `Terminal.Header`, and `Terminal.Content` forward them to the `Collapsible` parts.

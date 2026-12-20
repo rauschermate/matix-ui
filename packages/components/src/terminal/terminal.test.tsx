@@ -31,10 +31,10 @@ function Run({
       defaultOpen={defaultOpen}
       autoScroll={autoScroll}
     >
-      <Terminal.Trigger>
+      <Terminal.Header>
         <Terminal.Title>bun test</Terminal.Title>
         <Terminal.Status />
-      </Terminal.Trigger>
+      </Terminal.Header>
       <Terminal.Actions>
         <Terminal.CopyButton />
       </Terminal.Actions>
@@ -103,9 +103,9 @@ describe('Terminal status', () => {
   it('takes a custom prompt', () => {
     render(
       <Terminal.Root>
-        <Terminal.Trigger>
+        <Terminal.Header>
           <Terminal.Title prompt=">">dir</Terminal.Title>
-        </Terminal.Trigger>
+        </Terminal.Header>
       </Terminal.Root>,
     );
     expect(screen.getByText('>')).toBeInTheDocument();
@@ -114,10 +114,10 @@ describe('Terminal status', () => {
   it('translates the status text with `labels`', () => {
     render(
       <Terminal.Root exitCode={3}>
-        <Terminal.Trigger labels={{ exitCode: (code) => `Fehlercode ${code}` }}>
+        <Terminal.Header labels={{ exitCode: (code) => `Fehlercode ${code}` }}>
           <Terminal.Title>make</Terminal.Title>
           <Terminal.Status />
-        </Terminal.Trigger>
+        </Terminal.Header>
       </Terminal.Root>,
     );
     expect(screen.getByRole('button')).toHaveAccessibleName(/^Fehlercode 3,\s?make$/);
@@ -127,9 +127,9 @@ describe('Terminal status', () => {
   it('renders a custom icon', () => {
     render(
       <Terminal.Root>
-        <Terminal.Trigger icon={<svg data-testid="icon" />}>
+        <Terminal.Header icon={<svg data-testid="icon" />}>
           <Terminal.Title>ls</Terminal.Title>
-        </Terminal.Trigger>
+        </Terminal.Header>
       </Terminal.Root>,
     );
     expect(screen.getByTestId('icon').closest('[aria-hidden]')).toHaveAttribute(
@@ -234,9 +234,9 @@ describe('Terminal open state', () => {
     const onOpenChange = vi.fn();
     render(
       <Terminal.Root output="x" open={false} onOpenChange={onOpenChange}>
-        <Terminal.Trigger>
+        <Terminal.Header>
           <Terminal.Title>ls</Terminal.Title>
-        </Terminal.Trigger>
+        </Terminal.Header>
       </Terminal.Root>,
     );
     await user.click(screen.getByRole('button'));
@@ -265,12 +265,12 @@ describe('Terminal styles', () => {
   it('applies sx to every part', () => {
     render(
       <Terminal.Root output="x" sx={testSx.custom} data-testid="root">
-        <Terminal.Trigger sx={testSx.custom}>
+        <Terminal.Header sx={testSx.custom}>
           <Terminal.Title sx={testSx.custom} data-testid="title">
             ls
           </Terminal.Title>
           <Terminal.Status sx={testSx.custom} data-testid="status" />
-        </Terminal.Trigger>
+        </Terminal.Header>
         <Terminal.Actions sx={testSx.custom} data-testid="actions">
           <Terminal.CopyButton sx={testSx.custom} />
         </Terminal.Actions>
@@ -289,11 +289,11 @@ describe('Terminal styles', () => {
     const cast = { className: 'my-title' } as unknown as Record<string, never>;
     render(
       <Terminal.Root>
-        <Terminal.Trigger>
+        <Terminal.Header>
           <Terminal.Title data-testid="title" {...cast}>
             ls
           </Terminal.Title>
-        </Terminal.Trigger>
+        </Terminal.Header>
       </Terminal.Root>,
     );
     const title = screen.getByTestId('title');

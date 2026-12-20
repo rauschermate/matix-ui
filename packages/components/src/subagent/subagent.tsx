@@ -37,7 +37,7 @@ interface SubagentRootProps extends CollapsibleRootProps {
   sx?: StyleXStyles;
 }
 
-interface SubagentTriggerProps extends Omit<
+interface SubagentHeaderProps extends Omit<
   TraceTriggerProps,
   'status' | 'labels' | 'children' | 'name'
 > {
@@ -103,7 +103,7 @@ function SubagentRoot({ status, sx: overrideSx, ...props }: SubagentRootProps) {
   );
 }
 
-function SubagentTrigger({ name, model, duration, icon, ...props }: SubagentTriggerProps) {
+function SubagentHeader({ name, model, duration, icon, ...props }: SubagentHeaderProps) {
   const status = useContext(StatusContext);
   return (
     <Trace.Trigger status={status} {...props}>
@@ -215,7 +215,7 @@ function SubagentOutput({
 
 export const Subagent = {
   Root: SubagentRoot,
-  Trigger: SubagentTrigger,
+  Header: SubagentHeader,
   Content: SubagentContent,
   Instructions: SubagentInstructions,
   Tools: SubagentTools,

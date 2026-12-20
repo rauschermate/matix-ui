@@ -1,7 +1,7 @@
 export const ToolDefaultCode = `import { Tool } from '@matixui/components/tool';
 
 <Tool.Root state="output-available">
-  <Tool.Trigger name="get_weather" />
+  <Tool.Header name="get_weather" />
   <Tool.Content>
     <Tool.Input input={{ city: 'Lisbon', days: 3 }} />
     <Tool.Output output={{ high: 21, low: 14, sky: 'sunny' }} />
@@ -19,7 +19,7 @@ export const ToolStatesCode = `const states: ToolState[] = [
 
 {states.map((state) => (
   <Tool.Root key={state} state={state} defaultOpen={false}>
-    <Tool.Trigger name="search_flights" />
+    <Tool.Header name="search_flights" />
     <Tool.Content>
       <Tool.Input input={{ from: 'LIS', to: 'BER' }} />
     </Tool.Content>
@@ -27,7 +27,7 @@ export const ToolStatesCode = `const states: ToolState[] = [
 ))}`;
 
 export const ToolTitleCode = `<Tool.Root state="output-available">
-  <Tool.Trigger name="web_search" title="Searched the web" />
+  <Tool.Header name="web_search" title="Searched the web" />
   <Tool.Content>
     <Tool.Input input={{ query: 'train times Lisbon to Porto' }} />
     <Tool.Output output="Found 8 results." />
@@ -35,7 +35,7 @@ export const ToolTitleCode = `<Tool.Root state="output-available">
 </Tool.Root>`;
 
 export const ToolErrorCode = `<Tool.Root state="output-error" defaultOpen>
-  <Tool.Trigger name="get_weather" />
+  <Tool.Header name="get_weather" />
   <Tool.Content>
     <Tool.Input input={{ city: 'Atlantis' }} />
     <Tool.Output errorText="No city with this name." />
@@ -43,7 +43,7 @@ export const ToolErrorCode = `<Tool.Root state="output-error" defaultOpen>
 </Tool.Root>`;
 
 export const ToolCustomOutputCode = `<Tool.Root state="output-available" defaultOpen>
-  <Tool.Trigger name="get_forecast" />
+  <Tool.Header name="get_forecast" />
   <Tool.Content>
     <Tool.Input input={{ city: 'Lisbon', days: 3 }} />
     <Tool.Output>
@@ -81,7 +81,7 @@ useEffect(() => {
 }, [current]);
 
 <Tool.Root state={current.state} defaultOpen>
-  <Tool.Trigger name="search_flights" />
+  <Tool.Header name="search_flights" />
   <Tool.Content>
     <Tool.Input input={current.input} />
     <Tool.Output output={current.output} />
@@ -107,7 +107,7 @@ function decide(approved: boolean) {
 }
 
 <Tool.Root state={state}>
-  <Tool.Trigger name="delete_files" />
+  <Tool.Header name="delete_files" />
   <Tool.Content>
     <Tool.Input input={{ paths: ['build/', 'dist/', '.cache/'] }} />
     <Confirmation.Root state={decision}>

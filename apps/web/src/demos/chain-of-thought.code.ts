@@ -1,7 +1,7 @@
 export const ChainOfThoughtDefaultCode = `import { ChainOfThought } from '@matixui/components/chain-of-thought';
 
 <ChainOfThought.Root defaultOpen>
-  <ChainOfThought.Trigger status="running">Researching the Gulf Stream</ChainOfThought.Trigger>
+  <ChainOfThought.Header status="running">Researching the Gulf Stream</ChainOfThought.Header>
   <ChainOfThought.Content>
     <ChainOfThought.Step status="done" label="Searched the web" description="Found 4 results">
       <ChainOfThought.SearchResults>
@@ -18,7 +18,7 @@ export const ChainOfThoughtDefaultCode = `import { ChainOfThought } from '@matix
 </ChainOfThought.Root>`;
 
 export const ChainOfThoughtSummaryCode = `<ChainOfThought.Root>
-  <ChainOfThought.Trigger status="done">Researched in 3 steps</ChainOfThought.Trigger>
+  <ChainOfThought.Header status="done">Researched in 3 steps</ChainOfThought.Header>
   <ChainOfThought.Content>
     <ChainOfThought.Step status="done" label="Searched the web" />
     <ChainOfThought.Step status="done" label="Read 4 sources" />
@@ -29,7 +29,7 @@ export const ChainOfThoughtSummaryCode = `<ChainOfThought.Root>
 export const ChainOfThoughtCustomIconCode = `import { FileText, Globe, PenLine } from 'lucide-react';
 
 <ChainOfThought.Root defaultOpen>
-  <ChainOfThought.Trigger>Chain of thought</ChainOfThought.Trigger>
+  <ChainOfThought.Header>Chain of thought</ChainOfThought.Header>
   <ChainOfThought.Content>
     <ChainOfThought.Step
       status="done"

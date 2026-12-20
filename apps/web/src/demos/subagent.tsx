@@ -27,7 +27,7 @@ export function SubagentDefault() {
   return (
     <div {...stylex.props(frame)}>
       <Subagent.Root status="done" defaultOpen>
-        <Subagent.Trigger name="Research agent" model="small" duration={14000} />
+        <Subagent.Header name="Research agent" model="small" duration={14000} />
         <Subagent.Content>
           <Subagent.Instructions>{TASK}</Subagent.Instructions>
           <Subagent.Tools>
@@ -58,7 +58,7 @@ export function SubagentLive() {
   return (
     <div {...stylex.props(frame, layout.flex, layout.col, layout.gap4)}>
       <Subagent.Root status={status} defaultOpen>
-        <Subagent.Trigger
+        <Subagent.Header
           name="Research agent"
           model="small"
           duration={finished ? 6000 : undefined}
@@ -94,7 +94,7 @@ export function SubagentWithTools() {
   return (
     <div {...stylex.props(frame)}>
       <Subagent.Root status="running" defaultOpen>
-        <Subagent.Trigger name="Code agent" model="large" />
+        <Subagent.Header name="Code agent" model="large" />
         <Subagent.Content>
           <Subagent.Instructions>Rename the color prop of Badge to tone.</Subagent.Instructions>
           <Subagent.Tools>
@@ -102,7 +102,7 @@ export function SubagentWithTools() {
               12 matches
             </Subagent.Tool>
             <Tool.Root state="output-available" role="listitem">
-              <Tool.Trigger name="edit_file" />
+              <Tool.Header name="edit_file" />
               <Tool.Content>
                 <Tool.Input input={{ path: 'src/badge.tsx', find: 'color', replace: 'tone' }} />
                 <Tool.Output output="1 file changed" />
@@ -120,7 +120,7 @@ export function SubagentError() {
   return (
     <div {...stylex.props(frame)}>
       <Subagent.Root status="error" defaultOpen>
-        <Subagent.Trigger name="Research agent" duration={30000} />
+        <Subagent.Header name="Research agent" duration={30000} />
         <Subagent.Content>
           <Subagent.Tools>
             <Subagent.Tool name="web_search" status="error">

@@ -33,7 +33,7 @@ interface StatusProps {
 
 type ChainOfThoughtRootProps = TraceCollapsibleProps;
 
-interface ChainOfThoughtTriggerProps
+interface ChainOfThoughtHeaderProps
   extends Omit<TraceTriggerProps, 'status' | 'labels'>, StatusProps {
   /** The summary. Default: "Chain of thought". */
   children?: ReactNode;
@@ -79,13 +79,13 @@ function ChainOfThoughtRoot(props: ChainOfThoughtRootProps) {
   return <Trace.Collapsible role={undefined} {...props} />;
 }
 
-function ChainOfThoughtTrigger({
+function ChainOfThoughtHeader({
   status,
   labels,
   icon,
   children,
   ...props
-}: ChainOfThoughtTriggerProps) {
+}: ChainOfThoughtHeaderProps) {
   return (
     <Trace.Trigger status={status} labels={labels} {...props}>
       <Trace.Icon>{icon}</Trace.Icon>
@@ -170,7 +170,7 @@ function ChainOfThoughtSearchResult({
 
 export const ChainOfThought = {
   Root: ChainOfThoughtRoot,
-  Trigger: ChainOfThoughtTrigger,
+  Header: ChainOfThoughtHeader,
   Content: ChainOfThoughtContent,
   Step: ChainOfThoughtStep,
   SearchResults: ChainOfThoughtSearchResults,
@@ -181,7 +181,7 @@ export type {
   ChainOfThoughtStepStatus,
   ChainOfThoughtLabels,
   ChainOfThoughtRootProps,
-  ChainOfThoughtTriggerProps,
+  ChainOfThoughtHeaderProps,
   ChainOfThoughtContentProps,
   ChainOfThoughtStepProps,
   ChainOfThoughtSearchResultsProps,

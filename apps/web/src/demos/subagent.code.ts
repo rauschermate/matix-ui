@@ -1,7 +1,7 @@
 export const SubagentDefaultCode = `import { Subagent } from '@matixui/components/subagent';
 
 <Subagent.Root status="done" defaultOpen>
-  <Subagent.Trigger name="Research agent" model="small" duration={14000} />
+  <Subagent.Header name="Research agent" model="small" duration={14000} />
   <Subagent.Content>
     <Subagent.Instructions>
       Find the three most cited papers on tide prediction since 2020. …
@@ -16,7 +16,7 @@ export const SubagentDefaultCode = `import { Subagent } from '@matixui/component
 </Subagent.Root>`;
 
 export const SubagentLiveCode = `<Subagent.Root status={status} defaultOpen>
-  <Subagent.Trigger
+  <Subagent.Header
     name="Research agent"
     model="small"
     duration={finished ? 6000 : undefined}
@@ -37,7 +37,7 @@ export const SubagentLiveCode = `<Subagent.Root status={status} defaultOpen>
 export const SubagentWithToolsCode = `<Subagent.Tools>
   <Subagent.Tool name="grep" status="done">12 matches</Subagent.Tool>
   <Tool.Root state="output-available" role="listitem">
-    <Tool.Trigger name="edit_file" />
+    <Tool.Header name="edit_file" />
     <Tool.Content>
       <Tool.Input input={{ path: 'src/badge.tsx', find: 'color', replace: 'tone' }} />
       <Tool.Output output="1 file changed" />
@@ -47,7 +47,7 @@ export const SubagentWithToolsCode = `<Subagent.Tools>
 </Subagent.Tools>`;
 
 export const SubagentErrorCode = `<Subagent.Root status="error" defaultOpen>
-  <Subagent.Trigger name="Research agent" duration={30000} />
+  <Subagent.Header name="Research agent" duration={30000} />
   <Subagent.Content>
     <Subagent.Tools>
       <Subagent.Tool name="web_search" status="error">

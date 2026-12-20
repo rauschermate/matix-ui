@@ -33,7 +33,7 @@ interface StackTraceRootProps extends CollapsibleRootProps {
   sx?: StyleXStyles;
 }
 
-interface StackTraceTriggerProps extends Omit<TraceTriggerProps, 'status' | 'labels'> {
+interface StackTraceHeaderProps extends Omit<TraceTriggerProps, 'status' | 'labels'> {
   /** Replaces the default error icon. Size it to `1em`. */
   icon?: ReactNode;
   sx?: StyleXStyles;
@@ -80,7 +80,7 @@ function StackTraceRoot({ trace, onFilePathClick, sx: overrideSx, ...props }: St
 
 // The error type says that this is an error, so the line skips the hidden
 // status text of Trace.
-function StackTraceTrigger({ icon, sx: overrideSx, children, ...props }: StackTraceTriggerProps) {
+function StackTraceHeader({ icon, sx: overrideSx, children, ...props }: StackTraceHeaderProps) {
   return (
     <Trace.Trigger data-status="error" {...props} sx={[styles.header, overrideSx]}>
       <Trace.Icon>{icon}</Trace.Icon>
@@ -231,7 +231,7 @@ function StackTraceCopyButton({ labels, sx: overrideSx, ...props }: CopyButtonPr
 
 export const StackTrace = {
   Root: StackTraceRoot,
-  Trigger: StackTraceTrigger,
+  Header: StackTraceHeader,
   Error: StackTraceError,
   ErrorType: StackTraceErrorType,
   ErrorMessage: StackTraceErrorMessage,
@@ -243,7 +243,7 @@ export const StackTrace = {
 export type {
   OnFilePathClick,
   StackTraceRootProps,
-  StackTraceTriggerProps,
+  StackTraceHeaderProps,
   StackTraceContentProps,
   StackTraceFramesProps,
 };

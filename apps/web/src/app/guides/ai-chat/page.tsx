@@ -74,7 +74,7 @@ const openRules: [string, string, string][] = [
 const parts: [string, string][] = [
   ['text', 'Message.Content, with your Markdown renderer'],
   ['reasoning', 'Reasoning.Root, Reasoning.Trigger, and Reasoning.Content'],
-  ['tool-<name>, dynamic-tool', 'Tool.Root with the state, Tool.Trigger, Tool.Input, Tool.Output'],
+  ['tool-<name>, dynamic-tool', 'Tool.Root with the state, Tool.Header, Tool.Input, Tool.Output'],
   ['source-url', 'One Sources.Source in Sources.Content'],
 ];
 
@@ -170,7 +170,7 @@ function Turn({ message, done, onRetry }: { message: UIMessage; done: boolean; o
         if (isTool(part)) {
           return (
             <Tool.Root key={part.toolCallId} state={toolState(part.state)}>
-              <Tool.Trigger name={toolName(part)} />
+              <Tool.Header name={toolName(part)} />
               <Tool.Content>
                 <Tool.Input input={part.input} />
                 <Tool.Output
@@ -522,7 +522,7 @@ export default function AiChatGuidePage() {
             states of the chat SDK, so you pass them through.
           </li>
           <li className="md-li">A {ic('duration')} is in milliseconds.</li>
-          <li className="md-li">The row that opens a panel is the {ic('Trigger')}.</li>
+          <li className="md-li">The button that copies a text is the {ic('CopyButton')}.</li>
         </ul>
 
         <h3 className="md-h3">Open at first</h3>
