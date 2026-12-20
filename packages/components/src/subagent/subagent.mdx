@@ -17,7 +17,7 @@ A subagent is a Trace row that opens. The header shows the name, the model, and 
 
 ```tsx live=default
 <Subagent.Root status="done" defaultOpen>
-  <Subagent.Header name="Research agent" model="small" duration="Ran for 14 seconds" />
+  <Subagent.Header name="Research agent" model="small" duration={14000} />
   <Subagent.Content>
     <Subagent.Instructions>
       Find the three most cited papers on tide prediction.
@@ -105,7 +105,7 @@ While the status is `error`, `Subagent.Output` shows `errorText` in the danger s
 
 ```tsx live=error
 <Subagent.Root status="error" defaultOpen>
-  <Subagent.Header name="Research agent" duration="Stopped after 30 seconds" />
+  <Subagent.Header name="Research agent" duration={30000} />
   <Subagent.Content>
     <Subagent.Output errorText="The agent could not reach the web." />
   </Subagent.Content>
@@ -144,7 +144,7 @@ import { SubagentRoot, SubagentHeader, SubagentContent } from '@matixui/componen
 | `Subagent.Root`         | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |
 | `Subagent.Header`       | `name`         | `ReactNode`                               | —                | The name of the subagent                               |
 | `Subagent.Header`       | `model`        | `ReactNode`                               | —                | The model, in a badge                                  |
-| `Subagent.Header`       | `duration`     | `ReactNode`                               | —                | A short text under the name                            |
+| `Subagent.Header`       | `duration`     | `number`                                  | —                | How long the run took, in milliseconds. Shows as "14s" |
 | `Subagent.Header`       | `labels`       | `Partial<Record<SubagentStatus, string>>` | —                | Replaces the status text for screen readers            |
 | `Subagent.Header`       | `icon`         | `ReactNode`                               | —                | Replaces the default icon for each status              |
 | `Subagent.Header`       | `sx`           | `StyleXStyles`                            | —                | StyleX style override                                  |

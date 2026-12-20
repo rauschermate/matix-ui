@@ -78,10 +78,10 @@ export function ReasoningDuration() {
       <Reasoning.Root streaming>
         <Reasoning.Trigger />
       </Reasoning.Root>
-      <Reasoning.Root duration={8}>
+      <Reasoning.Root duration={8000}>
         <Reasoning.Trigger />
       </Reasoning.Root>
-      <Reasoning.Root duration={95}>
+      <Reasoning.Root duration={95000}>
         <Reasoning.Trigger />
       </Reasoning.Root>
       <Reasoning.Root>
@@ -107,13 +107,13 @@ export function ReasoningMaxHeight() {
 export function ReasoningLabels() {
   return (
     <div {...stylex.props(frame)}>
-      <Reasoning.Root duration={12}>
+      <Reasoning.Root duration={12000}>
         <Reasoning.Trigger
           icon={<Brain size="1em" />}
           labels={{
             thinking: 'Denkt nach',
             thought: 'Nachgedacht',
-            thoughtFor: (seconds) => `${Math.round(seconds)} Sekunden nachgedacht`,
+            thoughtFor: (ms) => `${Math.round(ms / 1000)} Sekunden nachgedacht`,
           }}
         />
         <Reasoning.Content>{THOUGHT}</Reasoning.Content>

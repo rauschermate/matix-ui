@@ -5,7 +5,7 @@ import { Subagent } from './subagent';
 function Run({ defaultOpen }: { defaultOpen?: boolean }) {
   return (
     <Subagent.Root status="done" defaultOpen={defaultOpen}>
-      <Subagent.Header name="researcher" model="small-model" duration="12s" />
+      <Subagent.Header name="researcher" model="small-model" duration={12000} />
       <Subagent.Content>
         <Subagent.Instructions>Find three sources on tide tables in Lisbon.</Subagent.Instructions>
         <Subagent.Tools>

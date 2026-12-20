@@ -158,7 +158,7 @@ function Turn({
       {message.role === 'assistant' && done && (
         <Message.Footer>
           <Message.Actions>
-            <Message.CopyAction />
+            <Message.CopyButton />
             <Message.Action label="Retry" onClick={onRetry}>
               <RotateCcw size="1em" aria-hidden="true" />
             </Message.Action>
@@ -207,7 +207,7 @@ export async function POST(request: Request) {
 ```
 
 - A reasoning part has no duration. To show "Thought for 4 seconds", measure the time from
-  the first reasoning text to the first answer text, and pass it as `duration` (seconds).
+  the first reasoning text to the first answer text, and pass it as `duration` (milliseconds).
 - For an approval, render a `Confirmation` when the tool state is `approval-requested`, and
   send the answer of the user back to the SDK.
 - For `Context`, send the token usage as message metadata from the route, and read it from

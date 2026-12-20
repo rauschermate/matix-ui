@@ -200,7 +200,7 @@ export const ScrollAreaCorner: typeof ScrollArea.Corner = ScrollArea.Corner;
 export { Shimmer } from './shimmer';
 import { Trace } from './trace/trace';
 export { Trace };
-export type { TraceStatus } from './trace/trace';
+export type { TraceStatus, TraceLabels } from './trace/trace';
 export const TraceRoot: typeof Trace.Root = Trace.Root;
 export const TraceLine: typeof Trace.Line = Trace.Line;
 export const TraceIcon: typeof Trace.Icon = Trace.Icon;
@@ -234,7 +234,7 @@ export const MessageContent: typeof Message.Content = Message.Content;
 export const MessageFooter: typeof Message.Footer = Message.Footer;
 export const MessageActions: typeof Message.Actions = Message.Actions;
 export const MessageAction: typeof Message.Action = Message.Action;
-export const MessageCopyAction: typeof Message.CopyAction = Message.CopyAction;
+export const MessageCopyButton: typeof Message.CopyButton = Message.CopyButton;
 import { PromptInput } from './prompt-input/prompt-input';
 export { PromptInput };
 export type {

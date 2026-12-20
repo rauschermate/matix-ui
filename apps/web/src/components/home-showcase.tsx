@@ -321,7 +321,7 @@ function Assistant() {
           <Message.Content>When should I return a 503?</Message.Content>
         </Message.Root>
         <Message.Root from="assistant">
-          <Reasoning.Root duration={4}>
+          <Reasoning.Root duration={4000}>
             <Reasoning.Trigger />
             <Reasoning.Content>
               The user asks about status codes. A 503 is temporary, so the answer must name
@@ -331,7 +331,7 @@ function Assistant() {
           <Message.Content>{ANSWER}</Message.Content>
           <Message.Footer>
             <Message.Actions>
-              <Message.CopyAction value={ANSWER} />
+              <Message.CopyButton value={ANSWER} />
               <Message.Action label="Retry">
                 <RotateCcw size="1em" aria-hidden="true" />
               </Message.Action>

@@ -48,7 +48,7 @@ function Board() {
         <Queue.SectionTrigger count={1}>Completed</Queue.SectionTrigger>
         <Queue.SectionContent>
           <Queue.List aria-label="Completed">
-            <Todo status="completed" />
+            <Todo status="done" />
           </Queue.List>
         </Queue.SectionContent>
       </Queue.Section>
@@ -66,20 +66,22 @@ describe('Queue', () => {
     expect(items[0].tagName).toBe('LI');
   });
 
-  it('maps each status to a Trace status and announces it before the text', () => {
+  it('sets the Trace status and announces it before the text', () => {
     const cases = [
-      ['pending', 'pending', 'Pending'],
-      ['in-progress', 'running', 'In progress'],
-      ['completed', 'done', 'Completed'],
+      ['pending', 'Pending'],
+      ['running', 'In progress'],
+      ['done', 'Completed'],
+      ['error', 'Error'],
+      ['skipped', 'Skipped'],
     ] as const;
-    for (const [status, trace, text] of cases) {
+    for (const [status, text] of cases) {
       const { unmount } = render(
         <ul>
           <Todo status={status} />
         </ul>,
       );
       const item = screen.getByRole('listitem');
-      expect(item).toHaveAttribute('data-status', trace);
+      expect(item).toHaveAttribute('data-status', status);
       expect(item).toHaveTextContent(new RegExp(`^${text},\\s?Write the release notes`));
       unmount();
     }
@@ -94,7 +96,7 @@ describe('Queue', () => {
   it('translates the status text with `labels`', () => {
     render(
       <ul>
-        <Queue.Item status="in-progress" labels={{ 'in-progress': 'In Arbeit' }}>
+        <Queue.Item status="running" labels={{ running: 'In Arbeit' }}>
           <Queue.ItemContent>Tests schreiben</Queue.ItemContent>
         </Queue.Item>
       </ul>,
@@ -105,7 +107,7 @@ describe('Queue', () => {
   it('shows the status with a hidden icon', () => {
     render(
       <ul>
-        <Todo status="completed" />
+        <Todo status="done" />
       </ul>,
     );
     const icon = screen.getByRole('listitem').querySelector('svg')!.parentElement!;
@@ -229,7 +231,7 @@ describe('Queue item actions', () => {
     const queue = await rules();
     render(
       <ul>
-        <Todo status="completed" />
+        <Todo status="done" />
       </ul>,
     );
     expect(rulesFor(screen.getByText('Write the release notes'), queue)).toMatch(

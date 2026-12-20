@@ -1,7 +1,7 @@
 export const SubagentDefaultCode = `import { Subagent } from '@matixui/components/subagent';
 
 <Subagent.Root status="done" defaultOpen>
-  <Subagent.Header name="Research agent" model="small" duration="Ran for 14 seconds" />
+  <Subagent.Header name="Research agent" model="small" duration={14000} />
   <Subagent.Content>
     <Subagent.Instructions>
       Find the three most cited papers on tide prediction since 2020. …
@@ -19,7 +19,7 @@ export const SubagentLiveCode = `<Subagent.Root status={status} defaultOpen>
   <Subagent.Header
     name="Research agent"
     model="small"
-    duration={finished ? 'Ran for 6 seconds' : undefined}
+    duration={finished ? 6000 : undefined}
   />
   <Subagent.Content>
     <Subagent.Instructions>{task}</Subagent.Instructions>
@@ -47,7 +47,7 @@ export const SubagentWithToolsCode = `<Subagent.Tools>
 </Subagent.Tools>`;
 
 export const SubagentErrorCode = `<Subagent.Root status="error" defaultOpen>
-  <Subagent.Header name="Research agent" duration="Stopped after 30 seconds" />
+  <Subagent.Header name="Research agent" duration={30000} />
   <Subagent.Content>
     <Subagent.Tools>
       <Subagent.Tool name="web_search" status="error">

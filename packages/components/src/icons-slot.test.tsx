@@ -111,7 +111,7 @@ describe('icons prop', () => {
   });
 
   it('replaces the Message copy icons', () => {
-    render(<Message.CopyAction value="x" icons={{ copy: mark('copy'), copied: mark('copied') }} />);
+    render(<Message.CopyButton value="x" icons={{ copy: mark('copy'), copied: mark('copied') }} />);
     expect(screen.getByTestId('copy')).toBeInTheDocument();
     expect(screen.getByTestId('copied')).toBeInTheDocument();
   });

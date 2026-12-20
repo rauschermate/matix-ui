@@ -19,7 +19,7 @@ function Run({
 }) {
   return (
     <Subagent.Root status={status} defaultOpen={defaultOpen}>
-      <Subagent.Header name="researcher" model={model} duration="12s" />
+      <Subagent.Header name="researcher" model={model} duration={12000} />
       <Subagent.Content>
         <Subagent.Instructions>Find three sources on tide tables.</Subagent.Instructions>
         <Subagent.Tools>

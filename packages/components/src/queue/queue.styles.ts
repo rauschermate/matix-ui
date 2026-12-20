@@ -78,6 +78,7 @@ export const styles = stylex.create({
     color: {
       default: colors.fgBase,
       [stylex.when.ancestor('[data-status="done"]')]: colors.fgMuted,
+      [stylex.when.ancestor('[data-status="skipped"]')]: colors.fgMuted,
     },
     textDecorationLine: {
       default: 'none',

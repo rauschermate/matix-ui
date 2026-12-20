@@ -20,19 +20,19 @@ const RESULTS = [
 ];
 
 const STEPS = [
-  { active: 'Searching the web', complete: 'Searched the web', description: 'Found 4 results' },
-  { active: 'Reading 4 sources', complete: 'Read 4 sources' },
+  { running: 'Searching the web', done: 'Searched the web', description: 'Found 4 results' },
+  { running: 'Reading 4 sources', done: 'Read 4 sources' },
   {
-    active: 'Comparing the measurements',
-    complete: 'Compared the measurements',
+    running: 'Comparing the measurements',
+    done: 'Compared the measurements',
     description: 'Direct records since 2004 and older proxy records',
   },
-  { active: 'Writing the answer', complete: 'Wrote the answer' },
+  { running: 'Writing the answer', done: 'Wrote the answer' },
 ];
 
 function statusOf(index: number, step: number): ChainOfThoughtStepStatus {
-  if (index < step) return 'complete';
-  return index === step ? 'active' : 'pending';
+  if (index < step) return 'done';
+  return index === step ? 'running' : 'pending';
 }
 
 export function ChainOfThoughtDefault() {
@@ -48,7 +48,7 @@ export function ChainOfThoughtDefault() {
   return (
     <div {...stylex.props(frame, layout.flex, layout.col, layout.gap4)}>
       <ChainOfThought.Root defaultOpen>
-        <ChainOfThought.Header status={done ? 'complete' : 'active'}>
+        <ChainOfThought.Header status={done ? 'done' : 'running'}>
           {done ? `Researched in ${STEPS.length} steps` : 'Researching the Gulf Stream'}
         </ChainOfThought.Header>
         <ChainOfThought.Content>
@@ -56,9 +56,9 @@ export function ChainOfThoughtDefault() {
             const status = statusOf(index, step);
             return (
               <ChainOfThought.Step
-                key={item.complete}
+                key={item.done}
                 status={status}
-                label={status === 'complete' ? item.complete : item.active}
+                label={status === 'done' ? item.done : item.running}
                 description={status === 'pending' ? undefined : item.description}
               >
                 {index === 0 && status !== 'pending' ? (
@@ -86,11 +86,11 @@ export function ChainOfThoughtSummary() {
   return (
     <div {...stylex.props(frame)}>
       <ChainOfThought.Root>
-        <ChainOfThought.Header status="complete">Researched in 3 steps</ChainOfThought.Header>
+        <ChainOfThought.Header status="done">Researched in 3 steps</ChainOfThought.Header>
         <ChainOfThought.Content>
-          <ChainOfThought.Step status="complete" label="Searched the web" />
-          <ChainOfThought.Step status="complete" label="Read 4 sources" />
-          <ChainOfThought.Step status="complete" label="Wrote the answer" />
+          <ChainOfThought.Step status="done" label="Searched the web" />
+          <ChainOfThought.Step status="done" label="Read 4 sources" />
+          <ChainOfThought.Step status="done" label="Wrote the answer" />
         </ChainOfThought.Content>
       </ChainOfThought.Root>
     </div>
@@ -104,7 +104,7 @@ export function ChainOfThoughtCustomIcon() {
         <ChainOfThought.Header>Chain of thought</ChainOfThought.Header>
         <ChainOfThought.Content>
           <ChainOfThought.Step
-            status="complete"
+            status="done"
             icon={<Globe size="1em" />}
             label="Searched for “Gulf Stream speed”"
           >
@@ -117,7 +117,7 @@ export function ChainOfThoughtCustomIcon() {
             </ChainOfThought.SearchResults>
           </ChainOfThought.Step>
           <ChainOfThought.Step
-            status="active"
+            status="running"
             icon={<FileText size="1em" />}
             label="Reading the RAPID report"
             description="Page 4 of 12"

@@ -36,7 +36,7 @@ describe('Message SSR benchmark', () => {
             </Message.Content>
             <Message.Footer>
               <Message.Actions reveal="hover">
-                <Message.CopyAction value="Paris is the capital of France." />
+                <Message.CopyButton value="Paris is the capital of France." />
                 <Message.Action label="Retry">
                   <Icon />
                 </Message.Action>

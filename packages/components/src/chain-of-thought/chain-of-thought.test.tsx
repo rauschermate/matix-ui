@@ -9,9 +9,9 @@ const testSx = stylex.create({ custom: { color: 'red' } });
 function Research(props: { defaultOpen?: boolean }) {
   return (
     <ChainOfThought.Root defaultOpen={props.defaultOpen}>
-      <ChainOfThought.Header status="active">Researching the Gulf Stream</ChainOfThought.Header>
+      <ChainOfThought.Header status="running">Researching the Gulf Stream</ChainOfThought.Header>
       <ChainOfThought.Content>
-        <ChainOfThought.Step status="complete" label="Searched the web" description="3 results">
+        <ChainOfThought.Step status="done" label="Searched the web" description="3 results">
           <ChainOfThought.SearchResults>
             <ChainOfThought.SearchResult href="https://www.nature.com/articles/abc" />
             <ChainOfThought.SearchResult href="https://noaa.gov/gulf">
@@ -20,7 +20,7 @@ function Research(props: { defaultOpen?: boolean }) {
             <ChainOfThought.SearchResult>Offline note</ChainOfThought.SearchResult>
           </ChainOfThought.SearchResults>
         </ChainOfThought.Step>
-        <ChainOfThought.Step status="active" label="Reading 2 sources" />
+        <ChainOfThought.Step status="running" label="Reading 2 sources" />
         <ChainOfThought.Step status="pending" label="Write the answer" />
       </ChainOfThought.Content>
     </ChainOfThought.Root>
@@ -66,11 +66,11 @@ describe('ChainOfThought', () => {
   it('translates the status text with `labels`', () => {
     render(
       <ChainOfThought.Root defaultOpen>
-        <ChainOfThought.Header status="complete" labels={{ complete: 'Fertig' }}>
+        <ChainOfThought.Header status="done" labels={{ done: 'Fertig' }}>
           Recherche
         </ChainOfThought.Header>
         <ChainOfThought.Content>
-          <ChainOfThought.Step status="active" labels={{ active: 'Läuft' }} label="Suche" />
+          <ChainOfThought.Step status="running" labels={{ running: 'Läuft' }} label="Suche" />
         </ChainOfThought.Content>
       </ChainOfThought.Root>,
     );

@@ -35,6 +35,7 @@ Always run `bun`, never `npm`.
 ## Conventions
 
 - No React Context except overlay components (Dialog, AlertDialog, Popover, Menu, Toast, Tooltip, Collapsible, Accordion, Drawer, DatePicker, DateRangePicker, NavigationMenu)
+  - Exception: an AI Element with parts (Tool, Terminal, Task, Subagent, Reasoning, StackTrace, TestResults, Plan, FileTree, Context) can use Context to give the state of its root to its parts. Use it only when a `data-*` attribute on the root cannot do the job: the attribute would also reach a nested component (a Tool inside a Subagent), or the part needs the value in JS (a title text).
 - No `useState` unless Base UI requires it
 - No inline style objects for visual properties — StyleX only
 - CSS over JS for all visual behavior (hover, focus, dark mode, reduced motion)

@@ -149,7 +149,7 @@ export function MessageActionsDemo() {
         </Message.Content>
         <Message.Footer>
           <Message.Actions>
-            <Message.CopyAction value={answer} />
+            <Message.CopyButton value={answer} />
             <Message.Action label="Retry">
               <RotateCcw size="1em" aria-hidden="true" />
             </Message.Action>
@@ -182,7 +182,7 @@ export function MessageReveal() {
         <Message.Content>Write one line about the sea.</Message.Content>
         <Message.Footer>
           <Message.Actions reveal="hover">
-            <Message.CopyAction />
+            <Message.CopyButton />
           </Message.Actions>
         </Message.Footer>
       </Message.Root>
@@ -192,7 +192,7 @@ export function MessageReveal() {
         </Message.Content>
         <Message.Footer>
           <Message.Actions reveal="hover">
-            <Message.CopyAction />
+            <Message.CopyButton />
             <Message.Action label="Retry">
               <RotateCcw size="1em" aria-hidden="true" />
             </Message.Action>
@@ -268,7 +268,7 @@ export function MessageRtl() {
         </Message.Content>
         <Message.Footer>
           <Message.Actions>
-            <Message.CopyAction labels={{ copy: 'نسخ', copied: 'تم النسخ' }} />
+            <Message.CopyButton labels={{ copy: 'نسخ', copied: 'تم النسخ' }} />
           </Message.Actions>
         </Message.Footer>
       </Message.Root>

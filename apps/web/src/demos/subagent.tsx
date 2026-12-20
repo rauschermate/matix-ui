@@ -27,7 +27,7 @@ export function SubagentDefault() {
   return (
     <div {...stylex.props(frame)}>
       <Subagent.Root status="done" defaultOpen>
-        <Subagent.Header name="Research agent" model="small" duration="Ran for 14 seconds" />
+        <Subagent.Header name="Research agent" model="small" duration={14000} />
         <Subagent.Content>
           <Subagent.Instructions>{TASK}</Subagent.Instructions>
           <Subagent.Tools>
@@ -61,7 +61,7 @@ export function SubagentLive() {
         <Subagent.Header
           name="Research agent"
           model="small"
-          duration={finished ? 'Ran for 6 seconds' : undefined}
+          duration={finished ? 6000 : undefined}
         />
         <Subagent.Content>
           <Subagent.Instructions>{TASK}</Subagent.Instructions>
@@ -120,7 +120,7 @@ export function SubagentError() {
   return (
     <div {...stylex.props(frame)}>
       <Subagent.Root status="error" defaultOpen>
-        <Subagent.Header name="Research agent" duration="Stopped after 30 seconds" />
+        <Subagent.Header name="Research agent" duration={30000} />
         <Subagent.Content>
           <Subagent.Tools>
             <Subagent.Tool name="web_search" status="error">

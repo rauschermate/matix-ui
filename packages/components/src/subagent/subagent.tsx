@@ -20,6 +20,7 @@ import { formatValue } from '../tool/format-value';
 import { styles as toolStyles } from '../tool/tool.styles';
 import { styles } from './subagent.styles';
 import { cx } from '../_utils/cx';
+import { formatDuration } from '../_utils/format-duration';
 
 type SubagentStatus = 'pending' | 'running' | 'done' | 'error';
 
@@ -44,8 +45,8 @@ interface SubagentHeaderProps extends Omit<
   name: ReactNode;
   /** The model that runs the subagent, in a badge. */
   model?: ReactNode;
-  /** A short text under the name, for example the duration. */
-  duration?: ReactNode;
+  /** How long the run took, in milliseconds. It shows under the name, for example "14s". */
+  duration?: number;
   /** Replaces the status text that screen readers announce, for example to translate it. */
   labels?: SubagentLabels;
   /** Replaces the default icon for each status. Size it to `1em`. */
@@ -115,7 +116,7 @@ function SubagentHeader({ name, model, duration, icon, ...props }: SubagentHeade
           </Badge>
         )}
       </span>
-      {duration != null && <Trace.Description>{duration}</Trace.Description>}
+      {duration != null && <Trace.Description>{formatDuration(duration)}</Trace.Description>}
     </Trace.Trigger>
   );
 }
