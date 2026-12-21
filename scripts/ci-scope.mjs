@@ -4,7 +4,11 @@
  * Decides which CI jobs a diff needs. Prints `key=value` lines for
  * $GITHUB_OUTPUT:
  *
- *   packages=true|false      run the package tests and the packed-consumer smoke
+ *   packages=true|false      run the packed-consumer smoke (and the full test
+ *                            suite on a push to master)
+ *   test-files=<list>        space-separated test files a pull request runs;
+ *                            empty skips them
+ *   test-all=true|false      the selection is the whole suite, so coverage runs
  *   bench-files=<list>       space-separated bench files to gate; empty skips them
  *   control-files=<list>     unaffected bench files that measure runner drift
  *   base-bench-files=<list>  the same files at their base paths; empty if none
@@ -15,7 +19,9 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { affectedFiles } from './affected-files.mjs';
 import { affectedBenchmarkFiles } from './check-bench-regression.mjs';
 
 // Files that no package test, bench or packed consumer reads. The docs site
@@ -38,6 +44,32 @@ export function needsPackageChecks(changedFiles) {
       PACKAGE_RELEVANT_DOCS.includes(file) ||
       !PACKAGE_IRRELEVANT.some((pattern) => pattern.test(file)),
   );
+}
+
+// A change here can change the result of any test.
+const SHARED_TEST_INPUTS = new Set([
+  '.github/workflows/ci.yml',
+  'bun.lock',
+  'package.json',
+  'scripts/affected-files.mjs',
+  'scripts/ci-scope.mjs',
+  'tsconfig.json',
+  'vitest.config.ts',
+  'vitest.setup.ts',
+  'vitest.stylex-plugin.ts',
+]);
+
+export function isSharedTestInput(file) {
+  return SHARED_TEST_INPUTS.has(file) || file.startsWith('tooling/');
+}
+
+// test-stylex.ts compiles a `*.styles.ts` file that the test names by path,
+// next to the test, and inlines the token constants.
+const STYLEX_TEST_HELPER = 'packages/components/src/test-stylex.ts';
+
+export function testReadsOf(reader, testFile) {
+  if (reader !== STYLEX_TEST_HELPER) return undefined;
+  return [`${path.posix.dirname(testFile)}/`, 'packages/tokens/src/', 'packages/core/src/'];
 }
 
 // Simple components with 3 stable benchmarks each (rme under 0.5% locally).
@@ -90,9 +122,53 @@ function git(...args) {
     .filter(Boolean);
 }
 
+/**
+ * True when a package manifest change only adds `exports` subpaths or bumps
+ * `version`. A new subpath changes no existing import, and a file that
+ * imports it is itself in the diff. Tests and benchmarks never read `version`.
+ */
+export function isInertManifestChange(baseManifest, headManifest) {
+  const {
+    exports: baseExports = {},
+    version: _baseVersion,
+    ...baseRest
+  } = JSON.parse(baseManifest);
+  const {
+    exports: headExports = {},
+    version: _headVersion,
+    ...headRest
+  } = JSON.parse(headManifest);
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  return (
+    same(baseRest, headRest) &&
+    Object.keys(baseExports).every((key) => same(baseExports[key], headExports[key]))
+  );
+}
+
+/** Reads every file under packages/ at `sha` with one git process. */
+function readPackageSources(sha, trackedFiles) {
+  const files = [...trackedFiles].filter((file) => file.startsWith('packages/'));
+  const output = execFileSync('git', ['cat-file', '--batch'], {
+    input: files.map((file) => `${sha}:${file}`).join('\n'),
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  const sources = new Map();
+  let offset = 0;
+  for (const file of files) {
+    const headerEnd = output.indexOf(10, offset);
+    const size = Number(output.toString('utf8', offset, headerEnd).split(' ')[2]);
+    sources.set(file, output.toString('utf8', headerEnd + 1, headerEnd + 1 + size));
+    offset = headerEnd + 1 + size + 1;
+  }
+  return sources;
+}
+
 export function scope(baseSha, headSha) {
   const trackedFiles = new Set(git('ls-tree', '-r', '--name-only', headSha));
   const benchFiles = [...trackedFiles].filter((file) => /\.bench\.tsx?$/.test(file));
+  const testFiles = [...trackedFiles].filter((file) =>
+    /^packages\/[^/]+\/src\/.*\.test\.tsx?$/.test(file),
+  );
 
   let changedFiles;
   try {
@@ -100,11 +176,32 @@ export function scope(baseSha, headSha) {
     // change to that input.
     changedFiles = git('diff', '--name-only', '--no-renames', baseSha, headSha);
   } catch {
-    return { packages: true, benchFiles: benchFiles.sort(), controlFiles: [], baseFiles: [] };
+    return {
+      packages: true,
+      testFiles: testFiles.sort(),
+      testAll: true,
+      benchFiles: benchFiles.sort(),
+      controlFiles: [],
+      baseFiles: [],
+    };
   }
 
-  const readSource = (file) => gitRaw('show', `${headSha}:${file}`);
-  const selected = affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, readSource);
+  const sources = readPackageSources(headSha, trackedFiles);
+  const readSource = (file) => sources.get(file) ?? gitRaw('show', `${headSha}:${file}`);
+
+  const graphChanges = changedFiles.filter((file) => {
+    if (!/^packages\/[^/]+\/package\.json$/.test(file) || !trackedFiles.has(file)) return true;
+    try {
+      return !isInertManifestChange(gitRaw('show', `${baseSha}:${file}`), readSource(file));
+    } catch {
+      return true;
+    }
+  });
+  const selectedTests = affectedFiles(testFiles, graphChanges, trackedFiles, readSource, {
+    isShared: isSharedTestInput,
+    readsOf: testReadsOf,
+  });
+  const selected = affectedBenchmarkFiles(graphChanges, benchFiles, trackedFiles, readSource);
   const controlFiles = pickControlFiles(benchFiles, selected);
 
   const renames = new Map();
@@ -114,8 +211,11 @@ export function scope(baseSha, headSha) {
   }
   const baseTracked = new Set(git('ls-tree', '-r', '--name-only', baseSha));
 
+  const packages = needsPackageChecks(changedFiles);
   return {
-    packages: needsPackageChecks(changedFiles),
+    packages,
+    testFiles: packages ? selectedTests : [],
+    testAll: selectedTests.length === testFiles.length,
     benchFiles: selected,
     controlFiles,
     baseFiles: baseBenchFiles(selected, controlFiles, renames, baseTracked),
@@ -127,6 +227,8 @@ if (isMain) {
   const [baseSha, headSha = 'HEAD'] = process.argv.slice(2);
   const result = scope(baseSha, headSha);
   console.log(`packages=${result.packages}`);
+  console.log(`test-files=${result.testFiles.join(' ')}`);
+  console.log(`test-all=${result.testAll}`);
   console.log(`bench-files=${result.benchFiles.join(' ')}`);
   console.log(`control-files=${result.controlFiles.join(' ')}`);
   console.log(`base-bench-files=${result.baseFiles.join(' ')}`);

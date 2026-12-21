@@ -127,8 +127,8 @@
  *     node scripts/check-bench-regression.mjs <base.json> <head.json>
  */
 
-import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { affectedFiles } from './affected-files.mjs';
 
 const REGRESSION_THRESHOLD_PCT = 10;
 const MIN_ABS_DELTA_MS = 0.02;
@@ -139,6 +139,7 @@ const SHARED_BENCHMARK_INPUTS = new Set([
   '.github/workflows/ci.yml',
   'bun.lock',
   'package.json',
+  'scripts/affected-files.mjs',
   'scripts/bench-json-reporter.mjs',
   'scripts/check-bench-regression.mjs',
   'scripts/ci-scope.mjs',
@@ -147,108 +148,36 @@ const SHARED_BENCHMARK_INPUTS = new Set([
   'vitest.setup.ts',
   'vitest.stylex-plugin.ts',
 ]);
-const SHARED_BENCHMARK_PREFIXES = ['packages/core/', 'packages/tokens/', 'tooling/'];
+// The import graph covers packages/core and packages/tokens too: a token file
+// change reaches only the benchmarks that import it.
+const SHARED_BENCHMARK_PREFIXES = ['tooling/'];
 const DOCS_FILE = /\.(md|mdx)$/;
 
-function packageOf(file) {
-  return file.match(/^packages\/([^/]+)\//)?.[1];
-}
-
-/**
- * Returns null when every benchmark package is affected; otherwise returns
- * the package names whose benchmarks can be attributed to the diff.
- */
-export function detectAffectedBenchmarkPackages(allChangedFiles) {
-  const changedFiles = allChangedFiles.filter((file) => !DOCS_FILE.test(file));
-  if (
-    changedFiles.some(
-      (file) =>
-        SHARED_BENCHMARK_INPUTS.has(file) ||
-        SHARED_BENCHMARK_PREFIXES.some((prefix) => file.startsWith(prefix)),
-    )
-  ) {
-    return null;
-  }
-
-  const affected = new Set();
-  for (const file of changedFiles) {
-    const match = file.match(/^packages\/([^/]+)\//);
-    if (match) affected.add(match[1]);
-  }
-  return affected;
-}
-
-// Over-matches on purpose: a `from '…'` inside a comment only adds a file to
-// the import graph. Missing a real import would hide an affected benchmark.
-const IMPORT_SPECIFIER = /\bfrom\s*['"]([^'"]+)['"]|\bimport\s*\(?\s*['"]([^'"]+)['"]/g;
-// Imports the scanner cannot follow. A file that uses one runs every benchmark.
-const UNFOLLOWABLE_IMPORT = /\brequire\s*\(|\bimport\s*\(\s*[^'"\s]|\bimport\.meta\.glob/;
-const SOURCE_EXTENSIONS = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'];
-
-function resolveRelativeImport(fromFile, specifier, trackedFiles) {
-  const base = path.posix.join(path.posix.dirname(fromFile), specifier.replace(/\.js$/, ''));
-  return SOURCE_EXTENSIONS.map((ext) => base + ext).find((file) => trackedFiles.has(file));
+function isSharedBenchmarkInput(file) {
+  return (
+    SHARED_BENCHMARK_INPUTS.has(file) ||
+    SHARED_BENCHMARK_PREFIXES.some((prefix) => file.startsWith(prefix))
+  );
 }
 
 /**
  * The bench files whose import graph contains a changed file. Returns every
- * bench file when a shared input changed, or when an import cannot be
- * resolved, so an unknown dependency always runs the benchmark.
+ * bench file when a shared input changed. An import the scanner cannot follow
+ * runs every benchmark that reaches it.
  */
 export function affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, readSource) {
-  const all = [...benchFiles].sort();
-  const affectedPackages = detectAffectedBenchmarkPackages(changedFiles);
-  if (affectedPackages === null) return all;
-
-  const changed = new Set(changedFiles);
-  // A package's config (package.json, tsconfig) can change how all of its
-  // source runs. The tsdown config only shapes dist/, which benchmarks skip.
-  const configChanged = new Set(
-    changedFiles
-      .filter(
-        (file) =>
-          /^packages\/[^/]+\/(?!src\/)/.test(file) &&
-          !DOCS_FILE.test(file) &&
-          !file.endsWith('/tsdown.config.ts'),
-      )
-      .map(packageOf),
+  return affectedFiles(
+    benchFiles,
+    changedFiles.filter((file) => !DOCS_FILE.test(file)),
+    trackedFiles,
+    readSource,
+    {
+      isShared: isSharedBenchmarkInput,
+      // The tsdown config only shapes dist/, which benchmarks skip.
+      isPackageConfig: (file) =>
+        /^packages\/[^/]+\/(?!src\/)/.test(file) && !file.endsWith('/tsdown.config.ts'),
+    },
   );
-
-  const affected = [];
-  for (const benchFile of all) {
-    const pkg = packageOf(benchFile);
-    if (configChanged.has(pkg)) {
-      affected.push(benchFile);
-      continue;
-    }
-    const seen = new Set();
-    const queue = [benchFile];
-    let hit = false;
-    while (queue.length > 0 && !hit) {
-      const file = queue.pop();
-      if (seen.has(file)) continue;
-      seen.add(file);
-      if (changed.has(file)) {
-        hit = true;
-        break;
-      }
-      const source = readSource(file);
-      if (UNFOLLOWABLE_IMPORT.test(source)) return all;
-      for (const match of source.matchAll(IMPORT_SPECIFIER)) {
-        const specifier = match[1] ?? match[2];
-        if (specifier.startsWith('.')) {
-          const resolved = resolveRelativeImport(file, specifier, trackedFiles);
-          if (resolved === undefined) return all;
-          queue.push(resolved);
-        } else if (/^@matixui\/(components|charts)(\/|$)/.test(specifier)) {
-          const target = specifier.split('/')[1];
-          if (affectedPackages.has(target)) hit = true;
-        }
-      }
-    }
-    if (hit) affected.push(benchFile);
-  }
-  return affected;
 }
 
 /** Flatten a vitest bench JSON report into Map<key, benchmark stats>. */

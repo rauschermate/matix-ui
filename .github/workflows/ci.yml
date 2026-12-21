@@ -13,14 +13,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Picks the jobs a diff needs: docs-only changes skip the package tests, and
-  # the benchmarks run only the bench files whose import graph the diff touches.
-  # A job skipped by `if` reports success, so it never blocks a merge.
+  # Picks the jobs a diff needs. A pull request runs only the test and bench
+  # files whose import graph the diff touches (scripts/affected-files.mjs).
+  # A push to master runs the whole test suite, so a selection miss shows
+  # there. A job skipped by `if` reports success, so it never blocks a merge.
   scope:
     name: Scope
     runs-on: ubuntu-latest
     outputs:
       packages: ${{ steps.scope.outputs.packages }}
+      test-files: ${{ steps.scope.outputs.test-files }}
+      test-all: ${{ steps.scope.outputs.test-all }}
       bench-files: ${{ steps.scope.outputs.bench-files }}
       control-files: ${{ steps.scope.outputs.control-files }}
       base-bench-files: ${{ steps.scope.outputs.base-bench-files }}
@@ -99,7 +102,11 @@ jobs:
     runs-on: ubuntu-latest
     # No `needs: quality`: this is the longest job after the benchmarks.
     needs: scope
-    if: needs.scope.outputs.packages == 'true'
+    if: >-
+      github.event_name == 'push' && needs.scope.outputs.packages == 'true' ||
+      github.event_name == 'pull_request' && needs.scope.outputs.test-files != ''
+    env:
+      TEST_FILES: ${{ needs.scope.outputs.test-files }}
     steps:
       - uses: actions/checkout@v4
 
@@ -118,8 +125,15 @@ jobs:
         # StyleX cross-package imports resolve through each package's dist
         run: bun run build:packages
 
+      # The coverage thresholds hold for the whole suite only, so a partial
+      # run skips coverage.
       - name: Run tests
+        if: github.event_name == 'push' || needs.scope.outputs.test-all == 'true'
         run: bunx vitest run --coverage
+
+      - name: Run affected tests
+        if: github.event_name == 'pull_request' && needs.scope.outputs.test-all != 'true'
+        run: bunx vitest run $TEST_FILES
 
   bench:
     name: Benchmarks
