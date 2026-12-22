@@ -21,19 +21,8 @@
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { affectedFiles } from './affected-files.mjs';
+import { affectedFiles, isSharedInput, PACKAGE_IRRELEVANT } from './affected-files.mjs';
 import { affectedBenchmarkFiles } from './check-bench-regression.mjs';
-
-// Files that no package test, bench or packed consumer reads. The docs site
-// has its own build in the "Build, Package & Size Check" job.
-const PACKAGE_IRRELEVANT = [
-  /^apps\//,
-  /^skills\//,
-  /^docs\//,
-  /^\.changeset\//,
-  /^\.claude\//,
-  /\.mdx?$/,
-];
 
 // The packed consumer builds a Next.js app with the StyleX config from this file.
 const PACKAGE_RELEVANT_DOCS = ['skills/matix-migrate/references/01-setup-stylex.md'];
@@ -44,23 +33,6 @@ export function needsPackageChecks(changedFiles) {
       PACKAGE_RELEVANT_DOCS.includes(file) ||
       !PACKAGE_IRRELEVANT.some((pattern) => pattern.test(file)),
   );
-}
-
-// A change here can change the result of any test.
-const SHARED_TEST_INPUTS = new Set([
-  '.github/workflows/ci.yml',
-  'bun.lock',
-  'package.json',
-  'scripts/affected-files.mjs',
-  'scripts/ci-scope.mjs',
-  'tsconfig.json',
-  'vitest.config.ts',
-  'vitest.setup.ts',
-  'vitest.stylex-plugin.ts',
-]);
-
-export function isSharedTestInput(file) {
-  return SHARED_TEST_INPUTS.has(file) || file.startsWith('tooling/');
 }
 
 // test-stylex.ts compiles a `*.styles.ts` file that the test names by path,
@@ -109,7 +81,7 @@ export function baseBenchFiles(gated, controls, renames, baseTracked) {
 }
 
 function gitRaw(...args) {
-  return execFileSync('git', args, {
+  return execFileSync('git', ['-c', 'core.quotepath=off', ...args], {
     encoding: 'utf8',
     maxBuffer: 64 * 1024 * 1024,
     stdio: ['ignore', 'pipe', 'pipe'],
@@ -198,7 +170,7 @@ export function scope(baseSha, headSha) {
     }
   });
   const selectedTests = affectedFiles(testFiles, graphChanges, trackedFiles, readSource, {
-    isShared: isSharedTestInput,
+    isShared: isSharedInput,
     readsOf: testReadsOf,
   });
   const selected = affectedBenchmarkFiles(graphChanges, benchFiles, trackedFiles, readSource);

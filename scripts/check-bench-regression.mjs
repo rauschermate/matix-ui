@@ -128,37 +128,18 @@
  */
 
 import { pathToFileURL } from 'node:url';
-import { affectedFiles } from './affected-files.mjs';
+import { affectedFiles, isSharedInput } from './affected-files.mjs';
 
 const REGRESSION_THRESHOLD_PCT = 10;
 const MIN_ABS_DELTA_MS = 0.02;
 const CI_SCALE_K = 2;
 const SUITE_DRIFT_THRESHOLD_PCT = 10;
 const MIN_BENCHES_FOR_DRIFT = 6;
-const SHARED_BENCHMARK_INPUTS = new Set([
-  '.github/workflows/ci.yml',
-  'bun.lock',
-  'package.json',
-  'scripts/affected-files.mjs',
+const BENCHMARK_SCRIPTS = new Set([
   'scripts/bench-json-reporter.mjs',
   'scripts/check-bench-regression.mjs',
-  'scripts/ci-scope.mjs',
-  'tsconfig.json',
-  'vitest.config.ts',
-  'vitest.setup.ts',
-  'vitest.stylex-plugin.ts',
 ]);
-// The import graph covers packages/core and packages/tokens too: a token file
-// change reaches only the benchmarks that import it.
-const SHARED_BENCHMARK_PREFIXES = ['tooling/'];
 const DOCS_FILE = /\.(md|mdx)$/;
-
-function isSharedBenchmarkInput(file) {
-  return (
-    SHARED_BENCHMARK_INPUTS.has(file) ||
-    SHARED_BENCHMARK_PREFIXES.some((prefix) => file.startsWith(prefix))
-  );
-}
 
 /**
  * The bench files whose import graph contains a changed file. Returns every
@@ -171,12 +152,7 @@ export function affectedBenchmarkFiles(changedFiles, benchFiles, trackedFiles, r
     changedFiles.filter((file) => !DOCS_FILE.test(file)),
     trackedFiles,
     readSource,
-    {
-      isShared: isSharedBenchmarkInput,
-      // The tsdown config only shapes dist/, which benchmarks skip.
-      isPackageConfig: (file) =>
-        /^packages\/[^/]+\/(?!src\/)/.test(file) && !file.endsWith('/tsdown.config.ts'),
-    },
+    { isShared: (file) => BENCHMARK_SCRIPTS.has(file) || isSharedInput(file) },
   );
 }
 

@@ -14,18 +14,46 @@
  * - A file with an import the scanner cannot follow (`require`, a computed
  *   `import()`, `import.meta.glob`) or a relative import it cannot resolve
  *   makes every target that reaches it run.
- * - A change to a package's own config (package.json, tsconfig) counts as a
+ * - A change to a package's own config (package.json, tsdown, tsconfig) counts as a
  *   change to every source file of that package.
  */
 
 import path from 'node:path';
 
 // Over-matches on purpose: a `from '…'` inside a comment only adds an edge.
-const IMPORT_SPECIFIER = /\bfrom\s*['"]([^'"]+)['"]|\bimport\s*\(?\s*['"]([^'"]+)['"]/g;
+// `require.resolve` counts because tests read the styles file it names.
+const IMPORT_SPECIFIER =
+  /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\.resolve\s*\(\s*)['"]([^'"]+)['"]/g;
 const UNFOLLOWABLE_IMPORT = /\brequire\s*\(|\bimport\s*\(\s*[^'"\s]|\bimport\.meta\.glob/;
 const READS_FILE_SYSTEM = /['"](node:)?fs(\/promises)?['"]/;
 const SOURCE_EXTENSIONS = ['', '.ts', '.tsx', '/index.ts', '/index.tsx'];
 const DOCS_FILE = /\.(md|mdx)$/;
+
+/** Files that no package test, benchmark or packed consumer reads. */
+export const PACKAGE_IRRELEVANT = [
+  /^apps\//,
+  /^skills\//,
+  /^docs\//,
+  /^\.changeset\//,
+  /^\.claude\//,
+  /\.mdx?$/,
+];
+
+// Repo tooling that runs outside vitest and outside the package build.
+const TEST_IRRELEVANT = [
+  ...PACKAGE_IRRELEVANT,
+  /^scripts\/(?!affected-files\.mjs$|ci-scope\.mjs$)/,
+  /^\.github\/workflows\/release\.yml$/,
+  /^(LICENSE|\.gitignore|\.oxfmtrc\.json|\.prettierignore)$/,
+];
+
+/**
+ * True for a file outside packages/ that can change every result. An unknown
+ * file counts as shared, so a new root config runs everything.
+ */
+export function isSharedInput(file) {
+  return !file.startsWith('packages/') && !TEST_IRRELEVANT.some((pattern) => pattern.test(file));
+}
 
 export function packageOf(file) {
   return file.match(/^packages\/([^/]+)\//)?.[1];
@@ -83,8 +111,6 @@ function createResolver(trackedFiles, readSource) {
  * @param {(file: string) => string} readSource
  * @param {object} rules
  * @param {(file: string) => boolean} rules.isShared   a change here runs every target
- * @param {(file: string) => boolean} [rules.isPackageConfig]  a change here counts
- *   as a change to every source file of its package
  * @param {(reader: string, target: string) => string[] | undefined} [rules.readsOf]
  *   the path prefixes a file-system reader reads when `target` runs it;
  *   `undefined` means any package file
@@ -94,9 +120,8 @@ export function affectedFiles(targets, changedFiles, trackedFiles, readSource, r
   const all = [...targets].sort();
   if (changedFiles.some(rules.isShared)) return all;
 
-  const isPackageConfig =
-    rules.isPackageConfig ??
-    ((file) => /^packages\/[^/]+\/(?!src\/)/.test(file) && !DOCS_FILE.test(file));
+  const isPackageConfig = (file) =>
+    /^packages\/[^/]+\/(?!src\/)/.test(file) && !DOCS_FILE.test(file);
   const changed = new Set(changedFiles);
   const configChanged = new Set(changedFiles.filter(isPackageConfig).map(packageOf));
   const packageFileChanged = changedFiles.some((file) => file.startsWith('packages/'));
@@ -112,7 +137,7 @@ export function affectedFiles(targets, changedFiles, trackedFiles, readSource, r
       result = undefined;
     } else {
       for (const match of source.matchAll(IMPORT_SPECIFIER)) {
-        const resolved = resolve(file, match[1] ?? match[2]);
+        const resolved = resolve(file, match[1]);
         if (resolved === undefined) {
           result = undefined;
           break;

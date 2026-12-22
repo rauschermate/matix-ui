@@ -529,7 +529,6 @@ test('files outside every benchmark import graph run no benchmarks', () => {
   assert.deepEqual(affected(['packages/components/src/badge/badge.test.tsx']), []);
   assert.deepEqual(affected(['packages/charts/src/internal/chart.styles.ts']), []);
   assert.deepEqual(affected(['packages/components/src/badge/badge.mdx', 'README.md']), []);
-  assert.deepEqual(affected(['packages/components/tsdown.config.ts']), []);
   assert.deepEqual(affected(['apps/web/src/app/page.tsx', 'packages/cli/src/index.ts']), []);
 });
 
@@ -553,6 +552,12 @@ test('shared inputs run every benchmark', () => {
   assert.deepEqual(affected(['.github/workflows/ci.yml']), ALL_BENCHES);
   assert.deepEqual(affected(['scripts/bench-json-reporter.mjs']), ALL_BENCHES);
   assert.deepEqual(affected(['scripts/ci-scope.mjs']), ALL_BENCHES);
+});
+
+test('a build config change reaches the benchmarks that load the built package', () => {
+  assert.deepEqual(affected(['packages/tokens/tsdown.config.ts']), [
+    'packages/components/src/button/button.bench.tsx',
+  ]);
 });
 
 test('a package config change runs every benchmark of that package', () => {
