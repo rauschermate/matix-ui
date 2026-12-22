@@ -11,14 +11,13 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { affectedFiles, isSharedInput } from './affected-files.mjs';
+import { isSharedInput } from './affected-files.mjs';
 import {
   baseBenchFiles,
   needsPackageChecks,
   isInertManifestChange,
   pickControlFiles,
   scope,
-  testReadsOf,
 } from './ci-scope.mjs';
 
 assert.equal(needsPackageChecks(['apps/web/src/app/page.tsx', 'apps/web/package.json']), false);
@@ -75,48 +74,6 @@ for (const file of [
 ]) {
   assert.equal(isSharedInput(file), false);
 }
-
-const HELPER = 'packages/components/src/test-stylex.ts';
-assert.deepEqual(testReadsOf(HELPER, 'packages/components/src/dialog/dialog.test.tsx'), [
-  'packages/components/src/dialog/',
-  'packages/tokens/src/',
-  'packages/core/src/',
-]);
-assert.equal(
-  testReadsOf('packages/cli/src/registry.ts', 'packages/cli/src/plan.test.ts'),
-  undefined,
-);
-
-const SOURCES = {
-  'packages/components/package.json': JSON.stringify({ name: '@matixui/components' }),
-  [HELPER]: "import { readFileSync } from 'node:fs';",
-  'packages/components/src/dialog/dialog.test.tsx':
-    "import { stylexRules } from '../test-stylex';\nimport { Dialog } from './dialog';",
-  'packages/components/src/dialog/dialog.tsx': '',
-  'packages/components/src/dialog/dialog.styles.ts': '',
-  'packages/components/src/badge/badge.test.tsx': "import { Badge } from './badge';",
-  'packages/components/src/badge/badge.tsx': '',
-};
-const TESTS = Object.keys(SOURCES).filter((file) => file.endsWith('.test.tsx'));
-const DIALOG_TEST = 'packages/components/src/dialog/dialog.test.tsx';
-const BADGE_TEST = 'packages/components/src/badge/badge.test.tsx';
-const affectedTests = (changed) =>
-  affectedFiles(TESTS, changed, new Set(Object.keys(SOURCES)), (file) => SOURCES[file], {
-    isShared: isSharedInput,
-    readsOf: testReadsOf,
-  });
-
-// The styles file is read by path, not imported.
-assert.deepEqual(affectedTests(['packages/components/src/dialog/dialog.styles.ts']), [DIALOG_TEST]);
-assert.deepEqual(affectedTests(['packages/tokens/src/hooks.stylex.ts']), [DIALOG_TEST]);
-assert.deepEqual(affectedTests(['packages/components/src/badge/badge.tsx']), [BADGE_TEST]);
-assert.deepEqual(affectedTests(['apps/web/src/app/page.tsx']), []);
-// Tests run against dist/, so a build config change reaches every test of the package.
-assert.deepEqual(affectedTests(['packages/components/tsdown.config.ts']), [
-  BADGE_TEST,
-  DIALOG_TEST,
-]);
-assert.deepEqual(affectedTests(['vitest.setup.ts']), [BADGE_TEST, DIALOG_TEST]);
 
 const manifest = (fields) => JSON.stringify({ name: '@matixui/components', ...fields });
 const BUTTON = { './button': { import: './dist/button/index.js' } };
@@ -177,11 +134,11 @@ const commit = () => {
 try {
   process.chdir(repo);
   git('init', '-q');
-  const A = 'packages/components/src/a/a.test.ts';
-  const B = 'packages/components/src/b/b.test.ts';
-  const C = 'packages/components/src/c/c.test.ts';
-  const E = 'packages/components/src/é/é.test.ts';
-  const A_BENCH = 'packages/components/src/a/a.bench.ts';
+  const A = 'packages/components/src/a/a.bench.ts';
+  const B = 'packages/components/src/b/b.bench.ts';
+  const C = 'packages/components/src/c/c.bench.ts';
+  const D = 'packages/components/src/d/d.bench.ts';
+  const E = 'packages/components/src/é/é.bench.ts';
   write({
     'packages/tokens/package.json': JSON.stringify({
       name: '@matixui/tokens',
@@ -190,54 +147,61 @@ try {
     // Multi-byte text checks the byte offsets of the batch reader.
     'packages/tokens/src/x.ts': "export const x = '… é 漢字';\n",
     [A]: "import '@matixui/tokens/x';\n",
-    [A_BENCH]: "import '@matixui/tokens/x';\n",
     [B]: "const b = await import('./b');\n",
     'packages/components/src/b/b.ts': 'export const b = 1;\n',
     [C]: "const styles = require.resolve('../b/b.ts');\n",
+    [D]: "import { readFileSync } from 'node:fs';\n",
   });
   const base = commit();
-  const testsFor = (change) => {
+  const benchesFor = (change) => {
     git('checkout', '-q', base);
     change();
-    return scope(base, commit());
+    return scope(base, commit()).benchFiles;
   };
 
-  const token = testsFor(() => write({ 'packages/tokens/src/x.ts': 'export const x = 2;\n' }));
-  assert.deepEqual(token.testFiles, [A]);
-  assert.deepEqual(token.benchFiles, [A_BENCH]);
-  assert.equal(token.testAll, false);
-
-  // Tests and benchmarks load the built tokens package.
-  const build = testsFor(() => write({ 'packages/tokens/tsdown.config.ts': '' }));
-  assert.deepEqual(build.testFiles, [A]);
-  assert.deepEqual(build.benchFiles, [A_BENCH]);
-
-  const dynamic = testsFor(() => write({ 'packages/components/src/b/b.ts': '' }));
-  assert.deepEqual(dynamic.testFiles, [B, C]);
-
+  // D reads the file system, so it runs for every package change.
+  assert.deepEqual(
+    benchesFor(() => write({ 'packages/tokens/src/x.ts': 'export const x = 2;\n' })),
+    [A, D],
+  );
+  // Benchmarks load the built tokens package.
+  assert.deepEqual(
+    benchesFor(() => write({ 'packages/tokens/tsdown.config.ts': '' })),
+    [A, D],
+  );
+  assert.deepEqual(
+    benchesFor(() => write({ 'packages/components/src/b/b.ts': '' })),
+    [B, C, D],
+  );
+  assert.deepEqual(
+    benchesFor(() => write({ [E]: '' })),
+    [D, E],
+  );
   for (const file of ['bunfig.toml', 'vitest.config.ts', 'package.json']) {
-    const shared = testsFor(() => write({ [file]: '{}' }));
-    assert.equal(shared.testAll, true, file);
-    assert.deepEqual(shared.benchFiles, [A_BENCH], file);
+    assert.deepEqual(
+      benchesFor(() => write({ [file]: '{}' })),
+      [A, B, C, D],
+      file,
+    );
   }
 
   // A rename must count as a change to the old path too.
+  git('checkout', '-q', base);
   write({ 'tooling/t.cjs': 'module.exports = 1;\n' });
   const withTooling = commit();
   mkdirSync(path.join(repo, 'docs'), { recursive: true });
   renameSync(path.join(repo, 'tooling/t.cjs'), path.join(repo, 'docs/t.cjs'));
-  assert.equal(scope(withTooling, commit()).testAll, true);
+  assert.deepEqual(scope(withTooling, commit()).benchFiles, [A, B, C, D]);
 
-  assert.deepEqual(testsFor(() => write({ [E]: '' })).testFiles, [E]);
-
-  const docs = testsFor(() => write({ 'docs/x.md': 'x' }));
+  git('checkout', '-q', base);
+  write({ 'docs/x.md': 'x' });
+  const docs = scope(base, commit());
   assert.equal(docs.packages, false);
-  assert.deepEqual(docs.testFiles, []);
+  assert.deepEqual(docs.benchFiles, []);
 
   const noBase = scope('0'.repeat(40), base);
-  assert.equal(noBase.testAll, true);
-  assert.deepEqual(noBase.testFiles, [A, B, C]);
-  assert.deepEqual(noBase.benchFiles, [A_BENCH]);
+  assert.equal(noBase.packages, true);
+  assert.deepEqual(noBase.benchFiles, [A, B, C, D]);
 } finally {
   process.chdir(startDir);
   rmSync(repo, { recursive: true, force: true });

@@ -4,11 +4,7 @@
  * Decides which CI jobs a diff needs. Prints `key=value` lines for
  * $GITHUB_OUTPUT:
  *
- *   packages=true|false      run the packed-consumer smoke (and the full test
- *                            suite on a push to master)
- *   test-files=<list>        space-separated test files a pull request runs;
- *                            empty skips them
- *   test-all=true|false      the selection is the whole suite, so coverage runs
+ *   packages=true|false      run the test suite and the packed-consumer smoke
  *   bench-files=<list>       space-separated bench files to gate; empty skips them
  *   control-files=<list>     unaffected bench files that measure runner drift
  *   base-bench-files=<list>  the same files at their base paths; empty if none
@@ -19,9 +15,8 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { affectedFiles, isSharedInput, PACKAGE_IRRELEVANT } from './affected-files.mjs';
+import { PACKAGE_IRRELEVANT } from './affected-files.mjs';
 import { affectedBenchmarkFiles } from './check-bench-regression.mjs';
 
 // The packed consumer builds a Next.js app with the StyleX config from this file.
@@ -33,15 +28,6 @@ export function needsPackageChecks(changedFiles) {
       PACKAGE_RELEVANT_DOCS.includes(file) ||
       !PACKAGE_IRRELEVANT.some((pattern) => pattern.test(file)),
   );
-}
-
-// test-stylex.ts compiles a `*.styles.ts` file that the test names by path,
-// next to the test, and inlines the token constants.
-const STYLEX_TEST_HELPER = 'packages/components/src/test-stylex.ts';
-
-export function testReadsOf(reader, testFile) {
-  if (reader !== STYLEX_TEST_HELPER) return undefined;
-  return [`${path.posix.dirname(testFile)}/`, 'packages/tokens/src/', 'packages/core/src/'];
 }
 
 // Simple components with 3 stable benchmarks each (rme under 0.5% locally).
@@ -97,7 +83,7 @@ function git(...args) {
 /**
  * True when a package manifest change only adds `exports` subpaths or bumps
  * `version`. A new subpath changes no existing import, and a file that
- * imports it is itself in the diff. Tests and benchmarks never read `version`.
+ * imports it is itself in the diff. Benchmarks never read `version`.
  */
 export function isInertManifestChange(baseManifest, headManifest) {
   const {
@@ -138,9 +124,6 @@ function readPackageSources(sha, trackedFiles) {
 export function scope(baseSha, headSha) {
   const trackedFiles = new Set(git('ls-tree', '-r', '--name-only', headSha));
   const benchFiles = [...trackedFiles].filter((file) => /\.bench\.tsx?$/.test(file));
-  const testFiles = [...trackedFiles].filter((file) =>
-    /^packages\/[^/]+\/src\/.*\.test\.tsx?$/.test(file),
-  );
 
   let changedFiles;
   try {
@@ -150,8 +133,6 @@ export function scope(baseSha, headSha) {
   } catch {
     return {
       packages: true,
-      testFiles: testFiles.sort(),
-      testAll: true,
       benchFiles: benchFiles.sort(),
       controlFiles: [],
       baseFiles: [],
@@ -169,10 +150,6 @@ export function scope(baseSha, headSha) {
       return true;
     }
   });
-  const selectedTests = affectedFiles(testFiles, graphChanges, trackedFiles, readSource, {
-    isShared: isSharedInput,
-    readsOf: testReadsOf,
-  });
   const selected = affectedBenchmarkFiles(graphChanges, benchFiles, trackedFiles, readSource);
   const controlFiles = pickControlFiles(benchFiles, selected);
 
@@ -183,11 +160,8 @@ export function scope(baseSha, headSha) {
   }
   const baseTracked = new Set(git('ls-tree', '-r', '--name-only', baseSha));
 
-  const packages = needsPackageChecks(changedFiles);
   return {
-    packages,
-    testFiles: packages ? selectedTests : [],
-    testAll: selectedTests.length === testFiles.length,
+    packages: needsPackageChecks(changedFiles),
     benchFiles: selected,
     controlFiles,
     baseFiles: baseBenchFiles(selected, controlFiles, renames, baseTracked),
@@ -199,8 +173,6 @@ if (isMain) {
   const [baseSha, headSha = 'HEAD'] = process.argv.slice(2);
   const result = scope(baseSha, headSha);
   console.log(`packages=${result.packages}`);
-  console.log(`test-files=${result.testFiles.join(' ')}`);
-  console.log(`test-all=${result.testAll}`);
   console.log(`bench-files=${result.benchFiles.join(' ')}`);
   console.log(`control-files=${result.controlFiles.join(' ')}`);
   console.log(`base-bench-files=${result.baseFiles.join(' ')}`);

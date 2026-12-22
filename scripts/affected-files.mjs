@@ -1,5 +1,5 @@
 /**
- * Picks the target files (tests or benchmarks) whose import graph reaches a
+ * Picks the target files (benchmarks) whose import graph reaches a
  * changed file. Every rule fails closed: when the scanner cannot prove that a
  * target is unaffected, the target runs.
  *
@@ -9,8 +9,7 @@
  *   in another package reaches only the files that import the changed module.
  * - Other bare imports are dependencies; `bun.lock` covers them.
  * - A file that reads the file system (`node:fs`) can depend on any file, so a
- *   target that reaches it runs whenever a package file changes. A reader can
- *   declare narrower inputs through `rules.readsOf`.
+ *   target that reaches it runs whenever a package file changes.
  * - A file with an import the scanner cannot follow (`require`, a computed
  *   `import()`, `import.meta.glob`) or a relative import it cannot resolve
  *   makes every target that reaches it run.
@@ -21,7 +20,7 @@
 import path from 'node:path';
 
 // Over-matches on purpose: a `from '…'` inside a comment only adds an edge.
-// `require.resolve` counts because tests read the styles file it names.
+// `require.resolve` counts because its caller can read the file it names.
 const IMPORT_SPECIFIER =
   /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\.resolve\s*\(\s*)['"]([^'"]+)['"]/g;
 const UNFOLLOWABLE_IMPORT = /\brequire\s*\(|\bimport\s*\(\s*[^'"\s]|\bimport\.meta\.glob/;
@@ -40,7 +39,7 @@ export const PACKAGE_IRRELEVANT = [
 ];
 
 // Repo tooling that runs outside vitest and outside the package build.
-const TEST_IRRELEVANT = [
+const BENCH_IRRELEVANT = [
   ...PACKAGE_IRRELEVANT,
   /^scripts\/(?!affected-files\.mjs$|ci-scope\.mjs$)/,
   /^\.github\/workflows\/release\.yml$/,
@@ -52,7 +51,7 @@ const TEST_IRRELEVANT = [
  * file counts as shared, so a new root config runs everything.
  */
 export function isSharedInput(file) {
-  return !file.startsWith('packages/') && !TEST_IRRELEVANT.some((pattern) => pattern.test(file));
+  return !file.startsWith('packages/') && !BENCH_IRRELEVANT.some((pattern) => pattern.test(file));
 }
 
 export function packageOf(file) {
@@ -105,15 +104,12 @@ function createResolver(trackedFiles, readSource) {
 }
 
 /**
- * @param {string[]} targets       test or bench files
+ * @param {string[]} targets       bench files
  * @param {string[]} changedFiles  files the diff touches, renames listed on both sides
  * @param {Set<string>} trackedFiles
  * @param {(file: string) => string} readSource
  * @param {object} rules
  * @param {(file: string) => boolean} rules.isShared   a change here runs every target
- * @param {(reader: string, target: string) => string[] | undefined} [rules.readsOf]
- *   the path prefixes a file-system reader reads when `target` runs it;
- *   `undefined` means any package file
  * @returns {string[]} the affected targets, sorted
  */
 export function affectedFiles(targets, changedFiles, trackedFiles, readSource, rules) {
@@ -149,14 +145,9 @@ export function affectedFiles(targets, changedFiles, trackedFiles, readSource, r
     return result;
   }
 
-  function hit(file, target) {
+  function hit(file) {
     if (changed.has(file) || configChanged.has(packageOf(file))) return true;
-    if (!packageFileChanged || !READS_FILE_SYSTEM.test(readSource(file))) return false;
-    const prefixes = rules.readsOf?.(file, target);
-    if (prefixes === undefined) return true;
-    return changedFiles.some((changedFile) =>
-      prefixes.some((prefix) => changedFile.startsWith(prefix)),
-    );
+    return packageFileChanged && READS_FILE_SYSTEM.test(readSource(file));
   }
 
   return all.filter((target) => {
@@ -166,7 +157,7 @@ export function affectedFiles(targets, changedFiles, trackedFiles, readSource, r
       const file = queue.pop();
       if (seen.has(file)) continue;
       seen.add(file);
-      if (hit(file, target)) return true;
+      if (hit(file)) return true;
       const next = importsOf(file);
       if (next === undefined) return true;
       queue.push(...next);
