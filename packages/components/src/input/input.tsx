@@ -41,7 +41,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
             groupSize[size],
             overrideSx,
           )
-        : stylex.props(styles.wrapper))}
+        : stylex.props(styles.bareWrapper))}
     >
       {prefix != null && <span {...stylex.props(styles.adornment)}>{prefix}</span>}
       <InputPrimitive

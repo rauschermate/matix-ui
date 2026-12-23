@@ -148,4 +148,14 @@ describe('Input', () => {
     expect(css).toContain('max-width:40%');
     expect(css).toContain('overflow:hidden');
   });
+
+  it('leaves the layout to sx without an adornment, and keeps focus when a suffix appears', async () => {
+    const { rerender } = render(<Input aria-label="Search" />);
+    const input = screen.getByRole('textbox');
+    const rules = await stylexRules(require.resolve('./input.styles.ts'));
+    expect(rulesFor(input.parentElement!, rules)).toContain('display:contents');
+    input.focus();
+    rerender(<Input aria-label="Search" suffix="x" />);
+    expect(screen.getByRole('textbox')).toHaveFocus();
+  });
 });

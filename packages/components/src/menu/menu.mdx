@@ -77,6 +77,40 @@ Set `destructive` on `Menu.Item` to render it in a danger style.
 </Menu.Root>
 ```
 
+## Row Actions
+
+To use another component as the trigger, pass it to `render`. To ask for a confirmation, open an [AlertDialog](/docs/alert-dialog) from state, outside the menu. The menu unmounts when it closes, and a dialog inside it goes with it.
+
+```tsx
+const [removing, setRemoving] = useState(null);
+
+<Menu.Root>
+  <Menu.Trigger
+    render={<IconButton variant="ghost" size="sm" aria-label={`Actions for ${member.name}`} />}
+  >
+    <MoreHorizontalIcon size="1em" />
+  </Menu.Trigger>
+  <Menu.Portal>
+    <Menu.Positioner>
+      <Menu.Popup>
+        <Menu.Item destructive onClick={() => setRemoving(member)}>
+          Remove
+        </Menu.Item>
+      </Menu.Popup>
+    </Menu.Positioner>
+  </Menu.Portal>
+</Menu.Root>;
+
+<AlertDialog.Root
+  open={removing != null}
+  onOpenChange={(open) => {
+    if (!open) setRemoving(null);
+  }}
+>
+  {/* Portal, Backdrop, Popup, Title, and the buttons */}
+</AlertDialog.Root>;
+```
+
 ## Checkbox Items
 
 Use `Menu.CheckboxItem` for togglable options. Put a `Menu.CheckboxItemIndicator` in each item to show a check when the item is on. To replace the check, pass your own icon as children.

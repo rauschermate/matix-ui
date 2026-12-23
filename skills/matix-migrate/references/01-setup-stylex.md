@@ -122,7 +122,7 @@ module.exports = {
         runtimeInjection: false,
         enableInlinedConditionalMerge: true,
         treeshakeCompensation: true,
-        aliases: { '@/*': [`${root}/src/*`] },
+        aliases: { '@/*': [`${root}/src/*`, `${root}/*`] },
         unstable_moduleResolution: { type: 'commonJS', rootDir: root },
       },
     ],
@@ -151,6 +151,8 @@ const config = {
         'app/**/*.{js,jsx,ts,tsx}',
         'pages/**/*.{js,jsx,ts,tsx}',
         'components/**/*.{js,jsx,ts,tsx}',
+        'lib/**/*.{js,jsx,ts,tsx}',
+        'theme/**/*.{js,jsx,ts,tsx}',
       ],
       babelConfig: {
         babelrc: false,
@@ -167,6 +169,10 @@ const config = {
 
 export default config;
 ```
+
+The `aliases` cover both `@/*` → `./src/*` and `@/*` → `./*`. If `tsconfig.json` has other
+`paths`, add them. The `include` must cover every root folder that holds StyleX code. If a
+folder is missing, its styles get class names but no CSS, and you get no error.
 
 Do not add `@matixui/*` to `transpilePackages` or `node_modules/@matixui/**` to the
 `include`. The packages ship compiled JavaScript and CSS, so the compiler finds nothing

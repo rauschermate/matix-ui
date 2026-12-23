@@ -49,6 +49,9 @@ for its own `stylex.create`, `createTheme`, and `sx` styles (see `01-setup-style
   different property and gives longhands a higher priority, so `sx={{ padding }}` or
   `{ margin }` loses to the matix longhand. Write `paddingBlock` and `paddingInline`,
   `marginBlock` and `marginInline` (or the single sides) in `sx` styles.
+- **The compiler drops some shorthands with no error**, everywhere: `border` (also
+  `borderTop` and the other sides), `background`, `animation`, and `all`. Write
+  `borderStyle: 'none'` and `backgroundColor: 'transparent'`.
 - **No `className`, no `style`** on styled matix surfaces. Exceptions: `Table.Row`,
   `Table.Cell`, `Table.Body` accept `style` for computed values (virtualizers); `Skeleton`
   docs use `style` for width/height. Unstyled composition parts (`Dialog.Trigger`,

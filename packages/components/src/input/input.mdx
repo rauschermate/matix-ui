@@ -36,7 +36,26 @@ Render elements before or after the input text. The text starts after the prefix
 <Input prefix="northwind.app/" placeholder="workspace" aria-label="Workspace URL" />
 ```
 
-With a prefix or a suffix, a wrapper draws the field box and the `<input>` inside has no border or background. `sx` still goes to the `<input>`. Adornments do not take pointer events.
+With a prefix or a suffix, a wrapper draws the field box and the `<input>` inside has no border or background. `sx` then styles the wrapper, so it always styles the visible field. Adornments do not take pointer events.
+
+## In a row
+
+The input fills its container (`width: 100%`). In a flex row, set `flex: 1` and `minWidth: 0` with `sx`, and give the other controls a width. Without them, a row with `flexWrap` puts each control on its own line.
+
+```tsx
+import * as stylex from '@stylexjs/stylex';
+
+const toolbar = stylex.create({
+  row: { display: 'flex', alignItems: 'center', gap: 8 },
+  search: { flex: 1, minWidth: 0 },
+  role: { width: 160 },
+});
+
+<div {...stylex.props(toolbar.row)}>
+  <Input aria-label="Search" placeholder="Search…" sx={toolbar.search} />
+  <Select aria-label="Role" options={roles} sx={toolbar.role} />
+</div>;
+```
 
 ## With Field
 

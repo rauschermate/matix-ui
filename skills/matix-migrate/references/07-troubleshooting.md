@@ -119,7 +119,9 @@ rules for defining variables
 
 `next dev` and `next build` fail on the first `@/` import of a local `.stylex.ts` file,
 for example `import { brand } from '@/theme/brand.stylex'`. The matix packages and
-relative imports still work, so a page without such an import passes. The cause is
+relative imports still work, so a page without such an import passes. First compare
+`aliases` in `babel.config.js` with `paths` in `tsconfig.json`: they must point to the same
+folder. If they agree, the cause is
 `__dirname` in `babel.config.js`. The PostCSS config imports that file, and Turbopack
 evaluates the import inside a bundle, where `__dirname` is `/ROOT/`. `aliases` and
 `rootDir` then point to a folder that does not exist. Webpack does not have this

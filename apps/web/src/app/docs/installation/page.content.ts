@@ -13,7 +13,7 @@ export const installCmd =
   'bun add @matixui/components @matixui/tokens @stylexjs/stylex @base-ui/react';
 export const importExample = `// app/layout.tsx
 import '@matixui/components/globals.css';`;
-export const chartImportExample = `// Add this too when using @matixui/charts
+export const chartImportExample = `// bun add @matixui/charts
 import '@matixui/charts/globals.css';`;
 export const usageExample = `import { Button } from '@matixui/components/button';
 
@@ -43,7 +43,7 @@ module.exports = {
         runtimeInjection: false,
         enableInlinedConditionalMerge: true,
         treeshakeCompensation: true,
-        aliases: { '@/*': [\`\${root}/src/*\`] },
+        aliases: { '@/*': [\`\${root}/src/*\`, \`\${root}/*\`] },
         unstable_moduleResolution: { type: 'commonJS', rootDir: root },
       },
     ],
@@ -60,6 +60,8 @@ const config = {
         'app/**/*.{js,jsx,ts,tsx}',
         'pages/**/*.{js,jsx,ts,tsx}',
         'components/**/*.{js,jsx,ts,tsx}',
+        'lib/**/*.{js,jsx,ts,tsx}',
+        'theme/**/*.{js,jsx,ts,tsx}',
       ],
       babelConfig: {
         babelrc: false,
@@ -136,7 +138,7 @@ export const pageMarkdown = [
   importExample,
   '```',
   '',
-  'When using `@matixui/charts`, import its compiled stylesheet too:',
+  'For charts, install `@matixui/charts` and import its stylesheet too:',
   '',
   '```tsx',
   chartImportExample,

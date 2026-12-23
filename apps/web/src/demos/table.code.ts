@@ -21,9 +21,9 @@ export const TableDefaultCode = `import { Table } from '@matixui/components/tabl
 
 export const TableSortableHeadersCode = `// The sortable prop styles the header; the sorting itself is yours.
 <Table.Header sortable aria-sort={ariaSort('invoice')}>
-  <button type="button" onClick={() => toggle('invoice')}>
-    Invoice
-  </button>
+  <Button variant="ghost" size="xs" onClick={() => toggle('invoice')}>
+    Invoice <span aria-hidden>{sort.dir === 'asc' ? '↑' : '↓'}</span>
+  </Button>
 </Table.Header>`;
 
 export const TableWithFooterCode = `<Table>

@@ -79,8 +79,8 @@ with the master table in `02-tokens-and-themes.md` § A2. Common shapes:
 
 StyleX rules that differ from CSS-in-JS habits:
 
-- Prefer longhands (`paddingInline`, `borderTopWidth`). Some shorthands (`background`)
-  are dropped by the compiler.
+- Prefer longhands (`paddingInline`, `borderTopWidth`). The compiler drops `border`,
+  `background`, `animation`, and `all` with no error.
 - Values must be static or come from imported constants. No template strings with
   runtime data except through dynamic style functions.
 - `!important` does not exist. Composition order decides.
