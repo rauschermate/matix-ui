@@ -19,7 +19,6 @@ import {
   compareBenchmarks,
   confirmRegressions,
   affectedBenchmarkFiles,
-  detectAffectedBenchmarkPackages,
   formatReport,
 } from './check-bench-regression.mjs';
 
@@ -247,12 +246,6 @@ test('too few controls turn drift normalization off', () => {
   assert.equal(comparison.driftApplied, false);
   assert.equal(comparison.regressions.length, 10);
   assert.match(formatReport(comparison), /too few to estimate drift/);
-});
-
-test('shared runtime changes keep every benchmark package in scope', () => {
-  assert.equal(detectAffectedBenchmarkPackages(['packages/core/src/index.ts']), null);
-  assert.equal(detectAffectedBenchmarkPackages(['packages/tokens/src/colors.stylex.ts']), null);
-  assert.equal(detectAffectedBenchmarkPackages(['bun.lock']), null);
 });
 
 // --- suite-wide drift normalization (v3) -------------------------------
@@ -488,6 +481,22 @@ const SOURCES = {
   'packages/charts/src/core/layout.bench.ts': "import { layout } from './layout';",
   'packages/charts/src/core/layout.ts': '',
   'packages/charts/src/internal/chart.styles.ts': '',
+  'packages/tokens/package.json': JSON.stringify({
+    name: '@matixui/tokens',
+    exports: { './colors.stylex': { import: './dist/colors.stylex.js' } },
+  }),
+  'packages/tokens/src/colors.stylex.ts': '',
+  'packages/tokens/src/motion.stylex.ts': '',
+  'packages/core/package.json': JSON.stringify({
+    name: '@matixui/core',
+    exports: { '.': { import: './dist/index.js' } },
+  }),
+  'packages/core/src/index.ts': '',
+  'packages/components/package.json': JSON.stringify({
+    name: '@matixui/components',
+    exports: { './badge': { import: './dist/badge/index.js' } },
+  }),
+  'packages/components/src/badge/index.ts': "export * from './badge';",
 };
 const BENCH_FILES = Object.keys(SOURCES).filter((file) => file.includes('.bench.'));
 const ALL_BENCHES = [...BENCH_FILES].sort();
@@ -520,7 +529,6 @@ test('files outside every benchmark import graph run no benchmarks', () => {
   assert.deepEqual(affected(['packages/components/src/badge/badge.test.tsx']), []);
   assert.deepEqual(affected(['packages/charts/src/internal/chart.styles.ts']), []);
   assert.deepEqual(affected(['packages/components/src/badge/badge.mdx', 'README.md']), []);
-  assert.deepEqual(affected(['packages/components/tsdown.config.ts']), []);
   assert.deepEqual(affected(['apps/web/src/app/page.tsx', 'packages/cli/src/index.ts']), []);
 });
 
@@ -530,14 +538,26 @@ test('a changed bench file runs itself', () => {
   ]);
 });
 
+test('a token file reaches only the benchmarks that import it', () => {
+  assert.deepEqual(affected(['packages/tokens/src/colors.stylex.ts']), [
+    'packages/components/src/button/button.bench.tsx',
+  ]);
+  assert.deepEqual(affected(['packages/tokens/src/motion.stylex.ts']), []);
+  assert.deepEqual(affected(['packages/core/src/index.ts']), []);
+});
+
 test('shared inputs run every benchmark', () => {
-  assert.deepEqual(affected(['packages/tokens/src/colors.stylex.ts']), ALL_BENCHES);
-  assert.deepEqual(affected(['packages/core/src/index.ts']), ALL_BENCHES);
   assert.deepEqual(affected(['tooling/build/stylex-resolution.cjs']), ALL_BENCHES);
   assert.deepEqual(affected(['bun.lock']), ALL_BENCHES);
   assert.deepEqual(affected(['.github/workflows/ci.yml']), ALL_BENCHES);
   assert.deepEqual(affected(['scripts/bench-json-reporter.mjs']), ALL_BENCHES);
   assert.deepEqual(affected(['scripts/ci-scope.mjs']), ALL_BENCHES);
+});
+
+test('a build config change reaches the benchmarks that load the built package', () => {
+  assert.deepEqual(affected(['packages/tokens/tsdown.config.ts']), [
+    'packages/components/src/button/button.bench.tsx',
+  ]);
 });
 
 test('a package config change runs every benchmark of that package', () => {
@@ -546,33 +566,58 @@ test('a package config change runs every benchmark of that package', () => {
   ]);
 });
 
-test('an unresolvable import runs every benchmark', () => {
-  const sources = {
-    ...SOURCES,
-    'packages/components/src/badge/badge.tsx': "import { gone } from './missing';",
-  };
-  assert.deepEqual(affected(['packages/charts/src/core/layout.ts'], sources), ALL_BENCHES);
+const BADGE_BENCH = 'packages/components/src/badge/badge.bench.tsx';
+const LAYOUT_BENCH = 'packages/charts/src/core/layout.bench.ts';
+
+test('an unresolvable import runs every benchmark that reaches it', () => {
+  for (const specifier of ['./missing', '@matixui/components/gone']) {
+    const sources = {
+      ...SOURCES,
+      'packages/components/src/badge/badge.tsx': `import { gone } from '${specifier}';`,
+    };
+    assert.deepEqual(affected(['packages/charts/src/core/layout.ts'], sources), [
+      LAYOUT_BENCH,
+      BADGE_BENCH,
+    ]);
+  }
 });
 
-test('an import the scanner cannot follow runs every benchmark', () => {
+test('an import the scanner cannot follow runs every benchmark that reaches it', () => {
   for (const source of [
     'const m = await import(`./${name}`);',
     "const m = require('./badge');",
     "const all = import.meta.glob('./*.tsx');",
   ]) {
     const sources = { ...SOURCES, 'packages/components/src/badge/badge.tsx': source };
-    assert.deepEqual(affected(['packages/charts/src/core/layout.ts'], sources), ALL_BENCHES);
+    assert.deepEqual(affected(['packages/charts/src/core/layout.ts'], sources), [
+      LAYOUT_BENCH,
+      BADGE_BENCH,
+    ]);
   }
 });
 
-test('a package-name import of a changed package counts as a dependency', () => {
+test('a file that reads the file system runs on any package change', () => {
+  const sources = {
+    ...SOURCES,
+    'packages/components/src/badge/badge.tsx': "import { readFileSync } from 'node:fs';",
+  };
+  assert.deepEqual(affected(['packages/charts/src/core/layout.ts'], sources), [
+    LAYOUT_BENCH,
+    BADGE_BENCH,
+  ]);
+  assert.deepEqual(affected(['apps/web/src/app/page.tsx'], sources), []);
+});
+
+test('a package-name import resolves through the exports map to the source file', () => {
   const sources = {
     ...SOURCES,
     'packages/charts/src/core/layout.ts': "import { Badge } from '@matixui/components/badge';",
   };
-  assert.deepEqual(affected(['packages/components/src/kbd/kbd.tsx'], sources), [
-    'packages/charts/src/core/layout.bench.ts',
+  assert.deepEqual(affected(['packages/components/src/badge/badge.tsx'], sources), [
+    LAYOUT_BENCH,
+    BADGE_BENCH,
   ]);
+  assert.deepEqual(affected(['packages/components/src/kbd/kbd.tsx'], sources), []);
 });
 
 if (failures > 0) {
