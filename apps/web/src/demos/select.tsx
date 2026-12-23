@@ -16,15 +16,6 @@ const fruits = [
   { value: 'orange', label: 'Orange' },
 ];
 
-const frameworks = {
-  react: 'React',
-  vue: 'Vue',
-  svelte: 'Svelte',
-  express: 'Express',
-  fastify: 'Fastify',
-  hono: 'Hono',
-};
-
 export function SelectDefault() {
   return (
     <div {...stylex.props(layout.w220)}>
@@ -36,7 +27,7 @@ export function SelectDefault() {
 export function SelectGrouped() {
   return (
     <div {...stylex.props(layout.w220)}>
-      <Select aria-label="Framework" placeholder="Select a framework..." items={frameworks}>
+      <Select aria-label="Framework" placeholder="Select a framework...">
         <SelectGroup label="Frontend">
           <SelectItem value="react">React</SelectItem>
           <SelectItem value="vue">Vue</SelectItem>

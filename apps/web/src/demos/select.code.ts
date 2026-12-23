@@ -10,17 +10,7 @@ const fruits = [
 
 <Select aria-label="Fruit" placeholder="Select a fruit..." options={fruits} />`;
 
-export const SelectGroupedCode = `// The trigger reads the label of the selected item from items.
-const frameworks = {
-  react: 'React',
-  vue: 'Vue',
-  svelte: 'Svelte',
-  express: 'Express',
-  fastify: 'Fastify',
-  hono: 'Hono',
-};
-
-<Select aria-label="Framework" placeholder="Select a framework..." items={frameworks}>
+export const SelectGroupedCode = `<Select aria-label="Framework" placeholder="Select a framework...">
   <SelectGroup label="Frontend">
     <SelectItem value="react">React</SelectItem>
     <SelectItem value="vue">Vue</SelectItem>

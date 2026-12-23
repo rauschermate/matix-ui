@@ -22,12 +22,8 @@ import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matixui/compo
   ]}
 />
 
-// Compositional (for groups, separators, custom rendering).
-// `items` maps each value to the label that the trigger shows.
-<Select
-  placeholder="Pick a fruit"
-  items={{ apple: 'Apple', banana: 'Banana', other: 'Other (unavailable)' }}
->
+// Compositional (for groups, separators, custom rendering)
+<Select placeholder="Pick a fruit">
   <SelectGroup label="Top picks">
     <SelectItem value="apple">Apple</SelectItem>
     <SelectItem value="banana">Banana</SelectItem>
@@ -42,7 +38,7 @@ import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matixui/compo
 | Prop            | Type                                                                 | Default        | Description                                                              |
 | --------------- | -------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------ |
 | `options`       | `SelectOption[]`                                                     | —              | Data-driven option list                                                  |
-| `items`         | `Record<string, ReactNode> \| { value: string; label: ReactNode }[]` | —              | Labels for the trigger. Set it when you pass `SelectItem` children       |
+| `items`         | `Record<string, ReactNode> \| { value: string; label: ReactNode }[]` | —              | Labels for the trigger. Replaces the labels from the options or children |
 | `placeholder`   | `string`                                                             | `"Select…"`    | Placeholder text when no value selected                                  |
 | `position`      | `'align-item' \| 'below'`                                            | `'align-item'` | Popup placement: align selected item with trigger, or drop below         |
 | `size`          | `'sm' \| 'md' \| 'lg'`                                               | `'md'`         | Trigger size. Matches the Input height of the same size                  |
@@ -91,12 +87,12 @@ const [value, setValue] = useState('');
 
 ### With groups
 
-With `SelectItem` children, the trigger cannot find the label of the selected item. Pass `items`, or the trigger shows the raw value (`apple`, not `Apple`). `options` needs no `items`. An item can sit outside the groups, for example an "All" choice.
+The trigger shows the content of the selected `SelectItem`. An item can sit outside the groups, for example an "All" choice.
+
+Select cannot read the labels in two cases: your own component renders the `SelectItem` elements, or a server component passes a long list of them. The trigger then shows the raw value. Pass `items`, a map from each value to its label, or use `options`. Also pass `items` to show a different label in the trigger.
 
 ```tsx live=grouped
-const labels = { all: 'All food', apple: 'Apple', banana: 'Banana', carrot: 'Carrot' };
-
-<Select defaultValue="all" items={labels} aria-label="Food">
+<Select defaultValue="all" aria-label="Food">
   <SelectItem value="all">All food</SelectItem>
   <SelectGroup label="Fruits">
     <SelectItem value="apple">Apple</SelectItem>
@@ -105,7 +101,7 @@ const labels = { all: 'All food', apple: 'Apple', banana: 'Banana', carrot: 'Car
   <SelectGroup label="Vegetables">
     <SelectItem value="carrot">Carrot</SelectItem>
   </SelectGroup>
-</Select>;
+</Select>
 ```
 
 ## Position

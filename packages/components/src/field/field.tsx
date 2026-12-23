@@ -6,6 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './field.styles';
 import { cx } from '../_utils/cx';
+import { hasError } from '../_utils/has-error';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -47,7 +48,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
       ref={ref}
       {...props}
       {...cx(props, styles.root, overrideSx)}
-      invalid={invalid || error != null}
+      invalid={invalid || hasError(error)}
     >
       {label != null && (
         <FieldPrimitive.Label
@@ -62,7 +63,7 @@ export const Field = forwardRef<HTMLDivElement, FieldProps>(function Field(
           {description}
         </FieldPrimitive.Description>
       )}
-      {error != null ? (
+      {hasError(error) ? (
         <FieldPrimitive.Error match {...stylex.props(styles.error, errorSx)}>
           {error}
         </FieldPrimitive.Error>

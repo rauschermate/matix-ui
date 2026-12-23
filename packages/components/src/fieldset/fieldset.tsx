@@ -6,6 +6,7 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { styles } from './fieldset.styles';
 import { cx } from '../_utils/cx';
+import { hasError } from '../_utils/has-error';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -46,7 +47,7 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
   const descriptionId = useId();
   const errorId = useId();
   const describedBy =
-    [props['aria-describedby'], description != null && descriptionId, error != null && errorId]
+    [props['aria-describedby'], description != null && descriptionId, hasError(error) && errorId]
       .filter(Boolean)
       .join(' ') || undefined;
 
@@ -70,7 +71,7 @@ export const Fieldset = forwardRef<HTMLFieldSetElement, FieldsetProps>(function 
           {description}
         </p>
       )}
-      {error != null && (
+      {hasError(error) && (
         <p id={errorId} {...stylex.props(styles.error, errorSx)}>
           {error}
         </p>

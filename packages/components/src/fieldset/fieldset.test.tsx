@@ -64,4 +64,13 @@ describe('Fieldset', () => {
     );
     expect(await axe(container)).toHaveNoViolations();
   });
+
+  it('treats an empty error as no error', () => {
+    render(
+      <Fieldset legend="Plan" error="">
+        <RadioGroup options={plans} />
+      </Fieldset>,
+    );
+    expect(screen.getByRole('group', { name: 'Plan' })).not.toHaveAttribute('aria-describedby');
+  });
 });

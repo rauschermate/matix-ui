@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import userEvent from '@testing-library/user-event';
 import * as stylex from '@stylexjs/stylex';
 import { Field } from './field';
+import { Form } from '../form';
 import { rulesFor, stylexRules } from '../test-stylex';
 import { atomicClass } from '../test-utils';
 
@@ -143,5 +145,32 @@ describe('Field', () => {
     expect(screen.getByText('Email')).toHaveClass(atomicClass(partSx.label));
     expect(screen.getByText('Work address')).toHaveClass(atomicClass(partSx.description));
     expect(screen.getByText('Required')).toHaveClass(atomicClass(partSx.error));
+  });
+
+  it.each([
+    ['an empty string', ''],
+    ['false', false],
+    ['null', null],
+  ])('treats %s as no error', (_, error) => {
+    render(
+      <Field label="Email" error={error}>
+        <Input type="email" />
+      </Field>,
+    );
+    expect(screen.getByRole('textbox')).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('does not block the form when the error is an empty string', async () => {
+    const onFormSubmit = vi.fn();
+    render(
+      <Form onFormSubmit={onFormSubmit}>
+        <Field label="Email" name="email" error="">
+          <Input defaultValue="a@b.co" />
+        </Field>
+        <button type="submit">Save</button>
+      </Form>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    expect(onFormSubmit).toHaveBeenCalledOnce();
   });
 });
