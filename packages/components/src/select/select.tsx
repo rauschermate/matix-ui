@@ -1,6 +1,7 @@
 'use client';
 
-import { forwardRef, isValidElement, type ReactNode } from 'react';
+import * as React from 'react';
+import { forwardRef, Fragment, isValidElement, Suspense, type ReactNode } from 'react';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -8,6 +9,7 @@ import { animationStyles } from '@matixui/core/animation/styles';
 import { ChevronDownIcon, CheckIcon } from '../_icons/icons';
 import { styles } from './select.styles';
 import { cx } from '../_utils/cx';
+import { readNode } from '../_utils/read-node';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -40,19 +42,38 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props<string>, 'classNam
 // The popup is not mounted until it opens, so the label comes from the element
 // tree. The check uses `value`, not `type === SelectItem`: an item from a server
 // component has a lazy type.
-function findItemLabel(node: ReactNode, value: string): ReactNode {
-  if (Array.isArray(node)) {
-    for (const child of node) {
-      const label = findItemLabel(child, value);
-      if (label != null) return label;
-    }
-    return undefined;
+function searchItems(source: ReactNode, value: string, pending: PromiseLike<unknown>[]): ReactNode {
+  const node = readNode(source, pending);
+  if (node !== source) return searchItems(node, value, pending);
+  if (typeof node !== 'object' || node === null) return undefined;
+  if (isValidElement<{ value?: unknown; children?: ReactNode }>(node)) {
+    const { props } = node;
+    if (props.value === undefined) return searchItems(props.children, value, pending);
+    return props.value === value ? readNode(props.children, pending) : undefined;
   }
-  if (!isValidElement<{ value?: unknown; children?: ReactNode }>(node)) return undefined;
-  const { props } = node;
-  if (props.value === undefined) return findItemLabel(props.children, value);
-  return props.value === value ? props.children : undefined;
+  // A one-time iterator returns itself. A read here would leave the popup empty.
+  const children = (node as Iterable<ReactNode>)[Symbol.iterator]?.();
+  if (!children || children === (node as unknown)) return undefined;
+  for (const child of node as Iterable<ReactNode>) {
+    const label = searchItems(child, value, pending);
+    if (label != null) return label;
+  }
+  return undefined;
 }
+
+function findItemLabel(children: ReactNode, value: string): ReactNode {
+  const pending: PromiseLike<unknown>[] = [];
+  const label = searchItems(children, value, pending);
+  // Suspend, as React does for the same nodes. The raw value would stay in the
+  // server HTML.
+  if (label == null && pending.length > 0) throw pending[0];
+  return label;
+}
+
+// React 18 throws away the page when an update suspends with no boundary. React 19
+// keeps the old UI, and a boundary there could put an empty trigger in the server
+// HTML.
+const LabelBoundary = 'use' in React ? Fragment : Suspense;
 
 // ── Select ─────────────────────────────────────────────────────────
 
@@ -109,13 +130,15 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           ).className
         }
       >
-        <SelectPrimitive.Value
-          className={(state) =>
-            stylex.props(styles.value, state.placeholder && styles.valuePlaceholder).className
-          }
-        >
-          {(value: string | null) => (value == null ? placeholder : labelFor(value))}
-        </SelectPrimitive.Value>
+        <LabelBoundary>
+          <SelectPrimitive.Value
+            className={(state) =>
+              stylex.props(styles.value, state.placeholder && styles.valuePlaceholder).className
+            }
+          >
+            {(value: string | null) => (value == null ? placeholder : labelFor(value))}
+          </SelectPrimitive.Value>
+        </LabelBoundary>
         <span {...stylex.props(styles.icon)}>{icons?.trigger ?? <ChevronDownIcon />}</span>
       </SelectPrimitive.Trigger>
 
