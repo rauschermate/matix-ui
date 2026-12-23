@@ -137,6 +137,9 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
    and the others in `@matixui/tokens`. Do not hard-code colors or sizes. Write longhands:
    StyleX drops `border`, `background`, `animation`, and `all` with no error. Use
    `borderStyle: 'none'` and `backgroundColor: 'transparent'`.
+   `Input` and `Select` fill their container. In a row of controls, give the search
+   `flex: 1` and `minWidth: 0`, and each `Select` a `width`, with `sx`. If not, each control
+   takes its own line. Put a `Combobox` in an element with a width: its `sx` cannot size it.
 4. Override a matix component only with its props and its `sx` prop. Do not target it
    with `className`, plain CSS, CSS Modules, or Tailwind.
 5. In a Server Component, use the named parts of a compound component (`DialogRoot`,

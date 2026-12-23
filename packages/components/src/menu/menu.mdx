@@ -82,6 +82,8 @@ Set `destructive` on `Menu.Item` to render it in a danger style.
 To use another component as the trigger, pass it to `render`. To ask for a confirmation, open an [AlertDialog](/docs/alert-dialog) from state, outside the menu. The menu unmounts when it closes, and a dialog inside it goes with it.
 
 ```tsx
+import { MoreHorizontalIcon } from 'lucide-react'; // or your own icon library
+
 const [removing, setRemoving] = useState(null);
 
 <Menu.Root>
