@@ -55,7 +55,7 @@ const custom = stylex.create({
 | --------------- | ---------------------------------------------------------------------- | ------- | ----------------------------------------------------------------- |
 | `defaultValue`  | `number`                                                               | —       | Initial value (uncontrolled)                                      |
 | `value`         | `number`                                                               | —       | Controlled value                                                  |
-| `onValueChange` | `(value: number) => void`                                              | —       | Called when value changes                                         |
+| `onValueChange` | `(value: number \| null) => void`                                      | —       | Called when value changes. An empty field gives `null`            |
 | `min`           | `number`                                                               | —       | Minimum allowed value                                             |
 | `max`           | `number`                                                               | —       | Maximum allowed value                                             |
 | `step`          | `number`                                                               | `1`     | Increment / decrement step                                        |

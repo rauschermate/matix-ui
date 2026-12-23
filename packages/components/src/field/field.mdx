@@ -31,7 +31,7 @@ Wrap any form control in `Field` to get a connected label, optional description,
 
 ## Error State
 
-Passing an `error` prop automatically sets the child control to its invalid state.
+Passing an `error` prop automatically sets the child control to its invalid state. An empty string, `false`, `null`, and `undefined` mean no error. An invalid field blocks the submit of its `Form`.
 
 ```tsx live=error
 <Field label="Username" error="This username is already taken.">
@@ -69,7 +69,7 @@ Field works with any matix form control.
 
 ## Groups of Controls
 
-For a RadioGroup or a set of checkboxes, use [`Fieldset`](/docs/components/fieldset). The Field label is a `<label>` for one control, so a click on it selects the first option.
+For a RadioGroup or a set of checkboxes, use [`Fieldset`](/docs/fieldset). The Field label is a `<label>` for one control, so a click on it selects the first option.
 
 ## Custom Styles
 

@@ -34,7 +34,7 @@ Use the package manager of the lockfile. If there is no lockfile, use bun.
 Use Next.js with the App Router unless the user asks for another framework:
 
 ```bash
-bunx create-next-app@latest . --yes --ts --empty --no-tailwind --use-bun
+bunx create-next-app@latest . --yes --ts --src-dir --empty --no-tailwind --use-bun
 ```
 
 `create-next-app` refuses a folder that has files in it. If the skill install already
@@ -60,6 +60,9 @@ bundler), 4, and 6. Do § 5 only if the project has tests. The parts that break 
 - Next.js: copy `babel.config.js` as the setup file shows. Its root is `process.cwd()`.
   Do not change it to `__dirname`: under Turbopack, `@/` imports of the app's own
   `.stylex.ts` files then fail.
+- Next.js without a `src/` folder: use `app/` where this skill says `src/app/`. Each root
+  folder that holds StyleX code must be in the `include` of `postcss.config.mjs`. If one is
+  missing, its styles have no CSS, and you get no error.
 - Next.js: put `@stylex;` in the global CSS file. `--empty` creates none, so create
   `src/app/globals.css` with that one line. Vite needs no `@stylex;`.
 - Delete the starter styles of the template. They set colors and fonts that fight the
@@ -112,18 +115,31 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
 
 - Import each component from its entry point: `@matixui/components/button`.
 - If matix has a component, use it. Do not build a replacement from raw elements.
+- Component list: https://matixui.com/llms.txt. Props and examples of one component:
+  `https://matixui.com/docs/<name>.md`.
 - Style with StyleX and the matix tokens (`@matixui/tokens/*.stylex`). Override a matix
   component only through its props and its `sx` prop.
 ```
 
 ## Rules for UI work
 
-1. If matix has a component, use it. The list and the props are in
-   `../matix-migrate/references/00-matix-api.md`. Read it before you write UI code.
+1. If matix has a component, use it. Read the docs before you write UI code:
+   - https://matixui.com/llms.txt lists every component with one line about each.
+   - `https://matixui.com/docs/<name>.md` has the import, the props, and examples of one
+     component, for example https://matixui.com/docs/select.md. Read the page of each
+     component you use, and no others. Fetch them with `curl -fsSL`, several in one
+     command: a fetch tool that summarizes can drop props.
+   - If you cannot reach the site, use `../matix-migrate/references/00-matix-api.md`. It
+     is long, so search it for the component names.
 2. Import each component from its entry point (`@matixui/components/dialog`), never from
    the barrel `@matixui/components`.
 3. Style with `stylex.create` and the tokens: `colors`, `spacing`, `radii`, `fontSize`,
-   and the others in `@matixui/tokens`. Do not hard-code colors or sizes.
+   and the others in `@matixui/tokens`. Do not hard-code colors or sizes. Write longhands:
+   StyleX drops `border`, `background`, `animation`, and `all` with no error. Use
+   `borderStyle: 'none'` and `backgroundColor: 'transparent'`.
+   `Input` and `Select` fill their container. In a row of controls, give the search
+   `flex: 1` and `minWidth: 0`, and each `Select` a `width`, with `sx`. If not, each control
+   takes its own line. Put a `Combobox` in an element with a width: its `sx` cannot size it.
 4. Override a matix component only with its props and its `sx` prop. Do not target it
    with `className`, plain CSS, CSS Modules, or Tailwind.
 5. In a Server Component, use the named parts of a compound component (`DialogRoot`,
@@ -131,7 +147,7 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
 6. Give icons `size="1em"`, so they follow the font size of the component.
 7. Themes, dark mode, and custom brand colors: read
    `../matix-migrate/references/02-tokens-and-themes.md`.
-8. Charts: install `@matixui/charts` and import `@matixui/charts/globals.css`.
+8. Charts: `bun add @matixui/charts`, and import `@matixui/charts/globals.css`.
 9. Chat or agent screens: read `references/ai-chat.md` first. It has the code for the
    `useChat` mapping, the Markdown renderer, the model menu, and the file step. matix has no
    Markdown parser, so you bring `react-markdown`.

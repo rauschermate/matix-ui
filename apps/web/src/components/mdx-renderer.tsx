@@ -110,7 +110,7 @@ interface ParsedBlocks {
   unknownKeys: string[];
 }
 
-function parseBlocks(source: string, slug: string): ParsedBlocks {
+export function parseBlocks(source: string, slug: string): ParsedBlocks {
   const lines = source.split('\n');
   const blocks: Block[] = [];
 

@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, type ReactNode } from 'react';
+import { forwardRef, isValidElement, type ReactNode } from 'react';
 import { Select as SelectPrimitive } from '@base-ui/react/select';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -37,6 +37,23 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props<string>, 'classNam
   'aria-labelledby'?: string;
 }
 
+// The popup is not mounted until it opens, so the label comes from the element
+// tree. The check uses `value`, not `type === SelectItem`: an item from a server
+// component has a lazy type.
+function findItemLabel(node: ReactNode, value: string): ReactNode {
+  if (Array.isArray(node)) {
+    for (const child of node) {
+      const label = findItemLabel(child, value);
+      if (label != null) return label;
+    }
+    return undefined;
+  }
+  if (!isValidElement<{ value?: unknown; children?: ReactNode }>(node)) return undefined;
+  const { props } = node;
+  if (props.value === undefined) return findItemLabel(props.children, value);
+  return props.value === value ? props.children : undefined;
+}
+
 // ── Select ─────────────────────────────────────────────────────────
 
 export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select(
@@ -60,12 +77,10 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
 
   // The trigger shows the selected item's *label*, not its raw value — a value
   // is often an id or a font stack, and an intentionally empty one (a "System
-  // default" choice) would otherwise render as a blank trigger. `options`
-  // supplies the mapping for free; the compositional form can pass Base UI's
-  // `items` to get the same. Without either, the value is all we have.
-  const labels = items ?? options?.map((o) => ({ value: o.value, label: o.label }));
+  // default" choice) would otherwise render as a blank trigger.
+  const labels = items ?? options;
   const labelFor = (value: string): ReactNode => {
-    if (labels == null) return value;
+    if (labels == null) return findItemLabel(children, value) ?? value;
     // `Array.isArray` doesn't narrow a `readonly [] | Record` union, so the
     // record branch needs the assertion.
     const match = Array.isArray(labels)

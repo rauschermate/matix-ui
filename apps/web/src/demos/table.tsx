@@ -1,10 +1,10 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { Button } from '@matixui/components/button';
 import { Table } from '@matixui/components/table';
 import * as stylex from '@stylexjs/stylex';
 import { layout } from './layout.styles';
-import { styles as sortStyles } from './table.styles';
 
 interface Row {
   invoice: string;
@@ -132,16 +132,12 @@ export function TableSortableHeaders() {
           <Table.Row hoverable={false}>
             {(['invoice', 'status', 'method'] as const).map((key) => (
               <Table.Header key={key} sortable aria-sort={ariaSort(key)}>
-                <button
-                  type="button"
-                  onClick={() => toggle(key)}
-                  {...stylex.props(sortStyles.sortButton)}
-                >
+                <Button variant="ghost" size="xs" onClick={() => toggle(key)}>
                   {LABELS[key]}
                   <span aria-hidden>
                     {sort.key === key ? (sort.dir === 'asc' ? '↑' : '↓') : '↕'}
                   </span>
-                </button>
+                </Button>
               </Table.Header>
             ))}
           </Table.Row>

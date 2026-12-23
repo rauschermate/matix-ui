@@ -121,8 +121,8 @@ Write padding and margin as longhands (`paddingBlock`, `paddingInline`, `marginB
 `marginInline`, or single sides), as the table does. matix components set these
 longhands. StyleX treats `padding` and `margin` as different properties with a lower
 priority, so an `sx` style with `padding` loses to the matix longhand, and the change
-does not show. On the app's own elements a shorthand works, but longhands everywhere
-keep one rule.
+does not show. The compiler drops `border`, `background`, `animation`, and `all` with no
+error, also on the app's own elements. Use longhands everywhere.
 
 | Tailwind                                                                       | StyleX                                                                                                                                             |
 | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- |

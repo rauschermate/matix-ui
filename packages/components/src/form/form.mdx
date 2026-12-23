@@ -45,6 +45,36 @@ The browser constraints (`required`, `type="email"`, `minLength` and others) run
 </Form>
 ```
 
+To check a value yourself, keep it in state, show the error after the first submit, and derive the message from the value. The message then goes away when the value is correct. Use `type="text"`, so the browser message does not replace yours.
+
+```tsx
+function InviteForm({ onInvite }) {
+  const [email, setEmail] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const error = /^\S+@\S+\.\S+$/.test(email) ? undefined : 'Enter a valid email address.';
+
+  return (
+    <Form
+      onSubmit={(event) => {
+        event.preventDefault();
+        setSubmitted(true);
+        if (!error) onInvite(email);
+      }}
+    >
+      <Field label="Email" required error={submitted && error}>
+        <Input
+          type="text"
+          inputMode="email"
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+        />
+      </Field>
+      <Button type="submit">Invite</Button>
+    </Form>
+  );
+}
+```
+
 ## Server Errors
 
 Pass `errors` with one key for each Field `name`. A field clears its error when the user changes it.

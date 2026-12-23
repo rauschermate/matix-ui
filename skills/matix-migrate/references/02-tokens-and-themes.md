@@ -113,6 +113,8 @@ import { shadows } from '@matixui/tokens/shadows.stylex';
 import { fontFamily, fontSize } from '@matixui/tokens/typography.stylex';
 import { charts } from '@matixui/tokens/charts.stylex';
 
+// [DARK] follows the OS. If the app switches dark mode with a class (next-themes),
+// use CSS variables instead: see § Dark mode.
 const DARK = '@media (prefers-color-scheme: dark)';
 const HC = '@media (forced-colors: active)';
 

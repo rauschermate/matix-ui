@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import * as stylex from '@stylexjs/stylex';
-import { Select, SelectItem } from './select';
+import { Select, SelectGroup, SelectItem } from './select';
 import { styles } from './select.styles';
 import { lineHeight } from '@matixui/tokens/typography.stylex';
 import { rulesFor, stylexRules } from '../test-stylex';
@@ -135,10 +135,50 @@ describe('Select trigger label', () => {
     expect(screen.getByRole('combobox')).toHaveTextContent('Apple');
   });
 
-  it('falls back to the value when no label mapping exists', () => {
+  it('reads the label from SelectItem children', () => {
     render(
       <Select value="apple" aria-label="Fruit">
+        <SelectItem value="all">All fruit</SelectItem>
+        <>
+          <SelectGroup label="Fruits">
+            {['apple', 'banana'].map((fruit) => (
+              <SelectItem key={fruit} value={fruit}>
+                {fruit.toUpperCase()}
+              </SelectItem>
+            ))}
+          </SelectGroup>
+        </>
+      </Select>,
+    );
+    expect(screen.getByRole('combobox')).toHaveTextContent('APPLE');
+  });
+
+  it('updates the label from children after a selection', async () => {
+    const { user } = render(
+      <Select defaultValue="" aria-label="Fruit">
+        <SelectItem value="">All fruit</SelectItem>
         <SelectItem value="apple">Apple</SelectItem>
+      </Select>,
+    );
+    expect(screen.getByRole('combobox')).toHaveTextContent('All fruit');
+    await user.click(screen.getByRole('combobox'));
+    await user.click(await screen.findByRole('option', { name: 'Apple' }));
+    expect(screen.getByRole('combobox')).toHaveTextContent('Apple');
+  });
+
+  it('prefers items over the children', () => {
+    render(
+      <Select value="apple" items={{ apple: 'Short' }} aria-label="Fruit">
+        <SelectItem value="apple">A long label</SelectItem>
+      </Select>,
+    );
+    expect(screen.getByRole('combobox')).toHaveTextContent('Short');
+  });
+
+  it('falls back to the value when no item matches', () => {
+    render(
+      <Select value="apple" aria-label="Fruit">
+        <SelectItem value="banana">Banana</SelectItem>
       </Select>,
     );
     expect(screen.getByRole('combobox')).toHaveTextContent('apple');

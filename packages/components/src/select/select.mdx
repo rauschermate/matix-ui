@@ -35,18 +35,19 @@ import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matixui/compo
 
 ## API Reference
 
-| Prop            | Type                                            | Default        | Description                                                              |
-| --------------- | ----------------------------------------------- | -------------- | ------------------------------------------------------------------------ |
-| `options`       | `SelectOption[]`                                | —              | Data-driven option list                                                  |
-| `placeholder`   | `string`                                        | `"Select…"`    | Placeholder text when no value selected                                  |
-| `position`      | `'align-item' \| 'below'`                       | `'align-item'` | Popup placement: align selected item with trigger, or drop below         |
-| `size`          | `'sm' \| 'md' \| 'lg'`                          | `'md'`         | Trigger size. Matches the Input height of the same size                  |
-| `value`         | `string`                                        | —              | Controlled value                                                         |
-| `defaultValue`  | `string`                                        | —              | Uncontrolled default value                                               |
-| `onValueChange` | `(value: string) => void`                       | —              | Called when selection changes                                            |
-| `disabled`      | `boolean`                                       | `false`        | Disables the trigger                                                     |
-| `icons`         | `{ trigger?: ReactNode; selected?: ReactNode }` | —              | Replaces the built-in icons. See the [Icons guide](/guides/icons)        |
-| `sx`            | `StyleXStyles`                                  | —              | StyleX override for the trigger. The trigger is `width: 100%` by default |
+| Prop            | Type                                                                 | Default        | Description                                                              |
+| --------------- | -------------------------------------------------------------------- | -------------- | ------------------------------------------------------------------------ |
+| `options`       | `SelectOption[]`                                                     | —              | Data-driven option list                                                  |
+| `items`         | `Record<string, ReactNode> \| { value: string; label: ReactNode }[]` | —              | Labels for the trigger. Replaces the labels from the options or children |
+| `placeholder`   | `string`                                                             | `"Select…"`    | Placeholder text when no value selected                                  |
+| `position`      | `'align-item' \| 'below'`                                            | `'align-item'` | Popup placement: align selected item with trigger, or drop below         |
+| `size`          | `'sm' \| 'md' \| 'lg'`                                               | `'md'`         | Trigger size. Matches the Input height of the same size                  |
+| `value`         | `string`                                                             | —              | Controlled value                                                         |
+| `defaultValue`  | `string`                                                             | —              | Uncontrolled default value                                               |
+| `onValueChange` | `(value: string \| null) => void`                                    | —              | Called when selection changes                                            |
+| `disabled`      | `boolean`                                                            | `false`        | Disables the trigger                                                     |
+| `icons`         | `{ trigger?: ReactNode; selected?: ReactNode }`                      | —              | Replaces the built-in icons. See the [Icons guide](/guides/icons)        |
+| `sx`            | `StyleXStyles`                                                       | —              | StyleX override for the trigger. The trigger is `width: 100%` by default |
 
 ### SelectItem
 
@@ -86,8 +87,13 @@ const [value, setValue] = useState('');
 
 ### With groups
 
+The trigger shows the content of the selected `SelectItem`. An item can sit outside the groups, for example an "All" choice.
+
+Select cannot read the labels in two cases: your own component renders the `SelectItem` elements, or a server component passes a long list of them. The trigger then shows the raw value. Pass `items`, a map from each value to its label, or use `options`. Also pass `items` to show a different label in the trigger.
+
 ```tsx live=grouped
-<Select>
+<Select defaultValue="all" aria-label="Food">
+  <SelectItem value="all">All food</SelectItem>
   <SelectGroup label="Fruits">
     <SelectItem value="apple">Apple</SelectItem>
     <SelectItem value="banana">Banana</SelectItem>

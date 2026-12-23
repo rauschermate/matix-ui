@@ -13,6 +13,11 @@ export const styles = stylex.create({
     width: '100%',
   },
 
+  // Without an adornment the wrapper leaves the layout, so a width or a flex style in
+  // `sx` sizes the input in its row. The element stays, so an input that gains a
+  // suffix while the user types keeps its focus.
+  bareWrapper: { display: 'contents' },
+
   base: {
     display: 'block',
     width: '100%',

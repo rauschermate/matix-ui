@@ -267,28 +267,51 @@ move from there.
 
 ## Sortable Headers
 
+`sortable` only styles the header. Put a ghost `Button` in it, set `aria-sort`, and sort the rows yourself. For more than one sortable column, or for pagination, use [DataTable](/docs/data-table).
+
 ```tsx live=sortable-headers
-<Table>
-  <Table.Head>
-    <Table.Row>
-      <Table.Header sortable>Name</Table.Header>
-      <Table.Header sortable>Created</Table.Header>
-      <Table.Header>Actions</Table.Header>
-    </Table.Row>
-  </Table.Head>
-  <Table.Body>
-    <Table.Row>
-      <Table.Cell>Project A</Table.Cell>
-      <Table.Cell>Jan 15, 2026</Table.Cell>
-      <Table.Cell>Edit</Table.Cell>
-    </Table.Row>
-    <Table.Row>
-      <Table.Cell>Project B</Table.Cell>
-      <Table.Cell>Feb 20, 2026</Table.Cell>
-      <Table.Cell>Edit</Table.Cell>
-    </Table.Row>
-  </Table.Body>
-</Table>
+import { useState } from 'react';
+import { Button } from '@matixui/components/button';
+import { Table } from '@matixui/components/table';
+
+const projects = [
+  { name: 'Project B', created: 'Feb 20, 2026' },
+  { name: 'Project A', created: 'Jan 15, 2026' },
+];
+
+function Demo() {
+  const [direction, setDirection] = useState('ascending');
+  const rows = [...projects].sort((a, b) =>
+    direction === 'ascending' ? a.name.localeCompare(b.name) : b.name.localeCompare(a.name),
+  );
+
+  return (
+    <Table>
+      <Table.Head>
+        <Table.Row>
+          <Table.Header sortable aria-sort={direction}>
+            <Button
+              variant="ghost"
+              size="xs"
+              onClick={() => setDirection(direction === 'ascending' ? 'descending' : 'ascending')}
+            >
+              Name <span aria-hidden>{direction === 'ascending' ? '↑' : '↓'}</span>
+            </Button>
+          </Table.Header>
+          <Table.Header>Created</Table.Header>
+        </Table.Row>
+      </Table.Head>
+      <Table.Body>
+        {rows.map((row) => (
+          <Table.Row key={row.name}>
+            <Table.Cell>{row.name}</Table.Cell>
+            <Table.Cell>{row.created}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table>
+  );
+}
 ```
 
 ## With Footer
