@@ -1,5 +1,12 @@
 # @matixui/core
 
+## 0.3.0
+
+### Patch Changes
+
+- Updated dependencies [556c3bb]
+  - @matixui/tokens@0.3.0
+
 ## 0.2.0
 
 ### Patch Changes

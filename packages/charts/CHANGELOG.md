@@ -1,5 +1,17 @@
 # @matixui/charts
 
+## 0.2.0
+
+### Minor Changes
+
+- 556c3bb: Charts take a `palette` prop. `'categorical'` (the default) keeps the eight distinct series hues. `'sequential'` paints the series in steps of one hue, for ordered series such as funnel stages. The hue comes from the new `--mtx-chart-sequential` hook and falls back to the primary color. `@matixui/tokens/derive` adds `toHex()`.
+
+### Patch Changes
+
+- Updated dependencies [556c3bb]
+  - @matixui/tokens@0.3.0
+  - @matixui/core@0.3.0
+
 ## 0.1.3
 
 ### Patch Changes
