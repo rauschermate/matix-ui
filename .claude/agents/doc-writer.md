@@ -67,6 +67,8 @@ Description of variants with live examples.
 
 ## Guides to Write
 
+The content of a guide is in `apps/web/src/app/guides/<name>/content.md`. Its `page.tsx` only passes the live demos.
+
 ### /guides/for-platform-teams
 
 - How to wrap matix/ui components with constrained `sx` types using `StyleXStylesWithout<>`

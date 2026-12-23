@@ -4,7 +4,7 @@ Read this file before you build a chat or agent screen. The AI Elements take pla
 No component reads the message format of an SDK, and matix has no dependency on one. You
 map the data of your backend to the props.
 
-The same content is on the docs site: `/guides/ai-chat` (https://matixui.com/guides/ai-chat).
+The same content is on the docs site: https://matixui.com/guides/ai-chat.md.
 The block `/blocks#ai-chat` shows the parts together, with a scripted reply. The props of
 each component are in `../../matix-migrate/references/00-matix-api.md` § AI Elements.
 

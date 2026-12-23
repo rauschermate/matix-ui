@@ -3,28 +3,39 @@ import { pageMarkdown as installationMarkdown } from '@/app/docs/installation/pa
 import { pageMarkdown as migrateMarkdown } from '@/app/docs/migrate/page.content';
 import { parseBlocks } from '@/components/mdx-renderer';
 import { getAllDocs, getDocFull, getDocsByCategory, type DocFull } from './get-docs';
+import { getGuide, getGuideSlugs } from './guides';
 import { STATIC_ENTRIES, type SearchEntry } from './search-index';
 import { REPO_URL, SITE_URL } from './site';
 
-const GUIDE_MARKDOWN: Record<string, string> = {
+/** Pages whose Markdown is written by hand, in `page.content.ts`. */
+const PAGE_MARKDOWN: Record<string, string> = {
   installation: installationMarkdown,
   migrate: migrateMarkdown,
 };
 
 /** Every slug that has a Markdown page at `/docs/<slug>.md`. */
 export function getMarkdownSlugs(): string[] {
-  return [...Object.keys(GUIDE_MARKDOWN), ...getAllDocs().map((doc) => doc.slug)];
+  return [...Object.keys(PAGE_MARKDOWN), ...getAllDocs().map((doc) => doc.slug)];
 }
 
-export function markdownUrl(slug: string): string {
-  return `${SITE_URL}/docs/${slug}.md`;
+/** The Markdown URL of a page. `path` is the path of the HTML page, such as `/docs/button`. */
+export function markdownUrl(path: string): string {
+  return `${SITE_URL}${path}.md`;
+}
+
+function getMarkdownPaths(): Set<string> {
+  return new Set([
+    ...getMarkdownSlugs().map((slug) => `/docs/${slug}`),
+    ...getGuideSlugs().map((slug) => `/guides/${slug}`),
+  ]);
 }
 
 function absoluteLinks(markdown: string): string {
-  const slugs = new Set(getMarkdownSlugs());
+  const paths = getMarkdownPaths();
   return markdown.replace(/\]\((\/[^)\s]*)\)/g, (_match, href: string) => {
-    const [, slug, hash = ''] = href.match(/^\/docs\/([\w-]+)(#.*)?$/) ?? [];
-    return slug && slugs.has(slug) ? `](${markdownUrl(slug)}${hash})` : `](${SITE_URL}${href})`;
+    const [path, hash] = href.split('#');
+    if (!paths.has(path)) return `](${SITE_URL}${href})`;
+    return `](${markdownUrl(path)}${hash ? `#${hash}` : ''})`;
   });
 }
 
@@ -33,6 +44,11 @@ function compactTables(markdown: string): string {
   return markdown.replace(/^\|.*\|$/gm, (row) =>
     /^[|\s:-]+$/.test(row) ? row.replace(/-{3,}/g, '---') : row.replace(/ {2,}/g, ' '),
   );
+}
+
+/** Drops the `live` hints, which only the docs site reads. */
+function bodyMarkdown(body: string): string {
+  return compactTables(absoluteLinks(body.replace(/^(\s*```\w+) live\b.*$/gm, '$1').trim()));
 }
 
 function componentMarkdown(doc: DocFull): string {
@@ -52,21 +68,33 @@ function componentMarkdown(doc: DocFull): string {
       `- Source: ${REPO_URL}/tree/master/${doc.source}`,
       `- All components: ${SITE_URL}/llms.txt`,
     ].join('\n'),
-    compactTables(absoluteLinks(doc.body.replace(/^(\s*```\w+) live\b.*$/gm, '$1').trim())),
+    bodyMarkdown(doc.body),
     ...extraDemos,
   ].join('\n\n');
 }
 
 export function getDocMarkdown(slug: string): string | null {
-  const guide = GUIDE_MARKDOWN[slug];
-  if (guide) return guide;
+  const page = PAGE_MARKDOWN[slug];
+  if (page) return page;
   const doc = getDocFull(slug);
   return doc && `${componentMarkdown(doc)}\n`;
 }
 
+export function getGuideMarkdown(slug: string): string {
+  const { title, description, body } = getGuide(slug);
+  const content = body
+    .replace(/^(#+ .*) \{#[\w-]+\}$/gm, '$1')
+    .replace(/^<Demo name="[\w-]+" \/>$/gm, `Live demo: ${SITE_URL}/guides/${slug}`);
+  return `${[
+    `# ${title}`,
+    `> ${description}`,
+    `- All pages: ${SITE_URL}/llms.txt`,
+    bodyMarkdown(content),
+  ].join('\n\n')}\n`;
+}
+
 function indexLine({ title, description, url }: SearchEntry): string {
-  const slug = url.replace('/docs/', '');
-  const href = slug in GUIDE_MARKDOWN ? markdownUrl(slug) : `${SITE_URL}${url}`;
+  const href = getMarkdownPaths().has(url) ? markdownUrl(url) : `${SITE_URL}${url}`;
   return `- [${title}](${href}): ${description}`;
 }
 
@@ -83,7 +111,7 @@ export function getLlmsTxt(): string {
   const components = getDocsByCategory().map(({ label, components: docs }) => {
     const lines = docs
       .filter((doc) => doc.mdxPath)
-      .map((doc) => `- [${doc.title}](${markdownUrl(doc.slug)}): ${doc.description}`);
+      .map((doc) => `- [${doc.title}](${markdownUrl(`/docs/${doc.slug}`)}): ${doc.description}`);
     return [`## ${label}`, lines.join('\n')].join('\n\n');
   });
 

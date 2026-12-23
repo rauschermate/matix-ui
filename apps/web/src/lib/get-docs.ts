@@ -26,7 +26,7 @@ export interface DocFull extends DocMeta {
   body: string;
 }
 
-function parseFrontmatter(content: string): Record<string, string> {
+export function parseFrontmatter(content: string): Record<string, string> {
   const match = content.match(/^---\n([\s\S]*?)\n---/);
   if (!match) return {};
   const raw = match[1];
@@ -39,6 +39,10 @@ function parseFrontmatter(content: string): Record<string, string> {
     result[key] = value;
   }
   return result;
+}
+
+export function stripFrontmatter(content: string): string {
+  return content.replace(/^---\n[\s\S]*?\n---\n*/, '');
 }
 
 const COMPONENTS_ROOT = path.resolve(process.cwd(), '../../packages/components/src');
@@ -81,9 +85,7 @@ export function getDocFull(slug: string): DocFull | null {
   for (const root of DOC_ROOTS) {
     const doc = readComponentDoc(path.join(root, slug));
     if (!doc) continue;
-    const raw = fs.readFileSync(doc.mdxPath, 'utf-8');
-    const body = raw.replace(/^---\n[\s\S]*?\n---\n*/, '');
-    return { ...doc, body };
+    return { ...doc, body: stripFrontmatter(fs.readFileSync(doc.mdxPath, 'utf-8')) };
   }
   return null;
 }

@@ -21,7 +21,7 @@ import { Card } from '@matixui/components/card';
 import { Checkbox } from '@matixui/components/checkbox';
 import { Pagination } from '@matixui/components/pagination';
 import { Select } from '@matixui/components/select';
-import { styles } from './page.styles';
+import { styles } from './icons-demo.styles';
 
 type IconSet = Record<'trigger' | 'check' | 'success' | 'previous' | 'next', ReactNode>;
 
