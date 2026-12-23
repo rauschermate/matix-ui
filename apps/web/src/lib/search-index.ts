@@ -9,7 +9,7 @@ export interface SearchEntry {
   keywords?: string;
 }
 
-const STATIC_ENTRIES: SearchEntry[] = [
+export const STATIC_ENTRIES: SearchEntry[] = [
   {
     title: 'Introduction',
     description: 'What matix/ui is and why we built it',

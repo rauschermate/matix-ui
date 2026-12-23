@@ -112,14 +112,22 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
 
 - Import each component from its entry point: `@matixui/components/button`.
 - If matix has a component, use it. Do not build a replacement from raw elements.
+- Component list: https://matixui.com/llms.txt. Props and examples of one component:
+  `https://matixui.com/docs/<name>.md`.
 - Style with StyleX and the matix tokens (`@matixui/tokens/*.stylex`). Override a matix
   component only through its props and its `sx` prop.
 ```
 
 ## Rules for UI work
 
-1. If matix has a component, use it. The list and the props are in
-   `../matix-migrate/references/00-matix-api.md`. Read it before you write UI code.
+1. If matix has a component, use it. Read the docs before you write UI code:
+   - https://matixui.com/llms.txt lists every component with one line about each.
+   - `https://matixui.com/docs/<name>.md` has the import, the props, and examples of one
+     component, for example https://matixui.com/docs/select.md. Read the page of each
+     component you use, and no others. Fetch them with `curl -fsSL`, several in one
+     command: a fetch tool that summarizes can drop props.
+   - If you cannot reach the site, use `../matix-migrate/references/00-matix-api.md`. It
+     is long, so search it for the component names.
 2. Import each component from its entry point (`@matixui/components/dialog`), never from
    the barrel `@matixui/components`.
 3. Style with `stylex.create` and the tokens: `colors`, `spacing`, `radii`, `fontSize`,

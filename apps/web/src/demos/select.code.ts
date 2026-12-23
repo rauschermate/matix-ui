@@ -1,14 +1,26 @@
-export const SelectDefaultCode = `import { Select, SelectItem } from '@matixui/components/select';
+export const SelectDefaultCode = `import { Select } from '@matixui/components/select';
 
-<Select aria-label="Fruit" placeholder="Select a fruit...">
-  <SelectItem value="apple">Apple</SelectItem>
-  <SelectItem value="banana">Banana</SelectItem>
-  <SelectItem value="cherry">Cherry</SelectItem>
-  <SelectItem value="grape">Grape</SelectItem>
-  <SelectItem value="orange">Orange</SelectItem>
-</Select>`;
+const fruits = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'cherry', label: 'Cherry' },
+  { value: 'grape', label: 'Grape' },
+  { value: 'orange', label: 'Orange' },
+];
 
-export const SelectGroupedCode = `<Select aria-label="Framework" placeholder="Select a framework...">
+<Select aria-label="Fruit" placeholder="Select a fruit..." options={fruits} />`;
+
+export const SelectGroupedCode = `// The trigger reads the label of the selected item from items.
+const frameworks = {
+  react: 'React',
+  vue: 'Vue',
+  svelte: 'Svelte',
+  express: 'Express',
+  fastify: 'Fastify',
+  hono: 'Hono',
+};
+
+<Select aria-label="Framework" placeholder="Select a framework..." items={frameworks}>
   <SelectGroup label="Frontend">
     <SelectItem value="react">React</SelectItem>
     <SelectItem value="vue">Vue</SelectItem>
@@ -18,6 +30,7 @@ export const SelectGroupedCode = `<Select aria-label="Framework" placeholder="Se
   <SelectGroup label="Backend">
     <SelectItem value="express">Express</SelectItem>
     <SelectItem value="fastify">Fastify</SelectItem>
+    <SelectItem value="hono">Hono</SelectItem>
   </SelectGroup>
 </Select>`;
 

@@ -61,12 +61,19 @@ the ref is always fresh when read.
 
 ```tsx live=multi-select
 import { useMemo, useRef } from 'react';
-import { rowSelectionFeature, tableFeatures, useTable } from '@tanstack/react-table';
+import {
+  createColumnHelper,
+  rowSelectionFeature,
+  tableFeatures,
+  useTable,
+} from '@tanstack/react-table';
 import { DataTable } from '@matixui/components/data-table';
 import { Checkbox } from '@matixui/components/checkbox';
 import { useRowSelection } from '@matixui/components/row-selection';
 
 const features = tableFeatures({ rowSelectionFeature });
+const column = createColumnHelper();
+const data = [{ service: 'api' }, { service: 'web' }];
 
 function Demo() {
   const selectionRef = useRef(null);
@@ -108,6 +115,13 @@ function Demo() {
 
 <Demo />;
 ```
+
+In TypeScript, type the helper with the features and the row:
+`createColumnHelper<typeof features, Row>()`.
+
+The lint rule `react-hooks/refs` reports the ref in this recipe. If your project
+uses that rule, drop the ref and the `useMemo`: build the columns on each render
+and read `selection` in the cells. For one page of rows, the extra work is small.
 
 The gesture table, the checkbox column, the rules for clickable cell content
 and the full option reference live on the

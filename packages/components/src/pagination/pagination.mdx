@@ -70,6 +70,36 @@ Pass `disabled` to `Previous` or `Next` when the user is on the first or last pa
 </Pagination>
 ```
 
+## With Client State
+
+If the page number lives in React state, keep an `href` so that the link stays focusable, and stop the navigation in `onClick`.
+
+```tsx
+const [page, setPage] = useState(1);
+const goTo = (next: number) => (event: React.MouseEvent) => {
+  event.preventDefault();
+  setPage(next);
+};
+
+<Pagination>
+  <Pagination.List>
+    <Pagination.Item>
+      <Pagination.Previous href="#" disabled={page === 1} onClick={goTo(page - 1)} />
+    </Pagination.Item>
+    {Array.from({ length: pageCount }, (_, index) => index + 1).map((number) => (
+      <Pagination.Item key={number}>
+        <Pagination.Link href="#" active={number === page} onClick={goTo(number)}>
+          {number}
+        </Pagination.Link>
+      </Pagination.Item>
+    ))}
+    <Pagination.Item>
+      <Pagination.Next href="#" disabled={page === pageCount} onClick={goTo(page + 1)} />
+    </Pagination.Item>
+  </Pagination.List>
+</Pagination>;
+```
+
 ## API Reference
 
 | Component             | Prop       | Type                       | Default | Description                                                       |

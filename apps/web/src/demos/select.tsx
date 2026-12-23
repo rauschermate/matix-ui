@@ -8,16 +8,27 @@ import { Select, SelectItem, SelectGroup, SelectSeparator } from '@matixui/compo
 import { toolbar } from './select.styles';
 import { layout } from './layout.styles';
 
+const fruits = [
+  { value: 'apple', label: 'Apple' },
+  { value: 'banana', label: 'Banana' },
+  { value: 'cherry', label: 'Cherry' },
+  { value: 'grape', label: 'Grape' },
+  { value: 'orange', label: 'Orange' },
+];
+
+const frameworks = {
+  react: 'React',
+  vue: 'Vue',
+  svelte: 'Svelte',
+  express: 'Express',
+  fastify: 'Fastify',
+  hono: 'Hono',
+};
+
 export function SelectDefault() {
   return (
     <div {...stylex.props(layout.w220)}>
-      <Select aria-label="Fruit" placeholder="Select a fruit...">
-        <SelectItem value="apple">Apple</SelectItem>
-        <SelectItem value="banana">Banana</SelectItem>
-        <SelectItem value="cherry">Cherry</SelectItem>
-        <SelectItem value="grape">Grape</SelectItem>
-        <SelectItem value="orange">Orange</SelectItem>
-      </Select>
+      <Select aria-label="Fruit" placeholder="Select a fruit..." options={fruits} />
     </div>
   );
 }
@@ -25,7 +36,7 @@ export function SelectDefault() {
 export function SelectGrouped() {
   return (
     <div {...stylex.props(layout.w220)}>
-      <Select aria-label="Framework" placeholder="Select a framework...">
+      <Select aria-label="Framework" placeholder="Select a framework..." items={frameworks}>
         <SelectGroup label="Frontend">
           <SelectItem value="react">React</SelectItem>
           <SelectItem value="vue">Vue</SelectItem>
