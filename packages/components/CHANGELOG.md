@@ -1,5 +1,12 @@
 # @matixui/components
 
+## 0.3.1
+
+### Patch Changes
+
+- a467dc1: Input without a prefix or suffix takes a width or flex style from `sx` in a row. Before, a wrapper kept the full width.
+- c614101: Select shows the label of the selected `SelectItem` child without `items`. Field and Fieldset treat `error=""` and `error={false}` as no error.
+
 ## 0.3.0
 
 ### Minor Changes
