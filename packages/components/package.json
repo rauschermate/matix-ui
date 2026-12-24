@@ -1,6 +1,6 @@
 {
   "name": "@matixui/components",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Accessible, pre-styled React components for matix/ui.",
   "homepage": "https://matixui.com",
   "license": "MIT",
@@ -399,8 +399,8 @@
     "test": "cd ../.. && vitest run packages/components/src"
   },
   "dependencies": {
-    "@matixui/core": "^0.3.0",
-    "@matixui/tokens": "^0.3.0"
+    "@matixui/core": "^0.4.0",
+    "@matixui/tokens": "^0.4.0"
   },
   "devDependencies": {
     "@tanstack/react-table": "^9.3.1"
