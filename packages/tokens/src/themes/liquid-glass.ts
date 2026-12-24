@@ -1,5 +1,6 @@
 import type { ThemeDefinition } from './types';
 import { iconStrokeControl } from './icon-stroke';
+import { SLIDER_LENS } from './liquid-glass-lens';
 import { chartPaletteLight, chartPaletteDark } from './chart-palette';
 
 /**
@@ -96,6 +97,8 @@ const baseHooks: Record<string, string> = {
   '--mtx-slider-thumb-width-active': '27px',
   '--mtx-slider-thumb-height-active': '22px',
   '--mtx-slider-thumb-bg-active': white(0.06),
+  // Only Chromium refracts a backdrop. Safari and Firefox keep the clear lens.
+  '--mtx-slider-thumb-backdrop-filter-active': SLIDER_LENS,
   '--mtx-slider-thumb-shadow-active': layers(
     `inset 0 0 0 1px ${black(0.2)}`,
     `inset 1px 0 0 ${black(0.18)}`,

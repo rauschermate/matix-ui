@@ -100,6 +100,7 @@ export const hooks: {
   switchShadowCheckedHover: string;
   switchShadowHover: string;
   switchThumbBg: string;
+  sliderThumbBackdropFilterActive: string;
   sliderThumbBg: string;
   sliderThumbBgActive: string;
   sliderThumbBorderWidth: string;
@@ -214,6 +215,7 @@ export const hooks: {
   switchShadowHover: '--mtx-switch-shadow-hover',
   switchThumbBg: '--mtx-switch-thumb-bg',
   // ── Slider ──
+  sliderThumbBackdropFilterActive: '--mtx-slider-thumb-backdrop-filter-active',
   sliderThumbBg: '--mtx-slider-thumb-bg',
   sliderThumbBgActive: '--mtx-slider-thumb-bg-active',
   sliderThumbBorderWidth: '--mtx-slider-thumb-border-width',

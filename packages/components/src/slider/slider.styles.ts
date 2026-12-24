@@ -40,6 +40,12 @@ export const styles = stylex.create({
     height: '100%',
   },
 
+  // Makes the control the backdrop root of the thumb, so a lens refracts only the
+  // track. Without it, the lens paints the fill of a glass card a second time.
+  controlDragging: {
+    willChange: 'opacity',
+  },
+
   track: {
     position: 'relative',
     flexGrow: 1,
@@ -102,6 +108,7 @@ export const styles = stylex.create({
   // Each active hook falls back to its rest hook, so only a theme that opts in
   // changes the thumb while the user drags it.
   thumbDragging: {
+    backdropFilter: `var(${hooks.sliderThumbBackdropFilterActive}, none)`,
     width: `var(${hooks.sliderThumbWidthActive}, var(${hooks.sliderThumbWidth}, 18px))`,
     height: `var(${hooks.sliderThumbHeightActive}, var(${hooks.sliderThumbHeight}, 18px))`,
     backgroundColor: `var(${hooks.sliderThumbBgActive}, var(${hooks.sliderThumbBg}, ${String(colors.bgBase)}))`,

@@ -44,7 +44,13 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       {...cx(props, styles.root, isVertical && styles.rootVertical, overrideSx)}
     >
       <SliderPrimitive.Control
-        className={stylex.props(styles.control, isVertical && styles.controlVertical).className}
+        className={(state) =>
+          stylex.props(
+            styles.control,
+            isVertical && styles.controlVertical,
+            state.dragging && styles.controlDragging,
+          ).className
+        }
       >
         <SliderPrimitive.Track
           className={stylex.props(styles.track, isVertical && styles.trackVertical).className}
