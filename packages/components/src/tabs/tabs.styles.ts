@@ -80,7 +80,11 @@ export const styles = stylex.create({
     cursor: 'pointer',
     userSelect: 'none',
     backgroundColor: 'transparent',
-    borderRadius: { default: null, [stylex.when.ancestor('[data-variant="pill"]')]: radii.sm },
+    borderRadius: {
+      default: null,
+      [stylex.when.ancestor('[data-variant="pill"]')]:
+        `var(${hooks.tabsPillRadius}, ${String(radii.sm)})`,
+    },
     borderTopWidth: 0,
     borderInlineStartWidth: 0,
     borderInlineEndWidth: 0,
@@ -231,7 +235,7 @@ export const styles = stylex.create({
     paddingBlock: spacing['1.5'],
     paddingInline: spacing['3'],
     fontSize: fontSize.sm,
-    borderRadius: radii.sm,
+    borderRadius: `var(${hooks.tabsPillRadius}, ${String(radii.sm)})`,
     borderBottomWidth: 0,
     borderBottomStyle: 'none',
     borderBottomColor: 'transparent',

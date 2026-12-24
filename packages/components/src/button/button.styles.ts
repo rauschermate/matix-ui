@@ -24,7 +24,7 @@ export const styles = stylex.create({
     boxSizing: 'border-box',
     borderWidth: 0,
     borderStyle: 'none',
-    borderRadius: radii.md,
+    borderRadius: `var(${hooks.btnRadius}, ${String(radii.md)})`,
     cursor: 'pointer',
     userSelect: 'none',
     whiteSpace: 'nowrap',
@@ -110,7 +110,7 @@ export const styles = stylex.create({
       ':hover': `var(${hooks.btnOutlineShadowHover}, var(${hooks.btnShadowHover}, var(${hooks.btnShadow}, none)))`,
     },
     color: `var(${hooks.btnOutlineColor}, ${String(colors.fgBase)})`,
-    borderWidth: '1px',
+    borderWidth: `var(${hooks.btnOutlineBorderWidth}, 1px)`,
     borderStyle: 'solid',
     borderColor: `var(${hooks.btnOutlineBorder}, ${String(colors.border)})`,
   },
@@ -221,7 +221,7 @@ export const styles = stylex.create({
   // visual centering reads better since icons carry their own optical padding.
   // Applied before the variant, so link keeps its square corners.
   xsRadius: {
-    borderRadius: radii.sm,
+    borderRadius: `var(${hooks.btnRadius}, ${String(radii.sm)})`,
   },
   xs: {
     height: `calc(${String(fontSize.xs)} * ${String(lineHeight.none)} + 2 * ${String(spacing['1'])} + 2px)`,

@@ -60,9 +60,16 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             aria-valuetext={ariaValueText}
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
-            className={(state) =>
-              stylex.props(styles.thumb, state.disabled && styles.thumbDisabled).className
-            }
+            className={(state) => {
+              const isDragging = state.dragging && state.activeThumbIndex === i;
+              return stylex.props(
+                styles.thumb,
+                isVertical && styles.thumbVertical,
+                isDragging && styles.thumbDragging,
+                isDragging && isVertical && styles.thumbDraggingVertical,
+                state.disabled && styles.thumbDisabled,
+              ).className;
+            }}
           />
         ))}
       </SliderPrimitive.Control>

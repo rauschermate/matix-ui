@@ -48,10 +48,10 @@ export const liquidGlassCharts: Theme<typeof charts> = stylex.createTheme(charts
 });
 
 export const liquidGlassColors: Theme<typeof colors> = stylex.createTheme(colors, {
-  primary: { default: '#0071e3', [DARK]: '#0a84ff', [HC]: 'Highlight' },
+  primary: { default: '#0077fa', [DARK]: '#007bff', [HC]: 'Highlight' },
   onPrimary: { default: '#ffffff', [HC]: 'HighlightText' },
-  primaryHover: { default: '#0077ed', [DARK]: '#409cff', [HC]: 'Highlight' },
-  primaryActive: { default: '#006edb', [DARK]: '#64b5f6', [HC]: 'Highlight' },
+  primaryHover: { default: '#0a7fff', [DARK]: '#1f8cff', [HC]: 'Highlight' },
+  primaryActive: { default: '#006ae0', [DARK]: '#0a6fe0', [HC]: 'Highlight' },
   bgBase: { default: '#f5f5f7', [DARK]: '#1c1c1e', [HC]: 'Canvas' },
   bgSubtle: { default: '#ebebed', [DARK]: '#2c2c2e', [HC]: 'Canvas' },
   fgBase: { default: '#1d1d1f', [DARK]: '#f5f5f7', [HC]: 'CanvasText' },
@@ -69,6 +69,7 @@ export const liquidGlassColors: Theme<typeof colors> = stylex.createTheme(colors
 });
 
 export const liquidGlassRadii: Theme<typeof radii> = stylex.createTheme(radii, {
+  md: '8px',
   lg: '16px',
   xl: '20px',
   '2xl': '24px',
@@ -82,23 +83,26 @@ export const liquidGlassShadows: Theme<typeof shadows> = stylex.createTheme(shad
 });
 
 export const liquidGlassSurface: Theme<typeof surface> = stylex.createTheme(surface, {
-  bg: { default: 'rgba(255, 255, 255, 0.45)', [DARK]: 'rgba(28, 28, 30, 0.52)', [HC]: 'Canvas' },
+  bg: { default: 'rgba(252, 252, 252, 0.86)', [DARK]: 'rgba(30, 30, 32, 0.78)', [HC]: 'Canvas' },
   bgSubtle: {
-    default: 'rgba(255, 255, 255, 0.3)',
-    [DARK]: 'rgba(44, 44, 46, 0.4)',
+    default: 'rgba(240, 240, 242, 0.72)',
+    [DARK]: 'rgba(44, 44, 46, 0.6)',
     [HC]: 'Canvas',
   },
   blur: { default: 'blur(10px) saturate(1.25)', [DARK]: 'blur(14px) saturate(1.25)' },
   borderColor: {
-    default: 'rgba(255, 255, 255, 0.5)',
+    default: 'rgba(0, 0, 0, 0.07)',
     [DARK]: 'rgba(255, 255, 255, 0.12)',
     [HC]: 'CanvasText',
   },
   borderWidth: '1px',
-  shadow: { default: '0 10px 40px rgba(0, 0, 0, 0.1)', [DARK]: '0 10px 40px rgba(0, 0, 0, 0.35)' },
+  shadow: {
+    default: '0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.06)',
+    [DARK]: '0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25)',
+  },
   innerGlow: {
-    default: 'inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12)',
-    [DARK]: 'inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08)',
+    default: 'inset 0 1px 0 rgba(255, 255, 255, 0.55)',
+    [DARK]: 'inset 0 1px 0 rgba(255, 255, 255, 0.25)',
   },
 });
 

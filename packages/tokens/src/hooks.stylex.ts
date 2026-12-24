@@ -54,6 +54,7 @@ export const hooks: {
   btnLinkShadow: string;
   btnLinkUnderlineOffset: string;
   btnOutlineBorder: string;
+  btnOutlineBorderWidth: string;
   btnOutlineColor: string;
   btnOutlineImage: string;
   btnOutlineImageHover: string;
@@ -78,10 +79,12 @@ export const hooks: {
   btnSolidShadow: string;
   btnSolidShadowActive: string;
   btnSolidShadowHover: string;
+  btnRadius: string;
   btnTransform: string;
   btnTransformActive: string;
   btnTransformHover: string;
   fieldBackdropFilter: string;
+  fieldBg: string;
   fieldBorderColor: string;
   fieldBorderWidth: string;
   fieldImage: string;
@@ -96,14 +99,26 @@ export const hooks: {
   switchShadowChecked: string;
   switchShadowCheckedHover: string;
   switchShadowHover: string;
+  switchThumbBg: string;
+  sliderThumbBg: string;
+  sliderThumbBgActive: string;
+  sliderThumbBorderWidth: string;
+  sliderThumbHeight: string;
+  sliderThumbHeightActive: string;
   sliderThumbImage: string;
   sliderThumbShadow: string;
+  sliderThumbShadowActive: string;
+  sliderThumbWidth: string;
+  sliderThumbWidthActive: string;
+  sliderTrackBg: string;
   sliderTrackImage: string;
   sliderTrackShadow: string;
+  sliderTrackSize: string;
   tabsPillListBackdrop: string;
   tabsPillListImage: string;
   tabsPillListShadow: string;
   tabsPillImage: string;
+  tabsPillRadius: string;
   tabsPillShadow: string;
   progressBackdropFilter: string;
   progressImage: string;
@@ -150,6 +165,7 @@ export const hooks: {
   btnLinkShadow: '--mtx-btn-link-shadow',
   btnLinkUnderlineOffset: '--mtx-btn-link-underline-offset',
   btnOutlineBorder: '--mtx-btn-outline-border',
+  btnOutlineBorderWidth: '--mtx-btn-outline-border-width',
   btnOutlineColor: '--mtx-btn-outline-color',
   btnOutlineImage: '--mtx-btn-outline-image',
   btnOutlineImageHover: '--mtx-btn-outline-image-hover',
@@ -174,11 +190,13 @@ export const hooks: {
   btnSolidShadow: '--mtx-btn-solid-shadow',
   btnSolidShadowActive: '--mtx-btn-solid-shadow-active',
   btnSolidShadowHover: '--mtx-btn-solid-shadow-hover',
+  btnRadius: '--mtx-btn-radius',
   btnTransform: '--mtx-btn-transform',
   btnTransformActive: '--mtx-btn-transform-active',
   btnTransformHover: '--mtx-btn-transform-hover',
   // ── Field (Input / Textarea) ──
   fieldBackdropFilter: '--mtx-field-backdrop-filter',
+  fieldBg: '--mtx-field-bg',
   fieldBorderColor: '--mtx-field-border-color',
   fieldBorderWidth: '--mtx-field-border-width',
   fieldImage: '--mtx-field-image',
@@ -194,16 +212,28 @@ export const hooks: {
   switchShadowChecked: '--mtx-switch-shadow-checked',
   switchShadowCheckedHover: '--mtx-switch-shadow-checked-hover',
   switchShadowHover: '--mtx-switch-shadow-hover',
+  switchThumbBg: '--mtx-switch-thumb-bg',
   // ── Slider ──
+  sliderThumbBg: '--mtx-slider-thumb-bg',
+  sliderThumbBgActive: '--mtx-slider-thumb-bg-active',
+  sliderThumbBorderWidth: '--mtx-slider-thumb-border-width',
+  sliderThumbHeight: '--mtx-slider-thumb-height',
+  sliderThumbHeightActive: '--mtx-slider-thumb-height-active',
   sliderThumbImage: '--mtx-slider-thumb-image',
   sliderThumbShadow: '--mtx-slider-thumb-shadow',
+  sliderThumbShadowActive: '--mtx-slider-thumb-shadow-active',
+  sliderThumbWidth: '--mtx-slider-thumb-width',
+  sliderThumbWidthActive: '--mtx-slider-thumb-width-active',
+  sliderTrackBg: '--mtx-slider-track-bg',
   sliderTrackImage: '--mtx-slider-track-image',
   sliderTrackShadow: '--mtx-slider-track-shadow',
+  sliderTrackSize: '--mtx-slider-track-size',
   // ── Tabs (pill variant only — the default variant has no surface) ──
   tabsPillListBackdrop: '--mtx-tabs-pill-list-backdrop',
   tabsPillListImage: '--mtx-tabs-pill-list-image',
   tabsPillListShadow: '--mtx-tabs-pill-list-shadow',
   tabsPillImage: '--mtx-tabs-pill-image',
+  tabsPillRadius: '--mtx-tabs-pill-radius',
   tabsPillShadow: '--mtx-tabs-pill-shadow',
   // ── Progress ──
   progressBackdropFilter: '--mtx-progress-backdrop-filter',

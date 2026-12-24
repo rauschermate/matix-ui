@@ -80,7 +80,7 @@ export const styles = stylex.create({
     width: '18px',
     height: '18px',
     borderRadius: radii.full,
-    backgroundColor: colors.bgBase,
+    backgroundColor: `var(${hooks.switchThumbBg}, ${String(colors.bgBase)})`,
     boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
     transitionProperty: 'margin-inline-start',
     transitionDuration: { default: '150ms', '@media (prefers-reduced-motion: reduce)': '0s' },

@@ -27,7 +27,7 @@ export const styles = stylex.create({
     // font's normal line height, so only an explicit height is the same in
     // every font. The size styles use the same tokens that size Button.
     lineHeight: lineHeight.none,
-    backgroundColor: colors.bgBase,
+    backgroundColor: `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
     // Theme-driven hooks — themes set --mtx-field-* on :root[data-theme="..."].
     backgroundImage: `var(${hooks.fieldImage}, none)`,
     backdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
@@ -91,7 +91,7 @@ export const styles = stylex.create({
     gap: spacing['2'],
     color: colors.fgMuted,
     backgroundColor: {
-      default: colors.bgBase,
+      default: `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
       ':has(:disabled)': colors.bgSubtle,
     },
     backgroundImage: `var(${hooks.fieldImage}, none)`,

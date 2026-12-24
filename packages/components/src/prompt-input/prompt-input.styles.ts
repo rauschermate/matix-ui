@@ -35,7 +35,7 @@ export const styles = stylex.create({
     fontSize: fontSize.base,
     lineHeight: lineHeight.normal,
     backgroundColor: {
-      default: colors.bgBase,
+      default: `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
       [DISABLED]: colors.bgSubtle,
     },
     backgroundImage: `var(${hooks.fieldImage}, none)`,
