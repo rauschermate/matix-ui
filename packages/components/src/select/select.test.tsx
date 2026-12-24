@@ -254,6 +254,11 @@ describe('Select trigger label from lazy children', () => {
     expect(trigger()).toHaveTextContent('apple');
   });
 
+  it('ignores a NaN child', () => {
+    show([NaN, apple]);
+    expect(trigger()).toHaveTextContent('Apple');
+  });
+
   it('does not consume a one-time iterator', () => {
     const items = [apple].values();
     show(items);

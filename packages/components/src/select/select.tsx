@@ -44,7 +44,7 @@ interface SelectProps extends Omit<SelectPrimitive.Root.Props<string>, 'classNam
 // component has a lazy type.
 function searchItems(source: ReactNode, value: string, pending: PromiseLike<unknown>[]): ReactNode {
   const node = readNode(source, pending);
-  if (node !== source) return searchItems(node, value, pending);
+  if (!Object.is(node, source)) return searchItems(node, value, pending);
   if (typeof node !== 'object' || node === null) return undefined;
   if (isValidElement<{ value?: unknown; children?: ReactNode }>(node)) {
     const { props } = node;
