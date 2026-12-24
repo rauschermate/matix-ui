@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, ChevronRight, ChevronLeft, Sun, Moon, Check } from 'lucide-react';
+import { Menu, ChevronRight, ChevronLeft, Check } from 'lucide-react';
 import { IconButton } from '@matixui/components/icon-button';
 import { Button } from '@matixui/components/button';
 import { Drawer } from '@matixui/components/drawer';
 import { useSiteTheme } from '@/lib/use-site-theme';
-import { useAppearance } from '@/lib/use-appearance';
+import { APPEARANCES, useAppearance } from '@/lib/use-appearance';
 import { CHARTS } from './charts-playground/chart-nav';
 import { styles } from './mobile-nav.styles';
 import { TopNavSearch } from './top-nav-search';
@@ -145,36 +145,23 @@ export function MobileNav({ categories }: { categories: NavCategory[] }) {
                   <li className="mobile-nav-divider" aria-hidden="true" />
 
                   <li className="mobile-nav-section-label">Appearance</li>
-                  <li>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      sx={styles.navRowButton}
-                      aria-pressed={appearance === 'light'}
-                      onClick={() => setAppearanceMode('light')}
-                    >
-                      <span className="mobile-nav-row-label">
-                        <Sun size={16} aria-hidden="true" />
-                        Light
-                      </span>
-                      {appearance === 'light' && <Check size={16} aria-hidden="true" />}
-                    </Button>
-                  </li>
-                  <li>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      sx={styles.navRowButton}
-                      aria-pressed={appearance === 'dark'}
-                      onClick={() => setAppearanceMode('dark')}
-                    >
-                      <span className="mobile-nav-row-label">
-                        <Moon size={16} aria-hidden="true" />
-                        Dark
-                      </span>
-                      {appearance === 'dark' && <Check size={16} aria-hidden="true" />}
-                    </Button>
-                  </li>
+                  {APPEARANCES.map(({ value, label, icon: Icon }) => (
+                    <li key={value}>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        sx={styles.navRowButton}
+                        aria-pressed={appearance === value}
+                        onClick={() => setAppearanceMode(value)}
+                      >
+                        <span className="mobile-nav-row-label">
+                          <Icon size={16} aria-hidden="true" />
+                          {label}
+                        </span>
+                        {appearance === value && <Check size={16} aria-hidden="true" />}
+                      </Button>
+                    </li>
+                  ))}
                 </ul>
               </>
             ) : level === 'charts' ? (
