@@ -13,7 +13,7 @@ export const styles = stylex.create({
     fontWeight: fontWeight.normal,
     fontSize: fontSize.base,
     lineHeight: lineHeight.normal,
-    backgroundColor: colors.bgBase,
+    backgroundColor: `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
     // Theme-driven hooks — themes set --mtx-field-* on :root[data-theme="..."].
     backgroundImage: `var(${hooks.fieldImage}, none)`,
     backdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,

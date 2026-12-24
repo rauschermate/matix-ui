@@ -44,7 +44,13 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       {...cx(props, styles.root, isVertical && styles.rootVertical, overrideSx)}
     >
       <SliderPrimitive.Control
-        className={stylex.props(styles.control, isVertical && styles.controlVertical).className}
+        className={(state) =>
+          stylex.props(
+            styles.control,
+            isVertical && styles.controlVertical,
+            state.dragging && styles.controlDragging,
+          ).className
+        }
       >
         <SliderPrimitive.Track
           className={stylex.props(styles.track, isVertical && styles.trackVertical).className}
@@ -60,9 +66,16 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
             aria-valuetext={ariaValueText}
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
-            className={(state) =>
-              stylex.props(styles.thumb, state.disabled && styles.thumbDisabled).className
-            }
+            className={(state) => {
+              const isDragging = state.dragging && state.activeThumbIndex === i;
+              return stylex.props(
+                styles.thumb,
+                isVertical && styles.thumbVertical,
+                isDragging && styles.thumbDragging,
+                isDragging && isVertical && styles.thumbDraggingVertical,
+                state.disabled && styles.thumbDisabled,
+              ).className;
+            }}
           />
         ))}
       </SliderPrimitive.Control>

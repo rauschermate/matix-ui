@@ -17,130 +17,147 @@
  */
 
 [data-theme='liquid-glass'] {
-  --mtx-btn-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
+  --mtx-glass-tint: #0077fa;
+  --mtx-glass-sheet: #fcfcfc;
+  --mtx-glass-edge: #000000;
+  --mtx-btn-radius: 9999px;
+  --mtx-btn-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.04) 7px,
+    rgba(255, 255, 255, 0.04) calc(100% - 7px),
+    rgba(255, 255, 255, 0.12) 100%
+  );
   --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 4px 20px rgba(0, 0, 0, 0.12);
-  --mtx-btn-transform-active: translateY(0.5px) scale(0.985);
-  --mtx-btn-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-btn-backdrop-filter-hover: blur(10px) saturate(1.3);
-  --mtx-field-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-field-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-switch-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 4px 20px rgba(0, 0, 0, 0.12);
-  --mtx-switch-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-switch-backdrop-filter-hover: blur(10px) saturate(1.3);
-  --mtx-slider-track-image: linear-gradient(
+    0 0 0 0.5px rgba(0, 0, 0, 0.2), inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 4px 8px rgba(0, 0, 0, 0.025);
+  --mtx-btn-transform-active: scale(0.985);
+  --mtx-btn-backdrop-filter: blur(10px) saturate(1.25);
+  --mtx-btn-solid-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.3),
-    rgba(255, 255, 255, 0.06)
+    color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 32%,
+        transparent
+      )
+      0%,
+    color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 19%,
+        transparent
+      )
+      7px,
+    color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 19%,
+        transparent
+      )
+      calc(100% - 7px),
+    color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 32%,
+        transparent
+      )
+      100%
   );
-  --mtx-slider-track-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-  --mtx-slider-thumb-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.6),
-    rgba(255, 255, 255, 0.1)
-  );
-  --mtx-slider-thumb-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 2px 8px rgba(0, 0, 0, 0.15);
-  --mtx-progress-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
-  --mtx-progress-backdrop-filter: blur(6px) saturate(1.2);
+  --mtx-btn-solid-shadow:
+    0 0 0 0.5px var(--mtx-glass-tint),
+    inset 0 0.5px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 85%,
+        transparent
+      ),
+    inset 0 -0.5px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 85%,
+        transparent
+      ),
+    inset 0 1px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 40%,
+        transparent
+      ),
+    inset 0 -1px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 40%,
+        transparent
+      ),
+    0 4px 8px rgba(0, 0, 0, 0.025);
+  --mtx-field-bg: rgba(252, 252, 252, 0.86);
+  --mtx-field-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --mtx-field-backdrop-filter: blur(10px) saturate(1.25);
+  --mtx-switch-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --mtx-switch-thumb-bg: #ffffff;
+  --mtx-slider-track-bg: rgba(0, 0, 0, 0.085);
+  --mtx-slider-track-size: 6px;
+  --mtx-slider-thumb-bg: #ffffff;
+  --mtx-slider-thumb-border-width: 0;
+  --mtx-slider-thumb-width: 20px;
+  --mtx-slider-thumb-height: 16px;
+  --mtx-slider-thumb-shadow: 0 0.5px 6px rgba(0, 0, 0, 0.14);
+  --mtx-slider-thumb-width-active: 27px;
+  --mtx-slider-thumb-height-active: 22px;
+  --mtx-slider-thumb-bg-active: rgba(255, 255, 255, 0.06);
+  --mtx-slider-thumb-backdrop-filter-active: url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%3E%3Cfilter%20id%3D%27lens%27%20x%3D%270%27%20y%3D%270%27%20width%3D%271%27%20height%3D%271%27%20color-interpolation-filters%3D%27sRGB%27%3E%3CfeFlood%20flood-color%3D%27rgb(128%2C128%2C128)%27%20result%3D%27flat%27%2F%3E%3CfeImage%20href%3D%27data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAADYAAAAsCAYAAAAuCEsgAAAIeElEQVR42tVaPWwcRRTe2T2fz7GdECcRRXqEkJAQEgUSBQUFBQ0NDQ0VFQ0VFdJKVFQ0VFQ0NDQ0FBQUFEgIEAiJH4WIJAqJE4h%2Fktjn%2B9nb3eH7dubtvp07B%2F%2FEsXPocXfO7bz37Tc78%2BZ9L758ObWX%2FkrtH1dT%2B%2Bv11P5yI7U%2Fr6b2x9up%2Fe5Oar9dT%2B03m6n9%2Bl5qv9pO7Zc7qf1imNrPR6n9LEvtp3lqPylS%2B3GZ2o9saj%2BEfQDb63%2Fvw96DvQt7B2O8jbHewphvYuw34ON1%2BHoNPl%2BF71cQw8uI5SXE9CJiewExPo9Yn0PMzyL2Z4DhaWB5CpjiuIwibYl8tu3PlenPkTODzyZyVr%2BKfZp%2FWTH8D66cWW9l%2B3NRBp8DawFLijbI6m8eYGIVKG8ElW9EUXYV9lsUTX6Ck%2B8R2A%2BIaI9mYAmumcO1XYzRxVidDQ8usMI6EIWdBlIUATCC0YCSwGqWBBwH2Y6i%2FpUouo9gdhDM6E8Aw%2Ff8Gv7tOoL6G0Hv0QwswTUdXNvFGD2MtYgxz2DsJXxPtn3gmjXPkjYNkBbHRcNWBaRos1eD5N0aRNE9ONv8PYq2cWcHN6JofBtM3QGodQy8CVCw6C5sc4%2BG3xq8x7AOxpjDWPMY8xTGXoaPFfh6ggAHirGQpcL%2FXX13U7FoTDOomdu%2BFUVrl8AS7u4OHI%2FWwBKCyu87Bss%2BbAfABs6i4d7MDJzFuDbuO4Y6GLOLsXvwsQhfZ%2BDzAnwv35pmSRgqtZWesSQEFPxtDdNkHYNv%2FQOWMP%2FHW2Cp7xgsRhhoDDCZs%2BiAZrzFGCsZOYbm4GMevk7B52n4Pk%2BA1xowNagy%2BE4cSR4wljeAzCSKVjENNnCn%2Bhh8BCcZ7myOO10ggJJg8BubO%2BMKZ4v9r4pG3nNvGDPG2Al8dOCrC589%2BF5CDOcQy8Urzm8NJm8zxu%2FuGRMweZupVdyhTcz5%2Fj2AwuAZnORwVmDQ0g9mBQzumq3X6P2bkXcPtI4Lvjrw2YXvHmJYQiwriOni9YC53LOVyzOWO0DyLrZ6E6DwMPdxp8YYNMP0yDWgsjFuPlyeo1JvRvu00m0f%2FGzKxgRgB767iGEesSwhphXEdvGmB%2BStVO8VsBDcGi7aAO19zPExBsvGiu4AUA3KRod%2F2QacBigLHGPrIpZ5xLSE2M4hxgvr06AqYAIonrgLMzy061h6t3HhiKCyBlTNknJug8AOZf5l1FjGttmrwCGmHmJbRoznEWt34GOcNABjPQUJ7l%2F8cAsXDD2oPG9vgDUAeZsR2GEYqwFFbV86geh4cAuI8TRifXLTgSpaU3HiANGGQH4XP9whKHzP9dTT006DOqqXAmcC9giwg9i6iHERsZ5FzAsDz5i32Chg63god%2FBwjnE3JnmzR1gPyIZ39qhfyo%2BRhNs2e%2B0cYpxHrIuI%2BfxWA4pbQcMYfrCFHwwFlM%2FLrGJJnD0KTFPPm2LP2Ob0QXALiPn00O2rNWMExR3%2FLvaIAVacDD%2FMS8WUvnGPGFQITo5Hwl41JWFdxHwKsZ%2FdcdmPm4qZY2sbc3WEP0yKXdg6DkSzpuYs1hBzD7Evj3w2lHlgtOEuz9WJAbUbOPW8LWRNzlotHgRWr4IzmDoJ%2BMyMZ04zJ6uk9flrLNl1rjML2xzRTxJZGmRdkrBNZsL9TfBUwIrMbWq2fMgb7qPaDmR%2FY6KhgVWWq2z7cXtJ3CFjREm05jFmjLOtyhNDxjp5U%2B%2FQ89ecVDxqHZA6R64Zs34l4YrClUXKasbOyNmOf5Vv5aiyenMl54qe%2BRW%2BShNl3eceMJc3dY8Q3Enbx2pQvt7BPXioaydVCpK5XZu795yU4ewJBDeDKWZJzJaYNTF7igVY6aci8yzmW8y7OmXwrAX52rHgCfJWYYt5LfNb5rnMdytQEw%2BsMp8h11NyFmvHAC48902x5acgTyZx1hzBqsVDwPFMw7PN%2FC7PmznG85jd5bni2ZFnSJ4lBZRpMTZxp1CeRnkqrVdJqRipU%2Bysc9JRgLKKJTm9W3%2BkklWQp32e%2Bnn619WAuNTlq4mrH7COwHpC1%2B9viVJfWhn2EdY8bLBg1KJD6fYr1mNYl2F9hnUaKUbVxam6ZOWLIaz4sPLDClDPg5NqsQnYm3reHlKVSheJhCVbNlVegmIFjZU0VtRYWZNiVF1KLIOaHN9Zq2PNjrU71vBYy0t0ZlK20y%2FzEBmzQZokU68GNXa1TtY8WftkDTQJaqNxrqainpI0VllZbWXVldVXVmE7E6G5Xa2twR2yEmwDQMISY2MVmtVoVqVZnWaVmtVqXb1ugZMLdf1bjPVx1slZL2fdnPVz1tETDVBEBVV%2FP4hJ3V%2B0gDquidMLqBtQP6COQD2BukJLFZJVvBZZZigVAoxbAZUNKhxUOqh4UPmgAkIlJPZ5magkWjnZj4lCI6qN9fsqFR0qO1R4qPRQ8aHyQwWIfjWoUDGqGHuQ1kSjJkVtihoVtSpqVtSuqGFRy6KmJTnaQfUxyVmptVFzo%2FZGDY5aHDU5anPU6KjVJf%2Bj6bm1oAwY0wCVUU2kqkh1kSoj1UaqjlQfqUJSjaQqKQrlXhVNUUCphlIVpTpKlZRqKVVTqqdUUammUlUN9fEWmKJZ4OJSs1Q2dY8pcNYxRD2YujD1YerE1IupG1M%2Fpo5sDqBBU7emfk0dm3o2dW3q29S5qXdT9yaDdQdD2OXgE3f9PdYM7arG27ZyT4ao6FPZp8JPpZ%2BKP5V%2FdgCYfXQNsMOAnQbsOGDnATsQ2InAjgR2JpBB3bFQdzDM6m7QDD6oV0LA1L0VgXF5Zk8GezPYo8FeDfZsmH30ebAnhL0h7BFhrwh7Rtg7Ymb0lbR6TsJ%2BlKkelRCIYqnFWNgdI9uWnZFRHbAzp1W%2B9p0%2FM7uCyub0EQeMif0HZcfna%2BvlyjsAAAAASUVORK5CYII%3D%27%20preserveAspectRatio%3D%27none%27%20result%3D%27rim%27%2F%3E%3CfeMerge%20result%3D%27map%27%3E%3CfeMergeNode%20in%3D%27flat%27%2F%3E%3CfeMergeNode%20in%3D%27rim%27%2F%3E%3C%2FfeMerge%3E%3CfeDisplacementMap%20in%3D%27SourceGraphic%27%20in2%3D%27map%27%20scale%3D%2711%27%20xChannelSelector%3D%27R%27%20yChannelSelector%3D%27G%27%2F%3E%3C%2Ffilter%3E%3C%2Fsvg%3E#lens');
+  --mtx-slider-thumb-shadow-active:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2), inset 1px 0 0 rgba(0, 0, 0, 0.18),
+    inset -1px 0 0 rgba(0, 0, 0, 0.18), inset 0 4px 4px -2px rgba(255, 255, 255, 0.7),
+    inset 0 -4px 4px -2px rgba(255, 255, 255, 0.7), 0 6px 10px rgba(0, 0, 0, 0.08);
+  --mtx-tabs-pill-radius: 9999px;
   --mtx-tabs-pill-list-backdrop: blur(10px) saturate(1.25);
-  --mtx-tabs-pill-list-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  --mtx-tabs-pill-list-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-  --mtx-tabs-pill-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
+  --mtx-tabs-pill-list-image: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.03));
+  --mtx-tabs-pill-list-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --mtx-tabs-pill-image: none;
   --mtx-tabs-pill-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 2px 10px rgba(0, 0, 0, 0.1);
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.1), -0.5px 0 0 rgba(0, 0, 0, 0.1),
+    0 1px 4px rgba(0, 0, 0, 0.08);
   --mtx-btn-outline-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 100%
+    rgba(246, 246, 246, 0.8) 0%,
+    rgba(241, 241, 241, 0.8) 9%,
+    rgba(237, 237, 237, 0.8) 24%,
+    rgba(237, 237, 237, 0.8) 36%,
+    rgba(242, 242, 242, 0.8) 55%,
+    rgba(244, 244, 244, 0.8) 100%
   );
   --mtx-btn-outline-image-hover: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 100%
+    rgba(246, 246, 246, 0.8) 0%,
+    rgba(241, 241, 241, 0.8) 9%,
+    rgba(237, 237, 237, 0.8) 24%,
+    rgba(237, 237, 237, 0.8) 36%,
+    rgba(242, 242, 242, 0.8) 55%,
+    rgba(244, 244, 244, 0.8) 100%
   );
   --mtx-btn-outline-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 1px 4px rgba(0, 0, 0, 0.06);
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
   --mtx-btn-outline-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 1px 4px rgba(0, 0, 0, 0.06);
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
+  --mtx-btn-outline-border-width: 0;
   --mtx-btn-outline-color: #0b0d10;
-  --mtx-btn-outline-border: rgba(255, 255, 255, 0.55);
   --mtx-btn-ghost-image: none;
-  --mtx-btn-ghost-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
+  --mtx-btn-ghost-image-hover: none;
   --mtx-btn-ghost-shadow: none;
-  --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  --mtx-btn-ghost-shadow-hover: none;
   --mtx-btn-ghost-backdrop: none;
-  --mtx-btn-ghost-backdrop-hover: blur(8px) saturate(1.2);
+  --mtx-btn-ghost-backdrop-hover: none;
   --mtx-btn-ghost-color: #0b0d10;
-  --mtx-btn-soft-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  --mtx-btn-soft-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  --mtx-btn-soft-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.05);
+  --mtx-btn-soft-image: none;
+  --mtx-btn-soft-image-hover: none;
+  --mtx-btn-soft-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
   --mtx-btn-soft-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 3px rgba(0, 0, 0, 0.05);
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
   --mtx-btn-soft-color: #0b0d10;
-  --mtx-btn-soft-border-width: 1px;
-  --mtx-btn-soft-border: rgba(255, 255, 255, 0.35);
   --mtx-btn-link-image: none;
   --mtx-btn-link-shadow: none;
   --mtx-btn-link-backdrop: none;
@@ -154,118 +171,86 @@
 
 @media (prefers-color-scheme: dark) {
   [data-theme='liquid-glass'] {
-    --mtx-btn-image:
-      radial-gradient(
-        140% 100% at 18% -20%,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0) 55%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        rgba(255, 255, 255, 0.02) 45%,
-        rgba(255, 255, 255, 0) 100%
-      );
+    --mtx-glass-tint: #007bff;
+    --mtx-glass-sheet: #1e1e20;
+    --mtx-glass-edge: #ffffff;
     --mtx-btn-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 2px 18px rgba(0, 0, 0, 0.35);
-    --mtx-btn-shadow-hover:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-      0 4px 24px rgba(0, 0, 0, 0.45);
-    --mtx-btn-backdrop-filter: blur(12px) saturate(1.2);
-    --mtx-btn-backdrop-filter-hover: blur(14px) saturate(1.3);
-    --mtx-field-image:
-      radial-gradient(
-        140% 100% at 18% -20%,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0) 55%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        rgba(255, 255, 255, 0.02) 45%,
-        rgba(255, 255, 255, 0) 100%
-      );
-    --mtx-field-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 2px 18px rgba(0, 0, 0, 0.35);
-    --mtx-field-backdrop-filter: blur(12px) saturate(1.2);
-    --mtx-switch-image:
-      radial-gradient(
-        140% 100% at 18% -20%,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0) 55%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        rgba(255, 255, 255, 0.02) 45%,
-        rgba(255, 255, 255, 0) 100%
-      );
-    --mtx-switch-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-      0 2px 18px rgba(0, 0, 0, 0.35);
-    --mtx-switch-shadow-hover:
-      inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-      0 4px 24px rgba(0, 0, 0, 0.45);
-    --mtx-switch-backdrop-filter: blur(12px) saturate(1.2);
-    --mtx-switch-backdrop-filter-hover: blur(14px) saturate(1.3);
-    --mtx-tabs-pill-list-backdrop: blur(14px) saturate(1.25);
+      0.5px 0 0 rgba(0, 0, 0, 0.6), -0.5px 0 0 rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+    --mtx-btn-solid-shadow:
+      0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+      inset 0 1px 0
+        color-mix(
+          in srgb,
+          rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10))
+            45%,
+          transparent
+        ),
+      inset 0 -1px 0
+        color-mix(
+          in srgb,
+          rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10))
+            45%,
+          transparent
+        );
+    --mtx-field-bg: rgba(30, 30, 32, 0.72);
+    --mtx-field-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --mtx-switch-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    --mtx-slider-track-bg: rgba(255, 255, 255, 0.14);
+    --mtx-slider-thumb-shadow: 0 0.5px 5px rgba(0, 0, 0, 0.35);
+    --mtx-slider-thumb-shadow-active:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 4px 4px -2px rgba(255, 255, 255, 0.25),
+      inset 0 -4px 4px -2px rgba(255, 255, 255, 0.25), 0 6px 10px rgba(0, 0, 0, 0.25);
     --mtx-tabs-pill-list-image: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.07) 0%,
-      rgba(255, 255, 255, 0.015) 100%
+      rgba(255, 255, 255, 0.04),
+      rgba(255, 255, 255, 0.04)
     );
-    --mtx-tabs-pill-list-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
-    --mtx-tabs-pill-image:
-      radial-gradient(
-        140% 100% at 18% -20%,
-        rgba(255, 255, 255, 0.14) 0%,
-        rgba(255, 255, 255, 0) 55%
-      ),
-      linear-gradient(
-        180deg,
-        rgba(255, 255, 255, 0.1) 0%,
-        rgba(255, 255, 255, 0.02) 45%,
-        rgba(255, 255, 255, 0) 100%
-      );
+    --mtx-tabs-pill-list-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    --mtx-tabs-pill-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.215) 0%,
+      rgba(255, 255, 255, 0.175) 4px,
+      rgba(255, 255, 255, 0.156) 9px,
+      rgba(255, 255, 255, 0.156) calc(100% - 13px),
+      rgba(255, 255, 255, 0.175) calc(100% - 4px),
+      rgba(255, 255, 255, 0.215) 100%
+    );
     --mtx-tabs-pill-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-      0 2px 14px rgba(0, 0, 0, 0.35);
+      0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
     --mtx-btn-outline-image: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 100%
+      rgba(255, 255, 255, 0.215) 0%,
+      rgba(255, 255, 255, 0.175) 4px,
+      rgba(255, 255, 255, 0.156) 9px,
+      rgba(255, 255, 255, 0.156) calc(100% - 13px),
+      rgba(255, 255, 255, 0.175) calc(100% - 4px),
+      rgba(255, 255, 255, 0.215) 100%
     );
     --mtx-btn-outline-image-hover: linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 100%
+      rgba(255, 255, 255, 0.215) 0%,
+      rgba(255, 255, 255, 0.175) 4px,
+      rgba(255, 255, 255, 0.156) 9px,
+      rgba(255, 255, 255, 0.156) calc(100% - 13px),
+      rgba(255, 255, 255, 0.175) calc(100% - 4px),
+      rgba(255, 255, 255, 0.215) 100%
     );
-    --mtx-btn-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
+    --mtx-btn-outline-shadow:
+      0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
     --mtx-btn-outline-shadow-hover:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
+      0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
     --mtx-btn-outline-color: #f5f7fa;
-    --mtx-btn-outline-border: rgba(255, 255, 255, 0.22);
-    --mtx-btn-ghost-image-hover: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.02) 100%
-    );
-    --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     --mtx-btn-ghost-color: #f5f7fa;
-    --mtx-btn-soft-image: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.04) 100%
-    );
-    --mtx-btn-soft-image-hover: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0.04) 100%
-    );
-    --mtx-btn-soft-border: rgba(255, 255, 255, 0.14);
+    --mtx-btn-soft-shadow:
+      0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
+    --mtx-btn-soft-shadow-hover:
+      0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
     --mtx-btn-soft-color: #f5f7fa;
     --mtx-btn-link-color: #f5f7fa;
     --mtx-btn-link-decoration-color: rgba(245, 247, 250, 0.35);
@@ -277,118 +262,84 @@
 .dark[data-theme='liquid-glass'],
 [data-appearance='dark'] [data-theme='liquid-glass'],
 [data-appearance='dark'][data-theme='liquid-glass'] {
-  --mtx-btn-image:
-    radial-gradient(
-      140% 100% at 18% -20%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
+  --mtx-glass-tint: #007bff;
+  --mtx-glass-sheet: #1e1e20;
+  --mtx-glass-edge: #ffffff;
   --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 2px 18px rgba(0, 0, 0, 0.35);
-  --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 4px 24px rgba(0, 0, 0, 0.45);
-  --mtx-btn-backdrop-filter: blur(12px) saturate(1.2);
-  --mtx-btn-backdrop-filter-hover: blur(14px) saturate(1.3);
-  --mtx-field-image:
-    radial-gradient(
-      140% 100% at 18% -20%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 2px 18px rgba(0, 0, 0, 0.35);
-  --mtx-field-backdrop-filter: blur(12px) saturate(1.2);
-  --mtx-switch-image:
-    radial-gradient(
-      140% 100% at 18% -20%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-    0 2px 18px rgba(0, 0, 0, 0.35);
-  --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 4px 24px rgba(0, 0, 0, 0.45);
-  --mtx-switch-backdrop-filter: blur(12px) saturate(1.2);
-  --mtx-switch-backdrop-filter-hover: blur(14px) saturate(1.3);
-  --mtx-tabs-pill-list-backdrop: blur(14px) saturate(1.25);
+    0.5px 0 0 rgba(0, 0, 0, 0.6), -0.5px 0 0 rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 0 rgba(255, 255, 255, 0.2);
+  --mtx-btn-solid-shadow:
+    0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+    inset 0 1px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 45%,
+        transparent
+      ),
+    inset 0 -1px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 45%,
+        transparent
+      );
+  --mtx-field-bg: rgba(30, 30, 32, 0.72);
+  --mtx-field-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --mtx-switch-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+  --mtx-slider-track-bg: rgba(255, 255, 255, 0.14);
+  --mtx-slider-thumb-shadow: 0 0.5px 5px rgba(0, 0, 0, 0.35);
+  --mtx-slider-thumb-shadow-active:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 4px 4px -2px rgba(255, 255, 255, 0.25),
+    inset 0 -4px 4px -2px rgba(255, 255, 255, 0.25), 0 6px 10px rgba(0, 0, 0, 0.25);
   --mtx-tabs-pill-list-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.07) 0%,
-    rgba(255, 255, 255, 0.015) 100%
+    rgba(255, 255, 255, 0.04),
+    rgba(255, 255, 255, 0.04)
   );
-  --mtx-tabs-pill-list-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
-  --mtx-tabs-pill-image:
-    radial-gradient(
-      140% 100% at 18% -20%,
-      rgba(255, 255, 255, 0.14) 0%,
-      rgba(255, 255, 255, 0) 55%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.1) 0%,
-      rgba(255, 255, 255, 0.02) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
+  --mtx-tabs-pill-list-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+  --mtx-tabs-pill-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.215) 0%,
+    rgba(255, 255, 255, 0.175) 4px,
+    rgba(255, 255, 255, 0.156) 9px,
+    rgba(255, 255, 255, 0.156) calc(100% - 13px),
+    rgba(255, 255, 255, 0.175) calc(100% - 4px),
+    rgba(255, 255, 255, 0.215) 100%
+  );
   --mtx-tabs-pill-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.1),
-    0 2px 14px rgba(0, 0, 0, 0.35);
+    0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
   --mtx-btn-outline-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.02) 100%
+    rgba(255, 255, 255, 0.215) 0%,
+    rgba(255, 255, 255, 0.175) 4px,
+    rgba(255, 255, 255, 0.156) 9px,
+    rgba(255, 255, 255, 0.156) calc(100% - 13px),
+    rgba(255, 255, 255, 0.175) calc(100% - 4px),
+    rgba(255, 255, 255, 0.215) 100%
   );
   --mtx-btn-outline-image-hover: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.1) 0%,
-    rgba(255, 255, 255, 0.02) 100%
+    rgba(255, 255, 255, 0.215) 0%,
+    rgba(255, 255, 255, 0.175) 4px,
+    rgba(255, 255, 255, 0.156) 9px,
+    rgba(255, 255, 255, 0.156) calc(100% - 13px),
+    rgba(255, 255, 255, 0.175) calc(100% - 4px),
+    rgba(255, 255, 255, 0.215) 100%
   );
-  --mtx-btn-outline-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
+  --mtx-btn-outline-shadow:
+    0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
   --mtx-btn-outline-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 1px 4px rgba(0, 0, 0, 0.3);
+    0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
   --mtx-btn-outline-color: #f5f7fa;
-  --mtx-btn-outline-border: rgba(255, 255, 255, 0.22);
-  --mtx-btn-ghost-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.12);
   --mtx-btn-ghost-color: #f5f7fa;
-  --mtx-btn-soft-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  --mtx-btn-soft-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 100%
-  );
-  --mtx-btn-soft-border: rgba(255, 255, 255, 0.14);
+  --mtx-btn-soft-shadow:
+    0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
+  --mtx-btn-soft-shadow-hover:
+    0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
   --mtx-btn-soft-color: #f5f7fa;
   --mtx-btn-link-color: #f5f7fa;
   --mtx-btn-link-decoration-color: rgba(245, 247, 250, 0.35);
@@ -399,105 +350,87 @@
 .light[data-theme='liquid-glass'],
 [data-appearance='light'] [data-theme='liquid-glass'],
 [data-appearance='light'][data-theme='liquid-glass'] {
-  --mtx-btn-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
+  --mtx-glass-tint: #0077fa;
+  --mtx-glass-sheet: #fcfcfc;
+  --mtx-glass-edge: #000000;
   --mtx-btn-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-btn-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 4px 20px rgba(0, 0, 0, 0.12);
-  --mtx-btn-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-btn-backdrop-filter-hover: blur(10px) saturate(1.3);
-  --mtx-field-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-field-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-field-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-switch-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
-  --mtx-switch-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 2px 14px rgba(0, 0, 0, 0.08);
-  --mtx-switch-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 4px 20px rgba(0, 0, 0, 0.12);
-  --mtx-switch-backdrop-filter: blur(8px) saturate(1.2);
-  --mtx-switch-backdrop-filter-hover: blur(10px) saturate(1.3);
-  --mtx-tabs-pill-list-backdrop: blur(10px) saturate(1.25);
-  --mtx-tabs-pill-list-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.03) 100%
-  );
-  --mtx-tabs-pill-list-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
-  --mtx-tabs-pill-image:
-    radial-gradient(140% 100% at 18% -20%, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.22) 0%,
-      rgba(255, 255, 255, 0.05) 45%,
-      rgba(255, 255, 255, 0) 100%
-    );
+    0 0 0 0.5px rgba(0, 0, 0, 0.2), inset 0 0.5px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -0.5px 0 rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 4px 8px rgba(0, 0, 0, 0.025);
+  --mtx-btn-solid-shadow:
+    0 0 0 0.5px var(--mtx-glass-tint),
+    inset 0 0.5px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 85%,
+        transparent
+      ),
+    inset 0 -0.5px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 85%,
+        transparent
+      ),
+    inset 0 1px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 40%,
+        transparent
+      ),
+    inset 0 -1px 0
+      color-mix(
+        in srgb,
+        rgb(from var(--mtx-glass-tint) calc(r * 1.5 + 10) calc(g * 1.5 + 10) calc(b * 1.5 + 10)) 40%,
+        transparent
+      ),
+    0 4px 8px rgba(0, 0, 0, 0.025);
+  --mtx-field-bg: rgba(252, 252, 252, 0.86);
+  --mtx-field-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --mtx-switch-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --mtx-slider-track-bg: rgba(0, 0, 0, 0.085);
+  --mtx-slider-thumb-shadow: 0 0.5px 6px rgba(0, 0, 0, 0.14);
+  --mtx-slider-thumb-shadow-active:
+    inset 0 0 0 1px rgba(0, 0, 0, 0.2), inset 1px 0 0 rgba(0, 0, 0, 0.18),
+    inset -1px 0 0 rgba(0, 0, 0, 0.18), inset 0 4px 4px -2px rgba(255, 255, 255, 0.7),
+    inset 0 -4px 4px -2px rgba(255, 255, 255, 0.7), 0 6px 10px rgba(0, 0, 0, 0.08);
+  --mtx-tabs-pill-list-image: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.03));
+  --mtx-tabs-pill-list-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --mtx-tabs-pill-image: none;
   --mtx-tabs-pill-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.14),
-    0 2px 10px rgba(0, 0, 0, 0.1);
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.1), -0.5px 0 0 rgba(0, 0, 0, 0.1),
+    0 1px 4px rgba(0, 0, 0, 0.08);
   --mtx-btn-outline-image: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 100%
+    rgba(246, 246, 246, 0.8) 0%,
+    rgba(241, 241, 241, 0.8) 9%,
+    rgba(237, 237, 237, 0.8) 24%,
+    rgba(237, 237, 237, 0.8) 36%,
+    rgba(242, 242, 242, 0.8) 55%,
+    rgba(244, 244, 244, 0.8) 100%
   );
   --mtx-btn-outline-image-hover: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.18) 0%,
-    rgba(255, 255, 255, 0.04) 100%
+    rgba(246, 246, 246, 0.8) 0%,
+    rgba(241, 241, 241, 0.8) 9%,
+    rgba(237, 237, 237, 0.8) 24%,
+    rgba(237, 237, 237, 0.8) 36%,
+    rgba(242, 242, 242, 0.8) 55%,
+    rgba(244, 244, 244, 0.8) 100%
   );
   --mtx-btn-outline-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 1px 4px rgba(0, 0, 0, 0.06);
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
   --mtx-btn-outline-shadow-hover:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.18),
-    0 1px 4px rgba(0, 0, 0, 0.06);
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
   --mtx-btn-outline-color: #0b0d10;
-  --mtx-btn-outline-border: rgba(255, 255, 255, 0.55);
-  --mtx-btn-ghost-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.32) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  --mtx-btn-ghost-shadow-hover: inset 0 1px 0 rgba(255, 255, 255, 0.45);
   --mtx-btn-ghost-color: #0b0d10;
-  --mtx-btn-soft-image: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  --mtx-btn-soft-image-hover: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.38) 0%,
-    rgba(255, 255, 255, 0.12) 100%
-  );
-  --mtx-btn-soft-border: rgba(255, 255, 255, 0.35);
+  --mtx-btn-soft-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
+  --mtx-btn-soft-shadow-hover:
+    0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
+    inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
   --mtx-btn-soft-color: #0b0d10;
   --mtx-btn-link-color: #0b0d10;
   --mtx-btn-link-decoration-color: rgba(11, 13, 16, 0.35);
