@@ -24,7 +24,7 @@ interface GuidePageProps {
   demos?: Record<string, ComponentType>;
 }
 
-export function GuidePage({ slug, demos }: GuidePageProps) {
+export function GuidePage({ slug, demos = {} }: GuidePageProps) {
   const { title, description, body } = getGuide(slug);
   return (
     <article>

@@ -12,9 +12,10 @@
  *   2. Fallback (legacy): a fence whose section heading fuzzily matches a
  *      demo title (see `normalizeTitle`). Kept so older docs keep working.
  *
- * A guide passes its demos in the `demos` prop instead. There, a `live=<name>`
- * fence is the only source of the demo code, and a `<Demo name="<name>" />` line
- * places a demo that has no code tab.
+ * A guide passes its demos in the `demos` prop instead of the registry. There, a
+ * `live=<name>` fence is the only source of the demo code, and a
+ * `<Demo name="<name>" />` line places a demo that has no code tab. A name with
+ * no demo, or a demo that no line places, fails the build.
  *
  * Any registered demos that never matched a fence are appended at the end so
  * nothing is dropped — and each such append emits a BUILD-TIME warning so a
@@ -121,13 +122,20 @@ interface ParsedBlocks {
 export function parseBlocks(
   source: string,
   slug: string,
-  guideDemos: Record<string, ComponentType> = {},
+  guideDemos?: Record<string, ComponentType>,
 ): ParsedBlocks {
   const lines = source.split('\n');
   const blocks: Block[] = [];
 
   // Demos not yet placed inline; matched ones are spliced out as we go.
-  const remaining: Demo[] = [...(demoRegistry[slug] ?? [])];
+  const remaining: Demo[] = guideDemos ? [] : [...(demoRegistry[slug] ?? [])];
+  const placed = new Set<string>();
+  const guideDemo = (name: string): ComponentType => {
+    const Component = guideDemos?.[name];
+    if (!Component) throw new Error(`[mdx:${slug}] unknown demo "${name}"`);
+    placed.add(name);
+    return Component;
+  };
   const consumedHeadings = new Set<string>();
   const unknownKeys: string[] = [];
   let currentHeading = '';
@@ -158,8 +166,8 @@ export function parseBlocks(
       const code = codeLines.join('\n');
 
       let matched: Demo | undefined;
-      if (explicitKey && guideDemos[explicitKey]) {
-        blocks.push({ kind: 'demo', Component: guideDemos[explicitKey], code });
+      if (explicitKey && guideDemos) {
+        blocks.push({ kind: 'demo', Component: guideDemo(explicitKey), code });
         continue;
       } else if (explicitKey) {
         // Primary mechanism: bind by demo `name`. No fuzziness, no silence.
@@ -186,9 +194,7 @@ export function parseBlocks(
 
     const demoName = line.match(/^<Demo name="([\w-]+)" \/>$/)?.[1];
     if (demoName) {
-      const Component = guideDemos[demoName];
-      if (!Component) throw new Error(`[mdx:${slug}] unknown demo "${demoName}"`);
-      blocks.push({ kind: 'demo', Component });
+      blocks.push({ kind: 'demo', Component: guideDemo(demoName) });
       i++;
       continue;
     }
@@ -300,6 +306,9 @@ export function parseBlocks(
       });
     }
   }
+
+  const unplaced = Object.keys(guideDemos ?? {}).filter((name) => !placed.has(name));
+  if (unplaced.length > 0) throw new Error(`[mdx:${slug}] unused demos: ${unplaced.join(', ')}`);
 
   return { blocks, appended: remaining, unknownKeys };
 }

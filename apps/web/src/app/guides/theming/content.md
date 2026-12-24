@@ -149,17 +149,21 @@ Use `stylex.createTheme()` to override any subset of the color tokens. Unspecifi
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 
+const DARK = '@media (prefers-color-scheme: dark)';
+
 export const brandTheme = stylex.createTheme(colors, {
   primary:        '#6366f1',  // Indigo 500
   onPrimary:      '#ffffff',
   primaryHover:   '#4f46e5',  // Indigo 600
   primaryActive:  '#4338ca',  // Indigo 700
-  bgSubtle:      '#f5f3ff',  // Violet 50
-  bgMuted:       '#ede9fe',  // Violet 100
-  borderFocus:   '#6366f1',
+  borderFocus:    '#6366f1',
+  bgSubtle: { default: '#f5f3ff', [DARK]: '#1e1b4b' },  // Violet 50, Indigo 950
+  bgMuted:  { default: '#ede9fe', [DARK]: '#312e81' },  // Violet 100, Indigo 900
   // All other tokens keep their defaults
 });
 ```
+
+A plain value replaces the token in light and in dark mode. Give each background and text color a `[DARK]` value, or the dark text color can land on a light background. If your app has a manual toggle, see [Themes and a manual toggle](#themes-and-a-manual-toggle).
 
 Apply the theme by spreading it onto any wrapping element:
 
@@ -353,9 +357,7 @@ export const violetTheme = stylex.createTheme(colors, {
   onPrimary:      '#ffffff',
   primaryHover:   '#6d28d9',  // Violet 700
   primaryActive:  '#5b21b6',  // Violet 800
-  bgSubtle:      '#f5f3ff',  // Violet 50
-  bgMuted:       '#ede9fe',  // Violet 100
-  borderFocus:   '#7c3aed',
+  borderFocus:    '#7c3aed',
 });
 
 // Example: Rose brand
@@ -364,9 +366,7 @@ export const roseTheme = stylex.createTheme(colors, {
   onPrimary:      '#ffffff',
   primaryHover:   '#be123c',  // Rose 700
   primaryActive:  '#9f1239',  // Rose 800
-  bgSubtle:      '#fff1f2',  // Rose 50
-  bgMuted:       '#ffe4e6',  // Rose 100
-  borderFocus:   '#e11d48',
+  borderFocus:    '#e11d48',
 });
 ```
 
@@ -408,15 +408,16 @@ If you create a custom theme with `createTheme()`, include the `forced-colors` o
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 
+const DARK = '@media (prefers-color-scheme: dark)';
 const HC = '@media (forced-colors: active)';
 
 export const brandTheme = stylex.createTheme(colors, {
   primary:      { default: '#6366f1', [HC]: 'Highlight'     },
   onPrimary:    { default: '#ffffff', [HC]: 'HighlightText'  },
   primaryHover: { default: '#4f46e5', [HC]: 'Highlight'      },
-  borderFocus: { default: '#6366f1', [HC]: 'Highlight'      },
-  bgSubtle:    { default: '#f5f3ff', [HC]: 'Canvas'         },
-  bgMuted:     { default: '#ede9fe', [HC]: 'Canvas'         },
+  borderFocus:  { default: '#6366f1', [HC]: 'Highlight'      },
+  bgSubtle:     { default: '#f5f3ff', [DARK]: '#1e1b4b', [HC]: 'Canvas' },
+  bgMuted:      { default: '#ede9fe', [DARK]: '#312e81', [HC]: 'Canvas' },
 });
 ```
 

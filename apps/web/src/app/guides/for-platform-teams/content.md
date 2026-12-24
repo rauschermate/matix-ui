@@ -116,6 +116,8 @@ By default, any consumer with access to `@matixui/tokens` and `stylex.createThem
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 
+const DARK = '@media (prefers-color-scheme: dark)';
+
 /**
  * The official brand theme. Product teams apply this at the app root.
  * Do not create additional themes — use this one.
@@ -125,11 +127,11 @@ export const brandTheme = stylex.createTheme(colors, {
   onPrimary:      '#ffffff',
   primaryHover:   '#4f46e5',  // Indigo 600
   primaryActive:  '#4338ca',  // Indigo 700
-  bgBase:        '#ffffff',
-  bgSubtle:      '#f5f3ff',  // Violet 50
-  bgMuted:       '#ede9fe',  // Violet 100
-  fgBase:        '#1e1b4b',  // Indigo 950
-  borderFocus:   '#6366f1',
+  borderFocus:    '#6366f1',
+  // A plain value also applies in dark mode, so these need a dark value.
+  bgSubtle: { default: '#f5f3ff', [DARK]: '#1e1b4b' },  // Violet 50, Indigo 950
+  bgMuted:  { default: '#ede9fe', [DARK]: '#312e81' },  // Violet 100, Indigo 900
+  fgBase:   { default: '#1e1b4b', [DARK]: '#e0e7ff' },  // Indigo 950, Indigo 100
 });
 ```
 

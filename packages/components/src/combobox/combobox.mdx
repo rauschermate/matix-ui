@@ -91,7 +91,7 @@ For lists exceeding **100 items**, use virtualization. The Combobox renders a fi
 
 ### Virtualization
 
-The `Combobox` component renders every matching option. For a list above 100 items, build your own combobox on Base UI `Combobox` with its `virtualized` prop, and render the rows with `@tanstack/react-virtual`. Base UI keeps `aria-activedescendant`, `aria-setsize` and `aria-posinset` correct for the rows that are not in the DOM. Do not hide the rows from assistive technology with `aria-hidden`.
+The `Combobox` component renders every matching option. For a list above 100 items, build your own combobox on Base UI `Combobox` with its `virtualized` prop, and render the rows with `@tanstack/react-virtual`. The performance guide has a [complete example](/guides/performance#virtualized-combobox). Base UI keeps `aria-activedescendant`, `aria-setsize` and `aria-posinset` correct for the rows that are not in the DOM. Do not hide the rows from assistive technology with `aria-hidden`.
 
 For smaller lists, the built-in `<Combobox>` is the right choice.
 
