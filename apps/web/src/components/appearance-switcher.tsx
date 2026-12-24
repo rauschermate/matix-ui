@@ -1,26 +1,24 @@
 'use client';
 
-import { Sun, Moon } from 'lucide-react';
 import { IconButton } from '@matixui/components/icon-button';
-import { useAppearance } from '@/lib/use-appearance';
+import { APPEARANCES, useAppearance } from '@/lib/use-appearance';
 
 export function AppearanceSwitcher() {
   const [appearance, setAppearance] = useAppearance();
-  const label = `Switch to ${appearance === 'light' ? 'dark' : 'light'} mode`;
+  const index = APPEARANCES.findIndex((a) => a.value === appearance);
+  const { label: currentLabel, icon: Icon } = APPEARANCES[index];
+  const next = APPEARANCES[(index + 1) % APPEARANCES.length];
+  const label = `Appearance: ${currentLabel}. Switch to ${next.label}`;
 
   return (
     <IconButton
       variant="ghost"
       size="sm"
-      onClick={() => setAppearance(appearance === 'light' ? 'dark' : 'light')}
+      onClick={() => setAppearance(next.value)}
       aria-label={label}
       title={label}
     >
-      {appearance === 'light' ? (
-        <Sun size={16} aria-hidden="true" />
-      ) : (
-        <Moon size={16} aria-hidden="true" />
-      )}
+      <Icon size={16} aria-hidden="true" />
     </IconButton>
   );
 }
