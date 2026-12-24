@@ -862,6 +862,26 @@ h4 {
   --mtx-heading-text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
 }
 
+/* A frosted veil over the photo, with the recipe of the site header, so page
+   text stays readable. It sits behind the content instead of around it: a
+   backdrop-filter on an ancestor hides the photo from the glass cards. */
+:root[data-theme='liquid-glass'] body,
+.customize-preview-glass {
+  isolation: isolate;
+}
+
+:root[data-theme='liquid-glass'] body::before,
+.customize-preview-glass::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--bg-base) 80%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
 /* Dark mode — var overrides for the same hooks. */
 :root[data-appearance='dark'][data-theme='liquid-glass'],
 :root[data-appearance='dark'] .customize-preview-glass {
