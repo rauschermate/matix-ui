@@ -1,8 +1,9 @@
 /**
- * Server-side MDX/markdown renderer for component docs.
+ * Server-side MDX/markdown renderer for component docs and guides.
  *
- * Renders the full markdown body of a component's `.mdx` file as static,
- * near-zero-JS HTML (headings, prose, tables, lists, blockquotes, code).
+ * Renders the full markdown body of a component's `.mdx` file, or of a guide's
+ * `content.md` file, as static, near-zero-JS HTML (headings, prose, tables,
+ * lists, blockquotes, code).
  *
  * Code fences become interactive demo islands (ComponentPreview) in two ways:
  *   1. Explicit (preferred): ```tsx live=<demoName> binds the fence to the
@@ -10,6 +11,11 @@
  *      relocation is impossible.
  *   2. Fallback (legacy): a fence whose section heading fuzzily matches a
  *      demo title (see `normalizeTitle`). Kept so older docs keep working.
+ *
+ * A guide passes its demos in the `demos` prop instead of the registry. There, a
+ * `live=<name>` fence is the only source of the demo code, and a
+ * `<Demo name="<name>" />` line places a demo that has no code tab. A name with
+ * no demo, or a demo that no line places, fails the build.
  *
  * Any registered demos that never matched a fence are appended at the end so
  * nothing is dropped — and each such append emits a BUILD-TIME warning so a
@@ -20,11 +26,13 @@
  * ComponentPreview demos and the CopyButton on static code blocks.
  */
 
+import type { ComponentType } from 'react';
 import { highlight } from '@/lib/highlight';
 import { demoRegistry, type Demo } from '@/demos/registry';
 import { Code } from '@matixui/components/code';
 import { Separator } from '@matixui/components/separator';
 import { Table } from '@matixui/components/table';
+import { CodeBlock } from './code-block';
 import { ComponentPreview } from './component-preview';
 import { CopyButton } from './copy-button';
 import { styles as codeBlockStyles } from './code-block.styles';
@@ -46,9 +54,9 @@ function parseInline(text: string): string {
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
       // A double-backtick span holds code that has a backtick, as in Markdown.
       .replace(
-        /``\s?(.+?)\s?``|`([^`]+)`/g,
-        (_m, double: string | undefined, single: string | undefined) =>
-          `<code class="md-inline-code">${double ?? single}</code>`,
+        /``\s?(.+?)\s?``|`([^`]+)`|(?<!\w)_([^_\s](?:[^_]*[^_\s])?)_(?!\w)/g,
+        (_m, double: string | undefined, single: string | undefined, em: string | undefined) =>
+          em ? `<em>${em}</em>` : `<code class="md-inline-code">${double ?? single}</code>`,
       )
       .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label: string, href: string) =>
         // Reject unsafe URL schemes; fall back to plain text (strip the href).
@@ -83,9 +91,10 @@ function splitTableRow(line: string): string[] {
   const placeholder = '';
   return line
     .replace(/\\\|/g, placeholder)
+    .trim()
+    .replace(/^\||\|$/g, '')
     .split('|')
-    .map((c) => c.trim().replaceAll(placeholder, '|'))
-    .filter((c) => c.length > 0);
+    .map((c) => c.trim().replaceAll(placeholder, '|'));
 }
 
 function isTableSeparator(line: string | undefined): boolean {
@@ -100,7 +109,7 @@ type Block =
   | { kind: 'hr' }
   | { kind: 'table'; head: string[]; rows: string[][] }
   | { kind: 'code'; code: string; lang: string }
-  | { kind: 'demo'; demo: Demo };
+  | { kind: 'demo'; Component: ComponentType; code?: string };
 
 interface ParsedBlocks {
   blocks: Block[];
@@ -110,12 +119,23 @@ interface ParsedBlocks {
   unknownKeys: string[];
 }
 
-export function parseBlocks(source: string, slug: string): ParsedBlocks {
+export function parseBlocks(
+  source: string,
+  slug: string,
+  guideDemos?: Record<string, ComponentType>,
+): ParsedBlocks {
   const lines = source.split('\n');
   const blocks: Block[] = [];
 
   // Demos not yet placed inline; matched ones are spliced out as we go.
-  const remaining: Demo[] = [...(demoRegistry[slug] ?? [])];
+  const remaining: Demo[] = guideDemos ? [] : [...(demoRegistry[slug] ?? [])];
+  const placed = new Set<string>();
+  const guideDemo = (name: string): ComponentType => {
+    const Component = guideDemos?.[name];
+    if (!Component) throw new Error(`[mdx:${slug}] unknown demo "${name}"`);
+    placed.add(name);
+    return Component;
+  };
   const consumedHeadings = new Set<string>();
   const unknownKeys: string[] = [];
   let currentHeading = '';
@@ -146,7 +166,10 @@ export function parseBlocks(source: string, slug: string): ParsedBlocks {
       const code = codeLines.join('\n');
 
       let matched: Demo | undefined;
-      if (explicitKey) {
+      if (explicitKey && guideDemos) {
+        blocks.push({ kind: 'demo', Component: guideDemo(explicitKey), code });
+        continue;
+      } else if (explicitKey) {
         // Primary mechanism: bind by demo `name`. No fuzziness, no silence.
         const idx = remaining.findIndex((d) => d.name === explicitKey);
         if (idx !== -1) matched = remaining.splice(idx, 1)[0];
@@ -162,21 +185,28 @@ export function parseBlocks(source: string, slug: string): ParsedBlocks {
       }
 
       if (matched) {
-        blocks.push({ kind: 'demo', demo: matched });
+        blocks.push({ kind: 'demo', Component: matched.component, code: matched.code });
       } else {
         blocks.push({ kind: 'code', code, lang });
       }
       continue;
     }
 
-    // Headings (h1–h4). Track h2/h3 for demo matching.
-    const heading = line.match(/^(#{1,4})\s+(.+)$/);
+    const demoName = line.match(/^<Demo name="([\w-]+)" \/>$/)?.[1];
+    if (demoName) {
+      blocks.push({ kind: 'demo', Component: guideDemo(demoName) });
+      i++;
+      continue;
+    }
+
+    // Headings (h1–h4), with an optional `{#id}`. Track h2/h3 for demo matching.
+    const heading = line.match(/^(#{1,4})\s+(.+?)(?:\s+\{#([\w-]+)\})?$/);
     if (heading) {
       // The page template renders the only <h1>.
       const level = Math.max(heading[1].length, 2);
       const text = heading[2].trim();
       if (level === 2 || level === 3) currentHeading = text;
-      const id = slugify(text);
+      const id = heading[3] ?? slugify(text);
       blocks.push({
         kind: 'html',
         html: `<h${level} id="${id}" class="md-h${level}">${parseInline(text)}</h${level}>`,
@@ -277,21 +307,24 @@ export function parseBlocks(source: string, slug: string): ParsedBlocks {
     }
   }
 
+  const unplaced = Object.keys(guideDemos ?? {}).filter((name) => !placed.has(name));
+  if (unplaced.length > 0) throw new Error(`[mdx:${slug}] unused demos: ${unplaced.join(', ')}`);
+
   return { blocks, appended: remaining, unknownKeys };
 }
 
 // ── Components ───────────────────────────────────────────────────────────────
 
-function DemoBlock({ demo }: { demo: Demo }) {
-  const Component = demo.component;
+function DemoBlock({ Component, code }: { Component: ComponentType; code?: string }) {
+  if (code === undefined) return <Component />;
   return (
-    <ComponentPreview code={demo.code}>
+    <ComponentPreview code={code}>
       <Component />
     </ComponentPreview>
   );
 }
 
-function StaticCode({ code, lang }: { code: string; lang: string }) {
+function CopyableCode({ children: code, lang }: { children: string; lang?: string }) {
   const html = highlight(code, lang);
   return (
     <div className="md-code-block">
@@ -306,6 +339,10 @@ function StaticCode({ code, lang }: { code: string; lang: string }) {
 interface MdxContentProps {
   source: string;
   slug: string;
+  /** Demos of a guide, by name. Component docs use the demo registry. */
+  demos?: Record<string, ComponentType>;
+  /** Show a copy button on each static code block. */
+  copyableCode?: boolean;
 }
 
 function MdTable({ head, rows }: { head: string[]; rows: string[][] }) {
@@ -333,8 +370,9 @@ function MdTable({ head, rows }: { head: string[]; rows: string[][] }) {
   );
 }
 
-export function MdxContent({ source, slug }: MdxContentProps) {
-  const { blocks, appended, unknownKeys } = parseBlocks(source, slug);
+export function MdxContent({ source, slug, demos, copyableCode = true }: MdxContentProps) {
+  const { blocks, appended, unknownKeys } = parseBlocks(source, slug, demos);
+  const CodeView = copyableCode ? CopyableCode : CodeBlock;
 
   // Build-time visibility: surface anything that was placed non-inline (or a
   // dangling `live=<key>`) so a demo can never be silently relocated to the
@@ -354,9 +392,14 @@ export function MdxContent({ source, slug }: MdxContentProps) {
   return (
     <div className="md-content">
       {blocks.map((block, i) => {
-        if (block.kind === 'demo') return <DemoBlock key={i} demo={block.demo} />;
+        if (block.kind === 'demo')
+          return <DemoBlock key={i} Component={block.Component} code={block.code} />;
         if (block.kind === 'code')
-          return <StaticCode key={i} code={block.code} lang={block.lang} />;
+          return (
+            <CodeView key={i} lang={block.lang}>
+              {block.code}
+            </CodeView>
+          );
         if (block.kind === 'hr') return <Separator key={i} spacing="xl" />;
         if (block.kind === 'table') return <MdTable key={i} head={block.head} rows={block.rows} />;
         return <div key={i} dangerouslySetInnerHTML={{ __html: block.html }} />;
@@ -368,7 +411,7 @@ export function MdxContent({ source, slug }: MdxContentProps) {
             {demo.title}
           </h2>
           {demo.description && <p className="docs-section-description">{demo.description}</p>}
-          <DemoBlock demo={demo} />
+          <DemoBlock Component={demo.component} code={demo.code} />
         </section>
       ))}
     </div>

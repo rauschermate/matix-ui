@@ -150,68 +150,7 @@ To size the trigger to its content, use `sx` with `width: 'auto'`.
 
 ## Performance
 
-For lists exceeding **100 items**, render options virtualized rather than as static DOM nodes. Mounting hundreds of `<li>` elements at once costs initial paint time and memory.
-
-### Virtualization with @tanstack/react-virtual
-
-```tsx
-import { useVirtualizer } from '@tanstack/react-virtual';
-import { Select } from '@matixui/components/select';
-import { Select as BaseSelect } from '@base-ui/react/select';
-import * as stylex from '@stylexjs/stylex';
-
-const ITEM_HEIGHT = 36; // px — must match the CSS height of SelectItem
-
-const virtual = stylex.create({
-  scroller: { height: '320px', overflowY: 'auto' },
-  spacer: { position: 'relative' },
-  item: { position: 'absolute', left: 0, right: 0, height: ITEM_HEIGHT },
-});
-
-function VirtualizedSelect({ options }: { options: SelectOption[] }) {
-  const parentRef = useRef<HTMLDivElement>(null);
-
-  const virtualizer = useVirtualizer({
-    count: options.length,
-    getScrollElement: () => parentRef.current,
-    estimateSize: () => ITEM_HEIGHT,
-    overscan: 5,
-  });
-
-  return (
-    <BaseSelect.Root>
-      <BaseSelect.Trigger>...</BaseSelect.Trigger>
-      <BaseSelect.Portal>
-        <BaseSelect.Positioner>
-          <BaseSelect.Popup>
-            {/* Fixed-height scroll container */}
-            <div ref={parentRef} {...stylex.props(virtual.scroller)}>
-              {/* Spacer div that represents total list height */}
-              <div {...stylex.props(virtual.spacer)} style={{ height: virtualizer.getTotalSize() }}>
-                {virtualizer.getVirtualItems().map((virtualRow) => {
-                  const opt = options[virtualRow.index];
-                  return (
-                    <BaseSelect.Item
-                      key={opt.value}
-                      value={opt.value}
-                      {...stylex.props(virtual.item)}
-                      style={{ top: virtualRow.start }}
-                    >
-                      <BaseSelect.ItemText>{opt.label}</BaseSelect.ItemText>
-                    </BaseSelect.Item>
-                  );
-                })}
-              </div>
-            </div>
-          </BaseSelect.Popup>
-        </BaseSelect.Positioner>
-      </BaseSelect.Portal>
-    </BaseSelect.Root>
-  );
-}
-```
-
-> **Rule:** Use virtualization for any list with more than 100 items. Below that threshold, the standard `options` prop renders all items eagerly — the DOM overhead is negligible and avoids the complexity of virtual scroll.
+A Select renders each option when it opens. For a list above **100 items**, use a [virtualized Combobox](/guides/performance#virtualized-combobox), which also lets the user filter. Do not virtualize a Select: the arrow keys cannot reach the options that are not in the DOM.
 
 ## Accessibility
 

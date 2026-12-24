@@ -129,6 +129,8 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
      component, for example https://matixui.com/docs/select.md. Read the page of each
      component you use, and no others. Fetch them with `curl -fsSL`, several in one
      command: a fetch tool that summarizes can drop props.
+   - `https://matixui.com/guides/<name>.md` has the guides: `theming`, `icons`, `rtl`, `ai-chat`,
+     `performance`, and `for-platform-teams`.
    - If you cannot reach the site, use `../matix-migrate/references/00-matix-api.md`. It
      is long, so search it for the component names.
 2. Import each component from its entry point (`@matixui/components/dialog`), never from
