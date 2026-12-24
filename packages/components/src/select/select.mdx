@@ -89,7 +89,9 @@ const [value, setValue] = useState('');
 
 The trigger shows the content of the selected `SelectItem`. An item can sit outside the groups, for example an "All" choice.
 
-Select cannot read the labels in two cases: your own component renders the `SelectItem` elements, or a server component passes a long list of them. The trigger then shows the raw value. Pass `items`, a map from each value to its label, or use `options`. Also pass `items` to show a different label in the trigger.
+Select cannot read the labels if your own component renders the `SelectItem` elements. The trigger then shows the raw value. Pass `items`, a map from each value to its label, or use `options`. Also pass `items` to show a different label in the trigger.
+
+If an async server component gives the selected item, the Select suspends until that item arrives. Put the Select in a `Suspense` boundary, or pass `items`, so that the page does not wait.
 
 ```tsx live=grouped
 <Select defaultValue="all" aria-label="Food">

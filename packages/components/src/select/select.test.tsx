@@ -1,4 +1,5 @@
-import { render, screen, waitFor } from '../test-utils';
+import { lazy, type ReactNode } from 'react';
+import { act, render, screen, waitFor } from '../test-utils';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import * as stylex from '@stylexjs/stylex';
@@ -182,6 +183,98 @@ describe('Select trigger label', () => {
       </Select>,
     );
     expect(screen.getByRole('combobox')).toHaveTextContent('apple');
+  });
+});
+
+describe('Select trigger label from lazy children', () => {
+  const lazyNode = (init: () => unknown) =>
+    ({ $$typeof: Symbol.for('react.lazy'), _payload: {}, _init: init }) as unknown as ReactNode;
+  const ready = (node: ReactNode) => lazyNode(() => node);
+  const apple = <SelectItem value="apple">Apple</SelectItem>;
+  const trigger = () => screen.getByRole('combobox');
+  const show = (children: ReactNode) =>
+    render(
+      <Select value="apple" aria-label="Fruit">
+        {children}
+      </Select>,
+    );
+
+  it.each<[string, ReactNode]>([
+    ['the whole children', ready([<SelectItem key="a" value="all" />, apple])],
+    ['a group', ready(<SelectGroup label="Fruits">{apple}</SelectGroup>)],
+    ['the children of a group', <SelectGroup label="Fruits">{ready([apple])}</SelectGroup>],
+    ['one item', [<SelectItem key="a" value="all" />, ready(apple)]],
+    ['the children of an item', <SelectItem value="apple">{ready('Apple')}</SelectItem>],
+    ['a lazy node in a lazy node', ready(ready(apple))],
+    ['a Set', new Set([apple])],
+  ])('reads %s', (_, children) => {
+    show(children);
+    expect(trigger()).toHaveTextContent('Apple');
+  });
+
+  it('waits for a pending node, with no Suspense boundary', async () => {
+    let resolve!: (module: { default: never }) => void;
+    const Item = lazy(() => new Promise<{ default: never }>((done) => (resolve = done)));
+    const { container } = show(Item as unknown as ReactNode);
+    expect(container).toBeEmptyDOMElement();
+    await act(async () => resolve({ default: apple as never }));
+    expect(trigger()).toHaveTextContent('Apple');
+  });
+
+  it('waits for a promise', async () => {
+    const children = Promise.resolve(apple);
+    await act(async () => {
+      show(children);
+    });
+    expect(trigger()).toHaveTextContent('Apple');
+  });
+
+  it('does not wait when a ready item matches', () => {
+    const pending = lazyNode(() => {
+      throw new Promise(() => {});
+    });
+    show([pending, <SelectItem key="a" value="apple" children="Apple" />]);
+    expect(trigger()).toHaveTextContent('Apple');
+  });
+
+  it.each<[string, ReactNode]>([
+    [
+      'a failed node',
+      lazyNode(() => {
+        throw new Error('failed');
+      }),
+    ],
+    [
+      'an unknown shape',
+      { $$typeof: Symbol.for('react.lazy'), _payload: {} } as unknown as ReactNode,
+    ],
+    ['an unknown object', { $$typeof: Symbol.for('react.future') } as unknown as ReactNode],
+  ])('falls back to the value for %s', (_, node) => {
+    show(node);
+    expect(trigger()).toHaveTextContent('apple');
+  });
+
+  it('ignores a NaN child', () => {
+    show([NaN, apple]);
+    expect(trigger()).toHaveTextContent('Apple');
+  });
+
+  it('does not consume a one-time iterator', () => {
+    const items = [apple].values();
+    show(items);
+    expect(trigger()).toHaveTextContent('apple');
+    expect([...items]).toHaveLength(1);
+  });
+
+  it('does not read the children when items is set', () => {
+    const init = vi.fn();
+    render(
+      <Select value="apple" items={{ apple: 'Short' }} aria-label="Fruit">
+        {lazyNode(init)}
+      </Select>,
+    );
+    expect(trigger()).toHaveTextContent('Short');
+    expect(init).not.toHaveBeenCalled();
   });
 });
 
