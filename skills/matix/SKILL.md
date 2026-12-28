@@ -149,8 +149,8 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
 6. Give icons `size="1em"`, so they follow the font size of the component.
 7. Themes, dark mode, and custom brand colors: read
    `../matix-migrate/references/02-tokens-and-themes.md`.
-   Liquid Glass needs a backdrop and a veil in the root layout: copy them from the
-   Liquid Glass section there.
+   Liquid Glass needs a backdrop and a veil in the root layout, and the page header and
+   tabs in a Card: copy them from the Liquid Glass section there.
 8. Charts: `bun add @matixui/charts`, and import `@matixui/charts/globals.css`.
 9. Chat or agent screens: read `references/ai-chat.md` first. It has the code for the
    `useChat` mapping, the Markdown renderer, the model menu, and the file step. matix has no

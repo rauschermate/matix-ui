@@ -394,7 +394,7 @@ Liquid Glass copies the macOS controls: capsule buttons and frosted surfaces. It
 The theme styles the components, not the page. The page needs two fixed layers behind the content:
 
 - **The backdrop** is your photo or gradient. The glass blurs it.
-- **The veil** covers the backdrop with 80% of the page color. Without it, text and ghost controls that sit directly on the photo are hard to read.
+- **The veil** covers the backdrop with 30% of the page color, so the photo does not compete with the content and still shows through the glass.
 
 The veil is a layer behind the content, not a wrapper around it. A `backdrop-filter` on an ancestor hides the photo from the glass inside it.
 
@@ -432,10 +432,9 @@ const styles = stylex.create({
   veil: {
     zIndex: -1,
     backgroundColor: {
-      default: `color-mix(in srgb, ${colors.bgBase} 80%, transparent)`,
+      default: `color-mix(in srgb, ${colors.bgBase} 30%, transparent)`,
       [SOLID]: colors.bgBase,
     },
-    backdropFilter: { default: 'blur(12px)', [SOLID]: 'none' },
   },
 });
 
@@ -452,11 +451,61 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 }
 ```
 
-The veil keeps normal photos legible. If your photo is almost black in light mode or almost white in dark mode, raise 80% to 90%, or put the text on a surface.
-
 ### What must sit on a surface
 
-A Card, Sidebar, Dialog, Drawer, or Popover is a surface: its fill keeps text legible over all photos. With the veil, page titles, body text, ghost and link buttons, line tabs, and a ghost Card can sit directly on the page. Without the veil, put all of them on a surface. A ghost Card has no fill, so it does not help.
+A Card, Sidebar, Dialog, Drawer, or Popover is a surface: its fill keeps text legible over all photos. A ghost Card has no fill, so it is not a surface. Put all text, ghost and link buttons, and line tabs on a surface. The page header and the tabs go in one Card:
+
+```tsx
+import { Card } from '@matixui/components/card';
+import { TabsList, TabsPanel, TabsRoot, TabsTab } from '@matixui/components/tabs';
+
+export function HomePage() {
+  return (
+    <TabsRoot defaultValue="devices">
+      <Card>
+        <Card.Header>
+          <Card.Title as="h1">Home</Card.Title>
+        </Card.Header>
+        <Card.Body>
+          <TabsList>
+            <TabsTab value="devices">Devices</TabsTab>
+            <TabsTab value="energy">Energy</TabsTab>
+          </TabsList>
+        </Card.Body>
+      </Card>
+      <TabsPanel value="devices">
+        <Card>
+          <Card.Body>All devices are on.</Card.Body>
+        </Card>
+      </TabsPanel>
+    </TabsRoot>
+  );
+}
+```
+
+### Text directly on the page
+
+If titles, body text, or ghost controls must sit directly on the page, use a stronger veil. Replace the `veil` style in the layout:
+
+```tsx
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+
+const SOLID = '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)';
+
+const styles = stylex.create({
+  veil: {
+    zIndex: -1,
+    backgroundColor: {
+      default: `color-mix(in srgb, ${colors.bgBase} 80%, transparent)`,
+      [SOLID]: colors.bgBase,
+    },
+    backdropFilter: { default: 'blur(12px)', [SOLID]: 'none' },
+  },
+});
+```
+
+This veil hides most of the photo, so the glass looks almost solid. If your photo is almost black in light mode or almost white in dark mode, raise 80% to 90%.
 
 ### Surfaces inside surfaces
 

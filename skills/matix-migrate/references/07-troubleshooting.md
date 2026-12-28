@@ -203,14 +203,15 @@ alternative, or accept it and note it in the report.
 
 - The page has no backdrop, so the glass has nothing to blur. Add the backdrop and the
   veil from `02-tokens-and-themes.md` § Liquid Glass.
+- The veil is too strong. Use 30%, and put the page text on a surface.
 - The `.css` half of the theme is not imported.
 - The user has `prefers-reduced-transparency: reduce` or `prefers-contrast: more`. The
   surfaces are solid by design.
 
 ## Liquid Glass text is hard to read over the photo
 
-The veil is missing, or the text is not on a surface. `02-tokens-and-themes.md` § Liquid
-Glass.
+The text is not on a surface. Put it in a Card, or use the 80% veil. See
+`02-tokens-and-themes.md` § Liquid Glass.
 
 ## `next build` stops at a Calendar: `blocking-prerender-current-time-client`
 
