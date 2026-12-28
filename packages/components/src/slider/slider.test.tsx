@@ -1,4 +1,5 @@
-import { render, screen } from '@testing-library/react';
+import { useState } from 'react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { axe } from 'vitest-axe';
 import { describe, it, expect, vi } from 'vitest';
 import { Slider } from './slider';
@@ -51,5 +52,24 @@ describe('Slider', () => {
     slider.focus();
     // Base UI handles keyboard internally
     expect(slider).toBeInTheDocument();
+  });
+
+  // The typecheck covers this test: each setter must fit `onValueChange` without a cast.
+  it('accepts a state setter for a number and for a range', () => {
+    function Sliders() {
+      const [volume, setVolume] = useState(20);
+      const [price, setPrice] = useState<readonly number[]>([20, 80]);
+      return (
+        <>
+          <Slider aria-label="Volume" value={volume} onValueChange={setVolume} />
+          <Slider getAriaLabel={(i) => `Price ${i}`} value={price} onValueChange={setPrice} />
+        </>
+      );
+    }
+    render(<Sliders />);
+    fireEvent.change(screen.getByRole('slider', { name: 'Volume' }), { target: { value: 30 } });
+    fireEvent.change(screen.getByRole('slider', { name: 'Price 0' }), { target: { value: 40 } });
+    expect(screen.getByRole('slider', { name: 'Volume' })).toHaveAttribute('aria-valuenow', '30');
+    expect(screen.getByRole('slider', { name: 'Price 0' })).toHaveAttribute('aria-valuenow', '40');
   });
 });
