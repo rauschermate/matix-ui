@@ -95,6 +95,9 @@ export const hooks: {
   togglePressedBg: string;
   togglePressedBorderColor: string;
   kbdSeparatorColor: string;
+  panelBackdropFilter: string;
+  panelBg: string;
+  panelBgNested: string;
   switchBackdropFilter: string;
   switchBackdropFilterHover: string;
   switchImage: string;
@@ -218,6 +221,11 @@ export const hooks: {
   togglePressedBorderColor: '--mtx-toggle-pressed-border-color',
   // ── Kbd ──
   kbdSeparatorColor: '--mtx-kbd-separator-color',
+  // ── Panel (Sidebar, Calendar) ──
+  panelBackdropFilter: '--mtx-panel-backdrop-filter',
+  panelBg: '--mtx-panel-bg',
+  // A Calendar or a contained Table inside another surface.
+  panelBgNested: '--mtx-panel-bg-nested',
   // ── Switch ──
   switchBackdropFilter: '--mtx-switch-backdrop-filter',
   switchBackdropFilterHover: '--mtx-switch-backdrop-filter-hover',

@@ -9,6 +9,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import { useComposedRefs } from '@matixui/core';
 import { ChevronDownIcon } from '../_icons/icons';
 import { cx } from '../_utils/cx';
+import { surfaceStyles } from '../_utils/surface.styles';
 import { DRAG_WIDTH, rootMarker, styles } from './sidebar.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
@@ -215,7 +216,8 @@ const SidebarRoot = forwardRef<HTMLDivElement, SidebarRootProps>(function Sideba
       id={id}
       ref={composed}
       data-width={shown}
-      {...cx(props, rootMarker, styles.root, overrideSx)}
+      data-surface=""
+      {...cx(props, rootMarker, surfaceStyles.controls, styles.root, overrideSx)}
     >
       {children}
       {resizable && (

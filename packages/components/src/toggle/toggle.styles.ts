@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 import { hooks } from '@matixui/tokens/hooks.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
@@ -15,7 +16,7 @@ export const styles = stylex.create({
     fontWeight: fontWeight.medium,
     lineHeight: lineHeight.none,
     boxSizing: 'border-box',
-    borderRadius: radii.md,
+    borderRadius: `var(${hooks.btnRadius}, ${String(radii.md)})`,
     cursor: 'pointer',
     userSelect: 'none',
     outline: 'none',

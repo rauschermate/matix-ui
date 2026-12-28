@@ -73,6 +73,8 @@ export const styles = stylex.create({
     backgroundImage: surface.bg,
     backdropFilter: surface.blur,
     WebkitBackdropFilter: surface.blur,
+    // The blur of the toast is enough for its buttons. See `surfaceStyles`.
+    '--mtx-btn-backdrop-filter': 'none',
     borderWidth: surface.borderWidth,
     borderStyle: 'solid',
     borderColor: surface.borderColor,

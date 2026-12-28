@@ -7,6 +7,7 @@ import { animationStyles } from '@matixui/core/animation/styles';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './drawer.styles';
 import { cx } from '../_utils/cx';
+import { surfaceMarker, surfaceStyles } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -97,8 +98,12 @@ function DrawerPopup({ side = 'end', sx: overrideSx, children, ...props }: Drawe
   return (
     <DialogPrimitive.Popup
       {...props}
+      data-surface=""
       {...cx(
         props,
+        surfaceMarker,
+        surfaceStyles.controls,
+        surfaceStyles.panels,
         styles.popupBase,
         sidePlacement[side],
         shouldAnimate && sideAnimation[side],

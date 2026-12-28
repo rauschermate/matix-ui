@@ -7,6 +7,7 @@ import { animationStyles } from '@matixui/core/animation/styles';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './dialog.styles';
 import { cx } from '../_utils/cx';
+import { surfaceMarker, surfaceStyles } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -69,7 +70,16 @@ function DialogPopup({ sx: overrideSx, children, ...props }: DialogPopupProps) {
   return (
     <DialogPrimitive.Popup
       {...props}
-      {...cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
+      data-surface=""
+      {...cx(
+        props,
+        surfaceMarker,
+        surfaceStyles.controls,
+        surfaceStyles.panels,
+        styles.popup,
+        shouldAnimate && overlayAnimations.popup,
+        overrideSx,
+      )}
     >
       {children}
     </DialogPrimitive.Popup>

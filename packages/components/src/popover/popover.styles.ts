@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
@@ -42,6 +43,9 @@ export const styles = stylex.create({
     // The arrow sits outside the popup box and measures from it.
     position: 'relative',
     '--mtx-arrow-border': surface.borderWidth,
+    // The date pickers use this style without `surfaceStyles`, to stay in the size budget.
+    '--mtx-panel-bg': `var(${hooks.panelBgNested})`,
+    '--mtx-panel-backdrop-filter': 'none',
   },
 
   arrowTip: {

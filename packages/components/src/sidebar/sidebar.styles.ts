@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
@@ -42,7 +43,9 @@ export const styles = stylex.create({
       ':is([data-width="compact"])': `clamp(${RAIL}, var(${DRAG_WIDTH}, ${COMPACT}), ${FULL})`,
       ':is([data-width="rail"])': `clamp(${RAIL}, var(${DRAG_WIDTH}, ${RAIL}), ${FULL})`,
     },
-    backgroundColor: colors.bgBase,
+    backgroundColor: `var(${hooks.panelBg}, ${String(colors.bgBase)})`,
+    backdropFilter: `var(${hooks.panelBackdropFilter}, none)`,
+    WebkitBackdropFilter: `var(${hooks.panelBackdropFilter}, none)`,
     color: colors.fgBase,
     borderInlineEndWidth: '1px',
     borderInlineEndStyle: 'solid',

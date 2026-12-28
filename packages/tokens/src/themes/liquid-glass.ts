@@ -109,6 +109,10 @@ const baseHooks: Record<string, string> = {
   '--mtx-check-border-color': black(0.54),
   '--mtx-switch-shadow': `inset 0 0 0 1px ${black(0.54)}`,
   '--mtx-switch-shadow-checked': `inset 0 0 0 0.5px ${black(0.06)}`,
+  // A panel is made of the same glass as a field. Inside a sheet it adds no second layer.
+  '--mtx-panel-bg': 'var(--mtx-field-bg)',
+  '--mtx-panel-backdrop-filter': 'var(--mtx-field-backdrop-filter)',
+  '--mtx-panel-bg-nested': 'transparent',
   '--mtx-switch-thumb-bg': '#ffffff',
   '--mtx-slider-track-bg': black(0.085),
   '--mtx-slider-track-size': '6px',

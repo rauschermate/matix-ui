@@ -14,6 +14,7 @@ import { useMatixConfig } from '@matixui/core';
 import { Button } from '../button/button';
 import { rootMarker, styles } from './confirmation.styles';
 import { cx } from '../_utils/cx';
+import { surfaceStyles } from '../_utils/surface.styles';
 
 type ConfirmationState = 'approval-requested' | 'approved' | 'denied';
 
@@ -73,7 +74,15 @@ function ConfirmationRoot({ state, ref, sx: overrideSx, ...props }: Confirmation
         if (typeof ref === 'function') return ref(node);
         if (ref) ref.current = node;
       }}
-      {...cx(props, rootMarker, styles.root, overrideSx)}
+      data-surface=""
+      {...cx(
+        props,
+        rootMarker,
+        surfaceStyles.controls,
+        surfaceStyles.panels,
+        styles.root,
+        overrideSx,
+      )}
     />
   );
 }

@@ -8,6 +8,7 @@ import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './popover.styles';
 import { cx } from '../_utils/cx';
+import { surfaceMarker, surfaceStyles } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -60,7 +61,16 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
   return (
     <PopoverPrimitive.Popup
       {...props}
-      {...cx(props, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
+      data-surface=""
+      {...cx(
+        props,
+        surfaceMarker,
+        surfaceStyles.controls,
+        surfaceStyles.panels,
+        styles.popup,
+        shouldAnimate && overlayAnimations.popup,
+        overrideSx,
+      )}
     >
       {arrow && <PopoverPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}

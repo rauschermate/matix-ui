@@ -29,10 +29,12 @@ export const styles = stylex.create({
     lineHeight: lineHeight.none,
     color: colors.fgBase,
     backgroundColor: {
-      default: colors.bgBase,
+      default: `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
       ':hover': colors.bgSubtle,
-      ':focus': colors.bgBase,
+      ':focus': `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
     },
+    backdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
+    WebkitBackdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: {

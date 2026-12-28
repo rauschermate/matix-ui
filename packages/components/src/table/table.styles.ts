@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
@@ -28,10 +29,24 @@ export const styles = stylex.create({
   },
 
   contained: {
-    backgroundColor: surface.bg,
-    backgroundImage: surface.bg,
-    backdropFilter: surface.blur,
-    WebkitBackdropFilter: surface.blur,
+    backgroundColor: {
+      default: surface.bg,
+      [stylex.when.ancestor('[data-surface]')]:
+        `var(${hooks.panelBgNested}, ${String(surface.bg)})`,
+    },
+    backgroundImage: {
+      default: surface.bg,
+      [stylex.when.ancestor('[data-surface]')]:
+        `var(${hooks.panelBgNested}, ${String(surface.bg)})`,
+    },
+    backdropFilter: {
+      default: surface.blur,
+      [stylex.when.ancestor('[data-surface]')]: 'none',
+    },
+    WebkitBackdropFilter: {
+      default: surface.blur,
+      [stylex.when.ancestor('[data-surface]')]: 'none',
+    },
     borderWidth: surface.borderWidth,
     borderStyle: 'solid',
     borderColor: surface.borderColor,

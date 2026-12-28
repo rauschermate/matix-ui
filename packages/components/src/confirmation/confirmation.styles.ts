@@ -38,8 +38,14 @@ export const styles = stylex.create({
     paddingInline: spacing['4'],
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
-    backdropFilter: surface.blur,
-    WebkitBackdropFilter: surface.blur,
+    backdropFilter: {
+      default: surface.blur,
+      [stylex.when.ancestor('[data-surface]')]: 'none',
+    },
+    WebkitBackdropFilter: {
+      default: surface.blur,
+      [stylex.when.ancestor('[data-surface]')]: 'none',
+    },
     borderWidth: surface.borderWidth,
     borderStyle: 'solid',
     borderColor: surface.borderColor,

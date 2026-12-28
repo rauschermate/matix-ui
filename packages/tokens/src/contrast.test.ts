@@ -135,8 +135,13 @@ describe('Liquid Glass accessibility adjustments', () => {
 
       it(`${key}, ${mode}: no hook keeps a backdrop filter`, () => {
         const filters = Object.keys(theme.hooks!.base).filter((name) => /backdrop/.test(name));
+        const resolve = (name: string): string => {
+          const value = hook(mode, name, hooks) ?? hook(mode, name);
+          const reference = /^var\((--[\w-]+)\)$/.exec(value)?.[1];
+          return reference ? resolve(reference) : value;
+        };
         for (const name of filters) {
-          expect(hook(mode, name, hooks) ?? hook(mode, name), name).toBe('none');
+          expect(resolve(name), name).toBe('none');
         }
       });
     }
