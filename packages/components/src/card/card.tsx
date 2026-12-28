@@ -4,7 +4,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import type { HTMLAttributes, ReactNode } from 'react';
 import { styles } from './card.styles';
 import { cx } from '../_utils/cx';
-import { surfaceMarker, surfaceStyles } from '../_utils/surface.styles';
+import { surfaceStyles, surfaceSx } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -44,7 +44,7 @@ export function Card({ variant = 'default', sx: overrideSx, children, ...props }
       data-surface={variant === 'ghost' ? undefined : ''}
       {...cx(
         props,
-        variant !== 'ghost' && [surfaceMarker, surfaceStyles.controls, surfaceStyles.panels],
+        variant !== 'ghost' && [surfaceSx, surfaceStyles.blur],
         styles.root,
         variant === 'elevated' && styles.elevated,
         variant === 'ghost' && styles.ghost,

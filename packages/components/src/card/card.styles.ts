@@ -12,14 +12,6 @@ export const styles = stylex.create({
   root: {
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
-    backdropFilter: {
-      default: surface.blur,
-      [stylex.when.ancestor('[data-surface]')]: 'none',
-    },
-    WebkitBackdropFilter: {
-      default: surface.blur,
-      [stylex.when.ancestor('[data-surface]')]: 'none',
-    },
     borderWidth: surface.borderWidth,
     borderStyle: 'solid',
     borderColor: surface.borderColor,

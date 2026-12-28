@@ -12,9 +12,9 @@ import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
 import { useMatixConfig } from '@matixui/core';
 import { Button } from '../button/button';
-import { rootMarker, styles } from './confirmation.styles';
+import { styles } from './confirmation.styles';
 import { cx } from '../_utils/cx';
-import { surfaceStyles } from '../_utils/surface.styles';
+import { surfaceStyles, surfaceSx } from '../_utils/surface.styles';
 
 type ConfirmationState = 'approval-requested' | 'approved' | 'denied';
 
@@ -75,14 +75,7 @@ function ConfirmationRoot({ state, ref, sx: overrideSx, ...props }: Confirmation
         if (ref) ref.current = node;
       }}
       data-surface=""
-      {...cx(
-        props,
-        rootMarker,
-        surfaceStyles.controls,
-        surfaceStyles.panels,
-        styles.root,
-        overrideSx,
-      )}
+      {...cx(props, surfaceSx, surfaceStyles.blur, styles.root, overrideSx)}
     />
   );
 }

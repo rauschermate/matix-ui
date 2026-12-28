@@ -62,7 +62,7 @@ describe('surface material', () => {
       }
       expect(css).toContain('--mtx-panel-bg:var(--mtx-panel-bg-nested)');
     }
-    expect(rulesFor(screen.getByTestId('card'), rules.card)).toMatch(
+    expect(rulesFor(screen.getByTestId('card'), rules.surface)).toMatch(
       /\[data-surface\] \*\)[^{]*\{[^}]*backdrop-filter:none/,
     );
   });
@@ -78,7 +78,9 @@ describe('surface material', () => {
     expect(css).toMatch(
       /\[data-surface\] \*\)[^{]*\{[^}]*background-color:var\(--mtx-panel-bg-nested,/,
     );
-    expect(css).toMatch(/\[data-surface\] \*\)[^{]*\{[^}]*backdrop-filter:none/);
+    expect(rulesFor(frame, rules.surface)).toMatch(
+      /\[data-surface\] \*\)[^{]*\{[^}]*backdrop-filter:none/,
+    );
   });
 
   it('leaves the surface marks off a Table without a frame', () => {

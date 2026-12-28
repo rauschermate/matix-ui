@@ -81,7 +81,7 @@ describe('browser default spacing', () => {
       </Drawer.Root>,
     );
     await user.click(screen.getByRole('button', { name: 'Open' }));
-    expect(part(document, 'drawer__styles.closeButton')).toHaveClass(resetClass.padding);
+    expect(part(document, 'close-button__closeButtonStyles.root')).toHaveClass(resetClass.padding);
   });
 });
 

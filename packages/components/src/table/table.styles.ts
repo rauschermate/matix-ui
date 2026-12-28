@@ -39,14 +39,6 @@ export const styles = stylex.create({
       [stylex.when.ancestor('[data-surface]')]:
         `var(${hooks.panelBgNested}, ${String(surface.bg)})`,
     },
-    backdropFilter: {
-      default: surface.blur,
-      [stylex.when.ancestor('[data-surface]')]: 'none',
-    },
-    WebkitBackdropFilter: {
-      default: surface.blur,
-      [stylex.when.ancestor('[data-surface]')]: 'none',
-    },
     borderWidth: surface.borderWidth,
     borderStyle: 'solid',
     borderColor: surface.borderColor,

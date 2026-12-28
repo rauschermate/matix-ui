@@ -7,8 +7,9 @@ import { animationStyles } from '@matixui/core/animation/styles';
 import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './popover.styles';
+import { parts } from './popover-parts.styles';
 import { cx } from '../_utils/cx';
-import { surfaceMarker, surfaceStyles } from '../_utils/surface.styles';
+import { surfaceSx } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -62,28 +63,20 @@ function PopoverPopup({ sx: overrideSx, arrow = false, children, ...props }: Pop
     <PopoverPrimitive.Popup
       {...props}
       data-surface=""
-      {...cx(
-        props,
-        surfaceMarker,
-        surfaceStyles.controls,
-        surfaceStyles.panels,
-        styles.popup,
-        shouldAnimate && overlayAnimations.popup,
-        overrideSx,
-      )}
+      {...cx(props, surfaceSx, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
-      {arrow && <PopoverPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
+      {arrow && <PopoverPrimitive.Arrow {...overlayArrowProps(parts.arrowTip)} />}
       {children}
     </PopoverPrimitive.Popup>
   );
 }
 
 function PopoverTitle({ sx: overrideSx, ...props }: PopoverTitleProps) {
-  return <PopoverPrimitive.Title {...props} {...cx(props, styles.title, overrideSx)} />;
+  return <PopoverPrimitive.Title {...props} {...cx(props, parts.title, overrideSx)} />;
 }
 
 function PopoverDescription({ sx: overrideSx, ...props }: PopoverDescriptionProps) {
-  return <PopoverPrimitive.Description {...props} {...cx(props, styles.description, overrideSx)} />;
+  return <PopoverPrimitive.Description {...props} {...cx(props, parts.description, overrideSx)} />;
 }
 
 // The built-in styles make Close a corner icon button. A `render` element, such
@@ -104,9 +97,9 @@ function PopoverClose({ sx: overrideSx, render, children, ...props }: PopoverClo
       className={() =>
         cx(
           props,
-          styles.closeButton,
+          parts.closeButton,
           animationStyles.transition,
-          styles.closeButtonFocusVisible,
+          parts.closeButtonFocusVisible,
           overrideSx,
         ).className
       }

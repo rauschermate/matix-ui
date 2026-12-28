@@ -8,7 +8,7 @@ import { animationStyles } from '@matixui/core/animation/styles';
 import { ChevronDownIcon } from '../_icons/icons';
 import { styles } from './navigation-menu.styles';
 import { cx } from '../_utils/cx';
-import { surfaceMarker, surfaceStyles } from '../_utils/surface.styles';
+import { surfaceSx } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -121,14 +121,7 @@ function Popup({ sx: overrideSx, ...props }: PopupProps) {
     <NavigationMenuPrimitive.Popup
       {...props}
       data-surface=""
-      {...cx(
-        props,
-        surfaceMarker,
-        surfaceStyles.controls,
-        surfaceStyles.panels,
-        styles.popup,
-        overrideSx,
-      )}
+      {...cx(props, surfaceSx, styles.popup, overrideSx)}
     />
   );
 }

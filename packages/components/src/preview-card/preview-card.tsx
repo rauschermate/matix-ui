@@ -8,7 +8,7 @@ import { useMatixConfig } from '@matixui/core';
 import { overlayArrowProps } from '../_overlay-arrow/overlay-arrow';
 import { styles, overlayAnimations } from './preview-card.styles';
 import { cx } from '../_utils/cx';
-import { surfaceMarker, surfaceStyles } from '../_utils/surface.styles';
+import { surfaceSx } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -190,15 +190,7 @@ function PreviewCardPopup({
         if (!bridge.trigger?.contains(next)) bridge.handle.close();
       }}
       data-surface=""
-      {...cx(
-        props,
-        surfaceMarker,
-        surfaceStyles.controls,
-        surfaceStyles.panels,
-        styles.popup,
-        shouldAnimate && overlayAnimations.popup,
-        overrideSx,
-      )}
+      {...cx(props, surfaceSx, styles.popup, shouldAnimate && overlayAnimations.popup, overrideSx)}
     >
       {arrow && <PreviewCardPrimitive.Arrow {...overlayArrowProps(styles.arrowTip)} />}
       {children}

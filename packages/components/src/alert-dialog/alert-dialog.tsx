@@ -8,6 +8,7 @@ import { animationStyles } from '@matixui/core/animation/styles';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './alert-dialog.styles';
 import { cx } from '../_utils/cx';
+import { closeButtonStyles } from '../_utils/close-button.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -105,13 +106,7 @@ function AlertDialogClose({ sx: overrideSx, children, ...props }: AlertDialogClo
       {...props}
       style={cx(props, overrideSx).style}
       className={() =>
-        cx(
-          props,
-          styles.closeButton,
-          animationStyles.transition,
-          styles.closeButtonFocusVisible,
-          overrideSx,
-        ).className
+        cx(props, closeButtonStyles.root, animationStyles.transition, overrideSx).className
       }
     >
       <XIcon size={14} />

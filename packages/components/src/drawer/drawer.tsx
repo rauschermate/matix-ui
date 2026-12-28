@@ -7,7 +7,8 @@ import { animationStyles } from '@matixui/core/animation/styles';
 import { XIcon } from '../_icons/icons';
 import { styles, overlayAnimations } from './drawer.styles';
 import { cx } from '../_utils/cx';
-import { surfaceMarker, surfaceStyles } from '../_utils/surface.styles';
+import { closeButtonStyles } from '../_utils/close-button.styles';
+import { surfaceSx } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -101,9 +102,7 @@ function DrawerPopup({ side = 'end', sx: overrideSx, children, ...props }: Drawe
       data-surface=""
       {...cx(
         props,
-        surfaceMarker,
-        surfaceStyles.controls,
-        surfaceStyles.panels,
+        surfaceSx,
         styles.popupBase,
         sidePlacement[side],
         shouldAnimate && sideAnimation[side],
@@ -135,7 +134,7 @@ function DrawerClose({ sx: overrideSx, children, ...props }: DrawerCloseProps) {
     <DialogPrimitive.Close
       aria-label={props['aria-label'] ?? (children == null ? 'Close drawer' : undefined)}
       {...props}
-      {...cx(props, styles.closeButton, animationStyles.transition, overrideSx)}
+      {...cx(props, closeButtonStyles.root, animationStyles.transition, overrideSx)}
     >
       {children ?? <XIcon size={14} />}
     </DialogPrimitive.Close>

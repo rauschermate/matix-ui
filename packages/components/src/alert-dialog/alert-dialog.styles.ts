@@ -83,36 +83,6 @@ export const styles = stylex.create({
     justifyContent: 'flex-end',
     flexWrap: 'wrap',
   },
-
-  closeButton: {
-    position: 'absolute',
-    top: spacing['4'],
-    insetInlineEnd: spacing['4'],
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    width: '28px',
-    height: '28px',
-    padding: '0px',
-    borderRadius: radii.md,
-    cursor: 'pointer',
-    outline: 'none',
-    backgroundColor: {
-      default: 'transparent',
-      ':hover': colors.bgSubtle,
-    },
-    color: colors.fgMuted,
-    borderWidth: 0,
-    borderStyle: 'none',
-  },
-
-  closeButtonFocusVisible: {
-    outline: { default: 'none', ':focus-visible': '2px solid transparent' },
-    boxShadow: {
-      default: null,
-      ':focus-visible': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px ${String(colors.borderFocus)}`,
-    },
-  },
 });
 
 export const overlayAnimations = stylex.create({
