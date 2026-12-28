@@ -154,6 +154,9 @@
   --mtx-btn-ghost-backdrop: none;
   --mtx-btn-ghost-backdrop-hover: none;
   --mtx-btn-ghost-color: #0b0d10;
+  --mtx-btn-soft-bg: initial;
+  --mtx-btn-soft-bg-hover: initial;
+  --mtx-btn-soft-bg-active: initial;
   --mtx-btn-soft-image: none;
   --mtx-btn-soft-image-hover: none;
   --mtx-btn-soft-shadow:
@@ -163,6 +166,9 @@
     0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
     inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
   --mtx-btn-soft-color: #0b0d10;
+  --mtx-toggle-pressed-bg: color-mix(in srgb, var(--mtx-glass-tint) 20%, var(--mtx-glass-sheet));
+  --mtx-toggle-pressed-border-color: color-mix(in srgb, var(--mtx-glass-tint) 65%, #000000);
+  --mtx-kbd-separator-color: currentColor;
   --mtx-btn-link-image: none;
   --mtx-btn-link-shadow: none;
   --mtx-btn-link-backdrop: none;
@@ -253,6 +259,11 @@
       inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
     --mtx-btn-outline-color: #f5f7fa;
     --mtx-btn-ghost-color: #f5f7fa;
+    --mtx-btn-soft-bg: color-mix(in srgb, var(--mtx-glass-tint) 32%, var(--mtx-glass-sheet));
+    --mtx-btn-soft-bg-hover: color-mix(in srgb, var(--mtx-glass-tint) 40%, var(--mtx-glass-sheet));
+    --mtx-btn-soft-bg-active: color-mix(in srgb, var(--mtx-glass-tint) 26%, var(--mtx-glass-sheet));
+    --mtx-toggle-pressed-bg: color-mix(in srgb, var(--mtx-glass-tint) 32%, var(--mtx-glass-sheet));
+    --mtx-toggle-pressed-border-color: color-mix(in srgb, var(--mtx-glass-tint) 60%, #ffffff);
     --mtx-btn-soft-shadow:
       0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
       inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
@@ -345,6 +356,11 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
   --mtx-btn-outline-color: #f5f7fa;
   --mtx-btn-ghost-color: #f5f7fa;
+  --mtx-btn-soft-bg: color-mix(in srgb, var(--mtx-glass-tint) 32%, var(--mtx-glass-sheet));
+  --mtx-btn-soft-bg-hover: color-mix(in srgb, var(--mtx-glass-tint) 40%, var(--mtx-glass-sheet));
+  --mtx-btn-soft-bg-active: color-mix(in srgb, var(--mtx-glass-tint) 26%, var(--mtx-glass-sheet));
+  --mtx-toggle-pressed-bg: color-mix(in srgb, var(--mtx-glass-tint) 32%, var(--mtx-glass-sheet));
+  --mtx-toggle-pressed-border-color: color-mix(in srgb, var(--mtx-glass-tint) 60%, #ffffff);
   --mtx-btn-soft-shadow:
     0.5px 0 0 rgba(0, 0, 0, 0.75), -0.5px 0 0 rgba(0, 0, 0, 0.75),
     inset 0 1px 0 rgba(255, 255, 255, 0.13), inset 0 -1px 0 rgba(255, 255, 255, 0.13);
@@ -439,6 +455,11 @@
     inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);
   --mtx-btn-outline-color: #0b0d10;
   --mtx-btn-ghost-color: #0b0d10;
+  --mtx-btn-soft-bg: initial;
+  --mtx-btn-soft-bg-hover: initial;
+  --mtx-btn-soft-bg-active: initial;
+  --mtx-toggle-pressed-bg: color-mix(in srgb, var(--mtx-glass-tint) 20%, var(--mtx-glass-sheet));
+  --mtx-toggle-pressed-border-color: color-mix(in srgb, var(--mtx-glass-tint) 65%, #000000);
   --mtx-btn-soft-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.16), -0.5px 0 0 rgba(0, 0, 0, 0.16),
     inset 0 1px 0 #ffffff, inset 0 -1px 0 #ffffff, 0 4px 8px rgba(0, 0, 0, 0.025);

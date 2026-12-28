@@ -87,6 +87,28 @@ describe('Liquid Glass contrast over the worst backdrop', () => {
         expect(contrast(color, highlight), 'on the highlight').toBeGreaterThanOrEqual(4.5);
       });
 
+      it(`${name}, ${mode}: tinted fills are legible and stand out from the sheet`, () => {
+        const mix = (value: string) =>
+          parse(
+            value
+              .replace('var(--mtx-glass-tint)', tokens['colors.primary'])
+              .replace('var(--mtx-glass-sheet)', hook(mode, '--mtx-glass-sheet')),
+          );
+        const pressed = mix(hook(mode, '--mtx-toggle-pressed-bg'));
+        expect(contrast(parse(tokens['colors.fgBase']), pressed)).toBeGreaterThanOrEqual(4.5);
+        const border = primaryText(mode, tokens['colors.primary']);
+        expect(contrast(border, sheet), 'pressed border').toBeGreaterThanOrEqual(3);
+        if (mode === 'light') return;
+        for (const state of ['', '-hover', '-active']) {
+          const fill = mix(hook(mode, `--mtx-btn-soft-bg${state}`));
+          const text = parse(hook(mode, '--mtx-btn-soft-color'));
+          expect(contrast(text, fill), `soft${state}`).toBeGreaterThanOrEqual(4.5);
+        }
+        const soft = mix(hook(mode, '--mtx-btn-soft-bg'));
+        const solidSheet = parse(hook(mode, '--mtx-glass-sheet'));
+        expect(contrast(soft, solidSheet), 'soft on the sheet').toBeGreaterThanOrEqual(1.3);
+      });
+
       it(`${name}, ${mode}: an unchecked control has a 3:1 boundary`, () => {
         // Checkbox and Radio paint bgBase under the border.
         const border = over(

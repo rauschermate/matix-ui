@@ -70,6 +70,10 @@ const darkSolid = layers(sides(black(0.75)), rim(lit(45), 1));
 const LIGHT_PRIMARY_TEXT = 'color-mix(in srgb, var(--mtx-glass-tint) 65%, #000000)';
 const DARK_PRIMARY_TEXT = 'color-mix(in srgb, var(--mtx-glass-tint) 60%, #ffffff)';
 
+/** Opaque, so the text on it is legible over any photo. */
+const tintedFill = (percent: number) =>
+  `color-mix(in srgb, var(--mtx-glass-tint) ${percent}%, var(--mtx-glass-sheet))`;
+
 const lightOutlineImage = (alpha: number) => {
   const gray = (level: number) => `rgba(${level}, ${level}, ${level}, ${alpha})`;
   return `linear-gradient(180deg, ${gray(246)} 0%, ${gray(241)} 9%, ${gray(237)} 24%, ${gray(237)} 36%, ${gray(242)} 55%, ${gray(244)} 100%)`;
@@ -151,11 +155,19 @@ const baseHooks: Record<string, string> = {
   '--mtx-btn-ghost-backdrop': 'none',
   '--mtx-btn-ghost-backdrop-hover': 'none',
   '--mtx-btn-ghost-color': '#0b0d10',
+  // `initial` keeps the default tint of the Button. Only the dark fill needs more.
+  '--mtx-btn-soft-bg': 'initial',
+  '--mtx-btn-soft-bg-hover': 'initial',
+  '--mtx-btn-soft-bg-active': 'initial',
   '--mtx-btn-soft-image': 'none',
   '--mtx-btn-soft-image-hover': 'none',
   '--mtx-btn-soft-shadow': lightBezel,
   '--mtx-btn-soft-shadow-hover': lightBezel,
   '--mtx-btn-soft-color': '#0b0d10',
+  '--mtx-toggle-pressed-bg': tintedFill(20),
+  '--mtx-toggle-pressed-border-color': LIGHT_PRIMARY_TEXT,
+  // The "+" of a Kbd.Group takes the text color of a Button around it.
+  '--mtx-kbd-separator-color': 'currentColor',
   '--mtx-btn-link-image': 'none',
   '--mtx-btn-link-shadow': 'none',
   '--mtx-btn-link-backdrop': 'none',
@@ -198,6 +210,11 @@ const darkHooks: Record<string, string> = {
   '--mtx-btn-outline-shadow-hover': darkBezel,
   '--mtx-btn-outline-color': '#f5f7fa',
   '--mtx-btn-ghost-color': '#f5f7fa',
+  '--mtx-btn-soft-bg': tintedFill(32),
+  '--mtx-btn-soft-bg-hover': tintedFill(40),
+  '--mtx-btn-soft-bg-active': tintedFill(26),
+  '--mtx-toggle-pressed-bg': tintedFill(32),
+  '--mtx-toggle-pressed-border-color': DARK_PRIMARY_TEXT,
   '--mtx-btn-soft-shadow': darkBezel,
   '--mtx-btn-soft-shadow-hover': darkBezel,
   '--mtx-btn-soft-color': '#f5f7fa',

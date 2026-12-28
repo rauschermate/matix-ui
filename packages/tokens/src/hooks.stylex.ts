@@ -92,6 +92,9 @@ export const hooks: {
   fieldRing: string;
   fieldShadow: string;
   checkBorderColor: string;
+  togglePressedBg: string;
+  togglePressedBorderColor: string;
+  kbdSeparatorColor: string;
   switchBackdropFilter: string;
   switchBackdropFilterHover: string;
   switchImage: string;
@@ -210,6 +213,11 @@ export const hooks: {
   // ── Checkbox / Radio ──
   // Unset, it falls back to the field border color.
   checkBorderColor: '--mtx-check-border-color',
+  // ── Toggle (pressed) ──
+  togglePressedBg: '--mtx-toggle-pressed-bg',
+  togglePressedBorderColor: '--mtx-toggle-pressed-border-color',
+  // ── Kbd ──
+  kbdSeparatorColor: '--mtx-kbd-separator-color',
   // ── Switch ──
   switchBackdropFilter: '--mtx-switch-backdrop-filter',
   switchBackdropFilterHover: '--mtx-switch-backdrop-filter-hover',
