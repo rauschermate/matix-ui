@@ -885,6 +885,15 @@ h4 {
   backdrop-filter: blur(12px);
 }
 
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root[data-theme='liquid-glass'] body::before,
+  .customize-preview-glass::before {
+    background: var(--bg-base);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
 /* Dark mode — var overrides for the same hooks. */
 :root[data-appearance='dark'][data-theme='liquid-glass'],
 :root[data-appearance='dark'] .customize-preview-glass {

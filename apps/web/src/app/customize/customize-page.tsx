@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { ThemeDefinition } from '@matixui/tokens/themes/types';
 import { hooks } from '@matixui/tokens/hooks.stylex';
+import { adjustmentTokens, useAdjustmentMode } from '@/lib/theme-adjustment';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { Separator } from '@matixui/components/separator';
 import { ControlsPanel } from './controls-panel';
@@ -260,7 +261,14 @@ export function CustomizePage() {
   }, [state.fontSans, state.fontMono]);
 
   // Build preview style from theme tokens + preset + control overrides
-  const composedTokens = useMemo(() => composeTokens(theme, state, isDark), [theme, state, isDark]);
+  const adjustment = useAdjustmentMode();
+  const composedTokens = useMemo(
+    () => ({
+      ...composeTokens(theme, state, isDark),
+      ...adjustmentTokens(theme, adjustment, isDark),
+    }),
+    [theme, state, isDark, adjustment],
+  );
 
   const previewStyle = useMemo(() => {
     // mirrorSurfacePins writes into the map, and the panel reads the original.

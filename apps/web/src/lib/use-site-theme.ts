@@ -5,6 +5,11 @@ import { baseColorPalette } from '@matixui/tokens/base-palette';
 import { primaryScale, baseScale } from '@matixui/tokens/derive';
 import { resolveTokens, TOKEN_MAP } from '@/app/customize/token-resolver';
 import { SITE_THEMES, DEFAULT_THEME_ID, normalizeThemeId } from '@/lib/site-themes';
+import {
+  adjustmentTokens,
+  getAdjustmentMode,
+  subscribeAdjustmentMode,
+} from '@/lib/theme-adjustment';
 
 const themes = SITE_THEMES;
 const DEFAULT_THEME = themes.find((t) => t.id === DEFAULT_THEME_ID) ?? themes[0];
@@ -72,11 +77,12 @@ function applyThemeVars(themeId: string) {
 
   // `useAppearance` writes `data-appearance` on mount even when the value does
   // not change, and the observer fires for each write.
-  const key = `${themeId}:${isDark}:${forcedColors}:${refractionId}`;
+  const adjustment = getAdjustmentMode();
+  const key = `${themeId}:${isDark}:${forcedColors}:${refractionId}:${adjustment}`;
   if (key === appliedKey) return;
   appliedKey = key;
 
-  const merged = { ...floor, ...tokens };
+  const merged = { ...floor, ...tokens, ...adjustmentTokens(theme, adjustment, isDark) };
 
   // `--mtx-primary-*` / `--mtx-base-*` are a documented escape hatch for app
   // code, but only the customize page ran the derive maps that produce them —
@@ -94,7 +100,7 @@ function applyThemeVars(themeId: string) {
 
   if (refractionId) {
     const blurVar = TOKEN_MAP['surface.blur'];
-    if (blurVar && resolved[blurVar]) {
+    if (blurVar && resolved[blurVar] && resolved[blurVar] !== 'none') {
       resolved[blurVar] += ` url(#${refractionId})`;
     }
   }
@@ -124,12 +130,11 @@ function startWatching() {
   });
   const mql = window.matchMedia('(prefers-color-scheme: dark)');
   mql.addEventListener('change', reapply);
-  const forcedMql = window.matchMedia('(forced-colors: active)');
-  forcedMql.addEventListener('change', reapply);
+  const stopAdjustments = subscribeAdjustmentMode(reapply);
   stopWatching = () => {
     observer.disconnect();
     mql.removeEventListener('change', reapply);
-    forcedMql.removeEventListener('change', reapply);
+    stopAdjustments();
   };
 }
 
