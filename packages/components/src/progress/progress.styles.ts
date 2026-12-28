@@ -55,7 +55,7 @@ export const styles = stylex.create({
     position: 'relative',
     height: '6px',
     width: '100%',
-    backgroundColor: colors.bgMuted,
+    backgroundColor: `var(${hooks.progressBg}, ${String(colors.bgMuted)})`,
     // Theme-driven hooks — themes set --mtx-progress-* on :root[data-theme="..."].
     backgroundImage: `var(${hooks.progressImage}, none)`,
     boxShadow: `var(${hooks.progressShadow}, none)`,

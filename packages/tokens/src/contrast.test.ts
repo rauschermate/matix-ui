@@ -109,6 +109,18 @@ describe('Liquid Glass contrast over the worst backdrop', () => {
         expect(contrast(soft, solidSheet), 'soft on the sheet').toBeGreaterThanOrEqual(1.3);
       });
 
+      it(`${name}, ${mode}: tracks stand out and an inactive pill tab has 4.5:1`, () => {
+        const ink = parse(hook(mode, '--mtx-progress-bg'));
+        expect(contrast(over(ink, sheet), sheet), 'track').toBeGreaterThanOrEqual(1.15);
+
+        const fill = hook(mode, '--mtx-tabs-pill-list-image').match(/rgba\([^)]*\)/)![0];
+        const trough = over(parse(fill), over(parse(tokens['surface.bgSubtle']), sheet));
+        expect(
+          contrast(parse(tokens['colors.fgMuted']), trough),
+          'inactive tab',
+        ).toBeGreaterThanOrEqual(4.5);
+      });
+
       it(`${name}, ${mode}: an unchecked control has a 3:1 boundary`, () => {
         // Checkbox and Radio paint bgBase under the border.
         const border = over(
@@ -145,6 +157,14 @@ describe('Liquid Glass accessibility adjustments', () => {
         }
       });
     }
+
+    it(`${mode}: Progress and Skeleton have the ink of the Slider track`, () => {
+      for (const from of [theme.hooks!, theme.moreContrast!.hooks]) {
+        const slider = hook(mode, '--mtx-slider-track-bg', from);
+        expect(hook(mode, '--mtx-progress-bg', from)).toBe(slider);
+        expect(hook(mode, '--mtx-skeleton-bg', from)).toBe(slider);
+      }
+    });
 
     it(`moreContrast, ${mode}: text has 7:1, solid buttons 4.5:1, borders 3:1`, () => {
       const { tokens, hooks } = theme.moreContrast!;

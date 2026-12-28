@@ -102,6 +102,8 @@
   --mtx-panel-bg-nested: transparent;
   --mtx-switch-thumb-bg: #ffffff;
   --mtx-slider-track-bg: rgba(0, 0, 0, 0.085);
+  --mtx-progress-bg: rgba(0, 0, 0, 0.085);
+  --mtx-skeleton-bg: rgba(0, 0, 0, 0.085);
   --mtx-slider-track-size: 6px;
   --mtx-slider-thumb-bg: #ffffff;
   --mtx-slider-thumb-border-width: 0;
@@ -118,8 +120,8 @@
     inset 0 -4px 4px -2px rgba(255, 255, 255, 0.7), 0 6px 10px rgba(0, 0, 0, 0.08);
   --mtx-tabs-pill-radius: 9999px;
   --mtx-tabs-pill-list-backdrop: blur(10px) saturate(1.25);
-  --mtx-tabs-pill-list-image: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.03));
-  --mtx-tabs-pill-list-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --mtx-tabs-pill-list-image: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08));
+  --mtx-tabs-pill-list-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1);
   --mtx-tabs-pill-image: none;
   --mtx-tabs-pill-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.1), -0.5px 0 0 rgba(0, 0, 0, 0.1),
@@ -214,6 +216,8 @@
     --mtx-switch-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
     --mtx-switch-shadow-checked: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
     --mtx-slider-track-bg: rgba(255, 255, 255, 0.14);
+    --mtx-progress-bg: rgba(255, 255, 255, 0.14);
+    --mtx-skeleton-bg: rgba(255, 255, 255, 0.14);
     --mtx-slider-thumb-shadow: 0 0.5px 5px rgba(0, 0, 0, 0.35);
     --mtx-slider-thumb-shadow-active:
       inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 4px 4px -2px rgba(255, 255, 255, 0.25),
@@ -311,6 +315,8 @@
   --mtx-switch-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   --mtx-switch-shadow-checked: inset 0 0 0 0.5px rgba(255, 255, 255, 0.14);
   --mtx-slider-track-bg: rgba(255, 255, 255, 0.14);
+  --mtx-progress-bg: rgba(255, 255, 255, 0.14);
+  --mtx-skeleton-bg: rgba(255, 255, 255, 0.14);
   --mtx-slider-thumb-shadow: 0 0.5px 5px rgba(0, 0, 0, 0.35);
   --mtx-slider-thumb-shadow-active:
     inset 0 0 0 1px rgba(255, 255, 255, 0.3), inset 0 4px 4px -2px rgba(255, 255, 255, 0.25),
@@ -421,13 +427,15 @@
   --mtx-switch-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.54);
   --mtx-switch-shadow-checked: inset 0 0 0 0.5px rgba(0, 0, 0, 0.06);
   --mtx-slider-track-bg: rgba(0, 0, 0, 0.085);
+  --mtx-progress-bg: rgba(0, 0, 0, 0.085);
+  --mtx-skeleton-bg: rgba(0, 0, 0, 0.085);
   --mtx-slider-thumb-shadow: 0 0.5px 6px rgba(0, 0, 0, 0.14);
   --mtx-slider-thumb-shadow-active:
     inset 0 0 0 1px rgba(0, 0, 0, 0.2), inset 1px 0 0 rgba(0, 0, 0, 0.18),
     inset -1px 0 0 rgba(0, 0, 0, 0.18), inset 0 4px 4px -2px rgba(255, 255, 255, 0.7),
     inset 0 -4px 4px -2px rgba(255, 255, 255, 0.7), 0 6px 10px rgba(0, 0, 0, 0.08);
-  --mtx-tabs-pill-list-image: linear-gradient(180deg, rgba(0, 0, 0, 0.03), rgba(0, 0, 0, 0.03));
-  --mtx-tabs-pill-list-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.05);
+  --mtx-tabs-pill-list-image: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.08));
+  --mtx-tabs-pill-list-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.1);
   --mtx-tabs-pill-image: none;
   --mtx-tabs-pill-shadow:
     0 0 0 0.5px rgba(0, 0, 0, 0.055), 0.5px 0 0 rgba(0, 0, 0, 0.1), -0.5px 0 0 rgba(0, 0, 0, 0.1),
@@ -639,6 +647,8 @@
     --mtx-glass-tint: #0060cc;
     --mtx-btn-solid-image: none;
     --mtx-slider-track-bg: rgba(0, 0, 0, 0.3);
+    --mtx-progress-bg: rgba(0, 0, 0, 0.3);
+    --mtx-skeleton-bg: rgba(0, 0, 0, 0.3);
   }
 
   @media (prefers-color-scheme: dark) {
@@ -684,6 +694,8 @@
       --mtx-btn-soft-shadow-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
       --mtx-glass-tint: #006ce6;
       --mtx-slider-track-bg: rgba(255, 255, 255, 0.35);
+      --mtx-progress-bg: rgba(255, 255, 255, 0.35);
+      --mtx-skeleton-bg: rgba(255, 255, 255, 0.35);
     }
   }
 
@@ -732,6 +744,8 @@
     --mtx-btn-soft-shadow-hover: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
     --mtx-glass-tint: #006ce6;
     --mtx-slider-track-bg: rgba(255, 255, 255, 0.35);
+    --mtx-progress-bg: rgba(255, 255, 255, 0.35);
+    --mtx-skeleton-bg: rgba(255, 255, 255, 0.35);
   }
 
   .light [data-theme='liquid-glass'],
@@ -771,5 +785,7 @@
     --mtx-btn-soft-shadow-hover: inset 0 0 0 1px rgba(0, 0, 0, 0.6);
     --mtx-glass-tint: #0060cc;
     --mtx-slider-track-bg: rgba(0, 0, 0, 0.3);
+    --mtx-progress-bg: rgba(0, 0, 0, 0.3);
+    --mtx-skeleton-bg: rgba(0, 0, 0, 0.3);
   }
 }

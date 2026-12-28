@@ -130,8 +130,10 @@ export const hooks: {
   tabsPillRadius: string;
   tabsPillShadow: string;
   progressBackdropFilter: string;
+  progressBg: string;
   progressImage: string;
   progressShadow: string;
+  skeletonBg: string;
   overlayBackdropFilter: string;
   colorScheme: string;
 } = stylex.defineConsts({
@@ -262,8 +264,11 @@ export const hooks: {
   tabsPillShadow: '--mtx-tabs-pill-shadow',
   // ── Progress ──
   progressBackdropFilter: '--mtx-progress-backdrop-filter',
+  progressBg: '--mtx-progress-bg',
   progressImage: '--mtx-progress-image',
   progressShadow: '--mtx-progress-shadow',
+  // ── Skeleton ──
+  skeletonBg: '--mtx-skeleton-bg',
   // ── Modal backdrop (Dialog, AlertDialog, Drawer) ──
   overlayBackdropFilter: '--mtx-overlay-backdrop-filter',
   // ── Forced appearance (`light` or `dark`), set by appearance.css ──

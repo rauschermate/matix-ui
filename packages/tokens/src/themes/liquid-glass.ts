@@ -74,6 +74,13 @@ const DARK_PRIMARY_TEXT = 'color-mix(in srgb, var(--mtx-glass-tint) 60%, #ffffff
 const tintedFill = (percent: number) =>
   `color-mix(in srgb, var(--mtx-glass-tint) ${percent}%, var(--mtx-glass-sheet))`;
 
+/** A translucent ink, so the track shows on any sheet. An opaque gray can equal the sheet. */
+const track = (ink: string) => ({
+  '--mtx-slider-track-bg': ink,
+  '--mtx-progress-bg': ink,
+  '--mtx-skeleton-bg': ink,
+});
+
 const lightOutlineImage = (alpha: number) => {
   const gray = (level: number) => `rgba(${level}, ${level}, ${level}, ${alpha})`;
   return `linear-gradient(180deg, ${gray(246)} 0%, ${gray(241)} 9%, ${gray(237)} 24%, ${gray(237)} 36%, ${gray(242)} 55%, ${gray(244)} 100%)`;
@@ -114,7 +121,7 @@ const baseHooks: Record<string, string> = {
   '--mtx-panel-backdrop-filter': 'var(--mtx-field-backdrop-filter)',
   '--mtx-panel-bg-nested': 'transparent',
   '--mtx-switch-thumb-bg': '#ffffff',
-  '--mtx-slider-track-bg': black(0.085),
+  ...track(black(0.085)),
   '--mtx-slider-track-size': '6px',
   '--mtx-slider-thumb-bg': '#ffffff',
   '--mtx-slider-thumb-border-width': '0',
@@ -138,8 +145,8 @@ const baseHooks: Record<string, string> = {
   // The trough of the pill tabs stays flat, so it reads as BEHIND the raised pill.
   '--mtx-tabs-pill-radius': '9999px',
   '--mtx-tabs-pill-list-backdrop': 'blur(10px) saturate(1.25)',
-  '--mtx-tabs-pill-list-image': `linear-gradient(180deg, ${black(0.03)}, ${black(0.03)})`,
-  '--mtx-tabs-pill-list-shadow': `inset 0 0 0 0.5px ${black(0.05)}`,
+  '--mtx-tabs-pill-list-image': `linear-gradient(180deg, ${black(0.08)}, ${black(0.08)})`,
+  '--mtx-tabs-pill-list-shadow': `inset 0 0 0 0.5px ${black(0.1)}`,
   '--mtx-tabs-pill-image': 'none',
   '--mtx-tabs-pill-shadow': layers(
     edge(black(0.055)),
@@ -196,7 +203,7 @@ const darkHooks: Record<string, string> = {
   '--mtx-check-border-color': white(0.5),
   '--mtx-switch-shadow': `inset 0 0 0 1px ${white(0.5)}`,
   '--mtx-switch-shadow-checked': `inset 0 0 0 0.5px ${white(0.14)}`,
-  '--mtx-slider-track-bg': white(0.14),
+  ...track(white(0.14)),
   '--mtx-slider-thumb-shadow': `0 0.5px 5px ${black(0.35)}`,
   '--mtx-slider-thumb-shadow-active': layers(
     `inset 0 0 0 1px ${white(0.3)}`,
@@ -380,13 +387,13 @@ export const liquidGlassTheme: ThemeDefinition = {
         '--mtx-glass-tint': MORE_CONTRAST_PRIMARY.light,
         // A flat fill: the lighter body of the glass button lowers the contrast.
         '--mtx-btn-solid-image': 'none',
-        '--mtx-slider-track-bg': black(0.3),
+        ...track(black(0.3)),
       },
       dark: {
         ...solidHooks.dark,
         ...strongEdges(white(0.6)),
         '--mtx-glass-tint': MORE_CONTRAST_PRIMARY.dark,
-        '--mtx-slider-track-bg': white(0.35),
+        ...track(white(0.35)),
       },
     },
   },
