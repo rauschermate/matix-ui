@@ -199,6 +199,18 @@ for (const packageName of packageNames) {
     );
   }
 
+  // The package build does not resolve `[hooks.x]` as a property name, so the
+  // rule sets a hashed name that nothing reads. Use the literal `--mtx-*` name.
+  const readVariables = cssVariableReferences(css);
+  const deadVariables = [...ownCss.matchAll(/^.*\{(--x[0-9a-z]+):[^}]*\}/gm)]
+    .filter(([, variable]) => !readVariables.has(variable))
+    .map(([rule]) => rule);
+  assert.deepEqual(
+    packageName === 'tokens' ? [] : deadVariables,
+    [],
+    `${manifest.name} CSS sets StyleX variables that no rule reads`,
+  );
+
   const definedVariables = cssVariableDefinitions(css);
   const undefinedVariables = [...cssVariableReferences(css)].filter(
     (variable) => !definedVariables.has(variable),

@@ -65,6 +65,7 @@ export const styles = stylex.create({
       ':focus': colors.destructive,
       ':hover': colors.destructive,
     },
-    [hooks.fieldRing]: colors.destructive,
+    // A literal name: the package build does not resolve `[hooks.fieldRing]` as a property.
+    '--mtx-field-ring': colors.destructive,
   },
 });

@@ -116,7 +116,8 @@ export const styles = stylex.create({
       default: `var(${hooks.fieldShadow}, none)`,
       ':has(:focus-visible)': `0 0 0 2px ${String(colors.bgBase)}, 0 0 0 4px var(${hooks.fieldRing}, ${String(colors.borderFocus)})`,
     },
-    [hooks.fieldRing]: {
+    // A literal name: the package build does not resolve `[hooks.fieldRing]` as a property.
+    '--mtx-field-ring': {
       default: null,
       ':has([aria-invalid="true"])': colors.destructive,
     },
@@ -185,6 +186,6 @@ export const styles = stylex.create({
       ':focus': colors.destructive,
       ':hover': colors.destructive,
     },
-    [hooks.fieldRing]: colors.destructive,
+    '--mtx-field-ring': colors.destructive,
   },
 });
