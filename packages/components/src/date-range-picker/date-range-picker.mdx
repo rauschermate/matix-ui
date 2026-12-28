@@ -25,6 +25,10 @@ Pass `minDate` and `maxDate` to limit selection to a window. Dates outside the r
 <DateRangePicker minDate={minDate} maxDate={maxDate} />
 ```
 
+## Next.js Cache Components
+
+With `cacheComponents: true`, Next.js does not prerender a component that reads the clock. The closed picker does not read it. If you pass `minDate={new Date()}` or `maxDate={new Date()}`, put `Suspense` around the component that creates the date.
+
 ## API Reference
 
 | Prop              | Type                                            | Default                    | Description                                                                                                               |

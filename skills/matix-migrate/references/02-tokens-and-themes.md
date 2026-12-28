@@ -263,8 +263,173 @@ import * as stylex from '@stylexjs/stylex';
 ```
 
 Put it on `<html>`: the token tuple overrides `seeds`. Both halves are required: the stylesheet sets the `--mtx-*` hooks, the token tuple sets
-the StyleX variables. Import the `.theme` module by its exact path. Liquid Glass needs
-`backdrop-filter`; it degrades to a flat surface where that is missing.
+the StyleX variables. Import the `.theme` module by its exact path. Liquid Glass also needs a
+backdrop and a veil in the page: see the next section.
+
+### Liquid Glass
+
+Liquid Glass copies the macOS controls: capsule buttons and frosted surfaces. It is experimental. Use it for an app with a photo or a colorful background. On a plain page the glass has nothing to blur, so it looks flat and gray. For dense data or long text, use Swiss or Modern.
+
+#### The backdrop and the veil
+
+The theme styles the components, not the page. The page needs two fixed layers behind the content:
+
+- **The backdrop** is your photo or gradient. The glass blurs it.
+- **The veil** covers the backdrop with 80% of the page color. Without it, text and ghost controls that sit directly on the photo are hard to read.
+
+The veil is a layer behind the content, not a wrapper around it. A `backdrop-filter` on an ancestor hides the photo from the glass inside it.
+
+```tsx
+// app/layout.tsx
+import '@matixui/components/globals.css';
+import '@matixui/tokens/themes/liquid-glass.css';
+import '@matixui/tokens/appearance.css';
+import './globals.css'; // your StyleX stylesheet, with @stylex;
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+import { fontFamily, fontSize, lineHeight } from '@matixui/tokens/typography.stylex';
+import { liquidGlassTokens } from '@matixui/tokens/themes/liquid-glass.theme';
+
+const SOLID = '@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)';
+
+const styles = stylex.create({
+  body: {
+    margin: 0,
+    // Keeps the two layers with a negative z-index above the page background.
+    isolation: 'isolate',
+    backgroundColor: colors.bgBase,
+    color: colors.fgBase,
+    fontFamily: fontFamily.sans,
+    fontSize: fontSize.base,
+    lineHeight: lineHeight.normal,
+  },
+  layer: { position: 'fixed', inset: 0, pointerEvents: 'none' },
+  backdrop: {
+    zIndex: -2,
+    backgroundImage: 'url(/backdrop.jpg)',
+    backgroundPosition: 'center',
+    backgroundSize: 'cover',
+  },
+  veil: {
+    zIndex: -1,
+    backgroundColor: {
+      default: `color-mix(in srgb, ${colors.bgBase} 80%, transparent)`,
+      [SOLID]: colors.bgBase,
+    },
+    backdropFilter: { default: 'blur(12px)', [SOLID]: 'none' },
+  },
+});
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" data-theme="liquid-glass" {...stylex.props(...liquidGlassTokens)}>
+      <body {...stylex.props(styles.body)}>
+        <div aria-hidden="true" {...stylex.props(styles.layer, styles.backdrop)} />
+        <div aria-hidden="true" {...stylex.props(styles.layer, styles.veil)} />
+        {children}
+      </body>
+    </html>
+  );
+}
+```
+
+The veil keeps normal photos legible. If your photo is almost black in light mode or almost white in dark mode, raise 80% to 90%, or put the text on a surface.
+
+#### What must sit on a surface
+
+A Card, Sidebar, Dialog, Drawer, or Popover is a surface: its fill keeps text legible over all photos. With the veil, page titles, body text, ghost and link buttons, line tabs, and a ghost Card can sit directly on the page. Without the veil, put all of them on a surface. A ghost Card has no fill, so it does not help.
+
+#### Surfaces inside surfaces
+
+Use one layer of glass. A blur inside a blurred surface sees only its parent, so it costs GPU time and shows nothing. matix turns off the blur of the controls, Cards, and Tables inside a surface. Do not add your own `backdropFilter` there.
+
+A Table in a Card has its own border. For a Table that fills the Card, remove the border with `contained={false}`:
+
+```tsx
+import { Card } from '@matixui/components/card';
+import { Table } from '@matixui/components/table';
+
+export function DevicesCard() {
+  return (
+    <Card>
+      <Card.Header>
+        <Card.Title>Devices</Card.Title>
+      </Card.Header>
+      <Table contained={false}>
+        <Table.Head>
+          <Table.Row>
+            <Table.Header>Name</Table.Header>
+            <Table.Header>Room</Table.Header>
+          </Table.Row>
+        </Table.Head>
+        <Table.Body>
+          <Table.Row>
+            <Table.Cell>Lamp</Table.Cell>
+            <Table.Cell>Hall</Table.Cell>
+          </Table.Row>
+        </Table.Body>
+      </Table>
+    </Card>
+  );
+}
+```
+
+#### Change the tint
+
+The tint has two parts. `--mtx-glass-tint` colors the rim of the solid button, and `colors.primary` colors its fill. Set the tint once, and point the primary tokens at it:
+
+```css
+/* app/tint.css, imported in the root layout after the theme stylesheet */
+:root:root[data-theme='liquid-glass'] {
+  --mtx-glass-tint: #7c3aed;
+}
+```
+
+```tsx
+import * as stylex from '@stylexjs/stylex';
+import { colors } from '@matixui/tokens/colors.stylex';
+
+const HC = '@media (forced-colors: active)';
+const TINT = 'var(--mtx-glass-tint)';
+
+// <body {...stylex.props(styles.body, styles.tint)}>
+const styles = stylex.create({
+  tint: {
+    [colors.primary]: { default: TINT, [HC]: 'Highlight' },
+    [colors.primaryHover]: {
+      default: `color-mix(in oklab, ${TINT} 90%, white)`,
+      [HC]: 'Highlight',
+    },
+    [colors.primaryActive]: {
+      default: `color-mix(in oklab, ${TINT} 90%, black)`,
+      [HC]: 'Highlight',
+    },
+  },
+});
+```
+
+- The doubled `:root` lets the rule win over the dark rule of the theme.
+- Do not use `createTheme(colors, …)` on `<body>` for this. It resets each color that you do not list to the Swiss default.
+- Pick a tint with 4.5:1 contrast against white. Your tint also replaces the darker blue that the theme uses for `prefers-contrast: more`.
+
+#### Accessibility settings
+
+The theme reads two media queries, and you need no code for the components:
+
+| Setting                                | What changes                                                                                                |
+| -------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `prefers-reduced-transparency: reduce` | Surfaces and fields are solid, with no blur                                                                 |
+| `prefers-contrast: more`               | The same, with visible borders, stronger muted text, and a darker primary, so white text has 4.5:1 contrast |
+
+Your own layers must do the same. The `SOLID` query in the layout does this for the veil.
+
+White text on the default macOS blue has about 3.5:1 to 4.2:1 contrast, below the 4.5:1 of WCAG AA. If your app must meet AA without a user setting, use a darker tint.
+
+#### Browser support
+
+- `backdrop-filter` works in all current browsers. Without it, the surfaces stay translucent and lose only the blur.
+- `prefers-reduced-transparency` works in Chrome and Edge 118 and up. Safari does not support it, and Firefox has it off by default. In those browsers, only `prefers-contrast: more` makes the surfaces solid.
+- The slider thumb bends the track only in Chromium.
 
 ## Path C — configure Swiss
 
