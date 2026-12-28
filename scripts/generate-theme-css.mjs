@@ -56,8 +56,31 @@ const BANNER = `/**
  * Button, Field, Switch, Slider and Progress actually read.
  *
  * The dark hooks follow the OS, and \`class="dark"\` / \`class="light"\` or
- * \`data-appearance\` override it, the same as @matixui/tokens/appearance.css.
+ * \`data-appearance\` override it, the same as @matixui/tokens/appearance.css.%ADJUSTMENTS%
  */`;
+
+const ADJUSTMENT_NOTE = `
+ *
+ * The last blocks follow \`prefers-reduced-transparency\` and \`prefers-contrast\`.`;
+
+/**
+ * The accessibility media queries, in the order the theme type declares them.
+ * They exclude each other and forced colors, so no two of them set one variable
+ * at the same time: StyleX sorts equal at-rules by name, not by source order.
+ */
+const ADJUSTMENTS = [
+  {
+    key: 'reducedTransparency',
+    constant: 'LESS_TRANSPARENCY',
+    media:
+      '(prefers-reduced-transparency: reduce) and (not (prefers-contrast: more)) and (forced-colors: none)',
+  },
+  {
+    key: 'moreContrast',
+    constant: 'MORE_CONTRAST',
+    media: '(prefers-contrast: more) and (forced-colors: none)',
+  },
+];
 
 /** Wrap a long declaration across lines at top-level commas, for readability. */
 function formatDeclaration(prop, value, indent = '  ') {
@@ -95,7 +118,8 @@ function render(theme, sourceFile, exportName) {
   const banner = BANNER.replace('%SOURCE%', sourceFile)
     .replaceAll('%NAME%', theme.name)
     .replaceAll('%ID%', theme.id)
-    .replace('%EXPORT%', exportName);
+    .replace('%EXPORT%', exportName)
+    .replace('%ADJUSTMENTS%', ADJUSTMENTS.some(({ key }) => theme[key]) ? ADJUSTMENT_NOTE : '');
 
   const themeSelector = `[data-theme='${theme.id}']`;
   const parts = [banner, '', block(themeSelector, theme.hooks.base)];
@@ -119,7 +143,46 @@ function render(theme, sourceFile, exportName) {
     );
   }
 
+  for (const { key, media } of ADJUSTMENTS) {
+    if (!theme[key]) continue;
+    parts.push('', `@media ${media} {\n${renderAdjustment(theme, theme[key].hooks)}\n}`);
+  }
+
   return `${parts.join('\n')}\n`;
+}
+
+/**
+ * The hook blocks inside an accessibility media query. They repeat the
+ * appearance selectors, because a bare theme selector loses to the
+ * `.dark` / `.light` rules outside the query.
+ */
+function renderAdjustment(theme, adjustment) {
+  const adjustedDark = adjustment.dark ?? {};
+  const base = { ...adjustment.base };
+  for (const prop of Object.keys(adjustedDark)) base[prop] ??= theme.hooks.base[prop];
+
+  for (const [prop, value] of Object.entries(base)) {
+    if (value === undefined || theme.hooks.base[prop] === undefined) {
+      throw new Error(`${theme.id}: no base value for ${prop}.`);
+    }
+  }
+
+  const marked = Object.keys(base).filter(
+    (prop) => prop in adjustedDark || prop in (theme.hooks.dark ?? {}),
+  );
+  const light = Object.fromEntries(marked.map((prop) => [prop, base[prop]]));
+  const dark = Object.fromEntries(marked.map((prop) => [prop, adjustedDark[prop] ?? base[prop]]));
+
+  const themeSelector = `[data-theme='${theme.id}']`;
+  const blocks = [block(themeSelector, base)];
+  if (marked.length > 0) {
+    blocks.push(
+      `@media (prefers-color-scheme: dark) {\n${block(themeSelector, dark)}\n}`,
+      block(appearanceSelector(theme.id, APPEARANCES.dark), dark),
+      block(appearanceSelector(theme.id, APPEARANCES.light), light),
+    );
+  }
+  return blocks.join('\n\n');
 }
 
 /** The same markers as `@matixui/tokens/appearance.css`. */
@@ -201,6 +264,14 @@ function renderTheme(theme, moduleName) {
     (byGroup[key.slice(0, dot)] ??= []).push(key.slice(dot + 1));
   }
 
+  const adjustments = ADJUSTMENTS.filter(({ key }) => theme[key]);
+  for (const { key } of adjustments) {
+    const { tokens } = theme[key];
+    for (const token of [...Object.keys(tokens.light), ...Object.keys(tokens.dark)]) {
+      if (!keys.includes(token)) throw new Error(`${theme.id}: ${key} sets ${token} alone.`);
+    }
+  }
+
   const used = Object.keys(byGroup).sort();
   if (used.length === 0) return null;
 
@@ -217,6 +288,19 @@ function renderTheme(theme, moduleName) {
         const branches = [`default: ${quote(l)}`];
         if (l !== d) branches.push(`[DARK]: ${quote(d)}`);
         if (hc) branches.push(`[HC]: ${quote(hc)}`);
+        for (const { key: adjustment, constant } of adjustments) {
+          const { tokens } = theme[adjustment];
+          if (!(key in tokens.light) && !(key in tokens.dark)) continue;
+          const al = tokens.light[key] ?? l;
+          const ad = tokens.dark[key] ?? d;
+          // appearance.css forces light and dark from the DARK branches, so a
+          // token with one outside the query needs one inside it too.
+          branches.push(
+            l === d && al === ad
+              ? `[${constant}]: ${quote(al)}`
+              : `[${constant}]: { default: ${quote(al)}, [DARK]: ${quote(ad)} }`,
+          );
+        }
         const value = branches.length === 1 ? quote(l) : `{ ${branches.join(', ')} }`;
         return `  ${quote(prop)}: ${value},`;
       })
@@ -278,7 +362,9 @@ import type { Theme } from '@stylexjs/stylex';
 ${imports}
 
 const DARK = '@media (prefers-color-scheme: dark)';
-const HC = '@media (forced-colors: active)';
+const HC = '@media (forced-colors: active)';${adjustments
+    .map(({ constant, media }) => `\nconst ${constant} = '@media ${media}';`)
+    .join('')}
 
 ${themes.map((t) => t.code).join('\n\n')}
 

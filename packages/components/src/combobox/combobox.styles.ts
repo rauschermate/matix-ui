@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
@@ -135,7 +136,7 @@ export const styles = stylex.create({
 
   itemSelected: {
     fontWeight: fontWeight.medium,
-    color: colors.primary,
+    color: `var(${hooks.primaryText}, ${String(colors.primary)})`,
   },
 
   itemDisabled: {

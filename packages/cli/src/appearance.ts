@@ -1,7 +1,7 @@
 import postcss from 'postcss';
 
 const DARK_MEDIA = '(prefers-color-scheme: dark)';
-const FORCED_COLORS = /forced-colors/;
+const FORCED_COLORS = /forced-colors:\s*active/;
 
 const APPEARANCES = {
   dark: { cls: 'dark', attr: "[data-appearance='dark']" },

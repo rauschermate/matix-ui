@@ -396,8 +396,9 @@ theme can set them in a stylesheet scoped to `[data-theme='<id>']`. The full man
 | `--mtx-btn-shadow`, `--mtx-btn-shadow-hover`, `--mtx-btn-image`                                                                                                                        | button elevation and gradient                                                                          |
 | `--mtx-btn-radius`                                                                                                                                                                     | the corner radius of Button and IconButton, without the `link` variant                                 |
 | `--mtx-field-border-color`, `--mtx-field-border-width`, `--mtx-field-ring`, `--mtx-field-shadow`                                                                                       | inputs, textareas, the unchecked Checkbox box and the unselected Radio ring                            |
+| `--mtx-check-border-color`                                                                                                                                                             | the unchecked Checkbox box and Radio ring. Falls back to the field border color                        |
 | `--mtx-field-bg`                                                                                                                                                                       | the fill of Input, Textarea, and PromptInput                                                           |
-| `--mtx-switch-image-checked`, `--mtx-switch-shadow`, `--mtx-switch-thumb-bg`                                                                                                           | switch                                                                                                 |
+| `--mtx-switch-image-checked`, `--mtx-switch-shadow`, `--mtx-switch-shadow-checked`, `--mtx-switch-thumb-bg`                                                                            | switch                                                                                                 |
 | `--mtx-slider-track-image`, `--mtx-slider-thumb-shadow`                                                                                                                                | slider                                                                                                 |
 | `--mtx-slider-track-bg`, `--mtx-slider-track-size`, `--mtx-slider-thumb-bg`, `--mtx-slider-thumb-border-width`, `--mtx-slider-thumb-width`, `--mtx-slider-thumb-height`                | slider track and thumb geometry and fill                                                               |
 | `--mtx-slider-thumb-bg-active`, `--mtx-slider-thumb-shadow-active`, `--mtx-slider-thumb-width-active`, `--mtx-slider-thumb-height-active`, `--mtx-slider-thumb-backdrop-filter-active` | the slider thumb while the user drags it                                                               |
@@ -405,6 +406,7 @@ theme can set them in a stylesheet scoped to `[data-theme='<id>']`. The full man
 | `--mtx-tabs-pill-list-image`, `--mtx-tabs-pill-list-shadow`, `--mtx-tabs-pill-list-backdrop`                                                                                           | the `pill` tabs trough                                                                                 |
 | `--mtx-tabs-pill-image`, `--mtx-tabs-pill-shadow`, `--mtx-tabs-pill-radius`                                                                                                            | the selected `pill` tab                                                                                |
 | `--mtx-overlay-backdrop-filter`                                                                                                                                                        | Dialog, AlertDialog, Drawer backdrop blur                                                              |
+| `--mtx-primary-text`                                                                                                                                                                   | the primary color as text: selected Select or Combobox option, today in Calendar, PreviewCard link     |
 | `--mtx-color-scheme`                                                                                                                                                                   | `light` or `dark`. `appearance.css` sets it with the marker. CodeBlock reads it for its `color-scheme` |
 
 Set `--mtx-overlay-backdrop-filter` (for example `blur(4px)`) on `:root` to blur the page
@@ -427,6 +429,12 @@ import * as stylex from '@stylexjs/stylex';
 Replace `liquid-glass`/`liquidGlassTokens` with `modern`/`modernTokens`,
 `skeuomorphic`/`skeuomorphicTokens`, or `claymorphic`/`claymorphicTokens`. Import the `.theme` module directly, never through a
 barrel.
+
+Liquid Glass follows two accessibility settings of the OS. With
+`prefers-reduced-transparency: reduce`, surfaces and fields are solid and have no blur. With
+`prefers-contrast: more`, they are solid, control borders are visible, the primary color is
+darker, and muted text is stronger. The app needs no code for this. An override of
+`colors.primary` or `--mtx-glass-tint` in the app also replaces the darker primary.
 
 - **High contrast**: spread `highContrastTokens` from `@matixui/tokens/themes/high-contrast`
   (colors, surfaces and chart series, light-only, 7:1 text) when the user asks for more

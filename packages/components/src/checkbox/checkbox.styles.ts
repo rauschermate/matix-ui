@@ -31,9 +31,9 @@ export const styles = stylex.create({
     borderStyle: 'solid',
     // Same hook the Input and Textarea border reads, so a theme that restyles
     // field edges moves this boundary with them instead of leaving it behind
-    // on the raw token.
+    // on the raw token. A theme can also set this boundary alone.
     borderColor: {
-      default: `var(${hooks.fieldBorderColor}, ${String(colors.border)})`,
+      default: `var(${hooks.checkBorderColor}, var(${hooks.fieldBorderColor}, ${String(colors.border)}))`,
     },
     borderRadius: radii.sm,
     backgroundColor: {
