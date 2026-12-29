@@ -34,6 +34,8 @@ Pass an array for a slider with two thumbs. `getAriaLabel` names each thumb.
 ## Controlled
 
 `onValueChange` gives a number for a number value, so a state setter fits.
+It gives an array for an array value. If you set no `value` and no `defaultValue`,
+the type is `number | readonly number[]`, and the slider gives a number.
 
 ```tsx
 import { useState } from 'react';
@@ -81,19 +83,19 @@ const custom = stylex.create({
 
 ## API Reference
 
-| Prop               | Type                                                               | Default        | Description                                                                               |
-| ------------------ | ------------------------------------------------------------------ | -------------- | ----------------------------------------------------------------------------------------- |
-| `defaultValue`     | `number \| readonly number[]`                                      | —              | Initial value (uncontrolled)                                                              |
-| `value`            | `number \| readonly number[]`                                      | —              | Controlled value                                                                          |
-| `onValueChange`    | `(value: number, details) => void`                                 | —              | Called when value changes. The value is an array if `value` or `defaultValue` is an array |
-| `min`              | `number`                                                           | `0`            | Minimum value                                                                             |
-| `max`              | `number`                                                           | `100`          | Maximum value                                                                             |
-| `step`             | `number`                                                           | `1`            | Step increment                                                                            |
-| `disabled`         | `boolean`                                                          | `false`        | Disable the slider                                                                        |
-| `orientation`      | `'horizontal' \| 'vertical'`                                       | `'horizontal'` | Slider orientation                                                                        |
-| `getAriaLabel`     | `(index: number) => string`                                        | —              | Name of each thumb, for a range slider                                                    |
-| `getAriaValueText` | `(formattedValue: string, value: number, index: number) => string` | —              | Spoken value of each thumb                                                                |
-| `sx`               | `StyleXStyles`                                                     | —              | StyleX style override                                                                     |
+| Prop               | Type                                                               | Default        | Description                                                                          |
+| ------------------ | ------------------------------------------------------------------ | -------------- | ------------------------------------------------------------------------------------ |
+| `defaultValue`     | `number \| readonly number[]`                                      | —              | Initial value (uncontrolled)                                                         |
+| `value`            | `number \| readonly number[]`                                      | —              | Controlled value                                                                     |
+| `onValueChange`    | `(value: number \| readonly number[], details) => void`            | —              | Called when value changes. The type narrows to the type of `value` or `defaultValue` |
+| `min`              | `number`                                                           | `0`            | Minimum value                                                                        |
+| `max`              | `number`                                                           | `100`          | Maximum value                                                                        |
+| `step`             | `number`                                                           | `1`            | Step increment                                                                       |
+| `disabled`         | `boolean`                                                          | `false`        | Disable the slider                                                                   |
+| `orientation`      | `'horizontal' \| 'vertical'`                                       | `'horizontal'` | Slider orientation                                                                   |
+| `getAriaLabel`     | `(index: number) => string`                                        | —              | Name of each thumb, for a range slider                                               |
+| `getAriaValueText` | `(formattedValue: string, value: number, index: number) => string` | —              | Spoken value of each thumb                                                           |
+| `sx`               | `StyleXStyles`                                                     | —              | StyleX style override                                                                |
 
 `aria-label`, `aria-labelledby`, `aria-describedby` and `aria-valuetext` go to each thumb. All other props are forwarded to the underlying Base UI Slider.
 
