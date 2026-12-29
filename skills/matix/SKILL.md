@@ -72,7 +72,8 @@ bundler), 4, and 6. Do § 5 only if the project has tests. The parts that break 
 - Style `<body>` with the tokens, so the font, the text color, and the background follow
   the theme and dark mode. New Next.js app: use `assets/layout.tsx` of this skill as the
   root layout. Existing app or Vite: add the body style as § 4 of the setup file shows,
-  and keep the rest of the layout.
+  and keep the rest of the layout. For Liquid Glass, the layout in the Liquid Glass section
+  of `../matix-migrate/references/02-tokens-and-themes.md` replaces the asset.
 
 ## 4. Prove that it works
 
