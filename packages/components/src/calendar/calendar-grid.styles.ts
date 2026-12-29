@@ -14,9 +14,20 @@ export const styles = stylex.create({
     flexDirection: 'column',
     gap: spacing['3'],
     padding: spacing['3'],
-    backgroundColor: `var(${hooks.panelBg}, ${String(colors.bgBase)})`,
-    backdropFilter: `var(${hooks.panelBackdropFilter}, none)`,
-    WebkitBackdropFilter: `var(${hooks.panelBackdropFilter}, none)`,
+    // Sidebar reads the panel hooks itself, so it cannot reset them for its content.
+    backgroundColor: {
+      default: `var(${hooks.panelBg}, ${String(colors.bgBase)})`,
+      [stylex.when.ancestor('[data-surface]')]:
+        `var(${hooks.panelBgNested}, ${String(colors.bgBase)})`,
+    },
+    backdropFilter: {
+      default: `var(${hooks.panelBackdropFilter}, none)`,
+      [stylex.when.ancestor('[data-surface]')]: 'none',
+    },
+    WebkitBackdropFilter: {
+      default: `var(${hooks.panelBackdropFilter}, none)`,
+      [stylex.when.ancestor('[data-surface]')]: 'none',
+    },
     borderRadius: radii.lg,
     fontSize: fontSize.sm,
     userSelect: 'none',

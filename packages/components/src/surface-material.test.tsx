@@ -113,6 +113,20 @@ describe('surface material', () => {
     }
   });
 
+  it('drops the fill and the blur of a Calendar inside a Sidebar', () => {
+    render(
+      <Sidebar.Root data-testid="sidebar">
+        <Calendar />
+      </Sidebar.Root>,
+    );
+    expect(screen.getByTestId('sidebar')).toHaveAttribute('data-surface');
+    const css = rulesFor(screen.getByRole('grid').parentElement!, rules.calendar);
+    expect(css).toMatch(
+      /\[data-surface\] \*\)[^{]*\{[^}]*background-color:var\(--mtx-panel-bg-nested,/,
+    );
+    expect(css).toMatch(/\[data-surface\] \*\)[^{]*\{[^}]*backdrop-filter:none/);
+  });
+
   it.each(['select', 'combobox', 'date', 'dateRange', 'number'])(
     'paints the %s trigger with the field hooks',
     (name) => {
