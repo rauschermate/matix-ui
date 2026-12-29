@@ -181,6 +181,24 @@ function composeTokens(
   return tokens;
 }
 
+/** The tokens that follow an adjusted color, such as the glass tint of a darker primary. */
+function derivedTokens(
+  theme: ThemeDefinition,
+  adjusted: Record<string, string>,
+  isDark: boolean,
+): Record<string, string> {
+  const tokens: Record<string, string> = {};
+  for (const control of theme.controls) {
+    if (control.type !== 'color') continue;
+    const seed = adjusted[control.token];
+    if (!seed) continue;
+    for (const [token, derive] of Object.entries(control.derive ?? {})) {
+      tokens[token] = derive(seed, isDark);
+    }
+  }
+  return tokens;
+}
+
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
 function getDefaultValues(theme: ThemeDefinition): Record<string, string | number | boolean> {
@@ -262,13 +280,14 @@ export function CustomizePage() {
 
   // Build preview style from theme tokens + preset + control overrides
   const adjustment = useAdjustmentMode();
-  const composedTokens = useMemo(
-    () => ({
+  const composedTokens = useMemo(() => {
+    const adjusted = adjustmentTokens(theme, adjustment, isDark);
+    return {
       ...composeTokens(theme, state, isDark),
-      ...adjustmentTokens(theme, adjustment, isDark),
-    }),
-    [theme, state, isDark, adjustment],
-  );
+      ...derivedTokens(theme, adjusted, isDark),
+      ...adjusted,
+    };
+  }, [theme, state, isDark, adjustment]);
 
   const previewStyle = useMemo(() => {
     // mirrorSurfacePins writes into the map, and the panel reads the original.
