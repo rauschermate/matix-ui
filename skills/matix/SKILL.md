@@ -72,7 +72,8 @@ bundler), 4, and 6. Do § 5 only if the project has tests. The parts that break 
 - Style `<body>` with the tokens, so the font, the text color, and the background follow
   the theme and dark mode. New Next.js app: use `assets/layout.tsx` of this skill as the
   root layout. Existing app or Vite: add the body style as § 4 of the setup file shows,
-  and keep the rest of the layout.
+  and keep the rest of the layout. For Liquid Glass, the layout in the Liquid Glass section
+  of `../matix-migrate/references/02-tokens-and-themes.md` replaces the asset.
 
 ## 4. Prove that it works
 
@@ -149,6 +150,8 @@ This app uses matix/ui. Use the `matix` skill for all UI work.
 6. Give icons `size="1em"`, so they follow the font size of the component.
 7. Themes, dark mode, and custom brand colors: read
    `../matix-migrate/references/02-tokens-and-themes.md`.
+   Liquid Glass needs a backdrop and a veil in the root layout, and the page header and
+   tabs in a Card: copy them from the Liquid Glass section there.
 8. Charts: `bun add @matixui/charts`, and import `@matixui/charts/globals.css`.
 9. Chat or agent screens: read `references/ai-chat.md` first. It has the code for the
    `useChat` mapping, the Markdown renderer, the model menu, and the file step. matix has no

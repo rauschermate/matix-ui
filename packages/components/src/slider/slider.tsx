@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef } from 'react';
+import { forwardRef, type ReactElement, type RefAttributes } from 'react';
 import { Slider as SliderPrimitive } from '@base-ui/react/slider';
 import * as stylex from '@stylexjs/stylex';
 import type { StyleXStyles } from '@stylexjs/stylex';
@@ -9,9 +9,11 @@ import { cx } from '../_utils/cx';
 
 // ── Types ──────────────────────────────────────────────────────────
 
-interface SliderProps
+type SliderValue = number | readonly number[];
+
+interface SliderProps<Value extends SliderValue = number>
   extends
-    Omit<SliderPrimitive.Root.Props, 'className'>,
+    Omit<SliderPrimitive.Root.Props<Value>, 'className'>,
     Pick<SliderPrimitive.Thumb.Props, 'getAriaLabel' | 'getAriaValueText'> {
   /** StyleX style override — always wins over internal styles */
   sx?: StyleXStyles;
@@ -19,7 +21,8 @@ interface SliderProps
 
 // ── Component ──────────────────────────────────────────────────────
 
-export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
+// `forwardRef` drops the type parameter that gives `onValueChange` a number or an array.
+export const Slider = forwardRef<HTMLDivElement, SliderProps<SliderValue>>(function Slider(
   {
     sx: overrideSx,
     // The accessible name belongs on the thumb's input, not the Root div.
@@ -81,4 +84,6 @@ export const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>
   );
-});
+}) as <Value extends SliderValue>(
+  props: SliderProps<Value> & RefAttributes<HTMLDivElement>,
+) => ReactElement;

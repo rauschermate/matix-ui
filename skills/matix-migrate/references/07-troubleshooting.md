@@ -201,5 +201,37 @@ alternative, or accept it and note it in the report.
 
 ## Liquid Glass looks flat
 
-`backdrop-filter` is unsupported or the `.css` half of the theme is not imported. It
-degrades to a solid surface by design.
+- The page has no backdrop, so the glass has nothing to blur. Add the backdrop and the
+  veil from `02-tokens-and-themes.md` § Liquid Glass.
+- The veil is too strong. Use 30%, and put the page text on a surface.
+- The `.css` half of the theme is not imported.
+- The user has `prefers-reduced-transparency: reduce` or `prefers-contrast: more`. The
+  surfaces are solid by design.
+
+## Liquid Glass text is hard to read over the photo
+
+The text is not on a surface. Put it in a Card, or use the 80% veil. See
+`02-tokens-and-themes.md` § Liquid Glass.
+
+## `next build` stops at a Calendar: `blocking-prerender-current-time-client`
+
+The message is "Next.js encountered the unstable value `new Date()` in a Client
+Component". `create-next-app` sets `cacheComponents: true`, and Next.js then prerenders
+no component that reads the clock. Calendar reads it to mark today. Put `<Suspense>`
+around the Calendar:
+
+```tsx
+import { Suspense } from 'react';
+import { Calendar } from '@matixui/components/calendar';
+
+export default function Page() {
+  return (
+    <Suspense>
+      <Calendar aria-label="Start date" />
+    </Suspense>
+  );
+}
+```
+
+A closed DatePicker or DateRangePicker does not render its Calendar, so it needs no
+`Suspense`. A `minDate={new Date()}` in your own component does.

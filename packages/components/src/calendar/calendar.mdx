@@ -43,6 +43,23 @@ Defaults to Sunday (`0`). Pass `weekStartsOn={1}` to start on Monday.
 <Calendar weekStartsOn={1} />
 ```
 
+## Next.js Cache Components
+
+Calendar reads the clock to mark today. With `cacheComponents: true`, the default of `create-next-app`, `next build` stops with `blocking-prerender-current-time-client`. Put `Suspense` around the Calendar:
+
+```tsx
+import { Suspense } from 'react';
+import { Calendar } from '@matixui/components/calendar';
+
+export default function Page() {
+  return (
+    <Suspense>
+      <Calendar aria-label="Start date" />
+    </Suspense>
+  );
+}
+```
+
 ## API Reference
 
 | Prop             | Type                                             | Default      | Description                                                       |
