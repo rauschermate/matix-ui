@@ -25,6 +25,24 @@ export interface ThemeDefinition {
   presets?: Record<string, ThemePreset>;
   /** Plain CSS custom properties emitted to `<id>.css` — see ThemeHooks */
   hooks?: ThemeHooks;
+  /** Changes under `prefers-reduced-transparency: reduce` */
+  reducedTransparency?: ThemeAdjustment;
+  /**
+   * Changes under `prefers-contrast: more`. This one replaces
+   * `reducedTransparency` when both media features match, so it must repeat
+   * the values that both need.
+   */
+  moreContrast?: ThemeAdjustment;
+}
+
+/**
+ * Values a theme changes under an accessibility media feature. Each token and
+ * hook must also have a normal value in the theme. The generators write both
+ * halves: `<id>.theme.ts` for the tokens and `<id>.css` for the hooks.
+ */
+export interface ThemeAdjustment {
+  tokens: ThemeDefinition['tokens'];
+  hooks: ThemeHooks;
 }
 
 /**

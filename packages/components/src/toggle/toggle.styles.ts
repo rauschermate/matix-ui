@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
@@ -55,9 +56,12 @@ export const styles = stylex.create({
   // Forced colors paints bgMuted as Canvas, so the pressed state takes Highlight there.
   pressed: {
     forcedColorAdjust: 'none',
-    backgroundColor: { default: colors.bgMuted, '@media (forced-colors: active)': 'Highlight' },
+    backgroundColor: {
+      default: `var(${hooks.togglePressedBg}, ${String(colors.bgMuted)})`,
+      '@media (forced-colors: active)': 'Highlight',
+    },
     color: { default: colors.fgBase, '@media (forced-colors: active)': 'HighlightText' },
-    borderColor: colors.border,
+    borderColor: `var(${hooks.togglePressedBorderColor}, ${String(colors.border)})`,
   },
   disabled: {
     opacity: 0.5,

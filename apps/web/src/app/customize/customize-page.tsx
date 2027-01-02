@@ -4,6 +4,7 @@ import { useState, useMemo, useEffect } from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type { ThemeDefinition } from '@matixui/tokens/themes/types';
 import { hooks } from '@matixui/tokens/hooks.stylex';
+import { adjustmentTokens, useAdjustmentMode } from '@/lib/theme-adjustment';
 import { resolveTokens, generateCssExport } from './token-resolver';
 import { Separator } from '@matixui/components/separator';
 import { ControlsPanel } from './controls-panel';
@@ -180,6 +181,24 @@ function composeTokens(
   return tokens;
 }
 
+/** The tokens that follow an adjusted color, such as the glass tint of a darker primary. */
+function derivedTokens(
+  theme: ThemeDefinition,
+  adjusted: Record<string, string>,
+  isDark: boolean,
+): Record<string, string> {
+  const tokens: Record<string, string> = {};
+  for (const control of theme.controls) {
+    if (control.type !== 'color') continue;
+    const seed = adjusted[control.token];
+    if (!seed) continue;
+    for (const [token, derive] of Object.entries(control.derive ?? {})) {
+      tokens[token] = derive(seed, isDark);
+    }
+  }
+  return tokens;
+}
+
 // ── Helpers ─────────────────────────────────────────────────────────────────
 
 function getDefaultValues(theme: ThemeDefinition): Record<string, string | number | boolean> {
@@ -260,7 +279,15 @@ export function CustomizePage() {
   }, [state.fontSans, state.fontMono]);
 
   // Build preview style from theme tokens + preset + control overrides
-  const composedTokens = useMemo(() => composeTokens(theme, state, isDark), [theme, state, isDark]);
+  const adjustment = useAdjustmentMode();
+  const composedTokens = useMemo(() => {
+    const adjusted = adjustmentTokens(theme, adjustment, isDark);
+    return {
+      ...composeTokens(theme, state, isDark),
+      ...derivedTokens(theme, adjusted, isDark),
+      ...adjusted,
+    };
+  }, [theme, state, isDark, adjustment]);
 
   const previewStyle = useMemo(() => {
     // mirrorSurfacePins writes into the map, and the panel reads the original.
