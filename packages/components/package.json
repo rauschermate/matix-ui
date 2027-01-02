@@ -395,7 +395,7 @@
   },
   "scripts": {
     "build": "../../node_modules/.bin/tsdown",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "bun check",
     "test": "cd ../.. && vitest run packages/components/src"
   },
   "dependencies": {

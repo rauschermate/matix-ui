@@ -116,7 +116,7 @@ export function App() {
       2,
     )}\n`,
   );
-  await run(path.join(repoRoot, 'node_modules/.bin/tsc'), ['-p', 'tsconfig.json'], consumer);
+  await run('bun', ['check', '-p', 'tsconfig.json'], consumer);
 
   // The babel options from the CLI README.
   const result = await postcss([
