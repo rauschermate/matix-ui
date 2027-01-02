@@ -1132,7 +1132,7 @@ jobs:
     - bun install (cached)
     - oxlint .
     - oxfmt --check .
-    - tsc --noEmit
+    - bun run typecheck
 
   test:
     - vitest run --coverage
