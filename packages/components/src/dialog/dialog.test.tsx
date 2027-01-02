@@ -123,7 +123,7 @@ describe('Dialog', () => {
   });
 
   it('keeps the corner X styles on a Close without `render`', async () => {
-    const rules = await stylexRules(require.resolve('./dialog.styles.ts'));
+    const rules = await stylexRules(require.resolve('../_utils/close-button.styles.ts'));
     render(
       <Dialog.Root defaultOpen>
         <Dialog.Portal>
@@ -141,7 +141,7 @@ describe('Dialog', () => {
   });
 
   it('renders a footer Close through `render` without the corner X styles', async () => {
-    const rules = await stylexRules(require.resolve('./dialog.styles.ts'));
+    const rules = await stylexRules(require.resolve('../_utils/close-button.styles.ts'));
     const user = userEvent.setup();
     render(
       <Dialog.Root defaultOpen>

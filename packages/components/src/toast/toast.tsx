@@ -179,17 +179,13 @@ function ToastList({
     typeof document !== 'undefined' &&
     getComputedStyle(document.body).direction === 'rtl';
   const side =
-    logicalSide === 'start'
-      ? rtl
+    logicalSide === 'start' || logicalSide === 'end'
+      ? (logicalSide === 'start') === rtl
         ? 'right'
         : 'left'
-      : logicalSide === 'end'
-        ? rtl
-          ? 'left'
-          : 'right'
-        : logicalSide;
-  const swipeDirection: Array<'up' | 'down' | 'left' | 'right'> =
-    side === 'center' ? [edge === 'top' ? 'up' : 'down'] : [edge === 'top' ? 'up' : 'down', side];
+      : logicalSide;
+  const swipeDirection: Array<'up' | 'down' | 'left' | 'right'> = [edge === 'top' ? 'up' : 'down'];
+  if (side !== 'center') swipeDirection.push(side);
 
   return toasts.map((toast) => {
     const icon = toast.type && iconSet[toast.type];

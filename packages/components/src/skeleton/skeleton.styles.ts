@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
 
@@ -14,7 +15,7 @@ const pulse = stylex.keyframes({
 export const styles = stylex.create({
   base: {
     display: 'block',
-    backgroundColor: colors.bgMuted,
+    backgroundColor: `var(${hooks.skeletonBg}, ${String(colors.bgMuted)})`,
     borderRadius: radii.sm,
     animationName: {
       default: pulse,

@@ -8,6 +8,7 @@ import { animationStyles } from '@matixui/core/animation/styles';
 import { ChevronDownIcon } from '../_icons/icons';
 import { styles } from './navigation-menu.styles';
 import { cx } from '../_utils/cx';
+import { surfaceSx } from '../_utils/surface.styles';
 
 // ── Types ──────────────────────────────────────────────────────────
 
@@ -116,7 +117,13 @@ function Positioner({ sx: overrideSx, ...props }: PositionerProps) {
 }
 
 function Popup({ sx: overrideSx, ...props }: PopupProps) {
-  return <NavigationMenuPrimitive.Popup {...props} {...cx(props, styles.popup, overrideSx)} />;
+  return (
+    <NavigationMenuPrimitive.Popup
+      {...props}
+      data-surface=""
+      {...cx(props, surfaceSx, styles.popup, overrideSx)}
+    />
+  );
 }
 
 function Viewport({ sx: overrideSx, ...props }: ViewportProps) {

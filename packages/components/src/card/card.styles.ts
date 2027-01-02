@@ -12,8 +12,6 @@ export const styles = stylex.create({
   root: {
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
-    backdropFilter: surface.blur,
-    WebkitBackdropFilter: surface.blur,
     borderWidth: surface.borderWidth,
     borderStyle: 'solid',
     borderColor: surface.borderColor,
@@ -34,6 +32,10 @@ export const styles = stylex.create({
   ghost: {
     borderWidth: '0',
     backgroundColor: 'transparent',
+    backgroundImage: 'none',
+    backdropFilter: 'none',
+    WebkitBackdropFilter: 'none',
+    boxShadow: 'none',
   },
 
   // Padding variants

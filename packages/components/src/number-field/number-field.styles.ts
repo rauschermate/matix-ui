@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
@@ -25,7 +26,9 @@ export const styles = stylex.create({
     },
     borderRadius: radii.md,
     overflow: 'hidden',
-    backgroundColor: colors.bgBase,
+    backgroundColor: `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
+    backdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
+    WebkitBackdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
     // The same height as an md Input.
     height: `calc(${String(fontSize.base)} * ${String(lineHeight.none)} + 2 * ${String(spacing['2'])} + 2px)`,
   },

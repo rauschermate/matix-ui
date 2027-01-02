@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
 import { fontSize, fontWeight } from '@matixui/tokens/typography.stylex';
@@ -13,7 +14,20 @@ export const styles = stylex.create({
     flexDirection: 'column',
     gap: spacing['3'],
     padding: spacing['3'],
-    backgroundColor: colors.bgBase,
+    // Sidebar reads the panel hooks itself, so it cannot reset them for its content.
+    backgroundColor: {
+      default: `var(${hooks.panelBg}, ${String(colors.bgBase)})`,
+      [stylex.when.ancestor('[data-surface]')]:
+        `var(${hooks.panelBgNested}, ${String(colors.bgBase)})`,
+    },
+    backdropFilter: {
+      default: `var(${hooks.panelBackdropFilter}, none)`,
+      [stylex.when.ancestor('[data-surface]')]: 'none',
+    },
+    WebkitBackdropFilter: {
+      default: `var(${hooks.panelBackdropFilter}, none)`,
+      [stylex.when.ancestor('[data-surface]')]: 'none',
+    },
     borderRadius: radii.lg,
     fontSize: fontSize.sm,
     userSelect: 'none',
@@ -144,7 +158,7 @@ export const styles = stylex.create({
 
   cellToday: {
     fontWeight: fontWeight.semibold,
-    color: colors.primary,
+    color: `var(${hooks.primaryText}, ${String(colors.primary)})`,
   },
 
   cellDisabled: {

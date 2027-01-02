@@ -5,6 +5,7 @@ import type { StyleXStyles } from '@stylexjs/stylex';
 import type { HTMLAttributes, ThHTMLAttributes, TdHTMLAttributes, ReactNode } from 'react';
 import { styles } from './table.styles';
 import { cx } from '../_utils/cx';
+import { surfaceStyles, surfaceSx } from '../_utils/surface.styles';
 
 // ── Shared prop type ────────────────────────────────────────────────
 
@@ -38,7 +39,13 @@ export function Table({
   ...props
 }: TableProps) {
   return (
-    <div {...stylex.props(styles.scroll, contained && styles.contained)}>
+    <div
+      data-surface={contained ? '' : undefined}
+      {...stylex.props(
+        styles.scroll,
+        contained && [surfaceSx, surfaceStyles.blur, styles.contained],
+      )}
+    >
       <table
         {...props}
         {...cx(

@@ -60,7 +60,7 @@ export const styles = stylex.create({
     gap: '2px',
     height: '6px',
     width: '100%',
-    backgroundColor: colors.bgMuted,
+    backgroundColor: `var(${hooks.progressBg}, ${String(colors.bgMuted)})`,
     backgroundImage: `var(${hooks.progressImage}, none)`,
     boxShadow: `var(${hooks.progressShadow}, none)`,
     borderRadius: radii.full,

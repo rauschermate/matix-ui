@@ -13,7 +13,6 @@ const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
 // The root carries the default marker and `data-state`. Each part shows
 // itself only in its own state, so the parts need no React Context. StyleX
 // resolves `when` only inline in `create`, hence the repetition.
-export const rootMarker = stylex.defaultMarker();
 
 const rise = stylex.keyframes({
   from: { opacity: 0, transform: 'translateY(4px)' },
@@ -38,8 +37,6 @@ export const styles = stylex.create({
     paddingInline: spacing['4'],
     backgroundColor: surface.bg,
     backgroundImage: surface.bg,
-    backdropFilter: surface.blur,
-    WebkitBackdropFilter: surface.blur,
     borderWidth: surface.borderWidth,
     borderStyle: 'solid',
     borderColor: surface.borderColor,

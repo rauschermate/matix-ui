@@ -13,14 +13,23 @@ function declarations(root: postcss.Root, selector: string, media: string | null
   const out = new Map<string, string>();
   root.walkRules((rule) => {
     if (!rule.selectors.includes(selector)) return;
-    const parent = rule.parent?.type === 'atrule' ? (rule.parent as postcss.AtRule) : null;
-    if ((parent?.params ?? null) !== media) return;
+    const queries: string[] = [];
+    for (let node = rule.parent; node?.type === 'atrule'; node = node.parent as typeof node) {
+      queries.unshift((node as postcss.AtRule).params);
+    }
+    if ((queries.join(' > ') || null) !== media) return;
     rule.walkDecls((decl) => {
       out.set(decl.prop, decl.value.replace(/\s+/g, ' '));
     });
   });
   return out;
 }
+
+const ADJUSTMENT_MEDIA = {
+  reducedTransparency:
+    '(prefers-reduced-transparency: reduce) and (not (prefers-contrast: more)) and (forced-colors: none)',
+  moreContrast: '(prefers-contrast: more) and (forced-colors: none)',
+};
 
 const pick = (decls: Map<string, string>, keys: string[]) =>
   new Map(keys.map((key) => [key, decls.get(key)]));
@@ -52,6 +61,39 @@ describe('theme hook stylesheets', () => {
           expect(declarations(root, selector, null)).toEqual(pick(base, darkKeys));
         });
       }
+    }
+
+    for (const key of ['reducedTransparency', 'moreContrast'] as const) {
+      const adjustment = theme[key];
+      if (!adjustment) continue;
+      const media = ADJUSTMENT_MEDIA[key];
+
+      it(`${theme.id}: ${key} follows the OS and each appearance marker`, () => {
+        const light = declarations(root, t, media);
+        const dark = declarations(root, t, `${media} > (prefers-color-scheme: dark)`);
+        expect([...light.keys()].sort()).toEqual(
+          [
+            ...new Set([
+              ...Object.keys(adjustment.hooks.base),
+              ...Object.keys(adjustment.hooks.dark ?? {}),
+            ]),
+          ].sort(),
+        );
+        // A marker rule outside the query outranks the bare rule inside it, so
+        // each hook with a dark value anywhere needs a marker rule here too.
+        const marked = [...light.keys()].filter(
+          (hook) => darkKeys.includes(hook) || hook in (adjustment.hooks.dark ?? {}),
+        );
+        expect([...dark.keys()].sort()).toEqual(marked.sort());
+        for (const attr of ['.X', "[data-appearance='X']"]) {
+          for (const gap of [' ', '']) {
+            const at = (mode: string) =>
+              declarations(root, `${attr.replace('X', mode)}${gap}${t}`, media);
+            expect(at('dark')).toEqual(dark);
+            expect(at('light')).toEqual(pick(light, marked));
+          }
+        }
+      });
     }
   }
 });

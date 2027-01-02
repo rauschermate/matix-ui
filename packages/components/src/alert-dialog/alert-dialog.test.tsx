@@ -136,7 +136,7 @@ describe('AlertDialog', () => {
   });
 
   it('renders a Close with `render` and no children without the corner X styles', async () => {
-    const rules = await stylexRules(require.resolve('./alert-dialog.styles.ts'));
+    const rules = await stylexRules(require.resolve('../_utils/close-button.styles.ts'));
     render(
       <AlertDialog.Root defaultOpen>
         <AlertDialog.Portal>
@@ -152,7 +152,7 @@ describe('AlertDialog', () => {
   });
 
   it('renders the corner X without the UA button padding', async () => {
-    const rules = await stylexRules(require.resolve('./alert-dialog.styles.ts'));
+    const rules = await stylexRules(require.resolve('../_utils/close-button.styles.ts'));
     render(
       <AlertDialog.Root defaultOpen>
         <AlertDialog.Portal>

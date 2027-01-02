@@ -9,7 +9,7 @@ import { shadows } from '@matixui/tokens/shadows.stylex';
 import { zIndex } from '@matixui/tokens/z-index.stylex';
 
 const NO_MOTION = '@media (prefers-reduced-motion: reduce)';
-const NARROW = '@media (max-width: 599px)';
+const WIDE = '@media (min-width: 600px)';
 
 // Base UI sets --toast-index, --toast-offset-y, --toast-height,
 // --toast-frontmost-height and --toast-swipe-movement-{x,y} on each toast.
@@ -28,34 +28,35 @@ export const styles = stylex.create({
   viewport: {
     position: 'fixed',
     zIndex: zIndex.toast,
-    width: { default: '356px', [NARROW]: 'auto' },
-    insetInline: { default: null, [NARROW]: spacing['4'] },
+    width: { default: 'auto', [WIDE]: '356px' },
+    insetInline: { default: spacing['4'], [WIDE]: 'auto' },
     outline: 'none',
   },
 
   bottom: {
     '--mtx-toast-dir': '-1',
-    bottom: { default: spacing['6'], [NARROW]: spacing['4'] },
+    bottom: { default: spacing['4'], [WIDE]: spacing['6'] },
   },
   top: {
     '--mtx-toast-dir': '1',
-    top: { default: spacing['6'], [NARROW]: spacing['4'] },
+    top: { default: spacing['4'], [WIDE]: spacing['6'] },
   },
+  // A narrow page keeps the `insetInline` of the viewport style.
   left: {
-    left: { default: spacing['6'], [NARROW]: spacing['4'] },
+    left: { default: null, [WIDE]: spacing['6'] },
   },
   right: {
-    right: { default: spacing['6'], [NARROW]: spacing['4'] },
+    right: { default: null, [WIDE]: spacing['6'] },
   },
   start: {
-    insetInlineStart: { default: spacing['6'], [NARROW]: spacing['4'] },
+    insetInlineStart: { default: null, [WIDE]: spacing['6'] },
   },
   end: {
-    insetInlineEnd: { default: spacing['6'], [NARROW]: spacing['4'] },
+    insetInlineEnd: { default: null, [WIDE]: spacing['6'] },
   },
   center: {
-    left: { default: '50%', [NARROW]: spacing['4'] },
-    transform: { default: 'translateX(-50%)', [NARROW]: 'none' },
+    left: { default: null, [WIDE]: '50%' },
+    transform: { default: null, [WIDE]: 'translateX(-50%)' },
   },
 
   toast: {
@@ -73,6 +74,8 @@ export const styles = stylex.create({
     backgroundImage: surface.bg,
     backdropFilter: surface.blur,
     WebkitBackdropFilter: surface.blur,
+    // The blur of the toast is enough for its buttons. See `surfaceStyles`.
+    '--mtx-btn-backdrop-filter': 'none',
     borderWidth: surface.borderWidth,
     borderStyle: 'solid',
     borderColor: surface.borderColor,

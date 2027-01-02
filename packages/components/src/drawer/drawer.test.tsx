@@ -71,7 +71,7 @@ describe('Drawer sides', () => {
   }
 
   it('keeps the corner X styles on a Close without `render`', async () => {
-    const rules = await stylexRules(require.resolve('./drawer.styles.ts'));
+    const rules = await stylexRules(require.resolve('../_utils/close-button.styles.ts'));
     render(
       <Drawer.Root defaultOpen>
         <Drawer.Portal>
@@ -87,7 +87,7 @@ describe('Drawer sides', () => {
   });
 
   it('renders a footer Close through `render` without the corner X styles', async () => {
-    const rules = await stylexRules(require.resolve('./drawer.styles.ts'));
+    const rules = await stylexRules(require.resolve('../_utils/close-button.styles.ts'));
     const { user } = render(
       <Drawer.Root defaultOpen>
         <Drawer.Portal>

@@ -1,5 +1,6 @@
 import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
+import { hooks } from '@matixui/tokens/hooks.stylex';
 import { spacing } from '@matixui/tokens/spacing.stylex';
 import { radii } from '@matixui/tokens/radii.stylex';
 import { fontSize, fontWeight, lineHeight } from '@matixui/tokens/typography.stylex';
@@ -28,10 +29,12 @@ export const styles = stylex.create({
     lineHeight: lineHeight.none,
     color: colors.fgBase,
     backgroundColor: {
-      default: colors.bgBase,
+      default: `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
       ':hover': colors.bgSubtle,
-      ':focus': colors.bgBase,
+      ':focus': `var(${hooks.fieldBg}, ${String(colors.bgBase)})`,
     },
+    backdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
+    WebkitBackdropFilter: `var(${hooks.fieldBackdropFilter}, none)`,
     borderWidth: '1px',
     borderStyle: 'solid',
     borderColor: {
@@ -135,7 +138,7 @@ export const styles = stylex.create({
 
   itemSelected: {
     fontWeight: fontWeight.medium,
-    color: colors.primary,
+    color: `var(${hooks.primaryText}, ${String(colors.primary)})`,
   },
 
   itemDisabled: {

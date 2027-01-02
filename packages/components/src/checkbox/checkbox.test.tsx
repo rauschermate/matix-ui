@@ -7,13 +7,17 @@ import * as stylex from '@stylexjs/stylex';
 import { colors } from '@matixui/tokens/colors.stylex';
 import { hooks } from '@matixui/tokens/hooks.stylex';
 
-// The unchecked boundary reads the same expression the Input border reads, so
+// The unchecked boundary falls back to the expression the Input border reads, so
 // one theme hook moves both. StyleX hashes a class from the property and the
 // value, so a shared class name is what proves the two agree.
 const boundary = stylex.create({
-  ref: { borderColor: `var(${hooks.fieldBorderColor}, ${String(colors.border)})` },
+  field: { borderColor: `var(${hooks.fieldBorderColor}, ${String(colors.border)})` },
+  check: {
+    borderColor: `var(${hooks.checkBorderColor}, var(${hooks.fieldBorderColor}, ${String(colors.border)}))`,
+  },
 });
-const boundaryClass = String(stylex.props(boundary.ref).className).split(' ').pop();
+const lastClass = (style: stylex.StyleXStyles) =>
+  String(stylex.props(style).className).split(' ').pop();
 
 describe('Checkbox', () => {
   it('renders without crashing', () => {
@@ -88,13 +92,13 @@ describe('Checkbox', () => {
     expect(ref).toBeInstanceOf(HTMLElement);
   });
 
-  it('draws the unchecked box with the field-edge expression', () => {
+  it('draws the unchecked box with the check hook over the field edge', () => {
     render(<Checkbox label="Option" />);
-    expect(screen.getByRole('checkbox').className).toContain(boundaryClass);
+    expect(screen.getByRole('checkbox').className).toContain(lastClass(boundary.check));
   });
 
-  it('shares that expression with the Input border', () => {
+  it('falls back to the expression of the Input border', () => {
     render(<Input aria-label="Field" />);
-    expect(screen.getByRole('textbox').className).toContain(boundaryClass);
+    expect(screen.getByRole('textbox').className).toContain(lastClass(boundary.field));
   });
 });

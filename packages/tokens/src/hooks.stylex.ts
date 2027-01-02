@@ -22,6 +22,7 @@ import * as stylex from '@stylexjs/stylex';
 export const hooks: {
   iconStrokeWidth: string;
   chartSequential: string;
+  primaryText: string;
   btnBackdropFilter: string;
   btnBackdropFilterHover: string;
   btnDestructiveBg: string;
@@ -90,6 +91,13 @@ export const hooks: {
   fieldImage: string;
   fieldRing: string;
   fieldShadow: string;
+  checkBorderColor: string;
+  togglePressedBg: string;
+  togglePressedBorderColor: string;
+  kbdSeparatorColor: string;
+  panelBackdropFilter: string;
+  panelBg: string;
+  panelBgNested: string;
   switchBackdropFilter: string;
   switchBackdropFilterHover: string;
   switchImage: string;
@@ -122,8 +130,10 @@ export const hooks: {
   tabsPillRadius: string;
   tabsPillShadow: string;
   progressBackdropFilter: string;
+  progressBg: string;
   progressImage: string;
   progressShadow: string;
+  skeletonBg: string;
   overlayBackdropFilter: string;
   colorScheme: string;
 } = stylex.defineConsts({
@@ -133,6 +143,8 @@ export const hooks: {
   // The seed of the sequential chart palette. Unset, it falls back to the
   // primary color at the chart, so a subtree theme of the primary still reaches it.
   chartSequential: '--mtx-chart-sequential',
+  // ── Primary color as text (selected option, today, link) ──
+  primaryText: '--mtx-primary-text',
   // ── Button ──
   btnBackdropFilter: '--mtx-btn-backdrop-filter',
   btnBackdropFilterHover: '--mtx-btn-backdrop-filter-hover',
@@ -203,6 +215,19 @@ export const hooks: {
   fieldImage: '--mtx-field-image',
   fieldRing: '--mtx-field-ring',
   fieldShadow: '--mtx-field-shadow',
+  // ── Checkbox / Radio ──
+  // Unset, it falls back to the field border color.
+  checkBorderColor: '--mtx-check-border-color',
+  // ── Toggle (pressed) ──
+  togglePressedBg: '--mtx-toggle-pressed-bg',
+  togglePressedBorderColor: '--mtx-toggle-pressed-border-color',
+  // ── Kbd ──
+  kbdSeparatorColor: '--mtx-kbd-separator-color',
+  // ── Panel (Sidebar, Calendar) ──
+  panelBackdropFilter: '--mtx-panel-backdrop-filter',
+  panelBg: '--mtx-panel-bg',
+  // A Calendar or a contained Table inside another surface.
+  panelBgNested: '--mtx-panel-bg-nested',
   // ── Switch ──
   switchBackdropFilter: '--mtx-switch-backdrop-filter',
   switchBackdropFilterHover: '--mtx-switch-backdrop-filter-hover',
@@ -239,8 +264,11 @@ export const hooks: {
   tabsPillShadow: '--mtx-tabs-pill-shadow',
   // ── Progress ──
   progressBackdropFilter: '--mtx-progress-backdrop-filter',
+  progressBg: '--mtx-progress-bg',
   progressImage: '--mtx-progress-image',
   progressShadow: '--mtx-progress-shadow',
+  // ── Skeleton ──
+  skeletonBg: '--mtx-skeleton-bg',
   // ── Modal backdrop (Dialog, AlertDialog, Drawer) ──
   overlayBackdropFilter: '--mtx-overlay-backdrop-filter',
   // ── Forced appearance (`light` or `dark`), set by appearance.css ──

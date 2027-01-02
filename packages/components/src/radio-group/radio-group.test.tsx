@@ -9,9 +9,11 @@ import { hooks } from '@matixui/tokens/hooks.stylex';
 // The unselected ring reads the same expression the Input border reads — see
 // the matching test in checkbox.test.tsx.
 const boundary = stylex.create({
-  ref: { borderColor: `var(${hooks.fieldBorderColor}, ${String(colors.border)})` },
+  check: {
+    borderColor: `var(${hooks.checkBorderColor}, var(${hooks.fieldBorderColor}, ${String(colors.border)}))`,
+  },
 });
-const boundaryClass = String(stylex.props(boundary.ref).className).split(' ').pop();
+const boundaryClass = String(stylex.props(boundary.check).className).split(' ').pop();
 
 const options = [
   { value: 'apple', label: 'Apple' },
@@ -71,7 +73,7 @@ describe('RadioGroup', () => {
     expect(radios[1]).toBeChecked();
   });
 
-  it('draws the unselected ring with the field-edge expression', () => {
+  it('draws the unselected ring with the check hook over the field edge', () => {
     render(<RadioGroup aria-label="Fruit" options={options} />);
     expect(screen.getAllByRole('radio')[0].className).toContain(boundaryClass);
   });
